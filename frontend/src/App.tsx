@@ -68,6 +68,9 @@ const LearnerRecommendations = lazy(() =>
 const LearnerBadges = lazy(() =>
   import('@/pages/learner/Badges').then((m) => ({ default: m.LearnerBadges }))
 )
+const LearnerProgress = lazy(() =>
+  import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
+)
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
@@ -264,6 +267,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="learner">
               <LearnerBadges />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/learner/progress"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <LearnerProgress />
             </ProtectedRoute>
           }
         />

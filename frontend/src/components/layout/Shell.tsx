@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import {
@@ -10,11 +10,15 @@ import {
   BookOpen,
   Sparkles,
   Award,
+  TrendingUp,
+  Search,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { adminNavItems, isAdminNavActive } from '@/config/adminNav'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
+import { GamificationBadge } from './GamificationBadge'
+import { GlobalSearchModal } from './GlobalSearchModal'
 
 interface ShellProps {
   children: ReactNode
@@ -25,6 +29,7 @@ const firstName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] 
 const learnerNavItems = [
   { label: 'Dashboard', path: '/learner', icon: LayoutDashboard, exact: true },
   { label: 'Lessons', path: '/learner/lessons', icon: BookOpen, exact: false },
+  { label: 'Analytics', path: '/learner/progress', icon: TrendingUp, exact: true },
   { label: 'Badges', path: '/learner/badges', icon: Award, exact: true },
   { label: 'Recommendations', path: '/learner/recommendations', icon: Sparkles, exact: false },
 ]
@@ -34,6 +39,19 @@ export const Shell = ({ children }: ShellProps) => {
   const location = useLocation()
   const navigate = useNavigate()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+
+  // Global search keyboard shortcut (Cmd+K / Ctrl+K)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault()
+        setIsSearchOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   const isAdmin = user?.role === 'admin'
   const questNav = !isAdmin && usesQuestNavigation(user?.grade)
@@ -145,6 +163,23 @@ export const Shell = ({ children }: ShellProps) => {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Global Search trigger */}
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-xs font-semibold transition-all cursor-pointer active:scale-95"
+              title="Search (Ctrl+K)"
+            >
+              <Search className="w-4 h-4 text-slate-500" />
+              <span className="hidden sm:inline text-slate-500">Search</span>
+              <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] font-mono rounded bg-white border border-slate-200 text-slate-400">
+                ⌘K
+              </kbd>
+            </button>
+
+            {/* Gamification Badge (Learner view) */}
+            {!isAdmin && <GamificationBadge />}
+
             <NotificationBell isAdmin={isAdmin} />
 
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
@@ -317,6 +352,7 @@ export const Shell = ({ children }: ShellProps) => {
           </div>
         </div>
       </footer>
+      <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   )
 }
