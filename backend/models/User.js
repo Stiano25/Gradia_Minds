@@ -25,7 +25,7 @@ export class User {
     const { data, error } = await client
       .from(this.tableName)
       .select('*')
-      .eq('email', email)
+      .ilike('email', (email || '').trim())
       .maybeSingle();
 
     // Include password hash only when admin fetch is used (login)

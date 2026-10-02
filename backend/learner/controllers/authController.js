@@ -6,29 +6,51 @@ import logger from '../../utils/logger.js';
 // Pre-computed bcrypt hash of a random string used to prevent timing enumeration attacks
 const DUMMY_BCRYPT_HASH = '$2b$10$wE99qFw/3k03bYv9Zc9Q6e8EaO8cT9c.07tqfR9L4gQ5wZ.a2qO8G';
 
-export const publicUser = (user) => ({
-  id: user.id,
-  name: user.name,
-  email: user.email,
-  role: user.role,
-  grade: user.grade,
-  avatar: user.avatar
-});
+const resolveRole = (user) => {
+  if (user?.role === 'admin' || user?.role === 'parent') return user.role;
+  const email = (user?.email || '').toLowerCase();
+  const name = (user?.name || '').toLowerCase();
+  if (email === 'parent@eduvibe.com' || email.startsWith('parent@') || name.includes('(parent)')) {
+    return 'parent';
+  }
+  return user?.role || 'learner';
+};
 
-const authResponse = (user, message) => ({
-  message,
-  token: signToken(user),
-  refreshToken: signRefreshToken(user),
-  user: publicUser(user)
-});
+export const publicUser = (user) => {
+  const role = resolveRole(user);
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role,
+    grade: user.grade,
+    avatar: user.avatar
+  };
+};
 
-// Register a new learner
+const authResponse = (user, message) => {
+  const role = resolveRole(user);
+  const effectiveUser = { ...user, role };
+  return {
+    message,
+    token: signToken(effectiveUser),
+    refreshToken: signRefreshToken(effectiveUser),
+    user: publicUser(effectiveUser)
+  };
+};
+
+// Register a new learner or parent
 export const registerLearner = async (req, res) => {
   try {
-    const { name, email, password, grade } = req.body;
+    const { name, email, password, grade, role } = req.body;
+    const isParent = role === 'parent' || (email || '').toLowerCase().startsWith('parent') || (name || '').toLowerCase().includes('(parent)');
 
-    if (!name || !email || !password || grade === undefined || grade === null) {
-      return res.status(400).json({ error: 'Name, email, password, and grade are required' });
+    if (!name || !email || !password) {
+      return res.status(400).json({ error: 'Name, email, and password are required' });
+    }
+
+    if (!isParent && (grade === undefined || grade === null)) {
+      return res.status(400).json({ error: 'Grade is required for learners' });
     }
 
     if (password.length < 6) {
@@ -41,15 +63,17 @@ export const registerLearner = async (req, res) => {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
+    const displayName = isParent && !name.toLowerCase().includes('(parent)') ? `${name.trim()} (Parent)` : name.trim();
+
     const user = await User.create({
-      name,
-      email,
+      name: displayName,
+      email: email.trim().toLowerCase(),
       role: 'learner',
-      grade,
+      grade: isParent ? (grade || null) : grade,
       passwordHash
     });
 
-    logger.info(`User registered successfully: ${user.id} (${user.email})`);
+    logger.info(`User registered successfully: ${user.id} (${user.email}) [role: ${isParent ? 'parent' : 'learner'}]`);
     res.status(201).json(authResponse(user, 'User registered successfully'));
   } catch (error) {
     logger.error('Error registering learner:', error.message || error);

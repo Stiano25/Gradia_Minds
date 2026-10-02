@@ -10,6 +10,8 @@
     "migrate": "node database/migrate.js",
     "test-connection": "node test-connection.js",
     "create-admin": "node create-admin.js",
+    "reset-admin": "node create-admin.js",
+    "seed-parent": "node scripts/seed-parent.js",
     "backup": "node database/backup.js"
   },
   "keywords": [],

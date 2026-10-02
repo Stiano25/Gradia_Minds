@@ -1,95 +1,82 @@
+import 'dotenv/config';
 import { User } from './models/User.js';
 import bcrypt from 'bcrypt';
-import dotenv from 'dotenv';
+import { supabaseAdmin } from './config/supabase.js';
 
-dotenv.config();
-
-async function createAdmin() {
+async function createOrResetAdmin() {
   try {
-    const email = 'Wisdom369@eduvibe.com';
-    const password = 'CTRLRoom@369';
-    const name = 'Admin User'; // You can change this if needed
+    const args = process.argv.slice(2);
+    const targetEmail = args[0] || 'admin@eduvibe.com';
+    const targetPassword = args[1] || 'Admin@123456';
+    const targetName = args[2] || 'System Admin';
 
-    console.log('🔐 Creating admin user...');
-    console.log(`📧 Email: ${email}`);
+    console.log('==============================================');
+    console.log('🔐 EduVibe Admin Password Reset / Provisioning');
+    console.log('==============================================');
+    console.log(`📧 Target Email:    ${targetEmail}`);
+    console.log(`🔑 Target Password: ${targetPassword}`);
+
+    if (!supabaseAdmin) {
+      throw new Error('Supabase admin client not initialized. Check SUPABASE_SERVICE_ROLE_KEY in .env');
+    }
+
+    const saltRounds = 10;
+    const passwordHash = await bcrypt.hash(targetPassword, saltRounds);
 
     // Check if user already exists
-    const existingUser = await User.findByEmail(email, true);
+    const existingUser = await User.findByEmail(targetEmail, true);
+
     if (existingUser) {
-      console.log('⚠️  User with this email already exists!');
-      console.log(`   User ID: ${existingUser.id}`);
-      console.log(`   Role: ${existingUser.role}`);
-      
-      // Update existing user to admin if not already
-      if (existingUser.role !== 'admin') {
-        console.log('🔄 Updating user role to admin...');
-        // We'll need to update the user - for now, just inform
-        console.log('   Please update the user role manually or delete and recreate.');
-        return;
+      console.log(`\n⚠️  Found existing user [${existingUser.id}] with role "${existingUser.role}"`);
+      console.log('🔄 Updating password and ensuring role is "admin"...');
+
+      const { data, error } = await supabaseAdmin
+        .from('users')
+        .update({
+          password_hash: passwordHash,
+          role: 'admin',
+          updated_at: new Date().toISOString()
+        })
+        .eq('email', targetEmail)
+        .select();
+
+      if (error) {
+        throw new Error(`Failed to update user: ${error.message}`);
       }
-      
-      // Update password if needed
-      console.log('🔄 Updating password...');
-      const saltRounds = 10;
-      const passwordHash = await bcrypt.hash(password, saltRounds);
-      
-      // Update password using Supabase directly
-      const { supabaseAdmin } = await import('./config/supabase.js');
-      if (supabaseAdmin) {
-        const { error: updateError } = await supabaseAdmin
-          .from('users')
-          .update({ password_hash: passwordHash })
-          .eq('email', email);
-        
-        if (updateError) {
-          console.error('❌ Error updating password:', updateError);
-          return;
-        }
-        console.log('✅ Password updated successfully!');
-      } else {
-        console.log('⚠️  Service role key not available. Cannot update password.');
+
+      console.log('✅ Admin password updated successfully!');
+    } else {
+      console.log('\n👤 User does not exist. Creating new admin account...');
+
+      const { data, error } = await supabaseAdmin
+        .from('users')
+        .insert({
+          name: targetName,
+          email: targetEmail,
+          role: 'admin',
+          password_hash: passwordHash
+        })
+        .select();
+
+      if (error) {
+        throw new Error(`Failed to create admin user: ${error.message}`);
       }
-      
-      return;
+
+      console.log('✅ Admin user created successfully!');
     }
 
-    // Hash password
-    console.log('🔒 Hashing password...');
-    const saltRounds = 10;
-    const passwordHash = await bcrypt.hash(password, saltRounds);
-
-    // Create admin user
-    console.log('👤 Creating user...');
-    const user = await User.create({
-      name,
-      email,
-      role: 'admin',
-      passwordHash
-    });
-
-    console.log('✅ Admin user created successfully!');
-    console.log('\n📋 User Details:');
-    console.log(`   ID: ${user.id}`);
-    console.log(`   Name: ${user.name}`);
-    console.log(`   Email: ${user.email}`);
-    console.log(`   Role: ${user.role}`);
-    console.log('\n🔑 Login Credentials:');
-    console.log(`   Email: ${email}`);
-    console.log(`   Password: ${password}`);
-    console.log('\n⚠️  Keep these credentials secure!');
+    console.log('\n==============================================');
+    console.log('🎉 YOU CAN NOW LOG IN WITH:');
+    console.log(`   URL:      http://localhost:5173/login`);
+    console.log(`   Email:    ${targetEmail}`);
+    console.log(`   Password: ${targetPassword}`);
+    console.log('   Role:     admin (Redirects to /admin)');
+    console.log('==============================================\n');
 
   } catch (error) {
-    console.error('❌ Error creating admin user:', error);
-    console.error('Error details:', error.message);
-    if (error.details) {
-      console.error('Details:', error.details);
-    }
+    console.error('\n❌ Admin setup failed:', error.message);
     process.exit(1);
   }
 }
 
-createAdmin();
-
-
-
-
+createOrResetAdmin();

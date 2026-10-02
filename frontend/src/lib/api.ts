@@ -460,7 +460,7 @@ class ApiClient {
   // Learner API methods
   learner = {
     // Auth
-    register: (data: { name: string; email: string; password: string; grade: string }) =>
+    register: (data: { name: string; email: string; password: string; grade?: string; role?: string }) =>
       this.request<AuthResponse>('/learner/register', {
         method: 'POST',
         body: JSON.stringify(data),
