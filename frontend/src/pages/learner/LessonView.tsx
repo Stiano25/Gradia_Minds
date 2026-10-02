@@ -16,6 +16,7 @@ import { QuestLessonSwitch } from '@/components/learner/QuestLessonSwitch'
 import { usesQuestNavigation, isGrade1to3 } from '@/lib/complexityBands'
 import { useLearnerPath } from '@/hooks/useLearnerPath'
 import { checkpointForLesson } from '@/lib/learnerPathRoad'
+import { LessonDiscussion } from '@/components/learner/LessonDiscussion'
 
 export const LessonView = () => {
   const { id } = useParams()
@@ -825,6 +826,13 @@ export const LessonView = () => {
                         )}
                       </div>
                     )}
+                  </div>
+                )}
+
+                {/* Peer Discussion & Teacher Notes */}
+                {lesson && (
+                  <div className="mt-8">
+                    <LessonDiscussion lessonId={lesson.id} lessonTitle={lesson.title} />
                   </div>
                 )}
 

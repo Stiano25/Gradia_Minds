@@ -52,7 +52,7 @@ export const AdminQuizzes = () => {
   }
 
   const handleDeleteConfirm = async () => {
-    if (!deleteModal.quiz) return
+    if (!deleteModal.quiz?.id) return
     setIsDeleting(true)
     try {
       await deleteQuiz(deleteModal.quiz.id)
@@ -73,7 +73,7 @@ export const AdminQuizzes = () => {
   const handleSave = async (quizData: Omit<Quiz, 'id' | 'createdAt' | 'updatedAt'>) => {
     setIsSaving(true)
     try {
-      if (formModal.quiz) {
+      if (formModal.quiz?.id) {
         await updateQuiz(formModal.quiz.id, quizData)
       } else {
         await addQuiz(quizData)

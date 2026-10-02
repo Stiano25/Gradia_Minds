@@ -39,6 +39,25 @@ import {
   rungOf,
   skillFromTemplates
 } from '../../utils/templateLadders.js';
+import {
+  qid,
+  shuffleIndices,
+  shuffleQuestionOptions,
+  applyStoredOrder,
+  publicNumericFields,
+  publicQuestion
+} from './adaptiveQuiz/optionShuffler.js';
+import {
+  findBankIndex,
+  sessionProgressPct,
+  buildReviewView
+} from './adaptiveQuiz/reviewView.js';
+
+export {
+  shuffleQuestionOptions,
+  sessionProgressPct,
+  buildReviewView
+};
 
 const BLOOM_ORDER = ['recall', 'understand', 'apply', 'reason'];
 const MODALITIES = ['visual', 'text_steps', 'practice'];
@@ -69,7 +88,6 @@ const isAdditionTemplateQuestion = (question) =>
   Number.isFinite(Number(question.params.a)) &&
   Number.isFinite(Number(question.params.b));
 
-const qid = (q, i) => q.id || `q-${i + 1}` || `question-${i}`;
 
 const bloomIndex = (b) => {
   const i = BLOOM_ORDER.indexOf(b);
@@ -80,162 +98,9 @@ const dropBloom = (b) => BLOOM_ORDER[Math.max(0, bloomIndex(b) - 1)];
 
 const asModality = (m) => (MODALITIES.includes(m) ? m : 'practice');
 
-/** Fisher–Yates shuffle of indices [0..n). */
-const shuffleIndices = (n) => {
-  const order = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = order[i];
-    order[i] = order[j];
-    order[j] = tmp;
-  }
-  return order;
-};
 
-/**
- * Shuffle MCQ options so the correct answer is not always A.
- * Returns display-space options + remapped correct index; `order[display] = original`.
- */
-export const shuffleQuestionOptions = (q = {}) => {
-  const options = Array.isArray(q.options) ? q.options.map(normalizeQuizOption) : [];
-  const n = options.length;
-  if (n < 2) {
-    return {
-      options,
-      correctAnswerIndex: Number(q.correctAnswerIndex) || 0,
-      optionExplanations: Array.isArray(q.optionExplanations)
-        ? q.optionExplanations
-        : undefined,
-      order: options.map((_, i) => i)
-    };
-  }
-  const order = shuffleIndices(n);
-  const bankCorrect = Math.min(
-    Math.max(Number(q.correctAnswerIndex) || 0, 0),
-    n - 1
-  );
-  const explanations = Array.isArray(q.optionExplanations) ? q.optionExplanations : null;
-  return {
-    options: order.map((oi) => options[oi]),
-    correctAnswerIndex: order.indexOf(bankCorrect),
-    optionExplanations: explanations
-      ? order.map((oi) => explanations[oi] ?? '')
-      : undefined,
-    order
-  };
-};
 
-const applyStoredOrder = (q, order) => {
-  const options = Array.isArray(q.options) ? q.options.map(normalizeQuizOption) : [];
-  if (!Array.isArray(order) || order.length !== options.length) {
-    return {
-      options,
-      correctAnswerIndex: Number(q.correctAnswerIndex) || 0,
-      optionExplanations: q.optionExplanations
-    };
-  }
-  const bankCorrect = Math.min(
-    Math.max(Number(q.correctAnswerIndex) || 0, 0),
-    Math.max(options.length - 1, 0)
-  );
-  const explanations = Array.isArray(q.optionExplanations) ? q.optionExplanations : null;
-  return {
-    options: order.map((oi) => options[oi]),
-    correctAnswerIndex: order.indexOf(bankCorrect),
-    optionExplanations: explanations
-      ? order.map((oi) => explanations[oi] ?? '')
-      : q.optionExplanations
-  };
-};
 
-const publicNumericFields = (q) => {
-  if (!hasIntegerAddends(q.params)) return {};
-  const a = Number(q.params.a);
-  const b = Number(q.params.b);
-  const layout = resolveAdditionLayout(q.params.layout);
-  const operation = resolveColumnOperation(q.params.operation);
-  const scaffoldCarry =
-    operation === 'subtract'
-      ? false
-      : resolveScaffoldCarry(q.params.scaffoldCarry, { layout });
-  const worked =
-    q.modality === 'text_steps' && layout === 'vertical' ? additionWorkedSteps(a, b) : null;
-  return {
-    layout,
-    addends: { a, b },
-    operation,
-    scaffoldCarry,
-    ...(worked ? { workedSteps: worked.map(({ id, text, reveal }) => ({ id, text, reveal })) } : {}),
-    ...(layout === 'vertical'
-      ? { question: verticalAdditionInstruction(q.question, operation) }
-      : {})
-  };
-};
-
-const publicQuestion = (q, indexInBank, session = null) => {
-  if (!q) return null;
-  const id = qid(q, indexInBank);
-  const shuffled = shuffleQuestionOptions(q);
-  if (session) {
-    session.optionOrders = { ...(session.optionOrders || {}), [id]: shuffled.order };
-  }
-  const interactionType = resolveInteractionType(q.interactionType || q.type);
-  const numericFields = interactionType === 'numeric_entry' ? publicNumericFields(q) : {};
-  const isMatching = interactionType === 'matching_pairs' || isMatchingPairsQuestion(q);
-  let matchingRight = Array.isArray(q.right) ? q.right : [];
-  let matchingRightOrder = matchingRight.map((_, i) => i);
-  if (isMatching && session) {
-    matchingRightOrder = shuffleRightOrder(matchingRight.length);
-    session.matchingRightOrders = {
-      ...(session.matchingRightOrders || {}),
-      [id]: matchingRightOrder
-    };
-    matchingRight = matchingRightOrder.map((oi) => matchingRight[oi]);
-  }
-  return {
-    id,
-    question: numericFields.question || q.question,
-    type: q.type || 'multiple-choice',
-    interactionType,
-    activity: q.activity || undefined,
-    options: isMatching ? [] : shuffled.options,
-    left: isMatching ? q.left || [] : undefined,
-    right: isMatching ? matchingRight : undefined,
-    points: q.points || 15,
-    skillFocus: q.skillFocus,
-    bloomLevel: q.bloomLevel,
-    difficulty: q.difficulty || undefined,
-    modality: q.modality,
-    diagramBriefId: q.diagramBriefId || null,
-    steps: q.steps || undefined,
-    learningOutcomeIndex: q.learningOutcomeIndex,
-    learningOutcomeKey: q.learningOutcomeKey,
-    ...(interactionType === 'drag_to_target'
-      ? {
-          objectPool: Number(q.params?.objectPool) || 8,
-          objectKind: q.params?.objectKind || undefined
-        }
-      : {}),
-    ...(interactionType === 'numeric_entry'
-      ? {
-          layout: numericFields.layout,
-          addends: numericFields.addends,
-          operation: numericFields.operation,
-          scaffoldCarry: numericFields.scaffoldCarry,
-          ...(numericFields.workedSteps ? { workedSteps: numericFields.workedSteps } : {})
-        }
-      : {}),
-    ...(q.bankEntryId ? { bankEntryId: q.bankEntryId } : {}),
-    ...(q.isTwistedVariant
-      ? {
-          isTwistedVariant: true,
-          twinPairId: q.twinPairId,
-          twinOf: q.twinOf
-        }
-      : {})
-    // Never send correctAnswerIndex, params, or answerFormula during live attempt
-  };
-};
 
 const targetMainLengthForLesson = (lesson) => {
   const bank = lesson?.quiz?.questions || [];
@@ -244,27 +109,7 @@ const targetMainLengthForLesson = (lesson) => {
   });
 };
 
-/**
- * Honest session completion 0–100. 100 only when the session is done.
- * Remaining is known work only (leftover main items, queued twins, fail-queue
- * retries). The current twin is already spliced out of twinQueue, so it is
- * counted separately; the current retry is still in failQueue, so it is not.
- */
-export const sessionProgressPct = (session = {}) => {
-  if (session.phase === 'done') return 100;
-  const itemsDone = Array.isArray(session.answered) ? session.answered.length : 0;
-  const remainingMain = Math.max(
-    0,
-    (Number(session.mainTarget) || 0) - (Number(session.mainAnswered) || 0)
-  );
-  const twinQueued = Array.isArray(session.twinQueue) ? session.twinQueue.length : 0;
-  const twinCurrent = session.phase === 'twin' ? 1 : 0;
-  const failQueued = Array.isArray(session.failQueue) ? session.failQueue.length : 0;
-  const itemsRemaining = remainingMain + twinQueued + twinCurrent + failQueued;
-  const total = itemsDone + itemsRemaining;
-  if (total <= 0) return 0;
-  return Math.round((100 * itemsDone) / total);
-};
+
 
 const masteryByKey = (masteryRows = []) => {
   const map = new Map();
@@ -316,8 +161,7 @@ const modalityBonusFor = (mod, outcomeKey, preferredModality, modalitySuccessMap
   return { bonus: 0, source: 'none', modality: null };
 };
 
-const findBankIndex = (bank, questionId) =>
-  bank.findIndex((q, i) => qid(q, i) === questionId);
+
 
 const lookupQuestion = (bank, session, questionId) => {
   const idx = findBankIndex(bank, questionId);
@@ -1153,82 +997,4 @@ export const advanceAdaptiveSession = ({
   };
 };
 
-/** Full review view: all answered items with choices + corrections (all at once). */
-export const buildReviewView = (lesson, sessionReview) => {
-  const bank = lesson.quiz?.questions || [];
-  const answered = sessionReview?.answered || [];
-  // Prefer last attempt per questionId for display (retry overwrites)
-  const byId = new Map();
-  for (const a of answered) {
-    byId.set(a.questionId, a);
-  }
 
-  const items = [];
-  for (const [questionId, a] of byId.entries()) {
-    const idx = findBankIndex(bank, questionId);
-    const q = idx >= 0 ? bank[idx] : a.questionSnapshot;
-    if (!q) continue;
-    const displayed = applyStoredOrder(q, a.optionOrder);
-    items.push({
-      id: questionId,
-      question: q.question,
-      options: displayed.options,
-      correctAnswerIndex: displayed.correctAnswerIndex,
-      selectedOptionIndex: a.selectedOptionIndex,
-      correct: a.correct,
-      explanation: q.explanation,
-      optionExplanations: displayed.optionExplanations,
-      feedbackCorrect: q.feedbackCorrect,
-      feedbackIncorrect: q.feedbackIncorrect,
-      modality: q.modality,
-      steps: q.steps,
-      diagramBriefId: q.diagramBriefId,
-      skillFocus: q.skillFocus,
-      bloomLevel: q.bloomLevel,
-      interactionType: resolveInteractionType(q.interactionType || q.type),
-      activity: q.activity || undefined,
-      objectPool: q.params?.objectPool != null ? Number(q.params.objectPool) : undefined,
-      objectKind: q.params?.objectKind || undefined,
-      expectedCount: isCountIntoBoxQuestion(q) ? expectedCountForQuestion(q) : undefined,
-      placedCount: isCountIntoBoxQuestion(q) ? a.selectedOptionIndex : undefined,
-      expectedValue: isNumericEntryQuestion(q) ? expectedScalarForQuestion(q) : undefined,
-      submittedValue: isNumericEntryQuestion(q) ? a.selectedOptionIndex : undefined,
-      left: Array.isArray(q.left) ? q.left : undefined,
-      right: Array.isArray(q.right) ? q.right : undefined,
-      correctPairs: Array.isArray(q.correctPairs) ? q.correctPairs : undefined,
-      matchedPairs: a.matchedPairs,
-      totalPairs: a.totalPairs,
-      submittedPairs: a.submittedPairs,
-      ...(isNumericEntryQuestion(q) && hasIntegerAddends(q.params)
-        ? {
-            layout: resolveAdditionLayout(q.params.layout),
-            addends: { a: Number(q.params.a), b: Number(q.params.b) },
-            operation: resolveColumnOperation(q.params.operation),
-            scaffoldCarry:
-              resolveColumnOperation(q.params.operation) === 'subtract'
-                ? false
-                : resolveScaffoldCarry(q.params.scaffoldCarry, {
-                    layout: resolveAdditionLayout(q.params.layout)
-                  }),
-            question:
-              resolveAdditionLayout(q.params.layout) === 'vertical'
-                ? verticalAdditionInstruction(
-                    q.question,
-                    resolveColumnOperation(q.params.operation)
-                  )
-                : q.question
-          }
-        : {}),
-      phase: a.phase
-    });
-  }
-
-  return {
-    items,
-    score: sessionReview?.score || null,
-    practiceScore: sessionReview?.practiceScore || null,
-    modalitySignals: sessionReview?.modalitySignals || [],
-    twinPairs: sessionReview?.twinPairs || [],
-    completedAt: sessionReview?.completedAt || null
-  };
-};

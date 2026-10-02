@@ -17,14 +17,15 @@ export class User {
     return oneOrNull(data, error, (row) => this.mapToModel(row));
   }
 
-  static async findByEmail(email, useAdmin = false) {
-    // Use admin client if requested (for fetching after creation / login password check)
+  static async findByEmail(email, useAdmin = true) {
+    // Server-side lookups use service role by default (anon has no JWT → RLS blocks).
+    // Pass useAdmin=false only for rare client-side-like contexts.
     const client = useAdmin ? getDbClient() : supabase;
     
     const { data, error } = await client
       .from(this.tableName)
       .select('*')
-      .eq('email', email)
+      .ilike('email', (email || '').trim())
       .maybeSingle();
 
     // Include password hash only when admin fetch is used (login)

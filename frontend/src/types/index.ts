@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'learner'
+export type UserRole = 'admin' | 'learner' | 'parent'
 
 export interface User {
   id: string
@@ -31,10 +31,11 @@ export type QuizOptionVisual = {
 export interface QuizQuestion {
   id: string
   question?: string
-  type?: 'multiple-choice' | 'drag-to-target' | 'numeric-entry'
+  type?: 'multiple-choice' | 'drag-to-target' | 'numeric-entry' | 'true-false' | 'short-answer'
   options?: Array<string | QuizOptionVisual>
   /** Omitted on learner lesson payloads — served only via adaptive endpoints */
   correctAnswerIndex?: number
+  correctAnswer?: number | string
   explanation?: string
   optionExplanations?: string[]
   feedbackCorrect?: string
@@ -343,4 +344,6 @@ export interface LearnerProgress {
   progress: number // 0-100
   lastAccessed: string
 }
+
+export * from './api'
 

@@ -8,6 +8,7 @@ import { useStrandStore } from '@/store/useStrandStore'
 import { useSubStrandStore } from '@/store/useSubStrandStore'
 import type { Grade, QuizQuestion } from '@/types'
 import { readQuestionBankFiltersFromUrl } from '@/lib/questionBank'
+import { toast } from '@/store/useToastStore'
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -211,11 +212,14 @@ export const QuestionBankQueue = () => {
       }
       applyFilters({ ...filters, status: 'pending', subStrandId: selectedSubStrand.id })
       await loadEntries({ ...filters, status: 'pending', subStrandId: selectedSubStrand.id })
-      window.alert(
-        `Created ${result.created ?? 0} original items (${result.pending ?? 0} pending, ${result.rejected ?? 0} auto-rejected as too close to source).`
+      toast.success(
+        `Created ${result.created ?? 0} original items (${result.pending ?? 0} pending, ${result.rejected ?? 0} auto-rejected as too close to source).`,
+        'Question Bank Generated'
       )
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Generation failed')
+      const errMsg = err instanceof Error ? err.message : 'Generation failed'
+      setError(errMsg)
+      toast.error(errMsg, 'Generation Failed')
     } finally {
       setGenerating(false)
     }

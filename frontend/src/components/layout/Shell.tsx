@@ -1,9 +1,8 @@
-import { ReactNode, useState } from 'react'
+import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import {
   GraduationCap,
-  Bell,
   Menu,
   X,
   LogOut,
@@ -11,10 +10,16 @@ import {
   BookOpen,
   Sparkles,
   Award,
+  TrendingUp,
+  Search,
+  Heart,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { adminNavItems, isAdminNavActive } from '@/config/adminNav'
 import { usesQuestNavigation } from '@/lib/complexityBands'
+import { NotificationBell } from './NotificationBell'
+import { GamificationBadge } from './GamificationBadge'
+import { GlobalSearchModal } from './GlobalSearchModal'
 
 interface ShellProps {
   children: ReactNode
@@ -22,9 +27,16 @@ interface ShellProps {
 
 const firstName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] || ''
 
+const parentNavItems = [
+  { label: 'Parent Dashboard', path: '/parent', icon: Heart, exact: true },
+  { label: 'Child Performance', path: '/learner/progress', icon: TrendingUp, exact: true },
+  { label: 'Recommendations', path: '/learner/recommendations', icon: Sparkles, exact: false },
+]
+
 const learnerNavItems = [
   { label: 'Dashboard', path: '/learner', icon: LayoutDashboard, exact: true },
   { label: 'Lessons', path: '/learner/lessons', icon: BookOpen, exact: false },
+  { label: 'Analytics', path: '/learner/progress', icon: TrendingUp, exact: true },
   { label: 'Badges', path: '/learner/badges', icon: Award, exact: true },
   { label: 'Recommendations', path: '/learner/recommendations', icon: Sparkles, exact: false },
 ]
@@ -34,15 +46,31 @@ export const Shell = ({ children }: ShellProps) => {
   const location = useLocation()
   const navigate = useNavigate()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isSearchOpen, setIsSearchOpen] = useState(false)
+
+  // Global search keyboard shortcut (Cmd+K / Ctrl+K)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault()
+        setIsSearchOpen((prev) => !prev)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   const isAdmin = user?.role === 'admin'
-  const questNav = !isAdmin && usesQuestNavigation(user?.grade)
+  const isParent = user?.role === 'parent'
+  const questNav = !isAdmin && !isParent && usesQuestNavigation(user?.grade)
   const visibleLearnerNav = questNav
     ? learnerNavItems.filter(
         (item) =>
           item.path === '/learner' || item.path === '/learner/lessons' || item.path === '/learner/badges'
       )
     : learnerNavItems
+
+  const currentNavItems = isParent ? parentNavItems : visibleLearnerNav
 
   const handleLogout = () => {
     logout()
@@ -52,11 +80,11 @@ export const Shell = ({ children }: ShellProps) => {
   const closeMobile = () => setIsMobileMenuOpen(false)
 
   return (
-    <div className="min-h-screen bg-[#F0F7FF] text-text-primary">
+    <div className="min-h-screen bg-[#F0F7FF] text-text-primary flex flex-col">
       <header className="w-full sticky top-0 z-20 bg-white border-b-2 border-ev-line print:hidden">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
           <Link
-            to={isAdmin ? '/admin' : '/learner'}
+            to={isAdmin ? '/admin' : isParent ? '/parent' : '/learner'}
             className="flex items-center gap-2 sm:gap-3 shrink-0"
           >
             <motion.div
@@ -69,7 +97,7 @@ export const Shell = ({ children }: ShellProps) => {
             <div className="hidden xs:block sm:block">
               <p className="text-sm font-bold tracking-tight text-[#0F172A]">EduVibe</p>
               <p className="hidden sm:block text-[11px] text-text-secondary">
-                {isAdmin ? 'Admin' : 'Learner'}
+                {isAdmin ? 'Admin' : isParent ? 'Parent' : 'Learner'}
               </p>
             </div>
           </Link>
@@ -97,7 +125,7 @@ export const Shell = ({ children }: ShellProps) => {
                     </Link>
                   )
                 })
-              : visibleLearnerNav.map((item) => {
+              : currentNavItems.map((item) => {
                   const active = item.exact
                     ? location.pathname === item.path
                     : location.pathname === item.path ||
@@ -123,7 +151,7 @@ export const Shell = ({ children }: ShellProps) => {
 
           {/* Tablet: scrollable chip nav */}
           <nav className="hidden md:flex lg:hidden items-center gap-1 flex-1 overflow-x-auto no-scrollbar mx-1">
-            {(isAdmin ? adminNavItems : visibleLearnerNav).map((item) => {
+            {(isAdmin ? adminNavItems : currentNavItems).map((item) => {
               const active = isAdmin
                 ? isAdminNavActive(location.pathname, item as (typeof adminNavItems)[0])
                 : (item as (typeof learnerNavItems)[0]).exact
@@ -145,17 +173,24 @@ export const Shell = ({ children }: ShellProps) => {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* The bell has no notification feed behind it yet, and a truncated
-                full name plus a role label means nothing to a young learner. */}
-            {isAdmin && (
-              <button
-                type="button"
-                className="hidden sm:inline-flex p-2 rounded-2xl hover:bg-ev-line/50 transition-all relative"
-                aria-label="Notifications"
-              >
-                <Bell className="w-5 h-5 text-text-secondary" />
-              </button>
-            )}
+            {/* Global Search trigger */}
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-600 text-xs font-semibold transition-all cursor-pointer active:scale-95"
+              title="Search (Ctrl+K)"
+            >
+              <Search className="w-4 h-4 text-slate-500" />
+              <span className="hidden sm:inline text-slate-500">Search</span>
+              <kbd className="hidden md:inline px-1.5 py-0.5 text-[10px] font-mono rounded bg-white border border-slate-200 text-slate-400">
+                ⌘K
+              </kbd>
+            </button>
+
+            {/* Gamification Badge (Learner view) */}
+            {!isAdmin && <GamificationBadge />}
+
+            <NotificationBell isAdmin={isAdmin} />
 
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
               {isAdmin ? (
@@ -260,7 +295,7 @@ export const Shell = ({ children }: ShellProps) => {
                       </Link>
                     )
                   })
-                : visibleLearnerNav.map((item) => {
+                : currentNavItems.map((item) => {
                     const active = item.exact
                       ? location.pathname === item.path
                       : location.pathname.startsWith(item.path)
@@ -299,6 +334,35 @@ export const Shell = ({ children }: ShellProps) => {
       )}
 
       <main className="flex-1">{children}</main>
+
+      <footer className="w-full bg-white/80 backdrop-blur-md border-t border-slate-200 py-4 px-4 sm:px-6 print:hidden mt-auto">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-slate-800" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+              EduVibe Kenya
+            </span>
+            <span className="text-slate-300">•</span>
+            <span className="hidden sm:inline">CBC Interactive Learning Platform</span>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-semibold text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>KICD Curriculum Compliant</span>
+          </div>
+
+          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+            <span>© {new Date().getFullYear()} EduVibe</span>
+            <span>•</span>
+            <Link
+              to={isAdmin ? '/admin/curriculum' : isParent ? '/parent' : '/learner/lessons'}
+              className="hover:text-indigo-600 transition-colors"
+            >
+              {isAdmin ? 'Curriculum Designs' : isParent ? 'Parent Portal' : 'Browse Lessons'}
+            </Link>
+          </div>
+        </div>
+      </footer>
+      <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   )
 }

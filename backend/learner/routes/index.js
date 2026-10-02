@@ -26,14 +26,17 @@ import {
 import { getProgressReport } from '../controllers/progressReportController.js';
 import { getLessonChoices, getNextTask } from '../controllers/nextTaskController.js';
 import { getLearnerPath } from '../controllers/pathController.js';
-import { registerLearner, loginLearner } from '../controllers/authController.js';
+import { registerLearner, loginLearner, refreshToken } from '../controllers/authController.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
+import { authLimiter } from '../../middleware/rateLimiter.js';
+import { validateRegister, validateLogin, sanitizeBody } from '../../middleware/validate.js';
 
 const router = express.Router();
 
 // Public auth + health
-router.post('/register', registerLearner);
-router.post('/login', loginLearner);
+router.post('/register', authLimiter, sanitizeBody, validateRegister, registerLearner);
+router.post('/login', authLimiter, sanitizeBody, validateLogin, loginLearner);
+router.post('/refresh', authLimiter, sanitizeBody, refreshToken);
 router.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Learner routes are ready' });
 });
@@ -66,11 +69,13 @@ router.get('/strand/:id', getLearnerStrand);
 router.get('/substrand/:id', getLearnerSubstrandById);
 router.get('/lesson/:id', getLearnerLesson);
 
-// Lesson actions / related (specific paths before :substrandId list)
+// Lesson actions / related
 router.post('/lessons/:lessonId/complete', completeLesson);
 router.patch('/lessons/:lessonId/progress', updateLessonProgress);
 router.get('/lessons/:lessonId/similar', getSimilarLessonsFromLowerGrades);
 router.get('/lessons/:lessonId/next', getNextLessonsInSubstrand);
-router.get('/lessons/:substrandId', getLearnerLessons);
+
+// Lessons list by substrand — distinct prefix avoids collision with /lessons/:lessonId/* routes
+router.get('/lessons/by-substrand/:substrandId', getLearnerLessons);
 
 export default router;

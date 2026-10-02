@@ -10,6 +10,8 @@ import { Save, X } from 'lucide-react'
 import { api } from '@/lib/api'
 import { AiProgressOverlay } from '@/components/ui/AiProgressOverlay'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { toast } from '@/store/useToastStore'
+import { CardSkeleton } from '@/components/ui/Skeleton'
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -67,9 +69,11 @@ export const AdminSubjects = () => {
     setIsDeleting(true)
     try {
       await deleteSubject(deleteModal.subject.id)
+      toast.success(`"${deleteModal.subject.name}" was deleted successfully.`, 'Subject Deleted')
       setDeleteModal({ isOpen: false, subject: null })
     } catch (error) {
       console.error('Failed to delete subject:', error)
+      toast.error(error instanceof Error ? error.message : 'Could not delete subject.', 'Delete Failed')
     } finally {
       setIsDeleting(false)
     }
@@ -96,7 +100,10 @@ export const AdminSubjects = () => {
           delete finalSubjectData.pdfFile // Remove the file object
         } catch (uploadError) {
           console.error('Failed to upload PDF:', uploadError)
-          alert('Failed to upload PDF: ' + (uploadError instanceof Error ? uploadError.message : 'Unknown error'))
+          toast.error(
+            'Failed to upload PDF: ' + (uploadError instanceof Error ? uploadError.message : 'Unknown error'),
+            'Upload Error'
+          )
           setIsSaving(false)
           return
         }
@@ -104,15 +111,20 @@ export const AdminSubjects = () => {
 
       if (formModal.subject) {
         await updateSubject(formModal.subject.id, finalSubjectData)
+        toast.success(`"${finalSubjectData.name || 'Subject'}" updated successfully.`, 'Changes Saved')
       } else {
         await addSubject(finalSubjectData)
+        toast.success(`"${finalSubjectData.name || 'Subject'}" added to curriculum.`, 'Subject Created')
       }
       setFormModal({ isOpen: false, subject: null })
       // Refresh subjects list
       fetchSubjects()
     } catch (error) {
       console.error('Failed to save subject:', error)
-      alert('Failed to save subject: ' + (error instanceof Error ? error.message : 'Unknown error'))
+      toast.error(
+        'Failed to save subject: ' + (error instanceof Error ? error.message : 'Unknown error'),
+        'Save Failed'
+      )
     } finally {
       setIsSaving(false)
     }
@@ -122,12 +134,18 @@ export const AdminSubjects = () => {
     setParsingSubjectId(subject.id)
     try {
       const result = await api.admin.parseSubjectPDF(subject.id)
-      alert(`PDF parsed successfully!\nFound ${result.strandsCount} strands and ${result.subStrandsCount} sub-strands.`)
+      toast.success(
+        `Found ${result.strandsCount} strands and ${result.subStrandsCount} sub-strands in curriculum PDF.`,
+        'Curriculum Extracted'
+      )
       // Refresh subjects to show updated data
       fetchSubjects()
     } catch (error) {
       console.error('Failed to parse PDF:', error)
-      alert('Failed to parse PDF: ' + (error instanceof Error ? error.message : 'Unknown error'))
+      toast.error(
+        'Failed to parse PDF: ' + (error instanceof Error ? error.message : 'Unknown error'),
+        'Extraction Failed'
+      )
     } finally {
       setParsingSubjectId(null)
     }
@@ -229,10 +247,8 @@ export const AdminSubjects = () => {
 
               {/* Loading State */}
               {subjectsLoading && filteredSubjects.length === 0 && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[24px] border-2 border-slate-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    Loading subjects...
-                  </p>
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                  <CardSkeleton count={8} />
                 </div>
               )}
 
@@ -348,7 +364,11 @@ export const AdminSubjects = () => {
 interface SubjectFormModalProps {
   isOpen: boolean
   onClose: () => void
-  onSave: (data: Omit<Subject, 'id' | 'createdAt' | 'updatedAt'>) => void
+  onSave: (data: Omit<Subject, 'id' | 'createdAt' | 'updatedAt' | 'curriculumDesignId'> & {
+    curriculumDesignId?: string
+    pdfFile?: File
+    pdfFileName?: string
+  }) => void
   subject?: Subject | null
   isLoading?: boolean
 }

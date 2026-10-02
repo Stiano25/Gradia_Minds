@@ -22,6 +22,8 @@ export const Signup = () => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const [isParentRole, setIsParentRole] = useState(false)
+
   const testimonials = useMemo<MovingCard[]>(
     () => [
       {
@@ -52,7 +54,7 @@ export const Signup = () => {
     if (!password) return setError('Please create a password.')
     if (password.length < 6) return setError('Password should be at least 6 characters.')
     if (password !== confirmPassword) return setError('Passwords do not match.')
-    if (!grade) return setError('Please select your grade.')
+    if (!isParentRole && !grade) return setError('Please select your grade.')
 
     setLoading(true)
 
@@ -61,7 +63,8 @@ export const Signup = () => {
         name: name.trim(),
         email: email.trim(),
         password: password,
-        grade: grade,
+        grade: grade || '4',
+        role: isParentRole ? 'parent' : 'learner',
       })
 
       if (!response?.user || !response?.token) {
@@ -79,7 +82,8 @@ export const Signup = () => {
         response.token
       )
 
-      navigate('/learner')
+      const targetPath = response.user.role === 'admin' ? '/admin' : response.user.role === 'parent' ? '/parent' : '/learner'
+      navigate(targetPath)
     } catch (err: any) {
       console.error('Registration error:', err)
       // Show more detailed error message
@@ -201,17 +205,34 @@ export const Signup = () => {
                   />
                 </div>
 
+                {/* Role Switcher */}
+                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xl">👨‍👩‍👧</span>
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">Register as a Parent / Guardian</p>
+                      <p className="text-[11px] text-slate-500">Access children's progress reports and teacher tips</p>
+                    </div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={isParentRole}
+                    onChange={(e) => setIsParentRole(e.target.checked)}
+                    className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                  />
+                </div>
+
                 <div>
                   <label className="block text-xs font-semibold text-text-primary mb-2">
-                    Grade *
+                    {isParentRole ? "Child's Primary Grade (Optional)" : 'Grade *'}
                   </label>
                   <select
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                     className="w-full px-4 py-3 rounded-2xl bg-white border-2 border-primary-100 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all outline-none text-sm"
-                    required
+                    required={!isParentRole}
                   >
-                    <option value="">Select your grade</option>
+                    <option value="">{isParentRole ? "Select your child's grade (optional)" : 'Select your grade'}</option>
                     <option value="K">Kindergarten</option>
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
                       <option key={g} value={String(g)}>

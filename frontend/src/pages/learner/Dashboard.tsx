@@ -66,7 +66,7 @@ export const LearnerDashboard = () => {
       setLoadingReport(true)
       setReportError(null)
       try {
-        const data = (await api.learner.getProgressReport()) as ProgressReport
+        const data = (await api.learner.getProgressReport()) as unknown as ProgressReport
         if (!cancelled) setReport(data)
       } catch (err) {
         if (!cancelled) {

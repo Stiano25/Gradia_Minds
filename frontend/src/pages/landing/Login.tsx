@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { motion } from 'framer-motion'
-import { GraduationCap, ArrowLeft } from 'lucide-react'
+import { GraduationCap, ArrowLeft, Eye, EyeOff } from 'lucide-react'
 
 export const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const { login, isAuthenticated, user, initializeAuth } = useAuthStore()
@@ -20,7 +21,8 @@ export const Login = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && user) {
-      navigate(user.role === 'admin' ? '/admin' : '/learner', { replace: true })
+      const targetPath = user.role === 'admin' ? '/admin' : user.role === 'parent' ? '/parent' : '/learner'
+      navigate(targetPath, { replace: true })
     }
   }, [isAuthenticated, user, navigate])
 
@@ -42,7 +44,8 @@ export const Login = () => {
         const currentUser = useAuthStore.getState().user
         if (currentUser) {
           // Use replace to prevent back button issues
-          navigate(currentUser.role === 'admin' ? '/admin' : '/learner', { replace: true })
+          const targetPath = currentUser.role === 'admin' ? '/admin' : currentUser.role === 'parent' ? '/parent' : '/learner'
+          navigate(targetPath, { replace: true })
         } else {
           setError('Login successful but user data not found. Please try again.')
           setLoading(false)
@@ -126,15 +129,26 @@ export const Login = () => {
                 <label htmlFor="password" className="block text-sm font-semibold text-text-primary mb-2">
                   Password
                 </label>
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-gray-200 focus:border-indigo-500 focus:outline-none transition-colors text-base bg-white"
-                  required
-                />
+                <div className="relative">
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    className="w-full px-6 py-4 pr-12 rounded-2xl border-2 border-gray-200 focus:border-indigo-500 focus:outline-none transition-colors text-base bg-white"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1.5 rounded-lg transition-colors cursor-pointer"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
 
               {/* Error Message */}
@@ -156,8 +170,37 @@ export const Login = () => {
               </motion.button>
             </form>
 
+            {/* Quick Demo Credentials */}
+            <div className="mt-6 pt-5 border-t border-slate-100">
+              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 text-center">
+                Quick Demo Accounts (1-Click Fill)
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('admin@eduvibe.com')
+                    setPassword('Admin@123456')
+                  }}
+                  className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 text-xs font-bold text-indigo-700 transition-all cursor-pointer active:scale-95 text-center"
+                >
+                  <span>👑</span> Admin Account
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('parent@eduvibe.com')
+                    setPassword('Parent@123456')
+                  }}
+                  className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-pink-50 hover:bg-pink-100/80 border border-pink-200 text-xs font-bold text-pink-700 transition-all cursor-pointer active:scale-95 text-center"
+                >
+                  <span>👨‍👩‍👧</span> Parent Account
+                </button>
+              </div>
+            </div>
+
             {/* Sign up link */}
-            <div className="mt-6 text-center">
+            <div className="mt-5 text-center">
               <p className="text-sm text-text-secondary">
                 Don't have an account?{' '}
                 <Link to="/signup" className="text-indigo-600 hover:text-indigo-700 font-semibold">

@@ -7,6 +7,8 @@ import { Shell } from '@/components/layout/Shell'
 import { Login } from '@/pages/landing/Login'
 import { Landing } from '@/pages/landing/Landing'
 import { Signup } from '@/pages/landing/Signup'
+import { NotFound } from '@/pages/NotFound'
+import { ToastContainer } from '@/components/ui/ToastContainer'
 
 // Heavy admin/learner pages load only when navigated to
 const AdminDashboard = lazy(() =>
@@ -66,6 +68,12 @@ const LearnerRecommendations = lazy(() =>
 const LearnerBadges = lazy(() =>
   import('@/pages/learner/Badges').then((m) => ({ default: m.LearnerBadges }))
 )
+const LearnerProgress = lazy(() =>
+  import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
+)
+const ParentDashboard = lazy(() =>
+  import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
+)
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
@@ -76,22 +84,28 @@ const PageFallback = () => (
 const ProtectedRoute = ({
   children,
   requiredRole,
+  allowedRoles,
 }: {
   children: ReactNode
-  requiredRole?: 'admin' | 'learner'
+  requiredRole?: 'admin' | 'learner' | 'parent'
+  allowedRoles?: ('admin' | 'learner' | 'parent')[]
 }) => {
-  const { isAuthenticated, user, initializeAuth } = useAuthStore()
-
-  useEffect(() => {
-    initializeAuth()
-  }, [initializeAuth])
+  const { isAuthenticated, user } = useAuthStore()
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />
   }
 
-  if (requiredRole && user?.role !== requiredRole) {
-    return <Navigate to={user?.role === 'admin' ? '/admin' : '/learner'} replace />
+  const effectiveAllowed = allowedRoles || (requiredRole ? [requiredRole] : undefined)
+
+  if (effectiveAllowed && (!user?.role || !effectiveAllowed.includes(user.role))) {
+    const fallback =
+      user?.role === 'admin'
+        ? '/admin'
+        : user?.role === 'parent'
+        ? '/parent'
+        : '/learner'
+    return <Navigate to={fallback} replace />
   }
 
   return (
@@ -110,6 +124,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ToastContainer />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
@@ -255,7 +270,7 @@ function App() {
         <Route
           path="/learner/recommendations"
           element={
-            <ProtectedRoute requiredRole="learner">
+            <ProtectedRoute allowedRoles={['learner', 'parent']}>
               <LearnerRecommendations />
             </ProtectedRoute>
           }
@@ -263,11 +278,28 @@ function App() {
         <Route
           path="/learner/badges"
           element={
-            <ProtectedRoute requiredRole="learner">
+            <ProtectedRoute allowedRoles={['learner', 'parent']}>
               <LearnerBadges />
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/learner/progress"
+          element={
+            <ProtectedRoute allowedRoles={['learner', 'parent']}>
+              <LearnerProgress />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

@@ -1,7 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { Button } from '@/components/ui/Button'
+import { useNavigate } from 'react-router-dom'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { GraduationCap, Users, LineChart, ShieldCheck, Sparkles, TrendingUp, CheckCircle2, AlertCircle, Lightbulb, BarChart3, Star, Trophy, BookOpen, Target, Zap, Heart, Rocket } from 'lucide-react'
+import { GraduationCap, Sparkles, Lightbulb, Star, Trophy, Heart, Rocket } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 // Squiggly Divider Component
@@ -109,7 +108,8 @@ export const Landing = () => {
                 <motion.button
                   whileHover={{ y: 2 }}
                   whileTap={{ y: 4 }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-3xl border-2 border-purple-200 bg-white px-5 py-3 text-xs sm:text-sm font-medium text-text-primary hover:bg-purple-50 transition-all border-b-4 border-purple-300"
+                  onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-3xl border-2 border-purple-200 bg-white px-5 py-3 text-xs sm:text-sm font-medium text-text-primary hover:bg-purple-50 transition-all border-b-4 border-purple-300 cursor-pointer"
                 >
                   See how it works
                 </motion.button>
@@ -408,10 +408,12 @@ export const Landing = () => {
       <footer className="border-t border-slate-200 bg-white/80">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-text-tertiary">
           <p>© {new Date().getFullYear()} EduVibe. Built for Kenyan educators and families.</p>
-          <div className="flex gap-3">
-            <span>Teachers demo: admin@eduvibe.com / password</span>
-            <span className="hidden sm:inline">Parents demo: john@eduvibe.com / password</span>
-          </div>
+          {import.meta.env.VITE_DEMO_MODE === 'true' && (
+            <div className="flex gap-3">
+              <span>Teachers demo: admin@eduvibe.com / password</span>
+              <span className="hidden sm:inline">Parents demo: john@eduvibe.com / password</span>
+            </div>
+          )}
         </div>
       </footer>
     </div>
