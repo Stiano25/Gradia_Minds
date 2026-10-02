@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Modal } from './Modal'
 import { Quiz, QuizQuestion, Grade, Difficulty } from '@/types'
 import { Save, X, Plus, Trash2, HelpCircle } from 'lucide-react'
+import { toast } from '@/store/useToastStore'
 
 interface QuizFormModalProps {
   isOpen: boolean
@@ -143,7 +144,7 @@ export const QuizFormModal = ({
     )
 
     if (invalidQuestions.length > 0) {
-      alert('Please fill in all required fields for each question.')
+      toast.warning('Please fill in all required fields for each question.', 'Incomplete Questions')
       return
     }
 

@@ -7,6 +7,8 @@ import { Shell } from '@/components/layout/Shell'
 import { Login } from '@/pages/landing/Login'
 import { Landing } from '@/pages/landing/Landing'
 import { Signup } from '@/pages/landing/Signup'
+import { NotFound } from '@/pages/NotFound'
+import { ToastContainer } from '@/components/ui/ToastContainer'
 
 // Heavy admin/learner pages load only when navigated to
 const AdminDashboard = lazy(() =>
@@ -106,6 +108,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ToastContainer />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
@@ -264,6 +267,7 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

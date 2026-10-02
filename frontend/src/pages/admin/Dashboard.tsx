@@ -12,11 +12,11 @@ import {
   ArrowRight,
   BarChart3,
   ClipboardList,
-  Loader2,
 } from 'lucide-react'
 import { adminWorkflowSteps } from '@/config/adminNav'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { api } from '@/lib/api'
+import { StatCardSkeleton } from '@/components/ui/Skeleton'
 
 const stepIcons = [GraduationCap, Library, BookOpen]
 
@@ -229,12 +229,7 @@ export const AdminDashboard = () => {
                 </div>
 
                 {loading && (
-                  <div className="bg-white/80 rounded-[20px] border-2 border-slate-200 p-8 flex items-center justify-center gap-2 text-slate-600">
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span className="text-sm font-semibold" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                      Loading live counts…
-                    </span>
-                  </div>
+                  <StatCardSkeleton count={4} />
                 )}
 
                 {error && !analytics && (

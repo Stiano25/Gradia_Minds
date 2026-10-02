@@ -14,6 +14,8 @@ import { LessonReviewModal } from '@/components/admin/LessonReviewModal'
 import { api } from '@/lib/api'
 import { AiProgressOverlay } from '@/components/ui/AiProgressOverlay'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { toast } from '@/store/useToastStore'
+import { TableRowSkeleton } from '@/components/ui/Skeleton'
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -149,13 +151,15 @@ export const AdminLessons = () => {
       await refreshSubStrandLessons()
       setGenerateModal({ isOpen: false })
       setNumberOfLessons(2)
-      alert(
-        `Successfully generated ${generatedLessons.length} lesson(s)! Review and approve them below.`
+      toast.success(
+        `Successfully generated ${generatedLessons.length} lesson(s)! Review and approve them below.`,
+        'AI Generation Complete'
       )
     } catch (error) {
-      alert(
+      toast.error(
         'Failed to generate lessons: ' +
-          (error instanceof Error ? error.message : 'Unknown error')
+          (error instanceof Error ? error.message : 'Unknown error'),
+        'Generation Failed'
       )
     } finally {
       setIsGeneratingLessons(false)
@@ -173,6 +177,9 @@ export const AdminLessons = () => {
     setIsDeleting(true)
     try {
       await deleteLesson(deleteModal.lesson.id)
+      toast.success(`Lesson "${deleteModal.lesson.title}" deleted.`, 'Lesson Removed')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Failed to delete lesson.', 'Delete Failed')
     } finally {
       setIsDeleting(false)
       setDeleteModal({ isOpen: false, lesson: null })
@@ -186,18 +193,26 @@ export const AdminLessons = () => {
   const handleApprove = async (lesson: Lesson) => {
     try {
       await approveLesson(lesson.id)
+      toast.success(`Lesson "${lesson.title}" approved and published!`, 'Lesson Approved')
       await refreshSubStrandLessons()
     } catch (error) {
-      alert('Failed to approve lesson: ' + (error instanceof Error ? error.message : 'Unknown error'))
+      toast.error(
+        'Failed to approve lesson: ' + (error instanceof Error ? error.message : 'Unknown error'),
+        'Approval Failed'
+      )
     }
   }
 
   const handleReject = async (lesson: Lesson) => {
     try {
       await rejectLesson(lesson.id)
+      toast.info(`Lesson "${lesson.title}" marked for revision.`, 'Lesson Rejected')
       await refreshSubStrandLessons()
     } catch (error) {
-      alert('Failed to reject lesson: ' + (error instanceof Error ? error.message : 'Unknown error'))
+      toast.error(
+        'Failed to reject lesson: ' + (error instanceof Error ? error.message : 'Unknown error'),
+        'Action Failed'
+      )
     }
   }
 
@@ -210,8 +225,13 @@ export const AdminLessons = () => {
         strandId: editModal.lesson.strandId,
         grade: editModal.lesson.grade,
       }
-      await updateLesson(editModal.lesson.id, updatedData)
-      await refreshSubStrandLessons()
+      try {
+        await updateLesson(editModal.lesson.id, updatedData)
+        toast.success(`Lesson "${updatedData.title || 'Lesson'}" updated successfully.`, 'Changes Saved')
+        await refreshSubStrandLessons()
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : 'Failed to save lesson.', 'Save Failed')
+      }
     }
     setEditModal({ isOpen: false, lesson: null })
   }
@@ -473,11 +493,8 @@ export const AdminLessons = () => {
                     </button>
                   </div>
                   {lessonsLoading ? (
-                    <div className="text-center py-8">
-                      <Loader2 className="w-6 h-6 animate-spin mx-auto text-indigo-600 mb-2" />
-                      <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                        Loading lessons...
-                      </p>
+                    <div className="py-4">
+                      <TableRowSkeleton rows={3} />
                     </div>
                   ) : subStrandLessons.length > 0 ? (
                     <div className="space-y-3">

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Subject, Grade } from '@/types'
 import { api } from '@/lib/api'
 import { Upload, Trash2, Loader2, Library } from 'lucide-react'
+import { toast } from '@/store/useToastStore'
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -51,7 +52,7 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
 
   const handleUpload = async () => {
     if (!file) {
-      alert('Choose a PDF exam or past paper first')
+      toast.warning('Choose a PDF exam or past paper first', 'File Required')
       return
     }
     setUploading(true)
@@ -67,11 +68,14 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
       setFile(null)
       setTitle('')
       await loadDocs()
-      alert('Document ingested. New lesson generation will use it for quiz style grounding.')
+      toast.success(
+        'Document ingested. New lesson generation will use it for quiz style grounding.',
+        'Knowledge Ingested'
+      )
     } catch (err) {
       console.error(err)
       await loadDocs()
-      alert('Upload failed: ' + (err instanceof Error ? err.message : 'Unknown error'))
+      toast.error('Upload failed: ' + (err instanceof Error ? err.message : 'Unknown error'), 'Upload Failed')
     } finally {
       setUploading(false)
     }
@@ -82,8 +86,9 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
     try {
       await api.admin.deleteKnowledge(id)
       setDocs((prev) => prev.filter((d) => d.id !== id))
+      toast.success('Document removed from knowledge bank.', 'Document Removed')
     } catch (err) {
-      alert('Delete failed: ' + (err instanceof Error ? err.message : 'Unknown error'))
+      toast.error('Delete failed: ' + (err instanceof Error ? err.message : 'Unknown error'), 'Delete Failed')
     }
   }
 

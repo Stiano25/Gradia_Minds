@@ -108,7 +108,8 @@ export const Landing = () => {
                 <motion.button
                   whileHover={{ y: 2 }}
                   whileTap={{ y: 4 }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-3xl border-2 border-purple-200 bg-white px-5 py-3 text-xs sm:text-sm font-medium text-text-primary hover:bg-purple-50 transition-all border-b-4 border-purple-300"
+                  onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="w-full sm:w-auto inline-flex items-center justify-center rounded-3xl border-2 border-purple-200 bg-white px-5 py-3 text-xs sm:text-sm font-medium text-text-primary hover:bg-purple-50 transition-all border-b-4 border-purple-300 cursor-pointer"
                 >
                   See how it works
                 </motion.button>

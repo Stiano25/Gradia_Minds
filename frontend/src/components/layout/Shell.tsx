@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import {
   GraduationCap,
-  Bell,
   Menu,
   X,
   LogOut,
@@ -15,6 +14,7 @@ import {
 import { motion } from 'framer-motion'
 import { adminNavItems, isAdminNavActive } from '@/config/adminNav'
 import { usesQuestNavigation } from '@/lib/complexityBands'
+import { NotificationBell } from './NotificationBell'
 
 interface ShellProps {
   children: ReactNode
@@ -52,7 +52,7 @@ export const Shell = ({ children }: ShellProps) => {
   const closeMobile = () => setIsMobileMenuOpen(false)
 
   return (
-    <div className="min-h-screen bg-[#F0F7FF] text-text-primary">
+    <div className="min-h-screen bg-[#F0F7FF] text-text-primary flex flex-col">
       <header className="w-full sticky top-0 z-20 bg-white border-b-2 border-ev-line print:hidden">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
           <Link
@@ -145,17 +145,7 @@ export const Shell = ({ children }: ShellProps) => {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* The bell has no notification feed behind it yet, and a truncated
-                full name plus a role label means nothing to a young learner. */}
-            {isAdmin && (
-              <button
-                type="button"
-                className="hidden sm:inline-flex p-2 rounded-2xl hover:bg-ev-line/50 transition-all relative"
-                aria-label="Notifications"
-              >
-                <Bell className="w-5 h-5 text-text-secondary" />
-              </button>
-            )}
+            <NotificationBell isAdmin={isAdmin} />
 
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
               {isAdmin ? (
@@ -299,6 +289,34 @@ export const Shell = ({ children }: ShellProps) => {
       )}
 
       <main className="flex-1">{children}</main>
+
+      <footer className="w-full bg-white/80 backdrop-blur-md border-t border-slate-200 py-4 px-4 sm:px-6 print:hidden mt-auto">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-slate-800" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+              EduVibe Kenya
+            </span>
+            <span className="text-slate-300">•</span>
+            <span className="hidden sm:inline">CBC Interactive Learning Platform</span>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-semibold text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>KICD Curriculum Compliant</span>
+          </div>
+
+          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+            <span>© {new Date().getFullYear()} EduVibe</span>
+            <span>•</span>
+            <Link
+              to={isAdmin ? '/admin/curriculum' : '/learner/lessons'}
+              className="hover:text-indigo-600 transition-colors"
+            >
+              {isAdmin ? 'Curriculum Designs' : 'Browse Lessons'}
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
