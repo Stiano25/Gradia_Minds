@@ -12,6 +12,7 @@ import {
   Award,
   TrendingUp,
   Search,
+  Heart,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { adminNavItems, isAdminNavActive } from '@/config/adminNav'
@@ -25,6 +26,12 @@ interface ShellProps {
 }
 
 const firstName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] || ''
+
+const parentNavItems = [
+  { label: 'Parent Dashboard', path: '/parent', icon: Heart, exact: true },
+  { label: 'Child Performance', path: '/learner/progress', icon: TrendingUp, exact: true },
+  { label: 'Recommendations', path: '/learner/recommendations', icon: Sparkles, exact: false },
+]
 
 const learnerNavItems = [
   { label: 'Dashboard', path: '/learner', icon: LayoutDashboard, exact: true },
@@ -54,13 +61,16 @@ export const Shell = ({ children }: ShellProps) => {
   }, [])
 
   const isAdmin = user?.role === 'admin'
-  const questNav = !isAdmin && usesQuestNavigation(user?.grade)
+  const isParent = user?.role === 'parent'
+  const questNav = !isAdmin && !isParent && usesQuestNavigation(user?.grade)
   const visibleLearnerNav = questNav
     ? learnerNavItems.filter(
         (item) =>
           item.path === '/learner' || item.path === '/learner/lessons' || item.path === '/learner/badges'
       )
     : learnerNavItems
+
+  const currentNavItems = isParent ? parentNavItems : visibleLearnerNav
 
   const handleLogout = () => {
     logout()
@@ -74,7 +84,7 @@ export const Shell = ({ children }: ShellProps) => {
       <header className="w-full sticky top-0 z-20 bg-white border-b-2 border-ev-line print:hidden">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
           <Link
-            to={isAdmin ? '/admin' : '/learner'}
+            to={isAdmin ? '/admin' : isParent ? '/parent' : '/learner'}
             className="flex items-center gap-2 sm:gap-3 shrink-0"
           >
             <motion.div
@@ -87,7 +97,7 @@ export const Shell = ({ children }: ShellProps) => {
             <div className="hidden xs:block sm:block">
               <p className="text-sm font-bold tracking-tight text-[#0F172A]">EduVibe</p>
               <p className="hidden sm:block text-[11px] text-text-secondary">
-                {isAdmin ? 'Admin' : 'Learner'}
+                {isAdmin ? 'Admin' : isParent ? 'Parent' : 'Learner'}
               </p>
             </div>
           </Link>
@@ -115,7 +125,7 @@ export const Shell = ({ children }: ShellProps) => {
                     </Link>
                   )
                 })
-              : visibleLearnerNav.map((item) => {
+              : currentNavItems.map((item) => {
                   const active = item.exact
                     ? location.pathname === item.path
                     : location.pathname === item.path ||
@@ -141,7 +151,7 @@ export const Shell = ({ children }: ShellProps) => {
 
           {/* Tablet: scrollable chip nav */}
           <nav className="hidden md:flex lg:hidden items-center gap-1 flex-1 overflow-x-auto no-scrollbar mx-1">
-            {(isAdmin ? adminNavItems : visibleLearnerNav).map((item) => {
+            {(isAdmin ? adminNavItems : currentNavItems).map((item) => {
               const active = isAdmin
                 ? isAdminNavActive(location.pathname, item as (typeof adminNavItems)[0])
                 : (item as (typeof learnerNavItems)[0]).exact
@@ -285,7 +295,7 @@ export const Shell = ({ children }: ShellProps) => {
                       </Link>
                     )
                   })
-                : visibleLearnerNav.map((item) => {
+                : currentNavItems.map((item) => {
                     const active = item.exact
                       ? location.pathname === item.path
                       : location.pathname.startsWith(item.path)
@@ -344,10 +354,10 @@ export const Shell = ({ children }: ShellProps) => {
             <span>© {new Date().getFullYear()} EduVibe</span>
             <span>•</span>
             <Link
-              to={isAdmin ? '/admin/curriculum' : '/learner/lessons'}
+              to={isAdmin ? '/admin/curriculum' : isParent ? '/parent' : '/learner/lessons'}
               className="hover:text-indigo-600 transition-colors"
             >
-              {isAdmin ? 'Curriculum Designs' : 'Browse Lessons'}
+              {isAdmin ? 'Curriculum Designs' : isParent ? 'Parent Portal' : 'Browse Lessons'}
             </Link>
           </div>
         </div>

@@ -79,7 +79,8 @@ export const Signup = () => {
         response.token
       )
 
-      navigate('/learner')
+      const targetPath = response.user.role === 'admin' ? '/admin' : response.user.role === 'parent' ? '/parent' : '/learner'
+      navigate(targetPath)
     } catch (err: any) {
       console.error('Registration error:', err)
       // Show more detailed error message

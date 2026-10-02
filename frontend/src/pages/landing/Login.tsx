@@ -21,7 +21,8 @@ export const Login = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && user) {
-      navigate(user.role === 'admin' ? '/admin' : '/learner', { replace: true })
+      const targetPath = user.role === 'admin' ? '/admin' : user.role === 'parent' ? '/parent' : '/learner'
+      navigate(targetPath, { replace: true })
     }
   }, [isAuthenticated, user, navigate])
 
@@ -43,7 +44,8 @@ export const Login = () => {
         const currentUser = useAuthStore.getState().user
         if (currentUser) {
           // Use replace to prevent back button issues
-          navigate(currentUser.role === 'admin' ? '/admin' : '/learner', { replace: true })
+          const targetPath = currentUser.role === 'admin' ? '/admin' : currentUser.role === 'parent' ? '/parent' : '/learner'
+          navigate(targetPath, { replace: true })
         } else {
           setError('Login successful but user data not found. Please try again.')
           setLoading(false)
