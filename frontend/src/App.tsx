@@ -80,11 +80,7 @@ const ProtectedRoute = ({
   children: ReactNode
   requiredRole?: 'admin' | 'learner'
 }) => {
-  const { isAuthenticated, user, initializeAuth } = useAuthStore()
-
-  useEffect(() => {
-    initializeAuth()
-  }, [initializeAuth])
+  const { isAuthenticated, user } = useAuthStore()
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />

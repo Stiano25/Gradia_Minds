@@ -450,7 +450,7 @@ class ApiClient {
 
     // Lessons - approved lessons for a substrand with unlock status
     getLessons: (substrandId: string) =>
-      this.request(`/learner/lessons/${substrandId}`),
+      this.request(`/learner/lessons/by-substrand/${substrandId}`),
     getLesson: (id: string) => this.request(`/learner/lesson/${id}`),
     // Progress tracking
     completeLesson: (lessonId: string) => 

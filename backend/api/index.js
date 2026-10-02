@@ -1,17 +1,25 @@
+import '../config/loadEnv.js'; // shared env loader — works regardless of CWD
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import adminRoutes from '../admin/routes/index.js';
 import learnerRoutes from '../learner/routes/index.js';
 
-// Load environment variables
-dotenv.config();
-
 const app = express();
+
+// Build allowed-origin list from FRONTEND_URL (comma-separated for multiple origins)
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+  .split(',')
+  .map((u) => u.trim())
+  .filter(Boolean);
 
 // Middleware
 app.use(cors({
-  origin: process.env.FRONTEND_URL || '*',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (e.g. server-to-server, curl, mobile apps)
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    callback(new Error(`Origin ${origin} not allowed by CORS`));
+  },
   credentials: true
 }));
 app.use(express.json());

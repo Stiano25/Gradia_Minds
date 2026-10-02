@@ -66,11 +66,13 @@ router.get('/strand/:id', getLearnerStrand);
 router.get('/substrand/:id', getLearnerSubstrandById);
 router.get('/lesson/:id', getLearnerLesson);
 
-// Lesson actions / related (specific paths before :substrandId list)
+// Lesson actions / related
 router.post('/lessons/:lessonId/complete', completeLesson);
 router.patch('/lessons/:lessonId/progress', updateLessonProgress);
 router.get('/lessons/:lessonId/similar', getSimilarLessonsFromLowerGrades);
 router.get('/lessons/:lessonId/next', getNextLessonsInSubstrand);
-router.get('/lessons/:substrandId', getLearnerLessons);
+
+// Lessons list by substrand — distinct prefix avoids collision with /lessons/:lessonId/* routes
+router.get('/lessons/by-substrand/:substrandId', getLearnerLessons);
 
 export default router;
