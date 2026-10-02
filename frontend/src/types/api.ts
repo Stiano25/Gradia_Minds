@@ -8,6 +8,7 @@ import type {
 export interface AuthResponse {
   message: string
   token: string
+  refreshToken?: string
   user: User
 }
 

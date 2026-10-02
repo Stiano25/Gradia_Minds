@@ -470,6 +470,11 @@ class ApiClient {
         method: 'POST',
         body: JSON.stringify(data),
       }),
+    refreshToken: (refreshToken: string) =>
+      this.request<AuthResponse>('/learner/refresh', {
+        method: 'POST',
+        body: JSON.stringify({ refreshToken }),
+      }),
     
     // Subjects - only for learner's grade, only those with strands
     getSubjects: () => this.request<Subject[]>('/learner/subjects'),

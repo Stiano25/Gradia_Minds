@@ -26,14 +26,17 @@ import {
 import { getProgressReport } from '../controllers/progressReportController.js';
 import { getLessonChoices, getNextTask } from '../controllers/nextTaskController.js';
 import { getLearnerPath } from '../controllers/pathController.js';
-import { registerLearner, loginLearner } from '../controllers/authController.js';
+import { registerLearner, loginLearner, refreshToken } from '../controllers/authController.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
+import { authLimiter } from '../../middleware/rateLimiter.js';
+import { validateRegister, validateLogin, sanitizeBody } from '../../middleware/validate.js';
 
 const router = express.Router();
 
 // Public auth + health
-router.post('/register', registerLearner);
-router.post('/login', loginLearner);
+router.post('/register', authLimiter, sanitizeBody, validateRegister, registerLearner);
+router.post('/login', authLimiter, sanitizeBody, validateLogin, loginLearner);
+router.post('/refresh', authLimiter, sanitizeBody, refreshToken);
 router.get('/health', (req, res) => {
   res.json({ status: 'ok', message: 'Learner routes are ready' });
 });

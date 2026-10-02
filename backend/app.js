@@ -2,10 +2,26 @@ import express from 'express';
 import cors from 'cors';
 import adminRoutes from './admin/routes/index.js';
 import learnerRoutes from './learner/routes/index.js';
+import { apiLimiter } from './middleware/rateLimiter.js';
 import logger from './utils/logger.js';
 
 export function createApp() {
   const app = express();
+
+  // Trust proxy for rate-limiting when behind reverse proxy/Vercel
+  app.set('trust proxy', 1);
+
+  // Security headers
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('X-XSS-Protection', '1; mode=block');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    if (process.env.NODE_ENV === 'production') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    next();
+  });
 
   // Build allowed-origin list from FRONTEND_URL (comma-separated for multiple origins)
   const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
@@ -23,12 +39,20 @@ export function createApp() {
     },
     credentials: true
   }));
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
+
+  // General rate limiter on /api endpoints (skips /api/health)
+  app.use('/api', (req, res, next) => {
+    if (req.path === '/health') return next();
+    return apiLimiter(req, res, next);
+  });
+
+  app.use(express.json({ limit: '10mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
   // Routes
   app.use('/api/admin', adminRoutes);
   app.use('/api/learner', learnerRoutes);
+  app.use('/api/auth', learnerRoutes); // Alias for standard auth paths (/api/auth/login, etc.)
 
   // Health check
   app.get('/api/health', (req, res) => {
@@ -38,9 +62,10 @@ export function createApp() {
   // Error handling middleware
   app.use((err, req, res, next) => {
     logger.error(err.stack || err.message);
-    res.status(500).json({ 
-      error: 'Something went wrong!',
-      message: process.env.NODE_ENV === 'development' ? err.message : undefined
+    const isDev = process.env.NODE_ENV === 'development';
+    res.status(err.status || 500).json({ 
+      error: 'Internal Server Error',
+      message: isDev ? err.message : 'An unexpected error occurred. Please try again later.'
     });
   });
 

@@ -407,10 +407,12 @@ export const Landing = () => {
       <footer className="border-t border-slate-200 bg-white/80">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-text-tertiary">
           <p>© {new Date().getFullYear()} EduVibe. Built for Kenyan educators and families.</p>
-          <div className="flex gap-3">
-            <span>Teachers demo: admin@eduvibe.com / password</span>
-            <span className="hidden sm:inline">Parents demo: john@eduvibe.com / password</span>
-          </div>
+          {import.meta.env.VITE_DEMO_MODE === 'true' && (
+            <div className="flex gap-3">
+              <span>Teachers demo: admin@eduvibe.com / password</span>
+              <span className="hidden sm:inline">Parents demo: john@eduvibe.com / password</span>
+            </div>
+          )}
         </div>
       </footer>
     </div>
