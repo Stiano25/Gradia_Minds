@@ -1,6 +1,6 @@
 import { Lesson } from '@/types'
 
-export const mockLessons: Lesson[] = [
+export const mockLessons: Partial<Lesson>[] = [
   {
     id: '1',
     title: 'Introduction to Numbers',

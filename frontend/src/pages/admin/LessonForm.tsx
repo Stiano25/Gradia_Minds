@@ -55,9 +55,14 @@ export const LessonForm = () => {
       difficulty: formData.difficulty,
       grade: formData.grade,
       tags: formData.tags.split(',').map((tag: string) => tag.trim()).filter(Boolean),
-      duration: parseInt(formData.duration),
+      duration: parseInt(formData.duration) || 15,
       videoUrl: formData.videoUrl || undefined,
       content: formData.content || undefined,
+      strandId: '',
+      subStrandId: '',
+      subjectId: '',
+      isAIGenerated: false,
+      status: 'draft' as const,
     }
 
     if (isEdit && id) {

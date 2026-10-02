@@ -153,6 +153,11 @@ export const LessonFormModal = ({
       videoUrl: formData.videoUrl || undefined,
       content: formData.content || undefined,
       quiz: hasQuiz && quiz.questions.length > 0 ? quiz : undefined,
+      strandId: lesson?.strandId || '',
+      subStrandId: lesson?.subStrandId || '',
+      subjectId: lesson?.subjectId || '',
+      isAIGenerated: lesson?.isAIGenerated ?? false,
+      status: lesson?.status || 'draft',
     }
 
     onSave(lessonData)
@@ -493,7 +498,7 @@ export const LessonFormModal = ({
                             />
                             <input
                               type="text"
-                              value={option}
+                              value={typeof option === 'string' ? option : (option?.text || '')}
                               onChange={(e) => updateQuestionOption(question.id, optIndex, e.target.value)}
                               placeholder={`Option ${optIndex + 1}`}
                               className="flex-1 px-3 py-1.5 rounded-[8px] bg-white border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"

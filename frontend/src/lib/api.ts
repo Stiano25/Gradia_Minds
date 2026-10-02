@@ -1,3 +1,40 @@
+import type {
+  User,
+  CurriculumDesign,
+  Subject,
+  Strand,
+  SubStrand,
+  Unit,
+  Lesson,
+  LessonVisualBrief,
+  Note,
+  Quiz,
+  LearnerProfile,
+  AdminDashboardMetrics,
+  CreateCurriculumDesignInput,
+  UpdateCurriculumDesignInput,
+  CreateSubjectInput,
+  UpdateSubjectInput,
+  CreateStrandInput,
+  UpdateStrandInput,
+  CreateSubStrandInput,
+  UpdateSubStrandInput,
+  CreateLessonInput,
+  UpdateLessonInput,
+  CreateNoteInput,
+  UpdateNoteInput,
+  CreateQuizInput,
+  UpdateQuizInput,
+  AuthResponse,
+  QuestionBankEntry,
+  PrerequisiteEdge,
+  LessonWithUnlock,
+  NextLessonsResponse,
+  SkillMasteryItem,
+  ParsePdfResponse,
+  LearnerProgressReport,
+} from '@/types'
+
 // API Client for backend communication
 
 const API_BASE_URL =
@@ -67,48 +104,48 @@ class ApiClient {
   // Admin API methods
   admin = {
     // Dashboard
-    getDashboardMetrics: () => this.request('/admin/dashboard/metrics'),
+    getDashboardMetrics: () => this.request<AdminDashboardMetrics>('/admin/dashboard/metrics'),
 
     // Curriculum
-    getCurriculumDesigns: () => this.request('/admin/curriculum'),
-    getCurriculumDesign: (id: string) => this.request(`/admin/curriculum/${id}`),
+    getCurriculumDesigns: () => this.request<CurriculumDesign[]>('/admin/curriculum'),
+    getCurriculumDesign: (id: string) => this.request<CurriculumDesign>(`/admin/curriculum/${id}`),
     getCurriculumDesignsByGrade: (grade: string) => 
-      this.request(`/admin/curriculum/grade/${grade}`),
-    createCurriculumDesign: (data: any) => 
-      this.request('/admin/curriculum', { method: 'POST', body: JSON.stringify(data) }),
-    updateCurriculumDesign: (id: string, data: any) => 
-      this.request(`/admin/curriculum/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+      this.request<CurriculumDesign[]>(`/admin/curriculum/grade/${grade}`),
+    createCurriculumDesign: (data: CreateCurriculumDesignInput | Record<string, unknown>) => 
+      this.request<CurriculumDesign>('/admin/curriculum', { method: 'POST', body: JSON.stringify(data) }),
+    updateCurriculumDesign: (id: string, data: UpdateCurriculumDesignInput | Record<string, unknown>) => 
+      this.request<CurriculumDesign>(`/admin/curriculum/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteCurriculumDesign: (id: string) => 
-      this.request(`/admin/curriculum/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/curriculum/${id}`, { method: 'DELETE' }),
 
     // Subjects
-    getSubjects: () => this.request('/admin/subjects'),
-    getSubject: (id: string) => this.request(`/admin/subjects/${id}`),
+    getSubjects: () => this.request<Subject[]>('/admin/subjects'),
+    getSubject: (id: string) => this.request<Subject>(`/admin/subjects/${id}`),
     getSubjectsByCurriculumDesign: (curriculumDesignId: string) => 
-      this.request(`/admin/subjects/curriculum/${curriculumDesignId}`),
+      this.request<Subject[]>(`/admin/subjects/curriculum/${curriculumDesignId}`),
     getSubjectsByGrade: (grade: string) => 
-      this.request(`/admin/subjects/grade/${grade}`),
-    createSubject: (data: any) => 
-      this.request('/admin/subjects', { method: 'POST', body: JSON.stringify(data) }),
+      this.request<Subject[]>(`/admin/subjects/grade/${grade}`),
+    createSubject: (data: CreateSubjectInput | Omit<Subject, 'id' | 'createdAt' | 'updatedAt'>) => 
+      this.request<Subject>('/admin/subjects', { method: 'POST', body: JSON.stringify(data) }),
     parseSubjectPDF: (id: string) => 
-      this.request(`/admin/subjects/parse-pdf/${id}`, { method: 'POST' }),
-    updateSubject: (id: string, data: any) => 
-      this.request(`/admin/subjects/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+      this.request<ParsePdfResponse>(`/admin/subjects/parse-pdf/${id}`, { method: 'POST' }),
+    updateSubject: (id: string, data: UpdateSubjectInput | Partial<Subject>) => 
+      this.request<Subject>(`/admin/subjects/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteSubject: (id: string) => 
-      this.request(`/admin/subjects/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/subjects/${id}`, { method: 'DELETE' }),
 
     // Upload
     uploadPDF: async (file: File) => {
       const formData = new FormData();
       formData.append('pdf', file);
-      return this.request('/admin/upload/pdf', {
+      return this.request<{ url: string; fileName: string }>('/admin/upload/pdf', {
         method: 'POST',
         body: formData,
       });
     },
 
     // Knowledge bank (exam / past-paper RAG)
-    listKnowledge: () => this.request('/admin/knowledge'),
+    listKnowledge: () => this.request<unknown[]>('/admin/knowledge'),
     uploadKnowledge: async (file: File, meta: {
       title?: string
       grade?: string
@@ -123,13 +160,13 @@ class ApiClient {
       if (meta.subjectId) formData.append('subjectId', meta.subjectId);
       if (meta.subjectName) formData.append('subjectName', meta.subjectName);
       if (meta.sourceType) formData.append('sourceType', meta.sourceType);
-      return this.request('/admin/knowledge/upload', {
+      return this.request<unknown>('/admin/knowledge/upload', {
         method: 'POST',
         body: formData,
       });
     },
     deleteKnowledge: (id: string) =>
-      this.request(`/admin/knowledge/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/knowledge/${id}`, { method: 'DELETE' }),
 
     listQuestionBank: (params?: {
       status?: string
@@ -147,22 +184,22 @@ class ApiClient {
       if (params?.strandId) qs.set('strandId', params.strandId)
       if (params?.limit) qs.set('limit', String(params.limit))
       const suffix = qs.toString() ? `?${qs.toString()}` : ''
-      return this.request(`/admin/question-bank${suffix}`)
+      return this.request<QuestionBankEntry[]>(`/admin/question-bank${suffix}`)
     },
     generateQuestionBank: (subStrandId: string, count?: number) =>
-      this.request('/admin/question-bank/generate', {
+      this.request<{ generated: number; items: unknown[] }>('/admin/question-bank/generate', {
         method: 'POST',
         body: JSON.stringify({ subStrandId, count }),
       }),
     approveQuestionBankEntry: (id: string) =>
-      this.request(`/admin/question-bank/${id}/approve`, { method: 'PATCH' }),
+      this.request<QuestionBankEntry>(`/admin/question-bank/${id}/approve`, { method: 'PATCH' }),
     rejectQuestionBankEntry: (id: string, rejectReason?: string) =>
-      this.request(`/admin/question-bank/${id}/reject`, {
+      this.request<QuestionBankEntry>(`/admin/question-bank/${id}/reject`, {
         method: 'PATCH',
         body: JSON.stringify({ rejectReason }),
       }),
     editQuestionBankEntry: (id: string, question: Record<string, unknown>) =>
-      this.request(`/admin/question-bank/${id}`, {
+      this.request<QuestionBankEntry>(`/admin/question-bank/${id}`, {
         method: 'PATCH',
         body: JSON.stringify({ question }),
       }),
@@ -172,12 +209,12 @@ class ApiClient {
       if (params?.status) qs.set('status', params.status)
       if (params?.limit) qs.set('limit', String(params.limit))
       const suffix = qs.toString() ? `?${qs.toString()}` : ''
-      return this.request(`/admin/prerequisite-edges${suffix}`)
+      return this.request<PrerequisiteEdge[]>(`/admin/prerequisite-edges${suffix}`)
     },
     approvePrerequisiteEdge: (id: string) =>
-      this.request(`/admin/prerequisite-edges/${id}/approve`, { method: 'PATCH' }),
+      this.request<PrerequisiteEdge>(`/admin/prerequisite-edges/${id}/approve`, { method: 'PATCH' }),
     rejectPrerequisiteEdge: (id: string, rejectReason?: string) =>
-      this.request(`/admin/prerequisite-edges/${id}/reject`, {
+      this.request<PrerequisiteEdge>(`/admin/prerequisite-edges/${id}/reject`, {
         method: 'PATCH',
         body: JSON.stringify({ rejectReason }),
       }),
@@ -185,54 +222,54 @@ class ApiClient {
       id: string,
       payload: { reason?: string; confidence?: number; prerequisiteOutcomeId?: string }
     ) =>
-      this.request(`/admin/prerequisite-edges/${id}`, {
+      this.request<PrerequisiteEdge>(`/admin/prerequisite-edges/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(payload),
       }),
 
     // Strands
-    getStrands: () => this.request('/admin/strands'),
-    getStrand: (id: string) => this.request(`/admin/strands/${id}`),
+    getStrands: () => this.request<Strand[]>('/admin/strands'),
+    getStrand: (id: string) => this.request<Strand>(`/admin/strands/${id}`),
     getStrandsBySubject: (subjectId: string) => 
-      this.request(`/admin/strands/subject/${subjectId}`),
+      this.request<Strand[]>(`/admin/strands/subject/${subjectId}`),
     getUnitsByStrand: (strandId: string) =>
-      this.request(`/admin/strands/${strandId}/units`),
-    createStrand: (data: any) => 
-      this.request('/admin/strands', { method: 'POST', body: JSON.stringify(data) }),
-    updateStrand: (id: string, data: any) => 
-      this.request(`/admin/strands/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+      this.request<Unit[]>(`/admin/strands/${strandId}/units`),
+    createStrand: (data: CreateStrandInput | Omit<Strand, 'id' | 'createdAt' | 'updatedAt'>) => 
+      this.request<Strand>('/admin/strands', { method: 'POST', body: JSON.stringify(data) }),
+    updateStrand: (id: string, data: UpdateStrandInput | Partial<Strand>) => 
+      this.request<Strand>(`/admin/strands/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteStrand: (id: string) => 
-      this.request(`/admin/strands/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/strands/${id}`, { method: 'DELETE' }),
 
     // Sub-strands
-    getSubStrands: () => this.request('/admin/sub-strands'),
-    getSubStrand: (id: string) => this.request(`/admin/sub-strands/${id}`),
+    getSubStrands: () => this.request<SubStrand[]>('/admin/sub-strands'),
+    getSubStrand: (id: string) => this.request<SubStrand>(`/admin/sub-strands/${id}`),
     getSubStrandsByStrand: (strandId: string) => 
-      this.request(`/admin/sub-strands/strand/${strandId}`),
+      this.request<SubStrand[]>(`/admin/sub-strands/strand/${strandId}`),
     getSubStrandsBySubject: (subjectId: string) => 
-      this.request(`/admin/sub-strands/subject/${subjectId}`),
-    createSubStrand: (data: any) => 
-      this.request('/admin/sub-strands', { method: 'POST', body: JSON.stringify(data) }),
-    updateSubStrand: (id: string, data: any) => 
-      this.request(`/admin/sub-strands/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+      this.request<SubStrand[]>(`/admin/sub-strands/subject/${subjectId}`),
+    createSubStrand: (data: CreateSubStrandInput | Omit<SubStrand, 'id' | 'createdAt' | 'updatedAt'>) => 
+      this.request<SubStrand>('/admin/sub-strands', { method: 'POST', body: JSON.stringify(data) }),
+    updateSubStrand: (id: string, data: UpdateSubStrandInput | Partial<SubStrand>) => 
+      this.request<SubStrand>(`/admin/sub-strands/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteSubStrand: (id: string) => 
-      this.request(`/admin/sub-strands/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/sub-strands/${id}`, { method: 'DELETE' }),
 
     // Lessons
-    getLessons: () => this.request('/admin/lessons'),
-    getLesson: (id: string) => this.request(`/admin/lessons/${id}`),
+    getLessons: () => this.request<Lesson[]>('/admin/lessons'),
+    getLesson: (id: string) => this.request<Lesson>(`/admin/lessons/${id}`),
     getLessonsByStrand: (strandId: string) => 
-      this.request(`/admin/lessons/strand/${strandId}`),
+      this.request<Lesson[]>(`/admin/lessons/strand/${strandId}`),
     getLessonsBySubStrand: (subStrandId: string) => 
-      this.request(`/admin/lessons/sub-strand/${subStrandId}`),
+      this.request<Lesson[]>(`/admin/lessons/sub-strand/${subStrandId}`),
     getLessonsBySubject: (subjectId: string) => 
-      this.request(`/admin/lessons/subject/${subjectId}`),
+      this.request<Lesson[]>(`/admin/lessons/subject/${subjectId}`),
     getLessonsByStatus: (status: string) => 
-      this.request(`/admin/lessons/status/${status}`),
-    createLesson: (data: any) => 
-      this.request('/admin/lessons', { method: 'POST', body: JSON.stringify(data) }),
+      this.request<Lesson[]>(`/admin/lessons/status/${status}`),
+    createLesson: (data: CreateLessonInput | Omit<Lesson, 'id' | 'createdAt' | 'updatedAt'>) => 
+      this.request<Lesson>('/admin/lessons', { method: 'POST', body: JSON.stringify(data) }),
     createAIGeneratedLessons: (data: { subStrandId: string; numberOfLessons?: number }) =>
-      this.request('/admin/lessons/ai-generate', { method: 'POST', body: JSON.stringify(data) }),
+      this.request<Lesson[]>('/admin/lessons/ai-generate', { method: 'POST', body: JSON.stringify(data) }),
     createAIGeneratedLessonsStream: async (
       data: { subStrandId: string; numberOfLessons?: number },
       onProgress?: (info: { percent: number; message: string }) => void
@@ -324,27 +361,27 @@ class ApiClient {
       if (!lessons) throw new Error('Generation finished without lessons')
       return lessons
     },
-    updateLesson: (id: string, data: any) => 
-      this.request(`/admin/lessons/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+    updateLesson: (id: string, data: UpdateLessonInput | Partial<Lesson>) => 
+      this.request<Lesson>(`/admin/lessons/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     topUpQuizBank: (id: string) =>
-      this.request(`/admin/lessons/${id}/quiz/top-up`, { method: 'POST' }) as Promise<{
-        lesson: unknown
+      this.request<{
+        lesson: Lesson
         added: number
         bankSize: number
         bankStats: Record<string, unknown>
         reason?: string | null
         pendingEnqueued?: number
-      }>,
+      }>(`/admin/lessons/${id}/quiz/top-up`, { method: 'POST' }),
     previewDiagram: (brief: Record<string, unknown>) =>
-      this.request('/admin/lessons/preview-diagram', {
+      this.request<{ svg: string; diagramType: string }>('/admin/lessons/preview-diagram', {
         method: 'POST',
         body: JSON.stringify(brief),
-      }) as Promise<{ svg: string; diagramType: string }>,
+      }),
     updateLessonVisuals: (
       id: string,
       data: { visualBriefs?: unknown[]; contentBlocks?: unknown[] }
     ) =>
-      this.request(`/admin/lessons/${id}/visuals`, {
+      this.request<Lesson>(`/admin/lessons/${id}/visuals`, {
         method: 'PUT',
         body: JSON.stringify(data),
       }),
@@ -353,129 +390,129 @@ class ApiClient {
       briefId: string,
       data?: { instruction?: string; preferredType?: string }
     ) =>
-      this.request(`/admin/lessons/${lessonId}/visuals/${briefId}/regenerate`, {
+      this.request<unknown>(`/admin/lessons/${lessonId}/visuals/${briefId}/regenerate`, {
         method: 'POST',
         body: JSON.stringify(data || {}),
       }),
     uploadLessonVisual: async (lessonId: string, briefId: string, file: File) => {
       const form = new FormData()
       form.append('file', file)
-      return this.request(`/admin/lessons/${lessonId}/visuals/${briefId}/upload`, {
+      return this.request<{ lesson: Lesson; brief: LessonVisualBrief; url: string }>(`/admin/lessons/${lessonId}/visuals/${briefId}/upload`, {
         method: 'POST',
         body: form,
       })
     },
     approveLesson: (id: string) => 
-      this.request(`/admin/lessons/${id}/approve`, { 
+      this.request<Lesson>(`/admin/lessons/${id}/approve`, { 
         method: 'PATCH'
       }),
     rejectLesson: (id: string) => 
-      this.request(`/admin/lessons/${id}/reject`, { method: 'PATCH' }),
+      this.request<Lesson>(`/admin/lessons/${id}/reject`, { method: 'PATCH' }),
     deleteLesson: (id: string) => 
-      this.request(`/admin/lessons/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/lessons/${id}`, { method: 'DELETE' }),
 
     // Notes
-    getNotes: () => this.request('/admin/notes'),
-    getNote: (id: string) => this.request(`/admin/notes/${id}`),
+    getNotes: () => this.request<Note[]>('/admin/notes'),
+    getNote: (id: string) => this.request<Note>(`/admin/notes/${id}`),
     getNotesBySubStrand: (subStrandId: string) => 
-      this.request(`/admin/notes/substrand/${subStrandId}`),
+      this.request<Note[]>(`/admin/notes/substrand/${subStrandId}`),
     getNotesByGrade: (grade: string) => 
-      this.request(`/admin/notes/grade/${grade}`),
+      this.request<Note[]>(`/admin/notes/grade/${grade}`),
     getNotesByDifficulty: (difficulty: string) => 
-      this.request(`/admin/notes/difficulty/${difficulty}`),
-    createNote: (data: any) => 
-      this.request('/admin/notes', { method: 'POST', body: JSON.stringify(data) }),
-    updateNote: (id: string, data: any) => 
-      this.request(`/admin/notes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+      this.request<Note[]>(`/admin/notes/difficulty/${difficulty}`),
+    createNote: (data: CreateNoteInput | Omit<Note, 'id' | 'createdAt' | 'updatedAt'>) => 
+      this.request<Note>('/admin/notes', { method: 'POST', body: JSON.stringify(data) }),
+    updateNote: (id: string, data: UpdateNoteInput | Partial<Note>) => 
+      this.request<Note>(`/admin/notes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteNote: (id: string) => 
-      this.request(`/admin/notes/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/notes/${id}`, { method: 'DELETE' }),
 
     // Quizzes
-    getQuizzes: () => this.request('/admin/quizzes'),
-    getQuiz: (id: string) => this.request(`/admin/quizzes/${id}`),
+    getQuizzes: () => this.request<Quiz[]>('/admin/quizzes'),
+    getQuiz: (id: string) => this.request<Quiz>(`/admin/quizzes/${id}`),
     getQuizzesByLink: (type: string, id: string) => 
-      this.request(`/admin/quizzes/link/${type}/${id}`),
+      this.request<Quiz[]>(`/admin/quizzes/link/${type}/${id}`),
     getQuizzesByGrade: (grade: string) => 
-      this.request(`/admin/quizzes/grade/${grade}`),
-    createQuiz: (data: any) => 
-      this.request('/admin/quizzes', { method: 'POST', body: JSON.stringify(data) }),
-    updateQuiz: (id: string, data: any) => 
-      this.request(`/admin/quizzes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+      this.request<Quiz[]>(`/admin/quizzes/grade/${grade}`),
+    createQuiz: (data: CreateQuizInput | Omit<Quiz, 'id' | 'createdAt' | 'updatedAt'>) => 
+      this.request<Quiz>('/admin/quizzes', { method: 'POST', body: JSON.stringify(data) }),
+    updateQuiz: (id: string, data: UpdateQuizInput | Partial<Quiz>) => 
+      this.request<Quiz>(`/admin/quizzes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteQuiz: (id: string) => 
-      this.request(`/admin/quizzes/${id}`, { method: 'DELETE' }),
+      this.request<{ message: string }>(`/admin/quizzes/${id}`, { method: 'DELETE' }),
 
     // Users
-    getUsers: () => this.request('/admin/users'),
-    getUser: (id: string) => this.request(`/admin/users/${id}`),
-    getActiveLearners: () => this.request('/admin/users/active-learners'),
+    getUsers: () => this.request<User[]>('/admin/users'),
+    getUser: (id: string) => this.request<User>(`/admin/users/${id}`),
+    getActiveLearners: () => this.request<User[]>('/admin/users/active-learners'),
 
     generateLearnerReports: (userIds: string[]) =>
-      this.request('/admin/reports/learners', {
+      this.request<unknown>('/admin/reports/learners', {
         method: 'POST',
         body: JSON.stringify({ userIds }),
       }),
-    getLearnerReport: (userId: string) => this.request(`/admin/reports/learners/${userId}`),
+    getLearnerReport: (userId: string) => this.request<unknown>(`/admin/reports/learners/${userId}`),
 
     // Analytics
-    getAnalytics: () => this.request('/admin/analytics'),
+    getAnalytics: () => this.request<Record<string, unknown>>('/admin/analytics'),
   };
 
   // Learner API methods
   learner = {
     // Auth
     register: (data: { name: string; email: string; password: string; grade: string }) =>
-      this.request<{ message: string; token: string; user: any }>('/learner/register', {
+      this.request<AuthResponse>('/learner/register', {
         method: 'POST',
         body: JSON.stringify(data),
       }),
     login: (data: { email: string; password: string }) =>
-      this.request<{ message: string; token: string; user: any }>('/learner/login', {
+      this.request<AuthResponse>('/learner/login', {
         method: 'POST',
         body: JSON.stringify(data),
       }),
     
     // Subjects - only for learner's grade, only those with strands
-    getSubjects: () => this.request('/learner/subjects'),
-    getSubject: (id: string) => this.request(`/learner/subject/${id}`),
+    getSubjects: () => this.request<Subject[]>('/learner/subjects'),
+    getSubject: (id: string) => this.request<Subject>(`/learner/subject/${id}`),
 
     // Strands - for a subject, only those with substrands
     getStrands: (subjectId: string) =>
-      this.request(`/learner/strands/${subjectId}`),
-    getStrand: (id: string) => this.request(`/learner/strand/${id}`),
+      this.request<Strand[]>(`/learner/strands/${subjectId}`),
+    getStrand: (id: string) => this.request<Strand>(`/learner/strand/${id}`),
 
     // Substrands - for a strand, only those with approved lessons
     getSubstrands: (strandId: string) =>
-      this.request(`/learner/substrands/${strandId}`),
-    getSubStrand: (id: string) => this.request(`/learner/substrand/${id}`),
+      this.request<SubStrand[]>(`/learner/substrands/${strandId}`),
+    getSubStrand: (id: string) => this.request<SubStrand>(`/learner/substrand/${id}`),
 
     // Lessons - approved lessons for a substrand with unlock status
     getLessons: (substrandId: string) =>
-      this.request(`/learner/lessons/by-substrand/${substrandId}`),
-    getLesson: (id: string) => this.request(`/learner/lesson/${id}`),
+      this.request<LessonWithUnlock[]>(`/learner/lessons/by-substrand/${substrandId}`),
+    getLesson: (id: string) => this.request<Lesson>(`/learner/lesson/${id}`),
     // Progress tracking
     completeLesson: (lessonId: string) => 
-      this.request(`/learner/lessons/${lessonId}/complete`, { method: 'POST' }),
+      this.request<{ message: string; completed: boolean }>(`/learner/lessons/${lessonId}/complete`, { method: 'POST' }),
     
     updateLessonProgress: (lessonId: string, progress: number) => 
-      this.request(`/learner/lessons/${lessonId}/progress`, { 
+      this.request<{ message: string; progress: number }>(`/learner/lessons/${lessonId}/progress`, { 
         method: 'PATCH',
         body: JSON.stringify({ progress })
       }),
     
     // Get similar lessons from lower grades
     getSimilarLessons: (lessonId: string) => 
-      this.request(`/learner/lessons/${lessonId}/similar`),
+      this.request<Lesson[]>(`/learner/lessons/${lessonId}/similar`),
     
     // Get next lessons in same sub-strand
     getNextLessons: (lessonId: string) => 
-      this.request(`/learner/lessons/${lessonId}/next`),
+      this.request<NextLessonsResponse>(`/learner/lessons/${lessonId}/next`),
 
-    getProfile: () => this.request('/learner/profile'),
+    getProfile: () => this.request<LearnerProfile>('/learner/profile'),
     updateProfile: (data: {
       preferredModality?: 'visual' | 'text_steps' | 'practice' | 'mixed'
       modalityPromptSeen?: boolean
     }) =>
-      this.request('/learner/profile', {
+      this.request<LearnerProfile>('/learner/profile', {
         method: 'PATCH',
         body: JSON.stringify(data),
       }),
@@ -484,14 +521,14 @@ class ApiClient {
       modalityShown?: string
       answers: { questionId: string; selectedOptionIndex: number }[]
     }) =>
-      this.request('/learner/skill-attempts', {
+      this.request<{ message: string; results?: unknown }>('/learner/skill-attempts', {
         method: 'POST',
         body: JSON.stringify(data),
       }),
     getScaffold: (lessonId: string) =>
-      this.request(`/learner/lessons/${lessonId}/scaffold`),
+      this.request<unknown>(`/learner/lessons/${lessonId}/scaffold`),
     startAdaptiveQuiz: (lessonId: string) =>
-      this.request(`/learner/lessons/${lessonId}/adaptive-start`, { method: 'POST' }),
+      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-start`, { method: 'POST' }),
     nextAdaptiveQuiz: (
       lessonId: string,
       data: {
@@ -503,17 +540,17 @@ class ApiClient {
         responseTimeMs: number
       }
     ) =>
-      this.request(`/learner/lessons/${lessonId}/adaptive-next`, {
+      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-next`, {
         method: 'POST',
         body: JSON.stringify(data),
       }),
     getAdaptiveReview: (lessonId: string) =>
-      this.request(`/learner/lessons/${lessonId}/adaptive-review`),
-    getProgressReport: () => this.request('/learner/progress-report'),
-    getNextTask: () => this.request('/learner/next-task'),
-    getLessonChoices: () => this.request('/learner/lesson-choices'),
-    getPath: () => this.request('/learner/path'),
-    getSkillMastery: () => this.request('/learner/skill-mastery'),
+      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-review`),
+    getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
+    getNextTask: () => this.request<unknown>('/learner/next-task'),
+    getLessonChoices: () => this.request<unknown>('/learner/lesson-choices'),
+    getPath: () => this.request<any>('/learner/path'),
+    getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
   };
 }
 

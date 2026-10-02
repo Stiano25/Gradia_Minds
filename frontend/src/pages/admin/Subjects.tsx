@@ -348,7 +348,11 @@ export const AdminSubjects = () => {
 interface SubjectFormModalProps {
   isOpen: boolean
   onClose: () => void
-  onSave: (data: Omit<Subject, 'id' | 'createdAt' | 'updatedAt'>) => void
+  onSave: (data: Omit<Subject, 'id' | 'createdAt' | 'updatedAt' | 'curriculumDesignId'> & {
+    curriculumDesignId?: string
+    pdfFile?: File
+    pdfFileName?: string
+  }) => void
   subject?: Subject | null
   isLoading?: boolean
 }

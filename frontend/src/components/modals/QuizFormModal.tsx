@@ -39,8 +39,8 @@ export const QuizFormModal = ({
       setFormData({
         title: quiz.title,
         description: quiz.description || '',
-        grade: quiz.grade,
-        difficulty: quiz.difficulty,
+        grade: quiz.grade || 'K',
+        difficulty: quiz.difficulty || 'beginner',
         passingScore: quiz.passingScore,
         timeLimit: quiz.timeLimit?.toString() || '',
         linkedToType: quiz.linkedTo?.type || '',
@@ -105,7 +105,7 @@ export const QuizFormModal = ({
             ...q,
             options: newOptions,
             correctAnswerIndex:
-              q.correctAnswerIndex >= newOptions.length
+              (q.correctAnswerIndex ?? 0) >= newOptions.length
                 ? newOptions.length - 1
                 : q.correctAnswerIndex,
           }
@@ -135,11 +135,11 @@ export const QuizFormModal = ({
     // Validate all questions have required fields
     const invalidQuestions = questions.filter(
       (q) =>
-        !q.question.trim() ||
+        !q.question?.trim() ||
         !q.options ||
         q.options.length < 2 ||
-        q.options.some((opt) => !opt.trim()) ||
-        q.explanation.trim() === ''
+        q.options.some((opt) => (typeof opt === 'string' ? !opt.trim() : !opt?.text?.trim())) ||
+        (q.explanation || '').trim() === ''
     )
 
     if (invalidQuestions.length > 0) {
@@ -361,7 +361,7 @@ export const QuizFormModal = ({
                         />
                         <input
                           type="text"
-                          value={option}
+                          value={typeof option === 'string' ? option : (option?.text || '')}
                           onChange={(e) => updateOption(question.id, optIndex, e.target.value)}
                           placeholder={`Option ${optIndex + 1}`}
                           className="flex-1 px-3 py-1.5 rounded-[8px] bg-white border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"

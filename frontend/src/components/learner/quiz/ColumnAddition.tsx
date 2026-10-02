@@ -1,10 +1,10 @@
-import { columnWorking, placeValueRows, resolveColumnOperation, type ColumnOperation, type ColumnReveal } from '@/lib/additionLayout'
+import { columnWorking, placeValueRows, resolveColumnOperation, type ColumnOperation as ColumnOpType, type ColumnReveal } from '@/lib/additionLayout'
 import { EV_CARRY, EV_EQ_SIGN, EV_NUMERAL, EV_NUMERAL_MUTED, EV_NUMERAL_SUM, EV_OP_SIGN } from '@/lib/learnerNumerals'
 
 type ColumnOperationProps = {
   a: number
   b: number
-  operation?: ColumnOperation
+  operation?: ColumnOpType
   sumText?: string
   showSumSlot?: boolean
   scaffoldCarry?: boolean

@@ -5,7 +5,7 @@ import { useStrandStore } from '@/store/useStrandStore'
 import { useSubStrandStore } from '@/store/useSubStrandStore'
 import { Link } from 'react-router-dom'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { Edit, Trash2, BookOpen, Search, Sparkles, Check, X, RefreshCw, Loader2, GraduationCap, Library } from 'lucide-react'
+import { Edit, Trash2, BookOpen, Sparkles, Check, X, Loader2, GraduationCap, Library } from 'lucide-react'
 import { DeleteModal } from '@/components/modals/DeleteModal'
 import { Lesson, Strand, Subject, SubStrand, Grade } from '@/types'
 import { Modal } from '@/components/modals/Modal'
@@ -46,7 +46,6 @@ export const AdminLessons = () => {
   const [selectedStrand, setSelectedStrand] = useState<Strand | null>(null)
   const [selectedSubStrand, setSelectedSubStrand] = useState<SubStrand | null>(null)
   const [numberOfLessons, setNumberOfLessons] = useState(2)
-  const [searchQuery, setSearchQuery] = useState('')
   const [isGeneratingLessons, setIsGeneratingLessons] = useState(false)
   const [genPercent, setGenPercent] = useState(0)
   const [genStatus, setGenStatus] = useState<string | null>(null)

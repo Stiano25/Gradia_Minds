@@ -44,7 +44,7 @@ export const SubStrandCards = ({ subStrands, strand, subject }: SubStrandCardsPr
           e.currentTarget.style.boxShadow = '0 10px 0 0 rgba(0,0,0,0.05)'
         }
 
-        const Wrapper: 'div' | typeof Link = locked ? 'div' : Link
+        const Wrapper: any = locked ? 'div' : Link
         const wrapperProps = locked
           ? {}
           : {

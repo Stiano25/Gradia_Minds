@@ -1,7 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { Button } from '@/components/ui/Button'
+import { useNavigate } from 'react-router-dom'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { GraduationCap, Users, LineChart, ShieldCheck, Sparkles, TrendingUp, CheckCircle2, AlertCircle, Lightbulb, BarChart3, Star, Trophy, BookOpen, Target, Zap, Heart, Rocket } from 'lucide-react'
+import { GraduationCap, Sparkles, Lightbulb, Star, Trophy, Heart, Rocket } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 // Squiggly Divider Component
