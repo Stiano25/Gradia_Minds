@@ -11,6 +11,7 @@
  * (or accepting that existing "mastered" badges may change).
  */
 import 'dotenv/config';
+import { pathToFileURL } from 'node:url';
 import { getDbClient } from '../config/supabase.js';
 import { SkillAttempt, SkillMastery, BktSkillParams } from '../models/SkillAttempt.js';
 import { BKT_DEFAULTS, replayBkt, statusFromBkt } from '../utils/bkt.js';
@@ -169,7 +170,8 @@ async function main() {
   await recomputeAll();
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL handles Windows drive letters and backslashes.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((err) => {
     console.error(err);
     process.exit(1);
