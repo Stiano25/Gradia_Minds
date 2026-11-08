@@ -1,11 +1,19 @@
 import { getDbClient } from '../config/supabase.js';
 import { oneOrNull } from '../utils/dbResult.js';
+import { BKT_DEFAULTS, isBktMastered, replayBkt, statusFromBkt } from '../utils/bkt.js';
 
 const isMissingTwinColumn = (error) =>
   error &&
   (error.code === '42703' ||
     error.code === 'PGRST204' ||
     /twin_role|twin_pair_id|response_time_ms|question_params/i.test(error.message || ''));
+
+const EVIDENCE_COLUMNS = /phase|interaction_type|option_count|response_value/i;
+
+const isMissingEvidenceColumn = (error) =>
+  error &&
+  (error.code === '42703' || error.code === 'PGRST204') &&
+  EVIDENCE_COLUMNS.test(error.message || '');
 
 const isMissingBktColumn = (error) =>
   error &&
@@ -32,6 +40,14 @@ const baseAttemptRow = (row) => ({
   created_at: new Date().toISOString()
 });
 
+/** Needs migration_attempt_evidence.sql. Lets BKT skip retries and set guess by format. */
+const evidenceAttemptFields = (row) => ({
+  phase: row.phase || null,
+  interaction_type: row.interactionType || null,
+  option_count: Number.isInteger(row.optionCount) ? row.optionCount : null,
+  response_value: row.responseValue ?? null
+});
+
 const diagnosticAttemptFields = (row) => ({
   response_time_ms: row.responseTimeMs ?? null,
   twin_pair_id: row.twinPairId || null,
@@ -46,13 +62,25 @@ export class SkillAttempt {
 
   static async create(row) {
     const db = getDbClient();
-    const payload = { ...baseAttemptRow(row), ...diagnosticAttemptFields(row) };
+    const payload = {
+      ...baseAttemptRow(row),
+      ...diagnosticAttemptFields(row),
+      ...evidenceAttemptFields(row)
+    };
     let { data, error } = await db
       .from(this.tableName)
       .insert(payload)
       .select()
       .single();
 
+    if (error && isMissingEvidenceColumn(error)) {
+      console.warn('[attempt-evidence] migration missing; phase/format not stored');
+      ({ data, error } = await db
+        .from(this.tableName)
+        .insert({ ...baseAttemptRow(row), ...diagnosticAttemptFields(row) })
+        .select()
+        .single());
+    }
     if (error && isMissingTwinColumn(error)) {
       if (row.twinRole === 'twist') {
         console.warn('[twin-consistency] migration missing; twist retained in session_review only');
@@ -168,28 +196,25 @@ export class SkillAttempt {
    */
   static async listByUserOutcomeAll(userId, learningOutcomeKey, { limit = 500, lean = false } = {}) {
     const db = getDbClient();
-    const select = lean
-      ? 'id, correct, created_at, grade_level, twin_role, twin_pair_id, modality_shown'
-      : '*';
-    let { data, error } = await db
-      .from(this.tableName)
-      .select(select)
-      .eq('user_id', userId)
-      .eq('learning_outcome_key', learningOutcomeKey)
-      .order('created_at', { ascending: true })
-      .limit(limit);
-
-    if (error && isMissingTwinColumn(error)) {
-      ({ data, error } = await db
+    const leanSelect =
+      'id, correct, created_at, grade_level, twin_role, twin_pair_id, modality_shown, phase, interaction_type, option_count';
+    // Newest `limit` rows, returned oldest first (was: oldest `limit`, which
+    // silently dropped the newest attempts once a learner passed the cap).
+    const run = (select) =>
+      db
         .from(this.tableName)
-        .select(lean ? 'id, correct, created_at, grade_level, modality_shown' : '*')
+        .select(select)
         .eq('user_id', userId)
         .eq('learning_outcome_key', learningOutcomeKey)
-        .order('created_at', { ascending: true })
-        .limit(limit));
+        .order('created_at', { ascending: false })
+        .limit(limit);
+
+    let { data, error } = await run(lean ? leanSelect : '*');
+    if (error && lean && (isMissingEvidenceColumn(error) || isMissingTwinColumn(error))) {
+      ({ data, error } = await run('*'));
     }
     if (error) throw error;
-    return (data || []).map((row) => this.mapToModel(row));
+    return (data || []).reverse().map((row) => this.mapToModel(row));
   }
 
   static async listByUserIds(userIds, { limitPerUser = 200 } = {}) {
@@ -314,9 +339,15 @@ export class SkillAttempt {
     return result;
   }
 
-  /** True when ≥3 of the most recent (up to 4) attempts are correct. */
+  /**
+   * Legacy 3-of-4 rule, kept for reports and comparison scripts.
+   * True when ≥3 of the most recent (up to 4) evidence attempts are correct.
+   * Retries are skipped: they follow the correction, so they aren't evidence.
+   */
   static meetsMasteredWindow(attemptsNewestFirst) {
-    const window = (attemptsNewestFirst || []).slice(0, 4);
+    const window = (attemptsNewestFirst || [])
+      .filter((a) => a?.phase !== 'retry' && a?.phase !== 'guided')
+      .slice(0, 4);
     if (window.length < 3) return false;
     const correctCount = window.filter((a) => a.correct).length;
     return correctCount >= 3;
@@ -343,6 +374,10 @@ export class SkillAttempt {
       twinTriggerReason: data.twin_trigger_reason,
       sourceQuestionId: data.source_question_id,
       questionParams: data.question_params,
+      phase: data.phase ?? null,
+      interactionType: data.interaction_type ?? null,
+      optionCount: data.option_count ?? null,
+      responseValue: data.response_value ?? null,
       createdAt: data.created_at
     };
   }
@@ -391,8 +426,8 @@ export class SkillMastery {
   }
 
   /**
-   * Mastered requires ≥3 of the most recent 4 attempts correct (not 2-in-a-row).
-   * Fail side unchanged: struggling (<2 consecutive fails) / scaffolding (≥2).
+   * Legacy batch-submit path. Same rules as applyAttemptAndBkt (one write):
+   * status comes from BKT p(Know), with the 2-fail scaffolding alarm on top.
    */
   static async upsertFromAttempt({
     userId,
@@ -403,62 +438,23 @@ export class SkillMastery {
     consecutiveFails,
     modalityShown
   }) {
-    const existing = await this.findByUserAndOutcome(userId, learningOutcomeKey);
-    let status = existing?.status || 'unknown';
-    let lastSuccessGrade = existing?.lastSuccessGrade || null;
-    let preferredModalityObserved = existing?.preferredModalityObserved || null;
-
-    if (correct) {
-      const recent = await SkillAttempt.listByUserOutcome(userId, learningOutcomeKey, {
-        limit: 4
-      });
-      status = SkillAttempt.meetsMasteredWindow(recent) ? 'mastered' : 'developing';
-      lastSuccessGrade = gradeLevel;
-      if (modalityShown && modalityShown !== 'mixed') {
-        preferredModalityObserved = modalityShown;
-      }
-    } else if (consecutiveFails >= 2) {
-      status = 'scaffolding';
-    } else {
-      status = 'struggling';
-    }
-
-    const payload = {
-      user_id: userId,
-      learning_outcome_key: learningOutcomeKey,
-      skill_focus: skillFocus || existing?.skillFocus || null,
-      status,
-      consecutive_fails_at_level: correct ? 0 : consecutiveFails,
-      current_grade_level: gradeLevel,
-      last_success_grade: lastSuccessGrade,
-      preferred_modality_observed: preferredModalityObserved,
-      updated_at: new Date().toISOString(),
-      // Preserve BKT columns — this upsert is the 3-of-4 heuristic only (Part 5.4).
-      bkt_p_know: existing?.bktPKnow ?? null,
-      bkt_n_observations: existing?.bktNObservations ?? null,
-      bkt_updated_at: existing?.bktUpdatedAt ?? null
-    };
-
-    let { data, error } = await getDbClient()
-      .from(this.tableName)
-      .upsert(payload, { onConflict: 'user_id,learning_outcome_key' })
-      .select()
-      .single();
-
-    if (error && isMissingBktColumn(error)) {
-      const heuristicOnly = { ...payload };
-      delete heuristicOnly.bkt_p_know;
-      delete heuristicOnly.bkt_n_observations;
-      delete heuristicOnly.bkt_updated_at;
-      ({ data, error } = await getDbClient()
-        .from(this.tableName)
-        .upsert(heuristicOnly, { onConflict: 'user_id,learning_outcome_key' })
-        .select()
-        .single());
-    }
-
-    if (error) throw error;
-    return this.mapToModel(data);
+    const [existing, attemptsOldestFirst, bktParams] = await Promise.all([
+      this.findByUserAndOutcome(userId, learningOutcomeKey),
+      SkillAttempt.listByUserOutcomeAll(userId, learningOutcomeKey, { lean: true }),
+      BktSkillParams.getOrCreate(learningOutcomeKey)
+    ]);
+    return this.applyAttemptAndBkt({
+      userId,
+      learningOutcomeKey,
+      skillFocus,
+      gradeLevel,
+      correct,
+      consecutiveFails,
+      modalityShown,
+      existing,
+      attemptsOldestFirst,
+      bktParams
+    });
   }
 
   /**
@@ -471,7 +467,6 @@ export class SkillMastery {
     skillFocus = null,
     gradeLevel = null
   }) {
-    const { replayBkt } = await import('../utils/bkt.js');
     const params = await BktSkillParams.getOrCreate(learningOutcomeKey);
     const attempts = await SkillAttempt.listByUserOutcomeAll(userId, learningOutcomeKey);
     const { pKnow, observations } = replayBkt(attempts, params);
@@ -509,8 +504,10 @@ export class SkillMastery {
   }
 
   /**
-   * One mastery upsert: 3-of-4 heuristic (non-twins) plus BKT replay.
-   * Twins skip the heuristic, matching upsertFromAttempt + recomputeBkt.
+   * One mastery upsert per answer: BKT replay, then status from p(Know).
+   * Fail-streak alarm (2+ misses → scaffolding) stays on main questions.
+   * Retries are not BKT evidence (skipped in replay) and a correct retry
+   * does not change status.
    */
   static async applyAttemptAndBkt({
     userId,
@@ -521,11 +518,11 @@ export class SkillMastery {
     consecutiveFails,
     modalityShown,
     isTwin = false,
+    isRetry = false,
     existing = null,
     attemptsOldestFirst = [],
     bktParams = null
   }) {
-    const { replayBkt } = await import('../utils/bkt.js');
     const params = bktParams || (await BktSkillParams.getOrCreate(learningOutcomeKey));
     const { pKnow, observations } = replayBkt(attemptsOldestFirst, params);
     const now = new Date().toISOString();
@@ -536,21 +533,30 @@ export class SkillMastery {
     let consecutiveFailsAtLevel = existing?.consecutiveFailsAtLevel ?? 0;
     let updatedAt = existing?.updatedAt || now;
 
-    if (!isTwin) {
+    if (isTwin) {
+      // Twin evidence is already in p(Know); the fail streak is main-question only.
+      status = statusFromBkt({
+        correct,
+        consecutiveFails: 0,
+        pKnow,
+        observations
+      });
+      if (existing?.status === 'scaffolding' && !isBktMastered(pKnow, observations)) {
+        status = 'scaffolding';
+      }
+    } else {
+      if (isRetry && correct) {
+        // A correct retry follows the correction: no mastery change, streak resets.
+        status = existing?.status && existing.status !== 'unknown' ? existing.status : 'developing';
+        if (status === 'scaffolding') status = 'struggling';
+      } else {
+        status = statusFromBkt({ correct, consecutiveFails, pKnow, observations });
+      }
       if (correct) {
-        const recent = [...(attemptsOldestFirst || [])]
-          .filter((a) => a?.twinRole !== 'twist')
-          .reverse()
-          .slice(0, 4);
-        status = SkillAttempt.meetsMasteredWindow(recent) ? 'mastered' : 'developing';
         lastSuccessGrade = gradeLevel;
         if (modalityShown && modalityShown !== 'mixed') {
           preferredModalityObserved = modalityShown;
         }
-      } else if (consecutiveFails >= 2) {
-        status = 'scaffolding';
-      } else {
-        status = 'struggling';
       }
       consecutiveFailsAtLevel = correct ? 0 : consecutiveFails;
       updatedAt = now;
@@ -613,14 +619,14 @@ export class SkillMastery {
   }
 }
 
-/** Per-skill BKT parameters. Missing keys get the Part 5.2 defaults. */
+/** Per-skill BKT parameters. Missing keys get BKT_DEFAULTS from utils/bkt.js. */
 export class BktSkillParams {
   static tableName = 'bkt_skill_params';
 
   static async getOrCreate(learningOutcomeKey) {
     const key = String(learningOutcomeKey || '').trim();
     if (!key) {
-      return { pL0: 0.3, pT: 0.3, pS: 0.1, pG: 0.2 };
+      return { ...BKT_DEFAULTS };
     }
     const db = getDbClient();
     const { data: existing, error: readErr } = await db
@@ -629,7 +635,7 @@ export class BktSkillParams {
       .eq('learning_outcome_key', key)
       .maybeSingle();
     if (readErr && isMissingBktColumn(readErr)) {
-      return { pL0: 0.3, pT: 0.3, pS: 0.1, pG: 0.2 };
+      return { ...BKT_DEFAULTS };
     }
     if (readErr) throw readErr;
     if (existing) {
@@ -641,27 +647,8 @@ export class BktSkillParams {
       };
     }
 
-    const { data, error } = await db
-      .from(this.tableName)
-      .upsert(
-        {
-          learning_outcome_key: key,
-          p_l0: 0.3,
-          p_t: 0.3,
-          p_s: 0.1,
-          p_g: 0.2,
-          updated_at: new Date().toISOString()
-        },
-        { onConflict: 'learning_outcome_key' }
-      )
-      .select()
-      .single();
-    if (error) throw error;
-    return {
-      pL0: Number(data.p_l0),
-      pT: Number(data.p_t),
-      pS: Number(data.p_s),
-      pG: Number(data.p_g)
-    };
+    // No row yet: use the code defaults without writing. Rows are only for
+    // fitted, per-skill values (was: a default row written on the answer path).
+    return { ...BKT_DEFAULTS };
   }
 }

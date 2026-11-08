@@ -1,5 +1,7 @@
 /**
- * One-shot recompute of skill_mastery under the 3-of-4 mastered rule.
+ * One-shot recompute of skill_mastery: status and p(Know) from a full BKT
+ * replay (retries skipped, guess rate by format). Run after
+ * migration_attempt_evidence.sql and after any BKT parameter change.
  *
  * Usage:
  *   node scripts/recompute-skill-mastery.js           # dry-run (default)
@@ -9,41 +11,51 @@
  * (or accepting that existing "mastered" badges may change).
  */
 import 'dotenv/config';
+import { pathToFileURL } from 'node:url';
 import { getDbClient } from '../config/supabase.js';
-import { SkillAttempt, SkillMastery } from '../models/SkillAttempt.js';
+import { SkillAttempt, SkillMastery, BktSkillParams } from '../models/SkillAttempt.js';
+import { BKT_DEFAULTS, replayBkt, statusFromBkt } from '../utils/bkt.js';
 
 const APPLY = process.argv.includes('--apply');
 
-const statusFromAttempts = (attemptsOldestFirst) => {
-  let status = 'unknown';
+/**
+ * Final status after replaying the full history: BKT p(Know) (retries skipped,
+ * guess by format), with the 2-fail scaffolding alarm from the main-question
+ * streak. Same rule as SkillMastery.applyAttemptAndBkt.
+ */
+export const statusFromAttempts = (attemptsOldestFirst, params = BKT_DEFAULTS) => {
   let consecutiveFails = 0;
   let lastSuccessGrade = null;
   let preferredModalityObserved = null;
   let skillFocus = null;
   let currentGradeLevel = null;
+  let lastMain = null;
 
-  for (let i = 0; i < attemptsOldestFirst.length; i++) {
-    const a = attemptsOldestFirst[i];
+  for (const a of attemptsOldestFirst) {
     skillFocus = a.skillFocus || skillFocus;
     currentGradeLevel = a.gradeLevel || currentGradeLevel;
-
+    if (a.twinRole === 'twist') continue;
+    lastMain = a;
     if (a.correct) {
       consecutiveFails = 0;
       lastSuccessGrade = a.gradeLevel || lastSuccessGrade;
       if (a.modalityShown && a.modalityShown !== 'mixed') {
         preferredModalityObserved = a.modalityShown;
       }
-      // Window: most recent up to 4 ending at this attempt (newest-first slice)
-      const newestFirst = attemptsOldestFirst.slice(0, i + 1).reverse();
-      status = SkillAttempt.meetsMasteredWindow(newestFirst) ? 'mastered' : 'developing';
     } else {
       consecutiveFails += 1;
-      status = consecutiveFails >= 2 ? 'scaffolding' : 'struggling';
     }
   }
 
+  const { pKnow, observations } = replayBkt(attemptsOldestFirst, params);
+  const status = lastMain
+    ? statusFromBkt({ correct: !!lastMain.correct, consecutiveFails, pKnow, observations })
+    : 'unknown';
+
   return {
     status,
+    pKnow,
+    observations,
     consecutiveFailsAtLevel: consecutiveFails,
     lastSuccessGrade,
     preferredModalityObserved,
@@ -100,11 +112,11 @@ async function recomputeAll() {
 
   for (const compound of keySet) {
     const [userId, learningOutcomeKey] = compound.split('::');
-    const attemptsNewest = await SkillAttempt.listByUserOutcome(userId, learningOutcomeKey, {
+    const oldestFirst = await SkillAttempt.listByUserOutcomeAll(userId, learningOutcomeKey, {
       limit: 500
     });
-    const oldestFirst = [...attemptsNewest].reverse();
-    const derived = statusFromAttempts(oldestFirst);
+    const params = await BktSkillParams.getOrCreate(learningOutcomeKey);
+    const derived = statusFromAttempts(oldestFirst, params);
     const existing = await SkillMastery.findByUserAndOutcome(userId, learningOutcomeKey);
 
     if (!oldestFirst.length) {
@@ -114,14 +126,17 @@ async function recomputeAll() {
     }
 
     const nextStatus = derived.status;
-    if (existing?.status === nextStatus) {
+    const pKnowChanged =
+      existing?.bktPKnow == null || Math.abs(existing.bktPKnow - derived.pKnow) > 1e-6;
+    if (existing?.status === nextStatus && !pKnowChanged) {
       unchanged += 1;
       continue;
     }
 
     console.log(
       `${APPLY ? 'UPDATE' : 'WOULD'} ${userId.slice(0, 8)}… / ${learningOutcomeKey.slice(0, 12)}… ` +
-        `${existing?.status || 'none'} → ${nextStatus}`
+        `${existing?.status || 'none'} → ${nextStatus} ` +
+        `(p(Know) ${existing?.bktPKnow?.toFixed?.(2) ?? '–'} → ${derived.pKnow.toFixed(2)}, n=${derived.observations})`
     );
     changed += 1;
 
@@ -137,7 +152,10 @@ async function recomputeAll() {
           last_success_grade: derived.lastSuccessGrade || existing?.lastSuccessGrade || null,
           preferred_modality_observed:
             derived.preferredModalityObserved || existing?.preferredModalityObserved || null,
-          updated_at: new Date().toISOString()
+          updated_at: new Date().toISOString(),
+          bkt_p_know: derived.pKnow,
+          bkt_n_observations: derived.observations,
+          bkt_updated_at: new Date().toISOString()
         },
         { onConflict: 'user_id,learning_outcome_key' }
       );
@@ -152,7 +170,10 @@ async function main() {
   await recomputeAll();
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// pathToFileURL handles Windows drive letters and backslashes.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
