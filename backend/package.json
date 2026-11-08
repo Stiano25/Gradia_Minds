@@ -12,7 +12,8 @@
     "create-admin": "node create-admin.js",
     "reset-admin": "node create-admin.js",
     "seed-parent": "node scripts/seed-parent.js",
-    "backup": "node database/backup.js"
+    "backup": "node database/backup.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [],
   "author": "",

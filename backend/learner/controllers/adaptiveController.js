@@ -120,12 +120,6 @@ export const submitSkillAttempts = async (req, res) => {
         consecutiveFails: correct ? 0 : attemptInSkillStreak,
         modalityShown: modalityShown || profile.preferredModality
       });
-      await SkillMastery.recomputeBkt({
-        userId,
-        learningOutcomeKey,
-        skillFocus: question.skillFocus || outcomeText,
-        gradeLevel: lesson.grade
-      });
 
       try {
         const { recordRemediationFollowup } = await import(
@@ -304,6 +298,10 @@ const recordOneAttempt = async ({
   twinTriggerReason = null,
   sourceQuestionId = null,
   questionParams = null,
+  phase = null,
+  interactionType = null,
+  optionCount = null,
+  responseValue = null,
   masteryRows = []
 }) => {
   const shown = modalityShown || profile.preferredModality || 'mixed';
@@ -333,6 +331,7 @@ const recordOneAttempt = async ({
   }
 
   const priorFails = SkillAttempt.consecutiveFailStreak(priorAttempts, lesson.grade);
+  // A correct retry still resets the streak; a wrong one extends it (the alarm).
   const attemptInSkillStreak = correct ? 1 : priorFails + 1;
   const distractor = (question.distractors || []).find(
     (d) => Number(d.optionIndex) === selected
@@ -356,7 +355,11 @@ const recordOneAttempt = async ({
     twinRole,
     twinTriggerReason,
     sourceQuestionId,
-    questionParams
+    questionParams,
+    phase,
+    interactionType,
+    optionCount,
+    responseValue
   });
 
   const allAttempts = created ? [...priorAttempts, created] : priorAttempts;
@@ -369,6 +372,7 @@ const recordOneAttempt = async ({
     consecutiveFails: correct ? 0 : attemptInSkillStreak,
     modalityShown: shown,
     isTwin,
+    isRetry: phase === 'retry',
     existing,
     attemptsOldestFirst: allAttempts,
     bktParams
@@ -566,6 +570,10 @@ export const nextAdaptiveQuiz = async (req, res) => {
         twinTriggerReason: attemptContext.twinTriggerReason,
         sourceQuestionId: attemptContext.sourceQuestionId,
         questionParams: attemptContext.questionParams,
+        phase: attemptContext.phase,
+        interactionType: attemptContext.interactionType,
+        optionCount: attemptContext.optionCount,
+        responseValue: attemptContext.responseValue,
         masteryRows
       });
       updatedMastery = recorded.mastery || null;

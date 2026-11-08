@@ -25,7 +25,7 @@ const nearly = (a, b, eps = 1e-4) => Math.abs(a - b) < eps;
 
 const runMath = () => {
   const { pL0, pT, pS, pG } = BKT_DEFAULTS;
-  assert(pL0 === 0.3 && pT === 0.3 && pS === 0.1 && pG === 0.2, '5.2 defaults');
+  assert(pL0 === 0.15 && pT === 0.1 && pS === 0.1 && pG === 0.2, 'Nov 2026 retuned defaults');
 
   const afterCorrect = updateAfterObservation(0.3, true);
   const afterWrong = updateAfterObservation(0.3, false);
@@ -45,16 +45,20 @@ const runMath = () => {
   assert(twinSplit < twinBothRight, 'inconsistent twin is weaker than both-correct');
   assert(twinBothWrong < twinSplit, 'both-wrong twin is the strongest not-knowing pair');
 
-  const unpairedOriginal = replayBkt([
-    { id: 'o', correct: true, twinPairId: 'pair-1', twinRole: 'original' }
-  ]);
+  const unpairedOriginal = replayBkt(
+    [{ id: 'o', correct: true, twinPairId: 'pair-1', twinRole: 'original' }],
+    { ...BKT_DEFAULTS, pL0: 0.3 }
+  );
   assert(unpairedOriginal.observations === 1, 'incomplete pair counts as one single');
   assert(nearly(unpairedOriginal.pKnow, afterCorrect), 'unpaired original = single update');
 
-  const completePair = replayBkt([
-    { id: 'o', correct: true, twinPairId: 'pair-1', twinRole: 'original' },
-    { id: 't', correct: false, twinPairId: 'pair-1', twinRole: 'twist' }
-  ]);
+  const completePair = replayBkt(
+    [
+      { id: 'o', correct: true, twinPairId: 'pair-1', twinRole: 'original' },
+      { id: 't', correct: false, twinPairId: 'pair-1', twinRole: 'twist' }
+    ],
+    { ...BKT_DEFAULTS, pL0: 0.3 }
+  );
   assert(completePair.observations === 1, 'complete twin pair is one observation');
   assert(nearly(completePair.pKnow, twinSplit), 'replay uses pair likelihood, not two singles');
 
@@ -193,7 +197,7 @@ const backfillAndCompare = async () => {
 
   if (samples[0]) {
     const seeded = await BktSkillParams.getOrCreate(samples[0].fullOutcome);
-    assert(seeded.pL0 === 0.3, 'lazy param seed uses 5.2 defaults');
+    assert(seeded.pL0 === BKT_DEFAULTS.pL0, 'skills without a fitted row use BKT_DEFAULTS');
   }
 };
 
