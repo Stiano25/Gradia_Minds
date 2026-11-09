@@ -532,8 +532,11 @@ class ApiClient {
       }),
     getScaffold: (lessonId: string) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/scaffold`),
-    startAdaptiveQuiz: (lessonId: string) =>
-      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-start`, { method: 'POST' }),
+    startAdaptiveQuiz: (lessonId: string, opts: { retake?: boolean } = {}) =>
+      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-start`, {
+        method: 'POST',
+        ...(opts.retake ? { body: JSON.stringify({ retake: true }) } : {}),
+      }),
     nextAdaptiveQuiz: (
       lessonId: string,
       data: {
@@ -557,6 +560,24 @@ class ApiClient {
     getPath: () => this.request<any>('/learner/path'),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
   };
+
+  // Parent endpoints (only children linked by an admin are returned)
+  parent = {
+    getChildren: () => this.request<{ children: ParentChildSummary[] }>('/parent/children'),
+  };
+}
+
+export type ParentSkillLabel = 'Knows it' | 'Getting there' | 'Needs help'
+
+export interface ParentChildSummary {
+  id: string
+  name: string
+  grade: string | number | null
+  headline: string
+  counts: Record<ParentSkillLabel, number>
+  activeDaysThisWeek: number
+  skills: { skill: string; label: ParentSkillLabel; updatedAt: string | null }[]
+  recentLessons: { title: string; bestScore: number | null; done: boolean; lastPlayed: string | null }[]
 }
 
 export const api = new ApiClient(API_BASE_URL);

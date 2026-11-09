@@ -197,7 +197,7 @@ export class SkillAttempt {
   static async listByUserOutcomeAll(userId, learningOutcomeKey, { limit = 500, lean = false } = {}) {
     const db = getDbClient();
     const leanSelect =
-      'id, correct, created_at, grade_level, twin_role, twin_pair_id, modality_shown, phase, interaction_type, option_count';
+      'id, correct, created_at, grade_level, twin_role, twin_pair_id, twin_trigger_reason, modality_shown, phase, interaction_type, option_count';
     // Newest `limit` rows, returned oldest first (was: oldest `limit`, which
     // silently dropped the newest attempts once a learner passed the cap).
     const run = (select) =>

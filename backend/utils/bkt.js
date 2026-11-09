@@ -127,7 +127,8 @@ const pairCorrectness = (a, b) => {
 };
 
 /**
- * Replay attempts oldest-first. A completed twin pair is one update;
+ * Replay attempts oldest-first. A completed twin pair is one update (unless
+ * it was triggered by a wrong answer: then both are singles);
  * unpaired attempts (including an original waiting for its twist) are singles.
  * Retry-phase attempts are skipped (not evidence). Guess and slip come from
  * each attempt's format when it is known, else from the skill's params.
@@ -156,7 +157,11 @@ export const replayBkt = (attemptsOldestFirst, params = BKT_DEFAULTS) => {
     if (consumed.has(a.id || a)) continue;
     const pairId = a.twinPairId;
     const mates = pairId ? byPair.get(pairId) || [] : [];
-    if (pairId && mates.length >= 2) {
+    // A twin triggered by a wrong original is answered after the child saw the
+    // correction, so learning may have happened in between: score the two as
+    // separate observations (pT applied between them), not one joint pair.
+    const afterFeedback = mates.some((m) => m?.twinTriggerReason === 'incorrect');
+    if (pairId && mates.length >= 2 && !afterFeedback) {
       const [first, second] = mates;
       consumed.add(first.id || first);
       consumed.add(second.id || second);

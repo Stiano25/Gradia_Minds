@@ -2,10 +2,14 @@
  * Part 5: BKT-lite math + live comparison against the 3-of-4 heuristic.
  *
  * Does not query users (no emails). User ids are truncated.
- * Writes bkt_* columns only — never changes heuristic status.
+ * Read-only by default. With --write it stores p(Know) (see below).
  *
  * Usage (from backend/):
- *   node scripts/verify-bkt-lite.js
+ *   node scripts/verify-bkt-lite.js           # read-only (default)
+ *   node scripts/verify-bkt-lite.js --write   # also store p(Know) via recomputeBkt
+ *
+ * --write upserts whole skill_mastery rows (and creates missing ones), not just
+ * bkt_* columns. Prefer scripts/recompute-skill-mastery.js for a real recompute.
  */
 import 'dotenv/config';
 import { getDbClient } from '../config/supabase.js';
@@ -16,6 +20,8 @@ import {
   updateAfterObservation,
   updateAfterTwinPair
 } from '../utils/bkt.js';
+
+const WRITE = process.argv.includes('--write');
 
 const assert = (condition, message) => {
   if (!condition) throw new Error(message);
@@ -145,13 +151,22 @@ const backfillAndCompare = async () => {
 
     const before = await SkillMastery.findByUserAndOutcome(userId, learningOutcomeKey);
     const heuristicStatus = before?.status || 'unknown';
-    const updated = await SkillMastery.recomputeBkt({
-      userId,
-      learningOutcomeKey,
-      skillFocus: attempts[attempts.length - 1]?.skillFocus || null,
-      gradeLevel: attempts[attempts.length - 1]?.gradeLevel || null
-    });
-    wrote += 1;
+    let updated;
+    if (WRITE) {
+      // recomputeBkt upserts the whole skill_mastery row (and creates one if
+      // missing), so it only runs with --write.
+      updated = await SkillMastery.recomputeBkt({
+        userId,
+        learningOutcomeKey,
+        skillFocus: attempts[attempts.length - 1]?.skillFocus || null,
+        gradeLevel: attempts[attempts.length - 1]?.gradeLevel || null
+      });
+      wrote += 1;
+    } else {
+      const params = await BktSkillParams.getOrCreate(learningOutcomeKey);
+      const { pKnow, observations } = replayBkt(attempts, params);
+      updated = { status: heuristicStatus, bktPKnow: pKnow, bktNObservations: observations };
+    }
 
     if (updated.status !== heuristicStatus && heuristicStatus !== 'unknown') {
       flags.push(
@@ -179,7 +194,11 @@ const backfillAndCompare = async () => {
   }
 
   samples.sort((a, b) => (b.nAttempts || 0) - (a.nAttempts || 0));
-  console.log(`Backfilled BKT for ${wrote} learner/skill pairs (status untouched).`);
+  console.log(
+    WRITE
+      ? `Backfilled BKT for ${wrote} learner/skill pairs (status untouched).`
+      : `Read-only: computed BKT for ${samples.length} learner/skill pairs, wrote nothing (pass --write to store).`
+  );
   console.log('Top pairs by attempt count:');
   for (const s of samples.slice(0, 12)) {
     console.log(

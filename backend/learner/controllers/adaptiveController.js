@@ -413,6 +413,10 @@ export const startAdaptiveQuiz = async (req, res) => {
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
     const lessonId = req.params.lessonId;
+    // Retake: start a fresh attempt even though a finished one exists. The old
+    // review stays in lesson_progress until the new attempt finishes, so
+    // leaving mid-retake loses nothing.
+    const retake = req.body?.retake === true || req.query?.retake === '1';
     const { getDbClient } = await import('../../config/supabase.js');
     const [lesson, profile, masteryRows, progressRes] = await Promise.all([
       Lesson.findByIdForAdaptive(lessonId),
@@ -436,15 +440,19 @@ export const startAdaptiveQuiz = async (req, res) => {
     // If they already finished an attempt, show review (answers + corrections).
     // Do NOT require progress.completed — that is pass/fail only; a finished
     // but below-threshold attempt still has session_review and must not force a retake.
-    if (progress?.session_review) {
+    if (progress?.session_review && !retake) {
       const { buildReviewView } = await import('../services/adaptiveQuizService.js');
       return res.json({
         mode: 'review',
         review: buildReviewView(lesson, progress.session_review),
         progress: progress.progress,
-        completed: !!progress.completed
+        completed: !!progress.completed,
+        canRetake: true
       });
     }
+    const avoidQuestionIds = retake
+      ? (progress?.session_review?.answered || []).map((a) => a?.questionId).filter(Boolean)
+      : [];
 
     if (lesson.subStrandId) {
       const { SubStrand } = await import('../../models/SubStrand.js');
@@ -468,7 +476,8 @@ export const startAdaptiveQuiz = async (req, res) => {
       lesson,
       preferredModality: profile.preferredModality || 'mixed',
       masteryRows,
-      modalitySuccessMap
+      modalitySuccessMap,
+      avoidQuestionIds
     });
 
     if (result.question?.bankEntryId) {
@@ -485,6 +494,7 @@ export const startAdaptiveQuiz = async (req, res) => {
 
     res.json({
       mode: 'adaptive',
+      retake,
       session: signSession(result.session),
       question: result.question,
       meta: result.meta
@@ -605,25 +615,30 @@ export const nextAdaptiveQuiz = async (req, res) => {
       const db = getDbClient();
       const pct = result.review.score?.percentage ?? 0; // first-try only; practiceScore stays in session_review
       const passing = Math.max(lesson.quiz?.passingScore || 60, 60);
-      const completed = pct >= passing;
+
+      const { data: existing } = await db
+        .from('lesson_progress')
+        .select('id, progress, completed, completed_at, session_review')
+        .eq('user_id', userId)
+        .eq('lesson_id', lessonId)
+        .maybeSingle();
+
+      // A retake keeps the best result: a lower score never re-locks the next
+      // lesson. Earlier attempts' scores are kept inside the new review.
+      const { mergeRetakeProgress } = await import('../services/retakeProgress.js');
+      const merged = mergeRetakeProgress({ existing, pct, passing, review: result.review });
+      const completed = merged.completed;
 
       const payload = {
         user_id: userId,
         lesson_id: lessonId,
-        progress: pct,
+        progress: merged.progress,
         completed,
-        completed_at: completed ? new Date().toISOString() : null,
-        session_review: result.review,
+        completed_at: merged.completedAt,
+        session_review: merged.review,
         last_accessed: new Date().toISOString(),
         updated_at: new Date().toISOString()
       };
-
-      const { data: existing } = await db
-        .from('lesson_progress')
-        .select('id')
-        .eq('user_id', userId)
-        .eq('lesson_id', lessonId)
-        .maybeSingle();
 
       if (existing) {
         await db.from('lesson_progress').update(payload).eq('id', existing.id);
@@ -670,7 +685,8 @@ export const nextAdaptiveQuiz = async (req, res) => {
         meta: result.meta,
         lastAnswer: result.lastAnswer,
         review: buildReviewView(lesson, result.review),
-        completed,
+        // This attempt's pass/fail (the stored row keeps the best attempt).
+        completed: pct >= passing,
         topicMastered
       });
     }
