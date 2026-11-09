@@ -6,6 +6,7 @@ import { findSimilarLessonsWithAI } from '../../admin/services/aiService.js';
 import { User } from '../../models/User.js';
 import { getDbClient } from '../../config/supabase.js';
 import { progressMeetsUnlock, lessonIsDone } from '../../utils/lessonUnlock.js';
+import { sortSubjectsByCbc, sortStrandsByCbc } from '../../utils/cbcOrdering.js';
 import { loadStrandUnitUnlock } from '../services/unitGatingService.js';
 
 const GRADE_ORDER = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
@@ -157,7 +158,7 @@ export const getLearnerSubjects = async (req, res) => {
       subjects.map((subject) => subject.id)
     );
 
-    res.json(subjects.filter((subject) => subjectIdsWithStrands.has(subject.id)));
+    res.json(sortSubjectsByCbc(subjects.filter((subject) => subjectIdsWithStrands.has(subject.id))));
   } catch (error) {
     console.error('Error fetching learner subjects:', error);
     res.status(500).json({ error: 'Failed to fetch subjects' });
@@ -192,8 +193,8 @@ export const getLearnerStrands = async (req, res) => {
     );
     const source = withContent.length > 0 ? withContent : strands;
 
-    // Curriculum order, collapse near-duplicate names from re-parsed PDFs
-    res.json(Strand.dedupeByNamePreserveOrder(source));
+    // Curriculum order, collapse near-duplicate names from re-parsed PDFs, sorted by CBC
+    res.json(sortStrandsByCbc(Strand.dedupeByNamePreserveOrder(source)));
   } catch (error) {
     console.error('Error fetching learner strands:', error);
     res.status(500).json({ error: 'Failed to fetch strands' });

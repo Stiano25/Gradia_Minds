@@ -2,9 +2,11 @@ import { SubStrand } from '../../models/SubStrand.js';
 import { Unit } from '../../models/CurriculumGraph.js';
 import { getDbClient } from '../../config/supabase.js';
 import { unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
+import { sortSubStrandsByCbc, sortLessonsByCbc } from '../../utils/cbcOrdering.js';
 
 export const loadStrandUnitUnlock = async (userId, strandId) => {
-  const subStrands = await SubStrand.findByStrand(strandId);
+  const rawSubStrands = await SubStrand.findByStrand(strandId);
+  const subStrands = sortSubStrandsByCbc(rawSubStrands);
   const units = strandId ? await Unit.findByStrand(strandId) : [];
   const unitsBySubStrandId = new Map(units.map((unit) => [unit.subStrandId, unit]));
   if (subStrands.length === 0) {
@@ -37,6 +39,10 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
       duration: row.duration,
       subStrandId: row.sub_strand_id
     });
+  }
+
+  for (const [subId, list] of lessonsBySub.entries()) {
+    lessonsBySub.set(subId, sortLessonsByCbc(list));
   }
 
   const allLessonIds = (lessonRows || []).map((r) => r.id);

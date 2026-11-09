@@ -10,6 +10,12 @@ import { SkillMastery } from '../../models/SkillAttempt.js';
 import { loadStrandUnitUnlock } from './unitGatingService.js';
 import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
 import { complexityBandKey, usesQuestNavigation } from '../../utils/complexityBands.js';
+import {
+  sortSubjectsByCbc,
+  sortStrandsByCbc,
+  sortSubStrandsByCbc,
+  sortLessonsByCbc
+} from '../../utils/cbcOrdering.js';
 
 const overlaySatisfied = (progressByLessonId, extraSatisfiedIds) => {
   const map = new Map(progressByLessonId || []);
@@ -20,10 +26,7 @@ const overlaySatisfied = (progressByLessonId, extraSatisfiedIds) => {
   return map;
 };
 
-const sortLessons = (lessons = []) =>
-  [...lessons].sort(
-    (a, b) => (Number(a.lessonOrder) || 0) - (Number(b.lessonOrder) || 0)
-  );
+const sortLessons = (lessons = []) => sortLessonsByCbc(lessons);
 
 const masteryForLesson = (lesson, masteryRows) => {
   const keys = [
@@ -56,9 +59,7 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
     return { navigationMode, grade: grade || null, complexityBand, catalog: emptyCatalog, task: null };
   }
 
-  const subjects = [...(await Subject.findByGrade(grade))].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  const subjects = sortSubjectsByCbc(await Subject.findByGrade(grade));
   if (subjects.length === 0) {
     return { navigationMode, grade, complexityBand, catalog: emptyCatalog, task: null };
   }
@@ -71,7 +72,9 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
   let picked = null;
 
   for (const subject of orderedSubjects) {
-    const strands = Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id));
+    const strands = sortStrandsByCbc(
+      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+    );
     for (const strand of strands) {
       const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
@@ -157,9 +160,7 @@ export const listLessonChoices = async (userId, grade) => {
     return { grade: grade || null, choices: [] };
   }
 
-  const subjects = [...(await Subject.findByGrade(grade))].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  const subjects = sortSubjectsByCbc(await Subject.findByGrade(grade));
   if (subjects.length === 0) {
     return { grade, choices: [] };
   }
@@ -169,7 +170,9 @@ export const listLessonChoices = async (userId, grade) => {
 
   const choices = [];
   for (const subject of orderedSubjects) {
-    const strands = Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id));
+    const strands = sortStrandsByCbc(
+      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+    );
     for (const strand of strands) {
       const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);

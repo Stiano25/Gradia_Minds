@@ -17,11 +17,14 @@ import {
   unitIsFullyCompleted,
   unlockFlagsForSequence
 } from '../../utils/lessonUnlock.js';
+import {
+  sortSubjectsByCbc,
+  sortStrandsByCbc,
+  sortSubStrandsByCbc,
+  sortLessonsByCbc
+} from '../../utils/cbcOrdering.js';
 
-const sortLessons = (lessons = []) =>
-  [...lessons].sort(
-    (a, b) => (Number(a.lessonOrder) || 0) - (Number(b.lessonOrder) || 0)
-  );
+const sortLessons = (lessons = []) => sortLessonsByCbc(lessons);
 
 const disambiguateLessonTitles = (lessons = []) => {
   const counts = new Map();
@@ -61,9 +64,7 @@ export const listLearnerPath = async (userId, grade) => {
     return { grade: grade || null, currentLessonId: null, subjects: [] };
   }
 
-  const subjects = [...(await Subject.findByGrade(grade))].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  const subjects = sortSubjectsByCbc(await Subject.findByGrade(grade));
   if (subjects.length === 0) {
     return { grade, currentLessonId, subjects: [] };
   }
@@ -73,7 +74,9 @@ export const listLearnerPath = async (userId, grade) => {
 
   const subjectPayloads = [];
   for (const subject of orderedSubjects) {
-    const strands = Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id));
+    const strands = sortStrandsByCbc(
+      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+    );
     const strandPayloads = [];
 
     for (let si = 0; si < strands.length; si++) {
