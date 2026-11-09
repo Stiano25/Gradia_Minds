@@ -24,7 +24,7 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
   const db = getDbClient();
   const { data: lessonRows, error: lessonError } = await db
     .from('lessons')
-    .select('id, title, sub_strand_id, duration, lesson_order')
+    .select('id, title, sub_strand_id, subject_id, strand_id, duration, lesson_order, learning_objectives, quiz')
     .in('sub_strand_id', ids)
     .eq('status', 'approved');
   if (lessonError) throw lessonError;
@@ -37,6 +37,10 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
       title: row.title,
       lessonOrder: row.lesson_order,
       duration: row.duration,
+      subjectId: row.subject_id,
+      strandId: row.strand_id,
+      learningObjectives: row.learning_objectives || [],
+      quiz: row.quiz || null,
       subStrandId: row.sub_strand_id
     });
   }

@@ -67,7 +67,7 @@ const DIFFICULTY_MATCH_BONUS = 5;
  * Combined modality signal: per-outcome evidence, else global preferred (cold-start).
  * Modest by design — UI does not claim a majority “learning style” mix.
  */
-const MODALITY_MATCH_BONUS = 8;
+const MODALITY_MATCH_BONUS = 18;
 /** Placeholder heuristics until real Grade 1 Addition timing data is available. */
 export const TWIN_TIMING_HEURISTIC = Object.freeze({
   minimumBaselineSamples: 2,

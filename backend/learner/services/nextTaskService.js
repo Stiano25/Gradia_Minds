@@ -10,6 +10,7 @@ import { SkillMastery } from '../../models/SkillAttempt.js';
 import { loadStrandUnitUnlock } from './unitGatingService.js';
 import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
 import { complexityBandKey, usesQuestNavigation } from '../../utils/complexityBands.js';
+import { outcomeKey } from '../../utils/outcomeKey.js';
 import {
   sortSubjectsByCbc,
   sortStrandsByCbc,
@@ -41,6 +42,32 @@ const masteryForLesson = (lesson, masteryRows) => {
   }));
 };
 
+const outcomeKeysForLesson = (lesson) => [
+  ...new Set([
+    ...(lesson?.quiz?.questions || []).map((q) => q.learningOutcomeKey),
+    ...(lesson?.learningObjectives || []).map((objective) => outcomeKey(objective))
+  ].filter(Boolean))
+];
+
+const lessonNeed = (lesson, masteryByKey) => {
+  const keys = outcomeKeysForLesson(lesson);
+  const rows = keys.map((key) => masteryByKey.get(key)).filter(Boolean);
+  if (!rows.length) return { score: 0, mastered: false, weak: false };
+  const weakRows = rows.filter(
+    (row) =>
+      ['struggling', 'scaffolding'].includes(row.status) ||
+      (row.bktPKnow != null && row.bktPKnow < 0.4)
+  );
+  const mastered = rows.length === keys.length && rows.every(
+    (row) => row.bktPKnow != null && row.bktPKnow > 0.9
+  );
+  return {
+    score: weakRows.length * 60 + rows.filter((row) => row.status === 'developing').length * 10,
+    mastered,
+    weak: weakRows.length > 0
+  };
+};
+
 /**
  * Walk the learner's grade catalog in curriculum order and return the first
  * unlocked lesson that is not yet satisfied (completed or ≥ 60%).
@@ -68,8 +95,14 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
   const orderedSubjects = subjects.filter((s) => subjectIdsWithStrands.has(s.id));
 
   const masteryRows = await SkillMastery.findByUser(userId);
+  const masteryByKey = new Map(masteryRows.map((row) => [row.learningOutcomeKey, row]));
+  const attempts = await import('../../models/SkillAttempt.js').then(({ SkillAttempt }) =>
+    SkillAttempt.listByUserIds([userId], { limitPerUser: 200 })
+  );
+  const hasHistory = attempts.length >= 5;
   const subjectNamesWithLessons = new Set();
   let picked = null;
+  const autoSatisfiedIds = new Set(extraSatisfiedIds || []);
 
   for (const subject of orderedSubjects) {
     const strands = sortStrandsByCbc(
@@ -78,22 +111,26 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
     for (const strand of strands) {
       const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
-      const progress = overlaySatisfied(progressByLessonId, extraSatisfiedIds);
-      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progress);
       const visible = subStrands.filter((ss) => (lessonsBySub.get(ss.id) || []).length > 0);
       if (visible.length > 0) subjectNamesWithLessons.add(subject.name);
 
       for (let i = 0; i < visible.length; i++) {
         const unit = visible[i];
         const unitIndex = subStrands.findIndex((ss) => ss.id === unit.id);
+        const progress = overlaySatisfied(progressByLessonId, autoSatisfiedIds);
+        const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progress);
         const unlocked = unitIndex < 0 ? true : flags[unitIndex] !== false;
         if (!unlocked) continue;
 
         const lessons = sortLessons(lessonsBySub.get(unit.id) || []);
         for (const row of lessons) {
           if (progressMeetsUnlock(progress.get(row.id))) continue;
-          if (picked) continue;
-          picked = {
+          const need = hasHistory ? lessonNeed(row, masteryByKey) : { score: 0, mastered: false };
+          if (hasHistory && need.mastered && !need.weak) {
+            autoSatisfiedIds.add(row.id);
+            continue;
+          }
+          const candidate = {
             lessonId: row.id,
             progress: Number(progress.get(row.id)?.progress) || 0,
             retake:
@@ -104,6 +141,14 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
             subStrand: unit,
             unitRow: unitsBySubStrandId.get(unit.id) || null
           };
+          candidate.needScore = need.score;
+          if (
+            !picked ||
+            candidate.needScore > picked.needScore ||
+            (candidate.needScore === picked.needScore && candidate.lessonId < picked.lessonId)
+          ) {
+            picked = candidate;
+          }
         }
       }
     }

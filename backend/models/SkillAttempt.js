@@ -297,6 +297,21 @@ export class SkillAttempt {
     }
     if (error) throw error;
 
+    const { data: signalRows, error: signalError } = await db
+      .from('adaptive_modality_signal_log')
+      .select('learning_outcome_key, modality')
+      .eq('user_id', userId)
+      .in('learning_outcome_key', keys)
+      .not('modality', 'is', null);
+    if (signalError) throw signalError;
+    const loggedModalities = new Map();
+    for (const row of signalRows || []) {
+      if (!loggedModalities.has(row.learning_outcome_key)) {
+        loggedModalities.set(row.learning_outcome_key, new Set());
+      }
+      loggedModalities.get(row.learning_outcome_key).add(row.modality);
+    }
+
     const byOutcome = new Map();
     for (const row of data || []) {
       const k = row.learning_outcome_key;
@@ -309,7 +324,11 @@ export class SkillAttempt {
     }
 
     for (const key of keys) {
-      result.set(key, this.deriveSuccessfulModality(byOutcome.get(key) || []));
+      const derived = this.deriveSuccessfulModality(byOutcome.get(key) || []);
+      result.set(
+        key,
+        derived && loggedModalities.get(key)?.has(derived) ? derived : null
+      );
     }
     return result;
   }
