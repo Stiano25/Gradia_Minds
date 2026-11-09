@@ -1,9 +1,3 @@
--- BKT retune (Nov 2026): store what each attempt was, so BKT can
---   * skip retries (asked right after the correction was shown),
---   * set the guess rate by item format (numeric entry vs 2-picture tap),
---   * regrade later from the raw answer if a grading bug is found.
--- Run in the Supabase SQL Editor. Safe to re-run.
-
 ALTER TABLE skill_attempts
   ADD COLUMN IF NOT EXISTS phase TEXT,
   ADD COLUMN IF NOT EXISTS interaction_type TEXT,
