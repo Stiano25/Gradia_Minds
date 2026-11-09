@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import adminRoutes from './admin/routes/index.js';
 import learnerRoutes from './learner/routes/index.js';
+import parentRoutes from './parent/routes/index.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import logger from './utils/logger.js';
 
@@ -52,6 +53,7 @@ export function createApp() {
   // Routes
   app.use('/api/admin', adminRoutes);
   app.use('/api/learner', learnerRoutes);
+  app.use('/api/parent', parentRoutes);
   app.use('/api/auth', learnerRoutes); // Alias for standard auth paths (/api/auth/login, etc.)
 
   // Health check

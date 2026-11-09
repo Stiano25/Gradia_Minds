@@ -33,6 +33,8 @@ import type {
   SkillMasteryItem,
   ParsePdfResponse,
   LearnerProgressReport,
+  ParentChild,
+  ParentChildProgress,
 } from '@/types'
 
 // API Client for backend communication
@@ -559,6 +561,17 @@ class ApiClient {
     getLessonChoices: () => this.request<unknown>('/learner/lesson-choices'),
     getPath: () => this.request<any>('/learner/path'),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
+  };
+
+  parent = {
+    linkChild: (data: { childEmail?: string; childCode?: string }) =>
+      this.request<ParentChild>('/parent/link-child', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
+    getChildProgress: (childId: string) =>
+      this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
   };
 }
 
