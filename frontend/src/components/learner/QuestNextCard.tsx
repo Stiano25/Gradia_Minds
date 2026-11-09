@@ -20,6 +20,7 @@ export type NextTaskPayload = {
   subStrandId: string
   subStrandName: string
   unitId: string | null
+  retake?: boolean
 }
 
 export type NextTaskResponse = {
@@ -112,7 +113,7 @@ export const QuestNextCard = ({
     )
   }
 
-  const href = `/learner/lessons/${task.lessonId}`
+  const href = `/learner/lessons/${task.lessonId}${task.retake ? '?retake=1' : ''}`
   const label = task.progress > 0 ? QUEST_COPY.keepGoing : QUEST_COPY.start
   const animationKey = animationKeyForSubjectName(task.subjectName)
   const progress = Math.max(0, Math.min(100, task.progress || 0))

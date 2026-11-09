@@ -65,6 +65,7 @@ interface AdaptiveQuizPanelProps {
   lesson: Lesson & { isCompleted?: boolean; sessionReview?: unknown; progress?: number }
   lessonId: string
   preferredModality: string
+  retake?: boolean
   onSessionComplete?: (pct: number, passed: boolean, topicMastered?: boolean) => void
   resolveDiagramUrl?: (briefId?: string | null) => string | null
   /** Last lesson of a unit — meter shrinks on correct answers only. */
@@ -72,11 +73,13 @@ interface AdaptiveQuizPanelProps {
 }
 
 const displayPctFromReview = (review: ReviewPayload, grade?: string | number | null) => {
-  const firstTry = review.score?.percentage ?? 0
+  if (typeof review.score?.percentage === 'number') {
+    return review.score.percentage
+  }
   if (isGrade1to3(grade != null ? String(grade) : null) && review.practiceScore?.percentage != null) {
     return review.practiceScore.percentage
   }
-  return firstTry
+  return 0
 }
 
 export const AdaptiveQuizPanel = ({
@@ -85,6 +88,7 @@ export const AdaptiveQuizPanel = ({
   onSessionComplete,
   resolveDiagramUrl,
   checkpoint = null,
+  retake = false,
 }: AdaptiveQuizPanelProps) => {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
@@ -131,7 +135,7 @@ export const AdaptiveQuizPanel = ({
       setLoading(true)
       setError(null)
       try {
-        const res = (await api.learner.startAdaptiveQuiz(lessonId)) as {
+        const res = (await api.learner.startAdaptiveQuiz(lessonId, retake)) as {
           mode: 'adaptive' | 'review'
           session?: Record<string, unknown>
           question?: AdaptiveQuestion
@@ -145,9 +149,7 @@ export const AdaptiveQuizPanel = ({
           setReview(res.review)
           const scored = res.review.score?.correct ?? 0
           setCorrectHits(scored)
-          if (isGrade1to3(lesson.grade)) {
-            notifySessionComplete(res.review, res.completed)
-          }
+          notifySessionComplete(res.review, res.completed)
         } else {
           setMode('adaptive')
           setSession(res.session || null)
@@ -170,7 +172,7 @@ export const AdaptiveQuizPanel = ({
     }
     // lesson.grade is stable per lessonId; notify uses current lesson via closure + ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lessonId])
+  }, [lessonId, retake])
 
   const reviewScorePct = () => {
     if (mode === 'review' && review?.score) return review.score.percentage

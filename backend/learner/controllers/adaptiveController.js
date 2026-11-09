@@ -413,6 +413,7 @@ export const startAdaptiveQuiz = async (req, res) => {
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
     const lessonId = req.params.lessonId;
+    const retake = req.body?.retake === true || req.query?.retake === '1';
     const { getDbClient } = await import('../../config/supabase.js');
     const [lesson, profile, masteryRows, progressRes] = await Promise.all([
       Lesson.findByIdForAdaptive(lessonId),
@@ -436,7 +437,7 @@ export const startAdaptiveQuiz = async (req, res) => {
     // If they already finished an attempt, show review (answers + corrections).
     // Do NOT require progress.completed — that is pass/fail only; a finished
     // but below-threshold attempt still has session_review and must not force a retake.
-    if (progress?.session_review) {
+    if (progress?.session_review && !retake) {
       const { buildReviewView } = await import('../services/adaptiveQuizService.js');
       return res.json({
         mode: 'review',
@@ -468,7 +469,8 @@ export const startAdaptiveQuiz = async (req, res) => {
       lesson,
       preferredModality: profile.preferredModality || 'mixed',
       masteryRows,
-      modalitySuccessMap
+      modalitySuccessMap,
+      previousReview: retake ? progress?.session_review : null
     });
 
     if (result.question?.bankEntryId) {

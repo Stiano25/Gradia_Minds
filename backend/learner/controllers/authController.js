@@ -68,7 +68,7 @@ export const registerLearner = async (req, res) => {
     const user = await User.create({
       name: displayName,
       email: email.trim().toLowerCase(),
-      role: 'learner',
+      role: isParent ? 'parent' : 'learner',
       grade: isParent ? (grade || null) : grade,
       passwordHash
     });

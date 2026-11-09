@@ -10,6 +10,13 @@ import { SkillMastery } from '../../models/SkillAttempt.js';
 import { loadStrandUnitUnlock } from './unitGatingService.js';
 import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
 import { complexityBandKey, usesQuestNavigation } from '../../utils/complexityBands.js';
+import { outcomeKey } from '../../utils/outcomeKey.js';
+import {
+  sortSubjectsByCbc,
+  sortStrandsByCbc,
+  sortSubStrandsByCbc,
+  sortLessonsByCbc
+} from '../../utils/cbcOrdering.js';
 
 const overlaySatisfied = (progressByLessonId, extraSatisfiedIds) => {
   const map = new Map(progressByLessonId || []);
@@ -20,10 +27,7 @@ const overlaySatisfied = (progressByLessonId, extraSatisfiedIds) => {
   return map;
 };
 
-const sortLessons = (lessons = []) =>
-  [...lessons].sort(
-    (a, b) => (Number(a.lessonOrder) || 0) - (Number(b.lessonOrder) || 0)
-  );
+const sortLessons = (lessons = []) => sortLessonsByCbc(lessons);
 
 const masteryForLesson = (lesson, masteryRows) => {
   const keys = [
@@ -36,6 +40,32 @@ const masteryForLesson = (lesson, masteryRows) => {
     learningOutcomeKey,
     status: byKey.get(learningOutcomeKey) || 'unknown'
   }));
+};
+
+const outcomeKeysForLesson = (lesson) => [
+  ...new Set([
+    ...(lesson?.quiz?.questions || []).map((q) => q.learningOutcomeKey),
+    ...(lesson?.learningObjectives || []).map((objective) => outcomeKey(objective))
+  ].filter(Boolean))
+];
+
+const lessonNeed = (lesson, masteryByKey) => {
+  const keys = outcomeKeysForLesson(lesson);
+  const rows = keys.map((key) => masteryByKey.get(key)).filter(Boolean);
+  if (!rows.length) return { score: 0, mastered: false, weak: false };
+  const weakRows = rows.filter(
+    (row) =>
+      ['struggling', 'scaffolding'].includes(row.status) ||
+      (row.bktPKnow != null && row.bktPKnow < 0.4)
+  );
+  const mastered = rows.length === keys.length && rows.every(
+    (row) => row.bktPKnow != null && row.bktPKnow > 0.9
+  );
+  return {
+    score: weakRows.length * 60 + rows.filter((row) => row.status === 'developing').length * 10,
+    mastered,
+    weak: weakRows.length > 0
+  };
 };
 
 /**
@@ -56,9 +86,7 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
     return { navigationMode, grade: grade || null, complexityBand, catalog: emptyCatalog, task: null };
   }
 
-  const subjects = [...(await Subject.findByGrade(grade))].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  const subjects = sortSubjectsByCbc(await Subject.findByGrade(grade));
   if (subjects.length === 0) {
     return { navigationMode, grade, complexityBand, catalog: emptyCatalog, task: null };
   }
@@ -67,37 +95,60 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
   const orderedSubjects = subjects.filter((s) => subjectIdsWithStrands.has(s.id));
 
   const masteryRows = await SkillMastery.findByUser(userId);
+  const masteryByKey = new Map(masteryRows.map((row) => [row.learningOutcomeKey, row]));
+  const attempts = await import('../../models/SkillAttempt.js').then(({ SkillAttempt }) =>
+    SkillAttempt.listByUserIds([userId], { limitPerUser: 200 })
+  );
+  const hasHistory = attempts.length >= 5;
   const subjectNamesWithLessons = new Set();
   let picked = null;
+  const autoSatisfiedIds = new Set(extraSatisfiedIds || []);
 
   for (const subject of orderedSubjects) {
-    const strands = Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id));
+    const strands = sortStrandsByCbc(
+      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+    );
     for (const strand of strands) {
       const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
-      const progress = overlaySatisfied(progressByLessonId, extraSatisfiedIds);
-      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progress);
       const visible = subStrands.filter((ss) => (lessonsBySub.get(ss.id) || []).length > 0);
       if (visible.length > 0) subjectNamesWithLessons.add(subject.name);
 
       for (let i = 0; i < visible.length; i++) {
         const unit = visible[i];
         const unitIndex = subStrands.findIndex((ss) => ss.id === unit.id);
+        const progress = overlaySatisfied(progressByLessonId, autoSatisfiedIds);
+        const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progress);
         const unlocked = unitIndex < 0 ? true : flags[unitIndex] !== false;
         if (!unlocked) continue;
 
         const lessons = sortLessons(lessonsBySub.get(unit.id) || []);
         for (const row of lessons) {
           if (progressMeetsUnlock(progress.get(row.id))) continue;
-          if (picked) continue;
-          picked = {
+          const need = hasHistory ? lessonNeed(row, masteryByKey) : { score: 0, mastered: false };
+          if (hasHistory && need.mastered && !need.weak) {
+            autoSatisfiedIds.add(row.id);
+            continue;
+          }
+          const candidate = {
             lessonId: row.id,
             progress: Number(progress.get(row.id)?.progress) || 0,
+            retake:
+              Number(progress.get(row.id)?.progress) < 60 &&
+              !!progress.get(row.id)?.session_review,
             subject,
             strand,
             subStrand: unit,
             unitRow: unitsBySubStrandId.get(unit.id) || null
           };
+          candidate.needScore = need.score;
+          if (
+            !picked ||
+            candidate.needScore > picked.needScore ||
+            (candidate.needScore === picked.needScore && candidate.lessonId < picked.lessonId)
+          ) {
+            picked = candidate;
+          }
         }
       }
     }
@@ -135,6 +186,7 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
       lessonId: lesson.id,
       title: lesson.title,
       progress: p,
+      retake: !!picked.retake,
       reason: p > 0 ? 'continue' : 'next',
       subjectId: picked.subject.id,
       subjectName: picked.subject.name,
@@ -157,9 +209,7 @@ export const listLessonChoices = async (userId, grade) => {
     return { grade: grade || null, choices: [] };
   }
 
-  const subjects = [...(await Subject.findByGrade(grade))].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  const subjects = sortSubjectsByCbc(await Subject.findByGrade(grade));
   if (subjects.length === 0) {
     return { grade, choices: [] };
   }
@@ -169,7 +219,9 @@ export const listLessonChoices = async (userId, grade) => {
 
   const choices = [];
   for (const subject of orderedSubjects) {
-    const strands = Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id));
+    const strands = sortStrandsByCbc(
+      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+    );
     for (const strand of strands) {
       const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);

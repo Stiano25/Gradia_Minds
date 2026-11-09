@@ -13,6 +13,7 @@ import {
 import {
   DEFAULT_ADDITION_LAYOUT,
   HORIZONTAL_ADDITION_PATTERN,
+  HORIZONTAL_SUBTRACTION_PATTERN,
   VERTICAL_ADDITION_INSTRUCTION,
   VERTICAL_SUBTRACTION_INSTRUCTION,
   renderHorizontalAdditionStem,
@@ -22,8 +23,6 @@ import {
 } from './additionLayout.js';
 import { expectedScalarForQuestion } from './expectedScalar.js';
 import { inferObjectKind } from './objectKinds.js';
-
-const HORIZONTAL_SUBTRACTION_PATTERN = 'What is {a} - {b}?';
 
 const asInt = (value, fallback) => {
   const n = Number(value);
@@ -198,7 +197,11 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
   const layout = resolveAdditionLayout(original.layout);
   // Keep the operation: a subtraction twin must show and grade subtraction.
   const operation = resolveColumnOperation(
-    original.operation || base.constraints?.operation || inferOperationFromFormula(base.answerFormula)
+    original.operation ||
+      base.operation ||
+      base.constraints?.operation ||
+      (base.family === 'subtraction' ? 'subtract' : null) ||
+      inferOperationFromFormula(base.answerFormula)
   );
   const horizontalPattern =
     operation === 'subtract' ? HORIZONTAL_SUBTRACTION_PATTERN : HORIZONTAL_ADDITION_PATTERN;
@@ -221,6 +224,7 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
           a: Number(original.a),
           b: Number(original.b),
           layout: 'horizontal',
+          operation,
           questionText: horizontalPattern
         }),
         id: base.id,
@@ -263,6 +267,7 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
         a: pair.a,
         b: pair.b,
         layout: 'horizontal',
+        operation,
         questionText: horizontalPattern
       }),
       id: base.id,

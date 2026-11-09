@@ -13,13 +13,31 @@ export const DEFAULT_ADDITION_LAYOUT = 'vertical';
 export const VERTICAL_ADDITION_INSTRUCTION = 'Add.';
 export const VERTICAL_SUBTRACTION_INSTRUCTION = 'Subtract.';
 export const HORIZONTAL_ADDITION_PATTERN = 'What is {a} + {b}?';
+export const HORIZONTAL_SUBTRACTION_PATTERN = 'What is {a} - {b}?';
 export const DEFAULT_COLUMN_OPERATION = 'add';
 
 export const resolveColumnOperation = (value) => {
+  if (value && typeof value === 'object') {
+    const raw = String(
+      value.params?.operation ||
+        value.operation ||
+        value.constraints?.operation ||
+        value.family ||
+        ''
+    )
+      .trim()
+      .toLowerCase();
+    if (raw === 'subtract' || raw === 'subtraction' || raw === '-' || raw === 'minus') return 'subtract';
+    const text = String(value.question || value.questionText || '').trim();
+    if (/\b(subtract|subtraction|minus|take\s+away)\b/i.test(text) || /(?:^|[^\w])(?:-|–|—)(?:[^\w]|$)/.test(text)) {
+      return 'subtract';
+    }
+    return DEFAULT_COLUMN_OPERATION;
+  }
   const raw = String(value || '')
     .trim()
     .toLowerCase();
-  if (raw === 'subtract' || raw === 'subtraction' || raw === '-') return 'subtract';
+  if (raw === 'subtract' || raw === 'subtraction' || raw === '-' || raw === 'minus') return 'subtract';
   return DEFAULT_COLUMN_OPERATION;
 };
 
@@ -40,6 +58,11 @@ export const resolveAdditionLayout = (value, { defaultLayout = DEFAULT_ADDITION_
 };
 
 export const renderHorizontalAdditionStem = (a, b, pattern = HORIZONTAL_ADDITION_PATTERN) =>
+  String(pattern)
+    .replaceAll('{a}', String(a))
+    .replaceAll('{b}', String(b));
+
+export const renderHorizontalSubtractionStem = (a, b, pattern = HORIZONTAL_SUBTRACTION_PATTERN) =>
   String(pattern)
     .replaceAll('{a}', String(a))
     .replaceAll('{b}', String(b));

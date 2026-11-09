@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { twistAdditionQuestion } from '../../utils/additionTemplate.js';
 import { BKT_MASTERY } from '../../utils/bkt.js';
-import { resolveInteractionType } from '../../utils/interactionTypes.js';
+import { validatedInteractionType } from '../../utils/interactionTypes.js';
 import {
   expectedCountForQuestion,
   isCountIntoBoxQuestion,
@@ -68,7 +68,7 @@ const DIFFICULTY_MATCH_BONUS = 5;
  * Combined modality signal: per-outcome evidence, else global preferred (cold-start).
  * Modest by design — UI does not claim a majority “learning style” mix.
  */
-const MODALITY_MATCH_BONUS = 8;
+const MODALITY_MATCH_BONUS = 18;
 /** Productive-practice band of p(Know), and its nudge (below outcome +40/+50). */
 const BKT_STEER_ZONE = [0.4, 0.9];
 const BKT_ZONE_BONUS = 12;
@@ -184,7 +184,10 @@ const pickNextTemplateItem = (
 ) => {
   const templates = templatesForSession(lesson);
   if (!templates.length) return null;
-  const exclude = new Set(session.usedParamKeys || []);
+  const exclude = new Set([
+    ...(session.previousParamKeys || []),
+    ...(session.usedParamKeys || [])
+  ]);
   const last = session.lastAttempt;
   let preferScaffold = false;
   if (last && !last.correct) {
@@ -321,6 +324,10 @@ const pickNextMain = (
     .filter((c) => !used.has(c.id));
 
   if (candidates.length === 0) return null;
+  const previousQuestionIds = new Set(session.previousQuestionIds || []);
+  const freshCandidates = candidates.filter((c) => !previousQuestionIds.has(c.id));
+  const candidatePool =
+    freshCandidates.length >= Math.min(candidates.length, 2) ? freshCandidates : candidates;
 
   const score = (c) => {
     let s = 0;
@@ -366,7 +373,7 @@ const pickNextMain = (
 
   let best = null;
   let bestMeta = null;
-  for (const c of candidates) {
+  for (const c of candidatePool) {
     const { score: s, modalitySignal } = score(c);
     if (!best || s > bestMeta.score) {
       best = c;
@@ -496,6 +503,8 @@ const scheduleTwin = ({ session, lesson, question, questionId, correct, response
     ...twisted.question,
     id: twistId,
     isTwistedVariant: true,
+    isTwin: true,
+    twinWeight: 0.5,
     twinPairId: pairId,
     twinOf: questionId,
     diagramBriefId: question.diagramBriefId || null,
@@ -540,13 +549,31 @@ const serveTwin = (session, { force = false } = {}) => {
   return { q: question, i: -1, id: entry.twistQuestionId };
 };
 
-/** First-try (main phase) score only — retries excluded from percentage (Option C). */
+/**
+ * First-try session score — retries excluded from percentage (Option C).
+ * Main questions carry 1.0 point each.
+ * Twin questions (verification check) carry 0.5 points (half marks of original).
+ */
 const firstTryScore = (session) => {
-  const total = session.mainScoreTotal || 0;
-  const correct = session.mainScoreCorrect || 0;
+  const mainTotal = Number(session.mainScoreTotal || 0);
+  const mainCorrect = Number(session.mainScoreCorrect || 0);
+  const twinTotal = Number(session.twinScoreTotal || 0);
+  const twinCorrect = Number(session.twinScoreCorrect || 0);
+
+  const total = Number((mainTotal + twinTotal).toFixed(1));
+  const correct = Number((mainCorrect + twinCorrect).toFixed(1));
   const percentage = total > 0 ? Math.round((correct / total) * 100) : 0;
   const retryCount = session.retryDoneIds?.length || 0;
-  return { correct, total, percentage, retryCount };
+  return {
+    correct,
+    total,
+    percentage,
+    retryCount,
+    mainScoreCorrect: mainCorrect,
+    mainScoreTotal: mainTotal,
+    twinScoreCorrect: twinCorrect,
+    twinScoreTotal: twinTotal
+  };
 };
 
 const pushModalitySignalLog = (session, pick, lesson) => {
@@ -565,7 +592,8 @@ export const createAdaptiveSession = ({
   lesson,
   preferredModality = 'mixed',
   masteryRows = [],
-  modalitySuccessMap = new Map()
+  modalitySuccessMap = new Map(),
+  previousReview = null
 }) => {
   const bank = lesson.quiz?.questions || [];
   const mainTarget = targetMainLengthForLesson(lesson);
@@ -584,9 +612,11 @@ export const createAdaptiveSession = ({
     outcomeFailStreak: {},
     lastAttempt: null,
     preferredModality,
-    // First-try scoring only (Option C) — retries tracked via retryDoneIds
+    // First-try scoring: main items count 1.0, twins count 0.5 (half marks)
     mainScoreCorrect: 0,
     mainScoreTotal: 0,
+    twinScoreCorrect: 0,
+    twinScoreTotal: 0,
     // Persisted into session_review + adaptive_modality_signal_log on complete
     modalitySignalLog: [],
     // displayIndex → originalIndex per questionId (for shuffled options)
@@ -598,6 +628,19 @@ export const createAdaptiveSession = ({
     twinPairs: [],
     twistedQuestions: {},
     usedParamKeys: [],
+    previousQuestionIds: (previousReview?.answered || [])
+      .filter((answer) => answer?.phase === 'main')
+      .map((answer) => answer.questionId)
+      .filter(Boolean),
+    previousParamKeys: (previousReview?.answered || [])
+      .filter((answer) => answer?.phase === 'main' && answer?.questionSnapshot?.templateId)
+      .map((answer) => {
+        const snapshot = answer.questionSnapshot;
+        const params = snapshot.params || {};
+        return params.target != null && params.a == null
+          ? `${snapshot.templateId}:t${params.target}`
+          : `${snapshot.templateId}:${params.a},${params.b}`;
+      }),
     currentTwinPairId: null
   };
 
@@ -668,6 +711,8 @@ export const advanceAdaptiveSession = ({
     outcomeFailStreak: { ...(rawSession.outcomeFailStreak || {}) },
     mainScoreCorrect: rawSession.mainScoreCorrect ?? 0,
     mainScoreTotal: rawSession.mainScoreTotal ?? 0,
+    twinScoreCorrect: rawSession.twinScoreCorrect ?? 0,
+    twinScoreTotal: rawSession.twinScoreTotal ?? 0,
     modalitySignalLog: [...(rawSession.modalitySignalLog || [])],
     optionOrders: { ...(rawSession.optionOrders || {}) },
     matchingRightOrders: { ...(rawSession.matchingRightOrders || {}) },
@@ -689,7 +734,7 @@ export const advanceAdaptiveSession = ({
   const question = live || bank[idx];
   if (!question) throw new Error('Current question payload not found');
   const responseTimeMs = asResponseTimeMs(rawResponseTimeMs);
-  const interactionType = resolveInteractionType(question.interactionType || question.type);
+  const interactionType = validatedInteractionType(question);
   const isDrag = interactionType === 'drag_to_target';
   const isNumeric = interactionType === 'numeric_entry' || isNumericEntryQuestion(question);
   const isMatching = interactionType === 'matching_pairs' || isMatchingPairsQuestion(question);
@@ -762,12 +807,18 @@ export const advanceAdaptiveSession = ({
     ? session.twinPairs.find((pair) => pair.pairId === twinPairId)
     : null;
 
+  const markWeight = isTwin ? 0.5 : phase === 'main' ? 1.0 : 0;
+  const earnedMarks = isTwin ? (correct ? 0.5 : 0) : phase === 'main' ? (correct ? 1.0 : 0) : 0;
+
   const answerRecord = {
     questionId: currentId,
     selectedOptionIndex: selectedDisplay,
     optionOrder: Array.isArray(order) ? order : undefined,
     correct,
     phase,
+    isTwin,
+    markWeight,
+    earnedMarks,
     learningOutcomeKey,
     bloomLevel,
     modality: question.modality || null,
@@ -812,6 +863,12 @@ export const advanceAdaptiveSession = ({
   if (phase === 'main') {
     session.mainScoreTotal += 1;
     if (correct) session.mainScoreCorrect += 1;
+  } else if (phase === 'twin') {
+    // Twin question has half the marks (0.5 weight) of the first question
+    session.twinScoreTotal = Number(((session.twinScoreTotal || 0) + 0.5).toFixed(1));
+    if (correct) {
+      session.twinScoreCorrect = Number(((session.twinScoreCorrect || 0) + 0.5).toFixed(1));
+    }
   }
 
   if (!isTwin) session.lastAttempt = answerRecord;
@@ -1027,5 +1084,3 @@ export const advanceAdaptiveSession = ({
     }
   };
 };
-
-

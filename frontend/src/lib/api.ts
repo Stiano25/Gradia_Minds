@@ -33,6 +33,8 @@ import type {
   SkillMasteryItem,
   ParsePdfResponse,
   LearnerProgressReport,
+  ParentChild,
+  ParentChildProgress,
 } from '@/types'
 
 // API Client for backend communication
@@ -532,8 +534,11 @@ class ApiClient {
       }),
     getScaffold: (lessonId: string) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/scaffold`),
-    startAdaptiveQuiz: (lessonId: string) =>
-      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-start`, { method: 'POST' }),
+    startAdaptiveQuiz: (lessonId: string, retake = false) =>
+      this.request<unknown>(
+        `/learner/lessons/${lessonId}/adaptive-start${retake ? '?retake=1' : ''}`,
+        { method: 'POST' }
+      ),
     nextAdaptiveQuiz: (
       lessonId: string,
       data: {
@@ -557,8 +562,18 @@ class ApiClient {
     getPath: () => this.request<any>('/learner/path'),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
   };
+
+  parent = {
+    linkChild: (data: { childEmail?: string; childCode?: string }) =>
+      this.request<ParentChild>('/parent/link-child', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
+    getChildProgress: (childId: string) =>
+      this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+  };
 }
 
 export const api = new ApiClient(API_BASE_URL);
 export default api;
-

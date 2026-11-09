@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useState, useEffect, useCallback } from 'react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
@@ -20,6 +20,7 @@ import { LessonDiscussion } from '@/components/learner/LessonDiscussion'
 
 export const LessonView = () => {
   const { id } = useParams()
+  const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const user = useAuthStore((s) => s.user)
   const { path } = useLearnerPath({ enabled: usesQuestNavigation(user?.grade) })
@@ -340,11 +341,13 @@ export const LessonView = () => {
         if (lessonData.isCompleted || (lessonData.progress != null && lessonData.progress >= 60)) {
           setShowResults(true)
           setSessionPassed(true)
-          const storedPractice = lessonData.sessionReview?.practiceScore?.percentage
+          const storedScore = lessonData.sessionReview?.score?.percentage
           setSessionPct(
-            isGrade1to3(lessonData.grade) && typeof storedPractice === 'number'
-              ? storedPractice
-              : lessonData.progress || 100
+            typeof storedScore === 'number'
+              ? storedScore
+              : typeof lessonData.progress === 'number'
+                ? lessonData.progress
+                : 100
           )
           try {
             const mastery = (await api.learner.getSkillMastery()) as Array<{
@@ -555,6 +558,7 @@ export const LessonView = () => {
                     <AdaptiveQuizPanel
                       lesson={lesson as Lesson & { isCompleted?: boolean; progress?: number }}
                       lessonId={id!}
+                      retake={searchParams.get('retake') === '1'}
                       preferredModality={preferredModality}
                       resolveDiagramUrl={resolveDiagramUrl}
                       onSessionComplete={handleAdaptiveSessionComplete}
@@ -587,6 +591,15 @@ export const LessonView = () => {
                                 {performanceMessage.title} {sessionPct}%
                               </h3>
                               <p className="text-base mb-2">{performanceMessage.message}</p>
+                              {!sessionPassed && sessionPct < 60 && (
+                                <Link
+                                  to={`/learner/lessons/${id}?retake=1`}
+                                  className={learnerButton('primary', 'md')}
+                                >
+                                  <BookOpen className="w-5 h-5" />
+                                  Retake quiz
+                                </Link>
+                              )}
                               {!questNav && (
                                 <p className="text-sm text-ev-muted">
                                   Scroll up to see every question and your choices in review mode.

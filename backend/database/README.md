@@ -18,13 +18,14 @@ The easiest way to create the database tables is through Supabase's SQL Editor:
 ## What the Migration Creates
 
 The migration script creates:
-- ✅ `users` table - User accounts (admin/learner)
+- ✅ `users` table - User accounts (admin/learner/parent)
 - ✅ `curriculum_designs` table - Curriculum designs by grade
 - ✅ `subjects` table - Subjects from curriculum designs
 - ✅ `strands` table - Strands (AI-generated from PDFs)
 - ✅ `lessons` table - Lessons (AI-generated from strands)
 - ✅ `notes` table - Educational notes
 - ✅ `quizzes` table - Quizzes
+- ✅ `parent_child_links` table - Parent-to-child account links
 - ✅ Indexes for performance
 - ✅ Automatic `updated_at` triggers
 
@@ -45,6 +46,10 @@ This will verify your connection and provide step-by-step instructions.
 
 **Error: "relation does not exist"**
 - Tables haven't been created yet. Run the migration.
+
+**Error: `Could not find the table 'public.parent_child_links' in the schema cache`**
+- The parent dashboard code is deployed, but the table has not been created in this Supabase project.
+- Run `backend/database/migration_parent_child_links.sql` in Supabase SQL Editor, or run the complete `backend/database/migrations.sql` file.
 
 **Error: "permission denied"**
 - Make sure you're using the correct Supabase project
@@ -68,7 +73,6 @@ npm start
 Test the API:
 - Health: http://localhost:3000/api/health
 - Dashboard: http://localhost:3000/api/admin/dashboard/metrics
-
 
 
 

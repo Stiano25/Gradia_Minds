@@ -1,7 +1,3 @@
--- Migration to add learner-specific features
--- Run this in your Supabase SQL Editor
-
--- Add grade column to users table
 ALTER TABLE users 
 ADD COLUMN IF NOT EXISTS grade TEXT CHECK (grade IN ('K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'));
 

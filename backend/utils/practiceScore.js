@@ -103,6 +103,7 @@ const matchingFirstTryCredit = (attempt) => {
 export const computePracticeScore = (session = {}, lesson = {}) => {
   const answered = session.answered || [];
   const mains = answered.filter((a) => a.phase === 'main');
+  const twins = answered.filter((a) => a.phase === 'twin');
   const retriesByOriginal = new Map();
   for (const a of answered) {
     if (a.phase !== 'retry') continue;
@@ -145,16 +146,31 @@ export const computePracticeScore = (session = {}, lesson = {}) => {
         tier = 'retry';
       }
     }
-    return { questionId: attempt.questionId, credit, tier };
+    return { questionId: attempt.questionId, credit, tier, weight: 1.0, isTwin: false };
   });
 
-  const total = items.length;
-  const creditSum = items.reduce((sum, item) => sum + item.credit, 0);
-  const percentage = total > 0 ? Math.round((creditSum / total) * 100) : 0;
+  const twinItems = twins.map((attempt) => {
+    const question = lookupQuestion(session, lesson, attempt.questionId, attempt.questionSnapshot);
+    let credit = 0;
+    let tier = 'miss';
+    if (attempt.correct) {
+      credit = 0.5; // half marks of first try
+      tier = 'first_try';
+    } else if (isNearMiss(attempt, question)) {
+      credit = 0.375; // 0.75 * 0.5
+      tier = 'near_miss';
+    }
+    return { questionId: attempt.questionId, credit, tier, weight: 0.5, isTwin: true };
+  });
+
+  const allItems = [...items, ...twinItems];
+  const maxPossible = mains.length * 1.0 + twins.length * 0.5;
+  const creditSum = allItems.reduce((sum, item) => sum + item.credit, 0);
+  const percentage = maxPossible > 0 ? Math.round((creditSum / maxPossible) * 100) : 0;
   return {
     percentage,
-    total,
-    creditSum,
-    items
+    total: Number(maxPossible.toFixed(1)),
+    creditSum: Number(creditSum.toFixed(2)),
+    items: allItems
   };
 };

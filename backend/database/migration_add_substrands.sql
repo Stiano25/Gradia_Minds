@@ -1,7 +1,3 @@
--- Migration to add sub-strands table and update lessons table
--- Run this if you already have the database tables
-
--- Add sub_strands table
 CREATE TABLE IF NOT EXISTS sub_strands (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   name TEXT NOT NULL,

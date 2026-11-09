@@ -9,6 +9,51 @@ export interface User {
   grade?: Grade
 }
 
+export interface ParentChild {
+  id: string
+  name: string
+  email: string
+  grade: string | null
+  linkedAt?: string
+}
+
+export interface ParentChildProgress {
+  child: ParentChild
+  summary: {
+    lessonsCompleted: number
+    lessonsStarted: number
+    averageScore: number | null
+    timeSpentMinutes: number
+    masteryRate: number | null
+  }
+  strands: Array<{
+    subject: string
+    strand: string
+    subStrand: string
+    completedLessons: number
+    lessons: number
+    averageScore: number | null
+  }>
+  recentScores: Array<{
+    lessonId: string
+    title: string
+    score: number
+    completedAt: string | null
+  }>
+  strengths: Array<{
+    learningOutcomeKey: string
+    skillFocus: string
+    status: string
+    bktPKnow: number | null
+  }>
+  weaknesses: Array<{
+    learningOutcomeKey: string
+    skillFocus: string
+    status: string
+    bktPKnow: number | null
+  }>
+}
+
 export type ContentType = 'video' | 'interactive' | 'reading'
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 export type Grade = 'K' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12'
@@ -346,4 +391,3 @@ export interface LearnerProgress {
 }
 
 export * from './api'
-

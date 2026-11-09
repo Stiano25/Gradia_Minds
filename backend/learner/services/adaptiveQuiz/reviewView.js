@@ -1,4 +1,4 @@
-import { resolveInteractionType } from '../../../utils/interactionTypes.js';
+import { validatedInteractionType } from '../../../utils/interactionTypes.js';
 import {
   isCountIntoBoxQuestion,
   expectedCountForQuestion
@@ -74,7 +74,7 @@ export const buildReviewView = (lesson, sessionReview) => {
       diagramBriefId: q.diagramBriefId,
       skillFocus: q.skillFocus,
       bloomLevel: q.bloomLevel,
-      interactionType: resolveInteractionType(q.interactionType || q.type),
+      interactionType: validatedInteractionType(q),
       activity: q.activity || undefined,
       objectPool: q.params?.objectPool != null ? Number(q.params.objectPool) : undefined,
       objectKind: q.params?.objectKind || undefined,
@@ -89,26 +89,27 @@ export const buildReviewView = (lesson, sessionReview) => {
       totalPairs: a.totalPairs,
       submittedPairs: a.submittedPairs,
       ...(isNumericEntryQuestion(q) && hasIntegerAddends(q.params)
-        ? {
-            layout: resolveAdditionLayout(q.params.layout),
-            addends: { a: Number(q.params.a), b: Number(q.params.b) },
-            operation: resolveColumnOperation(q.params.operation),
-            scaffoldCarry:
-              resolveColumnOperation(q.params.operation) === 'subtract'
-                ? false
-                : resolveScaffoldCarry(q.params.scaffoldCarry, {
-                    layout: resolveAdditionLayout(q.params.layout)
-                  }),
-            question:
-              resolveAdditionLayout(q.params.layout) === 'vertical'
-                ? verticalAdditionInstruction(
-                    q.question,
-                    resolveColumnOperation(q.params.operation)
-                  )
-                : q.question
-          }
+        ? (() => {
+            const op = resolveColumnOperation(q);
+            const layout = resolveAdditionLayout(q.params.layout);
+            return {
+              layout,
+              addends: { a: Number(q.params.a), b: Number(q.params.b) },
+              operation: op,
+              scaffoldCarry:
+                op === 'subtract'
+                  ? false
+                  : resolveScaffoldCarry(q.params.scaffoldCarry, { layout }),
+              question:
+                layout === 'vertical'
+                  ? verticalAdditionInstruction(q.question, op)
+                  : q.question
+            };
+          })()
         : {}),
-      phase: a.phase
+      phase: a.phase,
+      isTwin: a.phase === 'twin',
+      markWeight: a.phase === 'twin' ? 0.5 : 1.0
     });
   }
 
