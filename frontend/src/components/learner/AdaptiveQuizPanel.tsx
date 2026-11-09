@@ -72,11 +72,13 @@ interface AdaptiveQuizPanelProps {
 }
 
 const displayPctFromReview = (review: ReviewPayload, grade?: string | number | null) => {
-  const firstTry = review.score?.percentage ?? 0
+  if (typeof review.score?.percentage === 'number') {
+    return review.score.percentage
+  }
   if (isGrade1to3(grade != null ? String(grade) : null) && review.practiceScore?.percentage != null) {
     return review.practiceScore.percentage
   }
-  return firstTry
+  return 0
 }
 
 export const AdaptiveQuizPanel = ({

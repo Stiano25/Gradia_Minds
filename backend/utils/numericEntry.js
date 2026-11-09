@@ -13,6 +13,7 @@ import {
 import {
   DEFAULT_ADDITION_LAYOUT,
   HORIZONTAL_ADDITION_PATTERN,
+  HORIZONTAL_SUBTRACTION_PATTERN,
   VERTICAL_ADDITION_INSTRUCTION,
   VERTICAL_SUBTRACTION_INSTRUCTION,
   renderHorizontalAdditionStem,
@@ -186,11 +187,19 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
 
   const original = base.params || {};
   const layout = resolveAdditionLayout(original.layout);
+  const op = resolveColumnOperation(
+    original.operation || base.operation || (base.family === 'subtraction' ? 'subtract' : null)
+  );
+  const isSub = op === 'subtract';
+  const defaultPattern = isSub ? HORIZONTAL_SUBTRACTION_PATTERN : HORIZONTAL_ADDITION_PATTERN;
+  const defaultFormula = isSub ? 'a - b' : 'a + b';
+
   const shared = {
     skillFocus: base.skillFocus,
     bloomLevel: base.bloomLevel,
     learningOutcomeIndex: base.learningOutcomeIndex,
-    objectKind: original.objectKind
+    objectKind: original.objectKind,
+    operation: op
   };
 
   // Vertical original → same {a,b} shown horizontally (format transfer, not a new sum).
@@ -203,12 +212,13 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
           a: Number(original.a),
           b: Number(original.b),
           layout: 'horizontal',
-          questionText: HORIZONTAL_ADDITION_PATTERN
+          operation: op,
+          questionText: isSub ? HORIZONTAL_SUBTRACTION_PATTERN : HORIZONTAL_ADDITION_PATTERN
         }),
         id: base.id,
         templateId: base.templateId,
         learningOutcomeKey: base.learningOutcomeKey,
-        answerFormula: String(base.answerFormula || 'a + b'),
+        answerFormula: String(base.answerFormula || defaultFormula),
         constraints: normalizeAdditionConstraints(base.constraints)
       }
     };
@@ -218,9 +228,9 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
     ...base,
     template: true,
     interactionType: 'numeric_entry',
-    questionText: base.questionText || HORIZONTAL_ADDITION_PATTERN,
+    questionText: base.questionText || defaultPattern,
     constraints: normalizeAdditionConstraints(base.constraints),
-    answerFormula: String(base.answerFormula || 'a + b'),
+    answerFormula: String(base.answerFormula || defaultFormula),
     distractorFormulas: []
   };
   const normalized = normalizeAdditionTemplateQuestion(asTemplate);
@@ -243,12 +253,13 @@ export const twistNumericEntryQuestion = (question = {}, { random = Math.random 
         a: pair.a,
         b: pair.b,
         layout: 'horizontal',
-        questionText: HORIZONTAL_ADDITION_PATTERN
+        operation: op,
+        questionText: isSub ? HORIZONTAL_SUBTRACTION_PATTERN : HORIZONTAL_ADDITION_PATTERN
       }),
       id: base.id,
       templateId: base.templateId,
       learningOutcomeKey: base.learningOutcomeKey,
-      answerFormula: String(base.answerFormula || 'a + b')
+      answerFormula: String(base.answerFormula || defaultFormula)
     }
   };
 };

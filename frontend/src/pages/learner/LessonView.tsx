@@ -340,11 +340,13 @@ export const LessonView = () => {
         if (lessonData.isCompleted || (lessonData.progress != null && lessonData.progress >= 60)) {
           setShowResults(true)
           setSessionPassed(true)
-          const storedPractice = lessonData.sessionReview?.practiceScore?.percentage
+          const storedScore = lessonData.sessionReview?.score?.percentage
           setSessionPct(
-            isGrade1to3(lessonData.grade) && typeof storedPractice === 'number'
-              ? storedPractice
-              : lessonData.progress || 100
+            typeof storedScore === 'number'
+              ? storedScore
+              : typeof lessonData.progress === 'number'
+                ? lessonData.progress
+                : 100
           )
           try {
             const mastery = (await api.learner.getSkillMastery()) as Array<{

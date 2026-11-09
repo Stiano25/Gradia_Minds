@@ -52,22 +52,24 @@ const loadInitialState = () => {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
       const parsed = JSON.parse(saved)
-      const info = getLevelInfo(parsed.xp || 150)
+      const xp = Number(parsed.xp) || 0
+      const streakDays = Number(parsed.streakDays) || 0
+      const info = getLevelInfo(xp)
       return {
-        xp: parsed.xp || 150,
-        streakDays: parsed.streakDays || 3,
-        lastActiveDate: parsed.lastActiveDate || new Date().toISOString().split('T')[0],
+        xp,
+        streakDays,
+        lastActiveDate: parsed.lastActiveDate || null,
         ...info,
       }
     }
   } catch (e) {
     console.error('Failed to load gamification state:', e)
   }
-  const defaultXp = 250 // Give new learners an exciting initial boost
+  const defaultXp = 0
   return {
     xp: defaultXp,
-    streakDays: 3,
-    lastActiveDate: new Date().toISOString().split('T')[0],
+    streakDays: 0,
+    lastActiveDate: null,
     ...getLevelInfo(defaultXp),
   }
 }
