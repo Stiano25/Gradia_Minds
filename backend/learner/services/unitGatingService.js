@@ -50,7 +50,7 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
   if (userId && allLessonIds.length > 0) {
     const { data: progressData, error: progressError } = await db
       .from('lesson_progress')
-      .select('lesson_id, progress, completed')
+      .select('lesson_id, progress, completed, session_review')
       .eq('user_id', userId)
       .in('lesson_id', allLessonIds);
     if (progressError) throw progressError;

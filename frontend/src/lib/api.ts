@@ -532,8 +532,11 @@ class ApiClient {
       }),
     getScaffold: (lessonId: string) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/scaffold`),
-    startAdaptiveQuiz: (lessonId: string) =>
-      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-start`, { method: 'POST' }),
+    startAdaptiveQuiz: (lessonId: string, retake = false) =>
+      this.request<unknown>(
+        `/learner/lessons/${lessonId}/adaptive-start${retake ? '?retake=1' : ''}`,
+        { method: 'POST' }
+      ),
     nextAdaptiveQuiz: (
       lessonId: string,
       data: {
@@ -561,4 +564,3 @@ class ApiClient {
 
 export const api = new ApiClient(API_BASE_URL);
 export default api;
-

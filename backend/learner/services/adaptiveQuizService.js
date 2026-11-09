@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { twistAdditionQuestion } from '../../utils/additionTemplate.js';
-import { resolveInteractionType } from '../../utils/interactionTypes.js';
+import { validatedInteractionType } from '../../utils/interactionTypes.js';
 import {
   expectedCountForQuestion,
   isCountIntoBoxQuestion,
@@ -180,7 +180,10 @@ const pickNextTemplateItem = (
 ) => {
   const templates = templatesForSession(lesson);
   if (!templates.length) return null;
-  const exclude = new Set(session.usedParamKeys || []);
+  const exclude = new Set([
+    ...(session.previousParamKeys || []),
+    ...(session.usedParamKeys || [])
+  ]);
   const last = session.lastAttempt;
   let preferScaffold = false;
   if (last && !last.correct) {
@@ -317,6 +320,10 @@ const pickNextMain = (
     .filter((c) => !used.has(c.id));
 
   if (candidates.length === 0) return null;
+  const previousQuestionIds = new Set(session.previousQuestionIds || []);
+  const freshCandidates = candidates.filter((c) => !previousQuestionIds.has(c.id));
+  const candidatePool =
+    freshCandidates.length >= Math.min(candidates.length, 2) ? freshCandidates : candidates;
 
   const score = (c) => {
     let s = 0;
@@ -354,7 +361,7 @@ const pickNextMain = (
 
   let best = null;
   let bestMeta = null;
-  for (const c of candidates) {
+  for (const c of candidatePool) {
     const { score: s, modalitySignal } = score(c);
     if (!best || s > bestMeta.score) {
       best = c;
@@ -573,7 +580,8 @@ export const createAdaptiveSession = ({
   lesson,
   preferredModality = 'mixed',
   masteryRows = [],
-  modalitySuccessMap = new Map()
+  modalitySuccessMap = new Map(),
+  previousReview = null
 }) => {
   const bank = lesson.quiz?.questions || [];
   const mainTarget = targetMainLengthForLesson(lesson);
@@ -608,6 +616,19 @@ export const createAdaptiveSession = ({
     twinPairs: [],
     twistedQuestions: {},
     usedParamKeys: [],
+    previousQuestionIds: (previousReview?.answered || [])
+      .filter((answer) => answer?.phase === 'main')
+      .map((answer) => answer.questionId)
+      .filter(Boolean),
+    previousParamKeys: (previousReview?.answered || [])
+      .filter((answer) => answer?.phase === 'main' && answer?.questionSnapshot?.templateId)
+      .map((answer) => {
+        const snapshot = answer.questionSnapshot;
+        const params = snapshot.params || {};
+        return params.target != null && params.a == null
+          ? `${snapshot.templateId}:t${params.target}`
+          : `${snapshot.templateId}:${params.a},${params.b}`;
+      }),
     currentTwinPairId: null
   };
 
@@ -701,7 +722,7 @@ export const advanceAdaptiveSession = ({
   const question = live || bank[idx];
   if (!question) throw new Error('Current question payload not found');
   const responseTimeMs = asResponseTimeMs(rawResponseTimeMs);
-  const interactionType = resolveInteractionType(question.interactionType || question.type);
+  const interactionType = validatedInteractionType(question);
   const isDrag = interactionType === 'drag_to_target';
   const isNumeric = interactionType === 'numeric_entry' || isNumericEntryQuestion(question);
   const isMatching = interactionType === 'matching_pairs' || isMatchingPairsQuestion(question);
@@ -1032,5 +1053,3 @@ export const advanceAdaptiveSession = ({
     }
   };
 };
-
-

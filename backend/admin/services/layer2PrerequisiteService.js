@@ -4,6 +4,7 @@ import { CurriculumOutcome, PrerequisiteEdge } from '../../models/CurriculumGrap
 import { Strand } from '../../models/Strand.js';
 import { Subject } from '../../models/Subject.js';
 import { Lesson } from '../../models/Lesson.js';
+import { SkillMastery } from '../../models/SkillAttempt.js';
 import { oneOrNull } from '../../utils/dbResult.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
 
@@ -451,9 +452,21 @@ export const tryRouteViaApprovedLayer2Edge = async (
   });
   if (!edges.length) return null;
 
+  const masteryRows = await SkillMastery.findByUser(userId);
+  const masteryByOutcome = new Map(
+    masteryRows.map((row) => [row.learningOutcomeKey, row])
+  );
   const ranked = [...edges].sort((a, b) => Number(b.confidence) - Number(a.confidence));
   for (const edge of ranked) {
     const prereq = await CurriculumOutcome.findById(edge.prerequisiteOutcomeId);
+    const prerequisiteMastery = prereq
+      ? masteryByOutcome.get(prereq.outcomeKey)
+      : null;
+    const isWeak =
+      prerequisiteMastery &&
+      (['struggling', 'scaffolding'].includes(prerequisiteMastery.status) ||
+        (prerequisiteMastery.bktPKnow != null && prerequisiteMastery.bktPKnow < 0.6));
+    if (!isWeak) continue;
     const lesson = await findLessonForOutcome(prereq);
     if (!lesson) continue;
 

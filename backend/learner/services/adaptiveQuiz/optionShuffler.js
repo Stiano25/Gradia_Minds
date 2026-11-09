@@ -1,4 +1,4 @@
-import { resolveInteractionType } from '../../../utils/interactionTypes.js';
+import { validatedInteractionType } from '../../../utils/interactionTypes.js';
 import {
   hasIntegerAddends,
   resolveAdditionLayout,
@@ -114,7 +114,7 @@ export const publicQuestion = (q, indexInBank, session = null) => {
   if (session) {
     session.optionOrders = { ...(session.optionOrders || {}), [id]: shuffled.order };
   }
-  const interactionType = resolveInteractionType(q.interactionType || q.type);
+  const interactionType = validatedInteractionType(q);
   const numericFields = interactionType === 'numeric_entry' ? publicNumericFields(q) : {};
   const isMatching = interactionType === 'matching_pairs' || isMatchingPairsQuestion(q);
   let matchingRight = Array.isArray(q.right) ? q.right : [];

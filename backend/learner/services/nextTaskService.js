@@ -96,6 +96,9 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
           picked = {
             lessonId: row.id,
             progress: Number(progress.get(row.id)?.progress) || 0,
+            retake:
+              Number(progress.get(row.id)?.progress) < 60 &&
+              !!progress.get(row.id)?.session_review,
             subject,
             strand,
             subStrand: unit,
@@ -138,6 +141,7 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
       lessonId: lesson.id,
       title: lesson.title,
       progress: p,
+      retake: !!picked.retake,
       reason: p > 0 ? 'continue' : 'next',
       subjectId: picked.subject.id,
       subjectName: picked.subject.name,

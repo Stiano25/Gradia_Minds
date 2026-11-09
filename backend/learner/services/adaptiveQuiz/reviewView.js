@@ -1,4 +1,4 @@
-import { resolveInteractionType } from '../../../utils/interactionTypes.js';
+import { validatedInteractionType } from '../../../utils/interactionTypes.js';
 import {
   isCountIntoBoxQuestion,
   expectedCountForQuestion
@@ -74,7 +74,7 @@ export const buildReviewView = (lesson, sessionReview) => {
       diagramBriefId: q.diagramBriefId,
       skillFocus: q.skillFocus,
       bloomLevel: q.bloomLevel,
-      interactionType: resolveInteractionType(q.interactionType || q.type),
+      interactionType: validatedInteractionType(q),
       activity: q.activity || undefined,
       objectPool: q.params?.objectPool != null ? Number(q.params.objectPool) : undefined,
       objectKind: q.params?.objectKind || undefined,
