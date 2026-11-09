@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { twistAdditionQuestion } from '../../utils/additionTemplate.js';
+import { BKT_MASTERY } from '../../utils/bkt.js';
 import { validatedInteractionType } from '../../utils/interactionTypes.js';
 import {
   expectedCountForQuestion,
@@ -68,6 +69,9 @@ const DIFFICULTY_MATCH_BONUS = 5;
  * Modest by design — UI does not claim a majority “learning style” mix.
  */
 const MODALITY_MATCH_BONUS = 18;
+/** Productive-practice band of p(Know), and its nudge (below outcome +40/+50). */
+const BKT_STEER_ZONE = [0.4, 0.9];
+const BKT_ZONE_BONUS = 12;
 /** Placeholder heuristics until real Grade 1 Addition timing data is available. */
 export const TWIN_TIMING_HEURISTIC = Object.freeze({
   minimumBaselineSamples: 2,
@@ -353,6 +357,14 @@ const pickNextMain = (
       if (diff === 'easy') s += DIFFICULTY_MATCH_BONUS;
     } else if (mastery?.status === 'mastered' || mastery?.status === 'developing') {
       if (diff === 'advanced') s += DIFFICULTY_MATCH_BONUS;
+    }
+
+    // BKT steering: practise where it helps most (p(Know) 0.4–0.9); ease off
+    // outcomes already mastered. Kept below the outcome (+40/+50) bonuses.
+    const pKnow = mastery?.bktPKnow;
+    if (Number.isFinite(pKnow)) {
+      if (pKnow >= BKT_STEER_ZONE[0] && pKnow <= BKT_STEER_ZONE[1]) s += BKT_ZONE_BONUS;
+      else if (pKnow >= BKT_MASTERY.pKnow) s -= BKT_ZONE_BONUS;
     }
 
     s += Math.random() * 3;
@@ -1049,7 +1061,26 @@ export const advanceAdaptiveSession = ({
       twinTriggerReason: twinPair?.triggerReason || scheduledTwin?.triggerReason || null,
       sourceQuestionId: isTwin ? question.twinOf : currentId,
       questionParams: question.params || null,
-      bankEntryId: question.bankEntryId || null
+      bankEntryId: question.bankEntryId || null,
+      // Evidence metadata for BKT (skip retries, guess rate by format) and regrading.
+      phase,
+      interactionType: isMatching
+        ? 'matching_pairs'
+        : isDrag
+          ? 'drag_to_target'
+          : isNumeric
+            ? 'numeric_entry'
+            : interactionType,
+      optionCount: Array.isArray(question.options) && question.options.length >= 2
+        ? question.options.length
+        : null,
+      responseValue: isNumeric
+        ? { submitted: submittedValue, expected: expectedValue }
+        : isDrag
+          ? { placed: selectedOriginal, expected: expectedCount }
+          : isMatching
+            ? { matched: matchingGrade?.matched ?? null, total: matchingGrade?.total ?? null }
+            : { selected: selectedOriginal }
     }
   };
 };
