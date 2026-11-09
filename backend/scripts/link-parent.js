@@ -12,17 +12,22 @@ import 'dotenv/config';
 import { pathToFileURL } from 'node:url';
 import { getDbClient } from '../config/supabase.js';
 import { User } from '../models/User.js';
+import { publicUser } from '../learner/controllers/authController.js';
 
 export const linkParent = async (parentEmail, childEmail, { remove = false } = {}) => {
   const parent = await User.findByEmail(parentEmail, true);
   const child = await User.findByEmail(childEmail, true);
   if (!parent) throw new Error(`No user with email ${parentEmail}`);
   if (!child) throw new Error(`No user with email ${childEmail}`);
-  if (parent.role !== 'parent') {
-    throw new Error(`${parentEmail} has role "${parent.role}", expected "parent"`);
+  // Same rule as login: older databases store parents as 'learner' and login
+  // promotes them by email/name, so check the effective role, not the column.
+  const parentRole = publicUser(parent).role;
+  if (parentRole !== 'parent') {
+    throw new Error(`${parentEmail} signs in as "${parentRole}", expected "parent"`);
   }
-  if (child.role !== 'learner') {
-    throw new Error(`${childEmail} has role "${child.role}", expected "learner"`);
+  const childRole = publicUser(child).role;
+  if (childRole !== 'learner') {
+    throw new Error(`${childEmail} signs in as "${childRole}", expected "learner"`);
   }
 
   const db = getDbClient();
