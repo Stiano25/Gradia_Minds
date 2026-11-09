@@ -1,7 +1,3 @@
--- EduVibe Database Schema
--- Run this in your Supabase SQL Editor
-
--- Enable UUID extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- Users table (if not using Supabase Auth)
@@ -14,6 +10,10 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+ALTER TABLE users ADD CONSTRAINT users_role_check
+  CHECK (role IN ('admin', 'learner', 'parent'));
 
 -- Curriculum Designs table
 -- Each curriculum design is per subject, named as: Grade{number}_{SubjectName}_Curriculum Design
@@ -134,6 +134,21 @@ CREATE TABLE IF NOT EXISTS quizzes (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Parent-child account links
+CREATE TABLE IF NOT EXISTS parent_child_links (
+  parent_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  child_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  linked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (parent_id, child_id),
+  CONSTRAINT parent_child_links_distinct_users CHECK (parent_id <> child_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_parent_child_links_parent
+  ON parent_child_links(parent_id);
+
+CREATE INDEX IF NOT EXISTS idx_parent_child_links_child
+  ON parent_child_links(child_id);
+
 -- Create indexes for better query performance
 CREATE INDEX IF NOT EXISTS idx_subjects_curriculum_design ON subjects(curriculum_design_id);
 CREATE INDEX IF NOT EXISTS idx_subjects_grade ON subjects(grade);
@@ -179,4 +194,3 @@ CREATE TRIGGER update_notes_updated_at BEFORE UPDATE ON notes
 
 CREATE TRIGGER update_quizzes_updated_at BEFORE UPDATE ON quizzes
   FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-

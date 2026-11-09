@@ -1,5 +1,3 @@
--- Part 5: BKT-lite runs alongside the 3-of-4 heuristic. Does not replace status.
-
 CREATE TABLE IF NOT EXISTS bkt_skill_params (
   learning_outcome_key TEXT PRIMARY KEY,
   p_l0 DOUBLE PRECISION NOT NULL DEFAULT 0.3,

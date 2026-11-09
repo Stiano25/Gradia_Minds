@@ -1,6 +1,3 @@
--- Learner model: profiles, skill attempts, mastery
--- Run in Supabase SQL Editor
-
 CREATE TABLE IF NOT EXISTS learner_profiles (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE UNIQUE,

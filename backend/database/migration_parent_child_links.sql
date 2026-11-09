@@ -1,4 +1,3 @@
--- Parent-child account links.
 CREATE TABLE IF NOT EXISTS parent_child_links (
   parent_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   child_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
