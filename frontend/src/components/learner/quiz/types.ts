@@ -115,3 +115,13 @@ export type MultipleChoiceReviewProps = {
   diagramUrl: string | null
   visualBrief?: VisualBriefLite | null
 }
+
+/** Stars for one finished lesson, plus the child's running totals. */
+export type LessonRewards = {
+  stars: number
+  flags: { finished: boolean; keptTrying: boolean; beatOwnBest: boolean }
+  countsTowardGoal: boolean
+  totalStars: number
+  weekLessons: number
+  weeklyGoal: number
+}

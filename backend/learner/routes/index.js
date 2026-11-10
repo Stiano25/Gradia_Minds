@@ -26,6 +26,7 @@ import {
 import { getProgressReport } from '../controllers/progressReportController.js';
 import { getLessonChoices, getNextTask } from '../controllers/nextTaskController.js';
 import { getLearnerPath } from '../controllers/pathController.js';
+import { getRewards } from '../controllers/rewardsController.js';
 import { registerLearner, loginLearner, refreshToken } from '../controllers/authController.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
 import { authLimiter } from '../../middleware/rateLimiter.js';
@@ -53,6 +54,7 @@ router.get('/progress-report', getProgressReport);
 router.get('/next-task', getNextTask);
 router.get('/lesson-choices', getLessonChoices);
 router.get('/path', getLearnerPath);
+router.get('/rewards', getRewards);
 router.get('/lessons/:lessonId/scaffold', getScaffoldForLesson);
 router.post('/lessons/:lessonId/adaptive-start', startAdaptiveQuiz);
 router.post('/lessons/:lessonId/adaptive-next', nextAdaptiveQuiz);

@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Printer,
   ArrowRight,
-  Flame,
   Star,
   AlertCircle,
 } from 'lucide-react'
@@ -27,13 +26,16 @@ import {
 } from 'recharts'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
-import { useGamificationStore } from '@/store/useGamificationStore'
+import { useRewardsStore } from '@/store/useRewardsStore'
 import { StatCardSkeleton } from '@/components/ui/Skeleton'
 import type { LearnerProgressReport } from '@/types/api'
 
 export const LearnerProgress = () => {
   const { user } = useAuthStore()
-  const { xp, streakDays, level, levelTitle } = useGamificationStore()
+  const { totalStars, weekLessons, weeklyGoal, loaded: rewardsLoaded, load: loadRewards } = useRewardsStore()
+  useEffect(() => {
+    if (!rewardsLoaded) void loadRewards()
+  }, [rewardsLoaded, loadRewards])
   const [report, setReport] = useState<LearnerProgressReport | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -108,7 +110,7 @@ export const LearnerProgress = () => {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              CBC Competency & Mastery Tracking • Level {level} {levelTitle}
+              CBC Competency & Mastery Tracking
             </p>
           </div>
         </div>
@@ -160,27 +162,27 @@ export const LearnerProgress = () => {
             </div>
           </div>
 
-          {/* Card 3: Active Streak */}
+          {/* Card 3: Weekly goal */}
           <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-orange-200 p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
-              <Flame className="w-6 h-6 fill-orange-500" />
+              <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 font-semibold">Study Streak</p>
+              <p className="text-xs text-slate-500 font-semibold">Lessons this week</p>
               <h3 className="text-xl sm:text-2xl font-black text-orange-950">
-                {streakDays} Days
+                {Math.min(weekLessons, weeklyGoal)}/{weeklyGoal}
               </h3>
             </div>
           </div>
 
-          {/* Card 4: Total XP */}
+          {/* Card 4: Stars */}
           <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-amber-200 p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
               <Star className="w-6 h-6 fill-amber-400" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 font-semibold">Learner Points</p>
-              <h3 className="text-xl sm:text-2xl font-black text-amber-950">{xp} XP</h3>
+              <p className="text-xs text-slate-500 font-semibold">Stars</p>
+              <h3 className="text-xl sm:text-2xl font-black text-amber-950">{totalStars}</h3>
             </div>
           </div>
         </div>

@@ -29,3 +29,17 @@ test('a high quiz score alone no longer unlocks the next lesson', () => {
   assert.equal(progressMeetsUnlock({ progress: 100, completed: false }), false);
   assert.equal(progressMeetsUnlock({ progress: 0, completed: true }), true);
 });
+
+import { unitBadgeEarned } from '../utils/lessonUnlock.js';
+
+const lessonWith = (id, key) => ({ id, quiz: { questions: [{ learningOutcomeKey: key }] } });
+
+test('unit badge needs every lesson done and every skill mastered', () => {
+  const lessons = [lessonWith('l1', 'a'), lessonWith('l2', 'b')];
+  const done = new Map([['l1', { completed: true }], ['l2', { completed: true }]]);
+  const mastered = (key) => ({ learningOutcomeKey: key, status: 'mastered' });
+  assert.equal(unitBadgeEarned(lessons, done, [mastered('a'), mastered('b')]), true);
+  assert.equal(unitBadgeEarned(lessons, done, [mastered('a'), { learningOutcomeKey: 'b', status: 'developing' }]), false);
+  assert.equal(unitBadgeEarned(lessons, new Map([['l1', { completed: true }]]), [mastered('a'), mastered('b')]), false);
+  assert.equal(unitBadgeEarned([{ id: 'l3', quiz: { questions: [] } }], new Map([['l3', { completed: true }]]), []), false);
+});

@@ -20,6 +20,8 @@ import { StepButton } from '@/components/learner/player/StepButton'
 import { IdlePauseOverlay } from '@/components/learner/player/IdlePauseOverlay'
 import { useIdlePause } from '@/hooks/useIdlePause'
 import { FinishCard } from '@/components/learner/player/FinishCard'
+import type { LessonRewards } from '@/components/learner/quiz/types'
+import { useRewardsStore } from '@/store/useRewardsStore'
 
 export const LessonView = () => {
   const { id } = useParams()
@@ -35,6 +37,7 @@ export const LessonView = () => {
   const [showResults, setShowResults] = useState(false)
   // Which part of the lesson the child is on. Reset when the lesson changes.
   const [stage, setStage] = useState<LessonStage>('hook')
+  const [rewards, setRewards] = useState<LessonRewards | null>(null)
   const idle = useIdlePause(stage === 'show' || (stage === 'practice' && !showResults))
   const [sessionPassed, setSessionPassed] = useState(false)
   const [nextLessons, setNextLessons] = useState<Lesson[]>([])
@@ -79,6 +82,7 @@ export const LessonView = () => {
     setSessionPassed(false)
     setTopicMastered(false)
     setScaffoldOffer(null)
+    setRewards(null)
     setStage('practice')
     setAttemptNonce((n) => n + 1)
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -87,9 +91,18 @@ export const LessonView = () => {
   const handleAdaptiveSessionComplete = async (
     _pct: number,
     passed: boolean,
-    masteredFromSession = false
+    masteredFromSession = false,
+    earned?: LessonRewards
   ) => {
     if (!lesson || !id) return
+    setRewards(earned ?? null)
+    if (earned) {
+      useRewardsStore.getState().set({
+        totalStars: earned.totalStars,
+        weekLessons: earned.weekLessons,
+        weeklyGoal: earned.weeklyGoal,
+      })
+    }
     setShowResults(true)
     setStage('finish')
     setSessionPassed(!!passed)
@@ -153,6 +166,7 @@ export const LessonView = () => {
         setSessionPassed(false)
         setTopicMastered(false)
         setAttemptNonce(0)
+        setRewards(null)
         setStage('hook')
         const lessonData = (await api.learner.getLesson(id)) as Lesson & {
           isCompleted?: boolean
@@ -345,6 +359,7 @@ export const LessonView = () => {
                     <FinishCard
                       passed={sessionPassed}
                       mastered={topicMastered}
+                      rewards={rewards}
                       onAgain={startRetake}
                     />
 

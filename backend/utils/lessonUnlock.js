@@ -57,6 +57,21 @@ export const unitIsFullyCompleted = (lessons = [], progressByLessonId) => {
   });
 };
 
+/**
+ * Unit badge: every approved lesson in the unit is done AND every skill those lessons
+ * teach is mastered (p(Know) 0.95 with at least 4 answers). Moving on needs less than
+ * this; the badge is for really knowing the whole unit.
+ */
+export const unitBadgeEarned = (lessons = [], progressByLessonId, masteryRows = []) => {
+  if (!unitIsFullyCompleted(lessons, progressByLessonId)) return false;
+  const keys = new Set(
+    lessons.flatMap((l) => (l.quiz?.questions || []).map((q) => q.learningOutcomeKey)).filter(Boolean)
+  );
+  if (keys.size === 0) return false;
+  const byKey = new Map((masteryRows || []).map((m) => [m.learningOutcomeKey, m]));
+  return [...keys].every((k) => byKey.get(k)?.status === 'mastered');
+};
+
 /** Last approved lesson in order must meet the unlock threshold. Empty banks are not satisfied. */
 export const lastLessonSatisfied = (lessons = [], progressByLessonId) => {
   if (!Array.isArray(lessons) || lessons.length === 0) return false;

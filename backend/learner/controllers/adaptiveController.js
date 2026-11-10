@@ -5,6 +5,7 @@ import { findScaffoldLesson } from '../../admin/services/scaffoldService.js';
 import { outcomeKey } from '../../utils/outcomeKey.js';
 import { signSession, verifySession, stripSignature } from '../services/sessionSigner.js';
 import { skillsKnown } from '../../utils/lessonUnlock.js';
+import { recordLessonRewards } from '../services/rewardsService.js';
 
 const getUserId = (req) => req.user?.id || null;
 
@@ -614,7 +615,7 @@ export const nextAdaptiveQuiz = async (req, res) => {
       const freshMastery = await SkillMastery.findByUser(userId);
       const { data: existingProgress } = await db
         .from('lesson_progress')
-        .select('completed, completed_at')
+        .select('completed, completed_at, progress, session_review')
         .eq('user_id', userId)
         .eq('lesson_id', lessonId)
         .maybeSingle();
@@ -676,6 +677,13 @@ export const nextAdaptiveQuiz = async (req, res) => {
         outcomeKeys.length > 0 &&
         outcomeKeys.every((k) => byKey.get(k) === 'mastered');
 
+      const rewards = await recordLessonRewards({
+        userId,
+        lessonId,
+        review: result.review,
+        existingProgress
+      });
+
       return res.json({
         mode: 'adaptive',
         session: signSession(result.session),
@@ -684,7 +692,8 @@ export const nextAdaptiveQuiz = async (req, res) => {
         lastAnswer: result.lastAnswer,
         review: buildReviewView(lesson, result.review),
         completed,
-        topicMastered
+        topicMastered,
+        rewards
       });
     }
 
