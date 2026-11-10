@@ -5,7 +5,7 @@ import { skillsKnown, progressMeetsUnlock, MOVE_ON_P_KNOW } from '../utils/lesso
 const row = (key, bktPKnow, status = 'developing') => ({ learningOutcomeKey: key, bktPKnow, status });
 
 test('moves on when every skill is known well enough', () => {
-  assert.equal(skillsKnown(['a', 'b'], [row('a', 0.85), row('b', 0.9)]), true);
+  assert.equal(skillsKnown(['a', 'b'], [row("a", 0.92), row("b", 0.95)]), true);
 });
 
 test('one weak skill keeps the lesson open', () => {

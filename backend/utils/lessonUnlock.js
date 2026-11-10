@@ -12,7 +12,7 @@
  * p(Know) at which a skill counts as known well enough to move on ("Almost there"
  * or better). A setting: the unit badge still needs full mastery (0.95, 4 answers).
  */
-export const MOVE_ON_P_KNOW = 0.8;
+export const MOVE_ON_P_KNOW = 0.9;
 
 /**
  * Every skill the lesson teaches is known. Skills with no mastery row, or no BKT
