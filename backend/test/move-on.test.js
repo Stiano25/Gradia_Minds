@@ -43,3 +43,21 @@ test('unit badge needs every lesson done and every skill mastered', () => {
   assert.equal(unitBadgeEarned(lessons, new Map([['l1', { completed: true }]]), [mastered('a'), mastered('b')]), false);
   assert.equal(unitBadgeEarned([{ id: 'l3', quiz: { questions: [] } }], new Map([['l3', { completed: true }]]), []), false);
 });
+
+import { overlayKnownLessons, unlockFlagsForSequence } from '../utils/lessonUnlock.js';
+
+test('a skipped lesson whose skills are known does not block the next unit', () => {
+  const units = [{ id: 'u1' }, { id: 'u2' }];
+  const lessonsBySub = new Map([
+    ['u1', [{ id: 'l1', quiz: { questions: [{ learningOutcomeKey: 'a' }] } }]],
+    ['u2', [{ id: 'l2', quiz: { questions: [{ learningOutcomeKey: 'b' }] } }]]
+  ]);
+  const progress = new Map();
+  const known = [{ learningOutcomeKey: 'a', status: 'developing', bktPKnow: 0.95 }];
+  assert.deepEqual(unlockFlagsForSequence(units, lessonsBySub, progress), [true, false]);
+  const overlaid = overlayKnownLessons(lessonsBySub, progress, known);
+  assert.deepEqual(unlockFlagsForSequence(units, lessonsBySub, overlaid), [true, true]);
+  assert.equal(progress.size, 0, 'real progress is untouched');
+  const unknown = overlayKnownLessons(lessonsBySub, progress, [{ learningOutcomeKey: 'a', status: 'developing', bktPKnow: 0.5 }]);
+  assert.deepEqual(unlockFlagsForSequence(units, lessonsBySub, unknown), [true, false]);
+});

@@ -28,6 +28,26 @@ export const skillsKnown = (outcomeKeys = [], masteryRows = [], threshold = MOVE
   });
 };
 
+/**
+ * Progress map for unlock decisions only: a lesson the child never played still counts
+ * as done when they already know every skill it teaches (the "next task" suggestion
+ * skips such lessons, so the unit gate must agree or the suggested lesson looks locked).
+ * Display and badges keep using the real progress rows.
+ */
+export const overlayKnownLessons = (lessonsBySub, progressByLessonId, masteryRows = []) => {
+  const map = new Map(progressByLessonId || []);
+  for (const lessons of lessonsBySub.values()) {
+    for (const lesson of lessons) {
+      if (progressMeetsUnlock(map.get(lesson.id))) continue;
+      const keys = [
+        ...new Set((lesson.quiz?.questions || []).map((q) => q.learningOutcomeKey).filter(Boolean))
+      ];
+      if (skillsKnown(keys, masteryRows)) map.set(lesson.id, { completed: true, progress: 100 });
+    }
+  }
+  return map;
+};
+
 /** This lesson is done for unlocking the next one and for node display. */
 export const progressMeetsUnlock = (progress) => !!progress && progress.completed === true;
 

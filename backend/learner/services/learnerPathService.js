@@ -84,9 +84,9 @@ export const listLearnerPath = async (userId, grade) => {
 
     for (let si = 0; si < strands.length; si++) {
       const strand = strands[si];
-      const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
+      const { subStrands, lessonsBySub, progressByLessonId, unlockProgress, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
-      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progressByLessonId);
+      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
       const units = [];
 
       for (let i = 0; i < subStrands.length; i++) {
@@ -102,7 +102,7 @@ export const listLearnerPath = async (userId, grade) => {
         const labelled = disambiguateLessonTitles(approved);
 
         const lessons = labelled.map((row, li) => {
-          const prev = li > 0 ? progressByLessonId.get(approved[li - 1].id) : null;
+          const prev = li > 0 ? unlockProgress.get(approved[li - 1].id) : null;
           const p = progressByLessonId.get(row.id);
           return {
             lessonId: row.id,

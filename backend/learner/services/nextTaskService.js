@@ -222,9 +222,9 @@ export const listLessonChoices = async (userId, grade) => {
       Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
     );
     for (const strand of strands) {
-      const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
+      const { subStrands, lessonsBySub, progressByLessonId, unlockProgress, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
-      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progressByLessonId);
+      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
       const visible = (subStrands || []).filter(
         (ss) => (lessonsBySub.get(ss.id) || []).length > 0
       );
@@ -235,7 +235,7 @@ export const listLessonChoices = async (userId, grade) => {
         const lessons = sortLessons(lessonsBySub.get(unit.id) || []);
         for (let i = 0; i < lessons.length; i++) {
           const row = lessons[i];
-          const prev = i > 0 ? progressByLessonId.get(lessons[i - 1].id) : null;
+          const prev = i > 0 ? unlockProgress.get(lessons[i - 1].id) : null;
           const p = progressByLessonId.get(row.id);
           choices.push({
             lessonId: row.id,
