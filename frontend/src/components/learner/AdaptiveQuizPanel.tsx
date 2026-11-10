@@ -149,6 +149,8 @@ export const AdaptiveQuizPanel = ({
   )
   const [selected, setSelected] = useState<number | null>(null)
   const [flash, setFlash] = useState<LiveFlash | null>(null)
+  // Question id whose hint the child has opened. Sent with the answer so it counts as guided practice.
+  const [hintOpenFor, setHintOpenFor] = useState<string | null>(null)
   const [review, setReview] = useState<ReviewPayload | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [soundOn, setSoundOn] = useState(isQuizSoundOn)
@@ -273,6 +275,7 @@ export const AdaptiveQuizPanel = ({
         submittedValue,
         submittedPairs,
         responseTimeMs,
+        ...(hintOpenFor === question.id ? { hintUsed: true } : {}),
       })) as NextResponse
 
       if (res.lastAnswer) {
@@ -525,6 +528,24 @@ export const AdaptiveQuizPanel = ({
           <AnswerCharacterReaction correct={flash.correct} runKey={`${question.id}-${flash.correct}`} />
         ) : null}
       </div>
+      {question.hint && !flash ? (
+        hintOpenFor === question.id ? (
+          <p
+            className="rounded-ev-md bg-brand-sun/15 px-4 py-3 font-hint text-xl text-brand-ink"
+            data-quiz-hint="true"
+          >
+            {question.hint}
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setHintOpenFor(question.id)}
+            className="min-h-12 rounded-full border-2 border-brand-sun px-5 font-brand text-base font-bold text-brand-ink hover:bg-brand-sun/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+          >
+            Need a hint?
+          </button>
+        )
+      ) : null}
     </div>
   )
 }

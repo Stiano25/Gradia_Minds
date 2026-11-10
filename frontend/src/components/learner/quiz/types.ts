@@ -17,6 +17,8 @@ export type AdaptiveQuestion = {
   options: QuizOption[]
   points?: number
   skillFocus?: string
+  /** Help ladder step 1: a nudge toward the method, never the answer. */
+  hint?: string
   bloomLevel?: string
   difficulty?: 'easy' | 'intermediate' | 'advanced' | string
   modality?: string

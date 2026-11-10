@@ -505,7 +505,7 @@ export const nextAdaptiveQuiz = async (req, res) => {
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
     const lessonId = req.params.lessonId;
-    const { session, selectedOptionIndex, placedCount, submittedValue, submittedPairs, responseTimeMs } = req.body || {};
+    const { session, selectedOptionIndex, placedCount, submittedValue, submittedPairs, responseTimeMs, hintUsed } = req.body || {};
     if (
       !session ||
       (selectedOptionIndex === undefined || selectedOptionIndex === null) &&
@@ -547,6 +547,7 @@ export const nextAdaptiveQuiz = async (req, res) => {
       submittedValue,
       submittedPairs,
       responseTimeMs,
+      hintUsed: hintUsed === true,
       masteryRows,
       modalitySuccessMap
     });

@@ -548,6 +548,7 @@ class ApiClient {
         submittedValue?: string | number
         submittedPairs?: number[][]
         responseTimeMs: number
+        hintUsed?: boolean
       }
     ) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-next`, {

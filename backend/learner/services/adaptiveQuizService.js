@@ -705,6 +705,7 @@ export const advanceAdaptiveSession = ({
   submittedValue: rawSubmittedValue,
   submittedPairs: rawSubmittedPairs,
   responseTimeMs: rawResponseTimeMs,
+  hintUsed = false,
   masteryRows = [],
   modalitySuccessMap = new Map()
 }) => {
@@ -826,6 +827,7 @@ export const advanceAdaptiveSession = ({
     optionOrder: Array.isArray(order) ? order : undefined,
     correct,
     phase,
+    ...(hintUsed ? { hintUsed: true } : {}),
     isTwin,
     markWeight,
     earnedMarks,
@@ -1094,7 +1096,8 @@ export const advanceAdaptiveSession = ({
       questionParams: question.params || null,
       bankEntryId: question.bankEntryId || null,
       // Evidence metadata for BKT (skip retries, guess rate by format) and regrading.
-      phase,
+      // A main answer given after a hint is guided practice, not independent evidence.
+      phase: hintUsed && phase === 'main' ? 'guided' : phase,
       interactionType: isMatching
         ? 'matching_pairs'
         : isDrag
