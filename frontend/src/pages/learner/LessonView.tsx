@@ -160,7 +160,7 @@ export const LessonView = () => {
           sessionReview?: { score?: { percentage?: number }; practiceScore?: { percentage?: number } }
         }
         setLesson(lessonData)
-        if (lessonData.isCompleted || (lessonData.progress != null && lessonData.progress >= 60)) {
+        if (lessonData.isCompleted) {
           setShowResults(true)
           setStage('finish')
           setSessionPassed(true)

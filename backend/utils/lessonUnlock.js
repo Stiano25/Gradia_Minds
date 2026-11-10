@@ -1,18 +1,35 @@
 /**
  * Two different "finished" rules. Do not mix them.
  *
- * 1. Lenient DONE — unlock + learner node/status (`isCompleted` on learner APIs):
- *    `completed === true` OR `progress >= LESSON_PASS_THRESHOLD`.
+ * 1. DONE — unlock + learner node/status (`isCompleted` on learner APIs):
+ *    `completed === true`. A lesson is completed when the child knows its skills
+ *    (see `skillsKnown`), not when a quiz score reaches a percentage.
  * 2. Strict FULLY COMPLETED — future unit-complete celebration only:
  *    every approved lesson in the unit has `completed === true`.
  */
-export const LESSON_PASS_THRESHOLD = 60;
 
-/** Lenient: this lesson is done for unlocking the next one and for node display. */
-export const progressMeetsUnlock = (progress) => {
-  if (!progress) return false;
-  return progress.completed === true || Number(progress.progress) >= LESSON_PASS_THRESHOLD;
+/**
+ * p(Know) at which a skill counts as known well enough to move on ("Almost there"
+ * or better). A setting: the unit badge still needs full mastery (0.95, 4 answers).
+ */
+export const MOVE_ON_P_KNOW = 0.8;
+
+/**
+ * Every skill the lesson teaches is known. Skills with no mastery row, or no BKT
+ * estimate yet, are not known. A lesson with no skills never counts.
+ */
+export const skillsKnown = (outcomeKeys = [], masteryRows = [], threshold = MOVE_ON_P_KNOW) => {
+  if (!Array.isArray(outcomeKeys) || outcomeKeys.length === 0) return false;
+  const byKey = new Map((masteryRows || []).map((m) => [m.learningOutcomeKey, m]));
+  return outcomeKeys.every((key) => {
+    const row = byKey.get(key);
+    if (!row) return false;
+    return row.status === 'mastered' || Number(row.bktPKnow) >= threshold;
+  });
 };
+
+/** This lesson is done for unlocking the next one and for node display. */
+export const progressMeetsUnlock = (progress) => !!progress && progress.completed === true;
 
 /** Alias of progressMeetsUnlock — use at display/status call sites so the intent is obvious. */
 export const lessonIsDone = progressMeetsUnlock;

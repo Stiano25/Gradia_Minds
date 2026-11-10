@@ -4,6 +4,7 @@ import { Lesson } from '../../models/Lesson.js';
 import { findScaffoldLesson } from '../../admin/services/scaffoldService.js';
 import { outcomeKey } from '../../utils/outcomeKey.js';
 import { signSession, verifySession, stripSignature } from '../services/sessionSigner.js';
+import { skillsKnown } from '../../utils/lessonUnlock.js';
 
 const getUserId = (req) => req.user?.id || null;
 
@@ -606,15 +607,25 @@ export const nextAdaptiveQuiz = async (req, res) => {
       const { getDbClient } = await import('../../config/supabase.js');
       const db = getDbClient();
       const pct = result.review.score?.percentage ?? 0; // first-try only; practiceScore stays in session_review
-      const passing = Math.max(lesson.quiz?.passingScore || 60, 60);
-      const completed = pct >= passing;
+      // Moving on depends on the child knowing the skills, not on a score. A lesson
+      // that was done once stays done, so a weaker retake never re-locks the next one.
+      const outcomeKeys = lessonOutcomeKeys(lesson);
+      const freshMastery = await SkillMastery.findByUser(userId);
+      const { data: existingProgress } = await db
+        .from('lesson_progress')
+        .select('completed, completed_at')
+        .eq('user_id', userId)
+        .eq('lesson_id', lessonId)
+        .maybeSingle();
+      const completed =
+        existingProgress?.completed === true || skillsKnown(outcomeKeys, freshMastery);
 
       const payload = {
         user_id: userId,
         lesson_id: lessonId,
         progress: pct,
         completed,
-        completed_at: completed ? new Date().toISOString() : null,
+        completed_at: completed ? existingProgress?.completed_at || new Date().toISOString() : null,
         session_review: result.review,
         last_accessed: new Date().toISOString(),
         updated_at: new Date().toISOString()
@@ -656,7 +667,6 @@ export const nextAdaptiveQuiz = async (req, res) => {
           });
       }
 
-      const outcomeKeys = lessonOutcomeKeys(lesson);
       const byKey = new Map(masteryRows.map((m) => [m.learningOutcomeKey, m.status]));
       if (updatedMastery?.learningOutcomeKey) {
         byKey.set(updatedMastery.learningOutcomeKey, updatedMastery.status);

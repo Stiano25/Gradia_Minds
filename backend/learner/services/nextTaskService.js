@@ -70,7 +70,7 @@ const lessonNeed = (lesson, masteryByKey) => {
 
 /**
  * Walk the learner's grade catalog in curriculum order and return the first
- * unlocked lesson that is not yet satisfied (completed or ≥ 60%).
+ * unlocked lesson that is not yet satisfied (skills known).
  */
 export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } = {}) => {
   const navigationMode = usesQuestNavigation(grade) ? 'quest' : 'browse';
@@ -133,9 +133,8 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
           const candidate = {
             lessonId: row.id,
             progress: Number(progress.get(row.id)?.progress) || 0,
-            retake:
-              Number(progress.get(row.id)?.progress) < 60 &&
-              !!progress.get(row.id)?.session_review,
+            // Played before but the skills are not known yet.
+            retake: !!progress.get(row.id)?.session_review,
             subject,
             strand,
             subStrand: unit,

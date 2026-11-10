@@ -173,9 +173,8 @@ export const AdaptiveQuizPanel = ({
   }, [earlyPrimary])
 
   const notifySessionComplete = (payload: ReviewPayload, completed?: boolean, topicMastered?: boolean) => {
-    const firstTryPct = payload.score?.percentage ?? 0
-    const passing = Math.max(lesson.quiz?.passingScore || 60, 60)
-    const passed = typeof completed === 'boolean' ? completed : firstTryPct >= passing
+    // The server decides: a lesson is passed when the child knows its skills.
+    const passed = completed === true
     onCompleteRef.current?.(displayPctFromReview(payload, lesson.grade), passed, !!topicMastered)
   }
 
