@@ -35,7 +35,8 @@ const eligible = (q) =>
 
 const buildPrompt = (grade, batch) => `Write one hint per question for Kenyan CBC Grade ${grade} children.
 A hint is a nudge toward the METHOD, at most 12 words, in simple words a child that age can read.
-Never state or imply the answer. Never repeat an option. Do not use the question's own words back.
+Say what to notice or try, not the full method. Never state or imply the answer.
+Never use a number or word that is one of the options. Never reword the question as the hint.
 Return ONLY a JSON array: [{"id":"<question id>","hint":"..."}] with one item per question.
 
 ${batch

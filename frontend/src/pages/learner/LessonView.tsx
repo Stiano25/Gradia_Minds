@@ -185,6 +185,11 @@ export const LessonView = () => {
             /* ignore */
           }
         }
+        // "Back to my lesson" and other retake links go straight to the questions.
+        if (searchParams.get('retake') === '1') {
+          setShowResults(false)
+          setStage('practice')
+        }
         try {
           const profile = (await api.learner.getProfile()) as { preferredModality?: string }
           if (profile?.preferredModality) setPreferredModality(profile.preferredModality)
@@ -241,6 +246,8 @@ export const LessonView = () => {
   const questNav = usesQuestNavigation(lesson.grade)
   const earlyPrimary = isGrade1to3(lesson.grade)
   const checkpoint = id ? checkpointForLesson(path.subjects, id) : null
+  // Set when this lesson is a detour from a lesson the child found tricky.
+  const returnToId = searchParams.get('returnTo')
   const hasTeaching =
     !earlyPrimary &&
     Boolean(lesson.content || (lesson.contentBlocks && lesson.contentBlocks.length > 0))
@@ -341,14 +348,30 @@ export const LessonView = () => {
                       onAgain={startRetake}
                     />
 
+                    {returnToId ? (
+                      <div className="p-5 rounded-ev-md bg-brand-purple/10 border-2 border-brand-purple">
+                        <h4 className="text-lg font-bold text-brand-ink mb-2">Ready to go back?</h4>
+                        <p className="text-sm text-brand-ink mb-3">
+                          You have practised the tricky part. Now try your lesson again.
+                        </p>
+                        <Link
+                          to={`/learner/lessons/${returnToId}?retake=1`}
+                          className={learnerButton('primary', 'md')}
+                        >
+                          <ArrowLeft className="w-4 h-4" />
+                          Back to my lesson
+                        </Link>
+                      </div>
+                    ) : null}
+
                     {scaffoldOffer?.needsScaffold && scaffoldOffer.lesson && (
                       <div className="p-5 rounded-ev-md bg-emerald-50 border-2 border-ev-green">
                         <h4 className="text-lg font-bold text-emerald-900 mb-2">Try this one first</h4>
                         <p className="text-sm text-emerald-800 mb-3">
-                          This lesson helps with the tricky part. Come back after.
+                          This lesson helps with the tricky part. Then you come back to finish this one.
                         </p>
                         <Link
-                          to={`/learner/lessons/${scaffoldOffer.lesson.id}`}
+                          to={`/learner/lessons/${scaffoldOffer.lesson.id}?returnTo=${id}`}
                           className={learnerButton('primary', 'md')}
                         >
                           <Play className="w-4 h-4" />

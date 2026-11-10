@@ -8,7 +8,7 @@ import { Strand } from '../../models/Strand.js';
 import { Lesson } from '../../models/Lesson.js';
 import { SkillMastery } from '../../models/SkillAttempt.js';
 import { loadStrandUnitUnlock } from './unitGatingService.js';
-import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
+import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence, MOVE_ON_P_KNOW } from '../../utils/lessonUnlock.js';
 import { complexityBandKey, usesQuestNavigation } from '../../utils/complexityBands.js';
 import { outcomeKey } from '../../utils/outcomeKey.js';
 import {
@@ -59,7 +59,7 @@ const lessonNeed = (lesson, masteryByKey) => {
       (row.bktPKnow != null && row.bktPKnow < 0.4)
   );
   const mastered = rows.length === keys.length && rows.every(
-    (row) => row.bktPKnow != null && row.bktPKnow > 0.9
+    (row) => row.bktPKnow != null && row.bktPKnow >= MOVE_ON_P_KNOW
   );
   return {
     score: weakRows.length * 60 + rows.filter((row) => row.status === 'developing').length * 10,

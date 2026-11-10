@@ -69,6 +69,8 @@ const DIFFICULTY_MATCH_BONUS = 5;
  * Modest by design — UI does not claim a majority “learning style” mix.
  */
 const MODALITY_MATCH_BONUS = 18;
+/** After 2 misses in a row on a skill, nudge toward a question taught another way. */
+const DIFFERENT_WAY_BONUS = 30;
 /** Misses in a row on one outcome before practice on it stops for this session. */
 export const STOP_AFTER_MISSES = 3;
 /** Productive-practice band of p(Know), and its nudge (below outcome +40/+50). */
@@ -358,6 +360,19 @@ const pickNextMain = (
 
     const modHit = modalityBonusFor(mod, ok, preferredModality, modalitySuccessMap);
     s += modHit.bonus;
+
+    // Help ladder step 2: after two misses in a row on a skill, teach it another way
+    // by preferring a question of a different modality than the one that just failed.
+    if (
+      last &&
+      !last.correct &&
+      ok === last.learningOutcomeKey &&
+      (session.outcomeFailStreak[ok] || 0) >= 2 &&
+      last.modality &&
+      mod !== asModality(last.modality)
+    ) {
+      s += DIFFERENT_WAY_BONUS;
+    }
 
     const diff = c.q.difficulty || 'easy';
     if (mastery?.status === 'scaffolding' || mastery?.status === 'struggling') {

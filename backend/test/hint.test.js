@@ -57,3 +57,36 @@ test('an answer without a hint is unchanged', () => {
   assert.equal(res.attemptContext.phase, 'main');
   assert.equal(res.session.answered[0].hintUsed, undefined);
 });
+
+test('after two misses on a skill the next question is taught another way', () => {
+  const mods = ['visual', 'text_steps'];
+  const bank = Array.from({ length: 8 }, (_, i) => ({
+    id: `m${i}`,
+    question: `M${i}?`,
+    options: ['a', 'b', 'c', 'd'],
+    correctAnswerIndex: 0,
+    learningOutcomeKey: 'fractions',
+    skillFocus: 'fractions',
+    bloomLevel: 'understand',
+    modality: mods[i % 2],
+    explanation: 'x'
+  }));
+  const l = { id: 'l2', grade: '4', learningObjectives: ['fractions'], quiz: { questions: bank } };
+  for (let run = 0; run < 15; run += 1) {
+    let state = createAdaptiveSession({ lesson: l });
+    const modalityOf = (id) => bank.find((q) => q.id === id).modality;
+    const miss = (st) => {
+      const order = st.session.optionOrders[st.question.id];
+      return advanceAdaptiveSession({
+        session: st.session,
+        lesson: l,
+        selectedOptionIndex: (order.indexOf(0) + 1) % 4
+      });
+    };
+    state = miss(state);
+    const second = state.question;
+    state = miss(state);
+    const third = state.question;
+    assert.notEqual(modalityOf(third.id), modalityOf(second.id), `run ${run}`);
+  }
+});
