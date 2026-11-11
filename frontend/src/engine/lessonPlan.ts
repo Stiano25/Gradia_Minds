@@ -16,6 +16,12 @@ export type EngineLessonItem = {
   /** a and b as the method defines them; count is only used by skip_count. */
   numbers: { a: number; b: number; count?: number }
   story?: string
+  /** Word problems (tool 'word_problem'): the story the engine builds from these. */
+  storyType?: string
+  ladderLevel?: number
+  seed?: number
+  grade?: number
+  representation?: 'concrete' | 'pictorial' | 'abstract'
 }
 
 export type EngineLessonPlan = {

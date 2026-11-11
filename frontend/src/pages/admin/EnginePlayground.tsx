@@ -15,6 +15,10 @@ import {
   getThing,
   thingArtSvg,
   thingName,
+  MATHS_STORY_TYPES,
+  REPRESENTATIONS,
+  WORD_LADDER,
+  type Representation,
   type CopiesLayout,
   type EngineNumbers,
   type EngineLang,
@@ -59,6 +63,11 @@ export const AdminEnginePlayground = () => {
   const [methodId, setMethodId] = useState('jump_back_to_ten')
   const [grade, setGrade] = useState(3)
   const [numbers, setNumbers] = useState<EngineNumbers>(() => getMethod('jump_back_to_ten').random(3))
+  const [wordGrade, setWordGrade] = useState(2)
+  const [wordType, setWordType] = useState('joining')
+  const [wordLevel, setWordLevel] = useState(3)
+  const [wordRep, setWordRep] = useState<Representation>('pictorial')
+  const [wordSeed, setWordSeed] = useState(7)
   const method = getMethod(methodId)
   const numbersOk = method.isValid(numbers, grade)
   const gradeMethods = methodsForGrade(grade)
@@ -344,6 +353,60 @@ export const AdminEnginePlayground = () => {
               </div>
             )}
             <Request value={{ tool: method.tool, method: methodId, numbers, thing: thingId }} />
+          </Panel>
+
+          <Panel
+            title="Maths words"
+            hint="Word problems the engine writes itself, the same every time for the same seed. Words stay on screen with the picture and the sum. Pick a story type, a ladder level (0 symbols only, up to 6 where the child builds a story) and a way of showing it."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Word problem grade">
+                {[1, 2, 3].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={wordGrade === g}
+                    onClick={() => {
+                      setWordGrade(g)
+                      if (g === 1 && wordLevel === 6) setWordLevel(5)
+                    }}
+                    className={`px-4 min-h-10 text-sm font-bold ${wordGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                  >
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Story type">
+              {MATHS_STORY_TYPES.map((t) => (
+                <button key={t.id} type="button" aria-pressed={wordType === t.id} onClick={() => setWordType(t.id)} className={`${chipBase} ${wordType === t.id ? chipOn : chipOff}`}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Ladder level">
+              {WORD_LADDER.filter((l) => l.grades.includes(wordGrade)).map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={wordLevel === l.level} onClick={() => setWordLevel(l.level)} className={`${chipBase} ${wordLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level} · {l.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Representation">
+              {REPRESENTATIONS.map((r) => (
+                <button key={r.id} type="button" title={r.short} aria-pressed={wordRep === r.id} onClick={() => setWordRep(r.id)} className={`${chipBase} ${wordRep === r.id ? chipOn : chipOff}`}>
+                  {r.label}
+                </button>
+              ))}
+            </div>
+            <EngineTool
+              key={`${wordType}-${wordGrade}-${wordLevel}-${wordRep}-${wordSeed}`}
+              item={{ method: 'word_problem', tool: 'word_problem', thing: '', numbers: { a: 0, b: 0 }, storyType: wordType, ladderLevel: wordLevel, seed: wordSeed, grade: wordGrade, representation: wordRep }}
+              allowNew
+              grade={wordGrade}
+              onNewStory={() => setWordSeed((s) => s + 1)}
+            />
+            <Request value={{ tool: 'word_problem', storyType: wordType, ladderLevel: wordLevel, grade: wordGrade, seed: wordSeed, mode: 'show | try | alone', representation: wordRep }} />
           </Panel>
         </div>
       </div>

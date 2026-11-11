@@ -10,6 +10,7 @@
  */
 import { METHODS, METHOD_BY_ID, methodsForGrade } from './methods/index.js';
 import { ENGINE_THINGS, getEngineThing } from './catalog.js';
+import { registry } from './packs/index.js';
 
 export const ENGINE_PLAN_VERSION = 1;
 
@@ -35,6 +36,7 @@ export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
     .map((m) => `- id "${m.id}" (${m.op === 'add' ? 'addition' : m.op === 'sub' ? 'subtraction' : m.op === 'skip' ? 'skip counting' : 'counting'}, tool: ${m.tool}): ${m.teaches}\n  Numbers rule: ${m.ruleFor(ctx.gradeNumber)}\n  Example numbers: ${JSON.stringify(m.exampleFor(ctx.gradeNumber))}`)
     .join('\n');
   const outcomeList = outcomes.map((o, i) => `${i + 1}. ${o}`).join('\n');
+  const wordMenu = wordProblemPrompt(ctx.gradeNumber);
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
@@ -44,6 +46,7 @@ ${outcomeList}
 The teaching engine can play ONLY these methods:
 ${menu}
 
+${wordMenu}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
@@ -54,7 +57,7 @@ For EACH outcome, decide if one engine method teaches it well.
 - Numbers MUST follow the method's numbers rule. Use only the number keys the example shows (a, b, and count for skip_count).${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number small, within the limits in each rule.' : ''}
 
 Reply with JSON only:
-{"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}]},{"outcome":2,"method":null}]}`;
+{"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}]},{"outcome":2,"word":{"storyType":"taking_away","ladderLevel":3,"representation":"pictorial"}},{"outcome":3,"method":null}]}`;
 };
 
 const cleanStory = (s) =>
@@ -76,6 +79,15 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
   for (const entry of list) {
     const idx = Number(entry?.outcome) - 1;
     if (!(idx >= 0 && idx < outcomes.length) || covered.has(idx)) continue;
+    if (entry?.word && typeof entry.word === 'object' && !entry.method) {
+      const word = wordItemsFor(entry.word, gradeNumber, idx);
+      if (word.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], method: WORD_ITEM_TOOL, tool: WORD_ITEM_TOOL, thing: '', numbers: { a: 0, b: 0 } };
+        word.forEach((w, k) => items.push({ ...base, ...w, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no word item fits this grade' });
+      continue;
+    }
     if (!entry?.method) continue;
     const method = METHOD_BY_ID.get(entry.method);
     if (!method || !allowed.has(method.id)) {
@@ -124,4 +136,81 @@ export const planEngineItems = async (ctx, { title, outcomes }, { generateConten
     console.warn(`[engine] ${label} skipped:`, err?.message || err);
     return null;
   }
+};
+
+/**
+ * Word items: story problems the engine builds itself (engine/packs/maths/storyMaker.js).
+ * The planner may ask for one as { tool: 'word_problem', storyType, ladderLevel, grade, seed, mode, representation }.
+ * The catalog says which story types, ladder levels, modes and representations exist for each grade.
+ */
+export const WORD_ITEM_TOOL = 'word_problem';
+
+/** What the planner can offer for word items in this grade, read from the catalog. */
+export const wordProblemMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  const fits = (x) => x.grades.includes(g);
+  return {
+    storyTypes: cat.storyTypes.filter(fits).map((t) => ({ id: t.id, label: t.label, unknownsByGrade: t.unknownsByGrade[g] })),
+    ladderLevels: cat.ladderLevels.filter(fits).map((l) => ({ level: l.level, label: l.label })),
+    modes: cat.modes.filter(fits).map((m) => m.id),
+    representations: cat.representations.filter(fits).map((r) => r.id)
+  };
+};
+
+/** Is this a word item the engine can build? Checks every field against the catalog. */
+export const isValidWordItem = (item) => {
+  if (!item || typeof item !== 'object' || item.tool !== WORD_ITEM_TOOL) return false;
+  const g = item.grade;
+  if (!Number.isInteger(g) || !Number.isInteger(item.ladderLevel) || !Number.isInteger(item.seed) || item.seed < 0) return false;
+  const cat = registry.catalog();
+  const type = cat.storyTypes.find((t) => t.id === item.storyType);
+  const level = cat.ladderLevels.find((l) => l.level === item.ladderLevel);
+  return Boolean(
+    type && type.grades.includes(g) &&
+    level && level.grades.includes(g) &&
+    cat.modes.some((m) => m.id === item.mode && m.grades.includes(g)) &&
+    cat.representations.some((r) => r.id === item.representation && r.grades.includes(g))
+  );
+};
+
+/** Keep a valid word item as it is; otherwise fall back to a safe first-rung item for the grade (never throws). */
+export const planWordItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  if (isValidWordItem(raw)) return { ...raw };
+  const first = registry.catalog().storyTypes.find((t) => t.grades.includes(grade));
+  if (!first) return null;
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  return { tool: WORD_ITEM_TOOL, storyType: first.id, ladderLevel: 3, grade, seed, mode: 'show', representation: 'pictorial' };
+};
+
+/** Prompt text that offers word problems, read from the catalog for this grade. */
+const wordProblemPrompt = (gradeNumber) => {
+  const m = wordProblemMenu(gradeNumber);
+  if (!m.storyTypes.length) return '';
+  const types = m.storyTypes.map((t) => `"${t.id}" (${t.label}; asks for: ${t.unknownsByGrade.join(', ')})`).join('; ');
+  const levels = m.ladderLevels.map((l) => `${l.level} = ${l.label}`).join('; ');
+  return `The engine can also write WORD PROBLEMS (story sums) by itself, with the numbers, names and answers. Use one when an outcome is about solving a story or word problem. Instead of "method", give "word": {"storyType", "ladderLevel", "representation"} and no numbers.
+- storyType: ${types}
+- ladderLevel (how much reading): ${levels}. Start low for new ideas: Grade 1 levels 2 to 3, Grade 2 levels 3 to 4, Grade 3 levels 3 to 5.
+- representation: ${m.representations.join(', ')}.`;
+};
+
+/**
+ * A word entry from the AI plan becomes a worked example plus two tries (different seeds).
+ * A bad entry falls back to a safe item for the grade (planWordItem). Returns [] if the grade has no word items.
+ */
+const wordItemsFor = (word, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 7;
+  const make = (mode, k) =>
+    planWordItem(
+      { tool: WORD_ITEM_TOOL, storyType: word.storyType, ladderLevel: word.ladderLevel, grade, seed: baseSeed + k, mode, representation: word.representation },
+      grade
+    );
+  const first = make('show', 0);
+  if (!first) return [];
+  // the tries keep what the first item settled on (after any fallback)
+  const tries = [1, 2].map((k) => ({ ...first, mode: 'try', seed: baseSeed + k }));
+  return [first, ...tries];
 };

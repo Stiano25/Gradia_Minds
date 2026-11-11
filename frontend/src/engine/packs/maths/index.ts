@@ -1,0 +1,42 @@
+/**
+ * The maths pack: everything the engine knows about teaching maths, listed in one place.
+ * Methods and tools stay where they are (engine/methods, engine/tools); this index only refers to
+ * them so the registry can list them. Mirrors backend/engine/packs/maths/index.js.
+ */
+import { METHODS } from '../../methods/index'
+import type { Pack, PackTool } from '../../core/registry'
+import { MATHS_ROUTINE } from './routine'
+import { MATHS_STORY_TYPES, describeStoryType } from './storyTypes'
+import { WORD_BANK } from './wordBank'
+import { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } from './storyContent'
+
+export * from './storyTypes'
+export * from './wordBank'
+export * from './routine'
+export * from './storyContent'
+export * from './storyMaker'
+
+const unionGrades = (tool: string) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b)
+
+/** Tools children use. Methods name their tool by id; the word problem tool is for stories. */
+export const MATHS_TOOLS: PackTool[] = [
+  { id: 'number_line', label: 'Number line', grades: unionGrades('number_line') },
+  { id: 'counting_tray', label: 'Counting tray', grades: unionGrades('counting_tray') },
+  { id: 'ten_frame', label: 'Ten frame', grades: unionGrades('ten_frame') },
+  { id: 'word_problem', label: 'Word problem', grades: [1, 2, 3] },
+]
+
+export const mathsPack: Pack = {
+  id: 'maths',
+  label: 'Mathematics',
+  methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
+  tools: MATHS_TOOLS,
+  storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
+  wordBank: WORD_BANK,
+  routine: MATHS_ROUTINE,
+  storySettings: {
+    settings: STORY_SETTINGS,
+    things: STORY_THINGS.map((t) => ({ id: t.id, one: t.one, many: t.many, tags: t.tags, max: t.max, ...(t.maxAt ? { maxAt: t.maxAt } : {}) })),
+    names: STORY_NAMES,
+  },
+}

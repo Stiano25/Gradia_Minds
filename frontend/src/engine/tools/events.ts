@@ -1,4 +1,5 @@
 import type { ToolMode } from '../core/modes'
+import type { StepResult } from '../core/types'
 
 /** What every teaching tool tells the page that holds it. */
 export type { ToolMode }
@@ -7,6 +8,8 @@ export type ToolEvent =
   | { type: 'step_done'; step: number; helped: boolean }
   | { type: 'mistake'; step: number; tapped: number; mistake: string }
   | { type: 'finished'; mode: ToolMode }
+  /** Word problems: how the child did on one routine step (see core/types StepResult). */
+  | { type: 'step_result'; result: StepResult }
 
 export type ToolSay = { text: string; tone?: 'good' | 'bad' }
 

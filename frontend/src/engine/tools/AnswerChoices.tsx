@@ -14,15 +14,19 @@ export const AnswerChoices = ({
   answer,
   wrong,
   onPick,
+  refFor,
 }: {
   answer: number
   wrong: number[]
   onPick: (v: number) => void
+  /** Lets a tool point at one choice (see core/guide usePulse). */
+  refFor?: (v: number) => (el: HTMLButtonElement | null) => void
 }) => (
   <div className="flex flex-wrap gap-2" role="group" aria-label="Pick the answer">
     {answerChoices(answer).map((v) => (
       <button
         key={v}
+        ref={refFor?.(v)}
         type="button"
         disabled={wrong.includes(v)}
         onClick={() => onPick(v)}
