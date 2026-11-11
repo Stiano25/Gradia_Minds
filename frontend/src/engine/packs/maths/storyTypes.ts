@@ -147,7 +147,7 @@ joining.templates = {
     { t: '{name} had {n:start} {thing} and got {n:change} [more].', needs: OF },
     { t: '{name} had {n:start} {thing} and added {n:change} [more].', needs: OF },
     { t: '{name} had {n:start} {thing} and found {n:change} [more].', needs: OF },
-    { t: '{name} had {n:start} {thing}, then was given {n:change} [more].', needs: OF },
+    { t: '{name} had {n:start} {thing}. A friend gave {whom} {n:change} [more].', needs: OF },
     { t: '{name} had {n:start} {thing}, then {n:change} [more] came.', needs: 'animate' },
     { t: '{name} had {n:start} {thing}, then {n:change} [more] were bought.', needs: 'animate' },
     { t: '{name} had {n:start} {thing}. Later, {n:change} [more] came.', needs: 'animate' },
@@ -244,7 +244,7 @@ takingAway.templates = {
     { t: '{n:start} {thing}, then {n:change} go away' },
     { t: '{n:start} [take away] {n:change}' },
     { t: '{n:start} {thing}, {n:change} gone' },
-    { t: '{n:start} {thing} and {n:change} [gave away]', needs: OF },
+    { t: '{n:start} {thing}, then {name} [gave away] {n:change}', needs: OF },
     { t: '{n:start} {thing}, then {n:change} ran away', needs: 'animate' },
   ],
   3: [

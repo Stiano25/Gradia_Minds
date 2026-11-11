@@ -21,7 +21,14 @@ import {
 } from '../methods'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } from '../core/modes'
-import { reducedMotion, useGuide } from '../core/guide'
+import { reducedMotion, useGuide, usePulse } from '../core/guide'
+import { DecisionCard, useDecision } from '../core/DecisionCard'
+import { decisionResult, showSentence, type DecisionPick, type DecisionPoint } from '../core/decision'
+import { patternChoices, patternHelp, patternSentence, predictedRight, type PatternStep } from '../core/pattern'
+import { playableLevel } from '../core/toolLadder'
+import { NUMBER_LINE_LADDER, DEFAULT_LINE_LEVEL } from '../packs/maths/toolLadders'
+import { countOnStartDecision, hasLineDecisions, hopSizeDecision, hundredCallout, lineDecision, lineRule, linePattern } from '../packs/maths/decisions'
+import { LineZoomButton } from './LineZoomButton'
 import { buildViews, type LineView } from './lineView'
 import { TensOnesBlocks, tensOnesSentence } from './TensOnesBlocks'
 import { ShowSteps } from './ShowSteps'
@@ -98,6 +105,8 @@ type NumberLineToolProps = {
   autoStart?: boolean
   /** Learner grade (1-3): "New numbers" and the starting numbers fit it. */
   grade?: number
+  /** Tool ladder level (see NUMBER_LINE_LADDER): 1 tens then zoom (default), 2 the child picks the hop size and the line. */
+  toolLevel?: number
 }
 
 export const NumberLineTool = ({
@@ -110,6 +119,7 @@ export const NumberLineTool = ({
   allowNew = true,
   autoStart = false,
   grade,
+  toolLevel = DEFAULT_LINE_LEVEL,
 }: NumberLineToolProps) => {
   const m = getMethod(methodId)
   const skip = m.id === 'skip_count'
@@ -154,6 +164,21 @@ export const NumberLineTool = ({
   // "Break it apart": add/take away tens then ones starts from the second number as tens and ones.
   const splits = m.id === 'add_tens_ones' || m.id === 'sub_tens_ones'
   const tensHops = stageList.filter((s) => s.size === 10).reduce((a, s) => a + s.hops, 0)
+  // Count up to a missing number hops tens too, but its split is the answer, so the pieces show at the end.
+  const countUp = m.id === 'count_up_missing'
+  const isCountOn = m.id === 'count_on'
+  const sizes = useMemo(() => [...new Set(plan.map((p) => p.size))], [plan])
+  const decisionsOn = hasLineDecisions(stageList)
+  const mixed = decisionsOn && sizes.length > 1
+  const level = playableLevel(NUMBER_LINE_LADDER, toolLevel)
+  /** Level 2: the child picks the hop size, then the line. */
+  const chooses = level >= 2 && decisionsOn
+  const ruleText = lineRule(sizes)
+  /** A stage whose hop size differs from the one before it: the line has to change. */
+  const switchAt = (si: number) => decisionsOn && si > 0 && stageList[si].size !== stageList[si - 1].size
+  const asksLine = (si: number) => decisionsOn && (chooses || switchAt(si))
+  /** Going from bigger hops down to ones: the line zooms into the last ten. */
+  const isZoom = (si: number) => si > 0 && stageList[si - 1].size > 1 && stageList[si].size === 1 && stageView[si] !== stageView[si - 1]
 
   const svgRef = useRef<SVGSVGElement>(null)
   const arcLayerRef = useRef<SVGGElement>(null)
@@ -175,6 +200,17 @@ export const NumberLineTool = ({
   const [doneStages, setDoneStages] = useState<number[]>([])
   const [glow, setGlow] = useState<number | null>(null)
   const [solved, setSolved] = useState(false)
+  const decision = useDecision()
+  const [zoomTarget, setZoomTarget] = useState<number | null>(null)
+  const zoomThen = useRef<() => void>(() => {})
+  const [magShow, setMagShow] = useState(false)
+  const magRef = useRef<HTMLButtonElement>(null)
+  /** Level 2: the line is blank until the child has chosen it (the tick drawn is where the jumper stands). */
+  const [lineHidden, setLineHidden] = useState<number | null>(null)
+  const [predict, setPredict] = useState<{ pat: PatternStep; hop: number; wrong: number[] } | null>(null)
+  const asked = useRef<Record<string, boolean>>({})
+  const patternDone = useRef<Record<number, boolean>>({})
+  const decisionOpen = decision.active !== null
   const onEventRef = useRef(onEvent)
   onEventRef.current = onEvent
 
@@ -220,6 +256,13 @@ export const NumberLineTool = ({
     setDoneStages([])
     setGlow(null)
     setSolved(false)
+    decision.close()
+    setZoomTarget(null)
+    setMagShow(false)
+    setLineHidden(null)
+    setPredict(null)
+    asked.current = {}
+    patternDone.current = {}
     syncShadow()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startAt, xOf, syncShadow])
@@ -359,6 +402,108 @@ export const NumberLineTool = ({
     })
   }
 
+  /** Put view `vi` on the line straight away (no zoom animation). */
+  const swapView = (vi: number) => {
+    st.current.arcs.forEach((a) => a.remove())
+    st.current.arcs = []
+    viewIdxRef.current = vi
+    flushSync(() => setViewIdx(vi))
+    const j = jumperRef.current
+    if (j) gsap.set(j, { x: xOf(st.current.pos) })
+    syncShadow()
+  }
+
+  const itemKey = `${m.id}-${n.a}-${n.b}`
+  /** Tell the page how a decision went (try and alone only). */
+  const emitDecision = (point: DecisionPoint, outcome: DecisionPick['outcome'], hints: number, ms: number) => {
+    const md = modeRef.current
+    if (md !== 'try' && md !== 'alone') return
+    onEventRef.current?.({
+      type: 'step_result',
+      result: decisionResult(point, { itemId: itemKey, seed: n.a, mode: md, representation: 'pictorial', outcome, hintsUsed: hints, ms, toolLevel: level, methodId: m.id }),
+    })
+  }
+
+  /** Ask a decision as a card (try, or alone after a miss); when it is settled, carry on with `then`. */
+  const askCard = (point: DecisionPoint, then: () => void, miss?: DecisionPick['outcome']) => {
+    setSay({ text: '' })
+    setGlow(null)
+    if (miss) emitDecision(point, miss, 0, 0)
+    decision.open(point, {
+      onPick: (pick, _id, ms) => {
+        emitDecision(point, pick.outcome, pick.state.wrong.length, ms)
+        setSay({ text: pick.say, tone: pick.outcome === 'wrong' ? 'bad' : 'good' })
+        if (pick.outcome !== 'correct') guide.miss()
+      },
+      onSettled: () => {
+        decision.close()
+        then()
+      },
+    })
+  }
+
+  const ZOOM_SAY = 'Tap the magnifier to zoom in on the last ten.'
+
+  /** Before stage `si`: ask what the mode asks, then put the right line on screen (the child zooms with the magnifier). */
+  const gate = (si: number, then: () => void) => {
+    const md = modeRef.current
+    const s = stageList[si]
+    const target = stageView[si]
+    const arrange = () => {
+      if (chooses) {
+        // Level 2: the line the child chose appears.
+        if (target !== viewIdxRef.current) swapView(target)
+        setLineHidden(null)
+        const kids = tickLayerRef.current ? Array.from(tickLayerRef.current.children) : []
+        if (kids.length && !reducedMotion()) gsap.fromTo(kids, { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.03 })
+        st.current.busy = false
+        then()
+        return
+      }
+      if (target === viewIdxRef.current) {
+        st.current.busy = false
+        then()
+        return
+      }
+      if (isZoom(si)) {
+        zoomThen.current = then
+        st.current.busy = false
+        setSay({ text: ZOOM_SAY })
+        setZoomTarget(target)
+        return
+      }
+      toView(target, then)
+    }
+    const askLine = () => {
+      if (!asksLine(si) || (md === 'alone' && !chooses)) return arrange()
+      asked.current[`line:${si}`] = true
+      askCard(lineDecision(s.size, sizes), arrange)
+    }
+    if (chooses) {
+      setLineHidden(st.current.pos)
+      asked.current[`hop:${si}`] = true
+      askCard(hopSizeDecision(s, sizes), askLine)
+    } else askLine()
+  }
+
+  /** The child taps the magnifier: the line zooms into the last ten, then the next hop is asked. */
+  const onZoomTap = () => {
+    if (zoomTarget === null || mode === 'show') return
+    const t = zoomTarget
+    setZoomTarget(null)
+    toView(t, () => zoomThen.current())
+  }
+
+  /** Show me: the magnifier lights up, then the line zooms. */
+  const zoomShow = (si: number, go: () => void) => {
+    if (!isZoom(si)) return toView(stageView[si], go)
+    setMagShow(true)
+    autoRef.current = window.setTimeout(() => {
+      setMagShow(false)
+      toView(stageView[si], go)
+    }, 1100)
+  }
+
   const markKey = (v: number) => setKeyNums((k) => (k.includes(v) ? k : [...k, v]))
   const markStage = (si: number) => setDoneStages((d) => (d.includes(si) ? d : [...d, si]))
 
@@ -384,19 +529,38 @@ export const NumberLineTool = ({
           autoRef.current = window.setTimeout(done, 1600)
         },
       })
+    /** Show me says the decision as a sentence (reason, then the rule) and lights the right option. */
+    const narrate = (d: DecisionPoint): WalkStep => {
+      const text = showSentence(d)
+      return {
+        say: text,
+        pause: 500,
+        run: (done) => {
+          decision.present(d)
+          autoRef.current = window.setTimeout(() => {
+            decision.close()
+            done()
+          }, Math.max(2600, text.length * 55))
+        },
+      }
+    }
+    if (isCountOn) out.push(narrate(countOnStartDecision(n.a, n.b)))
     stageList.forEach((s, si) => {
       const from0 = idx0
       idx0 += s.hops
       const head = stageShowHead(s, { first: si === 0, skip })
+      if (chooses) out.push(narrate(hopSizeDecision(s, sizes)))
+      if (asksLine(si)) out.push(narrate(lineDecision(s.size, sizes)))
       out.push({
-        say: `${head}:`,
+        say: isZoom(si) ? `Zoom in to the last ten. ${head}:` : `${head}:`,
         pause: si === stageList.length - 1 ? 900 : 1200,
         run: (done) => {
           const counted: number[] = []
           const goHop = (k: number) => {
             if (k >= s.hops) {
               markStage(si)
-              walk.sayLive(`${head}: ${counted.join(', ')}.`)
+              const call = hundredCallout(s.to)
+              walk.sayLive(`${head}: ${counted.join(', ')}.${call ? ` ${call}` : ''}`)
               done()
               return
             }
@@ -407,8 +571,12 @@ export const NumberLineTool = ({
               () => {
                 markKey(p.to)
                 counted.push(p.to)
-                walk.sayLive(`${head}: ${counted.join(', ')}`)
-                autoRef.current = window.setTimeout(() => goHop(k + 1), HOP_GAP)
+                // A new hundred is called out, and after the second hop the pattern is said once.
+                const call = hundredCallout(p.to)
+                const pat = k === 1 ? linePattern(s) : null
+                const extra = [call, pat ? patternSentence(pat) : null].filter(Boolean).join(' ')
+                walk.sayLive(`${head}: ${counted.join(', ')}${extra ? `. ${extra}` : ''}`)
+                autoRef.current = window.setTimeout(() => goHop(k + 1), HOP_GAP + (pat ? 1800 : call ? 900 : 0))
               },
               from0 + k
             )
@@ -420,12 +588,12 @@ export const NumberLineTool = ({
             }
             autoRef.current = window.setTimeout(() => goHop(0), si === 0 ? 900 : 350)
           }
-          toView(stageView[si], go)
+          zoomShow(si, go)
         },
       })
     })
     out.push({
-      say: (line?.done(n) ?? '').replace(/^Well done! /, ''),
+      say: `${(line?.done(n) ?? '').replace(/^Well done! /, '')}${countUp && tensHops > 0 ? ` ${tensOnesSentence(n.b - n.a)}` : ''}`,
       tone: 'good',
       run: (done) => {
         setSolved(true)
@@ -466,22 +634,57 @@ export const NumberLineTool = ({
     guide.clear()
     if (h.last) markStage(h.stage)
     onEventRef.current?.({ type: 'step_done', step: i, helped })
+    const callout = hundredCallout(v)
     if (i < plan.length - 1) {
       st.current.step = i + 1
-      const endOfStage = h.last
-      const prefix = endOfStage ? `${v}${landingName(v)}! ` : ''
-      const nextView = stageView[hopInfo[i + 1].stage]
-      if (nextView !== viewIdxRef.current) {
-        // Let the stage total show for a moment, then move the line to the next view.
+      const next = hopInfo[i + 1]
+      const prefix = callout ? `${callout} ` : h.last ? `${v}${landingName(v)}! ` : ''
+      if (next.stage !== h.stage) {
+        // A new run of hops: the line may have to change, and the child may have to choose it.
+        if (stageView[next.stage] === viewIdxRef.current && !asksLine(next.stage)) return askHop(i + 1, prefix)
         st.current.busy = true
         setSay({ text: prefix.trim() })
-        autoRef.current = window.setTimeout(() => toView(nextView, () => askHop(i + 1, prefix)), 900)
-      } else askHop(i + 1, prefix)
+        autoRef.current = window.setTimeout(() => gate(next.stage, () => askHop(i + 1, prefix)), 900)
+        return
+      }
+      // We do: after the second hop of a run the pattern is said once and the child predicts the next landing.
+      const pat = modeRef.current === 'try' && h.k === 1 && !patternDone.current[h.stage] ? linePattern(stageList[h.stage]) : null
+      if (pat) {
+        patternDone.current[h.stage] = true
+        setPredict({ pat, hop: i + 1, wrong: [] })
+        setSay({ text: `${prefix}${patternSentence(pat)} What comes next?` })
+        setStepNow(i + 1)
+        return
+      }
+      askHop(i + 1, prefix)
     } else {
       st.current.step = plan.length
-      setSay({ text: line?.done(n) ?? '', tone: 'good' })
+      const tail = countUp && tensHops > 0 ? ` ${tensOnesSentence(n.b - n.a)}` : ''
+      setSay({ text: `${callout ? `${callout} ` : ''}${line?.done(n) ?? ''}${tail}`, tone: 'good' })
       finish(modeRef.current)
     }
+  }
+
+  /** The child predicts the next landing (we do). */
+  const onPredict = (v: number) => {
+    if (!predict) return
+    const { pat, hop } = predict
+    if (predictedRight(pat, v)) {
+      setPredict(null)
+      setSay({ text: `Yes, ${v}.`, tone: 'good' })
+      jumpTo(v, false, () => landed(hop, v, predict.wrong.length >= 2), hop)
+      return
+    }
+    guide.miss()
+    onEventRef.current?.({ type: 'mistake', step: hop, tapped: v, mistake: 'wrong_prediction' })
+    const wrong = [...predict.wrong, v]
+    if (wrong.length >= 2) {
+      setPredict(null)
+      hopForChild(hop, pat.next)
+      return
+    }
+    setPredict({ ...predict, wrong })
+    setSay({ text: patternHelp(pat), tone: 'bad' })
   }
 
   /** Let me try (we do) and On my own (you do) play the same way; only the help differs. */
@@ -491,7 +694,13 @@ export const NumberLineTool = ({
     setMode(as)
     setBlocksShown(true)
     st.current.step = 0
-    askHop(0, as === 'try' && splits ? `${tensOnesSentence(n.b)} ` : '')
+    const lead = as === 'try' && splits ? `${tensOnesSentence(n.b)} ` : ''
+    const first = () => (chooses ? gate(0, () => askHop(0, lead)) : askHop(0, lead))
+    // Count on: where do we start? Asked in we do; in you do only after a miss (level 2 always: choosing is the action).
+    if (isCountOn && (as === 'try' || chooses)) {
+      asked.current.start = true
+      askCard(countOnStartDecision(n.a, n.b), first)
+    } else first()
   }
   const onTry = () => begin('try')
   const onAlone = () => begin('alone')
@@ -518,8 +727,28 @@ export const NumberLineTool = ({
     jumpTo(to, false, () => landed(i, to, true), i)
   }
 
+  /** On my own: the decision that belongs to this hop, asked only after a miss. */
+  const decisionAfterMiss = (i: number): DecisionPoint | null => {
+    const h = hopInfo[i]
+    if (i === 0 && isCountOn && !asked.current.start) return countOnStartDecision(n.a, n.b)
+    if (h.k === 0 && switchAt(h.stage) && !asked.current[`line:${h.stage}`]) return lineDecision(stageList[h.stage].size, sizes)
+    return null
+  }
+
   const onLineClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (!isChildTurn(mode) || st.current.busy || st.current.step >= plan.length || solved) return
+    if (!isChildTurn(mode) || solved || decisionOpen || predict || lineHidden !== null) return
+    if (zoomTarget !== null) {
+      // The line has to change first. In we do the magnifier is pointed out; in you do the question comes after this miss.
+      guide.miss()
+      const next = stageList[hopInfo[Math.min(st.current.step, plan.length - 1)].stage]
+      const key = `line:${hopInfo[Math.min(st.current.step, plan.length - 1)].stage}`
+      if (mode === 'alone' && !asked.current[key]) {
+        asked.current[key] = true
+        askCard(lineDecision(next.size, sizes), () => setSay({ text: ZOOM_SAY }), 'wrong')
+      } else setSay({ text: ZOOM_SAY, tone: 'bad' })
+      return
+    }
+    if (st.current.busy || st.current.step >= plan.length) return
     const svg = svgRef.current
     if (!svg) return
     const r = svg.getBoundingClientRect()
@@ -551,19 +780,26 @@ export const NumberLineTool = ({
     onEventRef.current?.({ type: 'mistake', step: stepIndex, tapped: v, mistake })
     st.current.wrong += 1
     guide.miss()
+    // After a miss on a hop that carries on a pattern, the pattern is said again.
+    const pat = hopInfo[stepIndex].k >= 2 ? linePattern(stageList[hopInfo[stepIndex].stage]) : null
+    const help = `${lineHelp(m, n, stepIndex, v, mistake)}${pat ? ` ${patternSentence(pat)}` : ''}`
+    // You do: a miss on the first hop after a change brings up the question, with the rule.
+    const afterMiss = () => {
+      if (st.current.wrong >= 2) return hopForChild(stepIndex, check.expected)
+      const d = mode === 'alone' ? decisionAfterMiss(stepIndex) : null
+      if (!d) return
+      asked.current[d.id === 'count_on_start' ? 'start' : `line:${hopInfo[stepIndex].stage}`] = true
+      askCard(d, () => askHop(stepIndex), 'wrong')
+    }
     if (mistake === 'jumped_forward' || mistake === 'wrong_way') {
       react('oops')
-      if (st.current.wrong >= 2) hopForChild(stepIndex, check.expected)
-      else setSay({ text: lineHelp(m, n, stepIndex, v, mistake), tone: 'bad' })
+      if (st.current.wrong < 2) setSay({ text: help, tone: 'bad' })
+      afterMiss()
       return
     }
     jumpTo(v, true, () => {
-      setSay({ text: lineHelp(m, n, stepIndex, v, mistake), tone: 'bad' })
-      react('oops', () =>
-        hopBack(from, () => {
-          if (st.current.wrong >= 2) hopForChild(stepIndex, check.expected)
-        })
-      )
+      setSay({ text: help, tone: 'bad' })
+      react('oops', () => hopBack(from, afterMiss))
     })
   }
 
@@ -605,6 +841,15 @@ export const NumberLineTool = ({
   const usedTens = Math.min(piecesUsed, tensHops)
   const usedOnes = Math.max(0, piecesUsed - tensHops)
   const nextKind = nextHop && stageList[nextHop.stage].size === 10 ? 'ten' : 'one'
+  // Tens a stage has reached are lit up; so is every hundred the child lands on ("800, a new hundred!").
+  const litTens = doneStages.map((si) => stageList[si].to).filter((to) => to > 0 && to % 10 === 0 && to % 100 !== 0 && view.ticks.includes(to))
+  const litHundreds = [...new Set([...doneStages.map((si) => stageList[si].to), ...keyNums])].filter((v) => v > 0 && v % 100 === 0 && view.ticks.includes(v))
+  const showRule = mixed && mode !== 'idle' && (mode !== 'alone' || guide.missed) && !decisionOpen
+  const showBlocks = (splits && blocksShown && mode !== 'idle') || (countUp && tensHops > 0 && solved)
+  const blockValue = splits ? n.b : n.b - n.a
+  const shownTicks = lineHidden !== null ? [lineHidden] : view.ticks
+  const magPointing = magShow || (zoomTarget !== null && guide.on)
+  usePulse(() => magRef.current, magPointing, `mag-${zoomTarget ?? 'show'}`)
   const pulsePiece = splits && pointing && nextHop ? { kind: nextKind as 'ten' | 'one', index: nextKind === 'ten' ? usedTens : usedOnes } : null
 
   return (
@@ -620,12 +865,17 @@ export const NumberLineTool = ({
       >
         {sayNow.text}
       </p>
-      {splits && blocksShown && mode !== 'idle' && (
+      {decision.active && (
+        <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />
+      )}
+      {showRule && <p className="font-brand-body text-base font-bold text-brand-purple">{ruleText}</p>}
+      {showBlocks && (
         <div className="rounded-2xl border border-slate-200 bg-white p-3">
-          <TensOnesBlocks value={n.b} usedTens={usedTens} usedOnes={usedOnes} pulse={pulsePiece} />
+          <TensOnesBlocks value={blockValue} usedTens={splits ? usedTens : 0} usedOnes={splits ? usedOnes : 0} pulse={splits ? pulsePiece : null} />
         </div>
       )}
-      <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100">
+      <div className="relative rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100">
+        {(zoomTarget !== null || magShow) && <LineZoomButton ref={magRef} onClick={onZoomTap} disabled={mode === 'show'} />}
         <svg
           ref={svgRef}
           viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -637,11 +887,12 @@ export const NumberLineTool = ({
         >
           <line x1={X0 - 14} y1={LINE_Y} x2={X1 + 14} y2={LINE_Y} stroke="#1E293B" strokeWidth={3} strokeLinecap="round" />
           <g ref={zoomRef}>
-            {/* A ten or hundred a stage has reached is lit up. */}
-            {doneStages.filter(inView).map((si) => {
-              const to = stageList[si].to
-              return to > 0 && to % 10 === 0 ? <circle key={`hl${si}`} cx={xOf(to)} cy={LINE_Y} r={15} fill="#F5A524" opacity={0.35} /> : null
-            })}
+            {litTens.map((v) => (
+              <circle key={`hl${v}`} cx={xOf(v)} cy={LINE_Y} r={15} fill="#F5A524" opacity={0.35} />
+            ))}
+            {litHundreds.map((v) => (
+              <circle key={`hh${v}`} cx={xOf(v)} cy={LINE_Y} r={18} fill="#F5A524" opacity={0.6} stroke="#B45309" strokeWidth={2} />
+            ))}
             {pointing && isChildTurn(mode) && glow !== null && view.ticks.includes(glow) && (
               <circle
                 cx={xOf(glow)}
@@ -656,7 +907,7 @@ export const NumberLineTool = ({
                 style={{ filter: 'drop-shadow(0 0 5px rgba(245,165,36,0.9))' }}
               />
             )}
-            <g ref={tickLayerRef}>{view.ticks.map((v) => drawTick(v))}</g>
+            <g ref={tickLayerRef}>{shownTicks.map((v) => drawTick(v))}</g>
             <g ref={arcLayerRef} />
             {/* Stage totals under the line, e.g. "3 hops". */}
             {doneStages.filter(inView).map((si) => {
@@ -682,6 +933,15 @@ export const NumberLineTool = ({
           </g>
         </svg>
       </div>
+      {predict && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="What comes next?">
+          {patternChoices(predict.pat).map((v) => (
+            <button key={v} type="button" disabled={predict.wrong.includes(v)} onClick={() => onPredict(v)} className={`${toolButtonSide} min-w-14 text-xl disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white`}>
+              {v}
+            </button>
+          ))}
+        </div>
+      )}
       {earlier.length > 0 && (
         <p className="font-brand-body text-base font-bold text-brand-purple">
           So far: {earlier.map((si) => stageTotal(stageList[si], skip)).join(', then ')}

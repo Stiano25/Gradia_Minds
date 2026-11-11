@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ALONE_LINE, MODE_LABELS, ALL_MODES, isChildTurn, type OfferedMode } from '../core/modes'
 import { usePulse, useGuide } from '../core/guide'
+import { DecisionCard, type ActiveDecision } from '../core/DecisionCard'
+import { newDecisionState, pickDecision, showSentence, missSentence, type DecisionState } from '../core/decision'
+import { askedReason, storyDecision } from '../packs/maths/decisions'
 import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
 import type { LadderLevel, Representation, RoutineStepId, StepErrorKind, StepOutcome } from '../core/types'
 import { makeStory, type StoryToken } from '../packs/maths/storyMaker'
@@ -14,7 +17,6 @@ import { ShowSteps } from './ShowSteps'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolSay } from './events'
 import {
   NO_HOT,
-  PICTURE_CHOICES,
   buildFrames,
   hotForWord,
   joinNumbers,
@@ -51,6 +53,7 @@ const MISS_NOTES: Record<StepErrorKind, string> = {
   numbers: 'Look again. Which numbers tell how many?',
   word_meaning: 'Look again. Find the words that ask the question.',
   story_type: 'Not quite. Does it get bigger, get smaller, or are there parts?',
+  decision: 'Not quite. Think about what happens in the story.',
   operation: 'Not quite. Do the groups join, or do some go away?',
   calculation: 'Not quite. Count again with the picture.',
 }
@@ -74,6 +77,8 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const qIdx = level >= 3 && level <= 5 ? story.sentences.findIndex((s) => s.text === story.question) : -1
   const chips = useMemo(() => numberChips(story, level >= 6 ? order.map((r) => story.numbers[r]) : knownValues), [story, level, order, knownValues])
   const thingWord = thingName(story.thingId, 2)
+  /** The Story step is a decision: which kind of story is it? */
+  const sd = useMemo(() => storyDecision(story.storyType), [story.storyType])
 
   const [mode, setModeState] = useState<'idle' | OfferedMode>('idle')
   const modeRef = useRef<'idle' | OfferedMode>('idle')
@@ -86,7 +91,8 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const [glowQ, setGlowQ] = useState(false)
   const [card, setCard] = useState<WordBankEntry | null>(null)
   const [wrong, setWrong] = useState<number[]>([])
-  const [wrongModels, setWrongModels] = useState<string[]>([])
+  const [sState, setSState] = useState<DecisionState>(newDecisionState())
+  const [showCard, setShowCard] = useState(false)
   const [finished, setFinished] = useState(false)
   const misses = useRef<Record<string, number>>({})
   const startAt = useRef(Date.now())
@@ -109,7 +115,6 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     setStepState(i)
     startAt.current = Date.now()
     setWrong([])
-    setWrongModels([])
   }
   const setMode = (m: 'idle' | OfferedMode) => {
     modeRef.current = m
@@ -139,6 +144,8 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     setHot(NO_HOT)
     setGlowQ(false)
     setCard(null)
+    setSState(newDecisionState())
+    setShowCard(false)
     guide.clear()
   }
   useEffect(
@@ -159,15 +166,14 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     return 'Pick the answer.'
   }
   const helpNote = (step: RoutineStepId): string => {
-    const hint = (id: string) => story.routineHints.find((h) => h.step === id)?.text ?? ''
     if (step === 'find_numbers') return `The numbers are ${joinNumbers(knownValues)}.`
-    if (step === 'what_asked') return hint('what_asked')
-    if (step === 'which_story') return hint('which_story')
+    if (step === 'what_asked') return askedReason(story.storyType, story.unknown)
+    if (step === 'which_story') return showSentence(sd)
     if (step === 'build') return level >= 6 ? 'Each number goes in its own line.' : `The sum is ${story.equation}.`
     return `${equation}.`
   }
 
-  const emitResult = (step: RoutineStepId, outcome: StepOutcome, errorKind: StepErrorKind | null) => {
+  const emitResult = (step: RoutineStepId, outcome: StepOutcome, errorKind: StepErrorKind | null, decisionId?: string) => {
     const m = modeRef.current
     if (m === 'idle' || m === 'show') return
     onEventRef.current?.({
@@ -182,6 +188,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
         routineStep: step,
         outcome,
         errorKind,
+        ...(decisionId ? { decisionId } : {}),
         hintsUsed: misses.current[step] ?? 0,
         ms: Date.now() - startAt.current,
       },
@@ -189,7 +196,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   }
 
   const finishStep = (step: RoutineStepId, helped: boolean) => {
-    emitResult(step, helped ? 'helped' : 'correct', null)
+    emitResult(step, helped ? 'helped' : 'correct', null, step === 'which_story' ? sd.id : undefined)
     guide.clear()
     setGlowQ(false)
     const i = stepRef.current
@@ -200,7 +207,9 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       return
     }
     setStep(i + 1)
-    setSay({ text: helped ? `${helpNote(step)} ${instruction(steps[i + 1])}` : instruction(steps[i + 1]) })
+    // Why the answer was right (the story type, what the question asks), then the next move.
+    const why = helped ? helpNote(step) : step === 'which_story' ? sd.reasons[sd.correct] : step === 'what_asked' ? askedReason(story.storyType, story.unknown) : ''
+    setSay({ text: [why, instruction(steps[i + 1])].filter(Boolean).join(' ') })
   }
 
   const doItForChild = (step: RoutineStepId) => {
@@ -213,13 +222,13 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     finishStep(step, true)
   }
 
-  const miss = (kind: StepErrorKind) => {
+  const miss = (kind: StepErrorKind, opts?: { say?: string; decisionId?: string }) => {
     const step = steps[stepRef.current]
     misses.current[step] = (misses.current[step] ?? 0) + 1
     guide.miss()
-    emitResult(step, 'wrong', kind)
+    emitResult(step, 'wrong', kind, opts?.decisionId)
     if (misses.current[step] >= 2) doItForChild(step)
-    else setSay({ text: MISS_NOTES[kind], tone: 'bad' })
+    else setSay({ text: opts?.say ?? MISS_NOTES[kind], tone: 'bad' })
   }
 
   const childStep = isChildTurn(mode) && !finished ? steps[stepIdx] : undefined
@@ -253,14 +262,15 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       finishStep('what_asked', false)
     } else miss('word_meaning')
   }
-  const onPickModel = (model: string) => {
-    if (model === story.pictureModel) {
+  /** The Story step: the child picks from the options; a wrong pick says why and the rule, then asks again. */
+  const onPickStory = (id: string) => {
+    if (sState.resolved) return
+    const result = pickDecision(sd, sState, id)
+    setSState(result.state)
+    if (id === sd.correct) {
       patch({ story: true })
       finishStep('which_story', false)
-    } else {
-      setWrongModels((w) => [...w, model])
-      miss('story_type')
-    }
+    } else miss('decision', { say: missSentence(sd, id), decisionId: sd.id })
   }
   const afterBuild = (p: Prog) => {
     if (p.built.length === known.length && (level <= 1 || p.sign)) finishStep('build', false)
@@ -332,9 +342,22 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           },
         }
       if (id === 'what_asked')
-        return { say: hint('what_asked'), pause: SHOW_PAUSE, run: (done) => { begin(); setGlowQ(true); setHot({ roles: [unknownRole], sign: false }); patch({ asked: true }); later(done, 2400) } }
+        return { say: askedReason(story.storyType, story.unknown), pause: SHOW_PAUSE, run: (done) => { begin(); setGlowQ(true); setHot({ roles: [unknownRole], sign: false }); patch({ asked: true }); later(done, 2400) } }
       if (id === 'which_story')
-        return { say: hint('which_story'), pause: SHOW_PAUSE, run: (done) => { begin(); patch({ story: true }); later(() => setHot({ roles: known, sign: true }), 400); later(done, 2400) } }
+        return {
+          say: showSentence(sd),
+          pause: SHOW_PAUSE,
+          run: (done) => {
+            begin()
+            setShowCard(true)
+            patch({ story: true })
+            later(() => setHot({ roles: known, sign: true }), 400)
+            later(() => {
+              setShowCard(false)
+              done()
+            }, 3200)
+          },
+        }
       if (id === 'build') {
         const parts = level >= 6 ? order : known
         return {
@@ -399,7 +422,10 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const showSum = level >= 2 && level <= 5 ? prog : null
   const revealed = prog.answered || finished
 
-  const numberTok = (tok: StoryToken, key: string) => {
+  /** A token followed by a full stop, comma or question mark sits right against it (no gap before the punctuation). */
+  const tightBefore = (next?: StoryToken) => /^[.,?!;:]/.test(next?.text ?? '')
+
+  const numberTok = (tok: StoryToken, key: string, tight = false) => {
     const ref = tok.ref ?? ''
     const isHot = hot.roles.includes(ref)
     const found = prog.found.includes(ref) && steps.includes('find_numbers') && mode !== 'idle'
@@ -409,7 +435,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
         type="button"
         ref={reg(`num:${ref}`)}
         onClick={() => onNumberTap(tok)}
-        className={`mx-0.5 inline-block rounded-lg px-1.5 font-brand font-bold underline decoration-dotted underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
+        className={`${tight ? 'ml-0.5 pl-1.5' : 'mx-0.5 px-1.5'} inline-block rounded-lg font-brand font-bold underline decoration-dotted underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
           isHot ? 'bg-brand-sun text-brand-ink' : found ? 'bg-brand-purple-soft text-brand-purple ring-2 ring-brand-purple' : 'text-brand-purple'
         }`}
       >
@@ -429,7 +455,8 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
         {s.tokens.map((tok, ti) => {
           const key = `${si}.${ti}`
           if (level >= 6) return <span key={key}>{tok.text}</span>
-          if (tok.role === 'number') return numberTok(tok, key)
+          const tight = tightBefore(s.tokens[ti + 1])
+          if (tok.role === 'number') return numberTok(tok, key, tight)
           const askable = childStep === 'what_asked' && si === qIdx && (tok.role === 'question' || tok.role === 'keyword') && firstAsk
           if (askable) firstAsk = false
           if (tok.role === 'keyword')
@@ -439,7 +466,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                 type="button"
                 ref={askable ? reg('ask') : undefined}
                 onClick={() => (childStep === 'what_asked' ? (onWordTap(tok), onAskTap(si, tok)) : onWordTap(tok))}
-                className="mx-0.5 inline-block rounded-lg px-1 font-bold text-brand-purple underline decoration-brand-sun decoration-4 underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                className={`${tight ? 'ml-0.5 pl-1' : 'mx-0.5 px-1'} inline-block rounded-lg font-bold text-brand-purple underline decoration-brand-sun decoration-4 underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
               >
                 {tok.text}
               </button>
@@ -462,6 +489,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     )
   }
 
+  const storyActive: ActiveDecision = { point: sd, state: sState, highlight: mode === 'show' ? sd.correct : sState.resolved ? sd.correct : null, interactive: mode !== 'show' }
   const signChar = sign === '+' ? '+' : '−'
   const slotView = (role: string) => {
     const isUnknown = role === unknownRole
@@ -568,7 +596,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
             return (
               <p key={f.role} className="font-brand-body text-xl font-semibold text-brand-ink sm:text-2xl">
                 {f.before}
-                <span className={`mx-1 inline-block min-w-12 rounded-lg border-2 px-2 text-center font-brand font-bold ${filled ? 'border-brand-purple bg-brand-purple-soft text-brand-purple' : 'border-dashed border-slate-300 text-slate-300'}`}>
+                <span className={`${/^[.,?!;:]/.test(f.after) ? 'ml-1' : 'mx-1'} inline-block min-w-12 rounded-lg border-2 px-2 text-center font-brand font-bold ${filled ? 'border-brand-purple bg-brand-purple-soft text-brand-purple' : 'border-dashed border-slate-300 text-slate-300'}`}>
                   {filled ? story.numbers[f.role] : '__'}
                 </span>
                 {f.after}
@@ -583,22 +611,14 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           I have read it
         </button>
       )}
-      {childStep === 'which_story' && (
-        <div className="grid gap-2 sm:grid-cols-3" role="group" aria-label="Which picture fits?">
-          {PICTURE_CHOICES.map((c) => (
-            <button
-              key={c.model}
-              type="button"
-              ref={reg(`pic:${c.model}`)}
-              disabled={wrongModels.includes(c.model)}
-              onClick={() => onPickModel(c.model)}
-              className="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-brand-purple bg-white px-3 py-2 text-left text-lg font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300"
-            >
-              <ModelIcon model={c.model} />
-              {c.label}
-            </button>
-          ))}
-        </div>
+      {(childStep === 'which_story' || (mode === 'show' && showCard)) && (
+        <DecisionCard
+          active={storyActive}
+          onPick={onPickStory}
+          showRule={mode !== 'alone' || guide.missed}
+          refFor={(id) => reg(`pic:${sd.options.find((o) => o.id === id)?.picture}`)}
+          renderPicture={(p) => <ModelIcon model={p} />}
+        />
       )}
       {showChips && (
         <div className="space-y-2">

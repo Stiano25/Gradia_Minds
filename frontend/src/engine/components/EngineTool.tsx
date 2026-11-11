@@ -21,10 +21,12 @@ type EngineToolProps = {
   /** Word problems: what the "New story" button does. */
   onNewStory?: () => void
   onEvent?: (e: ToolEvent) => void
+  /** Number line ladder level (1 tens then zoom, 2 the child chooses the hop and the line). */
+  toolLevel?: number
 }
 
 /** Picks the tool a lesson item asks for (number_line, counting_tray, ten_frame or word_problem) and plays it. */
-export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, onNumbersChange, onNewStory, onEvent }: EngineToolProps) => {
+export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, onNumbersChange, onNewStory, onEvent, toolLevel }: EngineToolProps) => {
   const tool = item.tool || getMethod(item.method).tool
   if (tool === 'word_problem' && item.storyType) {
     const word = {
@@ -40,7 +42,7 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
   const common = { thingId: item.thing, methodId: item.method, numbers: item.numbers, modes, allowNew, autoStart, grade, onNumbersChange, onEvent }
   if (tool === 'counting_tray') return <CountingTray {...common} />
   if (tool === 'ten_frame') return <TenFrame {...common} />
-  return <NumberLineTool {...common} />
+  return <NumberLineTool {...common} toolLevel={toolLevel} />
 }
 
 /** "34 − 8" style text for a lesson item, for lists and review. */

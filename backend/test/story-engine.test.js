@@ -20,6 +20,8 @@ const appRoot = join(here, '../../frontend/src/engine');
 // Compile the app's TypeScript (core + maths pack + methods) so the server copy can be compared with it.
 const APP_FILES = [
   'core/modes', 'core/random', 'core/types', 'core/ladder', 'core/registry',
+  'core/decision', 'core/toolLadder', 'core/contrast', 'core/pattern',
+  'packs/maths/decisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
   'methods/jumpBackToTen', 'methods/index',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
   'packs/maths/storyMaker', 'packs/maths/index', 'packs/index'
@@ -88,8 +90,8 @@ test('catalog: the app and the server list exactly the same things', (t) => {
 test('catalog: top-level shape, and every entry says which grades it fits', () => {
   const cat = registry.catalog();
   assert.deepEqual(Object.keys(cat).sort(), [
-    'hintRules', 'ladderLevels', 'methods', 'modes', 'packs', 'representations', 'routineSteps',
-    'storySettings', 'storyTypes', 'tools', 'version', 'wordBank'
+    'contrastSets', 'decisions', 'hintRules', 'ladderLevels', 'methods', 'modes', 'packs', 'patternSteps', 'representations',
+    'routineSteps', 'storySettings', 'storyTypes', 'tools', 'version', 'wordBank'
   ]);
   assert.deepEqual(cat.modes.map((m) => m.id), ['show', 'try', 'alone']);
   assert.deepEqual(cat.representations.map((r) => r.id), ['concrete', 'pictorial', 'abstract']);

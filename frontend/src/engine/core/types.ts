@@ -67,7 +67,7 @@ export type RoutineStepId = (typeof ROUTINE_STEP_IDS)[number]
 export type RoutineStep = { id: RoutineStepId; label: string; short: string }
 
 export type StepOutcome = 'correct' | 'wrong' | 'helped'
-export type StepErrorKind = 'numbers' | 'word_meaning' | 'story_type' | 'operation' | 'calculation'
+export type StepErrorKind = 'numbers' | 'word_meaning' | 'story_type' | 'operation' | 'calculation' | 'decision'
 
 /** What the engine reports after each step a child does. */
 export type StepResult = {
@@ -77,9 +77,16 @@ export type StepResult = {
   representation: Representation
   ladderLevel: LadderLevel
   storyType: string
-  routineStep: RoutineStepId
+  /** A routine step, or 'decision' for a decision a tool asked outside the word routine. */
+  routineStep: RoutineStepId | 'decision'
   outcome: StepOutcome
   errorKind: StepErrorKind | null
+  /** Which decision was asked (always set when errorKind is 'decision'; see core/decision.ts). */
+  decisionId?: string
+  /** Tools with a ladder: the level the child was on (see core/toolLadder.ts). */
+  toolLevel?: number
+  /** Method the step belongs to (tools outside the word routine). */
+  methodId?: string
   hintsUsed: number
   ms: number
 }

@@ -8,6 +8,9 @@ import type { Pack, PackTool } from '../../core/registry'
 import { MATHS_ROUTINE } from './routine'
 import { MATHS_STORY_TYPES, describeStoryType } from './storyTypes'
 import { WORD_BANK } from './wordBank'
+import { MATHS_DECISIONS, MATHS_PATTERNS } from './decisions'
+import { MATHS_CONTRAST_LIST } from './contrast'
+import { NUMBER_LINE_LADDER } from './toolLadders'
 import { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } from './storyContent'
 
 export * from './storyTypes'
@@ -15,12 +18,15 @@ export * from './wordBank'
 export * from './routine'
 export * from './storyContent'
 export * from './storyMaker'
+export * from './decisions'
+export * from './contrast'
+export * from './toolLadders'
 
 const unionGrades = (tool: string) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b)
 
 /** Tools children use. Methods name their tool by id; the word problem tool is for stories. */
 export const MATHS_TOOLS: PackTool[] = [
-  { id: 'number_line', label: 'Number line', grades: unionGrades('number_line') },
+  { id: 'number_line', label: 'Number line', grades: unionGrades('number_line'), ladder: NUMBER_LINE_LADDER },
   { id: 'counting_tray', label: 'Counting tray', grades: unionGrades('counting_tray') },
   { id: 'ten_frame', label: 'Ten frame', grades: unionGrades('ten_frame') },
   { id: 'word_problem', label: 'Word problem', grades: [1, 2, 3] },
@@ -31,6 +37,9 @@ export const mathsPack: Pack = {
   label: 'Mathematics',
   methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
   tools: MATHS_TOOLS,
+  decisions: MATHS_DECISIONS,
+  patternSteps: MATHS_PATTERNS,
+  contrastSets: MATHS_CONTRAST_LIST,
   storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
   wordBank: WORD_BANK,
   routine: MATHS_ROUTINE,

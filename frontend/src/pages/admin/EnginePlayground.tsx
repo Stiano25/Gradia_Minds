@@ -7,6 +7,9 @@ import {
   EngineTool,
   getMethod,
   methodsForGrade,
+  mathsLookAlikes,
+  nextContrast,
+  NUMBER_LINE_LADDER,
   THINGS,
   THING_CATEGORIES,
   ThingArt,
@@ -21,6 +24,7 @@ import {
   type Representation,
   type CopiesLayout,
   type EngineNumbers,
+  type MathsContrastSet,
   type EngineLang,
   type MotionState,
   type ThingCategory,
@@ -68,15 +72,44 @@ export const AdminEnginePlayground = () => {
   const [wordLevel, setWordLevel] = useState(3)
   const [wordRep, setWordRep] = useState<Representation>('pictorial')
   const [wordSeed, setWordSeed] = useState(7)
+  const [lineLevel, setLineLevel] = useState(1)
+  // Look-alikes: a set of items that look alike but need different decisions; the button steps through it.
+  const [lookSet, setLookSet] = useState<MathsContrastSet | null>(null)
+  const [lookIdx, setLookIdx] = useState(-1)
+  const [lookSeed, setLookSeed] = useState(1)
   const method = getMethod(methodId)
+  const hasLook = !!mathsLookAlikes(methodId, 1, grade)
   const numbersOk = method.isValid(numbers, grade)
   const gradeMethods = methodsForGrade(grade)
+  const lookAlike = () => {
+    const set = lookSet && lookSet.method === methodId ? lookSet : mathsLookAlikes(methodId, lookSeed, grade)
+    if (!set) return
+    const next = nextContrast(set, set === lookSet ? lookIdx : -1)
+    // After the last item of a set, the next click starts a new set.
+    if (set === lookSet && next.index === 0) {
+      const fresh = mathsLookAlikes(methodId, lookSeed + 1, grade)
+      if (fresh) {
+        setLookSeed(lookSeed + 1)
+        setLookSet(fresh)
+        setLookIdx(0)
+        setNumbers(fresh.items[0].item)
+        return
+      }
+    }
+    setLookSet(set)
+    setLookIdx(next.index)
+    setNumbers(next.entry.item)
+  }
   const pickMethod = (id: string) => {
+    setLookSet(null)
+    setLookIdx(-1)
     setMethodId(id)
     setNumbers(getMethod(id).random(grade))
   }
   const pickGrade = (g: number) => {
     const id = methodsForGrade(g).some((mt) => mt.id === methodId) ? methodId : methodsForGrade(g)[0].id
+    setLookSet(null)
+    setLookIdx(-1)
     setGrade(g)
     setMethodId(id)
     setNumbers(getMethod(id).random(g))
@@ -336,12 +369,43 @@ export const AdminEnginePlayground = () => {
                 </label>
               ))}
             </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {method.tool === 'number_line' && (
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Number line level">
+                  <span className="text-sm font-bold text-slate-700">Level</span>
+                  {NUMBER_LINE_LADDER.map((l) => (
+                    <button
+                      key={l.level}
+                      type="button"
+                      disabled={l.status !== 'live'}
+                      aria-pressed={lineLevel === l.level}
+                      title={l.status === 'live' ? l.short : `${l.short} (planned)`}
+                      onClick={() => setLineLevel(l.level)}
+                      className={`${chipBase} ${lineLevel === l.level ? chipOn : chipOff} disabled:opacity-50`}
+                    >
+                      {l.level}: {l.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {hasLook && (
+                <button type="button" onClick={lookAlike} className={`${chipBase} ${chipOff}`}>
+                  Try a look-alike
+                </button>
+              )}
+            </div>
+            {hasLook && lookSet && lookIdx >= 0 && (
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                Look-alike {lookIdx + 1} of {lookSet.items.length}: {lookSet.items[lookIdx].note} {lookSet.why}
+              </p>
+            )}
             {numbersOk ? (
               <EngineTool
-                key={`${methodId}-${grade}`}
+                key={`${methodId}-${grade}-${lineLevel}`}
                 item={{ method: methodId, tool: method.tool, thing: thingId, numbers }}
                 allowNew
                 grade={grade}
+                toolLevel={lineLevel}
                 onNumbersChange={setNumbers}
               />
             ) : (

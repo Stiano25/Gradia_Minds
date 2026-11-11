@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { ThingArt } from '../components/ThingArt'
 import { getMethod, type EngineNumbers } from '../methods'
@@ -12,6 +12,9 @@ import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
 import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } from '../core/modes'
 import { carryHand, hideHand, useGuide, usePulse } from '../core/guide'
 import { GuideHand, GuideOutline } from '../core/GuideMarks'
+import { DecisionCard, useDecision } from '../core/DecisionCard'
+import { decisionResult, showSentence, type DecisionPick, type DecisionPoint } from '../core/decision'
+import { makeTenDecision } from '../packs/maths/decisions'
 
 /**
  * Block B — Tool: ten frame. Plays "make a ten" (e.g. 8 + 5): fill the first frame
@@ -21,6 +24,8 @@ import { GuideHand, GuideOutline } from '../core/GuideMarks'
  * Let me try = we do: the child taps things to fill the frame (the next thing pulses and the next empty cell is
  * outlined), then picks the answer.
  * On my own = you do: no pulse and no outline until a miss, then they show for that move.
+ * Decision "What do we do first?" (fill the ten, or count everything): Show me says why; Let me try asks it first;
+ * On my own does not ask, and brings the question up only after a miss (a tap in the full first frame).
  */
 
 type Loc = { frame: 0 | 1; cell: number }
@@ -81,6 +86,9 @@ export const TenFrame = ({
   const [wrong, setWrong] = useState<number[]>([])
   const [say, setSay] = useState<ToolSay>({ text: '' })
   const [solved, setSolved] = useState(false)
+  const decision = useDecision()
+  const asked = useRef(false)
+  const first = useMemo(() => makeTenDecision(n.a, n.b), [n.a, n.b])
 
   const s = Math.max(26, Math.min(52, ((width || 480) - 40) / 11.5))
   const gap = s * 0.8
@@ -130,6 +138,8 @@ export const TenFrame = ({
     setWrong([])
     setSay({ text: '' })
     setSolved(false)
+    decision.close()
+    asked.current = false
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [total, n.a, walk.stop])
 
@@ -210,6 +220,16 @@ export const TenFrame = ({
         run: (done) => later(done, countAloud(secondHead, 1, n.b)),
       },
       {
+        say: showSentence(first),
+        run: (done) => {
+          decision.present(first)
+          later(() => {
+            decision.close()
+            done()
+          }, Math.max(2800, showSentence(first).length * 55))
+        },
+      },
+      {
         say: `The first frame has ${n.a}. It needs ${need} more to make ten.`,
         run: (done) => {
           setHint(true)
@@ -274,6 +294,35 @@ export const TenFrame = ({
     walk.start(showSteps())
   }
 
+  const FILL_SAY = 'Tap things to move them in. Fill the first frame to make ten.'
+
+  const emitDecision = (point: DecisionPoint, outcome: DecisionPick['outcome'], hints: number, ms: number) => {
+    const md = modeRef.current
+    if (md !== 'try' && md !== 'alone') return
+    onEventRef.current?.({
+      type: 'step_result',
+      result: decisionResult(point, { itemId: numKey, seed: n.a, mode: md, representation: 'concrete', outcome, hintsUsed: hints, ms, methodId: m.id }),
+    })
+  }
+
+  /** Ask "What do we do first?" as a card; the child cannot move things until it is settled. */
+  const askFirst = (miss?: DecisionPick['outcome']) => {
+    asked.current = true
+    setSay({ text: '' })
+    if (miss) emitDecision(first, miss, 0, 0)
+    decision.open(first, {
+      onPick: (pick, _id, ms) => {
+        emitDecision(first, pick.outcome, pick.state.wrong.length, ms)
+        setSay({ text: pick.say, tone: pick.outcome === 'wrong' ? 'bad' : 'good' })
+        if (pick.outcome !== 'correct') guide.miss()
+      },
+      onSettled: () => {
+        decision.close()
+        setSay({ text: FILL_SAY })
+      },
+    })
+  }
+
   /** Let me try (we do) and On my own (you do) play the same way; only the help differs. */
   const begin = (as: 'try' | 'alone') => {
     reset()
@@ -281,7 +330,9 @@ export const TenFrame = ({
     setMode(as)
     appear()
     setPhase('fill')
-    setSay({ text: 'Tap things to move them in. Fill the first frame to make ten.' })
+    setSay({ text: FILL_SAY })
+    // We do: ask what to do first. You do: not asked until a miss.
+    if (as === 'try') askFirst()
   }
   const onTry = () => begin('try')
   const onAlone = () => begin('alone')
@@ -301,11 +352,13 @@ export const TenFrame = ({
   }
 
   const onThing = (i: number) => {
-    if (!isChildTurn(mode) || phase !== 'fill') return
+    if (!isChildTurn(mode) || phase !== 'fill' || decision.active) return
     if (locs.current[i]?.frame !== 1) {
       // A thing already in the first frame cannot move: a miss, so the next move is pointed out.
       guide.miss()
       setSay({ text: 'Tap a thing in the second frame to move it into the first frame.' })
+      // You do: the miss brings up the question, with the rule.
+      if (mode === 'alone' && !asked.current) askFirst('wrong')
       return
     }
     guide.clear()
@@ -345,7 +398,7 @@ export const TenFrame = ({
   // On my own: no instructions until a miss. Feedback (good or bad) always shows.
   const sayNow: ToolSay = mode === 'alone' && !guide.missed && !rawSay.tone ? { text: ALONE_LINE } : rawSay
   // The next thing to move (the first one still in the second frame) and the cell it goes to.
-  const canMove = isChildTurn(mode) && phase === 'fill' && !solved
+  const canMove = isChildTurn(mode) && phase === 'fill' && !solved && !decision.active
   const guideItem = canMove ? locs.current.findIndex((l) => l.frame === 1) : -1
   const targetCell = canMove && guideItem >= 0 ? posOf({ frame: 0, cell: n.a + moved.current }) : null
   usePulse(() => buttonRefs.current[guideItem], guide.on && guideItem >= 0, `${guideItem}-${filled}`)
@@ -419,6 +472,7 @@ export const TenFrame = ({
           </div>
         ))}
       </div>
+      {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {phase === 'answer' && <AnswerChoices answer={answer} wrong={wrong} onPick={onPick} />}
       {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
       <div className="flex flex-wrap gap-2">

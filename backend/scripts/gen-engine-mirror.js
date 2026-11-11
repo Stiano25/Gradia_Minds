@@ -14,6 +14,8 @@ const outRoot = join(here, '../engine');
 
 export const MIRRORED = [
   'core/modes', 'core/random', 'core/types', 'core/ladder', 'core/registry',
+  'core/decision', 'core/toolLadder', 'core/contrast', 'core/pattern',
+  'packs/maths/decisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine',
   'packs/maths/storyTypes', 'packs/maths/storyMaker', 'packs/maths/index', 'packs/index'
 ];

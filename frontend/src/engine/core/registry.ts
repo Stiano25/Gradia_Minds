@@ -8,11 +8,19 @@
 import { ALL_MODES, MODE_LABELS } from './modes'
 import { HINT_RULES, REPRESENTATIONS, type RoutineStep } from './types'
 import { WORD_LADDER } from './ladder'
+import type { ToolLadder } from './toolLadder'
 
 type Grades = { grades: number[] }
 
 export type PackMethod = { id: string; label: string; op: string; tool: string; grades: number[] }
-export type PackTool = { id: string; label: string } & Grades
+export type PackTool = { id: string; label: string; /** How much the tool leaves to the child, level by level (core/toolLadder.ts). */ ladder?: ToolLadder } & Grades
+
+/** A decision a tool teaches (core/decision.ts), as plain data: the catalog lists it, the tool builds the real DecisionPoint. */
+export type PackDecision = { id: string; tool: string; methods: string[]; prompt: string; options: { id: string; label: string }[]; rule: string } & Grades
+/** A pattern-spotting step a tool can run (core/pattern.ts). */
+export type PackPattern = { id: string; tool: string; note: string } & Grades
+/** Methods that have a look-alike generator (core/contrast.ts). */
+export type PackContrast = { method: string; why: string } & Grades
 
 /** What a subject pack hands to the registry. */
 export type Pack = {
@@ -26,6 +34,9 @@ export type Pack = {
   routine: (RoutineStep & Grades)[]
   /** Settings, names and things stories can use. */
   storySettings: Record<string, unknown>
+  decisions?: PackDecision[]
+  patternSteps?: PackPattern[]
+  contrastSets?: PackContrast[]
 }
 
 export const createRegistry = () => {
@@ -50,6 +61,9 @@ export const createRegistry = () => {
         routineSteps: packs.flatMap((p) => tag(p, p.routine)),
         methods: packs.flatMap((p) => tag(p, p.methods)),
         tools: packs.flatMap((p) => tag(p, p.tools)),
+        decisions: packs.flatMap((p) => tag(p, p.decisions ?? [])),
+        patternSteps: packs.flatMap((p) => tag(p, p.patternSteps ?? [])),
+        contrastSets: packs.flatMap((p) => (p.contrastSets ?? []).map((c) => ({ ...c, id: c.method, pack: p.id }))),
         storyTypes: packs.flatMap((p) => tag(p, p.storyTypes)),
         wordBank: packs.flatMap((p) => tag(p, p.wordBank)),
         storySettings: packs.map((p) => ({ pack: p.id, grades: allGrades, ...p.storySettings })),
