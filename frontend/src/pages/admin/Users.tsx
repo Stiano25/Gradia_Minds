@@ -1,119 +1,127 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
+import { useState, useEffect, useMemo } from 'react'
+import { ClipboardText, UsersThree } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import type { User } from '@/types'
-import { ClipboardList, Users } from 'lucide-react'
-import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import {
+  DataTable, EmptyState, LinkButton, Notice, PageHeader, Panel, SelectInput, StatusPill, Toolbar,
+  type Column,
+} from '@/components/admin/ui'
+
+const roleLabel = (r: string) => (r === 'admin' ? 'Admin' : r === 'parent' ? 'Parent' : 'Learner')
+const gradeRank = (g?: string) => (g === 'K' ? 0 : g ? Number(g) : -1)
+
+const roleTheme: Record<string, { tint: string; deep: string }> = {
+  learner: { tint: '#E3EFFB', deep: '#2B6CB0' },
+  parent: { tint: '#DDF3F0', deep: '#0F6B5E' },
+  admin: { tint: '#EFECF6', deep: '#5B3FA8' },
+}
 
 export const AdminUsers = () => {
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [search, setSearch] = useState('')
+  const [role, setRole] = useState('all')
 
   useEffect(() => {
-    const fetchUsers = async () => {
+    ;(async () => {
       try {
-        setLoading(true)
-        const data = await api.admin.getUsers()
-        setUsers(data as User[])
-      } catch (err: any) {
-        console.error('Error fetching users:', err)
-        setError(err.message || 'Failed to load users')
+        setUsers((await api.admin.getUsers()) as User[])
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Could not load users.')
       } finally {
         setLoading(false)
       }
-    }
-
-    fetchUsers()
+    })()
   }, [])
 
-  return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] border-white/40 p-4 sm:p-6 max-w-4xl mx-auto">
-          <StaggeredEntry>
-            <div className="space-y-5">
-              <AdminPageHeader
-                title="Users"
-                subtitle="Learners and admins on the platform"
-                icon={Users}
-                iconClassName="from-orange-500 to-amber-600"
-                showWorkflow={false}
-                actions={
-                  <Link
-                    to="/admin/reports"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border-2 border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
-                  >
-                    <ClipboardList className="w-4 h-4" />
-                    Learner reports
-                  </Link>
-                }
-              />
+  const rows = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return users.filter(
+      (u) =>
+        (role === 'all' || u.role === role) &&
+        (!q || u.name?.toLowerCase().includes(q) || u.email?.toLowerCase().includes(q))
+    )
+  }, [users, search, role])
 
-              {loading && (
-                <p className="text-slate-600 text-sm" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                  Loading users…
-                </p>
-              )}
-
-              {error && (
-                <div className="p-4 rounded-[16px] bg-red-50 border-2 border-red-200 text-red-700 text-sm">
-                  {error}
-                </div>
-              )}
-
-              {!loading && !error && users.length === 0 && (
-                <p className="text-slate-600 text-sm">No users found.</p>
-              )}
-
-              {!loading && !error && users.length > 0 && (
-                <ul className="space-y-3">
-                  {users.map((user) => (
-                    <li
-                      key={user.id}
-                      className="bg-white/80 border-2 border-slate-200 rounded-[16px] px-4 py-3 flex items-center justify-between gap-3"
-                    >
-                      <div className="min-w-0">
-                        <h3
-                          className="text-base font-semibold text-[#0F172A] truncate"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
-                        >
-                          {user.name}
-                        </h3>
-                        <p className="text-sm text-slate-600 truncate">{user.email}</p>
-                        {user.grade && (
-                          <p className="text-xs text-slate-500 mt-1">Grade {user.grade}</p>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <span
-                          className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                            user.role === 'admin'
-                              ? 'bg-indigo-100 text-indigo-800'
-                              : 'bg-slate-100 text-slate-700'
-                          }`}
-                        >
-                          {user.role === 'admin' ? 'Admin' : 'Learner'}
-                        </span>
-                        {user.role === 'learner' && (
-                          <Link
-                            to={`/admin/reports?learnerId=${user.id}`}
-                            className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full bg-violet-100 text-violet-800 hover:bg-violet-200"
-                          >
-                            Report
-                          </Link>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </StaggeredEntry>
+  const columns: Column<User>[] = [
+    {
+      key: 'name',
+      header: 'Name',
+      sortValue: (u) => u.name ?? '',
+      render: (u) => (
+        <div className="flex min-w-0 items-center gap-3">
+          <span
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-[14px] font-semibold"
+            style={{ background: roleTheme[u.role]?.tint, color: roleTheme[u.role]?.deep }}
+          >
+            {(u.name || '?').trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('')}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-medium">{u.name}</p>
+            <p className="truncate text-[13px] text-adm-muted">{u.email}</p>
+          </div>
         </div>
-      </div>
+      ),
+    },
+    {
+      key: 'role',
+      header: 'Role',
+      sortValue: (u) => u.role,
+      render: (u) => <StatusPill tone={u.role === 'admin' ? 'neutral' : u.role === 'learner' ? 'info' : 'success'}>{roleLabel(u.role)}</StatusPill>,
+    },
+    {
+      key: 'grade',
+      header: 'Grade',
+      sortValue: (u) => gradeRank(u.grade),
+      render: (u) => (u.grade ? <span className="tnum">{u.grade === 'K' ? 'Kindergarten' : `Grade ${u.grade}`}</span> : <span className="text-adm-muted">None</span>),
+    },
+    {
+      key: 'report',
+      header: '',
+      align: 'right',
+      render: (u) =>
+        u.role === 'learner' ? (
+          <LinkButton to={`/admin/reports?learnerId=${u.id}`} size="sm" variant="secondary" icon={ClipboardText}>
+            Report
+          </LinkButton>
+        ) : null,
+    },
+  ]
+
+  return (
+    <div className="adm-rise">
+      <PageHeader title="Users" description="Everyone with an account on EduVibe." />
+      {error && (
+        <div className="mb-6">
+          <Notice tone="danger">{error}</Notice>
+        </div>
+      )}
+      <Panel padded={false}>
+        <Toolbar
+          search={search}
+          onSearch={setSearch}
+          placeholder="Search by name or email"
+          count={`${rows.length} ${rows.length === 1 ? 'user' : 'users'}`}
+          filters={
+            <SelectInput aria-label="Filter by role" value={role} onChange={(e) => setRole(e.target.value)} className="w-40">
+              <option value="all">All roles</option>
+              <option value="learner">Learners</option>
+              <option value="parent">Parents</option>
+              <option value="admin">Admins</option>
+            </SelectInput>
+          }
+        />
+        <DataTable
+          caption="Users"
+          rows={rows}
+          columns={columns}
+          rowKey={(u) => u.id}
+          loading={loading}
+          defaultSort={{ key: 'name', dir: 'asc' }}
+          empty={<EmptyState icon={UsersThree} title="No users found" body="Try a different search or role." />}
+        />
+      </Panel>
     </div>
   )
 }

@@ -1,21 +1,8 @@
 import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import {
-  GraduationCap,
-  Menu,
-  X,
-  LogOut,
-  LayoutDashboard,
-  BookOpen,
-  Sparkles,
-  Award,
-  TrendingUp,
-  Search,
-  Heart,
-} from 'lucide-react'
+import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, BookOpen, Sparkle as Sparkles, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
-import { adminNavItems, isAdminNavActive } from '@/config/adminNav'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
 import { RewardsChip } from './RewardsChip'
@@ -104,28 +91,7 @@ export const Shell = ({ children }: ShellProps) => {
 
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center max-w-3xl mx-2">
-            {isAdmin
-              ? adminNavItems.map((item) => {
-                  const active = isAdminNavActive(location.pathname, item)
-                  const Icon = item.icon
-                  return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      title={item.description}
-                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-[13px] font-semibold transition-colors ${
-                        active
-                          ? 'bg-ev-blue-soft text-ev-blue-edge'
-                          : 'text-ev-muted hover:bg-ev-line/50 hover:text-ev-ink'
-                      }`}
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
-                    >
-                      <Icon className="w-4 h-4 shrink-0" />
-                      <span>{item.shortLabel || item.label}</span>
-                    </Link>
-                  )
-                })
-              : currentNavItems.map((item) => {
+            {currentNavItems.map((item) => {
                   const active = item.exact
                     ? location.pathname === item.path
                     : location.pathname === item.path ||
@@ -151,12 +117,10 @@ export const Shell = ({ children }: ShellProps) => {
 
           {/* Tablet: scrollable chip nav */}
           <nav className="hidden md:flex lg:hidden items-center gap-1 flex-1 overflow-x-auto no-scrollbar mx-1">
-            {(isAdmin ? adminNavItems : currentNavItems).map((item) => {
-              const active = isAdmin
-                ? isAdminNavActive(location.pathname, item as (typeof adminNavItems)[0])
-                : (item as (typeof learnerNavItems)[0]).exact
-                  ? location.pathname === item.path
-                  : location.pathname.startsWith(item.path)
+            {currentNavItems.map((item) => {
+              const active = item.exact
+                ? location.pathname === item.path
+                : location.pathname.startsWith(item.path)
               return (
                 <Link
                   key={item.path}
@@ -166,7 +130,7 @@ export const Shell = ({ children }: ShellProps) => {
                   }`}
                   style={{ fontFamily: 'Manrope, sans-serif' }}
                 >
-                  {'shortLabel' in item && item.shortLabel ? item.shortLabel : item.label}
+                  {item.label}
                 </Link>
               )
             })}
@@ -252,50 +216,8 @@ export const Shell = ({ children }: ShellProps) => {
               </div>
             </div>
 
-            {isAdmin && (
-              <p
-                className="text-[10px] font-bold uppercase tracking-wider text-ev-muted mb-2 px-1"
-                style={{ fontFamily: 'Manrope, sans-serif' }}
-              >
-                Navigate
-              </p>
-            )}
-
             <nav className="flex flex-col gap-1.5 mb-6 overflow-y-auto">
-              {isAdmin
-                ? adminNavItems.map((item) => {
-                    const active = isAdminNavActive(location.pathname, item)
-                    const Icon = item.icon
-                    return (
-                      <Link
-                        key={item.path}
-                        to={item.path}
-                        onClick={closeMobile}
-                        className={`flex items-start gap-3 px-3 py-3 rounded-2xl transition-all ${
-                          active
-                            ? 'bg-ev-blue-soft text-ev-blue-edge border-2 border-ev-blue'
-                            : 'text-slate-700 hover:bg-white border-2 border-transparent'
-                        }`}
-                      >
-                        <Icon className="w-5 h-5 mt-0.5 shrink-0" />
-                        <span>
-                          <span
-                            className="block text-sm font-semibold"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
-                          >
-                            {item.label}
-                          </span>
-                          <span
-                            className="block text-[11px] text-ev-muted mt-0.5"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
-                          >
-                            {item.description}
-                          </span>
-                        </span>
-                      </Link>
-                    )
-                  })
-                : currentNavItems.map((item) => {
+              {currentNavItems.map((item) => {
                     const active = item.exact
                       ? location.pathname === item.path
                       : location.pathname.startsWith(item.path)
@@ -335,31 +257,10 @@ export const Shell = ({ children }: ShellProps) => {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="w-full bg-white/80 backdrop-blur-md border-t border-slate-200 py-4 px-4 sm:px-6 print:hidden mt-auto">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-800" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-              EduVibe Kenya
-            </span>
-            <span className="text-slate-300">•</span>
-            <span className="hidden sm:inline">CBC Interactive Learning Platform</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-semibold text-[11px]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>KICD Curriculum Compliant</span>
-          </div>
-
-          <div className="flex items-center gap-3 text-[11px] text-slate-400">
-            <span>© {new Date().getFullYear()} EduVibe</span>
-            <span>•</span>
-            <Link
-              to={isAdmin ? '/admin/curriculum' : isParent ? '/parent' : '/learner/lessons'}
-              className="hover:text-indigo-600 transition-colors"
-            >
-              {isAdmin ? 'Curriculum Designs' : isParent ? 'Parent Portal' : 'Browse Lessons'}
-            </Link>
-          </div>
+      <footer className="w-full border-t border-slate-200 bg-white/80 px-4 py-4 text-xs text-slate-500 sm:px-6 print:hidden">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <span className="font-semibold text-slate-800" style={{ fontFamily: 'Outfit, sans-serif' }}>EduVibe</span>
+          <span>© {new Date().getFullYear()} EduVibe</span>
         </div>
       </footer>
       <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />

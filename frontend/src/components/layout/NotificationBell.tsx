@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Bell, Check, Sparkles, BookOpen, Award, CheckCircle2, Trash2 } from 'lucide-react'
+import { Bell, Check, Sparkle as Sparkles, BookOpen, Medal as Award, CheckCircle as CheckCircle2, Trash as Trash2 } from '@phosphor-icons/react'
 
 export interface AppNotification {
   id: string
@@ -15,7 +15,7 @@ const DEFAULT_ADMIN_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'n-1',
     title: 'Curriculum Framework Loaded',
-    message: 'KICD Term 2 competency strands and performance indicators are active.',
+    message: 'Competency strands and performance indicators are active.',
     time: '10m ago',
     read: false,
     type: 'curriculum',

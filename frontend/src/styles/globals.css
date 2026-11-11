@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Lexend:wght@400;500;600&family=Caveat:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lexend:wght@400;500;600&family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @theme {
   --color-primary-50: #F3E8FF;
@@ -42,21 +42,6 @@
   /* Two families only: Fredoka for display, Manrope for reading. */
   --font-sans: 'Fredoka', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
-
-  /* ------------------------------------------------------------------ */
-  /* New brand identity (Nov 2026). Use these on new and revamped        */
-  /* screens: purple primary, sun accent, ink text. Outfit for headings, */
-  /* Lexend for body.                                                    */
-  /* ------------------------------------------------------------------ */
-  --color-brand-purple: #5B3FA8;
-  --color-brand-purple-deep: #46308A;
-  --color-brand-purple-soft: #EEE9F8;
-  --color-brand-sun: #F5A524;
-  --color-brand-sun-soft: #FEF3DC;
-  --color-brand-ink: #1E1B2E;
-  --font-brand: 'Outfit', system-ui, sans-serif;
-  --font-brand-body: 'Lexend', system-ui, sans-serif;
-  --font-hint: 'Caveat', cursive;
 
   --radius-bento: 24px;
   --radius-bento-lg: 32px;
@@ -565,3 +550,87 @@
     page-break-after: auto;
   }
 }
+
+
+/* ====================================================================== */
+/* EduVibe brand tokens (brand guidelines v1.0) + admin scope.             */
+/* ====================================================================== */
+@theme {
+  --color-brand-purple: #5B3FA8;
+  --color-brand-purple-80: #7C65B9;
+  --color-brand-purple-60: #9D8CCB;
+  --color-brand-purple-40: #BDB2DC;
+  --color-brand-purple-20: #DED9EE;
+  --color-brand-purple-10: #EFECF6;
+  --color-brand-sun: #F5A524;
+  --color-brand-sun-20: #FDEDD3;
+  --color-brand-sun-10: #FEF6E9;
+  --color-brand-ink: #1E1B2E;
+  --color-brand-sky: #3D8BDB;
+  --color-brand-mint: #1FA79A;
+  --color-brand-berry: #C23A7B;
+  --color-brand-coral: #FF7A59;
+
+  /* Neutral ramp derived from Ink, for borders and quiet text. */
+  --color-adm-line: #E6E3EE;
+  --color-adm-line-strong: #D3CEE0;
+  --color-adm-muted: #6B6780;
+  --color-adm-surface: #F4F3F8;
+
+  /* Tints (backgrounds for tiles and chips) and deeper tones (text on tints). */
+  --color-tint-sun: #FEF1D9;   --color-deep-sun: #8A5208;
+  --color-tint-sky: #E3EFFB;   --color-deep-sky: #2B6CB0;
+  --color-tint-mint: #DDF3F0;  --color-deep-mint: #0F6B5E;
+  --color-tint-berry: #F7E1EC; --color-deep-berry: #A52C66;
+  --color-tint-coral: #FFE8E1; --color-deep-coral: #C2441E;
+
+  --shadow-adm-card: 0 1px 2px rgba(30,27,46,.04), 0 10px 30px -12px rgba(30,27,46,.10);
+  --shadow-adm-hero: 0 14px 30px -16px rgba(30,27,46,.45);
+
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+  --font-lexend: 'Lexend', system-ui, sans-serif;
+  --font-caveat: 'Caveat', cursive;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.adm {
+  font-family: var(--font-lexend);
+  color: var(--color-brand-ink);
+  background: var(--color-adm-surface);
+  -webkit-font-smoothing: antialiased;
+}
+.adm h1, .adm h2, .adm h3, .adm .font-display {
+  font-family: var(--font-outfit);
+  letter-spacing: -0.02em;
+}
+.adm .tnum { font-variant-numeric: tabular-nums; }
+.adm button:not(:disabled), .adm [role="button"] { cursor: pointer; }
+.adm .press { transition: transform 140ms var(--ease-out-strong), background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.adm .press:active { transform: scale(0.97); }
+.adm :focus-visible { outline: 2px solid var(--color-brand-purple); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .adm * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+@keyframes adm-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes adm-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.adm-pop { animation: adm-pop 180ms var(--ease-out-strong); }
+.adm-fade { animation: adm-fade 160ms ease-out; }
+.adm-rise { animation: adm-rise 220ms var(--ease-out-strong); }
+@keyframes adm-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.adm-skel { background: linear-gradient(90deg, #EFECF6 25%, #F7F5FB 50%, #EFECF6 75%); background-size: 200% 100%; animation: adm-shimmer 1.4s linear infinite; border-radius: 6px; }
+
+/* Native selects still used on a few screens: match the custom dropdown. */
+.adm select {
+  appearance: none;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  background: var(--color-adm-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%236B6680'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 0.875rem;
+  padding: 0 2.25rem 0 0.875rem;
+  font-size: 14px;
+}
+.adm select:hover { background-color: #EEECF4; }
+.adm select:focus { outline: none; border-color: var(--color-brand-purple); box-shadow: 0 0 0 4px rgba(91,63,168,.1); }
