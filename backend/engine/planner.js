@@ -32,7 +32,7 @@ export const isEngineScope = (ctx) => {
 export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
   const methods = methodsForGrade(ctx.gradeNumber);
   const menu = methods
-    .map((m) => `- id "${m.id}" (${m.op === 'add' ? 'addition' : m.op === 'sub' ? 'subtraction' : m.op === 'skip' ? 'skip counting' : 'counting'}, tool: ${m.tool}): ${m.teaches}\n  Numbers rule: ${m.numbersRule}\n  Example numbers: ${JSON.stringify(m.example)}`)
+    .map((m) => `- id "${m.id}" (${m.op === 'add' ? 'addition' : m.op === 'sub' ? 'subtraction' : m.op === 'skip' ? 'skip counting' : 'counting'}, tool: ${m.tool}): ${m.teaches}\n  Numbers rule: ${m.ruleFor(ctx.gradeNumber)}\n  Example numbers: ${JSON.stringify(m.exampleFor(ctx.gradeNumber))}`)
     .join('\n');
   const outcomeList = outcomes.map((o, i) => `${i + 1}. ${o}`).join('\n');
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.

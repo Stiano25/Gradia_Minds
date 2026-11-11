@@ -21,7 +21,8 @@ import { useWalkthrough, type WalkStep } from './useWalkthrough'
  * Taking away moves the taken things into a "taken away" box instead of
  * making them vanish, so the child sees both parts.
  *
- * Show me = I do, step by step. Let me try = we do, with the same groups.
+ * Show me = I do: it plays by itself and counts each thing out loud in the text as it is counted.
+ * Let me try = we do, with the same groups. Nothing waits on a button except the answer choices.
  */
 
 type Phase = 'none' | 'countA' | 'countB' | 'remove' | 'count' | 'answer' | 'done'
@@ -37,6 +38,8 @@ type CountingTrayProps = {
   modes?: ('show' | 'try')[]
   allowNew?: boolean
   autoStart?: boolean
+  /** Learner grade (1-3): "New numbers" and the starting numbers fit it. */
+  grade?: number
 }
 
 const SIGN_W = 52
@@ -62,10 +65,11 @@ export const CountingTray = ({
   modes = ['show', 'try'],
   allowNew = true,
   autoStart = false,
+  grade,
 }: CountingTrayProps) => {
   const m = getMethod(methodId)
   const adding = m.op === 'add'
-  const [own, setOwn] = useState<EngineNumbers>(numbers ?? m.random())
+  const [own, setOwn] = useState<EngineNumbers>(numbers ?? m.random(grade))
   const n = numbers ?? own
   const setNumbers = (next: EngineNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
   const total = adding ? n.a + n.b : n.a
@@ -211,8 +215,13 @@ export const CountingTray = ({
   }
 
   /** Count the given things 1, 2, 3 … one by one, then call done. */
-  const countThese = (idxs: number[], done: () => void, startDelay = 150) => {
-    idxs.forEach((idx, k) => later(() => badge(idx, k + 1), startDelay + k * COUNT_MS))
+  const countThese = (idxs: number[], done: () => void, startDelay = 150, sayCount?: (counted: number[]) => void) => {
+    idxs.forEach((idx, k) =>
+      later(() => {
+        badge(idx, k + 1)
+        sayCount?.(Array.from({ length: k + 1 }, (_, c) => c + 1))
+      }, startDelay + k * COUNT_MS)
+    )
     later(done, startDelay + idxs.length * COUNT_MS + 200)
   }
 
@@ -236,79 +245,92 @@ export const CountingTray = ({
   }
 
   // ---- Show me (I do) -----------------------------------------------------
-  const addSteps = (): WalkStep[] => [
-    {
-      say: `Here are ${n.a} ${name(n.a)}. Let's count them.`,
-      run: (done) => {
-        const t = appear(0, n.a)
-        later(() => countThese(range(0, n.a), () => (setLabels((l) => ({ ...l, a: n.a })), done())), t)
-      },
-    },
-    {
-      say: `Here are ${n.b} more ${name(n.b)}. Count them too.`,
-      run: (done) => {
-        setShowSign(true)
-        const t = appear(n.a, total)
-        later(() => countThese(range(n.a, total), () => (setLabels((l) => ({ ...l, b: n.b })), done())), t)
-      },
-    },
-    {
-      say: `${n.a} and ${n.b}. Plus means we put them together.`,
-      run: (done) => {
-        join()
-        later(done, 1100)
-      },
-    },
-    {
-      say: 'Now count them all.',
-      run: (done) => countThese(range(0, total), done),
-      pause: 900,
-    },
-    {
-      say: `${n.a} + ${n.b} = ${answer}.`,
-      tone: 'good',
-      run: (done) => {
-        setSolved(true)
-        later(done, 400)
-      },
-    },
-  ]
+  const upTo = (k: number) => Array.from({ length: k }, (_, c) => c + 1).join(', ')
 
-  const subSteps = (): WalkStep[] => [
-    {
-      say: `Here are ${n.a} ${name(n.a)}. Let's count them.`,
-      run: (done) => {
-        const t = appear(0, n.a)
-        later(() => countThese(range(0, n.a), () => (setLabels({ a: n.a }), done())), t)
+  const addSteps = (): WalkStep[] => {
+    const first = `First group: ${n.a} ${name(n.a)}.`
+    const second = `Second group: ${n.b} ${name(n.b)}.`
+    return [
+      {
+        say: first,
+        run: (done) => {
+          const t = appear(0, n.a)
+          later(() => countThese(range(0, n.a), () => (setLabels((l) => ({ ...l, a: n.a })), done()), 150, (c) => walk.sayLive(`${first} ${c.join(', ')}`)), t)
+        },
       },
-    },
-    {
-      say: `Take away ${n.b}. Minus means we take some away.`,
-      run: (done) => {
-        clearBadges()
-        setShowSign(true)
-        for (let k = 0; k < n.b; k++) later(() => takeAway(n.a - 1 - k), k * 350)
-        later(() => (setLabels({ b: n.b }), done()), n.b * 350 + 700)
+      {
+        say: second,
+        run: (done) => {
+          setShowSign(true)
+          const t = appear(n.a, total)
+          later(() => countThese(range(n.a, total), () => (setLabels((l) => ({ ...l, b: n.b })), done()), 150, (c) => walk.sayLive(`${second} ${c.join(', ')}`)), t)
+        },
       },
-    },
-    {
-      say: answer === 0 ? 'None are left.' : 'Count the ones that are left.',
-      run: (done) => {
-        const end = () => (setLabels({ a: answer, b: n.b }), done())
-        if (answer === 0) later(end, 500)
-        else countThese(range(0, answer), end)
+      {
+        say: `${n.a} and ${n.b}. Plus means we put them together.`,
+        run: (done) => {
+          join()
+          later(done, 1100)
+        },
       },
-      pause: 900,
-    },
-    {
-      say: `${n.a} − ${n.b} = ${answer}.`,
-      tone: 'good',
-      run: (done) => {
-        setSolved(true)
-        later(done, 400)
+      {
+        say: 'Now count them all:',
+        run: (done) => countThese(range(0, total), done, 150, (c) => walk.sayLive(`Now count them all: ${c.join(', ')}`)),
+        pause: 900,
       },
-    },
-  ]
+      {
+        say: `${n.a} + ${n.b} = ${answer}.`,
+        tone: 'good',
+        run: (done) => {
+          setSolved(true)
+          later(done, 400)
+        },
+      },
+    ]
+  }
+
+  const subSteps = (): WalkStep[] => {
+    const first = `Here are ${n.a} ${name(n.a)}.`
+    return [
+      {
+        say: first,
+        run: (done) => {
+          const t = appear(0, n.a)
+          later(() => countThese(range(0, n.a), () => (setLabels({ a: n.a }), done()), 150, (c) => walk.sayLive(`${first} ${c.join(', ')}`)), t)
+        },
+      },
+      {
+        say: `Take away ${n.b}. Minus means we take some away.`,
+        run: (done) => {
+          clearBadges()
+          setShowSign(true)
+          for (let k = 0; k < n.b; k++)
+            later(() => {
+              takeAway(n.a - 1 - k)
+              walk.sayLive(`Take away ${n.b}: ${upTo(k + 1)}`)
+            }, k * 350)
+          later(() => (setLabels({ b: n.b }), done()), n.b * 350 + 700)
+        },
+      },
+      {
+        say: answer === 0 ? 'None are left.' : 'Count what is left:',
+        run: (done) => {
+          const end = () => (setLabels({ a: answer, b: n.b }), done())
+          if (answer === 0) later(end, 500)
+          else countThese(range(0, answer), end, 150, (c) => walk.sayLive(`Count what is left: ${c.join(', ')}`))
+        },
+        pause: 900,
+      },
+      {
+        say: `${n.a} − ${n.b} = ${answer}.`,
+        tone: 'good',
+        run: (done) => {
+          setSolved(true)
+          later(done, 400)
+        },
+      },
+    ]
+  }
 
   const onShowMe = () => {
     reset()
@@ -341,8 +363,8 @@ export const CountingTray = ({
   }, [autoStart, numKey])
 
   const onNew = () => {
-    let next = m.random()
-    for (let k = 0; k < 20 && next.a === n.a && next.b === n.b; k++) next = m.random()
+    let next = m.random(grade)
+    for (let k = 0; k < 20 && next.a === n.a && next.b === n.b; k++) next = m.random(grade)
     setNumbers(next)
   }
 
@@ -430,7 +452,7 @@ export const CountingTray = ({
 
   // ---- Render -------------------------------------------------------------
   const title = m.title(n)
-  const sayNow: ToolSay = mode === 'show' && walk.current ? { text: walk.current.say, tone: walk.current.tone } : say
+  const sayNow: ToolSay = mode === 'show' ? { text: walk.say, tone: walk.current?.tone } : say
   const showZones = view === 'split' && mode !== 'idle'
   const live = total - taken.length
 
@@ -442,7 +464,7 @@ export const CountingTray = ({
         {title.after}
       </div>
       <p
-        className={`min-h-7 font-brand-body text-lg font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+        className={`min-h-8 font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
         aria-live="polite"
       >
         {sayNow.text}

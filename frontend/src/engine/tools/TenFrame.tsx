@@ -29,6 +29,8 @@ type TenFrameProps = {
   modes?: ('show' | 'try')[]
   allowNew?: boolean
   autoStart?: boolean
+  /** Learner grade (1-3): "New numbers" and the starting numbers fit it. */
+  grade?: number
 }
 
 export const TenFrame = ({
@@ -40,9 +42,10 @@ export const TenFrame = ({
   modes = ['show', 'try'],
   allowNew = true,
   autoStart = false,
+  grade,
 }: TenFrameProps) => {
   const m = getMethod(methodId)
-  const [own, setOwn] = useState<EngineNumbers>(numbers ?? m.random())
+  const [own, setOwn] = useState<EngineNumbers>(numbers ?? m.random(grade))
   const n = numbers ?? own
   const setNumbers = (next: EngineNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
   const total = n.a + n.b
@@ -167,42 +170,61 @@ export const TenFrame = ({
     })
   }
 
-  const showSteps = (): WalkStep[] => [
-    {
-      say: `${n.a} ${thingName(thingId, n.a)} in the first frame. ${n.b} in the second frame.`,
-      run: (done) => {
-        appear()
-        later(done, 800 + total * 70)
+  /** Say "head 1, 2, 3 ..." one number at a time (aloud in the text); returns how long it takes (ms). */
+  const countAloud = (head: string, from: number, to: number, every = 380, startAt = 150) => {
+    for (let v = from; v <= to; v++) {
+      later(() => walk.sayLive(`${head} ${Array.from({ length: v - from + 1 }, (_, c) => from + c).join(', ')}`), startAt + (v - from) * every)
+    }
+    return startAt + (to - from + 1) * every + 200
+  }
+
+  const showSteps = (): WalkStep[] => {
+    const firstHead = `First frame: ${n.a} ${thingName(thingId, n.a)}.`
+    const secondHead = `Second frame: ${n.b} ${thingName(thingId, n.b)}.`
+    return [
+      {
+        say: firstHead,
+        run: (done) => {
+          appear()
+          later(done, countAloud(firstHead, 1, n.a, 380, 900 + total * 70))
+        },
       },
-    },
-    {
-      say: `The first frame has ${n.a}. It needs ${need} more to make ten.`,
-      run: (done) => {
-        setHint(true)
-        later(done, 900)
+      {
+        say: secondHead,
+        run: (done) => later(done, countAloud(secondHead, 1, n.b)),
       },
-    },
-    {
-      say: `Move ${need} over. Now the first frame is a full ten.`,
-      run: (done) => {
-        setHint(false)
-        for (let k = 0; k < need; k++) moveIn(n.a + k, k * 0.25, k === need - 1)
-        later(done, need * 250 + 1200)
+      {
+        say: `The first frame has ${n.a}. It needs ${need} more to make ten.`,
+        run: (done) => {
+          setHint(true)
+          later(done, 1000)
+        },
       },
-    },
-    {
-      say: `A full ten and ${rest} more.`,
-      run: (done) => later(done, 700),
-    },
-    {
-      say: `10 + ${rest} = ${answer}. So ${n.a} + ${n.b} = ${answer}.`,
-      tone: 'good',
-      run: (done) => {
-        setSolved(true)
-        later(done, 400)
+      {
+        say: `Move ${need} over to make ten:`,
+        run: (done) => {
+          setHint(false)
+          for (let k = 0; k < need; k++) {
+            later(() => walk.sayLive(`Move ${need} over to make ten: ${Array.from({ length: k + 1 }, (_, c) => c + 1).join(', ')}`), k * 600)
+            moveIn(n.a + k, k * 0.6, k === need - 1)
+          }
+          later(done, need * 600 + 1200)
+        },
       },
-    },
-  ]
+      {
+        say: `A full ten and ${rest} more. Count on:`,
+        run: (done) => later(done, countAloud(`A full ten and ${rest} more. Count on:`, 10, 10 + rest, 450, 300)),
+      },
+      {
+        say: `10 + ${rest} = ${answer}. So ${n.a} + ${n.b} = ${answer}.`,
+        tone: 'good',
+        run: (done) => {
+          setSolved(true)
+          later(done, 400)
+        },
+      },
+    ]
+  }
 
   const onShowMe = () => {
     reset()
@@ -227,8 +249,8 @@ export const TenFrame = ({
   }, [autoStart, numKey])
 
   const onNew = () => {
-    let next = m.random()
-    for (let k = 0; k < 20 && next.a === n.a && next.b === n.b; k++) next = m.random()
+    let next = m.random(grade)
+    for (let k = 0; k < 20 && next.a === n.a && next.b === n.b; k++) next = m.random(grade)
     setNumbers(next)
   }
 
@@ -265,7 +287,7 @@ export const TenFrame = ({
   }
 
   const title = m.title(n)
-  const sayNow: ToolSay = mode === 'show' && walk.current ? { text: walk.current.say, tone: walk.current.tone } : say
+  const sayNow: ToolSay = mode === 'show' ? { text: walk.say, tone: walk.current?.tone } : say
   const height = Y0 + 2 * s + 44
   const cells = ([0, 1] as const).flatMap((f) =>
     Array.from({ length: 10 }, (_, c) => ({ f, c, ...posOf({ frame: f, cell: c }) }))
@@ -279,7 +301,7 @@ export const TenFrame = ({
         {title.after}
       </div>
       <p
-        className={`min-h-7 font-brand-body text-lg font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+        className={`min-h-8 font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
         aria-live="polite"
       >
         {sayNow.text}

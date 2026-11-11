@@ -8,7 +8,7 @@ type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' }
  * Plays a lesson's engine items in order: for each outcome, watch the worked
  * example (I do), then take turns (we do). Calls onDone when every step is done.
  */
-export const EngineLessonBlock = ({ plan, onDone }: { plan: EngineLessonPlan; onDone?: () => void }) => {
+export const EngineLessonBlock = ({ plan, onDone, grade }: { plan: EngineLessonPlan; onDone?: () => void; grade?: number }) => {
   const steps = useMemo<Step[]>(() => {
     const out: Step[] = []
     for (const g of groupEngineItems(plan)) {
@@ -44,6 +44,7 @@ export const EngineLessonBlock = ({ plan, onDone }: { plan: EngineLessonPlan; on
         item={step.item}
         modes={step.kind === 'watch' ? ['show'] : ['try']}
         autoStart
+        grade={grade}
         onEvent={(e) => {
           if (e.type === 'finished') setFinished(true)
         }}

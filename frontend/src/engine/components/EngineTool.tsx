@@ -10,14 +10,16 @@ type EngineToolProps = {
   modes?: ('show' | 'try')[]
   allowNew?: boolean
   autoStart?: boolean
+  /** Learner grade (1-3), so new numbers fit it. */
+  grade?: number
   onNumbersChange?: (n: EngineLessonItem['numbers']) => void
   onEvent?: (e: ToolEvent) => void
 }
 
 /** Picks the tool a lesson item asks for (number_line, counting_tray or ten_frame) and plays it. */
-export const EngineTool = ({ item, modes, allowNew = false, autoStart, onNumbersChange, onEvent }: EngineToolProps) => {
+export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, onNumbersChange, onEvent }: EngineToolProps) => {
   const tool = item.tool || getMethod(item.method).tool
-  const common = { thingId: item.thing, methodId: item.method, numbers: item.numbers, modes, allowNew, autoStart, onNumbersChange, onEvent }
+  const common = { thingId: item.thing, methodId: item.method, numbers: item.numbers, modes, allowNew, autoStart, grade, onNumbersChange, onEvent }
   if (tool === 'counting_tray') return <CountingTray {...common} />
   if (tool === 'ten_frame') return <TenFrame {...common} />
   return <NumberLineTool {...common} />

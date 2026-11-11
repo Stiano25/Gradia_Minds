@@ -5,8 +5,8 @@ import {
   AnimatedThing,
   MOTION_STATES,
   EngineTool,
-  METHODS,
   getMethod,
+  methodsForGrade,
   THINGS,
   THING_CATEGORIES,
   ThingArt,
@@ -57,14 +57,20 @@ export const AdminEnginePlayground = () => {
   const [dropKey, setDropKey] = useState(0)
   const [countKey, setCountKey] = useState(0)
   const [methodId, setMethodId] = useState('jump_back_to_ten')
-  const [numbers, setNumbers] = useState<EngineNumbers>({ a: 34, b: 8 })
   const [grade, setGrade] = useState(3)
+  const [numbers, setNumbers] = useState<EngineNumbers>(() => getMethod('jump_back_to_ten').random(3))
   const method = getMethod(methodId)
   const numbersOk = method.isValid(numbers, grade)
+  const gradeMethods = methodsForGrade(grade)
   const pickMethod = (id: string) => {
     setMethodId(id)
-    setNumbers(getMethod(id).random())
-    if (!getMethod(id).grades.includes(grade)) setGrade(getMethod(id).grades[0])
+    setNumbers(getMethod(id).random(grade))
+  }
+  const pickGrade = (g: number) => {
+    const id = methodsForGrade(g).some((mt) => mt.id === methodId) ? methodId : methodsForGrade(g)[0].id
+    setGrade(g)
+    setMethodId(id)
+    setNumbers(getMethod(id).random(g))
   }
   const setNumber = (key: 'a' | 'b' | 'count', raw: string) =>
     setNumbers((n) => ({ ...n, [key]: raw === '' ? Number.NaN : Number(raw) }))
@@ -278,8 +284,24 @@ export const AdminEnginePlayground = () => {
           </Panel>
 
           <Panel title="Methods and tools" hint="Pick any method and numbers. “Show me” plays the method (I do). “Let me try” lets the child do it (we do), with help after a miss.">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Grade">
+                {[1, 2, 3].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={grade === g}
+                    onClick={() => pickGrade(g)}
+                    className={`px-4 min-h-10 text-sm font-bold ${grade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                  >
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="flex flex-wrap gap-2">
-              {METHODS.map((mt) => (
+              {gradeMethods.map((mt) => (
                 <button
                   key={mt.id}
                   type="button"
@@ -304,32 +326,19 @@ export const AdminEnginePlayground = () => {
                   />
                 </label>
               ))}
-              <label className="text-sm font-bold text-slate-700">
-                Grade
-                <select
-                  value={grade}
-                  onChange={(e) => setGrade(Number(e.target.value))}
-                  className="mt-1 block min-h-10 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
-                >
-                  {[1, 2, 3].map((g) => (
-                    <option key={g} value={g} disabled={!method.grades.includes(g)}>
-                      Grade {g}
-                    </option>
-                  ))}
-                </select>
-              </label>
             </div>
             {numbersOk ? (
               <EngineTool
                 key={`${methodId}-${grade}`}
                 item={{ method: methodId, tool: method.tool, thing: thingId, numbers }}
                 allowNew
+                grade={grade}
                 onNumbersChange={setNumbers}
               />
             ) : (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
                 These numbers don't fit “{method.label}” for Grade {grade}.{' '}
-                <button type="button" className="font-bold underline" onClick={() => setNumbers(method.random())}>
+                <button type="button" className="font-bold underline" onClick={() => setNumbers(method.random(grade))}>
                   Use numbers that fit
                 </button>
               </div>
