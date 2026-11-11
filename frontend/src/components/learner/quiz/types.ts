@@ -17,6 +17,8 @@ export type AdaptiveQuestion = {
   options: QuizOption[]
   points?: number
   skillFocus?: string
+  /** Help ladder step 1: a nudge toward the method, never the answer. */
+  hint?: string
   bloomLevel?: string
   difficulty?: 'easy' | 'intermediate' | 'advanced' | string
   modality?: string
@@ -112,4 +114,14 @@ export type MultipleChoiceReviewProps = {
   index: number
   diagramUrl: string | null
   visualBrief?: VisualBriefLite | null
+}
+
+/** Stars for one finished lesson, plus the child's running totals. */
+export type LessonRewards = {
+  stars: number
+  flags: { finished: boolean; keptTrying: boolean; beatOwnBest: boolean }
+  countsTowardGoal: boolean
+  totalStars: number
+  weekLessons: number
+  weeklyGoal: number
 }

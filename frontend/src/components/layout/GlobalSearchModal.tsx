@@ -50,7 +50,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   {
     id: 'l-progress',
     title: 'Learning Analytics & Progress',
-    subtitle: 'Track mastery, study streaks and performance trajectory',
+    subtitle: 'Track mastery, stars and performance trajectory',
     path: '/learner/progress',
     category: 'Navigation',
     icon: BarChart3,

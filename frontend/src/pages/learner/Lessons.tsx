@@ -91,15 +91,14 @@ export const LearnerLessons = () => {
 
   // Sort and categorize lessons by completion status
   const categorizeLessons = (lessonList: LessonWithUnlock[]) => {
-    const incomplete: LessonWithUnlock[] = [] // < 60%
-    const partiallyCompleted: LessonWithUnlock[] = [] // >= 60% && < 100%
-    const fullyCompleted: LessonWithUnlock[] = [] // 100%
+    const incomplete: LessonWithUnlock[] = [] // not started
+    const partiallyCompleted: LessonWithUnlock[] = [] // started, skills not known yet
+    const fullyCompleted: LessonWithUnlock[] = [] // skills known
 
     lessonList.forEach(lesson => {
-      const progress = lesson.isCompleted ? 100 : (lesson.progress || 0)
-      if (progress >= 100) {
+      if (lesson.isCompleted) {
         fullyCompleted.push(lesson)
-      } else if (progress >= 60) {
+      } else if ((lesson.progress || 0) > 0) {
         partiallyCompleted.push(lesson)
       } else {
         incomplete.push(lesson)
@@ -170,10 +169,9 @@ export const LearnerLessons = () => {
   const mainPriorityLesson = useMemo(() => {
     if (lessons.length === 0) return null
     
-    // Find first incomplete (< 60%) unlocked lesson
+    // Find first unlocked lesson whose skills are not known yet
     const incompleteUnlocked = lessons.find(l => {
-      const progress = l.isCompleted ? 100 : (l.progress || 0)
-      return l.isUnlocked && progress < 60
+      return l.isUnlocked && !l.isCompleted
     })
     
     if (incompleteUnlocked) return incompleteUnlocked
@@ -226,8 +224,8 @@ export const LearnerLessons = () => {
     
     // Determine completion status
     const isFullyCompleted = progressPercentage >= 100
-    const isPartiallyCompleted = progressPercentage >= 60 && progressPercentage < 100
-    const isIncomplete = progressPercentage < 60
+    const isPartiallyCompleted = !lesson.isCompleted && progressPercentage > 0
+    const isIncomplete = !lesson.isCompleted && progressPercentage === 0
 
     // Flat status theming: one solid fill, one solid edge, per state.
     let barTone = 'bg-ev-pink'

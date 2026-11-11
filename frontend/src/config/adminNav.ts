@@ -6,6 +6,7 @@ import {
   UsersThree,
   ChartLineUp,
   ClipboardText,
+  Shapes,
   type Icon,
 } from '@phosphor-icons/react'
 
@@ -57,6 +58,12 @@ export const adminNavGroups: AdminNavGroup[] = [
         path: '/admin/knowledge',
         icon: Exam,
         description: 'Upload past papers to ground AI quizzes',
+      },
+      {
+        label: 'Engine',
+        path: '/admin/engine',
+        icon: Shapes,
+        description: 'Teaching engine: things, motions and tools',
       },
     ],
   },

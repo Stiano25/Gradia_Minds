@@ -1,3 +1,4 @@
+import type { EngineLessonPlan } from '@/engine/lessonPlan'
 export type UserRole = 'admin' | 'learner' | 'parent'
 
 export interface User {
@@ -201,6 +202,8 @@ export interface Quiz {
   contentBlocks?: LessonContentBlock[]
   visualBriefs?: LessonVisualBrief[]
   visualAssets?: LessonVisualAsset[]
+  /** Teaching engine items planned at generation (Grade 1–3 Numbers). */
+  engine?: EngineLessonPlan | null
   createdAt?: string
   updatedAt?: string
 }
@@ -362,6 +365,8 @@ export interface Lesson {
   examples?: string[]
   summary?: string
   quiz?: Quiz
+  /** Learner payload copy of quiz.engine. */
+  engine?: EngineLessonPlan | null
   visualAssets?: LessonVisualAsset[]
   visualBriefs?: LessonVisualBrief[]
   contentBlocks?: LessonContentBlock[]

@@ -69,6 +69,10 @@ const DIFFICULTY_MATCH_BONUS = 5;
  * Modest by design — UI does not claim a majority “learning style” mix.
  */
 const MODALITY_MATCH_BONUS = 18;
+/** After 2 misses in a row on a skill, nudge toward a question taught another way. */
+const DIFFERENT_WAY_BONUS = 30;
+/** Misses in a row on one outcome before practice on it stops for this session. */
+export const STOP_AFTER_MISSES = 3;
 /** Productive-practice band of p(Know), and its nudge (below outcome +40/+50). */
 const BKT_STEER_ZONE = [0.4, 0.9];
 const BKT_ZONE_BONUS = 12;
@@ -285,14 +289,17 @@ const pickNextMain = (
   preferredModality,
   modalitySuccessMap = new Map()
 ) => {
+  const paused = new Set(session.pausedOutcomes || []);
   if (isTemplateBackedQuiz(lesson.quiz)) {
-    return pickNextTemplateItem(
+    const pick = pickNextTemplateItem(
       session,
       lesson,
       masteryMap,
       preferredModality,
       modalitySuccessMap
     );
+    if (pick && paused.has(outcomeKeyOf(pick.q, lesson))) return null;
+    return pick;
   }
   const bank = lesson.quiz?.questions || [];
   const used = new Set(session.usedIds);
@@ -321,7 +328,9 @@ const pickNextMain = (
 
   const candidates = bank
     .map((q, i) => ({ q, i, id: qid(q, i) }))
-    .filter((c) => !used.has(c.id));
+    .filter((c) => !used.has(c.id))
+    // An outcome stopped after STOP_AFTER_MISSES misses gets no more questions.
+    .filter((c) => !paused.has(outcomeKeyOf(c.q, lesson)));
 
   if (candidates.length === 0) return null;
   const previousQuestionIds = new Set(session.previousQuestionIds || []);
@@ -351,6 +360,19 @@ const pickNextMain = (
 
     const modHit = modalityBonusFor(mod, ok, preferredModality, modalitySuccessMap);
     s += modHit.bonus;
+
+    // Help ladder step 2: after two misses in a row on a skill, teach it another way
+    // by preferring a question of a different modality than the one that just failed.
+    if (
+      last &&
+      !last.correct &&
+      ok === last.learningOutcomeKey &&
+      (session.outcomeFailStreak[ok] || 0) >= 2 &&
+      last.modality &&
+      mod !== asModality(last.modality)
+    ) {
+      s += DIFFERENT_WAY_BONUS;
+    }
 
     const diff = c.q.difficulty || 'easy';
     if (mastery?.status === 'scaffolding' || mastery?.status === 'struggling') {
@@ -641,7 +663,9 @@ export const createAdaptiveSession = ({
           ? `${snapshot.templateId}:t${params.target}`
           : `${snapshot.templateId}:${params.a},${params.b}`;
       }),
-    currentTwinPairId: null
+    currentTwinPairId: null,
+    // Outcomes stopped for this session after STOP_AFTER_MISSES misses in a row.
+    pausedOutcomes: []
   };
 
   const masteryMap = masteryByKey(masteryRows);
@@ -696,6 +720,7 @@ export const advanceAdaptiveSession = ({
   submittedValue: rawSubmittedValue,
   submittedPairs: rawSubmittedPairs,
   responseTimeMs: rawResponseTimeMs,
+  hintUsed = false,
   masteryRows = [],
   modalitySuccessMap = new Map()
 }) => {
@@ -721,7 +746,8 @@ export const advanceAdaptiveSession = ({
     twinPairs: (rawSession.twinPairs || []).map((pair) => ({ ...pair })),
     twistedQuestions: { ...(rawSession.twistedQuestions || {}) },
     usedParamKeys: [...(rawSession.usedParamKeys || [])],
-    currentTwinPairId: rawSession.currentTwinPairId || null
+    currentTwinPairId: rawSession.currentTwinPairId || null,
+    pausedOutcomes: [...(rawSession.pausedOutcomes || [])]
   };
 
   const currentId = session.currentQuestionId;
@@ -816,6 +842,7 @@ export const advanceAdaptiveSession = ({
     optionOrder: Array.isArray(order) ? order : undefined,
     correct,
     phase,
+    ...(hintUsed ? { hintUsed: true } : {}),
     isTwin,
     markWeight,
     earnedMarks,
@@ -877,11 +904,30 @@ export const advanceAdaptiveSession = ({
     session.coveredOutcomes.push(learningOutcomeKey);
   }
 
+  let pausedOutcome = null;
   if (!correct && !isTwin) {
     session.outcomeFailStreak[learningOutcomeKey] =
       (session.outcomeFailStreak[learningOutcomeKey] || 0) + 1;
     if (phase === 'main' && !session.failQueue.includes(currentId)) {
       session.failQueue.push(currentId);
+    }
+    // Stop rule: after STOP_AFTER_MISSES misses in a row, stop practising this
+    // outcome for the session (no more main items or retries on it). The client
+    // shows a worked example instead of another question.
+    if (
+      session.outcomeFailStreak[learningOutcomeKey] >= STOP_AFTER_MISSES &&
+      !session.pausedOutcomes.includes(learningOutcomeKey)
+    ) {
+      session.pausedOutcomes.push(learningOutcomeKey);
+      session.failQueue = session.failQueue.filter((id) => {
+        const found = lookupQuestion(bank, session, id);
+        return !found || outcomeKeyOf(found.q, lesson) !== learningOutcomeKey;
+      });
+      pausedOutcome = {
+        learningOutcomeKey,
+        skillFocus: question.skillFocus || null,
+        misses: session.outcomeFailStreak[learningOutcomeKey]
+      };
     }
   } else if (!isTwin) {
     session.outcomeFailStreak[learningOutcomeKey] = 0;
@@ -1044,7 +1090,9 @@ export const advanceAdaptiveSession = ({
       progressPct: sessionProgressPct(session),
       score: finalScore,
       modalitySignal,
-      twinPending: session.twinQueue.length
+      twinPending: session.twinQueue.length,
+      // Set on the answer that triggered the stop rule; the client shows a worked example.
+      pausedOutcome
     },
     review: reviewPayload,
     attemptContext: {
@@ -1063,7 +1111,8 @@ export const advanceAdaptiveSession = ({
       questionParams: question.params || null,
       bankEntryId: question.bankEntryId || null,
       // Evidence metadata for BKT (skip retries, guess rate by format) and regrading.
-      phase,
+      // A main answer given after a hint is guided practice, not independent evidence.
+      phase: hintUsed && phase === 'main' ? 'guided' : phase,
       interactionType: isMatching
         ? 'matching_pairs'
         : isDrag

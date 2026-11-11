@@ -17,7 +17,7 @@ import {
 import { motion } from 'framer-motion'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
-import { GamificationBadge } from './GamificationBadge'
+import { RewardsChip } from './RewardsChip'
 import { GlobalSearchModal } from './GlobalSearchModal'
 
 interface ShellProps {
@@ -163,10 +163,10 @@ export const Shell = ({ children }: ShellProps) => {
               </kbd>
             </button>
 
-            {/* Gamification Badge (Learner view) */}
-            {!isAdmin && <GamificationBadge />}
+            {/* Children see stars and the weekly goal, and no notification bell. */}
+            {!isAdmin && !isParent && <RewardsChip />}
 
-            <NotificationBell isAdmin={isAdmin} />
+            {isAdmin && <NotificationBell />}
 
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
               {isAdmin ? (

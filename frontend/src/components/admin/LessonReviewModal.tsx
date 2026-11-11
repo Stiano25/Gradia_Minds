@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
+import { EngineReviewPanel } from '@/engine/components/EngineReviewPanel'
 import { useNavigate } from 'react-router-dom'
 import { Check, CaretLeft, CaretRight, PencilSimple, FileText, Question, Image as ImageIcon, Books, CircleNotch, ArrowsClockwise, UploadSimple } from '@phosphor-icons/react'
 import { Modal } from '@/components/modals/Modal'
@@ -594,6 +595,9 @@ export const LessonReviewModal = ({
                   ))}
                 </ul>
               </div>
+            )}
+            {lesson.quiz?.engine && (
+              <EngineReviewPanel plan={lesson.quiz.engine} />
             )}
             {(lesson.contentBlocks || lesson.quiz?.contentBlocks || []).length > 0 ||
             Boolean(lesson.content?.trim()) ? (

@@ -129,6 +129,8 @@ const mapLessonRow = (item, { lowerGrade, strandMap } = {}) => ({
   examples: item.examples || [],
   summary: item.summary,
   quiz: sanitizeQuizForLearner(item.quiz),
+  // Teaching engine items (no answer key: the engine works answers out itself).
+  engine: item.quiz?.engine || null,
   isAIGenerated: item.is_ai_generated,
   status: item.status,
   approvedAt: item.approved_at,
@@ -293,7 +295,7 @@ export const getLearnerLesson = async (req, res) => {
     if (lesson.subStrandId) {
       const substrand = await SubStrand.findById(lesson.subStrandId);
       if (substrand) {
-        const { flagsById } = await loadStrandUnitUnlock(userId, substrand.strandId);
+        const { flagsById, unlockProgress } = await loadStrandUnitUnlock(userId, substrand.strandId);
         isUnlocked = flagsById.get(substrand.id) !== false;
         if (isUnlocked) {
           const siblings = (await Lesson.findBySubStrand(substrand.id))
@@ -302,13 +304,7 @@ export const getLearnerLesson = async (req, res) => {
           const index = siblings.findIndex((l) => l.id === lesson.id);
           if (index > 0) {
             const prev = siblings[index - 1];
-            const { data: prevProgress } = await db
-              .from('lesson_progress')
-              .select('progress, completed')
-              .eq('user_id', userId)
-              .eq('lesson_id', prev.id)
-              .maybeSingle();
-            isUnlocked = progressMeetsUnlock(prevProgress);
+            isUnlocked = progressMeetsUnlock(unlockProgress.get(prev.id));
           }
         }
       }
@@ -317,6 +313,7 @@ export const getLearnerLesson = async (req, res) => {
     res.json({
       ...lesson,
       quiz: sanitizeQuizForLearner(lesson.quiz),
+      engine: lesson.quiz?.engine || null,
       progress: progress?.progress ?? 0,
       isCompleted: lessonIsDone(progress),
       isUnlocked,
@@ -450,20 +447,21 @@ export const getLearnerLessons = async (req, res) => {
     }
 
     // Determine unlock status for each lesson and include theme
-    const { flagsById } = await loadStrandUnitUnlock(userId, substrand.strandId);
+    const { flagsById, unlockProgress } = await loadStrandUnitUnlock(userId, substrand.strandId);
     const unitUnlocked = flagsById.get(substrandId) !== false;
 
     const lessonsWithUnlock = approvedLessons.map((lesson, index) => {
       const progress = progressMap[lesson.id] || { completed: false, progress: 0 };
       const isFirst = index === 0;
       const previousLesson = index > 0 ? approvedLessons[index - 1] : null;
-      const previousProgress = previousLesson ? progressMap[previousLesson.id] : null;
+      const previousProgress = previousLesson ? unlockProgress.get(previousLesson.id) : null;
       const isUnlocked =
         unitUnlocked && (isFirst || progressMeetsUnlock(previousProgress));
 
       return {
         ...lesson,
         quiz: sanitizeQuizForLearner(lesson.quiz),
+      engine: lesson.quiz?.engine || null,
         theme: theme, // Include theme from strand
         isUnlocked,
         isCompleted: lessonIsDone(progress),

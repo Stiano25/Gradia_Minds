@@ -78,6 +78,7 @@ COMPACT QUESTION SHAPE — include ONLY:
 - for numeric_entry: params {a,b,layout:"vertical",operation} and answerFormula when this is column add/subtract; otherwise params for the scalar answer; options must be []
 - for drag_to_target: activity "count_into_box", params {a,b,target,objectPool,objectKind}, answerFormula; options may be []
 - explanation (max 16 words)
+- hint (max 12 words: a nudge about what to notice or try, never the answer, never a number from the options, never the question reworded)
 - distractors:[{"optionIndex","misconception":"max 8 words"}] for wrong MCQ options
 - reviewRationale:[{"optionIndex","text"}] for EVERY MCQ option, correct and wrong
 - learningOutcomeIndex, bloomLevel (recall|understand|apply|reason), modality (visual|text_steps|practice), difficulty (easy|intermediate|advanced)

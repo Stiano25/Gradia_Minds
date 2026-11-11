@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Lexend:wght@400;500;600&family=Caveat:wght@600&family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lexend:wght@400;500;600&family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @theme {
   --color-primary-50: #F3E8FF;
@@ -42,6 +42,21 @@
   /* Two families only: Fredoka for display, Manrope for reading. */
   --font-sans: 'Fredoka', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
+
+  /* ------------------------------------------------------------------ */
+  /* New brand identity (Nov 2026). Use these on new and revamped        */
+  /* screens: purple primary, sun accent, ink text. Outfit for headings, */
+  /* Lexend for body.                                                    */
+  /* ------------------------------------------------------------------ */
+  --color-brand-purple: #5B3FA8;
+  --color-brand-purple-deep: #46308A;
+  --color-brand-purple-soft: #EEE9F8;
+  --color-brand-sun: #F5A524;
+  --color-brand-sun-soft: #FEF3DC;
+  --color-brand-ink: #1E1B2E;
+  --font-brand: 'Outfit', system-ui, sans-serif;
+  --font-brand-body: 'Lexend', system-ui, sans-serif;
+  --font-hint: 'Caveat', cursive;
 
   --radius-bento: 24px;
   --radius-bento-lg: 32px;

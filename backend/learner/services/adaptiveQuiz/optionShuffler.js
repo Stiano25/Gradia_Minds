@@ -145,6 +145,7 @@ export const publicQuestion = (q, indexInBank, session = null) => {
     steps: q.steps || undefined,
     learningOutcomeIndex: q.learningOutcomeIndex,
     learningOutcomeKey: q.learningOutcomeKey,
+    ...(q.hint ? { hint: q.hint } : {}),
     ...(interactionType === 'drag_to_target'
       ? {
           objectPool: Number(q.params?.objectPool) || 8,
