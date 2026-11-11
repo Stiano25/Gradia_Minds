@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { EngineLessonBlock, hasEngineItems } from '@/engine'
 import { useState, useEffect, useCallback } from 'react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
@@ -262,9 +263,13 @@ export const LessonView = () => {
   const checkpoint = id ? checkpointForLesson(path.subjects, id) : null
   // Set when this lesson is a detour from a lesson the child found tricky.
   const returnToId = searchParams.get('returnTo')
-  const hasTeaching =
+  const enginePlan = lesson.engine ?? lesson.quiz?.engine ?? null
+  const hasEngine = hasEngineItems(enginePlan)
+  // Grade 1–3 skip long written teaching; engine items (watch me / your turn) teach instead.
+  const hasWrittenTeaching =
     !earlyPrimary &&
     Boolean(lesson.content || (lesson.contentBlocks && lesson.contentBlocks.length > 0))
+  const hasTeaching = hasEngine || hasWrittenTeaching
   const hasQuiz =
     Boolean(lesson.quiz) &&
     ((lesson.quiz?.questionCount ?? lesson.quiz?.questions?.length) || 0) > 0
@@ -315,6 +320,12 @@ export const LessonView = () => {
             {stage === 'show' && hasTeaching && (
               <div data-lesson-stage="show">
                 <h2 className="mb-4 font-brand text-2xl font-black text-brand-ink">{lesson.title}</h2>
+                {hasEngine && enginePlan ? (
+                  <div className="mb-8">
+                    <EngineLessonBlock plan={enginePlan} onDone={() => setStage('practice')} />
+                  </div>
+                ) : null}
+                {hasWrittenTeaching && (
                 <LessonTeachingFromLesson
                   lesson={lesson}
                   showDiagrams={
@@ -324,6 +335,7 @@ export const LessonView = () => {
                     Boolean(lesson.images?.length)
                   }
                 />
+                )}
                 <div className="mt-8 text-center">
                   <StepButton onClick={() => setStage('practice')}>I am ready to try</StepButton>
                 </div>

@@ -39,9 +39,23 @@ type NumberLineToolProps = {
   numbers?: JumpBackNumbers
   onNumbersChange?: (n: JumpBackNumbers) => void
   onEvent?: (e: NumberLineEvent) => void
+  /** Which buttons to offer (default both). */
+  modes?: ('show' | 'try')[]
+  /** Offer "New numbers" (playground yes, lessons no). */
+  allowNew?: boolean
+  /** Start straight away in the only offered mode. */
+  autoStart?: boolean
 }
 
-export const NumberLineTool = ({ thingId, numbers, onNumbersChange, onEvent }: NumberLineToolProps) => {
+export const NumberLineTool = ({
+  thingId,
+  numbers,
+  onNumbersChange,
+  onEvent,
+  modes = ['show', 'try'],
+  allowNew = true,
+  autoStart = false,
+}: NumberLineToolProps) => {
   const [own, setOwn] = useState<JumpBackNumbers>(numbers ?? { a: 34, b: 8 })
   const n = numbers ?? own
   const setNumbers = (next: JumpBackNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
@@ -208,6 +222,14 @@ export const NumberLineTool = ({ thingId, numbers, onNumbersChange, onEvent }: N
     setSay({ text: 'Tap the line: jump back to the nearest ten.' })
   }
 
+  // In a lesson, one step offers one mode: begin it without an extra tap.
+  useEffect(() => {
+    if (!autoStart) return
+    if (modes.length === 1 && modes[0] === 'try') onTry()
+    else if (modes.length === 1 && modes[0] === 'show') onShowMe()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart, n.a, n.b])
+
   const onNew = () => {
     let next = randomNumbers()
     while (next.a === n.a && next.b === n.b) next = randomNumbers()
@@ -344,6 +366,7 @@ export const NumberLineTool = ({ thingId, numbers, onNumbersChange, onEvent }: N
         </svg>
       </div>
       <div className="flex flex-wrap gap-2">
+        {modes.includes('show') && (
         <button
           type="button"
           onClick={onShowMe}
@@ -351,13 +374,17 @@ export const NumberLineTool = ({ thingId, numbers, onNumbersChange, onEvent }: N
         >
           {showLabel}
         </button>
+        )}
+        {modes.includes('try') && (
         <button
           type="button"
           onClick={onTry}
           className="min-h-11 rounded-full border-2 border-violet-700 bg-white px-5 font-bold text-violet-700 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
         >
-          Let me try
+          {mode === 'try' ? 'Start again' : 'Let me try'}
         </button>
+        )}
+        {allowNew && (
         <button
           type="button"
           onClick={onNew}
@@ -365,6 +392,7 @@ export const NumberLineTool = ({ thingId, numbers, onNumbersChange, onEvent }: N
         >
           New numbers
         </button>
+        )}
       </div>
     </div>
   )

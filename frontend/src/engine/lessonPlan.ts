@@ -1,0 +1,39 @@
+/**
+ * Engine items saved on a lesson by the generation planning step
+ * (backend/engine/planner.js). Stored in lesson.quiz.engine and sent to learners
+ * as lesson.engine. They hold no answer key: the engine works answers out itself.
+ */
+export type EngineItemMode = 'show' | 'try'
+
+export type EngineLessonItem = {
+  id: string
+  outcomeIndex: number
+  outcome: string
+  method: string
+  tool: string
+  thing: string
+  mode: EngineItemMode
+  numbers: { a: number; b: number }
+  story?: string
+}
+
+export type EngineLessonPlan = {
+  version: number
+  items: EngineLessonItem[]
+  notEngine: { outcomeIndex: number; outcome: string }[]
+  plannedAt?: string
+}
+
+/** Items grouped per outcome: the worked example first, then the child's turns. */
+export const groupEngineItems = (plan?: EngineLessonPlan | null) => {
+  const groups = new Map<number, { outcome: string; show?: EngineLessonItem; tries: EngineLessonItem[] }>()
+  for (const item of plan?.items ?? []) {
+    const g = groups.get(item.outcomeIndex) ?? { outcome: item.outcome, tries: [] }
+    if (item.mode === 'show') g.show = item
+    else g.tries.push(item)
+    groups.set(item.outcomeIndex, g)
+  }
+  return [...groups.values()].filter((g) => g.show || g.tries.length)
+}
+
+export const hasEngineItems = (plan?: EngineLessonPlan | null) => (plan?.items?.length ?? 0) > 0

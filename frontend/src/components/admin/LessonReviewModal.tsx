@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
+import { EngineReviewPanel } from '@/engine/components/EngineReviewPanel'
 import { useNavigate } from 'react-router-dom'
 import { Check, ChevronLeft, ChevronRight, Edit, FileText, HelpCircle, ImageIcon, Library, Loader2, RefreshCw, Upload } from 'lucide-react'
 import { Modal } from '@/components/modals/Modal'
@@ -601,6 +602,9 @@ export const LessonReviewModal = ({
                   ))}
                 </ul>
               </div>
+            )}
+            {lesson.quiz?.engine && (
+              <EngineReviewPanel plan={lesson.quiz.engine} />
             )}
             {(lesson.contentBlocks || lesson.quiz?.contentBlocks || []).length > 0 ||
             Boolean(lesson.content?.trim()) ? (

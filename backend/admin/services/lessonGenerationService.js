@@ -1,5 +1,6 @@
 import { cleanHint } from '../../utils/questionHint.js';
 import { generateContent } from '../../providers/contentProvider.js';
+import { planEngineItems } from '../../engine/planner.js';
 import { SubStrand } from '../../models/SubStrand.js';
 import { Strand } from '../../models/Strand.js';
 import { Subject } from '../../models/Subject.js';
@@ -1726,6 +1727,21 @@ export const generateLessonsFromSubStrand = async (
         } else {
           applyQuizQualityGates(mapped.quiz.questions);
         }
+      }
+
+      // Teaching engine (Grade 1–3 Numbers for now): plan Show me / Let me try items.
+      // Never blocks generation — on any problem the lesson is saved as before.
+      reportProgress(onProgress, start + span * 0.94, `Lesson ${i + 1}: planning interactive items…`);
+      const engine = await planEngineItems(
+        ctx,
+        { title: mapped.title || shell?.title || '', outcomes: targetOutcomes },
+        { generateContent, extractJsonText, label: `lesson ${i + 1} engine plan` }
+      );
+      if (engine) {
+        mapped.quiz = { ...(mapped.quiz || {}), engine };
+        console.log(
+          `Lesson ${i + 1} engine: ${engine.items.length} item(s); not engine: ${engine.notEngine.length} outcome(s)`
+        );
       }
 
       lessons.push(mapped);

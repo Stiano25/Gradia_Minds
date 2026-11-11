@@ -129,6 +129,8 @@ const mapLessonRow = (item, { lowerGrade, strandMap } = {}) => ({
   examples: item.examples || [],
   summary: item.summary,
   quiz: sanitizeQuizForLearner(item.quiz),
+  // Teaching engine items (no answer key: the engine works answers out itself).
+  engine: item.quiz?.engine || null,
   isAIGenerated: item.is_ai_generated,
   status: item.status,
   approvedAt: item.approved_at,
@@ -311,6 +313,7 @@ export const getLearnerLesson = async (req, res) => {
     res.json({
       ...lesson,
       quiz: sanitizeQuizForLearner(lesson.quiz),
+      engine: lesson.quiz?.engine || null,
       progress: progress?.progress ?? 0,
       isCompleted: lessonIsDone(progress),
       isUnlocked,
@@ -458,6 +461,7 @@ export const getLearnerLessons = async (req, res) => {
       return {
         ...lesson,
         quiz: sanitizeQuizForLearner(lesson.quiz),
+      engine: lesson.quiz?.engine || null,
         theme: theme, // Include theme from strand
         isUnlocked,
         isCompleted: lessonIsDone(progress),
