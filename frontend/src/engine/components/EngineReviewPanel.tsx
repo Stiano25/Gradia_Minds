@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { groupEngineItems, type EngineLessonPlan } from '../lessonPlan'
-import { NumberLineTool } from '../tools/NumberLineTool'
+import { EngineTool, itemSum } from './EngineTool'
+import { getMethod } from '../methods'
 import { thingName } from '../things/catalog'
 
 /** Admin review: what the engine will teach in this lesson, playable, plus outcomes left to AI questions. */
@@ -26,13 +27,13 @@ export const EngineReviewPanel = ({ plan }: { plan: EngineLessonPlan }) => {
               <span className="shrink-0 text-xs font-bold text-violet-700">{open === i ? 'Hide' : 'Play'}</span>
             </button>
             <p className="text-xs text-slate-600">
-              {g.show ? `Watch me: ${g.show.numbers.a} − ${g.show.numbers.b}` : ''}
-              {g.tries.length ? ` · Your turn: ${g.tries.map((t) => `${t.numbers.a} − ${t.numbers.b}`).join(', ')}` : ''}
-              {g.show ? ` · ${thingName(g.show.thing, 2)} · method ${g.show.method}` : ''}
+              {g.show ? `Watch me: ${itemSum(g.show)}` : ''}
+              {g.tries.length ? ` · Your turn: ${g.tries.map((t) => itemSum(t)).join(', ')}` : ''}
+              {g.show ? ` · ${thingName(g.show.thing, 2)} · ${getMethod(g.show.method).label}` : ''}
             </p>
             {g.show?.story ? <p className="text-sm italic text-slate-700">“{g.show.story}”</p> : null}
             {open === i && g.show ? (
-              <NumberLineTool thingId={g.show.thing} numbers={g.show.numbers} allowNew={false} />
+              <EngineTool item={g.show} allowNew={false} />
             ) : null}
           </div>
         ))

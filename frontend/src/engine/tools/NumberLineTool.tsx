@@ -2,19 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { getThing, thingArt } from '../things/catalog'
 import { addMotion, hop, type MotionState } from '../motion/motions'
-import {
-  answerOf,
-  checkJump,
-  lineRange,
-  mistakeHelp,
-  randomNumbers,
-  steps as methodSteps,
-  type JumpBackNumbers,
-  type JumpMistake,
-} from '../methods/jumpBackToTen'
+import * as jumpBackToTen from '../methods/jumpBackToTen'
+import { checkLineTap, getMethod, lineHelp, type EngineMethod, type EngineNumbers, type LineMistake, type MethodStep } from '../methods'
+import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 
 /**
- * Block B — Tool: number line, playing the "jump back to a ten" method.
+ * Block B — Tool: number line. Plays any number-line method from the registry:
+ * hops forward or back, of any size, taken from the method's steps().
  * Show me = I do (one step per tap). Let me try = we do (child taps where to jump).
  */
 
@@ -26,18 +20,40 @@ const LINE_Y = 160
 const REST_Y = LINE_Y - 4
 const SVGNS = 'http://www.w3.org/2000/svg'
 
-type Mode = 'idle' | 'show' | 'try'
-type Say = { text: string; tone?: 'good' | 'bad' }
+type Mode = ToolMode
+type Say = ToolSay
 
-export type NumberLineEvent =
-  | { type: 'step_done'; step: number; helped: boolean }
-  | { type: 'mistake'; step: number; tapped: number; mistake: JumpMistake }
-  | { type: 'finished'; mode: Mode }
+export type NumberLineEvent = ToolEvent
+
+/** The part of the line we draw: a window that fits the hops, with sensible ticks for its size. */
+type LineWindow = { min: number; max: number; tick: number; label: number; snap: number }
+
+const lineWindow = (m: EngineMethod, n: EngineNumbers, plan: MethodStep[]): LineWindow => {
+  if (m.id === jumpBackToTen.METHOD_ID) return { ...jumpBackToTen.lineRange(n), tick: 1, label: 5, snap: 1 }
+  const ends = plan.flatMap((s) => [s.from, s.to])
+  const lo = Math.min(...ends)
+  const hi = Math.max(...ends)
+  const pad = Math.max(2, Math.round((hi - lo) * 0.15))
+  const rough = hi - lo + 2 * pad
+  // Taps land on the biggest unit all the hops end on (tens, fives, hundreds).
+  const snap = [100, 10, 5].find((u) => plan.every((s) => s.to % u === 0)) ?? 1
+  const tick = Math.max(snap, rough <= 30 ? 1 : rough <= 70 ? 5 : rough <= 150 ? 10 : 100)
+  const cap = hi <= 100 ? 100 : 1000
+  return {
+    min: Math.max(0, Math.floor((lo - pad) / tick) * tick),
+    max: Math.min(cap, Math.ceil((hi + pad) / tick) * tick),
+    tick,
+    label: tick === 1 ? (rough <= 14 ? 1 : 5) : tick,
+    snap,
+  }
+}
 
 type NumberLineToolProps = {
   thingId: string
-  numbers?: JumpBackNumbers
-  onNumbersChange?: (n: JumpBackNumbers) => void
+  /** Which number-line method to play (default jump_back_to_ten, so older saved plans still play). */
+  methodId?: string
+  numbers?: EngineNumbers
+  onNumbersChange?: (n: EngineNumbers) => void
   onEvent?: (e: NumberLineEvent) => void
   /** Which buttons to offer (default both). */
   modes?: ('show' | 'try')[]
@@ -49,6 +65,7 @@ type NumberLineToolProps = {
 
 export const NumberLineTool = ({
   thingId,
+  methodId = jumpBackToTen.METHOD_ID,
   numbers,
   onNumbersChange,
   onEvent,
@@ -56,12 +73,18 @@ export const NumberLineTool = ({
   allowNew = true,
   autoStart = false,
 }: NumberLineToolProps) => {
-  const [own, setOwn] = useState<JumpBackNumbers>(numbers ?? { a: 34, b: 8 })
+  const m = getMethod(methodId)
+  const [own, setOwn] = useState<EngineNumbers>(numbers ?? m.random())
   const n = numbers ?? own
-  const setNumbers = (next: JumpBackNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
+  const setNumbers = (next: EngineNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
+  const line = m.line
 
-  const range = useMemo(() => lineRange(n), [n])
-  const plan = useMemo(() => methodSteps(n), [n])
+  const numKey = `${m.id}|${n.a}|${n.b}|${n.count ?? ''}`
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const plan = useMemo(() => m.steps(n), [numKey])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const range = useMemo(() => lineWindow(m, n, plan), [numKey])
+  const startAt = plan[0].from
   const xOf = useCallback((v: number) => X0 + ((v - range.min) * (X1 - X0)) / (range.max - range.min), [range])
 
   const svgRef = useRef<SVGSVGElement>(null)
@@ -69,7 +92,8 @@ export const NumberLineTool = ({
   const jumperRef = useRef<SVGGElement>(null)
   const shadowRef = useRef<SVGEllipseElement>(null)
   const tapRef = useRef<SVGCircleElement>(null)
-  const st = useRef({ pos: n.a, step: 0, wrong: 0, busy: false, arcs: [] as SVGGElement[] })
+  const autoRef = useRef<number | undefined>(undefined)
+  const st = useRef({ pos: startAt, step: 0, wrong: 0, busy: false, arcs: [] as SVGGElement[] })
   const [mode, setMode] = useState<Mode>('idle')
   const [showStep, setShowStep] = useState(0)
   const [say, setSay] = useState<Say>({ text: '' })
@@ -91,25 +115,27 @@ export const NumberLineTool = ({
   }, [])
 
   const reset = useCallback(() => {
+    window.clearTimeout(autoRef.current)
     const j = jumperRef.current
     if (j) {
       gsap.killTweensOf(j)
-      gsap.set(j, { x: xOf(n.a), y: REST_Y, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
+      gsap.set(j, { x: xOf(startAt), y: REST_Y, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
     }
     st.current.arcs.forEach((a) => a.remove())
-    st.current = { pos: n.a, step: 0, wrong: 0, busy: false, arcs: [] }
+    st.current = { pos: startAt, step: 0, wrong: 0, busy: false, arcs: [] }
     setMode('idle')
     setShowStep(0)
     setSay({ text: '' })
     setKeyNums([])
     setSolved(false)
     syncShadow()
-  }, [n.a, xOf, syncShadow])
+  }, [startAt, xOf, syncShadow])
 
   // New numbers or first mount: put the jumper at the start.
   useEffect(() => {
     reset()
-  }, [reset, n.b])
+  }, [reset, numKey])
+  useEffect(() => () => window.clearTimeout(autoRef.current), [])
 
   const react = (state: MotionState, onComplete?: () => void) => {
     const j = jumperRef.current
@@ -190,36 +216,41 @@ export const NumberLineTool = ({
     onEventRef.current?.({ type: 'finished', mode: m })
   }
 
+  // Long plans (many small hops) play on their own after the first tap.
+  const autoPlay = plan.length > 3
+
+  const playShowStep = (i: number) => {
+    const s = plan[i]
+    const last = i === plan.length - 1
+    setSay({ text: line?.hop(s, i, plan, n) ?? '', tone: last ? 'good' : undefined })
+    jumpTo(s.to, false, () => {
+      markKey(s.to)
+      if (last) finish('show')
+      else if (autoPlay) autoRef.current = window.setTimeout(() => playShowStep(i + 1), 250)
+    })
+    setShowStep(i + 2)
+  }
+
   const onShowMe = () => {
     if (st.current.busy) return
-    if (mode !== 'show' || showStep > 2) {
+    if (mode !== 'show' || showStep > plan.length) {
       reset()
       setMode('show')
       setShowStep(1)
-      setSay({ text: `Start at ${n.a}. Take ${n.b} away by jumping back.` })
+      setSay({ text: line?.intro(n) ?? '' })
       react('pop')
+      if (autoPlay) autoRef.current = window.setTimeout(() => playShowStep(0), 900)
       return
     }
-    const s = plan[showStep - 1]
-    if (showStep === 1) {
-      setSay({ text: `Jump back ${s.size} to reach ${s.to}, a ten.` })
-      jumpTo(s.to, false, () => markKey(s.to))
-      setShowStep(2)
-    } else if (showStep === 2) {
-      setSay({ text: `Jump back ${s.size} more. We land on ${s.to}.`, tone: 'good' })
-      jumpTo(s.to, false, () => {
-        markKey(s.to)
-        finish('show')
-      })
-      setShowStep(3)
-    }
+    if (autoPlay) return
+    playShowStep(showStep - 1)
   }
 
   const onTry = () => {
     reset()
     setMode('try')
     st.current.step = 0
-    setSay({ text: 'Tap the line: jump back to the nearest ten.' })
+    setSay({ text: line?.ask(plan[0], 0, plan, n) ?? '' })
   }
 
   // In a lesson, one step offers one mode: begin it without an extra tap.
@@ -228,21 +259,22 @@ export const NumberLineTool = ({
     if (modes.length === 1 && modes[0] === 'try') onTry()
     else if (modes.length === 1 && modes[0] === 'show') onShowMe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoStart, n.a, n.b])
+  }, [autoStart, numKey])
 
   const onNew = () => {
-    let next = randomNumbers()
-    while (next.a === n.a && next.b === n.b) next = randomNumbers()
+    let next = m.random()
+    for (let k = 0; k < 20 && next.a === n.a && next.b === n.b && next.count === n.count; k++) next = m.random()
     setNumbers(next)
   }
 
   const onLineClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (mode !== 'try' || st.current.busy || st.current.step > 1 || solved) return
+    if (mode !== 'try' || st.current.busy || st.current.step >= plan.length || solved) return
     const svg = svgRef.current
     if (!svg) return
     const r = svg.getBoundingClientRect()
     const vx = ((e.clientX - r.left) / r.width) * VB_W
-    const v = Math.max(range.min, Math.min(range.max, Math.round(range.min + ((vx - X0) / (X1 - X0)) * (range.max - range.min))))
+    const raw = range.min + ((vx - X0) / (X1 - X0)) * (range.max - range.min)
+    const v = Math.max(range.min, Math.min(range.max, Math.round(raw / range.snap) * range.snap))
     const tap = tapRef.current
     if (tap) {
       gsap.set(tap, { attr: { cx: xOf(v) } })
@@ -250,34 +282,36 @@ export const NumberLineTool = ({
     }
     const stepIndex = st.current.step
     const from = st.current.pos
-    const check = checkJump(n, stepIndex, from, v)
+    const check = checkLineTap(m, n, stepIndex, from, v)
+    const lastStep = stepIndex === plan.length - 1
+    const nextAsk = () => line?.ask(plan[stepIndex + 1], stepIndex + 1, plan, n) ?? ''
     if (check.correct) {
       jumpTo(v, false, () => {
         markKey(v)
         st.current.wrong = 0
         onEventRef.current?.({ type: 'step_done', step: stepIndex, helped: false })
-        if (stepIndex === 0) {
-          react('happy')
-          st.current.step = 1
-          setSay({ text: `Yes, ${v}! Now jump back ${plan[1].size} more.`, tone: 'good' })
+        if (!lastStep) {
+          if (stepIndex === 0) react('happy')
+          st.current.step = stepIndex + 1
+          setSay({ text: nextAsk(), tone: 'good' })
         } else {
-          st.current.step = 2
-          setSay({ text: `Well done! ${n.a} − ${n.b} = ${answerOf(n)}.`, tone: 'good' })
+          st.current.step = plan.length
+          setSay({ text: line?.done(n) ?? '', tone: 'good' })
           finish('try')
         }
       })
       return
     }
-    const mistake = check.mistake as JumpMistake
+    const mistake = check.mistake as LineMistake
     onEventRef.current?.({ type: 'mistake', step: stepIndex, tapped: v, mistake })
-    if (mistake === 'jumped_forward') {
-      setSay({ text: mistakeHelp(n, stepIndex, v, mistake), tone: 'bad' })
+    if (mistake === 'jumped_forward' || mistake === 'wrong_way') {
+      setSay({ text: lineHelp(m, n, stepIndex, v, mistake), tone: 'bad' })
       react('oops')
       return
     }
     st.current.wrong += 1
     jumpTo(v, true, () => {
-      setSay({ text: mistakeHelp(n, stepIndex, v, mistake), tone: 'bad' })
+      setSay({ text: lineHelp(m, n, stepIndex, v, mistake), tone: 'bad' })
       react('oops', () =>
         hopBack(from, () => {
           if (st.current.wrong < 2) return
@@ -287,12 +321,12 @@ export const NumberLineTool = ({
             markKey(check.expected)
             st.current.wrong = 0
             onEventRef.current?.({ type: 'step_done', step: stepIndex, helped: true })
-            if (stepIndex === 0) {
-              st.current.step = 1
-              setSay({ text: `Now you: jump back ${plan[1].size} more.` })
+            if (!lastStep) {
+              st.current.step = stepIndex + 1
+              setSay({ text: nextAsk() })
             } else {
-              st.current.step = 2
-              setSay({ text: `${n.a} − ${n.b} = ${answerOf(n)}.`, tone: 'good' })
+              st.current.step = plan.length
+              setSay({ text: line?.done(n) ?? '', tone: 'good' })
               finish('try')
             }
           })
@@ -302,44 +336,55 @@ export const NumberLineTool = ({
   }
 
   const ticks = []
-  for (let v = range.min; v <= range.max; v++) {
-    const major = v % 5 === 0
-    const isKey = v === n.a || keyNums.includes(v)
-    ticks.push(
-      <g key={v}>
-        <line
-          x1={xOf(v)}
-          x2={xOf(v)}
-          y1={LINE_Y - (major ? 10 : 6)}
-          y2={LINE_Y + (major ? 10 : 6)}
-          stroke={major ? '#1E293B' : '#64748B'}
-          strokeWidth={major ? 2 : 1.5}
-        />
-        {(major || isKey) && (
-          <text
-            x={xOf(v)}
-            y={LINE_Y + 32}
-            textAnchor="middle"
-            fontSize={isKey ? 18 : 15}
-            fontWeight={isKey ? 800 : 700}
-            fill={isKey ? '#0F172A' : '#64748B'}
-          >
-            {v}
-          </text>
-        )}
-      </g>
-    )
+  const keys = [startAt, ...keyNums]
+  const near = (range.max - range.min) * 0.05
+  const drawTick = (v: number, major: boolean, isKey: boolean, labelled: boolean) => (
+    <g key={v}>
+      <line
+        x1={xOf(v)}
+        x2={xOf(v)}
+        y1={LINE_Y - (major || isKey ? 10 : 6)}
+        y2={LINE_Y + (major || isKey ? 10 : 6)}
+        stroke={major || isKey ? '#1E293B' : '#64748B'}
+        strokeWidth={major || isKey ? 2 : 1.5}
+      />
+      {labelled && (
+        <text
+          x={xOf(v)}
+          y={LINE_Y + 32}
+          textAnchor="middle"
+          fontSize={isKey ? 18 : 15}
+          fontWeight={isKey ? 800 : 700}
+          fill={isKey ? '#0F172A' : '#64748B'}
+        >
+          {v}
+        </text>
+      )}
+    </g>
+  )
+  for (let v = range.min; v <= range.max; v += range.tick) {
+    const major = v % range.label === 0
+    const isKey = keys.includes(v)
+    const crowded = !isKey && keys.some((k) => Math.abs(k - v) < near)
+    ticks.push(drawTick(v, major, isKey, (major || isKey) && !crowded))
+  }
+  // Numbers the hops land on that fall between the ticks still get their own mark.
+  for (const k of keys) {
+    if (k >= range.min && k <= range.max && (k - range.min) % range.tick !== 0) ticks.push(drawTick(k, false, true, true))
   }
 
-  const showLabel = mode === 'show' ? (showStep === 0 || showStep > 2 ? 'Show me' : 'Next') : 'Show me'
+  const title = m.title(n)
+  const showLabel = mode === 'show' ? (showStep === 0 || showStep > plan.length || autoPlay ? 'Show me' : 'Next') : 'Show me'
 
   return (
     <div className="space-y-3">
-      <div className="text-3xl sm:text-4xl font-bold text-slate-900" aria-live="polite">
-        {n.a} − {n.b} = <span className="text-violet-700">{solved ? answerOf(n) : '?'}</span>
+      <div className="font-brand text-3xl sm:text-4xl font-bold text-brand-ink" aria-live="polite">
+        {title.before}
+        <span className="text-brand-purple">{solved ? m.answer(n) : '?'}</span>
+        {title.after}
       </div>
       <p
-        className={`min-h-6 font-bold ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-slate-700'}`}
+        className={`min-h-6 font-brand-body font-bold ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
         aria-live="polite"
       >
         {say.text}
@@ -370,7 +415,7 @@ export const NumberLineTool = ({
         <button
           type="button"
           onClick={onShowMe}
-          className="min-h-11 rounded-full bg-violet-700 px-5 font-bold text-white hover:bg-violet-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          className={toolButtonMain}
         >
           {showLabel}
         </button>
@@ -379,7 +424,7 @@ export const NumberLineTool = ({
         <button
           type="button"
           onClick={onTry}
-          className="min-h-11 rounded-full border-2 border-violet-700 bg-white px-5 font-bold text-violet-700 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          className={toolButtonSide}
         >
           {mode === 'try' ? 'Start again' : 'Let me try'}
         </button>
@@ -388,7 +433,7 @@ export const NumberLineTool = ({
         <button
           type="button"
           onClick={onNew}
-          className="min-h-11 rounded-full border-2 border-slate-300 bg-white px-5 font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          className={toolButtonQuiet}
         >
           New numbers
         </button>

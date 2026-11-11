@@ -13,7 +13,8 @@ export type EngineLessonItem = {
   tool: string
   thing: string
   mode: EngineItemMode
-  numbers: { a: number; b: number }
+  /** a and b as the method defines them; count is only used by skip_count. */
+  numbers: { a: number; b: number; count?: number }
   story?: string
 }
 

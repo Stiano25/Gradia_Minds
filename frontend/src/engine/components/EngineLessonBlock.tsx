@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { NumberLineTool } from '../tools/NumberLineTool'
+import { EngineTool } from './EngineTool'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 
 type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' }
@@ -39,12 +39,10 @@ export const EngineLessonBlock = ({ plan, onDone }: { plan: EngineLessonPlan; on
         </span>
       </div>
       {story ? <p className="text-lg font-semibold text-slate-800">{story}</p> : null}
-      <NumberLineTool
+      <EngineTool
         key={step.item.id}
-        thingId={step.item.thing}
-        numbers={step.item.numbers}
+        item={step.item}
         modes={step.kind === 'watch' ? ['show'] : ['try']}
-        allowNew={false}
         autoStart
         onEvent={(e) => {
           if (e.type === 'finished') setFinished(true)

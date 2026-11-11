@@ -4,7 +4,9 @@ import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import {
   AnimatedThing,
   MOTION_STATES,
-  NumberLineTool,
+  EngineTool,
+  METHODS,
+  getMethod,
   THINGS,
   THING_CATEGORIES,
   ThingArt,
@@ -14,11 +16,11 @@ import {
   thingArtSvg,
   thingName,
   type CopiesLayout,
+  type EngineNumbers,
   type EngineLang,
   type MotionState,
   type ThingCategory,
 } from '@/engine'
-import { jumpBackToTen } from '@/engine'
 
 const chipBase =
   'inline-flex items-center gap-2 rounded-full border-2 px-3 min-h-10 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300'
@@ -54,7 +56,18 @@ export const AdminEnginePlayground = () => {
   const [layout, setLayout] = useState<CopiesLayout>('all')
   const [dropKey, setDropKey] = useState(0)
   const [countKey, setCountKey] = useState(0)
-  const [numbers, setNumbers] = useState<jumpBackToTen.JumpBackNumbers>({ a: 34, b: 8 })
+  const [methodId, setMethodId] = useState('jump_back_to_ten')
+  const [numbers, setNumbers] = useState<EngineNumbers>({ a: 34, b: 8 })
+  const [grade, setGrade] = useState(3)
+  const method = getMethod(methodId)
+  const numbersOk = method.isValid(numbers, grade)
+  const pickMethod = (id: string) => {
+    setMethodId(id)
+    setNumbers(getMethod(id).random())
+    if (!getMethod(id).grades.includes(grade)) setGrade(getMethod(id).grades[0])
+  }
+  const setNumber = (key: 'a' | 'b' | 'count', raw: string) =>
+    setNumbers((n) => ({ ...n, [key]: raw === '' ? Number.NaN : Number(raw) }))
 
   const problems = useMemo(() => catalogProblems(), [])
   const thing = getThing(thingId)
@@ -87,7 +100,7 @@ export const AdminEnginePlayground = () => {
         <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] border-white/40 p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
           <AdminPageHeader
             title="Teaching engine"
-            subtitle="Things, motions and tools, each stored once. Lessons don't use these yet."
+            subtitle="Things, motions, methods and tools, each stored once. Lessons use them through the planning step."
             icon={Shapes}
             iconClassName="from-amber-500 to-violet-600"
             showWorkflow={false}
@@ -264,9 +277,64 @@ export const AdminEnginePlayground = () => {
             <Request value={{ thing: thingId, count, show: layout === 'groups' ? 'groups_of' : 'all', groupSize }} />
           </Panel>
 
-          <Panel title="Tool: number line" hint="“Show me” plays the method one step per tap (I do). “Let me try” asks the child to tap where to jump (we do), with help after a miss.">
-            <NumberLineTool thingId={thingId} numbers={numbers} onNumbersChange={setNumbers} />
-            <Request value={{ tool: 'number_line', method: jumpBackToTen.METHOD_ID, numbers, thing: thingId }} />
+          <Panel title="Methods and tools" hint="Pick any method and numbers. “Show me” plays the method (I do). “Let me try” lets the child do it (we do), with help after a miss.">
+            <div className="flex flex-wrap gap-2">
+              {METHODS.map((mt) => (
+                <button
+                  key={mt.id}
+                  type="button"
+                  aria-pressed={methodId === mt.id}
+                  onClick={() => pickMethod(mt.id)}
+                  className={`${chipBase} ${methodId === mt.id ? chipOn : chipOff}`}
+                >
+                  {mt.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-end gap-3">
+              {(['a', 'b', ...(methodId === 'skip_count' ? (['count'] as const) : [])] as const).map((key) => (
+                <label key={key} className="text-sm font-bold text-slate-700">
+                  {key === 'a' ? (methodId === 'skip_count' ? 'Start' : 'First') : key === 'b' ? (methodId === 'skip_count' ? 'Jump size' : methodId === 'count_up_missing' ? 'Total' : 'Second') : 'Jumps'}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    value={Number.isNaN(numbers[key]) ? '' : (numbers[key] ?? '')}
+                    onChange={(e) => setNumber(key, e.target.value)}
+                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                  />
+                </label>
+              ))}
+              <label className="text-sm font-bold text-slate-700">
+                Grade
+                <select
+                  value={grade}
+                  onChange={(e) => setGrade(Number(e.target.value))}
+                  className="mt-1 block min-h-10 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                >
+                  {[1, 2, 3].map((g) => (
+                    <option key={g} value={g} disabled={!method.grades.includes(g)}>
+                      Grade {g}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            {numbersOk ? (
+              <EngineTool
+                key={`${methodId}-${grade}`}
+                item={{ method: methodId, tool: method.tool, thing: thingId, numbers }}
+                allowNew
+                onNumbersChange={setNumbers}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                These numbers don't fit “{method.label}” for Grade {grade}.{' '}
+                <button type="button" className="font-bold underline" onClick={() => setNumbers(method.random())}>
+                  Use numbers that fit
+                </button>
+              </div>
+            )}
+            <Request value={{ tool: method.tool, method: methodId, numbers, thing: thingId }} />
           </Panel>
         </div>
       </div>
