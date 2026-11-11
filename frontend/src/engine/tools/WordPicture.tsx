@@ -73,8 +73,72 @@ const Sign = ({ text, hot }: { text: string; hot: boolean }) => (
   </span>
 )
 
+
 /**
- * The picture for a story: join_groups, take_away or part_whole_bar. Concrete = the real things,
+ * compare_bars: two rows side by side, the bigger group above the smaller one. The smaller row ends where its
+ * group ends, and the gap (how many more) is drawn as a dashed piece on the end of it. Concrete uses the real
+ * things for small groups; otherwise (and for pictures) bars.
+ */
+const CompareBars = ({ story, order, representation, hot, revealed }: { story: Story; order: string[]; representation: Representation; hot: Hot; revealed: boolean }) => {
+  const [big, small, diff] = order
+  const nb = story.numbers[big]
+  const ns = story.numbers[small]
+  const nd = story.numbers[diff]
+  const gapUnknown = story.unknown === diff && !revealed
+  const things = representation === 'concrete' && nb <= 12
+  const lit = (role: string) => hot.roles.includes(role)
+  const ring = 'ring-4 ring-brand-sun/60 bg-brand-sun-soft'
+  const pct = (n: number) => `${Math.max(6, Math.round((n / nb) * 100))}%`
+  const label = (text: string, n: number | string) => (
+    <span className="w-28 shrink-0 text-xs font-bold text-slate-600">
+      {text} <span className="font-brand text-lg text-brand-ink">{n}</span>
+    </span>
+  )
+  const thingRow = (count: number, ghost = 0) => (
+    <div className="flex flex-wrap gap-1">
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} className="inline-block h-8 w-8">
+          <ThingArt id={story.thingId} decorative className="block h-full w-full" />
+        </span>
+      ))}
+      {Array.from({ length: ghost }, (_, i) => (
+        <span key={`g${i}`} className="inline-block h-8 w-8 rounded-md border-2 border-dashed border-brand-sun opacity-60">
+          <ThingArt id={story.thingId} decorative className="block h-full w-full" />
+        </span>
+      ))}
+    </div>
+  )
+  return (
+    <div className="space-y-2" role="img" aria-label="Two groups side by side. The bigger group is above. The gap is how many more it has.">
+      <div className={`flex items-center gap-2 rounded-xl p-1 transition-colors ${lit(big) ? ring : ''}`}>
+        {label('Bigger group', nb)}
+        {things ? thingRow(nb) : <div className="h-8 rounded-lg bg-brand-purple" style={{ width: '100%' }} />}
+      </div>
+      <div className={`flex items-center gap-2 rounded-xl p-1 transition-colors ${lit(small) ? ring : ''}`}>
+        {label('Smaller group', ns)}
+        {things ? (
+          thingRow(ns, gapUnknown ? 0 : nd)
+        ) : (
+          <div className="flex h-8 w-full">
+            <div className="h-8 rounded-l-lg bg-brand-purple/60" style={{ width: pct(ns) }} />
+            <div
+              className={`flex h-8 items-center justify-center rounded-r-lg border-2 border-dashed border-brand-sun px-1 font-brand text-base font-bold text-brand-ink ${lit(diff) || hot.sign ? ring : 'bg-white'}`}
+              style={{ width: `${100 - Math.max(6, Math.round((ns / nb) * 100))}%` }}
+            >
+              {gapUnknown ? '?' : nd}
+            </div>
+          </div>
+        )}
+      </div>
+      <p className={`rounded-lg px-2 py-1 text-sm font-bold ${lit(diff) ? ring : ''} text-brand-purple`}>
+        The gap: {gapUnknown ? 'how many more?' : `${nd} more`}
+      </p>
+    </div>
+  )
+}
+
+/**
+ * The picture for a story: join_groups, take_away, part_whole_bar or compare_bars. Concrete = the real things,
  * pictorial = dots and bars, abstract = no picture (the number sentence carries it).
  */
 export const WordPicture = ({
@@ -126,6 +190,8 @@ export const WordPicture = ({
     )
   }
 
+  if (story.pictureModel === 'compare_bars') return <CompareBars story={story} order={order} representation={representation} hot={hot} revealed={revealed} />
+
   const take = story.pictureModel === 'take_away'
   const [start, change, result] = order
   return (
@@ -142,6 +208,14 @@ export const WordPicture = ({
 /** Tiny picture for a picture choice. */
 export const ModelIcon = ({ model }: { model: string }) => {
   const c = '#5B3FA8'
+  if (model === 'compare_bars')
+    return (
+      <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden>
+        <rect x="4" y="6" width="56" height="11" rx="3" fill={c} />
+        <rect x="4" y="23" width="34" height="11" rx="3" fill="#CBD5E1" />
+        <rect x="40" y="23" width="20" height="11" rx="3" fill="#fff" stroke="#F5A524" strokeWidth="2" strokeDasharray="4 2" />
+      </svg>
+    )
   if (model === 'part_whole_bar')
     return (
       <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden>

@@ -120,18 +120,23 @@ const STORY_CHOICES: Record<string, { picture: string; label: string }> = {
   joining: { picture: 'join_groups', label: 'Some, then more come' },
   taking_away: { picture: 'take_away', label: 'Some, then some go' },
   part_whole: { picture: 'part_whole_bar', label: 'Parts make a whole' },
+  comparing: { picture: 'compare_bars', label: 'Compare two groups' },
 }
 const STORY_SAYS: Record<string, string> = {
   joining: 'Some more came, so the group gets bigger: joining.',
   taking_away: 'Some went away, so the group gets smaller: taking away.',
   part_whole: 'There are two parts that make one whole: parts and whole.',
+  comparing: 'Two groups sit side by side and we ask how many more. The gap is the extra ones, so we take the small number from the big number: comparing.',
 }
 /** Why a wrong picture does not fit this story. */
 const STORY_NOT: Record<string, string> = {
   joining: 'In this story some more come, so the group gets bigger.',
   taking_away: 'In this story some go away, so the group gets smaller.',
   part_whole: 'In this story nothing joins or goes away. Two parts make a whole.',
+  comparing: 'In this story nothing joins or goes away. Two groups sit side by side and we ask how many more.',
 }
+
+const STORY_RULE = 'Ask: does the group get bigger, get smaller, are there two parts, or are two groups side by side?'
 
 /** The Story step as a decision: which kind of story is it? */
 export const storyDecision = (storyType: string): DecisionPoint => {
@@ -145,7 +150,7 @@ export const storyDecision = (storyType: string): DecisionPoint => {
     options: ids.map((id) => ({ id, label: STORY_CHOICES[id].label, picture: STORY_CHOICES[id].picture })),
     correct,
     reasons,
-    rule: 'Ask: does the group get bigger, get smaller, or are there two parts?',
+    rule: STORY_RULE,
   }
 }
 
@@ -153,6 +158,7 @@ export const storyDecision = (storyType: string): DecisionPoint => {
 export const askedReason = (storyType: string, unknown: string) => {
   if (unknown === 'whole' || (storyType === 'joining' && unknown === 'result')) return 'The question asks for the total.'
   if (storyType === 'taking_away' && unknown === 'result') return 'The question asks for what is left.'
+  if (unknown === 'diff') return 'The question asks how many more. That is the gap between the two groups.'
   return 'The question asks for the missing part.'
 }
 
@@ -219,7 +225,7 @@ export const MATHS_DECISIONS: PackDecision[] = [
     methods: [],
     prompt: 'Which picture fits the story?',
     options: Object.entries(STORY_CHOICES).map(([id, c]) => ({ id, label: c.label })),
-    rule: 'Ask: does the group get bigger, get smaller, or are there two parts?',
+    rule: STORY_RULE,
     grades: [1, 2, 3],
   },
 ]

@@ -21,6 +21,16 @@ import {
   MATHS_STORY_TYPES,
   REPRESENTATIONS,
   WORD_LADDER,
+  PLACE_VALUE_LADDERS,
+  PLACE_VALUE_TOOLS,
+  TASK_LABELS,
+  TOOL_TASKS,
+  isValidPlaceValueItem,
+  makePlaceValueItem,
+  placeValueLookAlikes,
+  type CompareContrastSet,
+  type PlaceValueTask,
+  type PlaceValueTool,
   type Representation,
   type CopiesLayout,
   type EngineNumbers,
@@ -77,6 +87,57 @@ export const AdminEnginePlayground = () => {
   const [lookSet, setLookSet] = useState<MathsContrastSet | null>(null)
   const [lookIdx, setLookIdx] = useState(-1)
   const [lookSeed, setLookSeed] = useState(1)
+  // Place value: three tools, each with jobs (tasks) and a ladder; comparing has look-alike pairs.
+  const [pvGrade, setPvGrade] = useState(3)
+  const [pvTool, setPvTool] = useState<PlaceValueTool>('bundles')
+  const [pvTask, setPvTask] = useState<PlaceValueTask>('build')
+  const [pvLevel, setPvLevel] = useState(0)
+  const [pvSeed, setPvSeed] = useState(5)
+  const [pvNumbers, setPvNumbers] = useState<{ a: number; b?: number }>(
+    () => makePlaceValueItem({ tool: 'bundles', task: 'build', grade: 3, seed: 5, mode: 'show' })?.numbers ?? { a: 345 }
+  )
+  const [pvLook, setPvLook] = useState<CompareContrastSet | null>(null)
+  const [pvLookIdx, setPvLookIdx] = useState(-1)
+  const pvOk = isValidPlaceValueItem({ tool: pvTool, task: pvTask, numbers: pvNumbers, grade: pvGrade, mode: 'show' })
+  const pvNew = (tool: PlaceValueTool, task: PlaceValueTask, g: number, seed: number) => {
+    setPvLook(null)
+    setPvLookIdx(-1)
+    setPvNumbers(makePlaceValueItem({ tool, task, grade: g, seed, mode: 'show' })?.numbers ?? { a: 0 })
+  }
+  const pvPickTool = (tool: PlaceValueTool) => {
+    const task = TOOL_TASKS[tool].includes(pvTask) ? pvTask : TOOL_TASKS[tool][0]
+    setPvTool(tool)
+    setPvTask(task)
+    setPvLevel(0)
+    pvNew(tool, task, pvGrade, pvSeed)
+  }
+  const pvPickTask = (task: PlaceValueTask) => {
+    setPvTask(task)
+    pvNew(pvTool, task, pvGrade, pvSeed)
+  }
+  const pvPickGrade = (g: number) => {
+    setPvGrade(g)
+    pvNew(pvTool, pvTask, g, pvSeed)
+  }
+  const pvLookAlike = () => {
+    const set = pvLook ?? placeValueLookAlikes(pvSeed, pvGrade)
+    if (!set) return
+    const next = nextContrast(set, pvLook ? pvLookIdx : -1)
+    // After the last pair of a set, the next click starts a new set.
+    if (pvLook && next.index === 0) {
+      const fresh = placeValueLookAlikes(pvSeed + 1, pvGrade)
+      if (fresh) {
+        setPvSeed(pvSeed + 1)
+        setPvLook(fresh)
+        setPvLookIdx(0)
+        setPvNumbers(fresh.items[0].item)
+        return
+      }
+    }
+    setPvLook(set)
+    setPvLookIdx(next.index)
+    setPvNumbers(next.entry.item)
+  }
   const method = getMethod(methodId)
   const hasLook = !!mathsLookAlikes(methodId, 1, grade)
   const numbersOk = method.isValid(numbers, grade)
@@ -417,6 +478,92 @@ export const AdminEnginePlayground = () => {
               </div>
             )}
             <Request value={{ tool: method.tool, method: methodId, numbers, thing: thingId }} />
+          </Panel>
+
+          <Panel
+            title="Place value"
+            hint="Bundles of sticks, base-ten blocks and the place value chart. Show me plays it (I do). Let me try asks the questions and points out the next move (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job and a ladder level."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Place value grade">
+                {[1, 2, 3].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={pvGrade === g}
+                    onClick={() => pvPickGrade(g)}
+                    className={`px-4 min-h-10 text-sm font-bold ${pvGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                  >
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Place value tool">
+              {PLACE_VALUE_TOOLS.map((t) => (
+                <button key={t.id} type="button" aria-pressed={pvTool === t.id} onClick={() => pvPickTool(t.id as PlaceValueTool)} className={`${chipBase} ${pvTool === t.id ? chipOn : chipOff}`}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Job">
+              {TOOL_TASKS[pvTool].map((k) => (
+                <button key={k} type="button" title={TASK_LABELS[k].short} aria-pressed={pvTask === k} onClick={() => pvPickTask(k)} className={`${chipBase} ${pvTask === k ? chipOn : chipOff}`}>
+                  {TASK_LABELS[k].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Place value ladder level">
+              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              {PLACE_VALUE_LADDERS[pvTool].map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={pvLevel === l.level} onClick={() => setPvLevel(l.level)} className={`${chipBase} ${pvLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level}: {l.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-end gap-3">
+              {(['a', ...(pvTask === 'compare' ? (['b'] as const) : [])] as const).map((k) => (
+                <label key={k} className="text-sm font-bold text-slate-700">
+                  {pvTask === 'compare' ? (k === 'a' ? 'First' : 'Second') : 'Number'}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    value={Number.isNaN(pvNumbers[k]) ? '' : (pvNumbers[k] ?? '')}
+                    onChange={(e) => setPvNumbers((n) => ({ ...n, [k]: e.target.value === '' ? Number.NaN : Number(e.target.value) }))}
+                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                  />
+                </label>
+              ))}
+              {pvTask === 'compare' && (
+                <button type="button" onClick={pvLookAlike} className={`${chipBase} ${chipOff}`}>
+                  Try a look-alike
+                </button>
+              )}
+            </div>
+            {pvTask === 'compare' && pvLook && pvLookIdx >= 0 && (
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                Look-alike {pvLookIdx + 1} of {pvLook.items.length}: {pvLook.items[pvLookIdx].note} {pvLook.why}
+              </p>
+            )}
+            {pvOk ? (
+              <EngineTool
+                key={`${pvTool}-${pvTask}-${pvGrade}-${pvLevel}`}
+                item={{ method: pvTool, tool: pvTool, thing: '', numbers: { a: pvNumbers.a, b: pvNumbers.b ?? 0 }, task: pvTask, grade: pvGrade, seed: pvSeed }}
+                allowNew
+                grade={pvGrade}
+                toolLevel={pvLevel}
+                onNumbersChange={(n) => setPvNumbers(pvTask === 'compare' ? n : { a: n.a })}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                These numbers don't fit this job for Grade {pvGrade}.{' '}
+                <button type="button" className="font-bold underline" onClick={() => pvNew(pvTool, pvTask, pvGrade, pvSeed)}>
+                  Use numbers that fit
+                </button>
+              </div>
+            )}
+            <Request value={{ tool: pvTool, task: pvTask, numbers: pvNumbers, grade: pvGrade, mode: 'show | try | alone' }} />
           </Panel>
 
           <Panel

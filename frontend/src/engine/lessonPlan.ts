@@ -21,6 +21,8 @@ export type EngineLessonItem = {
   ladderLevel?: number
   seed?: number
   grade?: number
+  /** Place value tools (bundles, base_ten, place_value_chart): what to do (build, trade_up, trade_down, read, compare, expanded). */
+  task?: string
   representation?: 'concrete' | 'pictorial' | 'abstract'
 }
 

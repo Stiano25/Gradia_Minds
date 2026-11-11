@@ -11,6 +11,9 @@
 import { METHODS, METHOD_BY_ID, methodsForGrade } from './methods/index.js';
 import { ENGINE_THINGS, getEngineThing } from './catalog.js';
 import { registry } from './packs/index.js';
+import {
+  PLACE_VALUE_TOOL_IDS, TOOL_TASKS, TASK_LABELS, isValidPlaceValueItem, makePlaceValueItem, toolOffers
+} from './packs/maths/placeValue/items.js';
 
 export const ENGINE_PLAN_VERSION = 1;
 
@@ -37,6 +40,7 @@ export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
     .join('\n');
   const outcomeList = outcomes.map((o, i) => `${i + 1}. ${o}`).join('\n');
   const wordMenu = wordProblemPrompt(ctx.gradeNumber);
+  const placeMenu = placeValuePrompt(ctx.gradeNumber);
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
@@ -47,6 +51,8 @@ The teaching engine can play ONLY these methods:
 ${menu}
 
 ${wordMenu}
+
+${placeMenu}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
@@ -79,6 +85,15 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
   for (const entry of list) {
     const idx = Number(entry?.outcome) - 1;
     if (!(idx >= 0 && idx < outcomes.length) || covered.has(idx)) continue;
+    if (entry?.place && typeof entry.place === 'object' && !entry.method) {
+      const place = placeValueItemsFor(entry.place, gradeNumber, idx);
+      if (place.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], thing: '' };
+        place.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no place value item fits this grade' });
+      continue;
+    }
     if (entry?.word && typeof entry.word === 'object' && !entry.method) {
       const word = wordItemsFor(entry.word, gradeNumber, idx);
       if (word.length) {
@@ -213,4 +228,68 @@ const wordItemsFor = (word, gradeNumber, idx) => {
   // the tries keep what the first item settled on (after any fallback)
   const tries = [1, 2].map((k) => ({ ...first, mode: 'try', seed: baseSeed + k }));
   return [first, ...tries];
+};
+
+/**
+ * Place value items: the engine builds the number tasks itself (engine/packs/maths/placeValue).
+ * The planner may ask for one as { tool: 'bundles' | 'base_ten' | 'place_value_chart', task, numbers: { a, b? }, grade, mode }.
+ * a is the number to build, read, trade or write in expanded form; for 'compare' a and b are the two numbers.
+ * The catalog says which tools and tasks exist for each grade.
+ */
+export const PLACE_VALUE_TOOLS = PLACE_VALUE_TOOL_IDS;
+
+/** What the planner can offer for place value in this grade, read from the catalog. */
+export const placeValueMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  return {
+    tools: cat.tools
+      .filter((t) => PLACE_VALUE_TOOL_IDS.includes(t.id) && t.grades.includes(g))
+      .map((t) => ({ id: t.id, label: t.label, tasks: (t.tasks || []).filter((k) => k.grades.includes(g)).map((k) => k.id), levels: (t.ladder || []).map((l) => l.level) })),
+    modes: cat.modes.filter((m) => m.grades.includes(g)).map((m) => m.id)
+  };
+};
+
+/** Normal shape of a place value item: numbers always { a, b } (b is 0 unless the task compares two numbers). */
+const normalizePlaceValue = (raw) => ({
+  tool: raw.tool,
+  task: raw.task,
+  numbers: { a: raw.numbers.a, b: raw.task === 'compare' ? raw.numbers.b : 0 },
+  grade: raw.grade,
+  mode: raw.mode,
+  seed: Number.isInteger(raw.seed) && raw.seed >= 0 ? raw.seed : 1
+});
+
+/**
+ * Keep a valid place value item as it is; otherwise fall back to a safe item for the grade: the tool asked for
+ * (or the first tool) with its first task, and numbers made for the grade. Never throws; null for grades with none.
+ */
+export const planPlaceValueItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  if (isValidPlaceValueItem({ ...raw, grade, seed })) return normalizePlaceValue({ ...raw, grade, seed });
+  const tool = PLACE_VALUE_TOOL_IDS.includes(raw?.tool) ? raw.tool : PLACE_VALUE_TOOL_IDS[0];
+  const task = toolOffers(tool, raw?.task, grade) ? raw.task : TOOL_TASKS[tool][0];
+  const mode = ['show', 'try', 'alone'].includes(raw?.mode) ? raw.mode : 'show';
+  const made = makePlaceValueItem({ tool, task, grade, seed, mode });
+  return made ? normalizePlaceValue(made) : null;
+};
+
+/** A place value entry from the AI plan becomes a worked example plus two tries (different seeds and numbers). */
+const placeValueItemsFor = (place, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 11;
+  const first = planPlaceValueItem({ tool: place.tool, task: place.task, numbers: place.numbers, grade, seed: baseSeed, mode: 'show' }, grade);
+  if (!first) return [];
+  const tries = [1, 2].map((k) => planPlaceValueItem({ tool: first.tool, task: first.task, grade, seed: baseSeed + k, mode: 'try', numbers: null }, grade));
+  return [first, ...tries.filter(Boolean)];
+};
+
+/** Prompt text that offers the place value tools, read from the catalog for this grade. */
+const placeValuePrompt = (gradeNumber) => {
+  const m = placeValueMenu(gradeNumber);
+  if (!m.tools.length) return '';
+  const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
+  return `The engine can also teach PLACE VALUE with its own tools. Use one when an outcome is about tens and ones, hundreds, reading or building numbers, trading, or comparing numbers. Instead of "method", give "place": {"tool", "task"} and optionally "numbers": {"a", "b"} (b only for compare). Leave the numbers out to let the engine choose numbers that fit the grade.
+- tool and task: ${tools}.`;
 };

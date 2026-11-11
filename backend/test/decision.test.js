@@ -140,10 +140,13 @@ test('tool ladder: the number line declares levels 0 to 3, level 3 is planned', 
 
 test('catalog: decisions, pattern steps and look-alike methods are listed', () => {
   const cat = registry.catalog();
-  assert.deepEqual(cat.decisions.map((d) => d.id).sort(), ['count_on_start', 'hop_size', 'line_which', 'make_ten_first', 'story_type']);
+  assert.deepEqual(cat.decisions.map((d) => d.id).sort(), [
+    'column_for_digit', 'compare_bigger', 'compare_place', 'compare_symbol', 'count_on_start', 'hop_size', 'line_which', 'make_ten_first',
+    'story_type', 'trade_down_when', 'trade_when', 'zero_place'
+  ]);
   assert.ok(cat.decisions.every((d) => d.rule && d.prompt && d.options.length >= 2 && d.grades.length > 0));
   assert.ok(cat.patternSteps.length >= 1);
-  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'count_up_missing', 'sub_tens_ones']);
+  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'compare_numbers', 'count_up_missing', 'sub_tens_ones']);
 });
 
 test('pattern spotting: the ones stay the same, then predict the next landing', () => {

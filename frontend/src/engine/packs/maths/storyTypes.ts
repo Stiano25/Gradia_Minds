@@ -1,5 +1,5 @@
 /**
- * Maths story types (first version): joining, taking_away, part_whole.
+ * Maths story types: joining, taking_away, part_whole and comparing (how many more or fewer).
  *
  * Template marks (see storyMaker.ts):
  *   {name} {name2}   names          {thing}   the things, plural     {place}  where, e.g. "at the market"
@@ -127,6 +127,35 @@ const partWhole: MathsStoryType = {
     asked: {
       whole: 'We want the whole.',
       part: 'We want the missing part.',
+    },
+  },
+  templates: {},
+}
+
+const comparing: MathsStoryType = {
+  id: 'comparing',
+  label: 'Comparing: how many more or fewer',
+  roles: [
+    { id: 'big', label: 'Bigger group' },
+    { id: 'small', label: 'Smaller group' },
+    { id: 'diff', label: 'Difference' },
+  ],
+  pictureModel: 'compare_bars',
+  grades: [1, 2, 3],
+  unknownsByGrade: { 1: ['diff'], 2: ['diff'], 3: ['diff'] },
+  unknownRole: { diff: 'diff' },
+  // "How many more" is taking away: nobody gets any more. We find the gap, so we take the small number from the big number.
+  operations: { diff: '-' },
+  equation: { order: ['big', 'small', 'diff'], sign: '-' },
+  questions: {
+    diff: ['[how many more] {thing} does {name} have than {name2}?', 'How many [fewer] {thing} does {name2} have than {name}?'],
+  },
+  questions2: ['[how many more]?', 'How many [fewer]?'],
+  hints: {
+    which_story: 'Two groups to compare. We ask how many more.',
+    build: 'Line up the two groups. The extra ones are the gap. Take the small number from the big number.',
+    asked: {
+      diff: 'We want how many more. That is the gap between the two groups.',
     },
   },
   templates: {},
@@ -403,7 +432,45 @@ partWhole.templates = {
 }
 partWhole.templates[5] = partWhole.templates[4]
 
-export const MATHS_STORY_TYPES: MathsStoryType[] = [joining, takingAway, partWhole]
+comparing.templates = {
+  2: [
+    { t: '{name}: {n:big} {thing}. {name2}: {n:small}.' },
+    { t: '{name} has {n:big}, {name2} has {n:small}' },
+    { t: '{n:big} {thing} here and {n:small} there' },
+    { t: '{n:big} {thing} and {n:small} {thing}, side by side' },
+  ],
+  3: [
+    { t: '{name} has {n:big} {thing} and {name2} has {n:small}.' },
+    { t: '{name} has {n:big} {thing}. {name2} has {n:small}.' },
+    { t: '{name2} has {n:small} {thing} and {name} has {n:big}.' },
+    { t: '{name} counts {n:big} {thing} and {name2} counts {n:small}.' },
+  ],
+  4: [
+    {
+      big: '{name} has {n:big} {thing}.',
+      small: '{name2} has {n:small} {thing}.',
+      q_diff: '[how many more] {thing} does {name} have than {name2}?',
+    },
+    {
+      big: '{name} has {n:big} {thing} {place}.',
+      small: '{name2} has {n:small}.',
+      q_diff: 'How many [fewer] {thing} does {name2} have than {name}?',
+    },
+    {
+      big: '{name} has {n:big} {thing}, [more than] {name2}.',
+      small: '{name2} has {n:small}.',
+      q_diff: 'How many [fewer] {thing} does {name2} have than {name}?',
+    },
+    {
+      big: '{name} has {n:big} {thing}.',
+      small: '{name2} has {n:small}, [fewer than] {name}.',
+      q_diff: '[how many more] {thing} does {name} have than {name2}?',
+    },
+  ],
+}
+comparing.templates[5] = comparing.templates[4]
+
+export const MATHS_STORY_TYPES: MathsStoryType[] = [joining, takingAway, partWhole, comparing]
 export const STORY_TYPE_BY_ID = new Map(MATHS_STORY_TYPES.map((t) => [t.id, t]))
 
 /** Plain data for the catalog (no templates, only how many there are per ladder level). */

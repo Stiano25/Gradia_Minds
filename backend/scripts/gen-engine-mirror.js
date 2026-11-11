@@ -17,7 +17,9 @@ export const MIRRORED = [
   'core/decision', 'core/toolLadder', 'core/contrast', 'core/pattern',
   'packs/maths/decisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine',
-  'packs/maths/storyTypes', 'packs/maths/storyMaker', 'packs/maths/index', 'packs/index'
+  'packs/maths/storyTypes', 'packs/maths/storyMaker',
+  'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/items',
+  'packs/maths/index', 'packs/index'
 ];
 
 /** Returns [{ file, text }] for every mirrored module (does not write). */

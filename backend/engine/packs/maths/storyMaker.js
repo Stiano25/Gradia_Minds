@@ -43,6 +43,7 @@ const CHIP_CHOICES = {
     joining: { result: ['altogether', 'in_all', 'total', 'more'], change: ['more'], start: ['more'] },
     taking_away: { result: ['left', 'take_away', 'gave_away', 'ate'], change: ['gave_away', 'take_away', 'ate'], start: ['left', 'gave_away'] },
     part_whole: { whole: ['both', 'altogether', 'in_all', 'total'], part: ['the_rest', 'some_are', 'how_many_are'] },
+    comparing: { diff: ['how_many_more', 'difference', 'fewer_than', 'more_than'] },
 };
 /** Templates whose verbs fit this kind of thing (animals come, run away and are sold; objects are given and added). */
 const fitting = (list, kind) => list.filter((f) => !f.needs || f.needs.split(' ').includes(kind));
@@ -154,7 +155,11 @@ export const makeStory = (input) => {
     const x = pickInt(rand, min, total - min);
     const y = total - x;
     const [r1, r2, r3] = type.equation.order;
-    const numbers = type.id === 'joining' ? { [r1]: x, [r2]: y, [r3]: total } : type.id === 'taking_away' ? { [r1]: total, [r2]: x, [r3]: y } : { [r1]: x, [r2]: y, [r3]: total };
+    const numbers = type.id === 'joining'
+        ? { [r1]: x, [r2]: y, [r3]: total }
+        : type.id === 'taking_away' || type.id === 'comparing'
+            ? { [r1]: total, [r2]: x, [r3]: y } // comparing: the bigger group, the smaller group, and the gap between them
+            : { [r1]: x, [r2]: y, [r3]: total };
     const answer = numbers[unknownRole];
     // 3. Setting and thing: the thing must come in that many (a cow does not come in hundreds)
     const wanted = STORY_THINGS.find((t) => t.id === input.thingId);

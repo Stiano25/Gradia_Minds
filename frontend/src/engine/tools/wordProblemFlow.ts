@@ -13,11 +13,12 @@ export const stepsForLevel = (level: number): RoutineStepId[] => {
   return ['see', 'find_numbers', 'what_asked', 'which_story', 'build', 'check']
 }
 
-/** The three picture models a child chooses between. */
+/** The picture models a child chooses between. */
 export const PICTURE_CHOICES: { model: string; label: string }[] = [
   { model: 'join_groups', label: 'Some, then more come' },
   { model: 'take_away', label: 'Some, then some go' },
   { model: 'part_whole_bar', label: 'Parts make a whole' },
+  { model: 'compare_bars', label: 'Compare two groups' },
 ]
 
 /** The role the question asks for. */
@@ -43,6 +44,11 @@ export const NO_HOT: Hot = { roles: [], sign: false }
 
 /** What lights up in the picture for a word from the word bank. */
 export const hotForWord = (storyType: string, wordId: string, unknownRole: string): Hot => {
+  if (storyType === 'comparing') {
+    if (wordId === 'how_many_more' || wordId === 'difference') return { roles: ['diff'], sign: true }
+    if (wordId === 'more_than') return { roles: ['big'], sign: false }
+    return { roles: ['small'], sign: false }
+  }
   if (storyType === 'part_whole') {
     if (wordId === 'some_are') return { roles: ['part1'], sign: false }
     if (wordId === 'the_rest') return { roles: ['part2'], sign: false }
@@ -73,6 +79,12 @@ export const buildFrames = (story: Story, thing: string, order: string[]): { rol
       { role: order[0], before: `${a} had `, after: ` ${thing}.` },
       { role: order[1], before: `${a} gave away `, after: '.' },
       { role: order[2], before: `Now ${a} has `, after: ' left.' },
+    ]
+  if (story.storyType === 'comparing')
+    return [
+      { role: order[0], before: `${a} has `, after: ` ${thing}.` },
+      { role: order[1], before: `${b} has `, after: ` ${thing}.` },
+      { role: order[2], before: `${a} has `, after: ' more.' },
     ]
   return [
     { role: order[0], before: `${a} has `, after: ` ${thing}.` },

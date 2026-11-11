@@ -12,6 +12,8 @@ import { MATHS_DECISIONS, MATHS_PATTERNS } from './decisions.js';
 import { MATHS_CONTRAST_LIST } from './contrast.js';
 import { NUMBER_LINE_LADDER } from './toolLadders.js';
 import { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } from './storyContent.js';
+import { PLACE_VALUE_DECISIONS } from './placeValue/decisions.js';
+import { PLACE_VALUE_CONTRAST_LIST, PLACE_VALUE_TOOLS } from './placeValue/items.js';
 export * from './storyTypes.js';
 export * from './wordBank.js';
 export * from './routine.js';
@@ -20,6 +22,10 @@ export * from './storyMaker.js';
 export * from './decisions.js';
 export * from './contrast.js';
 export * from './toolLadders.js';
+export * from './placeValue/numbers.js';
+export * from './placeValue/logic.js';
+export * from './placeValue/decisions.js';
+export * from './placeValue/items.js';
 const unionGrades = (tool) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b);
 /** Tools children use. Methods name their tool by id; the word problem tool is for stories. */
 export const MATHS_TOOLS = [
@@ -27,15 +33,16 @@ export const MATHS_TOOLS = [
     { id: 'counting_tray', label: 'Counting tray', grades: unionGrades('counting_tray') },
     { id: 'ten_frame', label: 'Ten frame', grades: unionGrades('ten_frame') },
     { id: 'word_problem', label: 'Word problem', grades: [1, 2, 3] },
+    ...PLACE_VALUE_TOOLS,
 ];
 export const mathsPack = {
     id: 'maths',
     label: 'Mathematics',
     methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
     tools: MATHS_TOOLS,
-    decisions: MATHS_DECISIONS,
+    decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS],
     patternSteps: MATHS_PATTERNS,
-    contrastSets: MATHS_CONTRAST_LIST,
+    contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST],
     storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
     wordBank: WORD_BANK,
     routine: MATHS_ROUTINE,

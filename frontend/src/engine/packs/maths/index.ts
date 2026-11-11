@@ -12,6 +12,8 @@ import { MATHS_DECISIONS, MATHS_PATTERNS } from './decisions'
 import { MATHS_CONTRAST_LIST } from './contrast'
 import { NUMBER_LINE_LADDER } from './toolLadders'
 import { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } from './storyContent'
+import { PLACE_VALUE_DECISIONS } from './placeValue/decisions'
+import { PLACE_VALUE_CONTRAST_LIST, PLACE_VALUE_TOOLS } from './placeValue/items'
 
 export * from './storyTypes'
 export * from './wordBank'
@@ -21,6 +23,10 @@ export * from './storyMaker'
 export * from './decisions'
 export * from './contrast'
 export * from './toolLadders'
+export * from './placeValue/numbers'
+export * from './placeValue/logic'
+export * from './placeValue/decisions'
+export * from './placeValue/items'
 
 const unionGrades = (tool: string) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b)
 
@@ -30,6 +36,7 @@ export const MATHS_TOOLS: PackTool[] = [
   { id: 'counting_tray', label: 'Counting tray', grades: unionGrades('counting_tray') },
   { id: 'ten_frame', label: 'Ten frame', grades: unionGrades('ten_frame') },
   { id: 'word_problem', label: 'Word problem', grades: [1, 2, 3] },
+  ...PLACE_VALUE_TOOLS,
 ]
 
 export const mathsPack: Pack = {
@@ -37,9 +44,9 @@ export const mathsPack: Pack = {
   label: 'Mathematics',
   methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
   tools: MATHS_TOOLS,
-  decisions: MATHS_DECISIONS,
+  decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS],
   patternSteps: MATHS_PATTERNS,
-  contrastSets: MATHS_CONTRAST_LIST,
+  contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST],
   storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
   wordBank: WORD_BANK,
   routine: MATHS_ROUTINE,

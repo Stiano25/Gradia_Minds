@@ -18,6 +18,9 @@ export * from './methods'
 export { CountingTray } from './tools/CountingTray'
 export { TenFrame } from './tools/TenFrame'
 export { WordProblem, type WordProblemItem } from './tools/WordProblem'
+export { Bundles } from './tools/placeValue/Bundles'
+export { BaseTen } from './tools/placeValue/BaseTen'
+export { PlaceValueChart } from './tools/placeValue/PlaceValueChart'
 export { EngineLessonBlock } from './components/EngineLessonBlock'
 export { EngineTool, itemSum } from './components/EngineTool'
 export * from './lessonPlan'
@@ -31,6 +34,20 @@ export * from './core/toolLadder'
 export { DecisionCard, useDecision } from './core/DecisionCard'
 export { NUMBER_LINE_LADDER } from './packs/maths/toolLadders'
 export { mathsLookAlikes, type MathsContrastSet } from './packs/maths/contrast'
+export {
+  PLACE_VALUE_TOOLS,
+  PLACE_VALUE_LADDERS,
+  PLACE_VALUE_TOOL_IDS,
+  TOOL_TASKS,
+  TASK_LABELS,
+  placeValueLookAlikes,
+  makePlaceValueItem,
+  isValidPlaceValueItem,
+  type PlaceValueTool,
+  type PlaceValueTask,
+  type CompareContrastSet,
+} from './packs/maths/placeValue/items'
+export { numberToWords, expandedForm } from './packs/maths/placeValue/numbers'
 export { MATHS_STORY_TYPES } from './packs/maths/storyTypes'
 export { registry } from './packs'
 export { makeStory, storyBand, type Story, type StoryInput } from './packs/maths/storyMaker'

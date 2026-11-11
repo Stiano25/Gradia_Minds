@@ -13,7 +13,16 @@ import type { ToolLadder } from './toolLadder'
 type Grades = { grades: number[] }
 
 export type PackMethod = { id: string; label: string; op: string; tool: string; grades: number[] }
-export type PackTool = { id: string; label: string; /** How much the tool leaves to the child, level by level (core/toolLadder.ts). */ ladder?: ToolLadder } & Grades
+/** A job a tool can be asked to do (for example: build a number, compare two numbers), with the grades it fits. */
+export type PackToolTask = { id: string; label: string; short: string } & Grades
+export type PackTool = {
+  id: string
+  label: string
+  /** How much the tool leaves to the child, level by level (core/toolLadder.ts). */
+  ladder?: ToolLadder
+  /** What the tool can be asked to do (tools that have more than one job). */
+  tasks?: PackToolTask[]
+} & Grades
 
 /** A decision a tool teaches (core/decision.ts), as plain data: the catalog lists it, the tool builds the real DecisionPoint. */
 export type PackDecision = { id: string; tool: string; methods: string[]; prompt: string; options: { id: string; label: string }[]; rule: string } & Grades

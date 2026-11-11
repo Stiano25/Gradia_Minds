@@ -24,7 +24,9 @@ const APP_FILES = [
   'packs/maths/decisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
   'methods/jumpBackToTen', 'methods/index',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
-  'packs/maths/storyMaker', 'packs/maths/index', 'packs/index'
+  'packs/maths/storyMaker',
+  'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/items',
+  'packs/maths/index', 'packs/index'
 ];
 let dir;
 let app = null;
@@ -72,6 +74,7 @@ const expectedAnswer = (s) => {
     if (s.unknown === 'change') return { op: '-', v: n.start - n.result };
     return { op: '+', v: n.result + n.change };
   }
+  if (s.storyType === 'comparing') return { op: '-', v: n.big - n.small };
   if (s.unknown === 'whole') return { op: '+', v: n.part1 + n.part2 };
   return { op: '-', v: n.whole - n.part1 };
 };
@@ -98,8 +101,8 @@ test('catalog: top-level shape, and every entry says which grades it fits', () =
   assert.deepEqual(cat.ladderLevels.map((l) => l.level), [0, 1, 2, 3, 4, 5, 6]);
   assert.deepEqual(cat.routineSteps.map((r) => r.id), ['see', 'find_numbers', 'what_asked', 'which_story', 'build', 'check']);
   assert.equal(cat.methods.length, 11);
-  assert.deepEqual(cat.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole']);
-  assert.deepEqual(cat.storyTypes.map((s) => s.pictureModel), ['join_groups', 'take_away', 'part_whole_bar']);
+  assert.deepEqual(cat.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing']);
+  assert.deepEqual(cat.storyTypes.map((s) => s.pictureModel), ['join_groups', 'take_away', 'part_whole_bar', 'compare_bars']);
   for (const key of ['modes', 'representations', 'ladderLevels', 'routineSteps', 'methods', 'tools', 'storyTypes', 'wordBank', 'storySettings']) {
     for (const entry of cat[key]) assert.ok(Array.isArray(entry.grades) && entry.grades.length > 0, `${key} entry has grades`);
   }
@@ -114,7 +117,7 @@ test('word bank: the planned words exist, with meanings, and Kiswahili where sur
     assert.ok(e, w);
     assert.ok(e.meaning.length > 0 && 'sw' in e && 'pictureCue' in e && 'sign' in e && 'caution' in e);
   }
-  assert.deepEqual(WORD_BANK_BY_ID.get('fewer').storyTypes, []);
+  assert.deepEqual(WORD_BANK_BY_ID.get('fewer').storyTypes, ['comparing']);
   assert.equal(WORD_BANK_BY_ID.get('more').sw, 'zaidi');
 });
 
@@ -144,7 +147,7 @@ test('makeStory: same seed gives identical stories on the app and the server (30
     assert.deepEqual(serverMake(input), b);
     count++;
   }
-  assert.equal(count, 3 * 3 * 7 * SEEDS);
+  assert.equal(count, TYPES.length * 3 * 7 * SEEDS);
 });
 
 test('makeStory: the answer is right, the operation is right, numbers fit the grade band', () => {
@@ -166,13 +169,13 @@ test('makeStory: Grade 1 asks only for the result; change joins in Grade 2, star
   for (const input of allStories()) {
     const s = serverMake(input);
     seen[input.grade].add(s.unknown);
-    if (input.ladderLevel < 4) assert.ok(['result', 'whole'].includes(s.unknown), `${s.id} early level`);
+    if (input.ladderLevel < 4) assert.ok(['result', 'whole', 'diff'].includes(s.unknown), `${s.id} early level`);
     assert.ok(allowedUnknowns(MATHS_STORY_TYPES.find((x) => x.id === input.storyType), input.grade, input.ladderLevel).includes(s.unknown));
-    if (input.grade === 1) assert.ok(['result', 'whole'].includes(s.unknown), `${s.id} G1`);
+    if (input.grade === 1) assert.ok(['result', 'whole', 'diff'].includes(s.unknown), `${s.id} G1`);
     if (input.grade < 3) assert.notEqual(s.unknown, 'start', `${s.id}`);
   }
-  assert.deepEqual([...seen[1]].sort(), ['result', 'whole']);
-  assert.deepEqual([...seen[2]].sort(), ['change', 'part', 'result', 'whole']);
+  assert.deepEqual([...seen[1]].sort(), ['diff', 'result', 'whole']);
+  assert.deepEqual([...seen[2]].sort(), ['change', 'diff', 'part', 'result', 'whole']);
   assert.ok(seen[3].has('start'));
 });
 
@@ -275,7 +278,7 @@ test('isValidWordItem accepts good items and rejects bad ones', () => {
   assert.equal(isValidWordItem(good), true);
   assert.equal(isValidWordItem({ ...good, grade: 3, ladderLevel: 6, mode: 'alone', representation: 'abstract', storyType: 'part_whole' }), true);
   for (const bad of [
-    null, 'x', {}, { ...good, tool: 'number_line' }, { ...good, storyType: 'compare' }, { ...good, ladderLevel: 7 },
+    null, 'x', {}, { ...good, tool: 'number_line' }, { ...good, storyType: 'compare' }, { ...good, storyType: 'magic' }, { ...good, ladderLevel: 7 },
     { ...good, ladderLevel: 6, grade: 1 }, { ...good, grade: 4 }, { ...good, seed: -1 }, { ...good, seed: 1.5 },
     { ...good, mode: 'idle' }, { ...good, representation: 'musical' }, { ...good, ladderLevel: '3' }
   ]) assert.equal(isValidWordItem(bad), false, JSON.stringify(bad));
@@ -283,7 +286,7 @@ test('isValidWordItem accepts good items and rejects bad ones', () => {
 
 test('planner: offers the catalog story types per grade and falls back when an item is invalid', () => {
   const menu = wordProblemMenu(1);
-  assert.deepEqual(menu.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole']);
+  assert.deepEqual(menu.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing']);
   assert.deepEqual(menu.storyTypes[0].unknownsByGrade, ['result']);
   assert.ok(!menu.ladderLevels.some((l) => l.level === 6));
   assert.ok(wordProblemMenu(3).ladderLevels.some((l) => l.level === 6));
@@ -307,7 +310,7 @@ test('no sentence starts with a digit from level 3 up', () => {
 
 test('stories tell what happened: start, action, now, then the question (an action sentence whenever the result is not asked)', () => {
   for (const input of allStories()) {
-    if (input.ladderLevel < 4 || input.ladderLevel > 5 || input.storyType === 'part_whole') continue;
+    if (input.ladderLevel < 4 || input.ladderLevel > 5 || input.storyType === 'part_whole' || input.storyType === 'comparing') continue;
     const s = serverMake(input);
     const q = s.sentences.findIndex((x) => x.text === s.question);
     assert.equal(q, input.ladderLevel === 5 ? 0 : s.sentences.length - 1, `${s.id} question place`);
