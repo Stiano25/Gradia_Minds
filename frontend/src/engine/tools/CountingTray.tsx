@@ -8,7 +8,10 @@ import { AnswerChoices } from './AnswerChoices'
 import { ShowSteps } from './ShowSteps'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 import { useStageWidth } from './useStageWidth'
-import { useWalkthrough, type WalkStep } from './useWalkthrough'
+import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
+import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } from '../core/modes'
+import { carryHand, hideHand, useGuide, usePulse } from '../core/guide'
+import { GuideHand, GuideOutline } from '../core/GuideMarks'
 
 /**
  * Block B — Tool: counting tray. Plays "count all" (add) and "take away" (subtract).
@@ -22,7 +25,10 @@ import { useWalkthrough, type WalkStep } from './useWalkthrough'
  * making them vanish, so the child sees both parts.
  *
  * Show me = I do: it plays by itself and counts each thing out loud in the text as it is counted.
- * Let me try = we do, with the same groups. Nothing waits on a button except the answer choices.
+ * Taking away in Show me: a hand picks up each thing and carries it to the "taken away" box.
+ * Let me try = we do, with the same groups: the next thing pulses and the next spot in the box is outlined.
+ * On my own = you do: no pulse and no outline until a miss, then they show for that move.
+ * Nothing waits on a button except the answer choices.
  */
 
 type Phase = 'none' | 'countA' | 'countB' | 'remove' | 'count' | 'answer' | 'done'
@@ -35,7 +41,7 @@ type CountingTrayProps = {
   numbers?: EngineNumbers
   onNumbersChange?: (n: EngineNumbers) => void
   onEvent?: (e: ToolEvent) => void
-  modes?: ('show' | 'try')[]
+  modes?: OfferedMode[]
   allowNew?: boolean
   autoStart?: boolean
   /** Learner grade (1-3): "New numbers" and the starting numbers fit it. */
@@ -62,7 +68,7 @@ export const CountingTray = ({
   numbers,
   onNumbersChange,
   onEvent,
-  modes = ['show', 'try'],
+  modes = ALL_MODES,
   allowNew = true,
   autoStart = false,
   grade,
@@ -80,12 +86,17 @@ export const CountingTray = ({
   const [stageRef, width] = useStageWidth()
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
   const badgeRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const handRef = useRef<HTMLDivElement>(null)
+  const handTl = useRef<gsap.core.Timeline | null>(null)
   const timers = useRef<number[]>([])
   const feel = getThing(thingId).feel
   const onEventRef = useRef(onEvent)
   onEventRef.current = onEvent
 
   const [mode, setMode] = useState<ToolMode>('idle')
+  const modeRef = useRef<ToolMode>('idle')
+  const guide = useGuide(mode)
   const [phase, setPhase] = useState<Phase>('none')
   const [view, setView] = useState<View>('split')
   const [taken, setTaken] = useState<number[]>([])
@@ -136,6 +147,9 @@ export const CountingTray = ({
     timers.current.forEach((t) => window.clearTimeout(t))
     timers.current = []
     walk.stop()
+    handTl.current?.kill()
+    handTl.current = null
+    if (handRef.current) gsap.set(handRef.current, { opacity: 0 })
     viewRef.current = 'split'
     takenRef.current = []
     itemRefs.current.slice(0, total).forEach((el, i) => {
@@ -144,7 +158,9 @@ export const CountingTray = ({
       gsap.killTweensOf(el)
       gsap.set(el, { x: p.x, y: p.y, opacity: 0, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
     })
+    modeRef.current = 'idle'
     setMode('idle')
+    guide.clear()
     setPhase('none')
     setView('split')
     setTaken([])
@@ -304,12 +320,40 @@ export const CountingTray = ({
         run: (done) => {
           clearBadges()
           setShowSign(true)
-          for (let k = 0; k < n.b; k++)
-            later(() => {
-              takeAway(n.a - 1 - k)
-              walk.sayLive(`Take away ${n.b}: ${upTo(k + 1)}`)
-            }, k * 350)
-          later(() => (setLabels({ b: n.b }), done()), n.b * 350 + 700)
+          const hand = handRef.current
+          // A hand picks up each thing and carries it to the next spot in the "taken away" box.
+          const carry = (k: number) => {
+            const item = n.a - 1 - k
+            const p = posRef.current(item)
+            const slot = B.pos[k]
+            if (!hand || !p || !slot) {
+              takeAway(item)
+              later(() => (k + 1 < n.b ? carry(k + 1) : (setLabels({ b: n.b }), done())), 350)
+              return
+            }
+            handTl.current = carryHand(
+              hand,
+              { x: p.x + size / 2, y: p.y + size / 2 },
+              { x: slot.x + zoneW + SIGN_W + size / 2, y: slot.y + size / 2 },
+              {
+                first: k === 0,
+                reach: k === 0 ? 0.7 : 0.35,
+                carry: 0.6,
+                onGrab: () => {
+                  takeAway(item)
+                  walk.sayLive(`Take away ${n.b}: ${upTo(k + 1)}`)
+                },
+                onDone: () => {
+                  if (k + 1 < n.b) carry(k + 1)
+                  else {
+                    hideHand(hand)
+                    later(() => (setLabels({ b: n.b }), done()), 500)
+                  }
+                },
+              }
+            )
+          }
+          carry(0)
         },
       },
       {
@@ -334,14 +378,17 @@ export const CountingTray = ({
 
   const onShowMe = () => {
     reset()
+    modeRef.current = 'show'
     setMode('show')
     walk.start(adding ? addSteps() : subSteps())
   }
 
   // ---- Let me try (we do) -------------------------------------------------
-  const onTry = () => {
+  /** Let me try (we do) and On my own (you do) play the same way; only the help differs. */
+  const begin = (as: 'try' | 'alone') => {
     reset()
-    setMode('try')
+    modeRef.current = as
+    setMode(as)
     if (adding) {
       setShowSign(true)
       appear(0, total)
@@ -354,10 +401,13 @@ export const CountingTray = ({
       setSay({ text: `Tap ${n.b} ${name(n.b)} to take them away.` })
     }
   }
+  const onTry = () => begin('try')
+  const onAlone = () => begin('alone')
 
   useEffect(() => {
     if (!autoStart) return
     if (modes.length === 1 && modes[0] === 'try') onTry()
+    else if (modes.length === 1 && modes[0] === 'alone') onAlone()
     else if (modes.length === 1 && modes[0] === 'show') onShowMe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStart, numKey])
@@ -371,7 +421,7 @@ export const CountingTray = ({
   const counted = (from: number, to: number) => nums.slice(from, to).filter((x) => x > 0).length
 
   const canTap = (i: number) => {
-    if (mode !== 'try') return false
+    if (!isChildTurn(mode)) return false
     if (phase === 'countA') return i < n.a && nums[i] === 0
     if (phase === 'countB') return i >= n.a && nums[i] === 0
     if (phase === 'remove') return !taken.includes(i)
@@ -379,8 +429,27 @@ export const CountingTray = ({
     return false
   }
 
+  /** The words for the move the child is on (shown again after a miss). */
+  const instruction = () => {
+    if (phase === 'countA') return `Tap each ${name(1)} in the first group to count.`
+    if (phase === 'countB') return 'Now count the other group.'
+    if (phase === 'remove') {
+      const left = n.b - taken.length
+      return `Tap ${left} ${name(left)} to take them away.`
+    }
+    if (phase === 'count') return 'Tap each one that is left to count.'
+    return adding ? 'How many altogether?' : 'How many are left?'
+  }
+
   const onThing = (i: number) => {
-    if (!canTap(i)) return
+    if (!isChildTurn(mode) || phase === 'answer' || phase === 'done' || phase === 'none') return
+    if (!canTap(i)) {
+      // A tap on the wrong thing is a miss: from now on the next move is pointed out.
+      guide.miss()
+      setSay({ text: instruction() })
+      return
+    }
+    guide.clear()
     if (phase === 'countA') {
       const c = counted(0, n.a) + 1
       badge(i, c)
@@ -433,16 +502,17 @@ export const CountingTray = ({
     if (v === answer) {
       onEventRef.current?.({ type: 'step_done', step: 1, helped: wrong.length >= 2 })
       setSay({ text: `Well done! ${sum} = ${answer}.`, tone: 'good' })
-      finish('try')
+      finish(modeRef.current)
       return
     }
+    guide.miss()
     onEventRef.current?.({ type: 'mistake', step: 1, tapped: v, mistake: v > answer ? 'too_many' : 'too_few' })
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) {
       setSay({ text: `There are ${answer}. ${sum} = ${answer}.` })
       onEventRef.current?.({ type: 'step_done', step: 1, helped: true })
-      finish('try')
+      finish(modeRef.current)
     } else {
       setSay({ text: 'Not quite. Count them again.', tone: 'bad' })
       clearBadges()
@@ -452,7 +522,25 @@ export const CountingTray = ({
 
   // ---- Render -------------------------------------------------------------
   const title = m.title(n)
-  const sayNow: ToolSay = mode === 'show' ? { text: walk.say, tone: walk.current?.tone } : say
+  const rawSay: ToolSay = mode === 'show' ? { text: walk.say, tone: walk.current?.tone } : say
+  // On my own: no instructions until a miss. Feedback (good or bad) always shows.
+  const sayNow: ToolSay = mode === 'alone' && !guide.missed && !rawSay.tone ? { text: ALONE_LINE } : rawSay
+  // The next thing to move or count, and (when moving) where it goes.
+  const untaken = Array.from({ length: total }, (_, i) => i).filter((i) => !taken.includes(i))
+  const guideItem =
+    !isChildTurn(mode) || solved
+      ? null
+      : phase === 'remove'
+        ? (untaken[untaken.length - 1] ?? null)
+        : phase === 'countA'
+          ? (untaken.find((i) => i < n.a && nums[i] === 0) ?? null)
+          : phase === 'countB'
+            ? (untaken.find((i) => i >= n.a && nums[i] === 0) ?? null)
+            : phase === 'count'
+              ? (untaken.find((i) => nums[i] === 0) ?? null)
+              : null
+  const slot = phase === 'remove' && taken.length < n.b ? B.pos[taken.length] : null
+  usePulse(() => (guideItem === null ? null : buttonRefs.current[guideItem]), guide.on && guideItem !== null, `${phase}-${guideItem}`)
   const showZones = view === 'split' && mode !== 'idle'
   const live = total - taken.length
 
@@ -523,6 +611,8 @@ export const CountingTray = ({
             )}
           </>
         )}
+        {guide.on && slot && <GuideOutline x={slot.x + zoneW + SIGN_W} y={slot.y} w={size} h={size} />}
+        <GuideHand ref={handRef} />
         {Array.from({ length: total }, (_, i) => {
           const second = adding && i >= n.a
           const isTaken = taken.includes(i)
@@ -537,7 +627,10 @@ export const CountingTray = ({
             >
               <button
                 type="button"
-                disabled={!canTap(i)}
+                ref={(el) => {
+                  buttonRefs.current[i] = el
+                }}
+                aria-disabled={!canTap(i)}
                 onClick={() => onThing(i)}
                 aria-label={`${name(1)} ${i + 1}`}
                 className={`block h-full w-full rounded-xl p-0.5 ring-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
@@ -567,12 +660,17 @@ export const CountingTray = ({
       <div className="flex flex-wrap gap-2">
         {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
-            Show me
+            {MODE_LABELS.show}
           </button>
         )}
         {modes.includes('try') && (
           <button type="button" onClick={onTry} className={toolButtonSide}>
-            {mode === 'try' ? 'Start again' : 'Let me try'}
+            {mode === 'try' ? 'Start again' : MODE_LABELS.try}
+          </button>
+        )}
+        {modes.includes('alone') && (
+          <button type="button" onClick={onAlone} className={toolButtonSide}>
+            {mode === 'alone' ? 'Start again' : MODE_LABELS.alone}
           </button>
         )}
         {allowNew && (

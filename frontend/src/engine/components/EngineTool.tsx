@@ -4,10 +4,11 @@ import { CountingTray } from '../tools/CountingTray'
 import { NumberLineTool } from '../tools/NumberLineTool'
 import { TenFrame } from '../tools/TenFrame'
 import type { ToolEvent } from '../tools/events'
+import type { OfferedMode } from '../core/modes'
 
 type EngineToolProps = {
   item: Pick<EngineLessonItem, 'method' | 'tool' | 'thing' | 'numbers'>
-  modes?: ('show' | 'try')[]
+  modes?: OfferedMode[]
   allowNew?: boolean
   autoStart?: boolean
   /** Learner grade (1-3), so new numbers fit it. */

@@ -8,13 +8,19 @@ import { AnswerChoices } from './AnswerChoices'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 import { useStageWidth } from './useStageWidth'
 import { ShowSteps } from './ShowSteps'
-import { useWalkthrough, type WalkStep } from './useWalkthrough'
+import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
+import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } from '../core/modes'
+import { carryHand, hideHand, useGuide, usePulse } from '../core/guide'
+import { GuideHand, GuideOutline } from '../core/GuideMarks'
 
 /**
  * Block B — Tool: ten frame. Plays "make a ten" (e.g. 8 + 5): fill the first frame
  * with the bigger group, move some of the other group in to make ten, count the rest.
  * The two groups keep their own colours, so the child sees which ones moved.
- * Show me = I do, step by step. Let me try = we do: the child taps things to fill the frame, then picks the answer.
+ * Show me = I do, step by step: a hand picks up each thing and carries it into the first frame.
+ * Let me try = we do: the child taps things to fill the frame (the next thing pulses and the next empty cell is
+ * outlined), then picks the answer.
+ * On my own = you do: no pulse and no outline until a miss, then they show for that move.
  */
 
 type Loc = { frame: 0 | 1; cell: number }
@@ -26,7 +32,7 @@ type TenFrameProps = {
   numbers?: EngineNumbers
   onNumbersChange?: (n: EngineNumbers) => void
   onEvent?: (e: ToolEvent) => void
-  modes?: ('show' | 'try')[]
+  modes?: OfferedMode[]
   allowNew?: boolean
   autoStart?: boolean
   /** Learner grade (1-3): "New numbers" and the starting numbers fit it. */
@@ -39,7 +45,7 @@ export const TenFrame = ({
   numbers,
   onNumbersChange,
   onEvent,
-  modes = ['show', 'try'],
+  modes = ALL_MODES,
   allowNew = true,
   autoStart = false,
   grade,
@@ -58,11 +64,16 @@ export const TenFrame = ({
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
   const locs = useRef<Loc[]>([])
   const moved = useRef(0)
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const handRef = useRef<HTMLDivElement>(null)
+  const handTl = useRef<gsap.core.Timeline | null>(null)
   const feel = getThing(thingId).feel
   const onEventRef = useRef(onEvent)
   onEventRef.current = onEvent
 
   const [mode, setMode] = useState<ToolMode>('idle')
+  const modeRef = useRef<ToolMode>('idle')
+  const guide = useGuide(mode)
   const [phase, setPhase] = useState<Phase>('none')
   const [started, setStarted] = useState(false)
   const [filled, setFilled] = useState(0)
@@ -99,6 +110,9 @@ export const TenFrame = ({
     timers.current.forEach((t) => window.clearTimeout(t))
     timers.current = []
     walk.stop()
+    handTl.current?.kill()
+    handTl.current = null
+    if (handRef.current) gsap.set(handRef.current, { opacity: 0 })
     initLocs()
     itemRefs.current.slice(0, total).forEach((el, i) => {
       if (!el) return
@@ -106,7 +120,9 @@ export const TenFrame = ({
       gsap.killTweensOf(el)
       gsap.set(el, { x: p.x, y: p.y, opacity: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
     })
+    modeRef.current = 'idle'
     setMode('idle')
+    guide.clear()
     setPhase('none')
     setStarted(false)
     setFilled(0)
@@ -204,11 +220,36 @@ export const TenFrame = ({
         say: `Move ${need} over to make ten:`,
         run: (done) => {
           setHint(false)
-          for (let k = 0; k < need; k++) {
-            later(() => walk.sayLive(`Move ${need} over to make ten: ${Array.from({ length: k + 1 }, (_, c) => c + 1).join(', ')}`), k * 600)
-            moveIn(n.a + k, k * 0.6, k === need - 1)
+          const hand = handRef.current
+          // A hand picks up each thing from the second frame and carries it into the next empty cell of the first.
+          const carry = (k: number) => {
+            const item = n.a + k
+            const el = itemRefs.current[item]
+            if (!hand || !el) {
+              moveIn(item, 0, k === need - 1)
+              later(() => (k + 1 < need ? carry(k + 1) : done()), 700)
+              return
+            }
+            const from = { x: Number(gsap.getProperty(el, 'x')) + s / 2, y: Number(gsap.getProperty(el, 'y')) + s / 2 }
+            const cell = posOf({ frame: 0, cell: n.a + k })
+            handTl.current = carryHand(hand, from, { x: cell.x + s / 2, y: cell.y + s / 2 }, {
+              first: k === 0,
+              reach: k === 0 ? 0.7 : 0.35,
+              carry: 0.7,
+              onGrab: () => {
+                walk.sayLive(`Move ${need} over to make ten: ${Array.from({ length: k + 1 }, (_, c) => c + 1).join(', ')}`)
+                moveIn(item, 0, k === need - 1)
+              },
+              onDone: () => {
+                if (k + 1 < need) carry(k + 1)
+                else {
+                  hideHand(hand)
+                  later(done, 1000)
+                }
+              },
+            })
           }
-          later(done, need * 600 + 1200)
+          carry(0)
         },
       },
       {
@@ -228,22 +269,27 @@ export const TenFrame = ({
 
   const onShowMe = () => {
     reset()
+    modeRef.current = 'show'
     setMode('show')
     walk.start(showSteps())
   }
 
-  const onTry = () => {
+  /** Let me try (we do) and On my own (you do) play the same way; only the help differs. */
+  const begin = (as: 'try' | 'alone') => {
     reset()
-    setMode('try')
+    modeRef.current = as
+    setMode(as)
     appear()
     setPhase('fill')
-    setHint(true)
     setSay({ text: 'Tap things to move them in. Fill the first frame to make ten.' })
   }
+  const onTry = () => begin('try')
+  const onAlone = () => begin('alone')
 
   useEffect(() => {
     if (!autoStart) return
     if (modes.length === 1 && modes[0] === 'try') onTry()
+    else if (modes.length === 1 && modes[0] === 'alone') onAlone()
     else if (modes.length === 1 && modes[0] === 'show') onShowMe()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStart, numKey])
@@ -255,7 +301,14 @@ export const TenFrame = ({
   }
 
   const onThing = (i: number) => {
-    if (mode !== 'try' || phase !== 'fill' || locs.current[i]?.frame !== 1) return
+    if (!isChildTurn(mode) || phase !== 'fill') return
+    if (locs.current[i]?.frame !== 1) {
+      // A thing already in the first frame cannot move: a miss, so the next move is pointed out.
+      guide.miss()
+      setSay({ text: 'Tap a thing in the second frame to move it into the first frame.' })
+      return
+    }
+    guide.clear()
     moveIn(i)
     if (moved.current === need) {
       setHint(false)
@@ -271,23 +324,32 @@ export const TenFrame = ({
     if (v === answer) {
       onEventRef.current?.({ type: 'step_done', step: 1, helped: wrong.length >= 2 })
       setSay({ text: `Well done! ${n.a} + ${n.b} = ${answer}.`, tone: 'good' })
-      finish('try')
+      finish(modeRef.current)
       return
     }
+    guide.miss()
     onEventRef.current?.({ type: 'mistake', step: 1, tapped: v, mistake: v > answer ? 'too_many' : 'too_few' })
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) {
       setSay({ text: `10 and ${rest} more is ${answer}.` })
       onEventRef.current?.({ type: 'step_done', step: 1, helped: true })
-      finish('try')
+      finish(modeRef.current)
     } else {
       setSay({ text: `Not quite. A full ten and ${rest} more.`, tone: 'bad' })
     }
   }
 
   const title = m.title(n)
-  const sayNow: ToolSay = mode === 'show' ? { text: walk.say, tone: walk.current?.tone } : say
+  const rawSay: ToolSay = mode === 'show' ? { text: walk.say, tone: walk.current?.tone } : say
+  // On my own: no instructions until a miss. Feedback (good or bad) always shows.
+  const sayNow: ToolSay = mode === 'alone' && !guide.missed && !rawSay.tone ? { text: ALONE_LINE } : rawSay
+  // The next thing to move (the first one still in the second frame) and the cell it goes to.
+  const canMove = isChildTurn(mode) && phase === 'fill' && !solved
+  const guideItem = canMove ? locs.current.findIndex((l) => l.frame === 1) : -1
+  const targetCell = canMove && guideItem >= 0 ? posOf({ frame: 0, cell: n.a + moved.current }) : null
+  usePulse(() => buttonRefs.current[guideItem], guide.on && guideItem >= 0, `${guideItem}-${filled}`)
+  const countHint = hint || (mode === 'try' && phase === 'fill')
   const height = Y0 + 2 * s + 44
   const cells = ([0, 1] as const).flatMap((f) =>
     Array.from({ length: 10 }, (_, c) => ({ f, c, ...posOf({ frame: f, cell: c }) }))
@@ -324,13 +386,15 @@ export const TenFrame = ({
         {started && (
           <>
             <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[0], top: Y0 + 2 * s + 8 }}>
-              {filled >= 10 ? 'A full ten' : hint ? `${10 - filled} more to make ten` : `${filled} in the frame`}
+              {filled >= 10 ? 'A full ten' : countHint ? `${10 - filled} more to make ten` : `${filled} in the frame`}
             </span>
             <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[1], top: Y0 + 2 * s + 8 }}>
               {filled >= 10 ? `${rest} more` : 'Second frame'}
             </span>
           </>
         )}
+        {guide.on && targetCell && <GuideOutline x={targetCell.x} y={targetCell.y} w={s} h={s} radius={8} />}
+        <GuideHand ref={handRef} />
         {Array.from({ length: total }, (_, i) => (
           <div
             key={`${numKey}-${i}`}
@@ -342,7 +406,10 @@ export const TenFrame = ({
           >
             <button
               type="button"
-              disabled={mode !== 'try' || phase !== 'fill' || i < n.a || locs.current[i]?.frame !== 1}
+              ref={(el) => {
+                buttonRefs.current[i] = el
+              }}
+              aria-disabled={!isChildTurn(mode) || phase !== 'fill' || locs.current[i]?.frame !== 1}
               onClick={() => onThing(i)}
               aria-label={`${thingName(thingId, 1)} ${i + 1}`}
               className={`block h-full w-full rounded-md p-0.5 ring-2 ${i < n.a ? 'bg-brand-purple-soft ring-brand-purple/50' : 'bg-brand-sun-soft ring-brand-sun'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
@@ -357,12 +424,17 @@ export const TenFrame = ({
       <div className="flex flex-wrap gap-2">
         {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
-            Show me
+            {MODE_LABELS.show}
           </button>
         )}
         {modes.includes('try') && (
           <button type="button" onClick={onTry} className={toolButtonSide}>
-            {mode === 'try' ? 'Start again' : 'Let me try'}
+            {mode === 'try' ? 'Start again' : MODE_LABELS.try}
+          </button>
+        )}
+        {modes.includes('alone') && (
+          <button type="button" onClick={onAlone} className={toolButtonSide}>
+            {mode === 'alone' ? 'Start again' : MODE_LABELS.alone}
           </button>
         )}
         {allowNew && (

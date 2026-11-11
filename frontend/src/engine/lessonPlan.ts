@@ -3,7 +3,7 @@
  * (backend/engine/planner.js). Stored in lesson.quiz.engine and sent to learners
  * as lesson.engine. They hold no answer key: the engine works answers out itself.
  */
-export type EngineItemMode = 'show' | 'try'
+export type EngineItemMode = 'show' | 'try' | 'alone'
 
 export type EngineLessonItem = {
   id: string

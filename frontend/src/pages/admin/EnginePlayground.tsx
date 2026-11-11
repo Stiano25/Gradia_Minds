@@ -283,7 +283,7 @@ export const AdminEnginePlayground = () => {
             <Request value={{ thing: thingId, count, show: layout === 'groups' ? 'groups_of' : 'all', groupSize }} />
           </Panel>
 
-          <Panel title="Methods and tools" hint="Pick any method and numbers. “Show me” plays the method (I do). “Let me try” lets the child do it (we do), with help after a miss.">
+          <Panel title="Methods and tools" hint="Pick any method and numbers. “Show me” plays the method (I do). “Let me try” lets the child do it with the next move pointed out (we do). “On my own” gives no help until a miss (you do).">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold text-slate-700">Grade</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Grade">

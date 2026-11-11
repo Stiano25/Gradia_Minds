@@ -1,5 +1,7 @@
+import type { ToolMode } from '../core/modes'
+
 /** What every teaching tool tells the page that holds it. */
-export type ToolMode = 'idle' | 'show' | 'try'
+export type { ToolMode }
 
 export type ToolEvent =
   | { type: 'step_done'; step: number; helped: boolean }

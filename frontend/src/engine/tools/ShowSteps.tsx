@@ -1,5 +1,5 @@
 import { toolButtonQuiet } from './events'
-import type { Walkthrough } from './useWalkthrough'
+import type { Walkthrough } from '../core/useWalkthrough'
 
 /**
  * End of a "Show me": only a "Watch again" button, and only once the walkthrough
