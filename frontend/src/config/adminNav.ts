@@ -6,6 +6,7 @@ import {
   Users,
   BarChart3,
   ClipboardList,
+  Shapes,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -46,6 +47,12 @@ export const adminNavItems: AdminNavItem[] = [
     path: '/admin/knowledge',
     icon: Library,
     description: 'Upload past papers to ground AI quizzes',
+  },
+  {
+    label: 'Engine',
+    path: '/admin/engine',
+    icon: Shapes,
+    description: 'Teaching engine: things, motions and tools',
   },
   {
     label: 'Users',
