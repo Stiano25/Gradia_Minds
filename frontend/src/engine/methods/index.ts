@@ -100,7 +100,7 @@ const countOn: EngineMethod = {
   random: (r = Math.random) => ({ a: pick(r, 5, 12), b: pick(r, 2, 4) }),
   line: {
     intro: (n) => `Start at ${Math.max(n.a, n.b)}, the bigger number. Hop on ${Math.min(n.a, n.b)}.`,
-    hop: (s) => `Hop on 1. ${s.to}.`,
+    hop: (s, i) => `Hop ${i + 1}: ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop on 1.`,
     done: (n) => `Well done! ${n.a} + ${n.b} = ${n.a + n.b}.`,
   },
@@ -119,7 +119,7 @@ const countBack: EngineMethod = {
   random: (r = Math.random) => ({ a: pick(r, 8, 18), b: pick(r, 2, 4) }),
   line: {
     intro: (n) => `Start at ${n.a}. Hop back ${n.b}, one at a time.`,
-    hop: (s) => `Hop back 1. ${s.to}.`,
+    hop: (s, i) => `Hop back ${i + 1}: ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop back 1.`,
     done: (n) => `Well done! ${n.a} − ${n.b} = ${n.a - n.b}.`,
   },
@@ -222,7 +222,7 @@ const skipCount: EngineMethod = {
   },
   line: {
     intro: (n) => `Count by ${n.b}s. Start at ${n.a}.`,
-    hop: (s) => `Hop ${s.size}. ${s.to}.`,
+    hop: (s) => `Jump ${s.size}: ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop ${s.size}.`,
     done: (n) => `We counted ${n.count} jumps of ${n.b}. We land on ${n.a + n.b * (n.count ?? 0)}.`,
   },

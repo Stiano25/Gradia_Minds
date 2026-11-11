@@ -5,6 +5,8 @@ import { addMotion, hop, type MotionState } from '../motion/motions'
 import * as jumpBackToTen from '../methods/jumpBackToTen'
 import { checkLineTap, getMethod, lineHelp, type EngineMethod, type EngineNumbers, type LineMistake, type MethodStep } from '../methods'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
+import { ShowSteps } from './ShowSteps'
+import { useWalkthrough, type WalkStep } from './useWalkthrough'
 
 /**
  * Block B — Tool: number line. Plays any number-line method from the registry:
@@ -95,7 +97,6 @@ export const NumberLineTool = ({
   const autoRef = useRef<number | undefined>(undefined)
   const st = useRef({ pos: startAt, step: 0, wrong: 0, busy: false, arcs: [] as SVGGElement[] })
   const [mode, setMode] = useState<Mode>('idle')
-  const [showStep, setShowStep] = useState(0)
   const [say, setSay] = useState<Say>({ text: '' })
   const [keyNums, setKeyNums] = useState<number[]>([])
   const [solved, setSolved] = useState(false)
@@ -114,6 +115,7 @@ export const NumberLineTool = ({
     gsap.set(sh, { attr: { cx: x, rx: 17 * k }, opacity: 0.08 + 0.2 * k })
   }, [])
 
+  const walkStopRef = useRef<() => void>(() => {})
   const reset = useCallback(() => {
     window.clearTimeout(autoRef.current)
     const j = jumperRef.current
@@ -123,8 +125,8 @@ export const NumberLineTool = ({
     }
     st.current.arcs.forEach((a) => a.remove())
     st.current = { pos: startAt, step: 0, wrong: 0, busy: false, arcs: [] }
+    walkStopRef.current()
     setMode('idle')
-    setShowStep(0)
     setSay({ text: '' })
     setKeyNums([])
     setSolved(false)
@@ -212,38 +214,61 @@ export const NumberLineTool = ({
 
   const finish = (m: Mode) => {
     setSolved(true)
-    react('happy')
+    if (m !== 'show') react('happy')
     onEventRef.current?.({ type: 'finished', mode: m })
   }
 
-  // Long plans (many small hops) play on their own after the first tap.
-  const autoPlay = plan.length > 3
+  const walk = useWalkthrough(() => finish('show'))
+  walkStopRef.current = walk.stop
 
-  const playShowStep = (i: number) => {
-    const s = plan[i]
-    const last = i === plan.length - 1
-    setSay({ text: line?.hop(s, i, plan, n) ?? '', tone: last ? 'good' : undefined })
+  /** Hop through plan steps from..to-1 one after another, then call done. */
+  const hopThrough = (from: number, to: number, done: () => void) => {
+    if (from >= to) return done()
+    const s = plan[from]
     jumpTo(s.to, false, () => {
       markKey(s.to)
-      if (last) finish('show')
-      else if (autoPlay) autoRef.current = window.setTimeout(() => playShowStep(i + 1), 250)
+      autoRef.current = window.setTimeout(() => hopThrough(from + 1, to, done), 120)
     })
-    setShowStep(i + 2)
+  }
+
+  const showSteps = (): WalkStep[] => {
+    const out: WalkStep[] = [
+      {
+        say: line?.intro(n) ?? `Start at ${startAt}.`,
+        run: (done) => {
+          markKey(startAt)
+          react('pop', done)
+        },
+        pause: 1100,
+      },
+    ]
+    if (plan.length > 3) {
+      // Many small hops: one step, counted out loud as it hops.
+      out.push({
+        say: `Count the hops: ${plan.map((p) => p.to).join(', ')}.`,
+        run: (done) => hopThrough(0, plan.length, done),
+        pause: 900,
+      })
+    } else {
+      plan.forEach((p, i) => {
+        out.push({ say: line?.hop(p, i, plan, n) ?? `${p.to}.`, run: (done) => hopThrough(i, i + 1, done) })
+      })
+    }
+    out.push({
+      say: (line?.done(n) ?? '').replace(/^Well done! /, ''),
+      tone: 'good',
+      run: (done) => {
+        setSolved(true)
+        react('happy', done)
+      },
+    })
+    return out
   }
 
   const onShowMe = () => {
-    if (st.current.busy) return
-    if (mode !== 'show' || showStep > plan.length) {
-      reset()
-      setMode('show')
-      setShowStep(1)
-      setSay({ text: line?.intro(n) ?? '' })
-      react('pop')
-      if (autoPlay) autoRef.current = window.setTimeout(() => playShowStep(0), 900)
-      return
-    }
-    if (autoPlay) return
-    playShowStep(showStep - 1)
+    reset()
+    setMode('show')
+    walk.start(showSteps())
   }
 
   const onTry = () => {
@@ -374,7 +399,7 @@ export const NumberLineTool = ({
   }
 
   const title = m.title(n)
-  const showLabel = mode === 'show' ? (showStep === 0 || showStep > plan.length || autoPlay ? 'Show me' : 'Next') : 'Show me'
+  const sayNow: Say = mode === 'show' && walk.current ? { text: walk.current.say, tone: walk.current.tone } : say
 
   return (
     <div className="space-y-3">
@@ -384,10 +409,10 @@ export const NumberLineTool = ({
         {title.after}
       </div>
       <p
-        className={`min-h-6 font-brand-body font-bold ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+        className={`min-h-7 font-brand-body text-lg font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
         aria-live="polite"
       >
-        {say.text}
+        {sayNow.text}
       </p>
       <div className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100">
         <svg
@@ -410,14 +435,15 @@ export const NumberLineTool = ({
           </g>
         </svg>
       </div>
+      {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
       <div className="flex flex-wrap gap-2">
-        {modes.includes('show') && (
+        {modes.includes('show') && mode !== 'show' && (
         <button
           type="button"
           onClick={onShowMe}
           className={toolButtonMain}
         >
-          {showLabel}
+          Show me
         </button>
         )}
         {modes.includes('try') && (

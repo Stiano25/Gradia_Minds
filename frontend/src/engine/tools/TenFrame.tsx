@@ -7,11 +7,14 @@ import { land } from '../motion/motions'
 import { AnswerChoices } from './AnswerChoices'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 import { useStageWidth } from './useStageWidth'
+import { ShowSteps } from './ShowSteps'
+import { useWalkthrough, type WalkStep } from './useWalkthrough'
 
 /**
  * Block B — Tool: ten frame. Plays "make a ten" (e.g. 8 + 5): fill the first frame
  * with the bigger group, move some of the other group in to make ten, count the rest.
- * Show me = I do. Let me try = we do: the child taps things to fill the frame, then picks the answer.
+ * The two groups keep their own colours, so the child sees which ones moved.
+ * Show me = I do, step by step. Let me try = we do: the child taps things to fill the frame, then picks the answer.
  */
 
 type Loc = { frame: 0 | 1; cell: number }
@@ -57,7 +60,6 @@ export const TenFrame = ({
   onEventRef.current = onEvent
 
   const [mode, setMode] = useState<ToolMode>('idle')
-  const [showStep, setShowStep] = useState(0)
   const [phase, setPhase] = useState<Phase>('none')
   const [started, setStarted] = useState(false)
   const [filled, setFilled] = useState(0)
@@ -74,12 +76,26 @@ export const TenFrame = ({
   const posRef = useRef(posOf)
   posRef.current = posOf
 
+  const finish = (m2: ToolMode) => {
+    setSolved(true)
+    setPhase('done')
+    onEventRef.current?.({ type: 'finished', mode: m2 })
+  }
+  const walk = useWalkthrough(() => finish('show'))
+  const timers = useRef<number[]>([])
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms))
+  }
+
   const initLocs = () => {
     locs.current = Array.from({ length: total }, (_, i) => (i < n.a ? { frame: 0, cell: i } : { frame: 1, cell: i - n.a }))
     moved.current = 0
   }
 
   const reset = useCallback(() => {
+    timers.current.forEach((t) => window.clearTimeout(t))
+    timers.current = []
+    walk.stop()
     initLocs()
     itemRefs.current.slice(0, total).forEach((el, i) => {
       if (!el) return
@@ -88,7 +104,6 @@ export const TenFrame = ({
       gsap.set(el, { x: p.x, y: p.y, opacity: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
     })
     setMode('idle')
-    setShowStep(0)
     setPhase('none')
     setStarted(false)
     setFilled(0)
@@ -97,7 +112,7 @@ export const TenFrame = ({
     setSay({ text: '' })
     setSolved(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [total, n.a])
+  }, [total, n.a, walk.stop])
 
   useLayoutEffect(() => {
     itemRefs.current.slice(0, total).forEach((el, i) => {
@@ -111,6 +126,7 @@ export const TenFrame = ({
 
   useEffect(() => {
     reset()
+    return () => timers.current.forEach((t) => window.clearTimeout(t))
   }, [reset, numKey])
 
   const appear = () => {
@@ -151,35 +167,47 @@ export const TenFrame = ({
     })
   }
 
-  const finish = (m2: ToolMode) => {
-    setSolved(true)
-    setPhase('done')
-    onEventRef.current?.({ type: 'finished', mode: m2 })
-  }
+  const showSteps = (): WalkStep[] => [
+    {
+      say: `${n.a} ${thingName(thingId, n.a)} in the first frame. ${n.b} in the second frame.`,
+      run: (done) => {
+        appear()
+        later(done, 800 + total * 70)
+      },
+    },
+    {
+      say: `The first frame has ${n.a}. It needs ${need} more to make ten.`,
+      run: (done) => {
+        setHint(true)
+        later(done, 900)
+      },
+    },
+    {
+      say: `Move ${need} over. Now the first frame is a full ten.`,
+      run: (done) => {
+        setHint(false)
+        for (let k = 0; k < need; k++) moveIn(n.a + k, k * 0.25, k === need - 1)
+        later(done, need * 250 + 1200)
+      },
+    },
+    {
+      say: `A full ten and ${rest} more.`,
+      run: (done) => later(done, 700),
+    },
+    {
+      say: `10 + ${rest} = ${answer}. So ${n.a} + ${n.b} = ${answer}.`,
+      tone: 'good',
+      run: (done) => {
+        setSolved(true)
+        later(done, 400)
+      },
+    },
+  ]
 
   const onShowMe = () => {
-    if (mode !== 'show' || showStep > 4) {
-      reset()
-      setMode('show')
-      setShowStep(1)
-      setSay({ text: `${n.a} + ${n.b}. Let's make a ten first.` })
-      return
-    }
-    if (showStep === 1) {
-      appear()
-      setSay({ text: `${n.a} ${thingName(thingId, n.a)} here, ${n.b} here.` })
-    } else if (showStep === 2) {
-      setHint(true)
-      setSay({ text: `The first frame needs ${need} more to make ten.` })
-    } else if (showStep === 3) {
-      setHint(false)
-      for (let k = 0; k < need; k++) moveIn(n.a + k, k * 0.25, k === need - 1)
-      setSay({ text: `Move ${need} over. Now we have a full ten.` })
-    } else {
-      setSay({ text: `10 and ${rest} more is ${answer}.`, tone: 'good' })
-      finish('show')
-    }
-    setShowStep((x) => x + 1)
+    reset()
+    setMode('show')
+    walk.start(showSteps())
   }
 
   const onTry = () => {
@@ -237,7 +265,7 @@ export const TenFrame = ({
   }
 
   const title = m.title(n)
-  const showLabel = mode === 'show' && showStep >= 1 && showStep <= 4 ? 'Next' : 'Show me'
+  const sayNow: ToolSay = mode === 'show' && walk.current ? { text: walk.current.say, tone: walk.current.tone } : say
   const height = Y0 + 2 * s + 44
   const cells = ([0, 1] as const).flatMap((f) =>
     Array.from({ length: 10 }, (_, c) => ({ f, c, ...posOf({ frame: f, cell: c }) }))
@@ -251,10 +279,10 @@ export const TenFrame = ({
         {title.after}
       </div>
       <p
-        className={`min-h-6 font-brand-body font-bold ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+        className={`min-h-7 font-brand-body text-lg font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
         aria-live="polite"
       >
-        {say.text}
+        {sayNow.text}
       </p>
       <div
         ref={stageRef}
@@ -277,7 +305,7 @@ export const TenFrame = ({
               {filled >= 10 ? 'A full ten' : hint ? `${10 - filled} more to make ten` : `${filled} in the frame`}
             </span>
             <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[1], top: Y0 + 2 * s + 8 }}>
-              Second frame
+              {filled >= 10 ? `${rest} more` : 'Second frame'}
             </span>
           </>
         )}
@@ -295,7 +323,7 @@ export const TenFrame = ({
               disabled={mode !== 'try' || phase !== 'fill' || i < n.a || locs.current[i]?.frame !== 1}
               onClick={() => onThing(i)}
               aria-label={`${thingName(thingId, 1)} ${i + 1}`}
-              className="block h-full w-full rounded-md p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+              className={`block h-full w-full rounded-md p-0.5 ring-2 ${i < n.a ? 'bg-brand-purple-soft ring-brand-purple/50' : 'bg-brand-sun-soft ring-brand-sun'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
             >
               <ThingArt id={thingId} decorative className="block h-full w-full" />
             </button>
@@ -303,10 +331,11 @@ export const TenFrame = ({
         ))}
       </div>
       {phase === 'answer' && <AnswerChoices answer={answer} wrong={wrong} onPick={onPick} />}
+      {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
       <div className="flex flex-wrap gap-2">
-        {modes.includes('show') && (
+        {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
-            {showLabel}
+            Show me
           </button>
         )}
         {modes.includes('try') && (

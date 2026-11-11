@@ -1,21 +1,31 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { ThingArt } from '../components/ThingArt'
-import { gridLayout } from '../components/ThingCopies'
 import { getMethod, type EngineNumbers } from '../methods'
 import { getThing, thingName } from '../things/catalog'
 import { land } from '../motion/motions'
 import { AnswerChoices } from './AnswerChoices'
+import { ShowSteps } from './ShowSteps'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 import { useStageWidth } from './useStageWidth'
+import { useWalkthrough, type WalkStep } from './useWalkthrough'
 
 /**
  * Block B — Tool: counting tray. Plays "count all" (add) and "take away" (subtract).
- * Show me = I do: things drop in, move away, then get counted.
- * Let me try = we do: the child taps to remove and to count, then picks the answer.
+ *
+ * Adding keeps the two groups apart first, so the child sees "6 and 2":
+ * the first group on the left, a big +, the second group on the right in
+ * another colour. Then the groups slide together (keeping their colours)
+ * and get counted all together.
+ *
+ * Taking away moves the taken things into a "taken away" box instead of
+ * making them vanish, so the child sees both parts.
+ *
+ * Show me = I do, step by step. Let me try = we do, with the same groups.
  */
 
-type Phase = 'none' | 'remove' | 'count' | 'answer' | 'done'
+type Phase = 'none' | 'countA' | 'countB' | 'remove' | 'count' | 'answer' | 'done'
+type View = 'split' | 'joined'
 
 type CountingTrayProps = {
   thingId: string
@@ -28,6 +38,20 @@ type CountingTrayProps = {
   allowNew?: boolean
   autoStart?: boolean
 }
+
+const SIGN_W = 52
+
+/** Rows of things with room above each row for its count badge, and room below for a label. */
+const trayGrid = (width: number, count: number, s: number) => {
+  const gap = s * 0.2
+  const rowGap = gap + 20
+  const cols = Math.min(count, Math.max(1, Math.floor((width - 24 + gap) / (s + gap))))
+  const rows = Math.ceil(count / cols)
+  const x0 = (width - (cols * s + (cols - 1) * gap)) / 2
+  const pos = Array.from({ length: count }, (_, i) => ({ x: x0 + (i % cols) * (s + gap), y: 32 + Math.floor(i / cols) * (s + rowGap) }))
+  return { pos, h: 32 + rows * s + (rows - 1) * rowGap + 48 }
+}
+const COUNT_MS = 380
 
 export const CountingTray = ({
   thingId,
@@ -47,6 +71,7 @@ export const CountingTray = ({
   const total = adding ? n.a + n.b : n.a
   const answer = m.answer(n)
   const numKey = `${m.id}|${n.a}|${n.b}`
+  const name = (k: number) => thingName(thingId, k)
 
   const [stageRef, width] = useStageWidth()
   const itemRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -57,51 +82,84 @@ export const CountingTray = ({
   onEventRef.current = onEvent
 
   const [mode, setMode] = useState<ToolMode>('idle')
-  const [showStep, setShowStep] = useState(0)
   const [phase, setPhase] = useState<Phase>('none')
-  const [gone, setGone] = useState<boolean[]>([])
+  const [view, setView] = useState<View>('split')
+  const [taken, setTaken] = useState<number[]>([])
   const [nums, setNums] = useState<number[]>([])
+  const [labels, setLabels] = useState<{ a?: number; b?: number }>({})
+  const [showSign, setShowSign] = useState(false)
   const [wrong, setWrong] = useState<number[]>([])
   const [say, setSay] = useState<ToolSay>({ text: '' })
   const [solved, setSolved] = useState(false)
 
-  const size = Math.max(30, Math.min(46, (width || 480) / 12))
-  const L = width ? gridLayout(width, total, size) : null
-  const posRef = useRef(L?.pos ?? [])
-  posRef.current = L?.pos ?? []
+  const finish = (m2: ToolMode) => {
+    setSolved(true)
+    setPhase('done')
+    onEventRef.current?.({ type: 'finished', mode: m2 })
+  }
+  const walk = useWalkthrough(() => finish('show'))
+
+  // ---- Layout -------------------------------------------------------------
+  const W = width || 480
+  const size = Math.max(28, Math.min(44, W / 14))
+  const zoneW = (W - SIGN_W) / 2
+  const A = trayGrid(zoneW, Math.max(1, n.a), size)
+  const B = trayGrid(zoneW, Math.max(1, n.b), size)
+  const J = trayGrid(W, Math.max(1, total), size)
+  const height = Math.max(A.h, B.h, adding ? J.h : 0) + 8
+  const zoneA = { x: 6, w: zoneW - 12 }
+  const zoneB = { x: zoneW + SIGN_W + 6, w: zoneW - 12 }
+
+  const viewRef = useRef<View>('split')
+  const takenRef = useRef<number[]>([])
+  const posOf = (i: number) => {
+    if (adding) {
+      if (viewRef.current === 'joined') return J.pos[i]
+      return i < n.a ? A.pos[i] : { x: B.pos[i - n.a].x + zoneW + SIGN_W, y: B.pos[i - n.a].y }
+    }
+    const t = takenRef.current.indexOf(i)
+    if (t >= 0) return { x: B.pos[t].x + zoneW + SIGN_W, y: B.pos[t].y }
+    return A.pos[i]
+  }
+  const posRef = useRef(posOf)
+  posRef.current = posOf
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms))
   }
 
-  const hideAll = useCallback(() => {
+  const reset = useCallback(() => {
     timers.current.forEach((t) => window.clearTimeout(t))
     timers.current = []
+    walk.stop()
+    viewRef.current = 'split'
+    takenRef.current = []
     itemRefs.current.slice(0, total).forEach((el, i) => {
-      const p = posRef.current[i]
+      const p = posRef.current(i)
       if (!el || !p) return
       gsap.killTweensOf(el)
       gsap.set(el, { x: p.x, y: p.y, opacity: 0, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
     })
-  }, [total])
-
-  const reset = useCallback(() => {
-    hideAll()
     setMode('idle')
-    setShowStep(0)
     setPhase('none')
-    setGone(Array(total).fill(false))
+    setView('split')
+    setTaken([])
     setNums(Array(total).fill(0))
+    setLabels({})
+    setShowSign(false)
     setWrong([])
     setSay({ text: '' })
     setSolved(false)
-  }, [hideAll, total])
-
-  // Put things where the layout says; hidden ones stay hidden.
-  useLayoutEffect(() => {
-    if (!L) return
-    itemRefs.current.slice(0, total).forEach((el, i) => el && gsap.set(el, { x: L.pos[i].x, y: L.pos[i].y, transformOrigin: '50% 100%' }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [total, walk.stop])
+
+  // Keep things where they belong when the screen size changes.
+  useLayoutEffect(() => {
+    if (!width) return
+    itemRefs.current.slice(0, total).forEach((el, i) => {
+      const p = posRef.current(i)
+      if (el && p) gsap.set(el, { x: p.x, y: p.y, transformOrigin: '50% 100%' })
+    })
   }, [width, total])
 
   useEffect(() => {
@@ -109,30 +167,38 @@ export const CountingTray = ({
     return () => timers.current.forEach((t) => window.clearTimeout(t))
   }, [reset, numKey])
 
+  // ---- Small animations ---------------------------------------------------
+  /** Drop things from..to-1 onto the tray. Returns how long it takes (ms). */
   const appear = (from: number, to: number) => {
     for (let k = from; k < to; k++) {
       const el = itemRefs.current[k]
-      const p = posRef.current[k]
+      const p = posRef.current(k)
       if (!el || !p) continue
       gsap.killTweensOf(el)
       const tl = gsap.timeline({ delay: (k - from) * 0.08 })
-      tl.fromTo(el, { y: p.y - 150, opacity: 0 }, { y: p.y, opacity: 1, duration: 0.42 + feel.mass * 0.06, ease: 'power2.in' })
+      tl.fromTo(el, { x: p.x, y: p.y - 150, opacity: 0 }, { y: p.y, opacity: 1, duration: 0.42 + feel.mass * 0.06, ease: 'power2.in' })
       land(tl, el, feel)
     }
+    return 700 + (to - from) * 80
   }
 
-  const vanish = (idx: number, delay = 0) => {
-    const el = itemRefs.current[idx]
-    const p = posRef.current[idx]
+  /** Slide thing i to where it now belongs, with a small hop. */
+  const slide = (i: number, delay = 0) => {
+    const el = itemRefs.current[i]
+    const p = posRef.current(i)
     if (!el || !p) return
-    gsap.to(el, { x: p.x + 110, y: p.y - 50, rotation: 22, opacity: 0, duration: 0.55, delay, ease: 'power2.in' })
-    setGone((g) => g.map((v, i) => (i === idx ? true : v)))
+    gsap.to(el, { x: p.x, duration: 0.6, delay, ease: 'power2.inOut', overwrite: 'auto' })
+    const fromY = Number(gsap.getProperty(el, 'y'))
+    gsap
+      .timeline({ delay })
+      .to(el, { y: Math.min(fromY, p.y) - 30, duration: 0.3, ease: 'power2.out' })
+      .to(el, { y: p.y, duration: 0.3, ease: 'power2.in' })
   }
 
   const badge = (idx: number, num: number) => {
     setNums((v) => v.map((x, i) => (i === idx ? num : x)))
     const el = itemRefs.current[idx]
-    const p = posRef.current[idx]
+    const p = posRef.current(idx)
     requestAnimationFrame(() => {
       const b = badgeRefs.current[idx]
       if (b) gsap.fromTo(b, { scale: 0.4 }, { scale: 1, duration: 0.3, ease: 'back.out(3)' })
@@ -144,63 +210,126 @@ export const CountingTray = ({
     }
   }
 
-  const finish = (m2: ToolMode) => {
-    setSolved(true)
-    setPhase('done')
-    onEventRef.current?.({ type: 'finished', mode: m2 })
+  /** Count the given things 1, 2, 3 … one by one, then call done. */
+  const countThese = (idxs: number[], done: () => void, startDelay = 150) => {
+    idxs.forEach((idx, k) => later(() => badge(idx, k + 1), startDelay + k * COUNT_MS))
+    later(done, startDelay + idxs.length * COUNT_MS + 200)
   }
 
-  /** Count the things still on the tray, one by one, then call done. */
-  const countAll = (done: () => void) => {
-    let c = 0
-    // Take away removes the last b things, so the first (a − b) are what is left.
-    const live = Array.from({ length: adding ? total : n.a - n.b }, (_, i) => i)
-    live.forEach((idx) => {
-      later(() => badge(idx, ++c), 250 + c * 330)
-    })
-    later(done, 450 + live.length * 330)
+  const clearBadges = () => setNums(Array(total).fill(0))
+  const range = (from: number, to: number) => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i)
+
+  const takeAway = (i: number, delay = 0) => {
+    takenRef.current = [...takenRef.current, i]
+    setTaken(takenRef.current)
+    setNums((v) => v.map((x, k) => (k === i ? 0 : x)))
+    slide(i, delay)
   }
+
+  const join = () => {
+    viewRef.current = 'joined'
+    setView('joined')
+    setShowSign(false)
+    setLabels({})
+    clearBadges()
+    for (let i = 0; i < total; i++) slide(i, i >= n.a ? 0.15 : 0)
+  }
+
+  // ---- Show me (I do) -----------------------------------------------------
+  const addSteps = (): WalkStep[] => [
+    {
+      say: `Here are ${n.a} ${name(n.a)}. Let's count them.`,
+      run: (done) => {
+        const t = appear(0, n.a)
+        later(() => countThese(range(0, n.a), () => (setLabels((l) => ({ ...l, a: n.a })), done())), t)
+      },
+    },
+    {
+      say: `Here are ${n.b} more ${name(n.b)}. Count them too.`,
+      run: (done) => {
+        setShowSign(true)
+        const t = appear(n.a, total)
+        later(() => countThese(range(n.a, total), () => (setLabels((l) => ({ ...l, b: n.b })), done())), t)
+      },
+    },
+    {
+      say: `${n.a} and ${n.b}. Plus means we put them together.`,
+      run: (done) => {
+        join()
+        later(done, 1100)
+      },
+    },
+    {
+      say: 'Now count them all.',
+      run: (done) => countThese(range(0, total), done),
+      pause: 900,
+    },
+    {
+      say: `${n.a} + ${n.b} = ${answer}.`,
+      tone: 'good',
+      run: (done) => {
+        setSolved(true)
+        later(done, 400)
+      },
+    },
+  ]
+
+  const subSteps = (): WalkStep[] => [
+    {
+      say: `Here are ${n.a} ${name(n.a)}. Let's count them.`,
+      run: (done) => {
+        const t = appear(0, n.a)
+        later(() => countThese(range(0, n.a), () => (setLabels({ a: n.a }), done())), t)
+      },
+    },
+    {
+      say: `Take away ${n.b}. Minus means we take some away.`,
+      run: (done) => {
+        clearBadges()
+        setShowSign(true)
+        for (let k = 0; k < n.b; k++) later(() => takeAway(n.a - 1 - k), k * 350)
+        later(() => (setLabels({ b: n.b }), done()), n.b * 350 + 700)
+      },
+    },
+    {
+      say: answer === 0 ? 'None are left.' : 'Count the ones that are left.',
+      run: (done) => {
+        const end = () => (setLabels({ a: answer, b: n.b }), done())
+        if (answer === 0) later(end, 500)
+        else countThese(range(0, answer), end)
+      },
+      pause: 900,
+    },
+    {
+      say: `${n.a} − ${n.b} = ${answer}.`,
+      tone: 'good',
+      run: (done) => {
+        setSolved(true)
+        later(done, 400)
+      },
+    },
+  ]
 
   const onShowMe = () => {
-    if (mode === 'show' && showStep >= 1 && showStep <= 3 && timers.current.length > 0) return
-    if (mode !== 'show' || showStep > 3) {
-      reset()
-      setMode('show')
-      setShowStep(1)
-      setSay({ text: adding ? `Let's add ${n.a} and ${n.b}.` : `Let's take ${n.b} away from ${n.a}.` })
-      return
-    }
-    if (showStep === 1) {
-      appear(0, n.a)
-      setSay({ text: `${n.a} ${thingName(thingId, n.a)}.` })
-    } else if (showStep === 2) {
-      if (adding) {
-        appear(n.a, total)
-        setSay({ text: `${n.b} more ${thingName(thingId, n.b)}.` })
-      } else {
-        for (let k = 0; k < n.b; k++) vanish(n.a - 1 - k, k * 0.18)
-        setSay({ text: `Take away ${n.b}.` })
-      }
-    } else {
-      setSay({ text: 'Now count them.' })
-      countAll(() => {
-        setSay({ text: adding ? `${n.a} + ${n.b} = ${answer}.` : `${n.a} − ${n.b} = ${answer}.`, tone: 'good' })
-        finish('show')
-      })
-    }
-    setShowStep((s) => s + 1)
+    reset()
+    setMode('show')
+    walk.start(adding ? addSteps() : subSteps())
   }
 
+  // ---- Let me try (we do) -------------------------------------------------
   const onTry = () => {
     reset()
     setMode('try')
-    appear(0, adding ? total : n.a)
     if (adding) {
-      setPhase('count')
-      setSay({ text: `Tap each ${thingName(thingId, 1)} to count.` })
+      setShowSign(true)
+      appear(0, total)
+      setPhase('countA')
+      setSay({ text: `Tap each ${name(1)} in the first group to count.` })
     } else {
+      appear(0, n.a)
+      setLabels({ a: n.a })
       setPhase('remove')
-      setSay({ text: `Tap ${n.b} to take them away.` })
+      setSay({ text: `Tap ${n.b} ${name(n.b)} to take them away.` })
     }
   }
 
@@ -217,57 +346,93 @@ export const CountingTray = ({
     setNumbers(next)
   }
 
+  const counted = (from: number, to: number) => nums.slice(from, to).filter((x) => x > 0).length
+
+  const canTap = (i: number) => {
+    if (mode !== 'try') return false
+    if (phase === 'countA') return i < n.a && nums[i] === 0
+    if (phase === 'countB') return i >= n.a && nums[i] === 0
+    if (phase === 'remove') return !taken.includes(i)
+    if (phase === 'count') return !taken.includes(i) && nums[i] === 0
+    return false
+  }
+
   const onThing = (i: number) => {
-    if (mode !== 'try' || gone[i]) return
-    if (phase === 'remove') {
-      const removed = gone.filter(Boolean).length
-      vanish(i)
-      if (removed + 1 === n.b) {
+    if (!canTap(i)) return
+    if (phase === 'countA') {
+      const c = counted(0, n.a) + 1
+      badge(i, c)
+      if (c === n.a) {
+        setLabels({ a: n.a })
+        setPhase('countB')
+        setSay({ text: `${n.a}! Now count the other group.`, tone: 'good' })
+      }
+    } else if (phase === 'countB') {
+      const c = counted(n.a, total) + 1
+      badge(i, c)
+      if (c === n.b) {
+        setLabels({ a: n.a, b: n.b })
+        onEventRef.current?.({ type: 'step_done', step: 0, helped: false })
+        setSay({ text: `${n.a} and ${n.b}. Let's put them together.`, tone: 'good' })
+        later(() => {
+          join()
+          setPhase('answer')
+          setSay({ text: 'How many altogether?' })
+        }, 900)
+      }
+    } else if (phase === 'remove') {
+      takeAway(i)
+      const left = n.b - takenRef.current.length
+      if (left === 0) {
+        setLabels({ b: n.b })
         onEventRef.current?.({ type: 'step_done', step: 0, helped: false })
         if (answer === 0) {
           setPhase('answer')
           setSay({ text: 'How many are left?' })
         } else {
           setPhase('count')
-          setSay({ text: 'Good. Now tap each one left to count.', tone: 'good' })
+          setSay({ text: 'Good. Now tap each one that is left to count.', tone: 'good' })
         }
       } else {
-        setSay({ text: `${n.b - removed - 1} more to take away.` })
+        setSay({ text: `${left} more to take away.` })
       }
-    } else if (phase === 'count' && nums[i] === 0) {
-      const c = nums.filter((x) => x > 0).length + 1
+    } else if (phase === 'count') {
+      const c = nums.filter((x, k) => x > 0 && !taken.includes(k)).length + 1
       badge(i, c)
       if (c === answer) {
         setPhase('answer')
-        setSay({ text: 'How many are there?' })
+        setSay({ text: 'How many are left?' })
       }
     }
   }
 
+  const sum = adding ? `${n.a} + ${n.b}` : `${n.a} − ${n.b}`
   const onPick = (v: number) => {
     if (v === answer) {
-      onEventRef.current?.({ type: 'step_done', step: adding ? 0 : 1, helped: wrong.length >= 2 })
-      setSay({ text: adding ? `Well done! ${n.a} + ${n.b} = ${answer}.` : `Well done! ${n.a} − ${n.b} = ${answer}.`, tone: 'good' })
+      onEventRef.current?.({ type: 'step_done', step: 1, helped: wrong.length >= 2 })
+      setSay({ text: `Well done! ${sum} = ${answer}.`, tone: 'good' })
       finish('try')
       return
     }
-    onEventRef.current?.({ type: 'mistake', step: adding ? 0 : 1, tapped: v, mistake: v > answer ? 'too_many' : 'too_few' })
+    onEventRef.current?.({ type: 'mistake', step: 1, tapped: v, mistake: v > answer ? 'too_many' : 'too_few' })
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) {
-      setSay({ text: `There are ${answer}. ${adding ? `${n.a} + ${n.b}` : `${n.a} − ${n.b}`} = ${answer}.` })
-      onEventRef.current?.({ type: 'step_done', step: adding ? 0 : 1, helped: true })
+      setSay({ text: `There are ${answer}. ${sum} = ${answer}.` })
+      onEventRef.current?.({ type: 'step_done', step: 1, helped: true })
       finish('try')
     } else {
-      setSay({ text: 'Not quite. Count again.', tone: 'bad' })
-      setNums(Array(total).fill(0))
-      setPhase('count')
+      setSay({ text: 'Not quite. Count them again.', tone: 'bad' })
+      clearBadges()
+      later(() => countThese(adding ? range(0, total) : range(0, total).filter((k) => !taken.includes(k)), () => {}), 200)
     }
   }
 
+  // ---- Render -------------------------------------------------------------
   const title = m.title(n)
-  const showLabel = mode === 'show' && showStep >= 1 && showStep <= 3 ? 'Next' : 'Show me'
-  const live = gone.filter((g) => !g).length
+  const sayNow: ToolSay = mode === 'show' && walk.current ? { text: walk.current.say, tone: walk.current.tone } : say
+  const showZones = view === 'split' && mode !== 'idle'
+  const live = total - taken.length
 
   return (
     <div className="space-y-3">
@@ -277,56 +442,110 @@ export const CountingTray = ({
         {title.after}
       </div>
       <p
-        className={`min-h-6 font-brand-body font-bold ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+        className={`min-h-7 font-brand-body text-lg font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
         aria-live="polite"
       >
-        {say.text}
+        {sayNow.text}
       </p>
       <div
         ref={stageRef}
         className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100"
-        style={{ height: L?.h ?? 200 }}
+        style={{ height }}
       >
-        {Array.from({ length: total }, (_, i) => (
-          <div
-            key={`${numKey}-${i}`}
-            ref={(el) => {
-              itemRefs.current[i] = el
-            }}
-            className="absolute left-0 top-0"
-            style={{ width: size, height: size, opacity: 0 }}
-          >
-            <button
-              type="button"
-              disabled={mode !== 'try' || gone[i] || !(phase === 'remove' || (phase === 'count' && nums[i] === 0))}
-              onClick={() => onThing(i)}
-              aria-label={`${thingName(thingId, 1)} ${i + 1}`}
-              className={`block h-full w-full rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
-                adding && i >= n.a ? 'bg-brand-sun-soft' : ''
-              }`}
-            >
-              <ThingArt id={thingId} decorative className="block h-full w-full" />
-            </button>
-            <span className="pointer-events-none absolute inset-x-0 -top-5 flex justify-center">
-              <span
-                ref={(el) => {
-                  badgeRefs.current[i] = el
-                }}
-                className="rounded-full bg-brand-sun px-1.5 py-0.5 text-xs font-extrabold text-brand-ink"
-                style={{ opacity: nums[i] > 0 && !gone[i] ? 1 : 0 }}
+        {showZones && (
+          <>
+            <div
+              aria-hidden
+              className="absolute rounded-2xl bg-brand-purple-soft/70"
+              style={{ left: zoneA.x, top: 8, width: zoneA.w, height: height - 16 }}
+            />
+            {(adding ? showSign : true) && (
+              <div
+                aria-hidden
+                className={`absolute rounded-2xl ${adding ? 'bg-brand-sun-soft' : 'border-2 border-dashed border-slate-300 bg-white/60'}`}
+                style={{ left: zoneB.x, top: 8, width: zoneB.w, height: height - 16 }}
+              />
+            )}
+            {showSign && (
+              <div
+                aria-hidden
+                className="absolute flex items-center justify-center font-brand text-5xl font-extrabold text-brand-purple"
+                style={{ left: zoneW, top: 0, width: SIGN_W, height }}
               >
-                {nums[i] || ''}
+                {adding ? '+' : '−'}
+              </div>
+            )}
+            {labels.a !== undefined && (
+              <span
+                className="absolute rounded-full bg-brand-purple px-3 py-0.5 font-brand text-lg font-extrabold text-white"
+                style={{ left: zoneA.x + zoneA.w / 2, bottom: 12, transform: 'translateX(-50%)' }}
+              >
+                {labels.a}
               </span>
-            </span>
-          </div>
-        ))}
+            )}
+            {labels.b !== undefined && (
+              <span
+                className={`absolute rounded-full px-3 py-0.5 font-brand text-lg font-extrabold ${adding ? 'bg-brand-sun text-brand-ink' : 'bg-slate-500 text-white'}`}
+                style={{ left: zoneB.x + zoneB.w / 2, bottom: 12, transform: 'translateX(-50%)' }}
+              >
+                {adding ? labels.b : `${labels.b} taken away`}
+              </span>
+            )}
+            {!adding && labels.b === undefined && (
+              <span
+                className="absolute font-brand-body text-sm font-bold text-slate-400"
+                style={{ left: zoneB.x + zoneB.w / 2, bottom: 14, transform: 'translateX(-50%)' }}
+              >
+                Taken away
+              </span>
+            )}
+          </>
+        )}
+        {Array.from({ length: total }, (_, i) => {
+          const second = adding && i >= n.a
+          const isTaken = taken.includes(i)
+          return (
+            <div
+              key={`${numKey}-${i}`}
+              ref={(el) => {
+                itemRefs.current[i] = el
+              }}
+              className="absolute left-0 top-0"
+              style={{ width: size, height: size, opacity: 0 }}
+            >
+              <button
+                type="button"
+                disabled={!canTap(i)}
+                onClick={() => onThing(i)}
+                aria-label={`${name(1)} ${i + 1}`}
+                className={`block h-full w-full rounded-xl p-0.5 ring-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
+                  isTaken ? 'opacity-45 grayscale ring-transparent' : second ? 'bg-brand-sun-soft ring-brand-sun' : adding ? 'bg-white ring-brand-purple/50' : 'ring-transparent'
+                }`}
+              >
+                <ThingArt id={thingId} decorative className="block h-full w-full" />
+              </button>
+              <span className="pointer-events-none absolute inset-x-0 -top-5 flex justify-center">
+                <span
+                  ref={(el) => {
+                    badgeRefs.current[i] = el
+                  }}
+                  className={`rounded-full px-1.5 py-0.5 text-xs font-extrabold ${second && view === 'split' ? 'bg-brand-sun text-brand-ink' : 'bg-brand-purple text-white'}`}
+                  style={{ opacity: nums[i] > 0 && !isTaken ? 1 : 0 }}
+                >
+                  {nums[i] || ''}
+                </span>
+              </span>
+            </div>
+          )
+        })}
       </div>
       {phase === 'answer' && <AnswerChoices answer={answer} wrong={wrong} onPick={onPick} />}
       <p className="sr-only" aria-live="polite">{`${live} on the tray`}</p>
+      {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
       <div className="flex flex-wrap gap-2">
-        {modes.includes('show') && (
+        {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
-            {showLabel}
+            Show me
           </button>
         )}
         {modes.includes('try') && (
