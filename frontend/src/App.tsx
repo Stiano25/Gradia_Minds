@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useEffect, Suspense, lazy, type ReactNode } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Shell } from '@/components/layout/Shell'
+import { AdminShell } from '@/components/admin/ui'
 
 // Keep entry/auth screens eager for fast first paint
 import { Login } from '@/pages/landing/Login'
@@ -77,7 +78,7 @@ const ParentDashboard = lazy(() =>
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
-    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600" />
+    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-purple" />
   </div>
 )
 
@@ -108,10 +109,11 @@ const ProtectedRoute = ({
     return <Navigate to={fallback} replace />
   }
 
+  const Frame = user?.role === 'admin' ? AdminShell : Shell
   return (
-    <Shell>
+    <Frame>
       <Suspense fallback={<PageFallback />}>{children}</Suspense>
-    </Shell>
+    </Frame>
   )
 }
 

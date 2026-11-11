@@ -1,24 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { MetricCard } from '@/components/admin/MetricCard'
-import {
-  Users,
-  BookOpen,
-  Activity,
-  Target,
-  GraduationCap,
-  Library,
-  ArrowRight,
-  BarChart3,
-  ClipboardList,
-} from 'lucide-react'
-import { adminWorkflowSteps } from '@/config/adminNav'
-import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { ArrowRight, ChartLineUp } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
-import { StatCardSkeleton } from '@/components/ui/Skeleton'
-
-const stepIcons = [GraduationCap, Library, BookOpen]
+import { useAuthStore } from '@/store/useAuthStore'
+import { adminWorkflowSteps } from '@/config/adminNav'
+import { LinkButton, Notice, PageHeader, Panel, SectionTitle, Skel } from '@/components/admin/ui'
 
 type AnalyticsPayload = {
   users: { total: number; learners: number; admins: number }
@@ -34,246 +20,151 @@ type AnalyticsPayload = {
   quizzes: { total: number }
 }
 
+const greeting = () => {
+  const h = new Date().getHours()
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+}
+
+const Stat = ({ label, value, note }: { label: string; value: string | number; note: string }) => (
+  <div className="px-6 py-5">
+    <p className="text-[13px] text-adm-muted">{label}</p>
+    <p className="tnum mt-1 font-display text-[36px] font-semibold leading-none">{value}</p>
+    <p className="tnum mt-2 text-[13px] text-adm-muted">{note}</p>
+  </div>
+)
+
 export const AdminDashboard = () => {
-  const [analytics, setAnalytics] = useState<AnalyticsPayload | null>(null)
+  const user = useAuthStore((s) => s.user)
+  const [data, setData] = useState<AnalyticsPayload | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    const load = async () => {
+    let alive = true
+    ;(async () => {
       try {
-        setLoading(true)
-        setError(null)
-        const data = (await api.admin.getAnalytics()) as AnalyticsPayload
-        setAnalytics(data)
-      } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : 'Failed to load snapshot')
+        const res = (await api.admin.getAnalytics()) as AnalyticsPayload
+        if (alive) setData(res)
+      } catch (err) {
+        if (alive) setError(err instanceof Error ? err.message : 'Could not load the overview.')
       } finally {
-        setLoading(false)
+        if (alive) setLoading(false)
       }
+    })()
+    return () => {
+      alive = false
     }
-    load()
   }, [])
 
   const approvalRate =
-    analytics && analytics.lessons.total > 0
-      ? Math.round((analytics.lessons.approved / analytics.lessons.total) * 100)
-      : 0
+    data && data.lessons.total > 0 ? Math.round((data.lessons.approved / data.lessons.total) * 100) : 0
+  const first = (user?.name || '').trim().split(/\s+/)[0]
 
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6 max-w-6xl mx-auto">
-          <StaggeredEntry>
-            <div className="space-y-6">
-              <AdminPageHeader
-                title="Admin home"
-                subtitle="Follow the curriculum flow below — each step is in the top navigation"
-                icon={Target}
-                iconClassName="from-indigo-500 to-violet-600"
-                showWorkflow={false}
-                actions={
-                  <Link
-                    to="/admin/analytics"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border-2 border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-white"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
-                  >
-                    <BarChart3 className="w-4 h-4" />
-                    Analytics
-                  </Link>
-                }
-              />
+    <div className="adm-rise">
+      <PageHeader
+        title={`${greeting()}${first ? `, ${first}` : ''}`}
+        description="Here is where content and learners stand today."
+        actions={
+          <LinkButton to="/admin/analytics" variant="secondary" icon={ChartLineUp}>
+            Full analytics
+          </LinkButton>
+        }
+      />
 
-              <section>
-                <h2
-                  className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wide"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                >
-                  How to build content
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  {adminWorkflowSteps.map((s, i) => {
-                    const Icon = stepIcons[i] || BookOpen
-                    return (
-                      <Link
-                        key={s.path}
-                        to={s.path}
-                        className="group bg-white/90 backdrop-blur-md rounded-[20px] border-2 border-slate-200 hover:border-indigo-300 transition-all p-5 flex flex-col gap-3"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-indigo-100 text-indigo-800 text-sm font-bold"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
-                          >
-                            {s.step}
-                          </span>
-                          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shrink-0">
-                            <Icon className="w-5 h-5 text-white" />
-                          </div>
-                          <div>
-                            <p
-                              className="text-base font-bold text-[#0F172A]"
-                              style={{ fontFamily: 'Manrope, sans-serif' }}
-                            >
-                              {s.title}
-                            </p>
-                            <p
-                              className="text-xs text-text-secondary mt-0.5"
-                              style={{ fontFamily: 'Manrope, sans-serif' }}
-                            >
-                              {s.detail}
-                            </p>
-                          </div>
-                        </div>
-                      </Link>
-                    )
-                  })}
-                </div>
-              </section>
-
-              <section>
-                <h2
-                  className="text-sm font-semibold text-text-secondary mb-3 uppercase tracking-wide"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                >
-                  Also available
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <Link
-                    to="/admin/users"
-                    className="bg-white/80 rounded-[20px] border-2 border-slate-200 hover:border-orange-200 p-4 flex items-center gap-3"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p
-                        className="text-sm font-semibold text-[#0F172A]"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Users
-                      </p>
-                      <p
-                        className="text-xs text-text-secondary"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Learners and admins
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    to="/admin/reports"
-                    className="bg-white/80 rounded-[20px] border-2 border-slate-200 hover:border-violet-200 p-4 flex items-center gap-3"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center">
-                      <ClipboardList className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p
-                        className="text-sm font-semibold text-[#0F172A]"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Reports
-                      </p>
-                      <p
-                        className="text-xs text-text-secondary"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Strengths and weaknesses
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
-                    to="/admin/analytics"
-                    className="bg-white/80 rounded-[20px] border-2 border-slate-200 hover:border-blue-200 p-4 flex items-center gap-3"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
-                      <Activity className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p
-                        className="text-sm font-semibold text-[#0F172A]"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Analytics
-                      </p>
-                      <p
-                        className="text-xs text-text-secondary"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Full charts and breakdowns
-                      </p>
-                    </div>
-                  </Link>
-                </div>
-              </section>
-
-              <section>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <h2
-                    className="text-sm font-semibold text-text-secondary uppercase tracking-wide"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
-                  >
-                    Snapshot
-                  </h2>
-                  <Link
-                    to="/admin/analytics"
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
-                  >
-                    View details →
-                  </Link>
-                </div>
-
-                {loading && (
-                  <StatCardSkeleton count={4} />
-                )}
-
-                {error && !analytics && (
-                  <div className="bg-red-50 rounded-[20px] border-2 border-red-200 p-4 text-sm text-red-700">
-                    {error}
-                  </div>
-                )}
-
-                {analytics && (
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <MetricCard
-                      title="Learners"
-                      value={analytics.users.learners}
-                      subtitle={`${analytics.users.total} total users · ${analytics.users.admins} admins`}
-                      icon={Users}
-                      iconColor="bg-orange-100 text-orange-600"
-                    />
-                    <MetricCard
-                      title="Approved lessons"
-                      value={analytics.lessons.approved}
-                      subtitle={`of ${analytics.lessons.total} total`}
-                      icon={BookOpen}
-                      iconColor="bg-pink-100 text-pink-600"
-                    />
-                    <MetricCard
-                      title="Pending review"
-                      value={analytics.lessons.pending}
-                      subtitle={`${analytics.lessons.aiGenerated} AI-generated`}
-                      icon={Activity}
-                      iconColor="bg-blue-100 text-blue-600"
-                    />
-                    <MetricCard
-                      title="Approval rate"
-                      value={`${approvalRate}%`}
-                      subtitle={`${analytics.quizzes.total} quizzes · ${analytics.notes.total} notes`}
-                      icon={Target}
-                      iconColor="bg-teal-100 text-teal-600"
-                    />
-                  </div>
-                )}
-              </section>
-            </div>
-          </StaggeredEntry>
+      {error && !data && (
+        <div className="mb-6">
+          <Notice tone="danger">{error}</Notice>
         </div>
+      )}
+
+      <Panel padded={false} className="overflow-hidden">
+        <div className="grid grid-cols-2 gap-px bg-adm-line lg:grid-cols-4 [&>*]:bg-white">
+          {loading || !data ? (
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="px-6 py-5">
+                <Skel className="h-3 w-20" />
+                <Skel className="mt-3 h-9 w-16" />
+                <Skel className="mt-3 h-3 w-28" />
+              </div>
+            ))
+          ) : (
+            <>
+              <Stat
+                label="Learners"
+                value={data.users.learners}
+                note={`${data.users.total} users in total`}
+              />
+              <Stat
+                label="Approved lessons"
+                value={data.lessons.approved}
+                note={`of ${data.lessons.total} lessons`}
+              />
+              <Stat
+                label="Waiting for review"
+                value={data.lessons.pending}
+                note={`${data.lessons.aiGenerated} made by AI`}
+              />
+              <Stat
+                label="Approval rate"
+                value={`${approvalRate}%`}
+                note={`${data.quizzes.total} quizzes, ${data.notes.total} notes`}
+              />
+            </>
+          )}
+        </div>
+      </Panel>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-5">
+        <Panel className="lg:col-span-3">
+          <SectionTitle>Building content</SectionTitle>
+          <ol className="divide-y divide-adm-line">
+            {adminWorkflowSteps.map((s) => (
+              <li key={s.path}>
+                <Link
+                  to={s.path}
+                  className="press group -mx-3 flex items-center gap-4 rounded-lg px-3 py-4 hover:bg-adm-surface"
+                >
+                  <span className="tnum flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-purple-10 font-display text-[14px] font-semibold text-brand-purple">
+                    {s.step}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-medium">{s.title}</span>
+                    <span className="block text-[13px] text-adm-muted">{s.detail}</span>
+                  </span>
+                  <ArrowRight
+                    size={18}
+                    className="shrink-0 text-adm-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand-purple"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+
+        <Panel className="lg:col-span-2">
+          <SectionTitle>Needs your attention</SectionTitle>
+          {loading || !data ? (
+            <Skel className="h-16 w-full" />
+          ) : data.lessons.pending > 0 ? (
+            <div>
+              <p className="tnum font-display text-[40px] font-semibold leading-none text-brand-purple">
+                {data.lessons.pending}
+              </p>
+              <p className="mt-2 text-[14px] text-adm-muted">
+                {data.lessons.pending === 1 ? 'lesson is' : 'lessons are'} waiting for you to read and approve before
+                learners can see {data.lessons.pending === 1 ? 'it' : 'them'}.
+              </p>
+              <LinkButton to="/admin/lessons" className="mt-5" icon={ArrowRight}>
+                Review lessons
+              </LinkButton>
+            </div>
+          ) : (
+            <p className="text-[14px] text-adm-muted">
+              Nothing is waiting for review. New lessons will appear here when they are ready.
+            </p>
+          )}
+        </Panel>
       </div>
     </div>
   )
