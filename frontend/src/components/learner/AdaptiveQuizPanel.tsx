@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Volume2, VolumeX } from 'lucide-react'
+import { SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { quizFlashCopy } from '@/lib/quizFlashCopy'
 import { isQuizSoundOn, playAnswerSound, setQuizSoundOn } from '@/lib/quizSound'
@@ -424,7 +424,7 @@ export const AdaptiveQuizPanel = ({
               <button
                 type="button"
                 onClick={onRetake}
-                className="min-h-12 rounded-full bg-brand-purple px-5 font-brand text-base font-bold text-white shadow-ev-sm hover:bg-brand-purple-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                className="min-h-12 rounded-full bg-brand-purple px-5 font-outfit text-base font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
               >
                 Try this lesson again
               </button>
@@ -484,7 +484,7 @@ export const AdaptiveQuizPanel = ({
               aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
               className="grid place-items-center min-h-12 min-w-12 rounded-full text-ev-muted hover:bg-ev-line/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ev-blue/40"
             >
-              {soundOn ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+              {soundOn ? <SpeakerHigh className="w-5 h-5" /> : <SpeakerSlash className="w-5 h-5" />}
             </button>
           </div>
         </div>

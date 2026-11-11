@@ -40,7 +40,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   },
   {
     id: 'l-lessons',
-    title: 'CBC Lessons',
+    title: 'Lessons',
     subtitle: 'Interactive competency-based lessons and activities',
     path: '/learner/lessons',
     category: 'Curriculum',
@@ -87,7 +87,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   },
   {
     id: 'a-subjects',
-    title: 'Subjects & CBC Designs',
+    title: 'Subjects & curriculum designs',
     subtitle: 'Manage subjects, upload curriculum PDFs, and extract strands',
     path: '/admin/subjects',
     category: 'Curriculum',
@@ -106,7 +106,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   {
     id: 'a-strands',
     title: 'Strands & Sub-strands',
-    subtitle: 'CBC competency framework structure by grade',
+    subtitle: 'Curriculum structure by grade',
     path: '/admin/strands',
     category: 'Curriculum',
     icon: Layers,

@@ -15,11 +15,11 @@ export interface GamificationState {
 }
 
 const LEVEL_THRESHOLDS = [
-  { level: 1, title: 'CBC Explorer', minXp: 0, maxXp: 200 },
+  { level: 1, title: 'Explorer', minXp: 0, maxXp: 200 },
   { level: 2, title: 'Curious Learner', minXp: 200, maxXp: 500 },
   { level: 3, title: 'Junior Scholar', minXp: 500, maxXp: 1000 },
   { level: 4, title: 'Knowledge Champion', minXp: 1000, maxXp: 2000 },
-  { level: 5, title: 'CBC Grandmaster', minXp: 2000, maxXp: 5000 },
+  { level: 5, title: 'Grandmaster', minXp: 2000, maxXp: 5000 },
 ]
 
 const getLevelInfo = (xp: number) => {
@@ -39,7 +39,7 @@ const getLevelInfo = (xp: number) => {
   }
   return {
     level: 1,
-    levelTitle: 'CBC Explorer',
+    levelTitle: 'Explorer',
     nextLevelXp: 200,
     progressToNextLevel: Math.min(100, Math.round((xp / 200) * 100)),
   }

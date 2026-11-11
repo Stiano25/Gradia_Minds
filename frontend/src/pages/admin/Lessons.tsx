@@ -3,19 +3,23 @@ import { useLessonStore } from '@/store/useLessonStore'
 import { useSubjectStore } from '@/store/useSubjectStore'
 import { useStrandStore } from '@/store/useStrandStore'
 import { useSubStrandStore } from '@/store/useSubStrandStore'
-import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { Edit, Trash2, BookOpen, Sparkles, Check, X, Loader2, GraduationCap, Library } from 'lucide-react'
-import { DeleteModal } from '@/components/modals/DeleteModal'
+import { PencilSimple, Trash, Sparkle, Check, X, Books, GraduationCap, Eye, ListChecks } from '@phosphor-icons/react'
 import { Lesson, Strand, Subject, SubStrand, Grade } from '@/types'
-import { Modal } from '@/components/modals/Modal'
 import { LessonFormModal } from '@/components/modals/LessonFormModal'
 import { LessonReviewModal } from '@/components/admin/LessonReviewModal'
 import { api } from '@/lib/api'
 import { AiProgressOverlay } from '@/components/ui/AiProgressOverlay'
-import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { toast } from '@/store/useToastStore'
-import { TableRowSkeleton } from '@/components/ui/Skeleton'
+import {
+  Button, LinkButton, PageHeader, Panel, SectionTitle, SelectInput, DataTable, RowMenu, EmptyState,
+  ConfirmDialog, Dialog, Field, StatusPill, type Column,
+} from '@/components/admin/ui'
+
+const gradeLabel = (g: Grade) => (g === 'K' ? 'Kindergarten' : `Grade ${g}`)
+const statusTone = { approved: 'success', rejected: 'danger', draft: 'muted', pending: 'warning' } as const
+const statusText = { approved: 'Approved', rejected: 'Rejected', draft: 'Draft', pending: 'Needs review' } as const
+const canApprove = (l: Lesson) =>
+  l.status === 'pending' && ((l.quiz?.questions || []).length > 0 || l.quiz?.source === 'templates')
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -236,511 +240,313 @@ export const AdminLessons = () => {
     setEditModal({ isOpen: false, lesson: null })
   }
 
-  return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px] pt-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-          <StaggeredEntry>
-            <div className="space-y-4">
-              <AdminPageHeader
-                title="Lessons"
-                subtitle="Step 3 — pick Grade → Subject → Strand → Sub-strand, then generate and approve"
-                icon={BookOpen}
-                iconClassName="from-cyan-500 to-blue-600"
-                actions={
-                  <>
-                    <Link
-                      to="/admin/subjects"
-                      className="px-3 py-1.5 rounded-full bg-white border-2 border-purple-200 text-purple-800 font-semibold text-xs sm:text-sm hover:bg-purple-50 inline-flex items-center gap-1.5"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
-                    >
-                      <GraduationCap className="w-4 h-4" />
-                      Subjects
-                    </Link>
-                    <Link
-                      to="/admin/knowledge"
-                      className="px-3 py-1.5 rounded-full bg-white border-2 border-teal-200 text-teal-800 font-semibold text-xs sm:text-sm hover:bg-teal-50 inline-flex items-center gap-1.5"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
-                    >
-                      <Library className="w-4 h-4" />
-                      Exam bank
-                    </Link>
-                  </>
-                }
-              />
-
-              {(selectedSubject || selectedStrand || selectedSubStrand) && (
-                <div
-                  className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 px-1"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                >
-                  <span className="font-semibold text-slate-500">Path:</span>
-                  {selectedGrade && (
-                    <span className="px-2 py-0.5 rounded-full bg-slate-100">Grade {selectedGrade}</span>
-                  )}
-                  {selectedSubject && (
-                    <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800">
-                      {selectedSubject.name}
-                    </span>
-                  )}
-                  {selectedStrand && (
-                    <span className="px-2 py-0.5 rounded-full bg-violet-50 text-violet-800">
-                      {selectedStrand.name}
-                    </span>
-                  )}
-                  {selectedSubStrand && (
-                    <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-900 font-semibold">
-                      {selectedSubStrand.name}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {/* Grade Selection */}
-              <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4">
-                <label className="block text-sm font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                  1. Select Grade *
-                </label>
-                <select
-                  value={selectedGrade}
-                  onChange={(e) => {
-                    setSelectedGrade(e.target.value as Grade)
-                    setSelectedSubject(null)
-                    setSelectedStrand(null)
-                    setSelectedSubStrand(null)
-                  }}
-                  className="w-full px-4 py-2.5 rounded-[16px] bg-white border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                >
-                  <option value="">Select a grade</option>
-                  {grades.map((g) => (
-                    <option key={g} value={g}>
-                      {g === 'K' ? 'Kindergarten' : `Grade ${g}`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Subject Selection */}
-              {selectedGrade && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4">
-                  <label className="block text-sm font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    2. Select Subject *
-                  </label>
-                  {filteredSubjects.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-                      {filteredSubjects.map((subject) => (
-                        <button
-                          key={subject.id}
-                          onClick={() => {
-                            setSelectedSubject(subject)
-                            setSelectedStrand(null)
-                            setSelectedSubStrand(null)
-                          }}
-                          className={`p-3 rounded-[16px] border-2 transition-all text-left ${
-                            selectedSubject?.id === subject.id
-                              ? 'bg-indigo-50 border-indigo-300'
-                              : 'bg-white/70 border-slate-200 hover:border-indigo-200'
-                          }`}
-                        >
-                          <p className="text-sm font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                            {subject.name}
-                          </p>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                      No subjects found for Grade {selectedGrade}. Please create a subject first.
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {/* Strand Selection */}
-              {selectedSubject && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-4">
-                  <h2 className="text-sm font-semibold text-[#0F172A] uppercase tracking-wide mb-3" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    3. Select Strand (Topic)
-                  </h2>
-                  {subjectStrands.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {subjectStrands.map((strand) => (
-                        <button
-                          key={strand.id}
-                          onClick={() => {
-                            setSelectedStrand(strand)
-                            setSelectedSubStrand(null)
-                          }}
-                          className={`p-4 rounded-[16px] border-2 transition-all text-left ${
-                            selectedStrand?.id === strand.id
-                              ? 'bg-indigo-50 border-indigo-300'
-                              : 'bg-white/70 border-slate-200 hover:border-indigo-200'
-                          }`}
-                        >
-                          <h3 className="text-sm font-semibold text-[#0F172A] mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                            {strand.name}
-                          </h3>
-                          {strand.description && (
-                            <p className="text-xs text-text-secondary line-clamp-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                              {strand.description}
-                            </p>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8">
-                      <p className="text-sm text-text-secondary mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                        No strands found. Strands are automatically extracted when you upload a PDF to the subject.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Sub-strand Selection */}
-              {selectedStrand && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-semibold text-[#0F172A] uppercase tracking-wide" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                      4. Units (sub-strands in curriculum order)
-                    </h2>
-                    {selectedSubStrand && (
-                      <button
-                        onClick={() => setGenerateModal({ isOpen: true })}
-                        className="px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 transition-all text-xs font-semibold flex items-center gap-1.5"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        <Sparkles className="w-3 h-3" />
-                        Generate Lessons
-                      </button>
-                    )}
-                  </div>
-                  {strandSubStrands.length > 0 ? (
-                    <div className="space-y-3">
-                      {strandSubStrands.map((subStrand) => (
-                        <button
-                          key={subStrand.id}
-                          onClick={() => {
-                            setSelectedSubStrand(subStrand)
-                          }}
-                          className={`w-full p-4 rounded-[16px] border-2 transition-all text-left ${
-                            selectedSubStrand?.id === subStrand.id
-                              ? 'bg-indigo-50 border-indigo-300'
-                              : 'bg-white/70 border-slate-200 hover:border-indigo-200'
-                          }`}
-                        >
-                          <div className="flex items-start justify-between mb-2">
-                            <h3 className="text-sm font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                              {subStrand.sequenceNumber != null ? `Unit ${subStrand.sequenceNumber} · ` : ''}
-                              {subStrand.name}
-                            </h3>
-                            <Sparkles className="w-4 h-4 text-indigo-600" />
-                          </div>
-                          {subStrand.lessonsAllocated != null && (
-                            <p className="text-xs text-slate-500 mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                              Curriculum allocation: {subStrand.lessonsAllocated} lessons
-                            </p>
-                          )}
-                          {subStrand.description && (
-                            <p className="text-xs text-text-secondary mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                              {subStrand.description}
-                            </p>
-                          )}
-                          {subStrand.learningOutcomes.length > 0 && (
-                            <div className="mb-2">
-                              <p className="text-xs font-semibold text-text-secondary mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                Learning Outcomes:
-                              </p>
-                              <ul className="text-xs text-text-secondary space-y-0.5">
-                                {subStrand.learningOutcomes.slice(0, 2).map((outcome, i) => (
-                                  <li key={i}>• {outcome}</li>
-                                ))}
-                                {subStrand.learningOutcomes.length > 2 && (
-                                  <li className="text-indigo-600">+{subStrand.learningOutcomes.length - 2} more</li>
-                                )}
-                              </ul>
-                            </div>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8">
-                      <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                        No sub-strands found. Sub-strands are automatically extracted when you upload a PDF to the subject.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Lesson Display */}
-              {selectedSubStrand && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-semibold text-[#0F172A] uppercase tracking-wide" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                      Lessons for {selectedSubStrand.name}
-                    </h2>
-                    <button
-                      onClick={() => setGenerateModal({ isOpen: true })}
-                      className="px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 transition-all text-xs font-semibold flex items-center gap-1.5"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
-                    >
-                      <Sparkles className="w-3 h-3" />
-                      Generate More
-                    </button>
-                  </div>
-                  {lessonsLoading ? (
-                    <div className="py-4">
-                      <TableRowSkeleton rows={3} />
-                    </div>
-                  ) : subStrandLessons.length > 0 ? (
-                    <div className="space-y-3">
-                      {subStrandLessons.map((lesson) => (
-                        <div
-                          key={lesson.id}
-                          className="p-4 bg-white/70 rounded-[16px] border-2 border-slate-200 hover:border-indigo-200 transition-all"
-                        >
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                <h3 className="text-sm font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                  {lesson.title}
-                                </h3>
-                                {lesson.isAIGenerated && (
-                                  <span className="px-2 py-0.5 text-[10px] font-semibold bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 rounded-full" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                    AI
-                                  </span>
-                                )}
-                                <span
-                                  className={`px-2 py-0.5 text-[10px] font-semibold rounded-full ${
-                                    lesson.status === 'approved'
-                                      ? 'bg-emerald-100 text-emerald-700'
-                                      : lesson.status === 'rejected'
-                                      ? 'bg-red-100 text-red-700'
-                                      : lesson.status === 'draft'
-                                      ? 'bg-slate-100 text-slate-700'
-                                      : 'bg-yellow-100 text-yellow-700'
-                                  }`}
-                                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                                >
-                                  {lesson.status.toUpperCase()}
-                                </span>
-                              </div>
-                              <p className="text-xs text-text-secondary line-clamp-2 mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                {lesson.description}
-                              </p>
-                              {((lesson.status === 'pending' || lesson.status === 'draft') &&
-                                !(lesson.quiz?.questions || []).length &&
-                                lesson.quiz?.source !== 'templates') && (
-                                <p className="text-xs text-amber-700 mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                  Quiz is empty until question-bank items are approved. You can still review the lesson content.
-                                </p>
-                              )}
-                              {lesson.duration && (
-                                <p className="text-xs text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                  Duration: {lesson.duration} minutes
-                                </p>
-                              )}
-                            </div>
-                            <div className="flex gap-1.5 ml-2 flex-shrink-0">
-                              {(lesson.status === 'pending' || lesson.status === 'draft') && (
-                                <>
-                                  <button
-                                    onClick={() => {
-                                      setReviewModal({ isOpen: true, lesson })
-                                    }}
-                                    className="px-2 py-1 rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700 text-[10px] font-semibold transition-all"
-                                    title="Review Questions"
-                                  >
-                                    Review
-                                  </button>
-                                  {lesson.status === 'pending' &&
-                                    ((lesson.quiz?.questions || []).length > 0 ||
-                                      lesson.quiz?.source === 'templates') && (
-                                    <button
-                                      onClick={() => handleApprove(lesson)}
-                                      className="w-7 h-7 rounded-full bg-emerald-100 hover:bg-emerald-200 flex items-center justify-center transition-all"
-                                      title="Approve"
-                                    >
-                                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                    </button>
-                                  )}
-                                  <button
-                                    onClick={() => handleReject(lesson)}
-                                    className="w-7 h-7 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
-                                    title="Reject"
-                                  >
-                                    <X className="w-3.5 h-3.5 text-red-600" />
-                                  </button>
-                                </>
-                              )}
-                              <button
-                                onClick={() => handleEditClick(lesson)}
-                                className="w-7 h-7 rounded-full bg-indigo-100 hover:bg-indigo-200 flex items-center justify-center transition-all"
-                                title="Edit"
-                              >
-                                <Edit className="w-3.5 h-3.5 text-indigo-600" />
-                              </button>
-                              <button
-                                onClick={() => handleDeleteClick(lesson)}
-                                className="w-7 h-7 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
-                                title="Delete"
-                              >
-                                <Trash2 className="w-3.5 h-3.5 text-red-600" />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8">
-                      <p className="text-sm text-text-secondary mb-3" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                        No lessons generated yet. Click "Generate Lessons" to create short AI lessons (recommended: 2).
-                      </p>
-                      <button
-                        onClick={() => setGenerateModal({ isOpen: true })}
-                        className="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 transition-all text-sm font-semibold flex items-center gap-2 mx-auto"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        <Sparkles className="w-4 h-4" />
-                        Generate Lessons
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {!selectedSubject && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[24px] border-2 border-slate-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    Select a Subject
-                  </p>
-                  <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    Search and select a subject to generate strands and lessons
-                  </p>
-                </div>
-              )}
-            </div>
-          </StaggeredEntry>
+  const columns: Column<Lesson>[] = [
+    {
+      key: 'title',
+      header: 'Lesson',
+      sortValue: (l) => l.title,
+      render: (l) => (
+        <div className="min-w-0 max-w-[46ch]">
+          <p className="flex items-center gap-2 font-medium">
+            <span className="truncate">{l.title}</span>
+            {l.isAIGenerated && <StatusPill tone="info">AI</StatusPill>}
+          </p>
+          {l.description && <p className="truncate text-[13px] text-adm-muted">{l.description}</p>}
+          {(l.status === 'pending' || l.status === 'draft') &&
+            !(l.quiz?.questions || []).length &&
+            l.quiz?.source !== 'templates' && (
+              <p className="mt-0.5 text-[12px] text-[#8A5A00]">Quiz is empty until question bank items are approved.</p>
+            )}
         </div>
-      </div>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      sortValue: (l) => l.status,
+      render: (l) => <StatusPill tone={statusTone[l.status as keyof typeof statusTone] ?? 'muted'}>{statusText[l.status as keyof typeof statusText] ?? l.status}</StatusPill>,
+    },
+    {
+      key: 'duration',
+      header: 'Minutes',
+      align: 'right',
+      hideOnSmall: true,
+      sortValue: (l) => l.duration ?? 0,
+      render: (l) => (l.duration ? l.duration : <span className="text-adm-muted">None</span>),
+    },
+    {
+      key: 'next',
+      header: '',
+      align: 'right',
+      render: (l) =>
+        l.status === 'pending' || l.status === 'draft' ? (
+          <div className="flex justify-end gap-2">
+            <Button size="sm" variant="secondary" icon={Eye} onClick={() => setReviewModal({ isOpen: true, lesson: l })}>
+              Review
+            </Button>
+            {canApprove(l) && (
+              <Button size="sm" icon={Check} onClick={() => handleApprove(l)}>
+                Approve
+              </Button>
+            )}
+          </div>
+        ) : null,
+    },
+  ]
 
-      {/* Delete Modal */}
-      <DeleteModal
-        isOpen={deleteModal.isOpen}
-        onClose={() => setDeleteModal({ isOpen: false, lesson: null })}
-        onConfirm={handleDeleteConfirm}
-        title="Delete Lesson"
-        description="This will permanently delete this lesson. This action cannot be undone."
-        itemName={deleteModal.lesson?.title}
-        isLoading={isDeleting}
+  const selectCls = 'w-full'
+  const subjectOptions = [...filteredSubjects].sort((a, b) => a.name.localeCompare(b.name))
+
+  return (
+    <div className="adm-rise">
+      <PageHeader
+        title="Lessons"
+        description="Choose a grade, subject and strand, then generate lessons for a unit and approve them."
+        actions={
+          <LinkButton to="/admin/subjects" variant="secondary" icon={GraduationCap}>
+            Subjects
+          </LinkButton>
+        }
       />
 
-      {/* Generate Lessons Modal */}
-      <Modal
-        isOpen={generateModal.isOpen}
+      <Panel className="mb-6">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Field label="Grade">
+            <SelectInput
+              className={selectCls}
+              value={selectedGrade}
+              onChange={(e) => {
+                setSelectedGrade(e.target.value as Grade)
+                setSelectedSubject(null)
+                setSelectedStrand(null)
+                setSelectedSubStrand(null)
+              }}
+            >
+              <option value="">Choose a grade</option>
+              {grades.map((g) => (
+                <option key={g} value={g}>
+                  {gradeLabel(g)}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="Subject">
+            <SelectInput
+              className={selectCls}
+              disabled={!selectedGrade}
+              value={selectedSubject?.id ?? ''}
+              onChange={(e) => {
+                setSelectedSubject(subjectOptions.find((s) => s.id === e.target.value) ?? null)
+                setSelectedStrand(null)
+                setSelectedSubStrand(null)
+              }}
+            >
+              <option value="">{selectedGrade && subjectOptions.length === 0 ? 'No subjects for this grade' : 'Choose a subject'}</option>
+              {subjectOptions.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="Strand">
+            <SelectInput
+              className={selectCls}
+              disabled={!selectedSubject}
+              value={selectedStrand?.id ?? ''}
+              onChange={(e) => {
+                setSelectedStrand(subjectStrands.find((s) => s.id === e.target.value) ?? null)
+                setSelectedSubStrand(null)
+              }}
+            >
+              <option value="">{selectedSubject && subjectStrands.length === 0 ? 'No strands yet' : 'Choose a strand'}</option>
+              {subjectStrands.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+        </div>
+        {selectedSubject && subjectStrands.length === 0 && (
+          <p className="mt-4 text-[13px] text-adm-muted">
+            Strands appear after you attach a curriculum PDF to the subject and read it on the Subjects page.
+          </p>
+        )}
+      </Panel>
+
+      {!selectedStrand ? (
+        <Panel padded={false}>
+          <EmptyState
+            icon={ListChecks}
+            title="Pick a strand to begin"
+            body="Its units will show here. Select a unit to see and generate its lessons."
+          />
+        </Panel>
+      ) : (
+        <div className="grid items-start gap-6 lg:grid-cols-5">
+          <Panel className="lg:col-span-2" padded={false}>
+            <div className="border-b border-adm-line px-5 py-4">
+              <SectionTitle>Units</SectionTitle>
+              <p className="-mt-3 text-[13px] text-adm-muted">In curriculum order</p>
+            </div>
+            {strandSubStrands.length === 0 ? (
+              <p className="px-5 py-8 text-[14px] text-adm-muted">
+                No units yet. They are created when the subject PDF is read.
+              </p>
+            ) : (
+              <ul className="max-h-[560px] divide-y divide-adm-line overflow-y-auto">
+                {strandSubStrands.map((u) => {
+                  const active = selectedSubStrand?.id === u.id
+                  return (
+                    <li key={u.id}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSubStrand(u)}
+                        aria-current={active ? 'true' : undefined}
+                        className={`press relative block w-full px-5 py-4 text-left hover:bg-adm-surface ${active ? 'bg-brand-purple-10/60' : ''}`}
+                      >
+                        {active && <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-brand-purple" />}
+                        <p className="text-[14px] font-medium">
+                          {u.sequenceNumber != null && <span className="tnum mr-1.5 text-adm-muted">{u.sequenceNumber}.</span>}
+                          {u.name}
+                        </p>
+                        <p className="mt-0.5 text-[12px] text-adm-muted tnum">
+                          {u.learningOutcomes.length} {u.learningOutcomes.length === 1 ? 'outcome' : 'outcomes'}
+                          {u.lessonsAllocated != null && `, ${u.lessonsAllocated} lessons planned`}
+                        </p>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </Panel>
+
+          <Panel className="lg:col-span-3" padded={false}>
+            {!selectedSubStrand ? (
+              <EmptyState icon={Books} title="Select a unit" body="Its lessons will appear here." />
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-adm-line px-5 py-4">
+                  <div className="min-w-0">
+                    <h2 className="truncate text-[18px] font-semibold">{selectedSubStrand.name}</h2>
+                    <p className="tnum text-[13px] text-adm-muted">
+                      {subStrandLessons.length} {subStrandLessons.length === 1 ? 'lesson' : 'lessons'}
+                    </p>
+                  </div>
+                  <Button icon={Sparkle} onClick={() => setGenerateModal({ isOpen: true })}>
+                    {subStrandLessons.length ? 'Generate more' : 'Generate lessons'}
+                  </Button>
+                </div>
+                <DataTable
+                  caption={`Lessons for ${selectedSubStrand.name}`}
+                  rows={subStrandLessons}
+                  columns={columns}
+                  rowKey={(l) => l.id}
+                  loading={lessonsLoading}
+                  defaultSort={{ key: 'status', dir: 'desc' }}
+                  pageSize={10}
+                  actions={(l) => (
+                    <RowMenu
+                      label={`Actions for ${l.title}`}
+                      items={[
+                        { label: 'Edit', icon: PencilSimple, onClick: () => handleEditClick(l) },
+                        ...(l.status === 'pending' || l.status === 'draft'
+                          ? [{ label: 'Reject', icon: X, onClick: () => handleReject(l) }]
+                          : []),
+                        { label: 'Delete', icon: Trash, danger: true, onClick: () => handleDeleteClick(l) },
+                      ]}
+                    />
+                  )}
+                  empty={
+                    <EmptyState
+                      icon={Sparkle}
+                      title="No lessons yet"
+                      body="Generate two short lessons to start. You can review each before learners see it."
+                      action={<Button icon={Sparkle} onClick={() => setGenerateModal({ isOpen: true })}>Generate lessons</Button>}
+                    />
+                  }
+                />
+              </>
+            )}
+          </Panel>
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={deleteModal.isOpen}
+        onClose={() => setDeleteModal({ isOpen: false, lesson: null })}
+        onConfirm={handleDeleteConfirm}
+        title="Delete lesson"
+        body={
+          <>
+            <strong className="text-brand-ink">{deleteModal.lesson?.title}</strong> will be removed for good. This
+            cannot be undone.
+          </>
+        }
+        loading={isDeleting}
+      />
+
+      <Dialog
+        open={generateModal.isOpen}
         onClose={() => {
           if (isGeneratingLessons) return
           setGenerateModal({ isOpen: false })
-          setSelectedSubStrand(null)
         }}
-        title="Generate AI Lessons"
-        size="md"
-        preventClose={isGeneratingLessons}
+        title="Generate lessons"
+        description={selectedSubStrand?.name}
+        locked={isGeneratingLessons}
+        footer={
+          <>
+            <Button variant="secondary" disabled={isGeneratingLessons} onClick={() => setGenerateModal({ isOpen: false })}>
+              Cancel
+            </Button>
+            <Button icon={Sparkle} loading={isGeneratingLessons} onClick={generateLessons}>
+              Generate
+            </Button>
+          </>
+        }
       >
         {selectedSubStrand && (
-          <div className="space-y-4">
-            <div>
-              <p className="text-sm text-text-secondary mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                Generate lessons for: <strong>{selectedSubStrand.name}</strong>
-              </p>
-              {selectedSubStrand.learningOutcomes.length > 0 && (
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-text-secondary mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    Learning Outcomes:
-                  </p>
-                  <ul className="text-xs text-text-secondary space-y-0.5">
-                    {selectedSubStrand.learningOutcomes.map((outcome, i) => (
-                      <li key={i}>• {outcome}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {selectedSubStrand.keyInquiryQuestions.length > 0 && (
-                <div className="mb-3">
-                  <p className="text-xs font-semibold text-text-secondary mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    Key Inquiry Questions:
-                  </p>
-                  <ul className="text-xs text-text-secondary space-y-0.5">
-                    {selectedSubStrand.keyInquiryQuestions.map((q, i) => (
-                      <li key={i}>• {q}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                Number of Lessons (Max 5) *
-              </label>
-              <select
-                value={numberOfLessons}
-                onChange={(e) => setNumberOfLessons(Number(e.target.value))}
-                className="w-full px-4 py-2.5 rounded-[16px] bg-white border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                style={{ fontFamily: 'Manrope, sans-serif' }}
-              >
-                {[1, 2, 3, 4, 5].map((num) => (
-                  <option key={num} value={num}>
-                    {num} {num === 1 ? 'Lesson' : 'Lessons'}
-                    {num === 2 ? ' (recommended)' : ''}
+          <div className="space-y-5">
+            {selectedSubStrand.learningOutcomes.length > 0 && (
+              <div>
+                <p className="mb-1.5 text-[13px] font-medium">Learning outcomes</p>
+                <ul className="list-disc space-y-1 pl-5 text-[14px] text-adm-muted">
+                  {selectedSubStrand.learningOutcomes.map((o, i) => (
+                    <li key={i}>{o}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {selectedSubStrand.keyInquiryQuestions.length > 0 && (
+              <div>
+                <p className="mb-1.5 text-[13px] font-medium">Key inquiry questions</p>
+                <ul className="list-disc space-y-1 pl-5 text-[14px] text-adm-muted">
+                  {selectedSubStrand.keyInquiryQuestions.map((q, i) => (
+                    <li key={i}>{q}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <Field
+              label="Number of lessons"
+              hint="Reviewed templates are used where they exist. Other topics draw from approved question bank items."
+            >
+              <SelectInput value={numberOfLessons} onChange={(e) => setNumberOfLessons(Number(e.target.value))}>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n} value={n}>
+                    {n} {n === 1 ? 'lesson' : 'lessons'}
+                    {n === 2 ? ' (recommended)' : ''}
                   </option>
                 ))}
-              </select>
-              <p className="mt-2 text-xs text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                Template-backed lessons use a reviewed ladder; live sessions draw twists (10–12 items). Other topics pull from the approved question bank.
-              </p>
-            </div>
-            <div className="flex items-center gap-3 pt-4 border-t-2 border-slate-200">
-              <button
-                type="button"
-                onClick={() => {
-                  setGenerateModal({ isOpen: false })
-                  setSelectedSubStrand(null)
-                }}
-                disabled={isGeneratingLessons}
-                className="flex-1 px-4 py-2.5 rounded-full bg-white border-2 border-slate-200 hover:bg-slate-50 transition-all text-sm font-semibold text-slate-700 disabled:opacity-50"
-                style={{ fontFamily: 'Manrope, sans-serif' }}
-              >
-                Cancel
-              </button>
-              <button
-                onClick={generateLessons}
-                disabled={isGeneratingLessons}
-                className="flex-1 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 transition-all text-sm font-semibold disabled:opacity-50 flex items-center justify-center"
-                style={{ fontFamily: 'Manrope, sans-serif' }}
-              >
-                {isGeneratingLessons ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                    Generating...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    Generate Lessons
-                  </>
-                )}
-              </button>
-            </div>
+              </SelectInput>
+            </Field>
           </div>
         )}
-      </Modal>
+      </Dialog>
 
-      {/* Edit Modal */}
       {editModal.lesson && (
         <LessonFormModal
           isOpen={editModal.isOpen}
@@ -764,7 +570,7 @@ export const AdminLessons = () => {
 
       <AiProgressOverlay
         isOpen={isGeneratingLessons}
-        title="Generating AI lessons"
+        title="Generating lessons"
         subtitle={selectedSubStrand?.name}
         steps={LESSON_GEN_STEPS}
         percent={genPercent}
