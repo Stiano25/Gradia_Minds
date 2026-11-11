@@ -621,3 +621,16 @@
 .adm-rise { animation: adm-rise 220ms var(--ease-out-strong); }
 @keyframes adm-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 .adm-skel { background: linear-gradient(90deg, #EFECF6 25%, #F7F5FB 50%, #EFECF6 75%); background-size: 200% 100%; animation: adm-shimmer 1.4s linear infinite; border-radius: 6px; }
+
+/* Native selects still used on a few screens: match the custom dropdown. */
+.adm select {
+  appearance: none;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  background: var(--color-adm-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%236B6680'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 0.875rem;
+  padding: 0 2.25rem 0 0.875rem;
+  font-size: 14px;
+}
+.adm select:hover { background-color: #EEECF4; }
+.adm select:focus { outline: none; border-color: var(--color-brand-purple); box-shadow: 0 0 0 4px rgba(91,63,168,.1); }

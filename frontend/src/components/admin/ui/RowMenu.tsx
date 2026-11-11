@@ -34,14 +34,14 @@ export const RowMenu = ({ items, label = 'Row actions' }: { items: RowMenuItem[]
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="press rounded-lg p-2 text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+        className="press flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
       >
         <DotsThree size={20} weight="bold" />
       </button>
       {open && (
         <div
           role="menu"
-          className="adm-pop absolute right-0 top-full z-30 mt-1 w-56 origin-top-right rounded-[18px] bg-white shadow-adm-card p-1.5 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
+          className="adm-pop absolute right-0 top-full z-30 mt-1 w-56 origin-top-right rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.28)]"
         >
           {items.map((it) => {
             const I = it.icon
@@ -55,8 +55,8 @@ export const RowMenu = ({ items, label = 'Row actions' }: { items: RowMenuItem[]
                   setOpen(false)
                   it.onClick()
                 }}
-                className={`press flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[14px] disabled:opacity-40 ${
-                  it.danger ? 'text-[#A11D3C] hover:bg-[#FBE6EC]' : 'hover:bg-brand-purple-10'
+                className={`press flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] disabled:opacity-40 ${
+                  it.danger ? 'text-deep-coral hover:bg-tint-coral' : 'hover:bg-[#F7F6FA]'
                 }`}
               >
                 {I && <I size={18} aria-hidden />}

@@ -1,5 +1,18 @@
-import { ReactNode, InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes, useEffect } from 'react'
-import { MagnifyingGlass, X, type Icon } from '@phosphor-icons/react'
+import {
+  ReactNode,
+  Children,
+  Fragment,
+  isValidElement,
+  ChangeEvent,
+  InputHTMLAttributes,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { MagnifyingGlass, X, CaretDown, Check, type Icon } from '@phosphor-icons/react'
 import { Button } from './Button'
 
 /* ---------- Panel ---------- */
@@ -24,13 +37,42 @@ export const SectionTitle = ({ children, aside }: { children: ReactNode; aside?:
   </div>
 )
 
+/* ---------- Stat card: tinted icon tile + big number ---------- */
+export const StatCard = ({
+  label,
+  value,
+  note,
+  icon: I,
+  tint,
+  deep,
+}: {
+  label: string
+  value: string | number
+  note?: string
+  icon: Icon
+  tint: string
+  deep: string
+}) => (
+  <Panel className="flex items-center gap-4">
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" style={{ background: tint, color: deep }}>
+      <I size={22} weight="fill" aria-hidden />
+    </span>
+    <div className="min-w-0">
+      <p className="text-[13px] text-adm-muted">{label}</p>
+      <p className="tnum font-display text-[28px] font-bold leading-[1.1]">{value}</p>
+      {note && <p className="tnum truncate text-[12px] text-adm-muted">{note}</p>}
+    </div>
+  </Panel>
+)
+
 /* ---------- Status pill ---------- */
 const tones = {
   neutral: 'bg-brand-purple-10 text-brand-purple',
-  success: 'bg-[#E3F5F3] text-[#13766C]',
-  warning: 'bg-brand-sun-20 text-[#8A5A00]',
-  danger: 'bg-[#FBE6EC] text-[#A11D3C]',
-  info: 'bg-[#E4EFFA] text-[#245E9E]',
+  success: 'bg-tint-mint text-deep-mint',
+  warning: 'bg-tint-sun text-deep-sun',
+  danger: 'bg-tint-coral text-deep-coral',
+  info: 'bg-tint-sky text-deep-sky',
+  berry: 'bg-tint-berry text-deep-berry',
   muted: 'bg-[#F0EFF4] text-adm-muted',
 } as const
 
@@ -50,7 +92,7 @@ export const StatusPill = ({
 
 /* ---------- Form controls ---------- */
 export const controlCls =
-  'h-10 w-full rounded-lg border border-adm-line-strong bg-white px-3 text-[14px] text-brand-ink placeholder:text-adm-muted/70 transition-colors hover:border-brand-purple-60 focus:border-brand-purple focus:outline-none focus:ring-2 focus:ring-brand-purple/20 disabled:bg-adm-surface disabled:text-adm-muted'
+  'h-11 w-full rounded-xl border border-transparent bg-adm-surface px-3.5 text-[14px] text-brand-ink placeholder:text-adm-muted/70 transition-colors hover:bg-[#EEECF4] focus:border-brand-purple focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-purple/10 disabled:opacity-60'
 
 export const Field = ({
   label,
@@ -76,9 +118,106 @@ export const Field = ({
 export const TextInput = (p: InputHTMLAttributes<HTMLInputElement>) => (
   <input {...p} className={`${controlCls} ${p.className ?? ''}`} />
 )
-export const SelectInput = (p: SelectHTMLAttributes<HTMLSelectElement>) => (
-  <select {...p} className={`${controlCls} pr-8 ${p.className ?? ''}`} />
-)
+type Opt = { value: string; label: ReactNode; disabled?: boolean }
+
+const collectOptions = (children: ReactNode): Opt[] => {
+  const out: Opt[] = []
+  Children.forEach(children, (c) => {
+    if (!isValidElement(c)) return
+    const el = c as React.ReactElement<{ value?: string | number; children?: ReactNode; disabled?: boolean }>
+    if (el.type === Fragment) out.push(...collectOptions(el.props.children))
+    else if (el.type === 'option') {
+      const label = el.props.children
+      out.push({
+        value: String(el.props.value ?? (typeof label === 'string' ? label : '')),
+        label,
+        disabled: el.props.disabled,
+      })
+    }
+  })
+  return out
+}
+
+/** Custom dropdown with the same props as a native select, so existing screens keep working. */
+export const SelectInput = ({
+  value,
+  onChange,
+  children,
+  className = '',
+  disabled,
+  id,
+  ...rest
+}: SelectHTMLAttributes<HTMLSelectElement>) => {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const options = useMemo(() => collectOptions(children), [children])
+  const current = options.find((o) => o.value === String(value ?? ''))
+
+  useEffect(() => {
+    if (!open) return
+    const down = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('mousedown', down)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('mousedown', down)
+      document.removeEventListener('keydown', key)
+    }
+  }, [open])
+
+  const pick = (v: string) => {
+    setOpen(false)
+    const target = { value: v, name: rest.name }
+    onChange?.({ target, currentTarget: target } as unknown as ChangeEvent<HTMLSelectElement>)
+  }
+
+  return (
+    <div ref={ref} className="relative min-w-0">
+      <button
+        type="button"
+        id={id}
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={rest['aria-label']}
+        onClick={() => setOpen((o) => !o)}
+        className={`${controlCls} press flex items-center justify-between gap-2 text-left ${className}`}
+      >
+        <span className={`truncate ${current ? '' : 'text-adm-muted'}`}>{current?.label ?? 'Select'}</span>
+        <CaretDown
+          size={14}
+          aria-hidden
+          className={`shrink-0 text-adm-muted transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          className="adm-pop absolute left-0 top-full z-40 mt-1.5 max-h-64 min-w-full overflow-y-auto rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.28)]"
+        >
+          {options.map((o) => {
+            const on = o.value === String(value ?? '')
+            return (
+              <li key={o.value + String(o.label)} role="option" aria-selected={on}>
+                <button
+                  type="button"
+                  disabled={o.disabled}
+                  onClick={() => pick(o.value)}
+                  className={`press flex w-full items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-[14px] disabled:opacity-40 ${
+                    on ? 'bg-brand-purple-10 font-medium text-brand-purple' : 'hover:bg-[#F7F6FA]'
+                  }`}
+                >
+                  <span className="flex-1">{o.label}</span>
+                  {on && <Check size={16} weight="bold" aria-hidden />}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
+}
 export const TextArea = (p: TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <textarea {...p} className={`${controlCls} h-auto min-h-24 py-2.5 ${p.className ?? ''}`} />
 )
@@ -97,7 +236,7 @@ export const Toolbar = ({
   filters?: ReactNode
   count?: string
 }) => (
-  <div className="flex flex-col gap-3 border-b border-adm-line p-4 sm:flex-row sm:items-center">
+  <div className="flex flex-col gap-3 border-b border-[#F0EEF5] p-4 sm:flex-row sm:items-center">
     <div className="relative sm:w-72">
       <MagnifyingGlass
         size={18}
@@ -131,8 +270,8 @@ export const EmptyState = ({
   action?: ReactNode
 }) => (
   <div className="flex flex-col items-center px-6 py-16 text-center">
-    <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-purple-10 text-brand-purple">
-      <I size={24} aria-hidden />
+    <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-purple-10 text-brand-purple">
+      <I size={28} weight="fill" aria-hidden />
     </span>
     <p className="font-display text-[18px] font-semibold">{title}</p>
     {body && <p className="mt-1.5 max-w-sm text-[14px] text-adm-muted">{body}</p>}
@@ -150,10 +289,8 @@ export const Notice = ({
 }) => (
   <div
     role={tone === 'danger' ? 'alert' : 'status'}
-    className={`rounded-lg border px-4 py-3 text-[14px] ${
-      tone === 'danger'
-        ? 'border-[#F1C4CF] bg-[#FBE6EC] text-[#7E1530]'
-        : 'border-brand-purple-20 bg-brand-purple-10 text-brand-ink'
+    className={`rounded-2xl px-4 py-3 text-[14px] ${
+      tone === 'danger' ? 'bg-tint-coral text-deep-coral' : 'bg-brand-purple-10 text-brand-ink'
     }`}
   >
     {children}
@@ -199,7 +336,7 @@ export const Dialog = ({
   return (
     <div className="adm fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div
-        className="adm-fade absolute inset-0 bg-brand-ink/50"
+        className="adm-fade absolute inset-0 bg-brand-ink/45 backdrop-blur-[2px]"
         onClick={() => !locked && onClose()}
         aria-hidden
       />
@@ -207,11 +344,11 @@ export const Dialog = ({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`adm-pop relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden rounded-t-2xl bg-white shadow-[0_24px_64px_rgba(30,27,46,0.25)] sm:rounded-2xl`}
+        className={`adm-pop relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden rounded-t-[24px] bg-white shadow-[0_30px_80px_-20px_rgba(30,27,46,0.45)] sm:rounded-[24px]`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-adm-line px-6 py-5">
+        <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-6">
           <div>
-            <h2 className="text-[20px] font-semibold">{title}</h2>
+            <h2 className="font-display text-[22px] font-bold leading-tight">{title}</h2>
             {description && <p className="mt-1 text-[14px] text-adm-muted">{description}</p>}
           </div>
           {!locked && (
@@ -219,15 +356,15 @@ export const Dialog = ({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="press -mr-2 -mt-1 rounded-lg p-2 text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+              className="press -mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-xl bg-adm-surface text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
             >
               <X size={20} />
             </button>
           )}
         </div>
-        <div className="overflow-y-auto px-6 py-5">{children}</div>
+        <div className="overflow-y-auto px-6 pb-5 pt-2">{children}</div>
         {footer && (
-          <div className="flex flex-col-reverse gap-2 border-t border-adm-line bg-adm-surface px-6 py-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 bg-[#FAF9FC] px-6 py-4 sm:flex-row sm:justify-end">
             {footer}
           </div>
         )}

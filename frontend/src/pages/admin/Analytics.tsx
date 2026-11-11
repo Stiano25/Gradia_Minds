@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
 import { api } from '@/lib/api'
-import { Notice, PageHeader, Panel, SectionTitle, Skel } from '@/components/admin/ui'
+import { Books, CheckCircle, Exam, UsersThree } from '@phosphor-icons/react'
+import { Notice, PageHeader, Panel, SectionTitle, Skel, StatCard } from '@/components/admin/ui'
 
 type AnalyticsPayload = {
   users: { total: number; learners: number; admins: number }
@@ -24,20 +25,14 @@ type AnalyticsPayload = {
 const CHART = ['#5B3FA8', '#F5A524', '#3D8BDB', '#1FA79A', '#C23A7B']
 const AXIS = { fill: '#6B6780', fontSize: 12, fontFamily: 'Lexend, sans-serif' }
 const tooltipStyle = {
-  borderRadius: 10,
-  border: '1px solid #E6E3EE',
-  boxShadow: '0 8px 24px rgba(30,27,46,0.10)',
+  borderRadius: 12,
+  border: 'none',
+  background: '#1E1B2E',
+  color: '#FFFFFF',
+  boxShadow: '0 16px 40px -12px rgba(30,27,46,0.4)',
   fontFamily: 'Lexend, sans-serif',
   fontSize: 13,
 }
-
-const Stat = ({ label, value, note }: { label: string; value: number | string; note?: string }) => (
-  <div className="px-6 py-5">
-    <p className="text-[13px] text-adm-muted">{label}</p>
-    <p className="tnum mt-1 font-display text-[32px] font-semibold leading-none">{value}</p>
-    {note && <p className="tnum mt-2 text-[13px] text-adm-muted">{note}</p>}
-  </div>
-)
 
 export const AdminAnalytics = () => {
   const [data, setData] = useState<AnalyticsPayload | null>(null)
@@ -86,29 +81,22 @@ export const AdminAnalytics = () => {
 
       {error && !data && <Notice tone="danger">{error}</Notice>}
 
-      <Panel padded={false} className="overflow-hidden">
-        <div className="grid grid-cols-2 gap-px bg-adm-line lg:grid-cols-4 [&>*]:bg-white">
-          {loading || !data ? (
-            Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="px-6 py-5">
-                <Skel className="h-3 w-20" />
-                <Skel className="mt-3 h-8 w-14" />
-              </div>
-            ))
-          ) : (
-            <>
-              <Stat label="Learners" value={data.users.learners} note={`${data.users.total} users in total`} />
-              <Stat label="Lessons" value={data.lessons.total} note={`${data.lessons.aiGenerated} made by AI, ${data.lessons.manual} by hand`} />
-              <Stat label="Approved lessons" value={data.lessons.approved} />
-              <Stat label="Quizzes" value={data.quizzes.total} note={`${data.notes.total} notes`} />
-            </>
-          )}
-        </div>
-      </Panel>
+      <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 xl:grid-cols-4">
+        {loading || !data ? (
+          Array.from({ length: 4 }).map((_, i) => <Skel key={i} className="h-[94px] rounded-[18px]" />)
+        ) : (
+          <>
+            <StatCard label="Learners" value={data.users.learners} note={`${data.users.total} users in total`} icon={UsersThree} tint="#E3EFFB" deep="#2B6CB0" />
+            <StatCard label="Lessons" value={data.lessons.total} note={`${data.lessons.aiGenerated} made by AI, ${data.lessons.manual} by hand`} icon={Books} tint="#EFECF6" deep="#5B3FA8" />
+            <StatCard label="Approved lessons" value={data.lessons.approved} note={`of ${data.lessons.total}`} icon={CheckCircle} tint="#DDF3F0" deep="#0F6B5E" />
+            <StatCard label="Quizzes" value={data.quizzes.total} note={`${data.notes.total} notes`} icon={Exam} tint="#FEF1D9" deep="#8A5208" />
+          </>
+        )}
+      </div>
 
       {data && (
         <>
-          <div className="mt-6 grid gap-6 lg:grid-cols-5">
+          <div className="mt-[18px] grid gap-[18px] lg:grid-cols-5">
             <Panel className="lg:col-span-3">
               <SectionTitle>Lessons by grade</SectionTitle>
               <div className="h-[300px] w-full">
@@ -117,11 +105,15 @@ export const AdminAnalytics = () => {
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={byGrade} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                      <CartesianGrid vertical={false} stroke="#E6E3EE" />
+                      <CartesianGrid vertical={false} stroke="#F0EEF5" />
                       <XAxis dataKey="grade" axisLine={false} tickLine={false} tick={AXIS} dy={8} />
                       <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={AXIS} />
-                      <Tooltip cursor={{ fill: '#EFECF6' }} contentStyle={tooltipStyle} />
-                      <Bar dataKey="count" name="Lessons" fill="#5B3FA8" radius={[4, 4, 0, 0]} maxBarSize={36} />
+                      <Tooltip cursor={{ fill: '#F4F1FB' }} contentStyle={tooltipStyle} />
+                      <Bar dataKey="count" name="Lessons" radius={[8, 8, 0, 0]} maxBarSize={40}>
+                        {byGrade.map((_, i) => (
+                          <Cell key={i} fill={CHART[i % CHART.length]} />
+                        ))}
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -166,7 +158,7 @@ export const AdminAnalytics = () => {
             </Panel>
           </div>
 
-          <Panel className="mt-6">
+          <Panel className="mt-[18px]">
             <SectionTitle>Lesson status</SectionTitle>
             <ul className="space-y-4">
               {status.map((s) => (

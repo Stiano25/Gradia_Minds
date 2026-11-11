@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
 import {
+  ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   ChartLineUp,
   CheckCircle,
   FileText,
@@ -13,7 +13,7 @@ import {
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { Lesson, Subject } from '@/types'
-import { LinkButton, Notice, PageHeader, Panel, Skel, StatusPill } from '@/components/admin/ui'
+import { LinkButton, Notice, PageHeader, Panel, Skel, StatCard, StatusPill } from '@/components/admin/ui'
 import { gradeHeroes, gradeLabel, subjectTheme } from '@/config/subjectTheme'
 
 type AnalyticsPayload = {
@@ -42,36 +42,6 @@ const sorts: { id: Sort; label: string }[] = [
   { id: 'lessons', label: 'Most lessons' },
 ]
 
-const StatCard = ({
-  label,
-  value,
-  note,
-  icon: I,
-  tint,
-  deep,
-}: {
-  label: string
-  value: string | number
-  note: string
-  icon: typeof UsersThree
-  tint: string
-  deep: string
-}) => (
-  <Panel className="flex items-center gap-4">
-    <span
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-      style={{ background: tint, color: deep }}
-    >
-      <I size={22} weight="fill" aria-hidden />
-    </span>
-    <div className="min-w-0">
-      <p className="text-[13px] text-adm-muted">{label}</p>
-      <p className="tnum font-display text-[28px] font-bold leading-[1.1]">{value}</p>
-      <p className="tnum truncate text-[12px] text-adm-muted">{note}</p>
-    </div>
-  </Panel>
-)
-
 export const AdminDashboard = () => {
   const user = useAuthStore((s) => s.user)
   const [data, setData] = useState<AnalyticsPayload | null>(null)
@@ -80,6 +50,10 @@ export const AdminDashboard = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [sort, setSort] = useState<Sort>('grade')
+  const [gradeFilter, setGradeFilter] = useState<string>('all')
+  const railRef = useRef<HTMLDivElement>(null)
+  const scrollRail = (dir: 1 | -1) =>
+    railRef.current?.scrollBy({ left: dir * (railRef.current.clientWidth * 0.8), behavior: 'smooth' })
 
   useEffect(() => {
     let alive = true
@@ -136,8 +110,12 @@ export const AdminDashboard = () => {
     })
     return [...map.entries()]
       .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
-      .slice(0, 3)
   }, [rows])
+
+  const visibleRows = useMemo(
+    () => (gradeFilter === 'all' ? rows : rows.filter((r) => String(r.subject.grade) === gradeFilter)),
+    [rows, gradeFilter],
+  )
 
   const slices = rows.filter((r) => r.approved > 0).map((r) => ({
     name: `${r.subject.name} (${gradeLabel(String(r.subject.grade)).replace('Grade ', 'G')})`,
@@ -167,57 +145,89 @@ export const AdminDashboard = () => {
         </div>
       )}
 
-      {/* 1. Grade hero cards */}
-      <section aria-label="Grades" className="mb-5 grid gap-[18px] sm:grid-cols-2 xl:grid-cols-3">
-        {loading
-          ? Array.from({ length: 3 }).map((_, i) => <Skel key={i} className="h-[188px] rounded-[20px]" />)
-          : grades.map(([grade, g], i) => {
-              const hero = gradeHeroes[i % gradeHeroes.length]
-              return (
-                <Link
-                  key={grade}
-                  to="/admin/subjects"
-                  className="press group relative flex min-h-[200px] flex-col justify-between gap-3 overflow-hidden rounded-[20px] p-5 shadow-adm-hero"
-                  style={{ background: hero.bg, color: hero.ink }}
-                >
-                  <img
-                    src={hero.image}
-                    alt=""
-                    className="pointer-events-none absolute -bottom-3 -right-2 h-28 w-28 object-contain transition-transform duration-200 ease-[var(--ease-out-strong)] group-hover:-translate-y-1"
-                  />
-                  <div className="relative">
-                    <p className="font-display text-[22px] font-bold leading-tight">{gradeLabel(grade)}</p>
-                    <p className="text-[12px] opacity-90">
-                      {g.subjects.length} {g.subjects.length === 1 ? 'subject' : 'subjects'}
-                    </p>
-                  </div>
-                  <div className="relative flex flex-wrap gap-1.5 pr-24">
-                    {g.subjects.slice(0, 3).map((s) => (
-                      <span
-                        key={s.subject.id}
-                        className="rounded-full bg-white/25 px-2.5 py-1 text-[12px]"
-                      >
-                        {s.subject.name}
-                      </span>
-                    ))}
-                    {g.subjects.length > 3 && (
-                      <span className="rounded-full bg-white/25 px-2.5 py-1 text-[12px]">
-                        +{g.subjects.length - 3}
-                      </span>
-                    )}
-                  </div>
-                  <div className="relative flex items-end justify-between">
-                    <div>
-                      <p className="text-[12px] opacity-90">Approved lessons</p>
-                      <p className="tnum font-display text-[30px] font-bold leading-[1.1]">{g.approved}</p>
+      {/* 1. Grade hero cards: every grade is reachable by scrolling or the arrows */}
+      <section aria-label="Grades" className="mb-5">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-display text-[18px] font-semibold">
+            Grades <span className="font-lexend text-[13px] font-normal text-adm-muted">{grades.length}</span>
+          </h2>
+          {grades.length > 3 && (
+            <div className="flex gap-2">
+              <button
+                type="button"
+                aria-label="Previous grades"
+                onClick={() => scrollRail(-1)}
+                className="press flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-adm-card hover:bg-brand-purple-10"
+              >
+                <ArrowLeft size={16} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next grades"
+                onClick={() => scrollRail(1)}
+                className="press flex h-9 w-9 items-center justify-center rounded-xl bg-brand-ink text-white"
+              >
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          )}
+        </div>
+        <div
+          ref={railRef}
+          className="-mx-1 flex snap-x snap-mandatory gap-[18px] overflow-x-auto px-1 pb-3 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {loading
+            ? Array.from({ length: 3 }).map((_, i) => (
+                <Skel key={i} className="h-[200px] w-[85%] shrink-0 rounded-[20px] sm:w-[calc(50%-9px)] xl:w-[calc(33.333%-12px)]" />
+              ))
+            : grades.map(([grade, g], i) => {
+                const hero = gradeHeroes[i % gradeHeroes.length]
+                const active = gradeFilter === grade
+                return (
+                  <button
+                    key={grade}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setGradeFilter(active ? 'all' : grade)}
+                    className={`press group relative flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col justify-between gap-3 overflow-hidden rounded-[20px] p-5 text-left shadow-adm-hero sm:w-[calc(50%-9px)] xl:w-[calc(33.333%-12px)] ${
+                      active ? 'ring-4 ring-brand-purple/30 ring-offset-2' : ''
+                    }`}
+                    style={{ background: hero.bg, color: hero.ink }}
+                  >
+                    <img
+                      src={hero.image}
+                      alt=""
+                      className="pointer-events-none absolute -right-6 -top-6 h-44 w-44 object-contain opacity-30 transition-transform duration-300 ease-[var(--ease-out-strong)] group-hover:scale-105 group-hover:-rotate-3"
+                    />
+                    <div className="relative">
+                      <p className="font-display text-[22px] font-bold leading-tight">{gradeLabel(grade)}</p>
+                      <p className="text-[12px] opacity-90">
+                        {g.subjects.length} {g.subjects.length === 1 ? 'subject' : 'subjects'}
+                      </p>
                     </div>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/25">
-                      <ArrowUpRight size={18} aria-hidden />
-                    </span>
-                  </div>
-                </Link>
-              )
-            })}
+                    <div className="relative flex flex-wrap gap-1.5">
+                      {g.subjects.slice(0, 3).map((s) => (
+                        <span key={s.subject.id} className="rounded-full bg-white/25 px-2.5 py-1 text-[12px]">
+                          {s.subject.name}
+                        </span>
+                      ))}
+                      {g.subjects.length > 3 && (
+                        <span className="rounded-full bg-white/25 px-2.5 py-1 text-[12px]">+{g.subjects.length - 3}</span>
+                      )}
+                    </div>
+                    <div className="relative flex items-end justify-between">
+                      <div>
+                        <p className="text-[12px] opacity-90">Approved lessons</p>
+                        <p className="tnum font-display text-[30px] font-bold leading-[1.1]">{g.approved}</p>
+                      </div>
+                      <span className="rounded-xl bg-white/25 px-3 py-2 text-[12px] font-medium">
+                        {active ? 'Showing below' : 'Show subjects'}
+                      </span>
+                    </div>
+                  </button>
+                )
+              })}
+        </div>
       </section>
 
       {/* 2. Key numbers */}
@@ -267,7 +277,7 @@ export const AdminDashboard = () => {
         <Panel padded={false} className="overflow-hidden xl:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-[18px] sm:px-[22px]">
             <h2 className="font-display text-[18px] font-semibold">
-              Subjects <span className="font-lexend text-[13px] font-normal text-adm-muted">{rows.length}</span>
+              Subjects <span className="font-lexend text-[13px] font-normal text-adm-muted">{visibleRows.length}</span>
             </h2>
             <div role="group" aria-label="Sort subjects" className="flex gap-1 rounded-xl bg-adm-surface p-1 text-[12px]">
               {sorts.map((s) => (
@@ -285,13 +295,30 @@ export const AdminDashboard = () => {
               ))}
             </div>
           </div>
+          {grades.length > 1 && (
+            <div className="flex flex-wrap gap-2 px-5 pb-3 sm:px-[22px]" role="group" aria-label="Filter by grade">
+              {[['all', 'All grades'], ...grades.map(([g]) => [g, gradeLabel(g)])].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={gradeFilter === id}
+                  onClick={() => setGradeFilter(id)}
+                  className={`press h-8 rounded-full px-3 text-[12px] ${
+                    gradeFilter === id ? 'bg-brand-ink text-white' : 'bg-adm-surface text-[#4A465C] hover:bg-brand-purple-10'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
           {loading ? (
             <div className="space-y-3 px-5 pb-5">
               {Array.from({ length: 4 }).map((_, i) => (
                 <Skel key={i} className="h-12 w-full" />
               ))}
             </div>
-          ) : rows.length === 0 ? (
+          ) : visibleRows.length === 0 ? (
             <div className="flex flex-col items-center px-6 pb-10 pt-4 text-center">
               <img src="/illustrations/fluent/books.png" alt="" className="h-20 w-20 object-contain" />
               <p className="mt-3 font-display text-[16px] font-semibold">No subjects yet</p>
@@ -304,7 +331,7 @@ export const AdminDashboard = () => {
             </div>
           ) : (
             <ul>
-              {rows.slice(0, 8).map((r) => {
+              {visibleRows.slice(0, 8).map((r) => {
                 const T = r.theme.icon
                 const total = r.approved + r.pending
                 const pct = total ? Math.round((r.approved / total) * 100) : 0
@@ -347,10 +374,10 @@ export const AdminDashboard = () => {
                   </li>
                 )
               })}
-              {rows.length > 8 && (
+              {visibleRows.length > 8 && (
                 <li className="border-t border-[#F0EEF5] px-5 py-3 text-[13px] sm:px-[22px]">
                   <Link to="/admin/subjects" className="font-medium text-brand-purple">
-                    View all {rows.length} subjects
+                    View all {visibleRows.length} subjects
                   </Link>
                 </li>
               )}

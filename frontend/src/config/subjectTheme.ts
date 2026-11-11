@@ -47,9 +47,12 @@ export const subjectTheme = (name: string, index = 0): SubjectTheme => {
 
 export const gradeLabel = (g: string) => (g === 'K' ? 'Kindergarten' : `Grade ${g}`)
 
-/** Hero gradients for the grade cards (the only gradients in the admin). */
+/** Hero gradients for the grade cards (the only gradients in the admin). They cycle if there are more grades. */
 export const gradeHeroes = [
   { bg: 'linear-gradient(135deg,#5B3FA8 0%,#2F76C4 100%)', ink: '#FFFFFF', image: '/illustrations/fluent/graduation-cap.png' },
   { bg: 'linear-gradient(135deg,#A92F6A 0%,#E0507A 100%)', ink: '#FFFFFF', image: '/illustrations/fluent/books.png' },
   { bg: 'linear-gradient(135deg,#F5A524 0%,#FF7A59 100%)', ink: '#1E1B2E', image: '/illustrations/fluent/test-tube.png' },
+  { bg: 'linear-gradient(135deg,#0F7F74 0%,#3D8BDB 100%)', ink: '#FFFFFF', image: '/illustrations/fluent/seedling.png' },
+  { bg: 'linear-gradient(135deg,#1E1B2E 0%,#5B3FA8 100%)', ink: '#FFFFFF', image: '/illustrations/fluent/light-bulb.png' },
+  { bg: 'linear-gradient(135deg,#E0507A 0%,#FF7A59 100%)', ink: '#FFFFFF', image: '/illustrations/fluent/abacus.png' },
 ]

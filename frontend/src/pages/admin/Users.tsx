@@ -10,6 +10,12 @@ import {
 const roleLabel = (r: string) => (r === 'admin' ? 'Admin' : r === 'parent' ? 'Parent' : 'Learner')
 const gradeRank = (g?: string) => (g === 'K' ? 0 : g ? Number(g) : -1)
 
+const roleTheme: Record<string, { tint: string; deep: string }> = {
+  learner: { tint: '#E3EFFB', deep: '#2B6CB0' },
+  parent: { tint: '#DDF3F0', deep: '#0F6B5E' },
+  admin: { tint: '#EFECF6', deep: '#5B3FA8' },
+}
+
 export const AdminUsers = () => {
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
@@ -44,9 +50,17 @@ export const AdminUsers = () => {
       header: 'Name',
       sortValue: (u) => u.name ?? '',
       render: (u) => (
-        <div className="min-w-0">
-          <p className="truncate font-medium">{u.name}</p>
-          <p className="truncate text-[13px] text-adm-muted">{u.email}</p>
+        <div className="flex min-w-0 items-center gap-3">
+          <span
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-[14px] font-semibold"
+            style={{ background: roleTheme[u.role]?.tint, color: roleTheme[u.role]?.deep }}
+          >
+            {(u.name || '?').trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('')}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-medium">{u.name}</p>
+            <p className="truncate text-[13px] text-adm-muted">{u.email}</p>
+          </div>
         </div>
       ),
     },
@@ -54,7 +68,7 @@ export const AdminUsers = () => {
       key: 'role',
       header: 'Role',
       sortValue: (u) => u.role,
-      render: (u) => <StatusPill tone={u.role === 'admin' ? 'neutral' : 'muted'}>{roleLabel(u.role)}</StatusPill>,
+      render: (u) => <StatusPill tone={u.role === 'admin' ? 'neutral' : u.role === 'learner' ? 'info' : 'success'}>{roleLabel(u.role)}</StatusPill>,
     },
     {
       key: 'grade',
