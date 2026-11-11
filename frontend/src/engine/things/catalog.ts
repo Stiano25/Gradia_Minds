@@ -5,6 +5,7 @@
  * Kiswahili names are a first draft and should be reviewed by a Kiswahili teacher.
  */
 import { THING_ART } from './art'
+import { FLUENT_ART } from './fluentArt'
 
 export type ThingCategory = 'food' | 'animals' | 'school' | 'counters' | 'money' | 'home'
 
@@ -155,7 +156,24 @@ export const thingName = (id: string, count = 1, lang: EngineLang = 'en') => {
 export const countPhrase = (id: string, count: number, lang: EngineLang = 'en') =>
   lang === 'sw' ? `${thingName(id, count, lang)} ${count}` : `${count} ${thingName(id, count, lang)}`
 
-export const thingArt = (id: string) => THING_ART[id] ?? THING_ART.bead
+export type ThingArtSource = 'fluent' | 'eduvibe'
+
+/**
+ * Drawing for a thing. Common things use Fluent Emoji (Microsoft, MIT); things the
+ * emoji set doesn't have (KSh money, mandazi, pawpaw, bottle top…) use our own code drawings.
+ */
+export const thingArtSvg = (id: string): { viewBox: string; inner: string; source: ThingArtSource } => {
+  const fluent = FLUENT_ART[id]
+  if (fluent) return { viewBox: fluent.viewBox, inner: fluent.inner, source: 'fluent' }
+  return { viewBox: '0 0 48 48', inner: THING_ART[id] ?? THING_ART.bead, source: 'eduvibe' }
+}
+
+/** Inner SVG markup scaled into a 48 × 48 box, for embedding inside other SVGs. */
+export const thingArt = (id: string) => {
+  const art = thingArtSvg(id)
+  const w = Number(art.viewBox.split(/\s+/)[2]) || 48
+  return w === 48 ? art.inner : `<g transform="scale(${48 / w})">${art.inner}</g>`
+}
 
 /** Dev check: every thing has art and every art entry has a thing. */
 export const catalogProblems = () => {

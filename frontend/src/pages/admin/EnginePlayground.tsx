@@ -11,6 +11,7 @@ import {
   ThingCopies,
   catalogProblems,
   getThing,
+  thingArtSvg,
   thingName,
   type CopiesLayout,
   type EngineLang,
@@ -115,7 +116,7 @@ export const AdminEnginePlayground = () => {
             </div>
           )}
 
-          <Panel title={`Things (${THINGS.length})`} hint="Each thing is one drawing with its names, tags and feel. Pick one to use it in the demos below.">
+          <Panel title={`Things (${THINGS.length})`} hint="Each thing is one drawing with its names, tags and feel. Common things use Fluent Emoji by Microsoft (MIT licence); the rest are EduVibe drawings. Pick one to use it in the demos below.">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={`${chipBase} ${category === 'all' ? chipOn : chipOff}`} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
                 All
@@ -176,6 +177,10 @@ export const AdminEnginePlayground = () => {
                     {thing.value ? ` · Value KSh ${thing.value}` : ''}
                   </p>
                 </div>
+                <p className="text-sm text-slate-700">
+                  Drawing:{' '}
+                  <b>{thingArtSvg(thingId).source === 'fluent' ? 'Fluent Emoji (Microsoft, MIT licence)' : 'EduVibe code drawing'}</b>
+                </p>
                 <p className="text-sm text-slate-700">
                   Feel: <b>{thing.feel.say}</b> (mass {thing.feel.mass}, spring {thing.feel.spring}, squash {thing.feel.soft})
                 </p>
