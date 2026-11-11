@@ -15,7 +15,7 @@ const DEFAULT_ADMIN_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'n-1',
     title: 'Curriculum Framework Loaded',
-    message: 'KICD Term 2 competency strands and performance indicators are active.',
+    message: 'Competency strands and performance indicators are active.',
     time: '10m ago',
     read: false,
     type: 'curriculum',

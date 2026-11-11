@@ -1,45 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from 'lucide-react'
+import { CheckCircle, WarningCircle, Warning, Info, X, type Icon } from '@phosphor-icons/react'
 import { useToastStore, type ToastType } from '@/store/useToastStore'
 
-const toastTypeStyles: Record<
-  ToastType,
-  {
-    border: string
-    bgIcon: string
-    iconColor: string
-    titleColor: string
-    Icon: typeof CheckCircle2
-  }
-> = {
-  success: {
-    border: 'border-emerald-200 bg-white/95 text-slate-800 shadow-emerald-500/10',
-    bgIcon: 'bg-emerald-100 text-emerald-600',
-    iconColor: 'text-emerald-600',
-    titleColor: 'text-emerald-950',
-    Icon: CheckCircle2,
-  },
-  error: {
-    border: 'border-rose-200 bg-white/95 text-slate-800 shadow-rose-500/10',
-    bgIcon: 'bg-rose-100 text-rose-600',
-    iconColor: 'text-rose-600',
-    titleColor: 'text-rose-950',
-    Icon: AlertCircle,
-  },
-  warning: {
-    border: 'border-amber-200 bg-white/95 text-slate-800 shadow-amber-500/10',
-    bgIcon: 'bg-amber-100 text-amber-600',
-    iconColor: 'text-amber-600',
-    titleColor: 'text-amber-950',
-    Icon: AlertTriangle,
-  },
-  info: {
-    border: 'border-indigo-200 bg-white/95 text-slate-800 shadow-indigo-500/10',
-    bgIcon: 'bg-indigo-100 text-indigo-600',
-    iconColor: 'text-indigo-600',
-    titleColor: 'text-indigo-950',
-    Icon: Info,
-  },
+const toastTypeStyles: Record<ToastType, { bgIcon: string; Icon: Icon }> = {
+  success: { bgIcon: 'bg-[#E3F5F3] text-[#13766C]', Icon: CheckCircle },
+  error: { bgIcon: 'bg-[#FBE6EC] text-[#A11D3C]', Icon: WarningCircle },
+  warning: { bgIcon: 'bg-brand-sun-20 text-[#8A5A00]', Icon: Warning },
+  info: { bgIcon: 'bg-brand-purple-10 text-brand-purple', Icon: Info },
 }
 
 export const ToastContainer = () => {
@@ -59,41 +26,27 @@ export const ToastContainer = () => {
             <motion.div
               key={toast.id}
               layout
-              initial={{ opacity: 0, y: 16, scale: 0.95 }}
+              initial={{ opacity: 0, y: 12, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-              className={`pointer-events-auto rounded-2xl border-2 p-3.5 sm:p-4 shadow-xl backdrop-blur-md flex items-start gap-3 relative ${style.border}`}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="adm pointer-events-auto relative flex items-start gap-3 rounded-xl border border-adm-line bg-white p-4 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
               role="alert"
             >
-              <div className={`p-1.5 rounded-xl shrink-0 ${style.bgIcon}`}>
-                <Icon className="w-5 h-5" strokeWidth={2.2} />
+              <div className={`shrink-0 rounded-lg p-1.5 ${style.bgIcon}`}>
+                <Icon size={20} weight="fill" />
               </div>
-
-              <div className="flex-1 min-w-0 pr-6">
-                {toast.title && (
-                  <h4
-                    className={`text-sm font-bold leading-tight mb-0.5 ${style.titleColor}`}
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
-                  >
-                    {toast.title}
-                  </h4>
-                )}
-                <p
-                  className="text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed break-words"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                >
-                  {toast.message}
-                </p>
+              <div className="min-w-0 flex-1 pr-6">
+                {toast.title && <h4 className="mb-0.5 text-[14px] font-medium leading-tight text-brand-ink">{toast.title}</h4>}
+                <p className="break-words text-[13px] leading-relaxed text-adm-muted">{toast.message}</p>
               </div>
-
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="absolute top-3 right-3 p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                className="absolute right-3 top-3 cursor-pointer rounded-lg p-1 text-adm-muted transition-colors hover:bg-brand-purple-10 hover:text-brand-ink"
                 aria-label="Close notification"
               >
-                <X className="w-4 h-4" />
+                <X size={16} />
               </button>
             </motion.div>
           )

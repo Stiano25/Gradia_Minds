@@ -1,8 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { ArrowLeft, GraduationCap, Info } from 'lucide-react'
+import { ArrowLeft, GraduationCap, Info } from '@phosphor-icons/react'
 
 export const AdminCurriculum = () => {
   const navigate = useNavigate()
@@ -14,28 +13,28 @@ export const AdminCurriculum = () => {
 
   // Show a message while redirecting (or if redirect fails)
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px] pt-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-          <StaggeredEntry>
+    <div className="adm-rise">
+      <div>
+        <div>
+          <>
             <div className="space-y-4">
               {/* Header */}
               <div className="flex items-center gap-3">
                 <Link
                   to="/admin"
-                  className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                  className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                 >
-                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                 </Link>
                 <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
                     <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                   </div>
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                       Curriculum Designs
                     </h1>
-                    <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <p className="text-xs text-adm-muted hidden sm:block">
                       Redirecting to Subjects...
                     </p>
                   </div>
@@ -43,20 +42,19 @@ export const AdminCurriculum = () => {
               </div>
 
               {/* Info Message */}
-              <div className="bg-blue-50 border-2 border-blue-200 rounded-[20px] p-4 sm:p-6">
+              <div className="bg-brand-purple-10 border border-brand-purple-20 rounded-xl p-4 sm:p-6">
                 <div className="flex items-start gap-3">
-                  <Info className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 flex-shrink-0 mt-0.5" />
+                  <Info className="w-5 h-5 sm:w-6 sm:h-6 text-brand-purple flex-shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <h3 className="text-sm sm:text-base font-semibold text-blue-900 mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-2">
                       Curriculum Designs are Managed Through Subjects
                     </h3>
-                    <p className="text-xs sm:text-sm text-blue-800 mb-3" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <p className="text-xs sm:text-sm text-brand-ink mb-3">
                       Curriculum designs are now automatically created when you create a subject. Each subject gets its own curriculum design with the format: <strong>Grade{'{number}'}_{'{SubjectName}'}_Curriculum Design</strong>
                     </p>
                     <Link
                       to="/admin/subjects"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all text-xs sm:text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-purple text-white font-semibold hover:bg-brand-purple transition-all text-xs sm:text-sm"
                     >
                       Go to Manage Subjects
                     </Link>
@@ -64,7 +62,7 @@ export const AdminCurriculum = () => {
                 </div>
               </div>
             </div>
-          </StaggeredEntry>
+          </>
         </div>
       </div>
     </div>

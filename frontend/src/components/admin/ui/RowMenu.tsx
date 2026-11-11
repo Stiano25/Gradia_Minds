@@ -41,7 +41,7 @@ export const RowMenu = ({ items, label = 'Row actions' }: { items: RowMenuItem[]
       {open && (
         <div
           role="menu"
-          className="adm-pop absolute right-0 top-full z-30 mt-1 w-44 origin-top-right rounded-xl border border-adm-line bg-white p-1.5 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
+          className="adm-pop absolute right-0 top-full z-30 mt-1 w-56 origin-top-right rounded-xl border border-adm-line bg-white p-1.5 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
         >
           {items.map((it) => {
             const I = it.icon

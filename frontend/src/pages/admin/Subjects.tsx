@@ -157,9 +157,9 @@ export const AdminSubjects = () => {
       header: 'Subject',
       sortValue: (s) => s.name,
       render: (s) => (
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-[9.5rem] sm:max-w-[28rem]">
           <p className="truncate font-medium">{s.name}</p>
-          {s.description && <p className="truncate text-[13px] text-adm-muted max-w-[44ch]">{s.description}</p>}
+          {s.description && <p className="truncate text-[13px] text-adm-muted">{s.description}</p>}
         </div>
       ),
     },
@@ -183,6 +183,7 @@ export const AdminSubjects = () => {
     {
       key: 'parse',
       header: 'Curriculum',
+      hideOnSmall: true,
       render: (s) => (
         <Button
           size="sm"
@@ -253,6 +254,7 @@ export const AdminSubjects = () => {
             <RowMenu
               label={`Actions for ${s.name}`}
               items={[
+                { label: 'Read curriculum PDF', icon: Sparkle, disabled: parsingSubjectId === s.id, onClick: () => handleParsePDF(s) },
                 { label: 'Edit', icon: PencilSimple, onClick: () => handleEditClick(s) },
                 { label: 'Delete', icon: Trash, danger: true, onClick: () => handleDeleteClick(s) },
               ]}

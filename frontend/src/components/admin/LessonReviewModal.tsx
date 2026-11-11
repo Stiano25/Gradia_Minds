@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Check, ChevronLeft, ChevronRight, Edit, FileText, HelpCircle, ImageIcon, Library, Loader2, RefreshCw, Upload } from 'lucide-react'
+import { Check, CaretLeft, CaretRight, PencilSimple, FileText, Question, Image as ImageIcon, Books, CircleNotch, ArrowsClockwise, UploadSimple } from '@phosphor-icons/react'
 import { Modal } from '@/components/modals/Modal'
 import { api } from '@/lib/api'
 import { modalityLabel } from '@/lib/modalityQuiz'
@@ -475,8 +475,7 @@ export const LessonReviewModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 rounded-full bg-white border-2 border-slate-200 hover:bg-slate-50 transition-all text-sm font-semibold text-slate-700"
-            style={{ fontFamily: 'Manrope, sans-serif' }}
+            className="flex-1 px-4 py-2.5 rounded-lg bg-white border border-adm-line hover:bg-adm-surface transition-all text-sm font-semibold text-brand-ink"
           >
             Close
           </button>
@@ -486,10 +485,9 @@ export const LessonReviewModal = ({
               onEdit(lesson)
               onClose()
             }}
-            className="flex-1 px-4 py-2.5 rounded-full bg-indigo-100 hover:bg-indigo-200 transition-all text-sm font-semibold text-indigo-700 flex items-center justify-center"
-            style={{ fontFamily: 'Manrope, sans-serif' }}
+            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple-10 hover:bg-brand-purple-20 transition-all text-sm font-semibold text-brand-purple flex items-center justify-center"
           >
-            <Edit className="w-4 h-4 mr-2" />
+            <PencilSimple className="w-4 h-4 mr-2" />
             Edit Lesson
           </button>
           <button
@@ -516,21 +514,20 @@ export const LessonReviewModal = ({
                 setApproving(false)
               }
             }}
-            className="flex-1 px-4 py-2.5 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 text-white hover:from-emerald-700 hover:to-green-700 transition-all text-sm font-semibold flex items-center justify-center disabled:opacity-60"
-            style={{ fontFamily: 'Manrope, sans-serif' }}
+            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold flex items-center justify-center disabled:opacity-60"
           >
-            {approving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Check className="w-4 h-4 mr-2" />}
+            {approving ? <CircleNotch className="w-4 h-4 mr-2 animate-spin" /> : <Check className="w-4 h-4 mr-2" />}
             Approve Lesson
           </button>
         </div>
       }
     >
       <div className="space-y-4">
-        <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-adm-muted">
           {lesson.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-full w-fit">
+        <div className="flex flex-wrap gap-2 p-1 bg-brand-purple-10 rounded-full w-fit">
           {(
             [
               { id: 'content' as const, label: 'Content', icon: FileText },
@@ -540,7 +537,7 @@ export const LessonReviewModal = ({
                 label: templateBacked
                   ? `Quiz (${quizTemplates.length} seed${quizTemplates.length === 1 ? '' : 's'})`
                   : `Quiz (${qCount})`,
-                icon: HelpCircle,
+                icon: Question,
               },
             ] as const
           ).map((tab) => {
@@ -552,10 +549,9 @@ export const LessonReviewModal = ({
                 onClick={() => setReviewTab(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                   reviewTab === tab.id
-                    ? 'bg-white text-indigo-800 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-brand-ink '
+                    : 'text-adm-muted hover:text-brand-ink'
                 }`}
-                style={{ fontFamily: 'Manrope, sans-serif' }}
               >
                 <Icon className="w-4 h-4" />
                 {tab.label}
@@ -569,7 +565,6 @@ export const LessonReviewModal = ({
             {!canApprove && (
               <p
                 className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-[10px] px-3 py-2"
-                style={{ fontFamily: 'Manrope, sans-serif' }}
               >
                 You can review the teaching content. Approve stays off until this lesson has quiz questions.
               </p>
@@ -579,23 +574,21 @@ export const LessonReviewModal = ({
                 type="button"
                 onClick={openBlockingBank}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-600 text-white text-sm font-semibold"
-                style={{ fontFamily: 'Manrope, sans-serif' }}
               >
-                <Library className="w-4 h-4" />
+                <Books className="w-4 h-4" />
                 Review {pendingBankCount} pending question{pendingBankCount === 1 ? '' : 's'} blocking this lesson
               </button>
             )}
             {lesson.learningObjectives && lesson.learningObjectives.length > 0 && (
-              <div className="rounded-[16px] border-2 border-indigo-100 bg-indigo-50/60 p-4">
+              <div className="rounded-xl border border-brand-purple-10 bg-brand-purple-10/60 p-4">
                 <p
-                  className="text-xs font-bold uppercase tracking-wide text-indigo-700 mb-2"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                  className="text-xs font-semibold uppercase tracking-wide text-brand-purple mb-2"
                 >
                   Learning objectives
                 </p>
                 <ul className="space-y-1.5">
                   {lesson.learningObjectives.map((obj, i) => (
-                    <li key={i} className="text-sm text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <li key={i} className="text-sm text-brand-ink">
                       {i + 1}. {obj}
                     </li>
                   ))}
@@ -606,10 +599,9 @@ export const LessonReviewModal = ({
             Boolean(lesson.content?.trim()) ? (
               <LessonTeachingFromLesson lesson={lesson} showDiagrams />
             ) : (
-              <div className="rounded-[16px] border-2 border-slate-200 bg-slate-50 p-4">
+              <div className="rounded-xl border border-adm-line bg-adm-surface p-4">
                 <p
-                  className="text-sm text-[#0F172A] whitespace-pre-wrap leading-relaxed"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                  className="text-sm text-brand-ink whitespace-pre-wrap leading-relaxed"
                 >
                   No content text on this lesson.
                 </p>
@@ -621,7 +613,7 @@ export const LessonReviewModal = ({
         {reviewTab === 'visuals' && (
           <div className="space-y-4">
             {briefs.length === 0 ? (
-              <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+              <p className="text-sm text-adm-muted">
                 No visual briefs on this lesson. Approve will skip diagrams.
               </p>
             ) : (
@@ -635,9 +627,8 @@ export const LessonReviewModal = ({
                       type="button"
                       onClick={() => setBriefIndex(i)}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
-                        i === briefIndex ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+                        i === briefIndex ? 'bg-brand-purple text-white' : 'bg-brand-purple-10 text-brand-ink'
                       }`}
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
                     >
                       {isQuestion ? 'Q · ' : 'Teach · '}
                       {b.id || `Diagram ${i + 1}`}
@@ -645,17 +636,17 @@ export const LessonReviewModal = ({
                     )
                   })}
                 </div>
-                <p className="text-xs text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <p className="text-xs text-adm-muted">
                   Teaching diagrams (vb-*) appear in lesson content. Quiz diagrams (qvb-*) are unique per visual question.
                 </p>
 
                 {activeBrief && (
                   <div className="grid gap-4 lg:grid-cols-2">
                     <div className="space-y-3">
-                      <label className="block text-xs font-semibold text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <label className="block text-xs font-semibold text-adm-muted">
                         Diagram type
                         <select
-                          className="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-xl border border-adm-line px-3 py-2 text-sm"
                           value={activeBrief.diagramType || 'labeled_boxes'}
                           onChange={(e) => updateActiveBrief({ diagramType: e.target.value })}
                         >
@@ -666,18 +657,18 @@ export const LessonReviewModal = ({
                           ))}
                         </select>
                       </label>
-                      <label className="block text-xs font-semibold text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <label className="block text-xs font-semibold text-adm-muted">
                         Alt / brief
                         <input
-                          className="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-xl border border-adm-line px-3 py-2 text-sm"
                           value={activeBrief.brief || ''}
                           onChange={(e) => updateActiveBrief({ brief: e.target.value })}
                         />
                       </label>
-                      <label className="block text-xs font-semibold text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <label className="block text-xs font-semibold text-adm-muted">
                         Skill focus
                         <input
-                          className="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-sm"
+                          className="mt-1 w-full rounded-xl border border-adm-line px-3 py-2 text-sm"
                           value={activeBrief.skillFocus || ''}
                           onChange={(e) => updateActiveBrief({ skillFocus: e.target.value })}
                         />
@@ -686,12 +677,11 @@ export const LessonReviewModal = ({
                         {paramFields.map((f) => (
                           <label
                             key={f.key}
-                            className="block text-xs font-semibold text-slate-600"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
+                            className="block text-xs font-semibold text-adm-muted"
                           >
                             {f.label}
                             <input
-                              className="mt-1 w-full rounded-xl border-2 border-slate-200 px-3 py-2 text-sm"
+                              className="mt-1 w-full rounded-xl border border-adm-line px-3 py-2 text-sm"
                               value={String(activeBrief.params?.[f.key] ?? '')}
                               onChange={(e) => updateParam(f.key, e.target.value)}
                             />
@@ -699,8 +689,8 @@ export const LessonReviewModal = ({
                         ))}
                       </div>
                       {activeBrief.diagramType === 'coordinate_plane' && (
-                        <div className="space-y-2 rounded-[12px] border border-indigo-100 bg-indigo-50/40 p-3">
-                          <p className="text-xs font-bold text-indigo-800" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <div className="space-y-2 rounded-[12px] border border-brand-purple-10 bg-brand-purple-10/40 p-3">
+                          <p className="text-xs font-semibold text-brand-ink">
                             Lines (y = mx + c)
                           </p>
                           {[0, 1].map((li) => {
@@ -709,28 +699,28 @@ export const LessonReviewModal = ({
                               : null) || { m: '', c: '', label: '' }
                             return (
                               <div key={li} className="grid grid-cols-3 gap-2">
-                                <label className="text-[10px] font-semibold text-slate-600">
+                                <label className="text-[12px] font-semibold text-adm-muted">
                                   Slope m
                                   <input
-                                    className="mt-0.5 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
+                                    className="mt-0.5 w-full rounded-lg border border-adm-line px-2 py-1.5 text-sm"
                                     value={String(line.m ?? '')}
                                     placeholder="-2/3"
                                     onChange={(e) => updateLineParam(li, 'm', e.target.value)}
                                   />
                                 </label>
-                                <label className="text-[10px] font-semibold text-slate-600">
+                                <label className="text-[12px] font-semibold text-adm-muted">
                                   Intercept c
                                   <input
-                                    className="mt-0.5 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
+                                    className="mt-0.5 w-full rounded-lg border border-adm-line px-2 py-1.5 text-sm"
                                     value={String(line.c ?? '')}
                                     placeholder="0"
                                     onChange={(e) => updateLineParam(li, 'c', e.target.value)}
                                   />
                                 </label>
-                                <label className="text-[10px] font-semibold text-slate-600">
+                                <label className="text-[12px] font-semibold text-adm-muted">
                                   Label
                                   <input
-                                    className="mt-0.5 w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm"
+                                    className="mt-0.5 w-full rounded-lg border border-adm-line px-2 py-1.5 text-sm"
                                     value={String(line.label ?? '')}
                                     onChange={(e) => updateLineParam(li, 'label', e.target.value)}
                                   />
@@ -744,33 +734,30 @@ export const LessonReviewModal = ({
                         <button
                           type="button"
                           onClick={() => activeBrief && runPreview(briefs[briefIndex] || activeBrief)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-100 text-sm font-semibold text-slate-800"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-brand-purple-10 text-sm font-semibold text-brand-ink"
                         >
-                          <RefreshCw className="w-4 h-4" />
+                          <ArrowsClockwise className="w-4 h-4" />
                           Refresh preview
                         </button>
                         <button
                           type="button"
                           disabled={savingVisuals}
                           onClick={saveVisuals}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold disabled:opacity-60"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-brand-purple text-white text-sm font-semibold disabled:opacity-60"
                         >
-                          {savingVisuals ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
+                          {savingVisuals ? <CircleNotch className="w-4 h-4 animate-spin" /> : null}
                           Save visuals
                         </button>
                       </div>
                       <div className="rounded-[12px] border border-amber-100 bg-amber-50/50 p-3 space-y-2">
-                        <p className="text-xs font-bold text-amber-900" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <p className="text-xs font-semibold text-amber-900">
                           Redirect / regenerate figure
                         </p>
                         <input
-                          className="w-full rounded-xl border-2 border-amber-100 px-3 py-2 text-sm bg-white"
+                          className="w-full rounded-xl border border-amber-100 px-3 py-2 text-sm bg-white"
                           placeholder="Optional note e.g. use unit circle for 60°"
                           value={regenNote}
                           onChange={(e) => setRegenNote(e.target.value)}
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
                         />
                         <div className="flex flex-wrap gap-2">
                           <button
@@ -778,19 +765,17 @@ export const LessonReviewModal = ({
                             disabled={regenerating || !activeBrief?.id}
                             onClick={regenerateActiveVisual}
                             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-amber-600 text-white text-sm font-semibold disabled:opacity-60"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
                           >
-                            {regenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+                            {regenerating ? <CircleNotch className="w-4 h-4 animate-spin" /> : <ArrowsClockwise className="w-4 h-4" />}
                             Regenerate for topic
                           </button>
                           <button
                             type="button"
                             disabled={uploadingVisual || !activeBrief?.id}
                             onClick={() => fileInputRef.current?.click()}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border-2 border-slate-200 text-sm font-semibold text-slate-800 disabled:opacity-60"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-adm-line text-sm font-semibold text-brand-ink disabled:opacity-60"
                           >
-                            {uploadingVisual ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                            {uploadingVisual ? <CircleNotch className="w-4 h-4 animate-spin" /> : <UploadSimple className="w-4 h-4" />}
                             Upload own figure
                           </button>
                           <input
@@ -807,20 +792,20 @@ export const LessonReviewModal = ({
                         </div>
                         {(activeBrief as LessonVisualBrief & { source?: string; customUrl?: string })?.source ===
                           'upload' && (
-                          <p className="text-[11px] text-emerald-800" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                          <p className="text-[12px] text-emerald-800">
                             Using admin upload — approve will keep this figure.
                           </p>
                         )}
                       </div>
                       {visualError && (
-                        <p className="text-xs text-red-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <p className="text-xs text-red-600">
                           {visualError}
                         </p>
                       )}
                     </div>
-                    <div className="rounded-[16px] border-2 border-slate-200 bg-white min-h-[200px] flex items-center justify-center p-3 overflow-auto">
+                    <div className="rounded-xl border border-adm-line bg-white min-h-[200px] flex items-center justify-center p-3 overflow-auto">
                       {previewLoading ? (
-                        <Loader2 className="w-6 h-6 animate-spin text-indigo-600" />
+                        <CircleNotch className="w-6 h-6 animate-spin text-brand-purple" />
                       ) : activeBrief.customUrl ||
                         (activeBrief.source === 'upload' &&
                           lesson.visualAssets?.find((a) => a.id === activeBrief.id)?.url) ? (
@@ -839,7 +824,7 @@ export const LessonReviewModal = ({
                           dangerouslySetInnerHTML={{ __html: previewSvg }}
                         />
                       ) : (
-                        <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <p className="text-sm text-adm-muted">
                           No preview yet
                         </p>
                       )}
@@ -854,12 +839,12 @@ export const LessonReviewModal = ({
         {reviewTab === 'quiz' && (
           <div className="space-y-4">
             {templateBacked && (
-              <div className="rounded-[14px] border border-slate-200 bg-slate-50 p-3 space-y-2">
-                <p className="text-xs font-bold text-slate-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+              <div className="rounded-[14px] border border-adm-line bg-adm-surface p-3 space-y-2">
+                <p className="text-xs font-semibold text-brand-ink">
                   {quizTemplates.length} seed template{quizTemplates.length === 1 ? '' : 's'} — real
                   sessions generate additional variants from these
                 </p>
-                <p className="text-[11px] text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <p className="text-[12px] text-adm-muted">
                   {new Set(quizTemplates.map((t) => t.difficulty).filter(Boolean)).size} difficulty
                   tier
                   {new Set(quizTemplates.map((t) => t.difficulty).filter(Boolean)).size === 1
@@ -874,7 +859,7 @@ export const LessonReviewModal = ({
                     ),
                   ].join('; ') || 'selected outcomes'}
                 </p>
-                <ul className="text-[11px] text-slate-600 space-y-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <ul className="text-[12px] text-adm-muted space-y-1">
                   {quizTemplates.map((t) => (
                     <li key={t.id}>
                       <span className="font-semibold">{t.difficulty || 'tier'}</span>
@@ -888,7 +873,6 @@ export const LessonReviewModal = ({
                 {(coverageReport?.stillMissing?.length ?? 0) > 0 && (
                   <p
                     className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-[10px] px-3 py-2"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
                   >
                     Missing template coverage:{' '}
                     {coverageReport!.stillMissing
@@ -900,7 +884,7 @@ export const LessonReviewModal = ({
             )}
             {qCount === 0 && !templateBacked ? (
               <div className="space-y-3">
-                <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <p className="text-sm text-adm-muted">
                   No quiz questions yet. Switch to Content to review the lesson. Approve pending bank items
                   for this sub-strand — they attach automatically.
                 </p>
@@ -909,9 +893,8 @@ export const LessonReviewModal = ({
                     type="button"
                     onClick={openBlockingBank}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-600 text-white text-sm font-semibold"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
                   >
-                    <Library className="w-4 h-4" />
+                    <Books className="w-4 h-4" />
                     Review {pendingBankCount} pending question{pendingBankCount === 1 ? '' : 's'} blocking this lesson
                   </button>
                 )}
@@ -919,24 +902,23 @@ export const LessonReviewModal = ({
                   type="button"
                   onClick={handleTopUpBank}
                   disabled={toppingUp}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold disabled:opacity-50"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-purple text-white text-sm font-semibold disabled:opacity-50"
                 >
-                  {toppingUp ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+                  {toppingUp ? <CircleNotch className="w-4 h-4 animate-spin" /> : <ArrowsClockwise className="w-4 h-4" />}
                   Generate quiz bank
                 </button>
                 {topUpMessage && (
-                  <p className="text-xs text-emerald-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                  <p className="text-xs text-emerald-700">
                     {topUpMessage}
                   </p>
                 )}
               </div>
             ) : (
               <>
-                <div className="rounded-[14px] border border-slate-200 bg-slate-50 p-3 space-y-2">
+                <div className="rounded-[14px] border border-adm-line bg-adm-surface p-3 space-y-2">
                   {!templateBacked && (
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-slate-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <p className="text-xs font-semibold text-brand-ink">
                       Question bank: {bankCoverage.total}/{sessionTarget} · outcomes covered:{' '}
                       {bankCoverage.outcomesCovered}
                       {quizShort ? (
@@ -948,10 +930,9 @@ export const LessonReviewModal = ({
                         <button
                           type="button"
                           onClick={openBlockingBank}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600 text-white text-[11px] font-semibold"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600 text-white text-[12px] font-semibold"
                         >
-                          <Library className="w-3.5 h-3.5" />
+                          <Books className="w-3.5 h-3.5" />
                           Review {pendingBankCount} pending question{pendingBankCount === 1 ? '' : 's'} blocking this lesson
                         </button>
                       )}
@@ -960,13 +941,12 @@ export const LessonReviewModal = ({
                         type="button"
                         onClick={handleTopUpBank}
                         disabled={toppingUp}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-600 text-white text-[11px] font-semibold disabled:opacity-50"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-purple text-white text-[12px] font-semibold disabled:opacity-50"
                       >
                         {toppingUp ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <CircleNotch className="w-3.5 h-3.5 animate-spin" />
                         ) : (
-                          <RefreshCw className="w-3.5 h-3.5" />
+                          <ArrowsClockwise className="w-3.5 h-3.5" />
                         )}
                         Pull approved items
                       </button>
@@ -975,27 +955,27 @@ export const LessonReviewModal = ({
                   </div>
                   )}
                   {topUpMessage && (
-                    <p className="text-xs text-emerald-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <p className="text-xs text-emerald-700">
                       {topUpMessage}
                     </p>
                   )}
-                  <div className="flex flex-wrap gap-2 text-[10px]" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800">
+                  <div className="flex flex-wrap gap-2 text-[12px]">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-purple-10 text-brand-ink">
                       visual {bankCoverage.modality.visual}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
                       text_steps {bankCoverage.modality.text_steps}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-purple-20 text-brand-ink">
                       practice {bankCoverage.modality.practice}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                       recall {bankCoverage.bloom.recall}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-purple-10 text-brand-ink">
                       apply {bankCoverage.bloom.apply}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-purple-10 text-brand-ink">
                       reason {bankCoverage.bloom.reason}
                     </span>
                   </div>
@@ -1004,7 +984,6 @@ export const LessonReviewModal = ({
                     bankCoverage.coverageRemapped > 0) && (
                     <p
                       className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-[10px] px-3 py-2"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
                     >
                       {(coverageReport?.remapped?.length ?? bankCoverage.coverageRemapped) > 0 && (
                         <>
@@ -1034,8 +1013,7 @@ export const LessonReviewModal = ({
                   )}
                   {bankCoverage.qaFlagged > 0 && (
                     <p
-                      className="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-[10px] px-3 py-2"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="text-xs text-brand-ink bg-brand-purple-10 border border-brand-purple-20 rounded-[10px] px-3 py-2"
                     >
                       {bankCoverage.qaFlagged} question{bankCoverage.qaFlagged === 1 ? '' : 's'} flagged
                       for review (automated QA)
@@ -1047,8 +1025,7 @@ export const LessonReviewModal = ({
                       onChange={(e) =>
                         setModalityFilter(e.target.value as typeof modalityFilter)
                       }
-                      className="text-xs rounded-full border border-slate-200 px-3 py-1.5 bg-white"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="text-xs rounded-full border border-adm-line px-3 py-1.5 bg-white"
                     >
                       <option value="all">All modalities</option>
                       <option value="visual">Visual</option>
@@ -1058,8 +1035,7 @@ export const LessonReviewModal = ({
                     <select
                       value={bloomFilter}
                       onChange={(e) => setBloomFilter(e.target.value as typeof bloomFilter)}
-                      className="text-xs rounded-full border border-slate-200 px-3 py-1.5 bg-white"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="text-xs rounded-full border border-adm-line px-3 py-1.5 bg-white"
                     >
                       <option value="all">All bloom levels</option>
                       <option value="recall">Recall</option>
@@ -1071,14 +1047,13 @@ export const LessonReviewModal = ({
                       <select
                         value={qaFilter}
                         onChange={(e) => setQaFilter(e.target.value as typeof qaFilter)}
-                        className="text-xs rounded-full border border-slate-200 px-3 py-1.5 bg-white"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
+                        className="text-xs rounded-full border border-adm-line px-3 py-1.5 bg-white"
                       >
                         <option value="all">All QA status</option>
                         <option value="flagged">QA flagged only</option>
                       </select>
                     )}
-                    <span className="text-[10px] text-slate-500 self-center" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <span className="text-[12px] text-adm-muted self-center">
                       Showing {filteredIndices.length} of {qCount}
                     </span>
                   </div>
@@ -1093,9 +1068,9 @@ export const LessonReviewModal = ({
                       if (prev != null) setCurrentQuestionIndex(prev)
                     }}
                     disabled={filteredIndices.indexOf(safeIndex) <= 0}
-                    className="w-9 h-9 rounded-full border-2 border-slate-200 flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shrink-0"
+                    className="w-9 h-9 rounded-full border border-adm-line flex items-center justify-center disabled:opacity-40 hover:bg-adm-surface shrink-0"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    <CaretLeft className="w-4 h-4" />
                   </button>
                   <div className="flex-1 flex flex-wrap gap-1.5 justify-center max-h-20 overflow-y-auto py-1">
                     {filteredIndices.map((idx) => {
@@ -1114,20 +1089,19 @@ export const LessonReviewModal = ({
                                   ? 'Near duplicate — review'
                                   : modalityLabel(qq.modality)
                           }
-                          className={`w-8 h-8 rounded-full text-xs font-bold transition-all ${
+                          className={`w-8 h-8 rounded-full text-xs font-semibold transition-all ${
                             idx === safeIndex
-                              ? 'bg-indigo-600 text-white'
+                              ? 'bg-brand-purple text-white'
                               : qq.qa_flagged
-                                ? 'bg-rose-200 text-rose-900 ring-2 ring-rose-400'
+                                ? 'bg-brand-purple-20 text-brand-ink ring-2 ring-brand-purple-60'
                                 : qq.flagged_near_duplicate || qq.coverage_remapped
                                   ? 'bg-amber-200 text-amber-900 ring-2 ring-amber-400'
                                   : qq.modality === 'visual'
-                                    ? 'bg-violet-100 text-violet-800'
+                                    ? 'bg-brand-purple-10 text-brand-ink'
                                     : qq.modality === 'text_steps'
                                       ? 'bg-amber-100 text-amber-800'
-                                      : 'bg-slate-100 text-slate-700'
+                                      : 'bg-brand-purple-10 text-brand-ink'
                           }`}
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
                         >
                           {idx + 1}
                         </button>
@@ -1145,13 +1119,13 @@ export const LessonReviewModal = ({
                       filteredIndices.length === 0 ||
                       filteredIndices.indexOf(safeIndex) >= filteredIndices.length - 1
                     }
-                    className="w-9 h-9 rounded-full border-2 border-slate-200 flex items-center justify-center disabled:opacity-40 hover:bg-slate-50 shrink-0"
+                    className="w-9 h-9 rounded-full border border-adm-line flex items-center justify-center disabled:opacity-40 hover:bg-adm-surface shrink-0"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    <CaretRight className="w-4 h-4" />
                   </button>
                 </div>
 
-                <p className="text-center text-xs text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <p className="text-center text-xs text-adm-muted">
                   {templateBacked
                     ? `Seed ${safeIndex + 1} of ${qCount} — real sessions generate additional variants from these`
                     : `Question ${safeIndex + 1} of ${qCount}`}
@@ -1159,42 +1133,37 @@ export const LessonReviewModal = ({
                 </p>
 
                 {q && (
-                  <div className="bg-white rounded-[16px] p-4 sm:p-5 border-2 border-slate-200 space-y-3">
+                  <div className="bg-white rounded-xl p-4 sm:p-5 border border-adm-line space-y-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className="px-2 py-0.5 text-[10px] font-semibold bg-violet-100 text-violet-800 rounded-full"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
+                        className="px-2 py-0.5 text-[12px] font-semibold bg-brand-purple-10 text-brand-ink rounded-full"
                       >
                         {modalityLabel(q.modality)}
                       </span>
                       {q.skillFocus && (
                         <span
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-indigo-100 text-indigo-700 rounded-full"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="px-2 py-0.5 text-[12px] font-semibold bg-brand-purple-10 text-brand-purple rounded-full"
                         >
                           {q.skillFocus}
                         </span>
                       )}
                       {q.bloomLevel && (
                         <span
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-slate-100 text-slate-600 rounded-full capitalize"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="px-2 py-0.5 text-[12px] font-semibold bg-brand-purple-10 text-adm-muted rounded-full capitalize"
                         >
                           {q.bloomLevel}
                         </span>
                       )}
                       {q.interactionType && (
                         <span
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-teal-100 text-teal-800 rounded-full"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="px-2 py-0.5 text-[12px] font-semibold bg-teal-100 text-teal-800 rounded-full"
                         >
                           {q.interactionType}
                         </span>
                       )}
                       {q.flagged_near_duplicate && (
                         <span
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-amber-100 text-amber-900 rounded-full border border-amber-300"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="px-2 py-0.5 text-[12px] font-semibold bg-amber-100 text-amber-900 rounded-full border border-amber-300"
                           title="Generated stem is very similar to a past-paper exemplar"
                         >
                           Near duplicate — review
@@ -1202,8 +1171,7 @@ export const LessonReviewModal = ({
                       )}
                       {q.coverage_remapped && (
                         <span
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-amber-100 text-amber-900 rounded-full border border-amber-300"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="px-2 py-0.5 text-[12px] font-semibold bg-amber-100 text-amber-900 rounded-full border border-amber-300"
                           title="This question was reassigned to cover an outcome that had no dedicated question"
                         >
                           Coverage remapped
@@ -1211,8 +1179,7 @@ export const LessonReviewModal = ({
                       )}
                       {q.qa_flagged && (
                         <span
-                          className="px-2 py-0.5 text-[10px] font-semibold bg-rose-100 text-rose-900 rounded-full border border-rose-300"
-                          style={{ fontFamily: 'Manrope, sans-serif' }}
+                          className="px-2 py-0.5 text-[12px] font-semibold bg-brand-purple-10 text-brand-ink rounded-full border border-brand-purple-40"
                           title={q.qa_issue || 'Automated QA flagged this question'}
                         >
                           QA flagged{q.qa_issue ? `: ${q.qa_issue}` : ''}
@@ -1221,9 +1188,9 @@ export const LessonReviewModal = ({
                     </div>
 
                     {q.modality === 'text_steps' && !showColumnAddition && q.steps && q.steps.length > 0 ? (
-                      <ol className="list-decimal pl-5 space-y-1 text-sm text-slate-700 bg-amber-50 border border-amber-100 rounded-[12px] p-3">
+                      <ol className="list-decimal pl-5 space-y-1 text-sm text-brand-ink bg-amber-50 border border-amber-100 rounded-[12px] p-3">
                         {q.steps.map((s, i) => (
-                          <li key={i} style={{ fontFamily: 'Manrope, sans-serif' }}>
+                          <li key={i}>
                             <MathText text={s} />
                           </li>
                         ))}
@@ -1231,7 +1198,7 @@ export const LessonReviewModal = ({
                     ) : null}
 
                     {q.modality === 'visual' && !showColumnAddition && (
-                      <div className="rounded-[12px] border border-violet-100 bg-violet-50/50 p-3 text-xs text-violet-800" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <div className="rounded-[12px] border border-brand-purple-10 bg-brand-purple-10/50 p-3 text-xs text-brand-ink">
                         {q.diagramBriefId && /^vb-\d+$/i.test(q.diagramBriefId) ? (
                           <p className="text-amber-800 font-semibold mb-1">
                             Shares teaching diagram {q.diagramBriefId} — regenerate this lesson for a per-question figure.
@@ -1259,7 +1226,7 @@ export const LessonReviewModal = ({
                             return <img src={diagramUrlForQuestion(q)!} alt="" className="mt-2 max-h-40 mx-auto" />
                           }
                           return (
-                            <p className="text-violet-600 mt-1">SVG renders on approve (preview under Visuals tab).</p>
+                            <p className="text-brand-purple mt-1">SVG renders on approve (preview under Visuals tab).</p>
                           )
                         })()}
                       </div>
@@ -1274,12 +1241,12 @@ export const LessonReviewModal = ({
                             : 'Add.'
                           : q.question || ''
                       }
-                      className="text-base sm:text-lg font-semibold text-[#0F172A]"
+                      className="text-base sm:text-lg font-semibold text-brand-ink"
                     />
 
                     {q.interactionType === 'numeric_entry' && (
-                      <div className="rounded-[16px] border-2 border-indigo-200 bg-indigo-50 p-4 space-y-2">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
+                      <div className="rounded-xl border border-brand-purple-20 bg-brand-purple-10 p-4 space-y-2">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-brand-purple">
                           {showColumnAddition
                             ? columnOperation === 'subtract'
                               ? 'Column subtraction'
@@ -1294,7 +1261,7 @@ export const LessonReviewModal = ({
                             steps={additionWorkedSteps(Number(q.params?.a), Number(q.params?.b))}
                           />
                         ) : showColumnAddition ? (
-                          <div className="flex justify-center bg-white rounded-[12px] border border-indigo-100">
+                          <div className="flex justify-center bg-white rounded-[12px] border border-brand-purple-10">
                             <ColumnOperation
                               a={Number(q.params?.a)}
                               b={Number(q.params?.b)}
@@ -1304,11 +1271,11 @@ export const LessonReviewModal = ({
                             />
                           </div>
                         ) : (
-                          <div className="min-h-12 rounded-[12px] border-2 border-indigo-200 bg-white flex items-center justify-center text-2xl font-black text-slate-400">
+                          <div className="min-h-12 rounded-[12px] border border-brand-purple-20 bg-white flex items-center justify-center text-2xl font-black text-adm-muted">
                             —
                           </div>
                         )}
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-adm-muted">
                           Learner types the answer. Expected from formula
                           {q.answerFormula ? ` ${q.answerFormula}` : ''}.
                         </p>
@@ -1323,21 +1290,20 @@ export const LessonReviewModal = ({
                       return (
                         <div
                           key={optIdx}
-                          className={`p-3 rounded-[12px] border-2 ${
-                            isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'
+                          className={`p-3 rounded-[12px] border ${
+                            isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-adm-surface border-adm-line'
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-semibold text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                            <span className="text-xs font-semibold text-adm-muted">
                               {String.fromCharCode(65 + optIdx)}.
                             </span>
-                            <span className="text-sm text-[#0F172A] flex-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                            <span className="text-sm text-brand-ink flex-1">
                               <OptionVisual option={option} compact />
                             </span>
                             {isCorrect && (
                               <span
-                                className="ml-auto px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-700 rounded-full"
-                                style={{ fontFamily: 'Manrope, sans-serif' }}
+                                className="ml-auto px-2 py-0.5 text-[12px] font-semibold bg-emerald-100 text-emerald-700 rounded-full"
                               >
                                 Correct
                               </span>
@@ -1350,20 +1316,18 @@ export const LessonReviewModal = ({
                                   ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                                   : 'bg-red-50 border-red-200 text-red-800'
                               }`}
-                              style={{ fontFamily: 'Manrope, sans-serif' }}
                             >
                               <MathText text={optExplanation} />
                             </p>
                           )}
                           {!isCorrect && misconception && (
-                            <p className="mt-1 text-[11px] text-amber-800" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                            <p className="mt-1 text-[12px] text-amber-800">
                               Diagnoses: <MathText text={misconception} />
                             </p>
                           )}
                           {rationale && (
                             <p
-                              className="mt-1 text-[11px] text-slate-600"
-                              style={{ fontFamily: 'Manrope, sans-serif' }}
+                              className="mt-1 text-[12px] text-adm-muted"
                               title="Full reasoning for reviewers — not shown to learners"
                             >
                               Reviewer note: <MathText text={rationale} />

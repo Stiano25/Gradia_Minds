@@ -108,7 +108,7 @@ export const LearnerProgress = () => {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              CBC Competency & Mastery Tracking • Level {level} {levelTitle}
+              Competency & Mastery Tracking • Level {level} {levelTitle}
             </p>
           </div>
         </div>
@@ -240,7 +240,7 @@ export const LearnerProgress = () => {
                 className="text-base font-bold text-slate-800"
                 style={{ fontFamily: 'Manrope, sans-serif' }}
               >
-                CBC Core Competency Radar
+                Core Competency Radar
               </h3>
               <p className="text-xs text-slate-500">Holistic performance across the 7 national pillars</p>
             </div>
@@ -276,7 +276,7 @@ export const LearnerProgress = () => {
             className="text-base font-bold text-slate-800 mb-1"
             style={{ fontFamily: 'Manrope, sans-serif' }}
           >
-            CBC Rubric Levels
+            Performance Levels
           </h3>
           <p className="text-xs text-slate-500 mb-4">Competency evaluation distribution</p>
 

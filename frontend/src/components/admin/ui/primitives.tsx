@@ -177,7 +177,7 @@ export const Dialog = ({
   description?: string
   children: ReactNode
   footer?: ReactNode
-  width?: 'sm' | 'md' | 'lg' | 'xl'
+  width?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
   /** Disable close while a long operation runs. */
   locked?: boolean
 }) => {
@@ -194,7 +194,7 @@ export const Dialog = ({
   }, [open, locked, onClose])
 
   if (!open) return null
-  const w = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' }[width]
+  const w = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl', full: 'max-w-6xl' }[width]
 
   return (
     <div className="adm fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
