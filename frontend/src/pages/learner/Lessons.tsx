@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { learnerButton } from '@/lib/learnerUi'
-import { ArrowLeft, Play, Clock, Lock } from 'lucide-react'
+import { ArrowLeft, Play, Clock, Lock, Check } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { LazyLottie } from '@/components/ui/LazyLottie'
 import { animationKeyForSubjectId, type AnimationKey } from '@/lib/lottieAnimations'
@@ -91,15 +91,14 @@ export const LearnerLessons = () => {
 
   // Sort and categorize lessons by completion status
   const categorizeLessons = (lessonList: LessonWithUnlock[]) => {
-    const incomplete: LessonWithUnlock[] = [] // < 60%
-    const partiallyCompleted: LessonWithUnlock[] = [] // >= 60% && < 100%
-    const fullyCompleted: LessonWithUnlock[] = [] // 100%
+    const incomplete: LessonWithUnlock[] = [] // not started
+    const partiallyCompleted: LessonWithUnlock[] = [] // started, skills not known yet
+    const fullyCompleted: LessonWithUnlock[] = [] // skills known
 
     lessonList.forEach(lesson => {
-      const progress = lesson.isCompleted ? 100 : (lesson.progress || 0)
-      if (progress >= 100) {
+      if (lesson.isCompleted) {
         fullyCompleted.push(lesson)
-      } else if (progress >= 60) {
+      } else if ((lesson.progress || 0) > 0) {
         partiallyCompleted.push(lesson)
       } else {
         incomplete.push(lesson)
@@ -170,10 +169,9 @@ export const LearnerLessons = () => {
   const mainPriorityLesson = useMemo(() => {
     if (lessons.length === 0) return null
     
-    // Find first incomplete (< 60%) unlocked lesson
+    // Find first unlocked lesson whose skills are not known yet
     const incompleteUnlocked = lessons.find(l => {
-      const progress = l.isCompleted ? 100 : (l.progress || 0)
-      return l.isUnlocked && progress < 60
+      return l.isUnlocked && !l.isCompleted
     })
     
     if (incompleteUnlocked) return incompleteUnlocked
@@ -226,8 +224,8 @@ export const LearnerLessons = () => {
     
     // Determine completion status
     const isFullyCompleted = progressPercentage >= 100
-    const isPartiallyCompleted = progressPercentage >= 60 && progressPercentage < 100
-    const isIncomplete = progressPercentage < 60
+    const isPartiallyCompleted = !lesson.isCompleted && progressPercentage > 0
+    const isIncomplete = !lesson.isCompleted && progressPercentage === 0
 
     // Flat status theming: one solid fill, one solid edge, per state.
     let barTone = 'bg-ev-pink'
@@ -266,8 +264,8 @@ export const LearnerLessons = () => {
         )}
         {isFullyCompleted && (
           <div className="absolute -top-2 right-3 rotate-[-3deg] z-20">
-            <span className="inline-flex px-3 py-1 rounded-2xl border-2 border-ev-green-edge bg-ev-green text-[10px] font-black text-white">
-              Completed ✓
+            <span className="inline-flex px-3 py-1 rounded-2xl border-2 border-ev-green-edge bg-ev-green text-[10px] font-black text-white items-center gap-1">
+              Completed <Check className="w-3 h-3" weight="bold" aria-hidden />
             </span>
           </div>
         )}
@@ -282,7 +280,7 @@ export const LearnerLessons = () => {
         {isLocked && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-ev-lg z-10">
             <div className="text-center">
-              <Lock className="w-8 h-8 text-ev-muted mx-auto mb-2" strokeWidth={2.5} />
+              <Lock className="w-8 h-8 text-ev-muted mx-auto mb-2" weight="bold" />
               <p className="text-xs font-semibold text-ev-muted"  >
                 Complete previous lesson to unlock
               </p>
@@ -324,7 +322,7 @@ export const LearnerLessons = () => {
               {lesson.difficulty}
             </span>
             <div className="flex items-center gap-1 ml-auto text-xs text-ev-muted font-medium"  >
-              <Clock className="w-3.5 h-3.5" strokeWidth={2.5} />
+              <Clock className="w-3.5 h-3.5" weight="bold" />
               <span>{lesson.duration}m</span>
             </div>
           </div>
@@ -350,12 +348,12 @@ export const LearnerLessons = () => {
             <div className="flex items-center justify-between mb-2">
               {isLocked ? (
                 <div className="flex items-center gap-1.5 text-ev-muted font-semibold text-sm"  >
-                  <Lock className="w-4 h-4" strokeWidth={2.5} />
+                  <Lock className="w-4 h-4" weight="bold" />
                   <span>Locked</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5 text-ev-pink-edge font-semibold text-sm group-hover:gap-2 transition-all"  >
-                  <Play className="w-4 h-4 fill-current" strokeWidth={2.5} />
+                  <Play className="w-4 h-4" weight="fill" />
                   <span>Start Lesson</span>
                 </div>
               )}

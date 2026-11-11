@@ -1,3 +1,4 @@
+import { cleanHint } from '../../utils/questionHint.js';
 import { generateContent } from '../../providers/contentProvider.js';
 import { SubStrand } from '../../models/SubStrand.js';
 import { Strand } from '../../models/Strand.js';
@@ -744,6 +745,7 @@ export const normalizeQuiz = (
       options,
       correctAnswerIndex,
       explanation: q.explanation || '',
+      ...(cleanHint(q.hint, { options, correctAnswerIndex }) ? { hint: cleanHint(q.hint, { options, correctAnswerIndex }) } : {}),
       // The model now emits one compact distractor reason per wrong option.
       // Expand it locally into the display-space array instead of paying for
       // both distractors[] and optionExplanations[] in every generated item.
@@ -1237,7 +1239,7 @@ Topic: ${ctx.subject.name} · ${ctx.strand.name} · ${ctx.subStrand.name}
 ${buildComplexityBlock(ctx.grade, band, ageGroup)}
 ${avoidBlock}
 Use bloomLevel "understand" or "apply" (mix). Use the same COMPACT shape as the main bank:
-interactionType (multiple_choice, numeric_entry, or drag_to_target), question, options(3-4) and correctAnswerIndex for multiple_choice (options may be {diagramType,params} picture options), or params{a,b,layout:"vertical"}+answerFormula and question "Add." for numeric_entry, or params{a,b,target,objectPool,objectKind}+answerFormula for drag_to_target, explanation (max 16 words), distractors[{optionIndex,misconception max 8 words}] for MCQ, reviewRationale[{optionIndex,text}] for EVERY MCQ option, learningOutcomeIndex (from the uncovered list), bloomLevel, modality (visual|text_steps|practice), difficulty (easy|intermediate|advanced).
+interactionType (multiple_choice, numeric_entry, or drag_to_target), question, options(3-4) and correctAnswerIndex for multiple_choice (options may be {diagramType,params} picture options), or params{a,b,layout:"vertical"}+answerFormula and question "Add." for numeric_entry, or params{a,b,target,objectPool,objectKind}+answerFormula for drag_to_target, explanation (max 16 words), hint (max 12 words: a nudge about what to notice or try, never the answer, never a number from the options, never the question reworded), distractors[{optionIndex,misconception max 8 words}] for MCQ, reviewRationale[{optionIndex,text}] for EVERY MCQ option, learningOutcomeIndex (from the uncovered list), bloomLevel, modality (visual|text_steps|practice), difficulty (easy|intermediate|advanced).
 reviewRationale is admin-review-only: 1-2 sentences, 20-30 words per option, saying precisely why that option is right or exactly what mistake produces it. Keep "explanation" and "misconception" as short as stated — they are learner-facing.
 Only tag a question visual when its content is genuinely visual, and then include a real "diagram" object with specific params. Otherwise use practice or text_steps.
 Do NOT include id, type, points, skillFocus, optionExplanations or feedback fields; the server adds them.

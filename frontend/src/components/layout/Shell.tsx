@@ -1,23 +1,11 @@
 import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import {
-  GraduationCap,
-  Menu,
-  X,
-  LogOut,
-  LayoutDashboard,
-  BookOpen,
-  Sparkles,
-  Award,
-  TrendingUp,
-  Search,
-  Heart,
-} from 'lucide-react'
+import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, BookOpen, Sparkle as Sparkles, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
-import { GamificationBadge } from './GamificationBadge'
+import { RewardsChip } from './RewardsChip'
 import { GlobalSearchModal } from './GlobalSearchModal'
 
 interface ShellProps {
@@ -163,10 +151,10 @@ export const Shell = ({ children }: ShellProps) => {
               </kbd>
             </button>
 
-            {/* Gamification Badge (Learner view) */}
-            {!isAdmin && <GamificationBadge />}
+            {/* Children see stars and the weekly goal, and no notification bell. */}
+            {!isAdmin && !isParent && <RewardsChip />}
 
-            <NotificationBell isAdmin={isAdmin} />
+            {isAdmin && <NotificationBell />}
 
             <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
               {isAdmin ? (

@@ -8,7 +8,7 @@ import { Strand } from '../../models/Strand.js';
 import { Lesson } from '../../models/Lesson.js';
 import { SkillMastery } from '../../models/SkillAttempt.js';
 import { loadStrandUnitUnlock } from './unitGatingService.js';
-import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
+import { progressMeetsUnlock, lessonIsDone, unlockFlagsForSequence, MOVE_ON_P_KNOW } from '../../utils/lessonUnlock.js';
 import { complexityBandKey, usesQuestNavigation } from '../../utils/complexityBands.js';
 import { outcomeKey } from '../../utils/outcomeKey.js';
 import {
@@ -59,7 +59,7 @@ const lessonNeed = (lesson, masteryByKey) => {
       (row.bktPKnow != null && row.bktPKnow < 0.4)
   );
   const mastered = rows.length === keys.length && rows.every(
-    (row) => row.bktPKnow != null && row.bktPKnow > 0.9
+    (row) => row.bktPKnow != null && row.bktPKnow >= MOVE_ON_P_KNOW
   );
   return {
     score: weakRows.length * 60 + rows.filter((row) => row.status === 'developing').length * 10,
@@ -70,7 +70,7 @@ const lessonNeed = (lesson, masteryByKey) => {
 
 /**
  * Walk the learner's grade catalog in curriculum order and return the first
- * unlocked lesson that is not yet satisfied (completed or ≥ 60%).
+ * unlocked lesson that is not yet satisfied (skills known).
  */
 export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } = {}) => {
   const navigationMode = usesQuestNavigation(grade) ? 'quest' : 'browse';
@@ -133,9 +133,8 @@ export const resolveNextTask = async (userId, grade, { extraSatisfiedIds = [] } 
           const candidate = {
             lessonId: row.id,
             progress: Number(progress.get(row.id)?.progress) || 0,
-            retake:
-              Number(progress.get(row.id)?.progress) < 60 &&
-              !!progress.get(row.id)?.session_review,
+            // Played before but the skills are not known yet.
+            retake: !!progress.get(row.id)?.session_review,
             subject,
             strand,
             subStrand: unit,
@@ -223,9 +222,9 @@ export const listLessonChoices = async (userId, grade) => {
       Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
     );
     for (const strand of strands) {
-      const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
+      const { subStrands, lessonsBySub, progressByLessonId, unlockProgress, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
-      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progressByLessonId);
+      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
       const visible = (subStrands || []).filter(
         (ss) => (lessonsBySub.get(ss.id) || []).length > 0
       );
@@ -236,7 +235,7 @@ export const listLessonChoices = async (userId, grade) => {
         const lessons = sortLessons(lessonsBySub.get(unit.id) || []);
         for (let i = 0; i < lessons.length; i++) {
           const row = lessons[i];
-          const prev = i > 0 ? progressByLessonId.get(lessons[i - 1].id) : null;
+          const prev = i > 0 ? unlockProgress.get(lessons[i - 1].id) : null;
           const p = progressByLessonId.get(row.id);
           choices.push({
             lessonId: row.id,

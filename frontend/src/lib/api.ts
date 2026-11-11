@@ -548,6 +548,7 @@ class ApiClient {
         submittedValue?: string | number
         submittedPairs?: number[][]
         responseTimeMs: number
+        hintUsed?: boolean
       }
     ) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-next`, {
@@ -561,6 +562,10 @@ class ApiClient {
     getLessonChoices: () => this.request<unknown>('/learner/lesson-choices'),
     getPath: () => this.request<any>('/learner/path'),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
+    getRewards: () =>
+      this.request<{ totalStars: number; weekLessons: number; weeklyGoal: number; weekStart: string }>(
+        '/learner/rewards'
+      ),
   };
 
   parent = {

@@ -1,20 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import {
-  Search,
-  BookOpen,
-  LayoutDashboard,
-  Award,
-  Sparkles,
-  BarChart3,
-  Layers,
-  FileText,
-  HelpCircle,
-  Users,
-  Library,
-  CornerDownLeft,
-} from 'lucide-react'
+import { MagnifyingGlass as Search, BookOpen, SquaresFour as LayoutDashboard, Medal as Award, Sparkle as Sparkles, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 interface SearchItem {
@@ -50,7 +37,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   {
     id: 'l-progress',
     title: 'Learning Analytics & Progress',
-    subtitle: 'Track mastery, study streaks and performance trajectory',
+    subtitle: 'Track mastery, stars and performance trajectory',
     path: '/learner/progress',
     category: 'Navigation',
     icon: BarChart3,

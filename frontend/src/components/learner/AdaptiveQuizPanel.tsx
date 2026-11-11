@@ -13,7 +13,7 @@ import {
   prefetchAnswerCharacters,
 } from './quiz/AnswerCharacterReaction'
 import { LiveInteraction, ReviewInteraction } from './quiz/interactionRegistry'
-import type { AdaptiveQuestion, LiveFlash, QuizOption, ReviewItem } from './quiz/types'
+import type { AdaptiveQuestion, LessonRewards, LiveFlash, QuizOption, ReviewItem } from './quiz/types'
 import type { Lesson } from '@/types'
 import { CheckpointHud } from './path/CheckpointHud'
 import type { ObstacleKey } from '@/lib/learnerPathRoad'
@@ -75,6 +75,7 @@ type NextResponse = {
   review?: ReviewPayload
   completed?: boolean
   topicMastered?: boolean
+  rewards?: LessonRewards
 }
 
 const optionText = (opt: QuizOption | undefined) =>
@@ -109,7 +110,12 @@ interface AdaptiveQuizPanelProps {
   lesson: Lesson & { isCompleted?: boolean; sessionReview?: unknown; progress?: number }
   lessonId: string
   preferredModality: string
-  onSessionComplete?: (pct: number, passed: boolean, topicMastered?: boolean) => void
+  onSessionComplete?: (
+    pct: number,
+    passed: boolean,
+    topicMastered?: boolean,
+    rewards?: LessonRewards
+  ) => void
   resolveDiagramUrl?: (briefId?: string | null) => string | null
   /** Last lesson of a unit — meter shrinks on correct answers only. */
   checkpoint?: CheckpointEncounter | null
@@ -149,6 +155,8 @@ export const AdaptiveQuizPanel = ({
   )
   const [selected, setSelected] = useState<number | null>(null)
   const [flash, setFlash] = useState<LiveFlash | null>(null)
+  // Question id whose hint the child has opened. Sent with the answer so it counts as guided practice.
+  const [hintOpenFor, setHintOpenFor] = useState<string | null>(null)
   const [review, setReview] = useState<ReviewPayload | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [soundOn, setSoundOn] = useState(isQuizSoundOn)
@@ -172,11 +180,15 @@ export const AdaptiveQuizPanel = ({
     if (earlyPrimary) prefetchAnswerCharacters()
   }, [earlyPrimary])
 
-  const notifySessionComplete = (payload: ReviewPayload, completed?: boolean, topicMastered?: boolean) => {
-    const firstTryPct = payload.score?.percentage ?? 0
-    const passing = Math.max(lesson.quiz?.passingScore || 60, 60)
-    const passed = typeof completed === 'boolean' ? completed : firstTryPct >= passing
-    onCompleteRef.current?.(displayPctFromReview(payload, lesson.grade), passed, !!topicMastered)
+  const notifySessionComplete = (
+    payload: ReviewPayload,
+    completed?: boolean,
+    topicMastered?: boolean,
+    rewards?: LessonRewards
+  ) => {
+    // The server decides: a lesson is passed when the child knows its skills.
+    const passed = completed === true
+    onCompleteRef.current?.(displayPctFromReview(payload, lesson.grade), passed, !!topicMastered, rewards)
   }
 
   useEffect(() => {
@@ -274,6 +286,7 @@ export const AdaptiveQuizPanel = ({
         submittedValue,
         submittedPairs,
         responseTimeMs,
+        ...(hintOpenFor === question.id ? { hintUsed: true } : {}),
       })) as NextResponse
 
       if (res.lastAnswer) {
@@ -327,7 +340,7 @@ export const AdaptiveQuizPanel = ({
       setReview(res.review)
       setQuestion(null)
       setHeldLabel(null)
-      notifySessionComplete(res.review, res.completed, res.topicMastered)
+      notifySessionComplete(res.review, res.completed, res.topicMastered, res.rewards)
     } else {
       setQuestion(res.question)
       setSelected(null)
@@ -526,6 +539,24 @@ export const AdaptiveQuizPanel = ({
           <AnswerCharacterReaction correct={flash.correct} runKey={`${question.id}-${flash.correct}`} />
         ) : null}
       </div>
+      {question.hint && !flash ? (
+        hintOpenFor === question.id ? (
+          <p
+            className="rounded-ev-md bg-brand-sun/15 px-4 py-3 font-caveat text-xl text-brand-ink"
+            data-quiz-hint="true"
+          >
+            {question.hint}
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setHintOpenFor(question.id)}
+            className="min-h-12 rounded-full border-2 border-brand-sun px-5 font-outfit text-base font-bold text-brand-ink hover:bg-brand-sun/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+          >
+            Need a hint?
+          </button>
+        )
+      ) : null}
     </div>
   )
 }

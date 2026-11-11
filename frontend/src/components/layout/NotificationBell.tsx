@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Bell, Check, Sparkles, BookOpen, Award, CheckCircle2, Trash2 } from 'lucide-react'
+import { Bell, Check, Sparkle as Sparkles, BookOpen, Medal as Award, CheckCircle as CheckCircle2, Trash as Trash2 } from '@phosphor-icons/react'
 
 export interface AppNotification {
   id: string
@@ -38,37 +38,11 @@ const DEFAULT_ADMIN_NOTIFICATIONS: AppNotification[] = [
   },
 ]
 
-const DEFAULT_LEARNER_NOTIFICATIONS: AppNotification[] = [
-  {
-    id: 'l-1',
-    title: 'Learning Streak Active! 🔥',
-    message: 'You have logged in 3 days in a row. Complete 1 more lesson to earn 50 XP!',
-    time: '5m ago',
-    read: false,
-    type: 'badge',
-  },
-  {
-    id: 'l-2',
-    title: 'New Practice Quiz Available',
-    message: 'Test your understanding on "Multiplication & Division" with 5 quick questions.',
-    time: '2h ago',
-    read: false,
-    type: 'quiz',
-  },
-  {
-    id: 'l-3',
-    title: 'Badge Unlocked 🏆',
-    message: 'Congratulations! You earned the "Quick Thinker" badge in Mathematics.',
-    time: '1d ago',
-    read: true,
-    type: 'badge',
-  },
-]
-
-export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
+/** Admin only. Children get no bell, and parents hear through push notifications later. */
+export const NotificationBell = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState<AppNotification[]>(() =>
-    isAdmin ? DEFAULT_ADMIN_NOTIFICATIONS : DEFAULT_LEARNER_NOTIFICATIONS
+    DEFAULT_ADMIN_NOTIFICATIONS
   )
   const dropdownRef = useRef<HTMLDivElement>(null)
 
