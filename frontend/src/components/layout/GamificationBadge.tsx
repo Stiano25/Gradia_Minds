@@ -107,7 +107,7 @@ export const GamificationBadge = () => {
               <div className="flex items-center justify-between text-xs py-1 px-2 rounded-xl bg-indigo-50/50 text-indigo-900 font-medium">
                 <span className="flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-                  Complete a CBC Lesson
+                  Complete a lesson
                 </span>
                 <span className="font-bold text-indigo-700">+50 XP</span>
               </div>

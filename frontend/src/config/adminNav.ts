@@ -1,91 +1,116 @@
 import {
-  LayoutDashboard,
-  BookOpen,
+  SquaresFour,
+  Books,
   GraduationCap,
-  Library,
-  Users,
-  BarChart3,
-  ClipboardList,
-  type LucideIcon,
-} from 'lucide-react'
+  Exam,
+  UsersThree,
+  ChartLineUp,
+  ClipboardText,
+  type Icon,
+} from '@phosphor-icons/react'
 
 export type AdminNavItem = {
   label: string
-  shortLabel?: string
   path: string
-  icon: LucideIcon
-  /** Exact match only (dashboard). Default: path prefix. */
+  icon: Icon
+  /** Exact match only (home). Default: path prefix. */
   exact?: boolean
   description: string
 }
 
-/** Primary admin destinations — keep this list short and workflow-ordered. */
-export const adminNavItems: AdminNavItem[] = [
+export type AdminNavGroup = {
+  /** No label for the top group (Overview). */
+  label?: string
+  items: AdminNavItem[]
+}
+
+/** Grouped by job: build content, look after people, read the numbers. */
+export const adminNavGroups: AdminNavGroup[] = [
   {
-    label: 'Dashboard',
-    path: '/admin',
-    icon: LayoutDashboard,
-    exact: true,
-    description: 'Overview and where to start',
+    items: [
+      {
+        label: 'Overview',
+        path: '/admin',
+        icon: SquaresFour,
+        exact: true,
+        description: 'Where things stand and what to do next',
+      },
+    ],
   },
   {
-    label: 'Subjects',
-    path: '/admin/subjects',
-    icon: GraduationCap,
-    description: 'Add subjects and parse curriculum PDFs',
+    label: 'Content',
+    items: [
+      {
+        label: 'Subjects',
+        path: '/admin/subjects',
+        icon: GraduationCap,
+        description: 'Add subjects and read in curriculum PDFs',
+      },
+      {
+        label: 'Lessons',
+        path: '/admin/lessons',
+        icon: Books,
+        description: 'Generate, review and approve lessons',
+      },
+      {
+        label: 'Exam bank',
+        path: '/admin/knowledge',
+        icon: Exam,
+        description: 'Upload past papers to ground AI quizzes',
+      },
+    ],
   },
   {
-    label: 'Lessons',
-    path: '/admin/lessons',
-    icon: BookOpen,
-    description: 'Generate, review, and approve lessons',
+    label: 'People',
+    items: [
+      {
+        label: 'Users',
+        path: '/admin/users',
+        icon: UsersThree,
+        description: 'Learners, parents and admins',
+      },
+      {
+        label: 'Reports',
+        path: '/admin/reports',
+        icon: ClipboardText,
+        description: 'Learner strengths and weaknesses',
+      },
+    ],
   },
   {
-    label: 'Exam bank',
-    shortLabel: 'Exams',
-    path: '/admin/knowledge',
-    icon: Library,
-    description: 'Upload past papers to ground AI quizzes',
-  },
-  {
-    label: 'Users',
-    path: '/admin/users',
-    icon: Users,
-    description: 'Learners and admins',
-  },
-  {
-    label: 'Reports',
-    path: '/admin/reports',
-    icon: ClipboardList,
-    description: 'Learner strengths and weaknesses',
-  },
-  {
-    label: 'Analytics',
-    path: '/admin/analytics',
-    icon: BarChart3,
-    description: 'Usage and engagement',
+    label: 'Insight',
+    items: [
+      {
+        label: 'Analytics',
+        path: '/admin/analytics',
+        icon: ChartLineUp,
+        description: 'Usage and engagement',
+      },
+    ],
   },
 ]
 
-/** Numbered curriculum workflow for dashboard / page hints. */
+export const adminNavItems: AdminNavItem[] = adminNavGroups.flatMap((g) => g.items)
+
+/** Content workflow shown on the overview page. */
 export const adminWorkflowSteps = [
   {
     step: 1,
-    title: 'Subjects',
+    title: 'Add a subject',
     path: '/admin/subjects',
-    detail: 'Create a subject and upload / parse the CBC PDF',
+    detail: 'Create the subject and upload its curriculum PDF so strands can be read in.',
   },
   {
     step: 2,
-    title: 'Exam bank',
+    title: 'Add past papers',
     path: '/admin/knowledge',
-    detail: 'Optional: upload past papers so quizzes match real exams',
+    detail: 'Optional. Past papers help quizzes match real exam style.',
   },
   {
     step: 3,
-    title: 'Lessons',
+    title: 'Generate lessons',
     path: '/admin/lessons',
-    detail: 'Pick subject → strand → sub-strand, then generate & approve',
+    detail: 'Pick a subject, strand and sub-strand, then generate and approve.',
   },
 ]
 

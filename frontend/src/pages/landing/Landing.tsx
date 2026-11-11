@@ -82,7 +82,7 @@ export const Landing = () => {
                 className="inline-flex items-center gap-2 rounded-3xl border border-indigo-200/50 bg-indigo-50/30 px-3 py-1.5 text-[11px] font-medium text-text-secondary"
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-                Built for Kenyan CBC classrooms and busy parents
+                Built for Kenyan classrooms and busy parents
               </motion.span>
 
               <div className="space-y-3">
@@ -256,7 +256,7 @@ export const Landing = () => {
               {
                 step: 'Step 2',
                 title: 'Translate into meaningful insights',
-                description: 'EduVibe organises this data into CBC-friendly skills, strands and sub-strands, so you can see strengths and gaps at learner and class level.',
+                description: 'EduVibe organises this data into curriculum-friendly skills, strands and sub-strands, so you can see strengths and gaps at learner and class level.',
                 icon: Lightbulb,
                 iconBg: 'bg-yellow-500',
                 borderColor: 'border-yellow-200'
