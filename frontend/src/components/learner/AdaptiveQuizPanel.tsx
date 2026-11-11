@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Volume2, VolumeX } from 'lucide-react'
+import { SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { quizFlashCopy } from '@/lib/quizFlashCopy'
 import { isQuizSoundOn, playAnswerSound, setQuizSoundOn } from '@/lib/quizSound'
@@ -7,12 +7,13 @@ import { isGrade1to3 } from '@/lib/complexityBands'
 import { LazyLottie } from '@/components/ui/LazyLottie'
 import { type TapSelection } from './TapSelectOptions'
 import { AnswerCelebration } from './quiz/AnswerCelebration'
+import { WorkedExampleCard, type WorkedExample } from './quiz/WorkedExampleCard'
 import {
   AnswerCharacterReaction,
   prefetchAnswerCharacters,
 } from './quiz/AnswerCharacterReaction'
 import { LiveInteraction, ReviewInteraction } from './quiz/interactionRegistry'
-import type { AdaptiveQuestion, LiveFlash, ReviewItem } from './quiz/types'
+import type { AdaptiveQuestion, LiveFlash, QuizOption, ReviewItem } from './quiz/types'
 import type { Lesson } from '@/types'
 import { CheckpointHud } from './path/CheckpointHud'
 import type { ObstacleKey } from '@/lib/learnerPathRoad'
@@ -54,6 +55,49 @@ type QuizMeta = {
   progressPct?: number
   score?: ScoreBlock
   modalitySignal?: { source?: string; modality?: string | null }
+  /** Set when the child missed one skill three times in a row. */
+  pausedOutcome?: { learningOutcomeKey: string; skillFocus?: string | null; misses?: number } | null
+}
+
+type NextResponse = {
+  session: Record<string, unknown>
+  question: AdaptiveQuestion | null
+  meta: QuizMeta
+  lastAnswer?: {
+    correct: boolean
+    correctAnswerIndex: number
+    expectedValue?: number
+    expectedCount?: number
+    matchedPairs?: number
+    totalPairs?: number
+    explanation?: string
+  }
+  review?: ReviewPayload
+  completed?: boolean
+  topicMastered?: boolean
+}
+
+const optionText = (opt: QuizOption | undefined) =>
+  opt == null ? null : typeof opt === 'string' ? opt : opt.text || null
+
+const prettySkill = (raw?: string | null) =>
+  raw ? raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim() : null
+
+/** The last missed question, its answer and why, for the worked-example card. */
+const workedExampleFrom = (q: AdaptiveQuestion, res: NextResponse): WorkedExample => {
+  const last = res.lastAnswer
+  let answer: string | null = null
+  if (last?.expectedValue != null) answer = String(last.expectedValue)
+  else if (last?.expectedCount != null) answer = String(last.expectedCount)
+  else if (last && Array.isArray(q.options) && q.options.length) {
+    answer = optionText(q.options[last.correctAnswerIndex])
+  }
+  return {
+    skill: prettySkill(res.meta?.pausedOutcome?.skillFocus || q.skillFocus || null),
+    question: q.question,
+    answer,
+    explanation: last?.explanation || null,
+  }
 }
 
 type CheckpointEncounter = {
@@ -65,11 +109,14 @@ interface AdaptiveQuizPanelProps {
   lesson: Lesson & { isCompleted?: boolean; sessionReview?: unknown; progress?: number }
   lessonId: string
   preferredModality: string
-  retake?: boolean
   onSessionComplete?: (pct: number, passed: boolean, topicMastered?: boolean) => void
   resolveDiagramUrl?: (briefId?: string | null) => string | null
   /** Last lesson of a unit — meter shrinks on correct answers only. */
   checkpoint?: CheckpointEncounter | null
+  /** Start a fresh attempt even if the lesson was already finished. */
+  retake?: boolean
+  /** Older grades: "Try again" from review mode. */
+  onRetake?: () => void
 }
 
 const displayPctFromReview = (review: ReviewPayload, grade?: string | number | null) => {
@@ -89,6 +136,7 @@ export const AdaptiveQuizPanel = ({
   resolveDiagramUrl,
   checkpoint = null,
   retake = false,
+  onRetake,
 }: AdaptiveQuizPanelProps) => {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
@@ -105,6 +153,8 @@ export const AdaptiveQuizPanel = ({
   const [error, setError] = useState<string | null>(null)
   const [soundOn, setSoundOn] = useState(isQuizSoundOn)
   const [correctHits, setCorrectHits] = useState(0)
+  const [workedExample, setWorkedExample] = useState<WorkedExample | null>(null)
+  const pendingAfterExample = useRef<NextResponse | null>(null)
   const interactiveRef = useRef<HTMLDivElement>(null)
   const onCompleteRef = useRef(onSessionComplete)
   onCompleteRef.current = onSessionComplete
@@ -224,22 +274,7 @@ export const AdaptiveQuizPanel = ({
         submittedValue,
         submittedPairs,
         responseTimeMs,
-      })) as {
-        session: Record<string, unknown>
-        question: AdaptiveQuestion | null
-        meta: QuizMeta
-        lastAnswer?: {
-          correct: boolean
-          correctAnswerIndex: number
-          expectedValue?: number
-          matchedPairs?: number
-          totalPairs?: number
-          explanation?: string
-        }
-        review?: ReviewPayload
-        completed?: boolean
-        topicMastered?: boolean
-      }
+      })) as NextResponse
 
       if (res.lastAnswer) {
         setFlash({
@@ -267,17 +302,14 @@ export const AdaptiveQuizPanel = ({
       const remaining = Math.max(HOLD_FLOOR_MS, target - (performance.now() - startedAt))
       await new Promise((r) => setTimeout(r, remaining))
 
-      if (res.meta?.done && res.review) {
-        setMode('review')
-        setReview(res.review)
-        setQuestion(null)
-        setHeldLabel(null)
-        notifySessionComplete(res.review, res.completed, res.topicMastered)
-      } else {
-        setQuestion(res.question)
-        setSelected(null)
+      if (res.meta?.pausedOutcome && question) {
+        // Stop rule: walk through the missed question before moving on.
+        pendingAfterExample.current = res
+        setWorkedExample(workedExampleFrom(question, res))
         setFlash(null)
-        setHeldLabel(null)
+        setSelected(null)
+      } else {
+        showNext(res)
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to submit answer')
@@ -287,6 +319,28 @@ export const AdaptiveQuizPanel = ({
     } finally {
       setSubmitting(false)
     }
+  }
+
+  function showNext(res: NextResponse) {
+    if (res.meta?.done && res.review) {
+      setMode('review')
+      setReview(res.review)
+      setQuestion(null)
+      setHeldLabel(null)
+      notifySessionComplete(res.review, res.completed, res.topicMastered)
+    } else {
+      setQuestion(res.question)
+      setSelected(null)
+      setFlash(null)
+      setHeldLabel(null)
+    }
+  }
+
+  const continueAfterExample = () => {
+    const res = pendingAfterExample.current
+    pendingAfterExample.current = null
+    setWorkedExample(null)
+    if (res) showNext(res)
   }
 
   const handleSelectAndSubmit = ({ optionIndex, responseTimeMs }: TapSelection) =>
@@ -301,7 +355,7 @@ export const AdaptiveQuizPanel = ({
   }) => {
     const add = question?.addends
     if (add && Number.isInteger(add.a) && Number.isInteger(add.b)) {
-      const expected = add.a + add.b
+      const expected = question?.operation === 'subtract' ? add.a - add.b : add.a + add.b
       const got = Number(payload.submittedValue)
       return submitAnswer({
         ...payload,
@@ -362,9 +416,20 @@ export const AdaptiveQuizPanel = ({
               style={{ width: `${reviewScorePct()}%` }}
             />
           </div>
-          <p className="mt-2 text-xs text-ev-muted">
-            Your choices and corrections for this lesson. Read-only.
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-ev-muted">
+              Your choices and corrections for this lesson.
+            </p>
+            {onRetake ? (
+              <button
+                type="button"
+                onClick={onRetake}
+                className="min-h-12 rounded-full bg-brand-purple px-5 font-outfit text-base font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+              >
+                Try this lesson again
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -382,6 +447,10 @@ export const AdaptiveQuizPanel = ({
         </div>
       </div>
     )
+  }
+
+  if (workedExample) {
+    return <WorkedExampleCard example={workedExample} onContinue={continueAfterExample} />
   }
 
   if (!question) {
@@ -415,7 +484,7 @@ export const AdaptiveQuizPanel = ({
               aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
               className="grid place-items-center min-h-12 min-w-12 rounded-full text-ev-muted hover:bg-ev-line/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ev-blue/40"
             >
-              {soundOn ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
+              {soundOn ? <SpeakerHigh className="w-5 h-5" /> : <SpeakerSlash className="w-5 h-5" />}
             </button>
           </div>
         </div>

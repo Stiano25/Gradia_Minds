@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { learnerButton } from '@/lib/learnerUi'
-import { ArrowLeft, Clock, BookOpen, Play, CheckCircle, Sparkles, TrendingUp, AlertCircle } from 'lucide-react'
+import { ArrowLeft, Clock, BookOpen, Play, CheckCircle, Sparkle, TrendUp, WarningCircle, ArrowCounterClockwise } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { Lesson } from '@/types'
@@ -37,6 +37,8 @@ export const LessonView = () => {
   const [nextLessons, setNextLessons] = useState<Lesson[]>([])
   const [loadingNext, setLoadingNext] = useState(false)
   const [showRetakePrompt, setShowRetakePrompt] = useState(false)
+  // Bumped by "Try again": remounts the quiz panel as a fresh retake attempt.
+  const [attemptNonce, setAttemptNonce] = useState(0)
   const [failedLessonId, setFailedLessonId] = useState<string | null>(null)
   const [failedLessonTitle, setFailedLessonTitle] = useState<string | null>(null)
   const [nextSubstrand, setNextSubstrand] = useState<{ id: string; name: string; subjectId?: string; strandId?: string } | null>(null)
@@ -84,7 +86,7 @@ export const LessonView = () => {
 
   /**
    * Two registers for the same result. Young learners get plain praise; the
-   * CBC rubric wording is kept for older grades where it is the shared
+   * rubric wording is kept for older grades where it is the shared
    * vocabulary with teachers and reports.
    */
   const getPerformanceMessage = (
@@ -103,7 +105,7 @@ export const LessonView = () => {
           color: 'bg-ev-pink-soft',
           borderColor: 'border-ev-pink',
           textColor: 'text-ev-ink',
-          icon: <Sparkles className="w-6 h-6" />,
+          icon: <Sparkle className="w-6 h-6" />,
         }
       case 'approaching':
         return {
@@ -114,7 +116,7 @@ export const LessonView = () => {
           color: 'bg-ev-pink-soft',
           borderColor: 'border-ev-pink',
           textColor: 'text-ev-ink',
-          icon: <TrendingUp className="w-6 h-6" />,
+          icon: <TrendUp className="w-6 h-6" />,
         }
       case 'meeting':
         return {
@@ -138,7 +140,7 @@ export const LessonView = () => {
           color: 'bg-ev-green-soft',
           borderColor: 'border-ev-green',
           textColor: 'text-ev-green-edge',
-          icon: <Sparkles className="w-6 h-6" />,
+          icon: <Sparkle className="w-6 h-6" />,
         }
       default:
         return {
@@ -191,6 +193,16 @@ export const LessonView = () => {
     } finally {
       setLoadingNext(false)
     }
+  }
+
+  const startRetake = () => {
+    setShowResults(false)
+    setSessionPct(0)
+    setSessionPassed(false)
+    setTopicMastered(false)
+    setScaffoldOffer(null)
+    setAttemptNonce((n) => n + 1)
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleAdaptiveSessionComplete = async (
@@ -332,6 +344,7 @@ export const LessonView = () => {
         setSessionPct(0)
         setSessionPassed(false)
         setTopicMastered(false)
+        setAttemptNonce(0)
         const lessonData = (await api.learner.getLesson(id)) as Lesson & {
           isCompleted?: boolean
           progress?: number
@@ -556,9 +569,11 @@ export const LessonView = () => {
                   ((lesson.quiz.questionCount ?? lesson.quiz.questions?.length) || 0) > 0 && (
                   <div className={earlyPrimary ? 'space-y-6' : 'mt-8 pt-8 border-t border-ev-line space-y-6'}>
                     <AdaptiveQuizPanel
+                      key={`${id}-${attemptNonce}`}
+                      retake={attemptNonce > 0 || searchParams.get('retake') === '1'}
+                      onRetake={startRetake}
                       lesson={lesson as Lesson & { isCompleted?: boolean; progress?: number }}
                       lessonId={id!}
-                      retake={searchParams.get('retake') === '1'}
                       preferredModality={preferredModality}
                       resolveDiagramUrl={resolveDiagramUrl}
                       onSessionComplete={handleAdaptiveSessionComplete}
@@ -605,6 +620,14 @@ export const LessonView = () => {
                                   Scroll up to see every question and your choices in review mode.
                                 </p>
                               )}
+                              <button
+                                type="button"
+                                onClick={startRetake}
+                                className="mt-4 inline-flex items-center gap-2 min-h-12 rounded-full bg-brand-purple px-6 font-outfit text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                              >
+                                <ArrowCounterClockwise className="w-5 h-5" aria-hidden />
+                                {sessionPassed ? 'Play again' : 'Try again'}
+                              </button>
                             </div>
                           </div>
                         </div>
@@ -708,7 +731,7 @@ export const LessonView = () => {
                           <div className="p-6 rounded-ev-md bg-ev-pink-soft border-2 border-ev-pink">
                             <div className="flex items-start gap-4">
                               <div className="flex-shrink-0 text-amber-600">
-                                <AlertCircle className="w-6 h-6" />
+                                <WarningCircle className="w-6 h-6" />
                               </div>
                               <div className="flex-1">
                                 <h4 className="text-lg font-bold text-amber-800 mb-2"  >
