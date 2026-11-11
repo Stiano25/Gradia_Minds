@@ -575,7 +575,17 @@
   --color-adm-line: #E6E3EE;
   --color-adm-line-strong: #D3CEE0;
   --color-adm-muted: #6B6780;
-  --color-adm-surface: #FAF9FC;
+  --color-adm-surface: #F4F3F8;
+
+  /* Tints (backgrounds for tiles and chips) and deeper tones (text on tints). */
+  --color-tint-sun: #FEF1D9;   --color-deep-sun: #8A5208;
+  --color-tint-sky: #E3EFFB;   --color-deep-sky: #2B6CB0;
+  --color-tint-mint: #DDF3F0;  --color-deep-mint: #0F6B5E;
+  --color-tint-berry: #F7E1EC; --color-deep-berry: #A52C66;
+  --color-tint-coral: #FFE8E1; --color-deep-coral: #C2441E;
+
+  --shadow-adm-card: 0 1px 2px rgba(30,27,46,.04), 0 10px 30px -12px rgba(30,27,46,.10);
+  --shadow-adm-hero: 0 14px 30px -16px rgba(30,27,46,.45);
 
   --font-outfit: 'Outfit', system-ui, sans-serif;
   --font-lexend: 'Lexend', system-ui, sans-serif;
@@ -587,7 +597,7 @@
 .adm {
   font-family: var(--font-lexend);
   color: var(--color-brand-ink);
-  background: #fff;
+  background: var(--color-adm-surface);
   -webkit-font-smoothing: antialiased;
 }
 .adm h1, .adm h2, .adm h3, .adm .font-display {

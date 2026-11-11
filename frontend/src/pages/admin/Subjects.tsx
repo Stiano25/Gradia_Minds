@@ -5,6 +5,7 @@ import { Subject, Grade } from '@/types'
 import { api } from '@/lib/api'
 import { AiProgressOverlay } from '@/components/ui/AiProgressOverlay'
 import { toast } from '@/store/useToastStore'
+import { subjectTheme } from '@/config/subjectTheme'
 import {
   Button, LinkButton, PageHeader, Panel, Toolbar, SelectInput, DataTable, RowMenu,
   EmptyState, Notice, ConfirmDialog, Dialog, Field, TextInput, TextArea, StatusPill,
@@ -156,12 +157,24 @@ export const AdminSubjects = () => {
       key: 'name',
       header: 'Subject',
       sortValue: (s) => s.name,
-      render: (s) => (
-        <div className="min-w-0 max-w-[9.5rem] sm:max-w-[28rem]">
-          <p className="truncate font-medium">{s.name}</p>
-          {s.description && <p className="truncate text-[13px] text-adm-muted">{s.description}</p>}
-        </div>
-      ),
+      render: (s) => {
+        const t = subjectTheme(s.name)
+        const T = t.icon
+        return (
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+              style={{ background: t.tint, color: t.deep }}
+            >
+              <T size={20} weight="fill" aria-hidden />
+            </span>
+            <div className="min-w-0 max-w-[9.5rem] sm:max-w-[28rem]">
+              <p className="truncate font-medium">{s.name}</p>
+              {s.description && <p className="truncate text-[13px] text-adm-muted">{s.description}</p>}
+            </div>
+          </div>
+        )
+      },
     },
     {
       key: 'grade',

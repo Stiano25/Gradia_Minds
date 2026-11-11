@@ -8,7 +8,7 @@ type Size = 'sm' | 'md'
 const variants: Record<Variant, string> = {
   primary: 'bg-brand-purple text-white hover:bg-[#4E3593] disabled:bg-brand-purple-40',
   secondary:
-    'bg-white text-brand-ink border border-adm-line-strong hover:bg-brand-purple-10 disabled:text-adm-muted',
+    'bg-white text-brand-ink shadow-adm-card hover:bg-brand-purple-10 disabled:text-adm-muted',
   ghost: 'text-brand-ink hover:bg-brand-purple-10 disabled:text-adm-muted',
   danger: 'bg-[#B4233C] text-white hover:bg-[#9B1D33] disabled:opacity-50',
 }
@@ -18,7 +18,7 @@ const sizes: Record<Size, string> = {
 }
 
 export const buttonClass = (variant: Variant = 'primary', size: Size = 'md', extra = '') =>
-  `press inline-flex shrink-0 items-center justify-center rounded-lg font-medium whitespace-nowrap disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${extra}`
+  `press inline-flex shrink-0 items-center justify-center rounded-xl font-medium whitespace-nowrap disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${extra}`
 
 type Common = { variant?: Variant; size?: Size; icon?: Icon; loading?: boolean; children?: ReactNode }
 

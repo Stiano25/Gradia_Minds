@@ -12,7 +12,7 @@ export const Panel = ({
   className?: string
   padded?: boolean
 }) => (
-  <section className={`rounded-xl border border-adm-line bg-white ${padded ? 'p-6' : ''} ${className}`}>
+  <section className={`rounded-[18px] bg-white shadow-adm-card ${padded ? 'p-5 sm:p-[22px]' : ''} ${className}`}>
     {children}
   </section>
 )
@@ -42,7 +42,7 @@ export const StatusPill = ({
   children: ReactNode
 }) => (
   <span
-    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[12px] font-medium ${tones[tone]}`}
+    className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-medium ${tones[tone]}`}
   >
     {children}
   </span>

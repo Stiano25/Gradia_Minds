@@ -74,7 +74,7 @@ export function DataTable<T>({
         <table className="w-full text-left text-[14px]">
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="border-b border-adm-line text-[12px] uppercase tracking-[0.06em] text-adm-muted">
+            <tr className="border-b border-[#F0EEF5] text-[12px] text-adm-muted">
               {columns.map((c) => {
                 const active = sort?.key === c.key
                 return (
@@ -88,7 +88,7 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => toggle(c.key)}
-                        className={`press -mx-2 inline-flex items-center gap-1 rounded-md px-2 py-1 uppercase tracking-[0.06em] hover:text-brand-ink ${active ? 'text-brand-ink' : ''}`}
+                        className={`press -mx-2 inline-flex items-center gap-1 rounded-md px-2 py-1 hover:text-brand-ink ${active ? 'text-brand-ink' : ''}`}
                       >
                         {c.header}
                         {active ? (
@@ -109,7 +109,7 @@ export function DataTable<T>({
           <tbody>
             {loading
               ? Array.from({ length: 6 }).map((_, i) => (
-                  <tr key={i} className="border-b border-adm-line last:border-0">
+                  <tr key={i} className="border-b border-[#F0EEF5] last:border-0">
                     {columns.map((c) => (
                       <td key={c.key} className={`px-4 py-4 ${c.hideOnSmall ? 'hidden lg:table-cell' : ''}`}>
                         <Skel className="h-4 w-3/4" />
@@ -122,12 +122,12 @@ export function DataTable<T>({
                   <tr
                     key={rowKey(row)}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    className={`border-b border-adm-line last:border-0 hover:bg-adm-surface ${onRowClick ? 'cursor-pointer' : ''}`}
+                    className={`border-b border-[#F0EEF5] last:border-0 hover:bg-[#FAF9FC] ${onRowClick ? 'cursor-pointer' : ''}`}
                   >
                     {columns.map((c) => (
                       <td
                         key={c.key}
-                        className={`px-4 py-3.5 align-middle ${c.align === 'right' ? 'text-right tnum' : ''} ${c.hideOnSmall ? 'hidden lg:table-cell' : ''} ${c.className ?? ''}`}
+                        className={`px-4 py-3 align-middle ${c.align === 'right' ? 'text-right tnum' : ''} ${c.hideOnSmall ? 'hidden lg:table-cell' : ''} ${c.className ?? ''}`}
                       >
                         {c.render(row)}
                       </td>
@@ -144,7 +144,7 @@ export function DataTable<T>({
       </div>
 
       {!loading && pages > 1 && (
-        <div className="flex items-center justify-between border-t border-adm-line px-4 py-3 text-[13px] text-adm-muted">
+        <div className="flex items-center justify-between border-t border-[#F0EEF5] px-4 py-3 text-[13px] text-adm-muted">
           <p className="tnum">
             {page * pageSize + 1} to {Math.min(sorted.length, page * pageSize + pageSize)} of {sorted.length}
           </p>

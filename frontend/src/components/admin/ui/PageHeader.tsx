@@ -13,7 +13,7 @@ export const PageHeader = ({
   actions?: ReactNode
   crumbs?: { label: string; to?: string }[]
 }) => (
-  <header className="mb-8">
+  <header className="mb-6">
     {crumbs && crumbs.length > 0 && (
       <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-[13px] text-adm-muted">
         {crumbs.map((c, i) => (
@@ -32,7 +32,7 @@ export const PageHeader = ({
     )}
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <h1 className="text-[28px] font-semibold leading-tight sm:text-[32px]">{title}</h1>
+        <h1 className="font-display text-[24px] font-bold leading-tight sm:text-[26px]">{title}</h1>
         {description && (
           <p className="mt-1.5 max-w-[65ch] text-[15px] text-adm-muted">{description}</p>
         )}

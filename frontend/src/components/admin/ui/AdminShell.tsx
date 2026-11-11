@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { List, MagnifyingGlass, SignOut, X, CaretDown } from '@phosphor-icons/react'
+import { CaretDown, List, MagnifyingGlass, SignOut, X } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { adminNavGroups, adminNavItems, isAdminNavActive } from '@/config/adminNav'
 import { GlobalSearchModal } from '@/components/layout/GlobalSearchModal'
@@ -13,14 +13,15 @@ const initials = (name?: string | null) =>
     .map((p) => p.charAt(0).toUpperCase())
     .join('')
 
-const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
+/** compact = icon rail (tablet landscape). Labels stay in the DOM for screen readers. */
+const SidebarNav = ({ onNavigate, compact }: { onNavigate?: () => void; compact?: boolean }) => {
   const { pathname } = useLocation()
   return (
-    <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3 pb-4">
+    <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3.5 pb-4">
       {adminNavGroups.map((group, gi) => (
-        <div key={group.label ?? gi} className={gi === 0 ? '' : 'mt-7'}>
-          {group.label && (
-            <p className="px-3 mb-2 text-[11px] font-medium uppercase tracking-[0.08em] text-brand-purple-40">
+        <div key={group.label ?? gi} className={gi === 0 ? '' : compact ? 'mt-4 border-t border-[#F0EEF5] pt-4' : 'mt-5'}>
+          {group.label && !compact && (
+            <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-[#9A95A8]">
               {group.label}
             </p>
           )}
@@ -34,21 +35,18 @@ const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
                     to={item.path}
                     end={item.exact}
                     onClick={onNavigate}
+                    title={compact ? item.label : undefined}
                     aria-current={active ? 'page' : undefined}
-                    className={`press group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] ${
+                    className={`press flex h-[42px] items-center gap-3 rounded-xl px-3 text-[14px] ${
+                      compact ? 'justify-center px-0' : ''
+                    } ${
                       active
-                        ? 'bg-white/12 text-white font-medium'
-                        : 'text-brand-purple-20 hover:bg-white/8 hover:text-white'
+                        ? 'bg-brand-purple-10 font-medium text-brand-purple'
+                        : 'text-[#5A566B] hover:bg-[#F7F6FA] hover:text-brand-ink'
                     }`}
                   >
-                    {active && (
-                      <span
-                        aria-hidden
-                        className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-brand-sun"
-                      />
-                    )}
                     <Icon size={20} weight={active ? 'fill' : 'regular'} aria-hidden />
-                    <span>{item.label}</span>
+                    <span className={compact ? 'sr-only' : ''}>{item.label}</span>
                   </NavLink>
                 </li>
               )
@@ -60,17 +58,34 @@ const SidebarNav = ({ onNavigate }: { onNavigate?: () => void }) => {
   )
 }
 
-const SidebarBrand = () => (
-  <Link to="/admin" className="block px-6 pt-6 pb-8" aria-label="EduVibe admin home">
-    <img src="/brand/eduvibe-horizontal-reversed.svg" alt="EduVibe" className="h-9 w-auto" />
+const SidebarBrand = ({ compact }: { compact?: boolean }) => (
+  <Link
+    to="/admin"
+    className={`block pb-6 pt-6 ${compact ? 'flex justify-center px-3' : 'px-6'}`}
+    aria-label="EduVibe admin home"
+  >
+    {compact ? (
+      <img src="/brand/eduvibe-mark-colour.svg" alt="EduVibe" className="h-9 w-auto" />
+    ) : (
+      <img src="/brand/eduvibe-horizontal-colour.svg" alt="EduVibe" className="h-11 w-auto" />
+    )}
   </Link>
 )
 
-const SidebarFoot = () => (
-  <div className="px-6 py-4 border-t border-white/10 text-[12px] text-brand-purple-40 flex items-center gap-2">
-    <span className="h-1.5 w-1.5 rounded-full bg-brand-mint" aria-hidden />
-    <span>Admin console</span>
-    <span className="ml-auto tnum">v1.0</span>
+/** Replaces the old footer: one calm status card at the bottom of the sidebar. */
+const SidebarCard = () => (
+  <div className="m-3.5 rounded-2xl bg-tint-sun p-4">
+    <img src="/illustrations/fluent/sun.png" alt="" className="h-12 w-12 object-contain" />
+    <p className="mt-2 font-display text-[15px] font-semibold">All systems normal</p>
+    <p className="mt-0.5 text-[12px] leading-snug text-deep-sun">
+      Lessons and quizzes are being served to learners.
+    </p>
+    <Link
+      to="/admin/analytics"
+      className="press mt-3 inline-flex h-8 items-center rounded-[10px] bg-brand-ink px-3 text-[13px] font-medium text-white"
+    >
+      See analytics
+    </Link>
   </div>
 )
 
@@ -101,10 +116,15 @@ const ProfileMenu = () => {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="press flex items-center gap-2 rounded-full p-1 pr-2 hover:bg-brand-purple-10"
+        aria-label="Account menu"
+        className="press flex h-11 items-center gap-2.5 rounded-[14px] bg-white p-1 pr-3 shadow-adm-card hover:bg-brand-purple-10"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-purple text-[12px] font-medium text-white">
+        <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-brand-purple font-display text-[13px] font-semibold text-white">
           {initials(user?.name)}
+        </span>
+        <span className="hidden text-left sm:block">
+          <span className="block max-w-[110px] truncate text-[13px] font-medium leading-tight">{user?.name}</span>
+          <span className="block text-[11px] leading-tight text-adm-muted">Administrator</span>
         </span>
         <CaretDown size={14} className="text-adm-muted" aria-hidden />
       </button>
@@ -112,13 +132,13 @@ const ProfileMenu = () => {
       <div
         role="menu"
         data-open={open}
-        className="absolute right-0 top-full mt-2 w-60 origin-top-right rounded-xl border border-adm-line bg-white p-1.5 shadow-[0_8px_24px_rgba(30,27,46,0.10)] transition-[opacity,transform] duration-150 ease-[var(--ease-out-strong)] data-[open=false]:pointer-events-none data-[open=false]:scale-95 data-[open=false]:opacity-0"
+        className="absolute right-0 top-full z-50 mt-2 w-60 origin-top-right rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.25)] transition-[opacity,transform] duration-150 ease-[var(--ease-out-strong)] data-[open=false]:pointer-events-none data-[open=false]:scale-95 data-[open=false]:opacity-0"
       >
         <div className="px-3 py-2.5">
           <p className="truncate text-[14px] font-medium">{user?.name}</p>
           <p className="truncate text-[12px] text-adm-muted">{user?.email}</p>
         </div>
-        <div className="my-1 h-px bg-adm-line" />
+        <div className="my-1 h-px bg-[#F0EEF5]" />
         <button
           type="button"
           role="menuitem"
@@ -127,7 +147,7 @@ const ProfileMenu = () => {
             logout()
             navigate('/login')
           }}
-          className="press flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-[14px] hover:bg-brand-purple-10"
+          className="press flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] hover:bg-brand-purple-10"
         >
           <SignOut size={18} aria-hidden />
           Log out
@@ -159,75 +179,79 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
 
   return (
     <div className="adm min-h-screen bg-adm-surface">
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-brand-purple lg:flex print:hidden">
+      {/* Full sidebar: 1280 and up */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col bg-white shadow-[1px_0_0_#ECEAF2] xl:flex print:hidden">
         <SidebarBrand />
         <SidebarNav />
-        <SidebarFoot />
+        <SidebarCard />
       </aside>
 
-      {/* Mobile drawer */}
-      <div
-        className={`fixed inset-0 z-40 lg:hidden ${drawer ? '' : 'pointer-events-none'}`}
-        aria-hidden={!drawer}
-      >
+      {/* Icon rail: 1024 to 1279 */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[76px] flex-col bg-white shadow-[1px_0_0_#ECEAF2] lg:flex xl:hidden print:hidden">
+        <SidebarBrand compact />
+        <SidebarNav compact />
+      </aside>
+
+      {/* Drawer: below 1024 */}
+      <div className={`fixed inset-0 z-40 lg:hidden ${drawer ? '' : 'pointer-events-none'}`} aria-hidden={!drawer}>
         <div
           onClick={() => setDrawer(false)}
           className={`absolute inset-0 bg-brand-ink/40 transition-opacity duration-200 ${drawer ? 'opacity-100' : 'opacity-0'}`}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-brand-purple transition-transform duration-250 ease-[var(--ease-out-strong)] ${drawer ? 'translate-x-0' : '-translate-x-full'}`}
+          className={`absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white transition-transform duration-[250ms] ease-[var(--ease-out-strong)] ${drawer ? 'translate-x-0' : '-translate-x-full'}`}
         >
           <button
             type="button"
             onClick={() => setDrawer(false)}
             aria-label="Close menu"
-            className="press absolute right-3 top-4 rounded-lg p-2 text-white hover:bg-white/10"
+            className="press absolute right-3 top-4 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-brand-purple-10"
           >
             <X size={20} />
           </button>
           <SidebarBrand />
           <SidebarNav onNavigate={() => setDrawer(false)} />
-          <SidebarFoot />
+          <SidebarCard />
         </aside>
       </div>
 
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-adm-line bg-white/90 px-4 backdrop-blur sm:px-8 print:hidden">
+      <div className="lg:pl-[76px] xl:pl-60">
+        <header className="flex flex-wrap items-center gap-3 px-4 pb-1 pt-5 sm:px-7 print:hidden">
           <button
             type="button"
             onClick={() => setDrawer(true)}
             aria-label="Open menu"
-            className="press -ml-2 rounded-lg p-2 hover:bg-brand-purple-10 lg:hidden"
+            className="press flex h-11 w-11 items-center justify-center rounded-[14px] bg-white shadow-adm-card lg:hidden"
           >
             <List size={22} />
           </button>
-          <p className="font-display text-[15px] font-medium lg:hidden">{current?.label}</p>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] text-adm-muted">EduVibe admin</p>
+            <p className="truncate font-display text-[17px] font-semibold leading-tight">{current?.label ?? 'Admin'}</p>
+          </div>
 
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
-            className="press ml-auto hidden h-10 w-72 items-center gap-2.5 rounded-lg border border-adm-line bg-adm-surface px-3 text-[14px] text-adm-muted hover:border-adm-line-strong sm:flex"
+            className="press hidden h-11 w-72 items-center gap-2.5 rounded-[14px] bg-white px-4 text-[13px] text-adm-muted shadow-adm-card md:flex"
           >
             <MagnifyingGlass size={18} aria-hidden />
-            Search
-            <kbd className="ml-auto rounded border border-adm-line bg-white px-1.5 py-0.5 font-lexend text-[11px]">
-              Ctrl K
-            </kbd>
+            <span className="whitespace-nowrap">Search</span>
+            <kbd className="ml-auto whitespace-nowrap rounded-md bg-adm-surface px-1.5 py-0.5 font-lexend text-[11px]">Ctrl K</kbd>
           </button>
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search"
-            className="press ml-auto rounded-lg p-2 hover:bg-brand-purple-10 sm:hidden"
+            className="press flex h-11 w-11 items-center justify-center rounded-[14px] bg-white shadow-adm-card md:hidden"
           >
             <MagnifyingGlass size={20} />
           </button>
           <ProfileMenu />
         </header>
 
-        <main className="px-4 py-8 sm:px-8 lg:py-10">
-          <div className="mx-auto max-w-6xl">{children}</div>
+        <main className="px-4 pb-10 pt-5 sm:px-7">
+          <div className="mx-auto max-w-[1180px]">{children}</div>
         </main>
       </div>
 

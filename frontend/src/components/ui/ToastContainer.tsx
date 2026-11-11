@@ -30,7 +30,7 @@ export const ToastContainer = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="adm pointer-events-auto relative flex items-start gap-3 rounded-xl border border-adm-line bg-white p-4 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
+              className="adm pointer-events-auto relative flex items-start gap-3 rounded-[18px] bg-white shadow-adm-card p-4 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
               role="alert"
             >
               <div className={`shrink-0 rounded-lg p-1.5 ${style.bgIcon}`}>

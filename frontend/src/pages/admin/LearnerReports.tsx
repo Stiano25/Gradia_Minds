@@ -205,7 +205,7 @@ export const AdminLearnerReports = () => {
                   <ul className="max-h-72 overflow-y-auto space-y-1.5 pr-1">
                     {filteredLearners.map((user) => (
                       <li key={user.id}>
-                        <label className="flex items-center gap-3 rounded-xl border border-adm-line bg-white px-3 py-2 cursor-pointer hover:border-brand-purple-20">
+                        <label className="flex items-center gap-3 rounded-[18px] bg-white shadow-adm-card px-3 py-2 cursor-pointer hover:border-brand-purple-20">
                           <input
                             type="checkbox"
                             checked={selectedIds.has(user.id)}

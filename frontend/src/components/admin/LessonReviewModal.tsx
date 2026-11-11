@@ -803,7 +803,7 @@ export const LessonReviewModal = ({
                         </p>
                       )}
                     </div>
-                    <div className="rounded-xl border border-adm-line bg-white min-h-[200px] flex items-center justify-center p-3 overflow-auto">
+                    <div className="rounded-[18px] bg-white shadow-adm-card min-h-[200px] flex items-center justify-center p-3 overflow-auto">
                       {previewLoading ? (
                         <CircleNotch className="w-6 h-6 animate-spin text-brand-purple" />
                       ) : activeBrief.customUrl ||
