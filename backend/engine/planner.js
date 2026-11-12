@@ -55,6 +55,9 @@ export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
   const senseMenu = numberSensePrompt(ctx.gradeNumber);
   const groupsText = groupsPrompt(ctx.gradeNumber);
   const fractionsText = fractionsPrompt(ctx.gradeNumber);
+  const curriculumText = typeof ctx.exemplarsBlock === 'string' && ctx.exemplarsBlock.trim()
+    ? `\nCurriculum examples (from the teacher's materials):\n${ctx.exemplarsBlock.trim().slice(0, 1500)}\nUse these for the story setting, wording and the kind of numbers the curriculum uses. The method's numbers rule always wins.\n`
+    : '';
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
@@ -71,18 +74,19 @@ ${placeMenu}
 ${senseMenu}
 
 ${groupsText}
-${fractionsText}
+${fractionsText}${curriculumText}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
 - If yes: give the method id, a thing id that fits the story, a one-line story for a Kenyan child (max 14 words, Kenyan names and places, plain English), "show" numbers for the worked example, and 2 different "try" number sets.
+- For every method entry also give "practice": 6 more number sets for quiz questions, roughly 2 easy, 2 medium and 2 hard, all different from show and try and from each other, each following the method's numbers rule (same keys as show).
 - If no method fits, use "method": null. Do not force a method that doesn't match the outcome.
 - The JSON below only shows the format. Choose your OWN numbers, names, places and things; do not reuse 34, 8, 52, 7, 43, 6, Wanjiru or mango from it.
 - Pick the method that best matches what each outcome is about (addition, subtraction, counting or skip counting). Different outcomes may use different methods.
 - Numbers MUST follow the method's numbers rule. Use only the number keys the example shows (a, b, and count for skip_count).${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number small, within the limits in each rule.' : ''}
 
 Reply with JSON only:
-{"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}]},{"outcome":2,"word":{"storyType":"taking_away","ladderLevel":3,"representation":"pictorial"}},{"outcome":3,"method":null}]}`;
+{"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}],"practice":[{"a":21,"b":9},{"a":62,"b":5},{"a":75,"b":8},{"a":91,"b":4},{"a":83,"b":9},{"a":97,"b":8}]},{"outcome":2,"word":{"storyType":"taking_away","ladderLevel":3,"representation":"pictorial"}},{"outcome":3,"method":null}]}`;
 };
 
 const cleanStory = (s) =>
@@ -90,6 +94,47 @@ const cleanStory = (s) =>
 
 const toNumbers = (n) => (n?.count === undefined ? { a: Number(n?.a), b: Number(n?.b) } : { a: Number(n?.a), b: Number(n?.b), count: Number(n.count) });
 const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}`;
+
+/** Small deterministic random generator, so pools are the same on every run. */
+const mulberry32 = (seed) => {
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+};
+const seedFor = (idx, methodId) => {
+  let h = (idx + 1) * 2654435761;
+  for (const ch of String(methodId)) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+  return h >>> 0;
+};
+
+export const POOL_SIZE = 6;
+
+/**
+ * Practice number sets for one method outcome: the AI's valid, new sets first, topped up with the engine's own
+ * random sets (seeded, so the same plan always gives the same pool). Sorted small to big and labelled easy / medium / hard.
+ */
+const buildPracticePool = (method, rawPractice, gradeNumber, idx, seen) => {
+  const taken = new Set(seen);
+  const sets = [];
+  const add = (n) => {
+    const key = numbersKey(n);
+    if (taken.has(key) || !method.isValid(n, gradeNumber)) return false;
+    taken.add(key);
+    sets.push(n);
+    return true;
+  };
+  (Array.isArray(rawPractice) ? rawPractice : []).forEach((p) => {
+    if (sets.length < POOL_SIZE) add(toNumbers(p));
+  });
+  const rand = mulberry32(seedFor(idx, method.id));
+  for (let tries = 0; sets.length < POOL_SIZE && tries < 50; tries++) add(method.random(Number(gradeNumber), rand));
+  sets.sort((x, y) => method.answer(x) - method.answer(y) || x.a + x.b - (y.a + y.b));
+  return sets.map((numbers, i) => ({ numbers, level: ['easy', 'medium', 'hard'][Math.floor((i * 3) / sets.length)] }));
+};
 
 /**
  * Turn the AI's raw plan into engine items the app can play.
@@ -100,6 +145,7 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
   const items = [];
   const covered = new Set();
   const rejected = [];
+  const pools = {};
   const list = Array.isArray(raw?.items) ? raw.items : [];
   for (const entry of list) {
     const idx = Number(entry?.outcome) - 1;
@@ -171,10 +217,12 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
       seen.add(key);
       items.push({ ...base, id: `eng-${idx + 1}-try-${k + 1}`, mode: 'try', numbers: n });
     });
+    const sets = buildPracticePool(method, entry.practice, gradeNumber, idx, seen);
+    if (sets.length) pools[String(idx)] = { outcomeIndex: idx, outcome: outcomes[idx], method: method.id, tool: method.tool, thing, sets };
     covered.add(idx);
   }
   const notEngine = outcomes.map((o, i) => ({ outcomeIndex: i, outcome: o })).filter((o) => !covered.has(o.outcomeIndex));
-  return { items, notEngine, rejected };
+  return { items, notEngine, rejected, pools };
 };
 
 /**
@@ -186,13 +234,13 @@ export const planEngineItems = async (ctx, { title, outcomes }, { generateConten
   try {
     const { text } = await generateContent({
       prompt: buildEnginePlanPrompt(ctx, { title, outcomes }),
-      maxTokens: 1200,
+      maxTokens: 2000,
       label
     });
     const raw = JSON.parse(extractJsonText(text));
-    const { items, notEngine, rejected } = validateEnginePlan(raw, { outcomes, gradeNumber: ctx.gradeNumber });
+    const { items, notEngine, rejected, pools } = validateEnginePlan(raw, { outcomes, gradeNumber: ctx.gradeNumber });
     if (rejected.length) console.warn(`[engine] ${label}: rejected`, rejected);
-    return { version: ENGINE_PLAN_VERSION, items, notEngine, plannedAt: new Date().toISOString() };
+    return { version: ENGINE_PLAN_VERSION, items, notEngine, pools, plannedAt: new Date().toISOString() };
   } catch (err) {
     console.warn(`[engine] ${label} skipped:`, err?.message || err);
     return null;

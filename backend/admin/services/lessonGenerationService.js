@@ -1,6 +1,7 @@
 import { cleanHint } from '../../utils/questionHint.js';
 import { generateContent } from '../../providers/contentProvider.js';
 import { planEngineItems } from '../../engine/planner.js';
+import { buildEngineQuizQuestions } from '../../engine/quizItems.js';
 import { SubStrand } from '../../models/SubStrand.js';
 import { Strand } from '../../models/Strand.js';
 import { Subject } from '../../models/Subject.js';
@@ -1739,6 +1740,23 @@ export const generateLessonsFromSubStrand = async (
       );
       if (engine) {
         mapped.quiz = { ...(mapped.quiz || {}), engine };
+        try {
+          const engineQs = buildEngineQuizQuestions(engine, { gradeNumber: ctx.gradeNumber });
+          if (engineQs.length && contentSource !== QUIZ_SOURCE_TEMPLATES && Array.isArray(mapped.quiz.questions)) {
+            const perOutcome = new Map();
+            engineQs.forEach((q) => perOutcome.set(q.learningOutcomeIndex, (perOutcome.get(q.learningOutcomeIndex) || 0) + 1));
+            const replaced = new Set([...perOutcome].filter(([, n]) => n >= 4).map(([oi]) => oi));
+            const used = engineQs.filter((q) => replaced.has(q.learningOutcomeIndex));
+            if (used.length) {
+              const kept = mapped.quiz.questions.filter((q) => !replaced.has(Number(q.learningOutcomeIndex)));
+              const room = Math.max(0, BANK_SIZE - used.length);
+              mapped.quiz = { ...mapped.quiz, questions: [...used, ...kept.slice(0, room)] };
+              console.log(`Lesson ${i + 1} engine quiz: ${used.length} engine question(s) for outcome(s) [${[...replaced].join(',')}]`);
+            }
+          }
+        } catch (qErr) {
+          console.warn(`Lesson ${i + 1} engine quiz skipped:`, qErr?.message || qErr);
+        }
         console.log(
           `Lesson ${i + 1} engine: ${engine.items.length} item(s); not engine: ${engine.notEngine.length} outcome(s)`
         );
