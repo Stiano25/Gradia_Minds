@@ -57,3 +57,13 @@ Open product decisions:
 - **Q:** Has a logo, mascot or account model been chosen since 9 Nov?
 - **Q:** Should `brand-2026-11-08/` and `ui-audit-2026-11-08/` (local only) be kept out of the repo on purpose?
 - **Q:** Any decisions made in chat that aren't written in the repo?
+
+## New lesson model (13 Nov 2026, branch claude/project-thread-8e8cy0, not merged to main: Stiano said wait)
+
+- Design doc: "EduVibe lesson model (new)". Skill map approved: docs/skill-map-g1-3-numbers.md (95 steps, G1-3 Numbers).
+- Show me = the lesson; the system (not the child) decides when it plays: new step or struggling. No mode buttons in the new player.
+- Code: backend/engine/skillMap (steps), backend/engine/rules/path.js (rules engine, no AI: next activity, step back after 3 misses, adaptive review intervals 1h-60d set by the engine, using a skill in a later step counts as practice), rules/activity.js (builds engine items), learner/services/stepPathService.js, routes /api/learner/path/*. Player: frontend /learner/learn (LearnPath.tsx).
+- Generation: DeepSeek writes only words per step (Show me intro/lines, Kenyan story settings, why explanation); engine owns numbers and validates; admin approves at /admin/step-content. Tables: learner_step_state, step_content (created in the evmvru Supabase project; the new SQL has no FK to users).
+- Lesson generation refuses subjects outside the engine (Grade 1-3 maths Numbers).
+- 13 Nov: all 114 demo lessons, their progress/answers/signals, the question bank, its serve log and lesson pictures were deleted at Stiano's request (no backup; all demos).
+- Open: thousands piece/column for G3 place value (3W2); Learn rounds don't update BKT skill scores yet; old Lessons page still uses the old generator and refills the question bank; daily plan across subjects; characters parked.
