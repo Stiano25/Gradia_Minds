@@ -1,0 +1,101 @@
+// Saves each child's progress on skill-map steps and serves the next activity (rules in engine/rules/path.js).
+// Database access is kept in the small store at the bottom, so tests can pass a fake one.
+import * as skillMap from '../../engine/skillMap/index.js';
+import {
+  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, startLearning, markWhyAsked
+} from '../../engine/rules/path.js';
+import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
+
+export class StepPathError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
+const TABLE = 'learner_step_state';
+
+/** The real store (Supabase). The client is imported when first used, so importing this file never needs the database settings. */
+export const supabaseStore = {
+  async load(learnerId) {
+    const { getDbClient } = await import('../../config/supabase.js');
+    const { data, error } = await getDbClient().from(TABLE).select('step_id, state').eq('learner_id', learnerId);
+    if (error) throw error;
+    return Object.fromEntries((data || []).map((r) => [r.step_id, r.state]));
+  },
+  async save(learnerId, changed) {
+    const ids = Object.keys(changed);
+    if (!ids.length) return;
+    const { getDbClient } = await import('../../config/supabase.js');
+    const at = new Date().toISOString();
+    const rows = ids.map((id) => ({ learner_id: learnerId, step_id: id, state: changed[id], updated_at: at }));
+    const { error } = await getDbClient().from(TABLE).upsert(rows, { onConflict: 'learner_id,step_id' });
+    if (error) throw error;
+  }
+};
+
+const seedFor = (state, now) => (((state?.rounds?.length || 0) * 31 + Math.floor(Number(now) / 1000)) >>> 0) % 1000003;
+
+const stepOrThrow = (stepId) => {
+  const step = skillMap.getStep(stepId);
+  if (!step || !step.stages.length) throw new StepPathError('UNKNOWN_STEP', `No teachable step ${stepId}`);
+  return step;
+};
+
+const changedOnly = (before, after) => {
+  const out = {};
+  for (const id of Object.keys(after)) if (after[id] !== before[id]) out[id] = after[id];
+  return out;
+};
+
+const describeNext = (states, grade, now) => {
+  const next = nextActivity(skillMap, states, grade, now);
+  if (next.type === 'none') return { ...next, activity: null };
+  const step = skillMap.getStep(next.stepId);
+  const state = states[next.stepId];
+  const seed = seedFor(state, now);
+  if (next.type === 'review') return { ...next, activity: buildReviewActivity(step, state, { grade, seed }) };
+  return { ...next, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed }) };
+};
+
+export const createStepPathService = (store) => {
+  const loadStates = (learnerId) => store.load(learnerId);
+  const saveStates = (learnerId, changed) => store.save(learnerId, changed);
+
+  const getNext = async (learnerId, grade, now) => describeNext(await loadStates(learnerId), grade, now);
+
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted }, now) => {
+    const step = stepOrThrow(stepId);
+    const before = await loadStates(learnerId);
+    const isClean = !!correct && !hinted;
+    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted }, now) };
+    if (isClean) after = creditPrerequisites(skillMap, step, after, now);
+    const target = stepBackTarget(skillMap, step, after, now);
+    if (target) after[target.id] = startLearning(after[target.id]);
+    await saveStates(learnerId, changedOnly(before, after));
+    const state = after[stepId];
+    return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, next: describeNext(after, grade, now) };
+  };
+
+  const submitReview = async (learnerId, grade, { stepId, correct, hinted }, now) => {
+    const step = stepOrThrow(stepId);
+    const before = await loadStates(learnerId);
+    if (!before[stepId] || before[stepId].status !== 'finished') throw new StepPathError('NOT_FINISHED', `Step ${stepId} is not finished`);
+    const after = { ...before, [stepId]: recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now) };
+    await saveStates(learnerId, changedOnly(before, after));
+    return { state: after[stepId], next: describeNext(after, grade, now) };
+  };
+
+  const markWhy = async (learnerId, { stepId }) => {
+    stepOrThrow(stepId);
+    const before = await loadStates(learnerId);
+    const state = markWhyAsked(before[stepId]);
+    await saveStates(learnerId, { [stepId]: state });
+    return { state };
+  };
+
+  return { loadStates, saveStates, getNext, submitRound, submitReview, markWhy };
+};
+
+const real = createStepPathService(supabaseStore);
+export const { loadStates, saveStates, getNext, submitRound, submitReview, markWhy } = real;

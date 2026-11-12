@@ -1,0 +1,123 @@
+// Builds the items of one activity (one round) for a skill-map step. Pure: no clock, no database, no LLM.
+// Reuses the engine's own builders (methods, planner's item planners, word problems); it adds no number rules of its own.
+import { getMethod } from '../methods/index.js';
+import { ENGINE_THINGS } from '../catalog.js';
+import { mulberry32, pickOne } from '../core/random.js';
+import {
+  WORD_ITEM_TOOL, isValidWordItem, planWordItem, planPlaceValueItem, planNumberSenseItem, planGroupsItem, planFractionsItem,
+  PLACE_VALUE_TOOLS, NUMBER_SENSE_TOOLS, GROUPS_TOOLS, FRACTIONS_TOOLS
+} from '../planner.js';
+import { toolRepresentation } from '../cpaSequence.js';
+import { needsWhy } from './path.js';
+
+const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
+const ITEMS_PER_ACTIVITY = 3;
+
+const SECTION_OF = new Map([
+  ...PLACE_VALUE_TOOLS.map((t) => [t, 'place']),
+  ...NUMBER_SENSE_TOOLS.map((t) => [t, 'sense']),
+  ...GROUPS_TOOLS.map((t) => [t, 'groups']),
+  ...FRACTIONS_TOOLS.map((t) => [t, 'fractions'])
+]);
+// Pack tools the planner has no topic builder for: they are played as a method on that tool.
+const METHOD_FOR_PACK_TOOL = { number_line: 'count_on', ten_frame: 'make_ten' };
+// Word ladder level to the representation the CPA sequence uses for it.
+const REPRESENTATION_FOR_LEVEL = (level) => (level === 0 ? 'abstract' : level === 1 ? 'concrete' : 'pictorial');
+
+const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}`;
+const roundsAt = (state, stageIndex) => (state?.rounds || []).filter((r) => r.stageIndex === stageIndex);
+
+const baseOf = (step) => ({ outcomeIndex: 0, outcome: step.outcome || step.title });
+
+const methodItem = (step, methodId, grade, mode, seed, seen, toolLevel) => {
+  const method = getMethod(methodId);
+  if (!method) return null;
+  const rand = mulberry32(seed);
+  let numbers = null;
+  for (let tries = 0; tries < 50; tries++) {
+    const n = method.random(grade, rand);
+    if (method.isValid(n, grade) && !seen.has(numbersKey(n))) { numbers = n; break; }
+  }
+  if (!numbers) {
+    numbers = method.random(grade, rand);
+    if (!method.isValid(numbers, grade)) return null;
+  }
+  seen.add(numbersKey(numbers));
+  return {
+    ...baseOf(step), method: method.id, tool: method.tool, thing: pickOne(rand, THINGS), mode, numbers, cpa: toolRepresentation(method.tool),
+    ...(toolLevel !== undefined ? { toolLevel } : {})
+  };
+};
+
+const topicItem = (step, stage, task, grade, mode, seed) => {
+  const section = SECTION_OF.get(stage.tool);
+  const req = { tool: stage.tool, ...(task ? { task } : {}), grade, seed, mode };
+  let made = null;
+  if (section === 'place') made = planPlaceValueItem({ ...req, numbers: null }, grade);
+  else if (section === 'sense') made = planNumberSenseItem(req, grade);
+  else if (section === 'groups') made = planGroupsItem(req, grade);
+  else if (section === 'fractions') made = planFractionsItem(req, grade);
+  if (!made || made.tool !== stage.tool) return null;
+  return { ...baseOf(step), thing: '', ...made, method: made.tool, cpa: toolRepresentation(made.tool) };
+};
+
+const wordItem = (step, stage, level, grade, mode, seed) => {
+  const raw = { tool: WORD_ITEM_TOOL, storyType: stage.storyType, ladderLevel: level, grade, seed, mode, representation: REPRESENTATION_FOR_LEVEL(level) };
+  const item = isValidWordItem(raw) ? raw : planWordItem(raw, grade);
+  if (!item) return null;
+  return { ...baseOf(step), method: WORD_ITEM_TOOL, tool: WORD_ITEM_TOOL, thing: '', numbers: { a: 0, b: 0 }, ...item, mode, seed, cpa: 'word' };
+};
+
+/** Items for one stage: `modes` is one mode per item. `state` decides the word level and which task a pack stage uses. */
+const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => {
+  const seen = new Set();
+  const visits = roundsAt(state, stageIndex);
+  const tasks = stage.tasks?.length ? stage.tasks : stage.task ? [stage.task] : [];
+  const cleanCount = visits.filter((r) => r.correct && !r.hinted).length;
+  const levels = Array.isArray(stage.levels) && stage.levels.length ? [...stage.levels].sort((a, b) => a - b) : null;
+  const out = [];
+  modes.forEach((mode, k) => {
+    const itemSeed = (seed + stageIndex * 101 + k * 7) >>> 0;
+    let item = null;
+    if (stage.kind === 'method') item = methodItem(step, stage.tool, grade, mode, itemSeed, seen);
+    else if (stage.kind === 'word') {
+      item = wordItem(step, stage, levels ? levels[Math.min(cleanCount, levels.length - 1)] : 1, grade, mode, itemSeed);
+    } else if (stage.kind === 'pack') {
+      if (SECTION_OF.has(stage.tool)) {
+        const task = tasks.length ? tasks[(visits.length + k) % tasks.length] : undefined;
+        item = topicItem(step, stage, task, grade, mode, itemSeed);
+      } else if (METHOD_FOR_PACK_TOOL[stage.tool]) {
+        const id = stage.tool === 'number_line' && /\bback/i.test(step.title || '') ? 'count_back' : METHOD_FOR_PACK_TOOL[stage.tool];
+        const level = levels ? levels[Math.min(cleanCount, levels.length - 1)] : undefined;
+        item = methodItem(step, id, grade, mode, itemSeed, seen, level);
+      }
+    }
+    if (item) out.push({ ...item, id: `step-${step.id}-s${stageIndex}-${mode}-${k + 1}`, mode });
+  });
+  return out;
+};
+
+const gradeOf = (step, grade) => Number(step.grade) || Number(grade);
+
+/**
+ * One activity for a step the child is learning.
+ * showMe: one 'show' item then 2 'try' items at the current stage. Otherwise 3 items: 'try' at the first stage, 'alone' after it.
+ * Number rules use the step's own grade (a method may not exist for an older child's grade).
+ */
+export const buildActivity = (step, state, { grade, showMe = false, seed = 1 } = {}) => {
+  const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
+  const stage = step.stages[stageIndex];
+  const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
+  const items = buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes);
+  const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
+  if (needsWhy(step, state)) activity.why = step.why;
+  return activity;
+};
+
+/** A review: 3 'alone' items at the step's last stage. */
+export const buildReviewActivity = (step, state, { grade, seed = 1 } = {}) => {
+  const stageIndex = step.stages.length - 1;
+  const stage = step.stages[stageIndex];
+  const items = buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone'));
+  return { stepId: step.id, stageIndex, stage, showMe: false, review: true, items };
+};
