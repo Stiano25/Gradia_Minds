@@ -101,7 +101,10 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => 
 };
 
 /** Spoken lines for a 'show' item, with {a}, {b}, {answer} filled from that item's own numbers. Lines whose numbers are unknown are left out. */
-const narrationFor = (showMe, item) => {
+const narrationFor = (showMe, item, stageIndex) => {
+  const entry = Array.isArray(showMe.stages) ? showMe.stages.find((e) => e.stageIndex === stageIndex) : stageIndex === 0 ? showMe : null; // old shape { intro, lines } = stage 0 only
+  if (!entry) return null;
+  showMe = entry;
   const method = getMethod(item.method);
   const n = item.numbers || {};
   const values = { a: n.a, b: n.b, answer: method && item.cpa !== 'word' && Number.isFinite(n.a) ? method.answer(n) : undefined };
@@ -113,11 +116,14 @@ const narrationFor = (showMe, item) => {
  * Adds approved words to items (the numbers stay the engine's own). Word items do not take a setting or names, so the chosen
  * story is attached as item.storyContext { setting, names, thing, sentence } (sentence keeps {a} and {b}).
  */
-const attachContent = (items, content) => {
+const attachContent = (items, content, stageIndex) => {
   if (!content) return items;
   return items.map((item) => {
     const out = { ...item };
-    if (item.mode === 'show' && content.showMe) out.narration = narrationFor(content.showMe, item);
+    if (item.mode === 'show' && content.showMe) {
+      const narration = narrationFor(content.showMe, item, stageIndex);
+      if (narration) out.narration = narration;
+    }
     if (item.cpa === 'word' && content.stories?.length) {
       const story = pickOne(mulberry32(Number.isInteger(item.seed) ? item.seed : 1), content.stories);
       out.storyContext = { setting: story.setting, names: [...story.names], thing: story.thing, sentence: story.sentence };
@@ -137,7 +143,7 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
   const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
-  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content);
+  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex);
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
   if (needsWhy(step, state)) {
     activity.why = content?.why ? { ...step.why, childPrompt: content.why.childPrompt, explanation: content.why.explanation } : step.why;
@@ -149,6 +155,6 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
 export const buildReviewActivity = (step, state, { grade, seed = 1, content = null } = {}) => {
   const stageIndex = step.stages.length - 1;
   const stage = step.stages[stageIndex];
-  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content);
+  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content, stageIndex);
   return { stepId: step.id, stageIndex, stage, showMe: false, review: true, items };
 };

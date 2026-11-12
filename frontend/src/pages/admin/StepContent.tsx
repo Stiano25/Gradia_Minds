@@ -24,6 +24,20 @@ const statusOf = (item?: StepContentItem): Status => {
 const stageLabel = (s: SkillMapStep['stages'][number]) =>
   s.kind === 'word' ? `Word problem (${s.storyType ?? ''})` : `${s.tool ?? s.kind}`
 
+type ShowStage = { stageIndex: number; intro: string; lines: string[] }
+
+/** Show me entries in the new shape; the old shape { intro, lines } counts as stage 0. */
+const showStagesOf = (c: StepContent): ShowStage[] => {
+  const sm = c.showMe
+  if (!sm) return []
+  return 'stages' in sm ? sm.stages : [{ stageIndex: 0, intro: sm.intro, lines: sm.lines }]
+}
+
+const stageName = (step: SkillMapStep | null, i: number) => {
+  const s = step?.stages[i]
+  return s ? stageLabel(s) : `Stage ${i + 1}`
+}
+
 const clone = (c: StepContent): StepContent => JSON.parse(JSON.stringify(c))
 
 const whyQuestionOf = (step: SkillMapStep) => {
@@ -36,17 +50,17 @@ const whyQuestionOf = (step: SkillMapStep) => {
 }
 
 /** Read-only view of one version of the words. */
-const ContentView = ({ content }: { content: StepContent }) => (
+const ContentView = ({ content, step }: { content: StepContent; step: SkillMapStep | null }) => (
   <div className="space-y-3 text-[14px]">
-    {content.showMe && (
-      <div>
-        <p className="font-medium">Intro</p>
-        <p>{content.showMe.intro}</p>
+    {showStagesOf(content).map((st) => (
+      <div key={st.stageIndex}>
+        <p className="font-medium">Intro: {stageName(step, st.stageIndex)}</p>
+        <p>{st.intro}</p>
         <ul className="mt-1 list-disc pl-5 text-adm-muted">
-          {content.showMe.lines.map((l, i) => <li key={i}>{l}</li>)}
+          {st.lines.map((l, i) => <li key={i}>{l}</li>)}
         </ul>
       </div>
-    )}
+    ))}
     {content.stories && (
       <div>
         <p className="font-medium">Stories</p>
@@ -72,10 +86,16 @@ const ContentView = ({ content }: { content: StepContent }) => (
 )
 
 const Editor = ({
-  row, onChanged,
-}: { row: StepContentRow; onChanged: () => Promise<void> }) => {
-  const [form, setForm] = useState<StepContent>(() => clone(row.content))
-  const [saved, setSaved] = useState<StepContent>(() => clone(row.content))
+  row, step, onChanged,
+}: { row: StepContentRow; step: SkillMapStep | null; onChanged: () => Promise<void> }) => {
+  // An old-shape draft is shown in the new shape (stage 0); saving writes the new shape.
+  const upgrade = (c: StepContent): StepContent => {
+    const k = clone(c)
+    if (k.showMe && !('stages' in k.showMe)) k.showMe = { stages: showStagesOf(k) }
+    return k
+  }
+  const [form, setForm] = useState<StepContent>(() => upgrade(row.content))
+  const [saved, setSaved] = useState<StepContent>(() => upgrade(row.content))
   const [busy, setBusy] = useState<'' | 'save' | 'approve' | 'reject'>('')
   const [problems, setProblems] = useState<string[]>([])
   const dirty = JSON.stringify(form) !== JSON.stringify(saved)
@@ -91,8 +111,8 @@ const Editor = ({
     setProblems([])
     try {
       const res = await api.admin.updateStepContent(row.id, form)
-      setForm(clone(res.row.content))
-      setSaved(clone(res.row.content))
+      setForm(upgrade(res.row.content))
+      setSaved(upgrade(res.row.content))
       toast.success('Draft saved.', 'Saved')
       await onChanged()
     } catch (err) {
@@ -116,8 +136,11 @@ const Editor = ({
     }
   }
 
-  const setShow = (patch: Partial<NonNullable<StepContent['showMe']>>) =>
-    setForm((f) => ({ ...f, showMe: { intro: '', lines: [], ...f.showMe, ...patch } }))
+  const setShow = (stageIndex: number, patch: Partial<ShowStage>) =>
+    setForm((f) => ({
+      ...f,
+      showMe: { stages: showStagesOf(f).map((st) => (st.stageIndex === stageIndex ? { ...st, ...patch } : st)) },
+    }))
   const setStory = (i: number, patch: Partial<NonNullable<StepContent['stories']>[number]>) =>
     setForm((f) => ({ ...f, stories: (f.stories ?? []).map((s, k) => (k === i ? { ...s, ...patch } : s)) }))
   const setWhy = (patch: Partial<NonNullable<StepContent['why']>>) =>
@@ -131,20 +154,21 @@ const Editor = ({
           <ul className="mt-1 list-disc pl-5">{problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
         </Notice>
       )}
-      {form.showMe && (
-        <div className="space-y-3">
-          <Field label="Intro" hint="Use {a}, {b} and {answer} for numbers. No digits.">
-            <TextInput value={form.showMe.intro} onChange={(e) => setShow({ intro: e.target.value })} />
+      {showStagesOf(form).map((st) => (
+        <div key={st.stageIndex} className="space-y-3 rounded-xl bg-adm-surface p-3">
+          <p className="text-[13px] font-medium">Show me: {stageName(step, st.stageIndex)}</p>
+          <Field label="Intro" hint="Use {a}, {b} and {answer} for numbers. No digits. Only describe this tool's way.">
+            <TextInput value={st.intro} onChange={(e) => setShow(st.stageIndex, { intro: e.target.value })} />
           </Field>
           <Field label="Lines (one per line, 2 to 4)">
             <TextArea
               rows={4}
-              value={form.showMe.lines.join('\n')}
-              onChange={(e) => setShow({ lines: e.target.value.split('\n') })}
+              value={st.lines.join('\n')}
+              onChange={(e) => setShow(st.stageIndex, { lines: e.target.value.split('\n') })}
             />
           </Field>
         </div>
-      )}
+      ))}
       {form.stories && (
         <div className="space-y-3">
           <p className="text-[13px] font-medium">Stories (the sentence must contain {'{a}'} and {'{b}'})</p>
@@ -386,7 +410,7 @@ export const AdminStepContent = () => {
             <div>
               <p className="mb-3 font-display text-[15px] font-semibold">Latest draft</p>
               {draft ? (
-                <Editor key={draft.id} row={draft} onChanged={reload} />
+                <Editor key={draft.id} row={draft} step={step} onChanged={reload} />
               ) : (
                 <p className="text-[14px] text-adm-muted">
                   {item?.latest ? `The latest version is ${item.latest.status}. Generate a new draft to edit.` : 'No draft yet.'}
@@ -396,7 +420,7 @@ export const AdminStepContent = () => {
             <div>
               <p className="mb-3 font-display text-[15px] font-semibold">Approved (what children see)</p>
               {item?.approved ? (
-                <ContentView content={item.approved.content} />
+                <ContentView content={item.approved.content} step={step} />
               ) : (
                 <p className="text-[14px] text-adm-muted">Nothing approved yet. Children see the default words.</p>
               )}

@@ -1,10 +1,27 @@
 // Words for one skill-map step: the prompt we send to the AI, and the validator for what comes back. Pure: no clock, no database, no LLM.
 // The AI writes words only. Numbers stay with the engine, so digits are refused everywhere except inside {a}, {b} and {answer}.
-import '../skillMap/index.js'; // makes sure the maths pack is registered
+import '../skillMap/index.js';
+import '../packs/index.js'; // makes sure the maths pack is registered (the catalog is empty without it)
 import { registry } from '../core/registry.js';
 
 export const PLACEHOLDERS = ['a', 'b', 'answer'];
-const LIMITS = { intro: 25, line: 30, sentence: 40, childPrompt: 15, explanation: 40 };
+/** Word limits. Short on purpose: the child is 6 to 9 and is assumed to know nothing yet. */
+export const LIMITS = {
+  intro: 10, line: 12, sentence: 15, childPrompt: 10, explanation: 20,
+  minLines: 2, maxLines: 3, storySentences: 1, explanationSentences: 2
+};
+/** Filler and praise the validator refuses (case-insensitive). Any exclamation mark is refused too. */
+export const BANNED_PHRASES = ['well done', 'great job', 'let us', "let's", 'today we will'];
+
+/** The only first names the AI may use in stories (checked by the validator, case-insensitive). */
+export const KENYAN_FIRST_NAMES = [
+  'Amina', 'Juma', 'Wanjiru', 'Otieno', 'Achieng', 'Kamau', 'Njeri', 'Kiprop', 'Chebet', 'Mwangi', 'Akinyi', 'Baraka',
+  'Zawadi', 'Halima', 'Wafula', 'Nekesa', 'Mutua', 'Hassan', 'Atieno', 'Wekesa', 'Naserian', 'Mwende', 'Kioko', 'Nyambura',
+  'Odhiambo', 'Lemayian'
+];
+const NAME_SET = new Set(KENYAN_FIRST_NAMES.map((n) => n.toLowerCase()));
+
+const STOPWORDS = new Set(['the', 'a', 'an', 'and', 'or', 'then', 'to', 'of', 'in', 'on', 'at', 'it', 'is', 'we', 'you', 'one', 'so', 'for', 'that', 'this', 'with', 'are', 'be', 'by', 'as', 'can', 'will', 'our', 'your', 'if', 'do', 'not']);
 
 export const hasWordStage = (step) => (step?.stages || []).some((s) => s.kind === 'word');
 
@@ -21,13 +38,81 @@ const toolLabel = (cat, stage) => {
   return found?.label || stage.tool;
 };
 
+/** Stage indexes that need Show me words: every non-word stage (a word-only step uses stage 0). */
+export const showMeStageIndexes = (step) => {
+  const idx = (step?.stages || []).map((s, i) => (s.kind === 'word' ? -1 : i)).filter((i) => i >= 0);
+  return idx.length || !(step?.stages || []).length ? idx : [0];
+};
+
+const describeOf = (x) => {
+  if (!x) return '';
+  const steps = Array.isArray(x.showSteps) ? x.showSteps.join(' ') : '';
+  return String(x.description || x.short || steps || '').trim();
+};
+
+/** One stage in plain words: its label plus the catalog description or show steps when there is one. */
+const stageWords = (cat, stage) => {
+  const label = toolLabel(cat, stage);
+  if (stage.kind === 'word') return label;
+  const list = stage.kind === 'method' ? cat.methods : cat.tools;
+  const found = list.find((x) => x.id === stage.tool);
+  const onTool = stage.kind === 'method' && found?.tool ? ` (done with the ${cat.tools.find((t) => t.id === found.tool)?.label || found.tool})` : '';
+  const extra = describeOf(found);
+  return `${label}${onTool}${extra ? `: ${extra}` : ''}`;
+};
+
+const decisionOf = (cat, step) => (step.why?.decision ? cat.decisions.find((x) => x.id === step.why.decision) || null : null);
+
 const whyQuestion = (cat, step) => {
   if (!step.why) return null;
-  if (step.why.decision) {
-    const d = cat.decisions.find((x) => x.id === step.why.decision);
-    if (d?.prompt) return d.prompt;
-  }
+  const d = decisionOf(cat, step);
+  if (d?.prompt) return d.prompt;
   return step.why.text || null;
+};
+
+// Word stems for the rule check: lower case, letters only, no stopwords, a trailing "s" dropped.
+const stems = (text) => new Set(
+  (String(text).toLowerCase().match(/[a-z]+/g) || []).filter((w) => !STOPWORDS.has(w) && w.length > 1).map((w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w))
+);
+
+/** The option the engine teaches: decision.correct if the catalog has it, else (two options only) the option whose label shares most words with the rule. */
+const correctOption = (d) => {
+  const options = d.options || [];
+  if (d.correct) return options.find((o) => o.id === d.correct) || null;
+  if (options.length !== 2) return null; // with more options the rule describes all of them: no single right one to guess
+  const rule = stems(d.rule);
+  let best = null;
+  let bestScore = 0;
+  for (const o of options) {
+    const score = [...stems(o.label)].filter((w) => rule.has(w)).length;
+    if (score > bestScore) { best = o; bestScore = score; }
+  }
+  return best;
+};
+
+/**
+ * Does the explanation say what the engine's rule says? Simple word check, not a meaning check:
+ *  - it must contain at least 2 non-stopword words of the rule (or all of them if the rule has fewer), and
+ *  - if the correct option has words that no other option has (for example "bigger"), at least one must appear.
+ * Returns a problem string or null.
+ */
+const ruleProblem = (d, explanation) => {
+  if (!d?.rule) return null;
+  const said = stems(explanation);
+  const rule = [...stems(d.rule)];
+  const need = Math.min(2, rule.length);
+  if (rule.filter((w) => said.has(w)).length < need) {
+    return `why.explanation must say the same as the rule "${d.rule}" (use its key words)`;
+  }
+  const right = correctOption(d);
+  if (right) {
+    const others = new Set((d.options || []).filter((o) => o !== right).flatMap((o) => [...stems(o.label)]));
+    const distinct = [...stems(right.label)].filter((w) => !others.has(w));
+    if (distinct.length && !distinct.some((w) => said.has(w))) {
+      return `why.explanation must name the right choice "${right.label}" (use the word ${distinct.map((w) => `"${w}"`).join(' or ')})`;
+    }
+  }
+  return null;
 };
 
 /** The prompt asking for strict JSON. `exemplars` is an optional block of style examples (text). */
@@ -36,14 +121,17 @@ export const buildStepContentPrompt = (step, { exemplars = '' } = {}) => {
   const tools = step.stages.map((s, i) => `${i + 1}. ${toolLabel(cat, s)}`).join('\n');
   const word = hasWordStage(step);
   const question = whyQuestion(cat, step);
+  const decision = decisionOf(cat, step);
+  const showIdx = showMeStageIndexes(step);
+  const showLines = showIdx.map((i) => `- stageIndex ${i}: ${stageWords(cat, step.stages[i])}`).join('\n');
   const shape = [
-    '"showMe": { "intro": string (at most 25 words, says what we will learn), "lines": [2 to 4 short spoken lines a teacher says while the engine demonstrates; you may use {a}, {b} and {answer} as placeholders, and no other numbers] }'
+    `"showMe": { "stages": [exactly ${showIdx.length} ${showIdx.length === 1 ? 'entry' : 'entries'}, one per stageIndex in ${JSON.stringify(showIdx)}, each { "stageIndex": number, "intro": string (at most ${LIMITS.intro} words, tells the child what to look at or do first), "lines": [${LIMITS.minLines} to ${LIMITS.maxLines} lines, each at most ${LIMITS.line} words and one idea only, telling the child what to look at or do, for example "Look at the {a} dots."; you may use {a}, {b} and {answer} as placeholders, and no other numbers] }] }`
   ];
   if (word) {
-    shape.push('"stories": [3 to 5 items, each { "setting": string, "names": [exactly 2 first names], "thing": string (a plural noun, an everyday Kenyan object), "sentence": string using {a} and {b} placeholders and no digits }]');
+    shape.push(`"stories": [3 to 5 items, each { "setting": string, "names": [exactly 2 first names, taken from the name list below], "thing": string (a plural noun, an everyday Kenyan object), "sentence": string using {a} and {b} placeholders and no digits, one sentence in the present tense, at most ${LIMITS.sentence} words }]`);
   }
   if (step.why) {
-    shape.push('"why": { "childPrompt": string (at most 15 words), "explanation": string (at most 40 words, said after the child has answered) }');
+    shape.push(`"why": { "childPrompt": string (at most ${LIMITS.childPrompt} words), "explanation": string (at most ${LIMITS.explanation} words and at most ${LIMITS.explanationSentences} short sentences, said after the child has answered) }`);
   }
   return [
     'You write short child-friendly teaching words for one maths skill. The maths engine does all numbers and checks; you write words only.',
@@ -52,11 +140,20 @@ export const buildStepContentPrompt = (step, { exemplars = '' } = {}) => {
     `Grade: ${step.grade}`,
     `Learning outcome: ${step.outcome || step.title}`,
     `Tools the child uses, in order:\n${tools}`,
+    `Show me stages. Each is taught on its own, so write one entry per stage and describe only that stage's own way (its tool or method):\n${showLines}`,
     question ? `The "why" question the child is asked: ${question}` : 'There is no "why" question for this skill.',
+    decision?.rule
+      ? `What the engine teaches for that question:${correctOption(decision) ? `\nCorrect answer: ${correctOption(decision).label}` : ''}\nRule: ${decision.rule}\nThe why explanation must say the same thing as this rule, in simple child words. Use the rule's key words. Do not say anything that disagrees with it.`
+      : '',
+    word ? `Names: use only first names from this list: ${KENYAN_FIRST_NAMES.join(', ')}.` : '',
     '',
     'Rules:',
+    '- In each Show me stage, only describe that stage\'s way. Never mention another way or another stage.',
     '- Use Kenyan everyday contexts (market, shamba, matatu, school, home).',
-    '- Use simple English for children aged 6 to 9.',
+    '- Use simple English for children aged 6 to 9. Use words a 6-year-old knows.',
+    '- Assume the child knows nothing yet. Start from scratch, even in words.',
+    '- The first time you use a maths word (add, count on, ten, ones), say what it means, for example "count on: say the next numbers".',
+    '- Tell the child what to look at or do. Never summarise and never praise: no "Well done", "Great job", "Let us", "Today we will", and no exclamation marks.',
     '- Write no digits anywhere. Numbers may only appear as the placeholders {a}, {b} and {answer}, and only where this brief allows them.',
     '- Do not change the maths and do not invent facts or numbers.',
     exemplars ? `\n${exemplars}\n` : '',
@@ -83,11 +180,17 @@ const parseJson = (raw) => {
 };
 
 /** Problems with one string: digits outside the allowed placeholders, and unknown placeholders. */
-const textProblems = (label, value, { allowPlaceholders, maxWords }) => {
+const sentenceCount = (s) => s.split(/[.!?]+(?:\s+|$)/).filter((x) => x.trim()).length;
+
+const textProblems = (label, value, { allowPlaceholders, maxWords, maxSentences }) => {
   const out = [];
   if (!isText(value)) return [`${label} must be a non-empty string`];
   const s = value.trim();
   if (maxWords && wordCount(s) > maxWords) out.push(`${label} has ${wordCount(s)} words (maximum ${maxWords})`);
+  if (maxSentences && sentenceCount(s) > maxSentences) out.push(`${label} has ${sentenceCount(s)} sentences (maximum ${maxSentences})`);
+  if (s.includes('!')) out.push(`${label} has an exclamation mark (keep it calm and plain)`);
+  const lower = s.toLowerCase();
+  for (const b of BANNED_PHRASES) if (lower.includes(b)) out.push(`${label} uses the filler phrase "${b}"`);
   const found = [...s.matchAll(/\{([^{}]*)\}/g)].map((m) => m[1]);
   for (const p of found) {
     if (!allowPlaceholders || !PLACEHOLDERS.includes(p)) out.push(`${label} has a placeholder {${p}} that is not allowed`);
@@ -107,14 +210,33 @@ export const validateStepContent = (step, raw) => {
   }
   const content = {};
 
+  // showMe: one entry per Show me stage. The old shape { intro, lines } (saved before per-stage words) counts as stage 0 only.
   const sm = data.showMe;
-  if (!sm || typeof sm !== 'object') problems.push('showMe is missing');
-  else {
+  const wanted = showMeStageIndexes(step);
+  if (!sm || typeof sm !== 'object') {
+    if (wanted.length) problems.push('showMe is missing');
+  } else {
     const before = problems.length;
-    problems.push(...textProblems('showMe.intro', sm.intro, { allowPlaceholders: true, maxWords: LIMITS.intro }));
-    if (!Array.isArray(sm.lines) || sm.lines.length < 2 || sm.lines.length > 4) problems.push('showMe.lines must have 2 to 4 lines');
-    else sm.lines.forEach((l, i) => problems.push(...textProblems(`showMe.lines[${i}]`, l, { allowPlaceholders: true, maxWords: LIMITS.line })));
-    if (problems.length === before) content.showMe = { intro: sm.intro.trim(), lines: sm.lines.map((l) => l.trim()) };
+    const legacy = !Array.isArray(sm.stages) && ('intro' in sm || 'lines' in sm);
+    const entries = legacy ? [{ stageIndex: 0, intro: sm.intro, lines: sm.lines }] : sm.stages;
+    if (!Array.isArray(entries)) problems.push('showMe.stages must be a list');
+    else {
+      const seen = new Set();
+      entries.forEach((e, k) => {
+        const at = `showMe.stages[${k}]`;
+        if (!e || typeof e !== 'object') { problems.push(`${at} must be an object`); return; }
+        if (!legacy && !wanted.includes(e.stageIndex)) problems.push(`${at}.stageIndex ${e.stageIndex} is not a Show me stage of this step`);
+        else if (seen.has(e.stageIndex)) problems.push(`${at}.stageIndex ${e.stageIndex} is repeated`);
+        seen.add(e.stageIndex);
+        problems.push(...textProblems(`${at}.intro`, e.intro, { allowPlaceholders: true, maxWords: LIMITS.intro }));
+        if (!Array.isArray(e.lines) || e.lines.length < LIMITS.minLines || e.lines.length > LIMITS.maxLines) problems.push(`${at}.lines must have ${LIMITS.minLines} to ${LIMITS.maxLines} lines`);
+        else e.lines.forEach((l, i) => problems.push(...textProblems(`${at}.lines[${i}]`, l, { allowPlaceholders: true, maxWords: LIMITS.line })));
+      });
+      if (!legacy) for (const i of wanted) if (!seen.has(i)) problems.push(`showMe.stages has no entry for stageIndex ${i}`);
+      if (problems.length === before) {
+        content.showMe = { stages: entries.map((e) => ({ stageIndex: e.stageIndex, intro: e.intro.trim(), lines: e.lines.map((l) => l.trim()) })) };
+      }
+    }
   }
 
   if (hasWordStage(step)) {
@@ -128,8 +250,13 @@ export const validateStepContent = (step, raw) => {
         problems.push(...textProblems(`${at}.setting`, s.setting, { allowPlaceholders: false }));
         problems.push(...textProblems(`${at}.thing`, s.thing, { allowPlaceholders: false }));
         if (!Array.isArray(s.names) || s.names.length !== 2 || !s.names.every(isText)) problems.push(`${at}.names must be 2 non-empty names`);
-        else s.names.forEach((n, k) => problems.push(...textProblems(`${at}.names[${k}]`, n, { allowPlaceholders: false })));
-        problems.push(...textProblems(`${at}.sentence`, s.sentence, { allowPlaceholders: true, maxWords: LIMITS.sentence }));
+        else {
+          s.names.forEach((n, k) => {
+            problems.push(...textProblems(`${at}.names[${k}]`, n, { allowPlaceholders: false }));
+            if (isText(n) && !NAME_SET.has(n.trim().toLowerCase())) problems.push(`${at}.names[${k}] "${n.trim()}" is not on the allowed Kenyan name list`);
+          });
+        }
+        problems.push(...textProblems(`${at}.sentence`, s.sentence, { allowPlaceholders: true, maxWords: LIMITS.sentence, maxSentences: LIMITS.storySentences }));
         if (isText(s.sentence)) {
           if (!s.sentence.includes('{a}') || !s.sentence.includes('{b}')) problems.push(`${at}.sentence must contain {a} and {b}`);
           if (s.sentence.includes('{answer}')) problems.push(`${at}.sentence must not contain {answer}`);
@@ -149,7 +276,11 @@ export const validateStepContent = (step, raw) => {
     if (!w || typeof w !== 'object') problems.push('why is missing');
     else {
       problems.push(...textProblems('why.childPrompt', w.childPrompt, { allowPlaceholders: false, maxWords: LIMITS.childPrompt }));
-      problems.push(...textProblems('why.explanation', w.explanation, { allowPlaceholders: false, maxWords: LIMITS.explanation }));
+      problems.push(...textProblems('why.explanation', w.explanation, { allowPlaceholders: false, maxWords: LIMITS.explanation, maxSentences: LIMITS.explanationSentences }));
+      if (isText(w.explanation)) {
+        const rp = ruleProblem(decisionOf(registry.catalog(), step), w.explanation);
+        if (rp) problems.push(rp);
+      }
       if (problems.length === before) content.why = { childPrompt: w.childPrompt.trim(), explanation: w.explanation.trim() };
     }
   }

@@ -56,7 +56,8 @@ export type SkillMapStep = {
   outcome?: string
 }
 export type StepContent = {
-  showMe?: { intro: string; lines: string[] }
+  /** New shape: one entry per Show me stage. The old shape { intro, lines } may still be in saved drafts (it means stage 0). */
+  showMe?: { stages: { stageIndex: number; intro: string; lines: string[] }[] } | { intro: string; lines: string[] }
   stories?: { setting: string; names: string[]; thing: string; sentence: string }[]
   why?: { childPrompt: string; explanation: string }
 }
