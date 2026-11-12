@@ -33,28 +33,34 @@ const buildQuestion = (method, n, { outcomeIndex, outcome, level, id, gradeNumbe
   const answer = method.answer(n);
   if (!stem || !Number.isInteger(answer) || answer < 0) return null;
   const params = { target: answer, a: n.a, b: n.b, ...(n.count !== undefined ? { count: n.count } : {}) };
-  return {
-    id,
-    question: stem,
-    questionText: stem,
-    type: 'numeric-entry',
-    interactionType: 'numeric_entry',
-    activity: 'numeric_entry',
-    options: [],
-    correctAnswerIndex: 0,
-    params,
-    answerFormula: 'target',
-    learningOutcomeIndex: outcomeIndex + 1,
-    learningOutcomeKey: outcomeKey(outcome),
-    skillFocus: outcome,
-    difficulty: DIFFICULTY_BY_LEVEL[level] || 'intermediate',
-    bloomLevel: 'apply',
-    modality: 'practice',
-    source: 'engine',
-    engineMethod: method.id,
-    explanation: explanationFor(method, n, answer)
-  };
+  return numericEntryQuestion({
+    id, stem, params, outcomeIndex, outcome, difficulty: DIFFICULTY_BY_LEVEL[level] || 'intermediate',
+    explanation: explanationFor(method, n, answer), extra: { engineMethod: method.id }
+  });
 };
+
+/** The shared shape of an engine numeric_entry question (graded from params.target with answerFormula 'target'). */
+export const numericEntryQuestion = ({ id, stem, params, outcomeIndex, outcome, difficulty, explanation, extra = {} }) => ({
+  id,
+  question: stem,
+  questionText: stem,
+  type: 'numeric-entry',
+  interactionType: 'numeric_entry',
+  activity: 'numeric_entry',
+  options: [],
+  correctAnswerIndex: 0,
+  params,
+  answerFormula: 'target',
+  learningOutcomeIndex: outcomeIndex + 1,
+  learningOutcomeKey: outcomeKey(outcome),
+  skillFocus: outcome,
+  difficulty,
+  bloomLevel: 'apply',
+  modality: 'practice',
+  source: 'engine',
+  ...extra,
+  explanation
+});
 
 /** One numeric_entry question per pool set. Never throws; unknown methods and bad sets are skipped. */
 export const buildEngineQuizQuestions = (engine, { gradeNumber } = {}) => {

@@ -231,7 +231,7 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
       continue;
     }
     if (entry?.fractions && typeof entry.fractions === 'object' && !entry.method) {
-      const fractions = fractionsItemsFor(entry.fractions, gradeNumber, idx);
+      const fractions = fractionsItemsFor(entry.fractions, gradeNumber, idx, outcomes[idx]);
       if (fractions.length) {
         const base = { outcomeIndex: idx, outcome: outcomes[idx], thing: '' };
         fractions.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
@@ -651,12 +651,51 @@ export const planFractionsItem = (raw, gradeNumber) => {
   return made ? normalizeFr(made) : null;
 };
 
+/** Which unit fractions the outcome text names, lowest denominator first: [2, 4, 8] for halves, quarters, eighths. */
+export const fractionsNamedInOutcome = (text) => {
+  const t = String(text || '').toLowerCase();
+  const out = [];
+  if (/\b(half|halves)\b|(^|[^\d/])1\s*\/\s*2(?!\d)/.test(t)) out.push(2);
+  if (/\b(quarters?|fourths?)\b|(^|[^\d/])1\s*\/\s*4(?!\d)/.test(t)) out.push(4);
+  if (/\b(eighths?)\b|(^|[^\d/])1\s*\/\s*8(?!\d)/.test(t)) out.push(8);
+  return out;
+};
+
+const GROUP_TASK_BY_PARTS = { 2: 'group_half', 4: 'group_quarter', 8: 'group_eighth' };
+const FAIR_LEVEL_BY_PARTS = { 2: 0, 4: 1, 8: 2 };
+
+/**
+ * When the outcome names two or more of half / quarter / eighth and the plan uses fraction_of_group or fair_shares,
+ * the items cover them: the worked example is the first named fraction, then one try for each remaining named fraction,
+ * then one more try of the last when that makes fewer than two tries. Returns null when this does not apply (keep the usual items).
+ */
+export const fractionsLadderItems = (tool, outcomeText, grade, baseSeed, firstTask) => {
+  if (tool !== 'fraction_of_group' && tool !== 'fair_shares') return null;
+  const named = fractionsNamedInOutcome(outcomeText).filter((d) => (tool === 'fraction_of_group' ? frOffers(tool, GROUP_TASK_BY_PARTS[d], grade) : d !== 8 || grade >= 3));
+  if (named.length < 2) return null;
+  const order = [named[0], ...named.slice(1)];
+  if (order.length < 3) order.push(order[order.length - 1]);
+  const items = [];
+  for (let k = 0; k < order.length; k++) {
+    const d = order[k];
+    const request = tool === 'fraction_of_group'
+      ? { tool, task: GROUP_TASK_BY_PARTS[d], grade, seed: baseSeed + k, mode: k === 0 ? 'show' : 'try' }
+      : { tool, task: firstTask, level: FAIR_LEVEL_BY_PARTS[d], grade, seed: baseSeed + k, mode: k === 0 ? 'show' : 'try' };
+    const made = makeFrItem(request);
+    if (!made || !isValidFrItem(made)) return null;
+    items.push(normalizeFr(made));
+  }
+  return items;
+};
+
 /** A fractions entry from the AI plan becomes a worked example plus two tries (different seeds and numbers). */
-const fractionsItemsFor = (fractions, gradeNumber, idx) => {
+const fractionsItemsFor = (fractions, gradeNumber, idx, outcomeText) => {
   const grade = Number(gradeNumber);
   const baseSeed = 100 * (idx + 1) + 19;
   const first = planFractionsItem({ tool: fractions.tool, task: fractions.task, n: fractions.n ?? fractions.numbers?.n, b: fractions.b ?? fractions.numbers?.b, grade, seed: baseSeed, mode: 'show' }, grade);
   if (!first) return [];
+  const ladder = fractionsLadderItems(first.tool, outcomeText, grade, baseSeed, first.task);
+  if (ladder) return ladder;
   const tries = [1, 2].map((k) => planFractionsItem({ tool: first.tool, task: first.task, grade, seed: baseSeed + k, mode: 'try' }, grade));
   return [first, ...tries.filter(Boolean)];
 };

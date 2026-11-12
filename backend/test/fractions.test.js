@@ -365,7 +365,7 @@ test('planner accepts good fractions items and rejects bad ones', () => {
 });
 
 test('planner fallback gives fractions items, and the prompt offers them by grade', () => {
-  const outcomes = ['Identify half, a quarter and an eighth of a group'];
+  const outcomes = ['Find a fraction of a group'];
   const entry = { outcome: 1, fractions: { tool: 'fraction_of_group', task: 'bad_task', n: 99 } };
   const r = validateEnginePlan({ items: [entry] }, { outcomes, gradeNumber: 3 });
   assert.equal(r.items.length, 3);
