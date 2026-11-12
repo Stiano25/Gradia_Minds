@@ -1,0 +1,174 @@
+// Rules for what a child does next. Pure functions: no clock, no database, no LLM. `now` is always passed in (ms).
+//
+// Step state: { status:'open'|'learning'|'finished', stageIndex, rounds:[{correct, hinted, at, stageIndex}],
+//               whyAsked, review:{intervalMs, ease, dueAt, count} }. A missing state means the step is not started.
+// `map` is the skill map module: { SKILL_STEPS, getStep }.
+
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+
+// Review timing is worked out per child per step: the gap grows after each good review and shrinks when it goes badly.
+export const MIN_INTERVAL = HOUR;
+export const MAX_INTERVAL = 60 * DAY;
+export const START_EASE = 2.5;
+export const MIN_EASE = 1.3;
+export const BASE_FIRST = DAY;
+const WRONG_ROUND_FACTOR = 0.7; // first interval, per wrong round while learning
+const HINTED_ROUND_FACTOR = 0.85; // first interval, per hinted (but correct) round while learning
+const CLEAN_REVIEW_EASE_STEP = 0.1;
+const HINTED_REVIEW_FACTOR = 1.2;
+const HINTED_REVIEW_EASE_STEP = 0.15;
+export const WRONG_IN_A_ROW_TO_STEP_DOWN = 2;
+export const WRONG_IN_A_ROW_TO_STEP_BACK = 3;
+export const CLEAN_ROUNDS_TO_FINISH = 2;
+
+const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
+const clampInterval = (ms) => Math.min(MAX_INTERVAL, Math.max(MIN_INTERVAL, ms));
+
+export const blankState = () => ({ status: 'open', stageIndex: 0, rounds: [], whyAsked: false, review: blankReview() });
+
+/** Marks a step as being learned (used when stepping back to a prerequisite). A finished step is left alone. */
+export const startLearning = (state) => {
+  const s = state || blankState();
+  return s.status === 'finished' ? s : { ...s, status: 'learning' };
+};
+
+/** Records that the "why" question has been asked. */
+export const markWhyAsked = (state) => ({ ...(state || blankState()), whyAsked: true });
+
+const lastStageIndex = (step) => step.stages.length - 1;
+const clean = (r) => r.correct && !r.hinted;
+const tail = (arr, n) => arr.slice(Math.max(0, arr.length - n));
+
+export const isFinished = (step, state) => {
+  if (!state || !step.stages.length) return false;
+  const last = lastStageIndex(step);
+  if (state.stageIndex !== last) return false;
+  const atLast = state.rounds.filter((r) => r.stageIndex === last);
+  const lastTwo = tail(atLast, CLEAN_ROUNDS_TO_FINISH);
+  return lastTwo.length === CLEAN_ROUNDS_TO_FINISH && lastTwo.every(clean);
+};
+
+export const recordRound = (step, state, { correct, hinted }, now) => {
+  const base = state || blankState();
+  if (base.status === 'finished' || !step.stages.length) return base;
+  const stage = base.stageIndex;
+  const round = { correct: !!correct, hinted: !!hinted, at: now, stageIndex: stage };
+  const rounds = [...base.rounds, round];
+  let stageIndex = stage;
+  if (clean(round)) stageIndex = Math.min(stage + 1, lastStageIndex(step));
+  else if (!round.correct) {
+    const lastTwo = tail(rounds, WRONG_IN_A_ROW_TO_STEP_DOWN);
+    if (lastTwo.length === WRONG_IN_A_ROW_TO_STEP_DOWN && lastTwo.every((r) => !r.correct && r.stageIndex === stage)) {
+      stageIndex = Math.max(stage - 1, 0);
+    }
+  }
+  const next = { ...base, status: 'learning', stageIndex, rounds, review: { ...base.review } };
+  if (isFinished(step, next)) {
+    next.status = 'finished';
+    const wrong = rounds.filter((r) => !r.correct).length;
+    const hinted = rounds.filter((r) => r.correct && r.hinted).length;
+    const intervalMs = clampInterval(BASE_FIRST * WRONG_ROUND_FACTOR ** wrong * HINTED_ROUND_FACTOR ** hinted);
+    next.review = { intervalMs, ease: START_EASE, dueAt: now + intervalMs, count: 0 };
+  }
+  return next;
+};
+
+/** Show me is never a choice: new step, a stage not yet seen, or two wrong in a row. */
+export const needsShowMe = (step, state) => {
+  if (!state || !state.rounds.length) return true;
+  const last = state.rounds[state.rounds.length - 1];
+  if (last.stageIndex !== state.stageIndex && !state.rounds.some((r) => r.stageIndex === state.stageIndex)) return true;
+  const lastTwo = tail(state.rounds, 2);
+  return lastTwo.length === 2 && lastTwo.every((r) => !r.correct);
+};
+
+export const needsWhy = (step, state) => {
+  if (!step.why || !state || state.whyAsked || !state.rounds.length) return false;
+  let lastNonWord = -1;
+  step.stages.forEach((s, i) => { if (s.kind !== 'word') lastNonWord = i; });
+  if (lastNonWord < 0) return false;
+  const last = state.rounds[state.rounds.length - 1];
+  return clean(last) && last.stageIndex === lastNonWord;
+};
+
+const reviewDue = (state, now) => !!state && state.status === 'finished' && state.review?.dueAt != null && state.review.dueAt <= now;
+
+/** After 3 wrong in a row, the first prerequisite (buildsOn order) that is not finished or is due a review. */
+export const stepBackTarget = (map, step, states, now) => {
+  const state = states[step.id];
+  if (!state) return null;
+  const lastThree = tail(state.rounds, WRONG_IN_A_ROW_TO_STEP_BACK);
+  if (lastThree.length < WRONG_IN_A_ROW_TO_STEP_BACK || !lastThree.every((r) => !r.correct)) return null;
+  for (const id of step.buildsOn) {
+    const p = map.getStep(id);
+    if (!p || !p.stages.length) continue; // a gap cannot be taught
+    const ps = states[id];
+    if (!ps || ps.status !== 'finished' || (now != null && reviewDue(ps, now))) return p;
+  }
+  return null;
+};
+
+export const recordReview = (state, { correct, hinted = false }, now) => {
+  if (!correct) return { ...state, status: 'learning', stageIndex: 0, rounds: [], review: blankReview() };
+  const { intervalMs, ease, count } = state.review;
+  const next = hinted
+    ? { intervalMs: intervalMs * HINTED_REVIEW_FACTOR, ease: Math.max(MIN_EASE, ease - HINTED_REVIEW_EASE_STEP) }
+    : { intervalMs: intervalMs * ease, ease: ease + CLEAN_REVIEW_EASE_STEP };
+  const clamped = clampInterval(next.intervalMs);
+  return { ...state, review: { intervalMs: clamped, ease: next.ease, dueAt: now + clamped, count: count + 1 } };
+};
+
+/**
+ * Using a skill well counts as practice. Call after a correct, unhinted round on `step`: each direct prerequisite that is
+ * finished and has a review gets its due date pushed to at least now + its interval. Returns new states; nothing is mutated.
+ */
+export const creditPrerequisites = (map, step, states, now) => {
+  const out = { ...states };
+  for (const id of step.buildsOn) {
+    const ps = states[id];
+    if (!map.getStep(id) || !ps || ps.status !== 'finished' || ps.review?.dueAt == null) continue;
+    out[id] = { ...ps, review: { ...ps.review, dueAt: Math.max(ps.review.dueAt, now + ps.review.intervalMs) } };
+  }
+  return out;
+};
+
+const cleanFinish = (state) => !!state && state.status === 'finished' && tail(state.rounds, 2).every((r) => !r.hinted);
+
+export const isOpen = (map, step, states, grade) => {
+  const finishedFor = (id) => {
+    const s = states[id];
+    if (s) return s.status === 'finished';
+    const p = map.getStep(id);
+    return !!p && p.grade < grade;
+  };
+  if (!step.buildsOn.every(finishedFor)) return false;
+  if (step.kind === 'stretch') {
+    const siblings = map.SKILL_STEPS.filter((x) => x.grade === step.grade && x.subStrand === step.subStrand && x.kind !== 'stretch' && x.stages.length);
+    return siblings.every((x) => cleanFinish(states[x.id]));
+  }
+  return true;
+};
+
+const notStarted = (state) => !state || (state.status === 'open' && !state.rounds.length);
+
+export const nextActivity = (map, states, grade, now) => {
+  const order = new Map(map.SKILL_STEPS.map((s, i) => [s.id, i]));
+  const known = (id) => order.has(id);
+  const due = Object.keys(states).filter((id) => known(id) && reviewDue(states[id], now))
+    .sort((a, b) => states[a].review.dueAt - states[b].review.dueAt || order.get(a) - order.get(b));
+  if (due.length) return { type: 'review', stepId: due[0] };
+
+  for (const step of map.SKILL_STEPS) {
+    const st = states[step.id];
+    if (st && st.status === 'learning' && step.stages.length) {
+      return { type: 'step', stepId: step.id, showMe: needsShowMe(step, st) };
+    }
+  }
+
+  for (const step of map.SKILL_STEPS) {
+    if (step.grade !== Number(grade) || !step.stages.length || !notStarted(states[step.id])) continue;
+    if (isOpen(map, step, states, Number(grade))) return { type: 'step', stepId: step.id, showMe: needsShowMe(step, states[step.id]) };
+  }
+  return { type: 'none' };
+};
