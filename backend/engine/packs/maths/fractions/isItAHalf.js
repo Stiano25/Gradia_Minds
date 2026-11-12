@@ -38,7 +38,7 @@ export const halfScene = (o) => {
         ],
         correct: equalSide,
         reasons: {
-            [equalSide]: `Yes. All ${frNumWord(n)} parts are the same size. Each part is ${frOne(n)}.`,
+            [equalSide]: `Yes. ${n === 2 ? 'Both' : `All ${frNumWord(n)}`} parts are the same size. Each part is ${frOne(n)}.`,
             [otherSide]: `No. The parts are not the same size, so they are not ${frPlural(n)}.`,
         },
         rule: `${frCap(frPlural(n))} are equal parts. They must be the same size.`,
