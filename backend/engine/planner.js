@@ -85,6 +85,8 @@ For EACH outcome, decide if one engine method teaches it well.
 - Pick the method that best matches what each outcome is about (addition, subtraction, counting or skip counting). Different outcomes may use different methods.
 - Numbers MUST follow the method's numbers rule. Use only the number keys the example shows (a, b, and count for skip_count).${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number small, within the limits in each rule.' : ''}
 
+For topic items (place, sense, groups, fractions, word), put the object under its section key ("place", "sense", "groups", "fractions" or "word") and do NOT set "method".
+
 Reply with JSON only:
 {"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}],"practice":[{"a":21,"b":9},{"a":62,"b":5},{"a":75,"b":8},{"a":91,"b":4},{"a":83,"b":9},{"a":97,"b":8}]},{"outcome":2,"word":{"storyType":"taking_away","ladderLevel":3,"representation":"pictorial"}},{"outcome":3,"method":null}]}`;
 };
@@ -137,6 +139,56 @@ const buildPracticePool = (method, rawPractice, gradeNumber, idx, seen) => {
 };
 
 /**
+ * The AI sometimes labels a topic item as a method ("method": "fractions") instead of putting it under its section key.
+ * This returns a copy of the entry in the proper section shape (section object, no "method"); anything else is returned unchanged.
+ * Never mutates the input.
+ */
+const SECTION_ALIASES = {
+  place: 'place', placevalue: 'place',
+  sense: 'sense', numbersense: 'sense',
+  groups: 'groups', group: 'groups',
+  fractions: 'fractions', fraction: 'fractions',
+  word: 'word', wordproblem: 'word', wordproblems: 'word'
+};
+const SECTION_BY_TOOL = new Map([
+  ...PLACE_VALUE_TOOL_IDS.map((id) => [id, 'place']),
+  ...NS_TOOL_IDS.map((id) => [id, 'sense']),
+  ...GP_TOOL_IDS.map((id) => [id, 'groups']),
+  ...FR_TOOL_IDS.map((id) => [id, 'fractions']),
+  ['word_problem', 'word']
+]);
+const SECTION_FIELDS = { place: ['tool', 'task'], sense: ['tool', 'task'], groups: ['tool', 'task'], fractions: ['tool', 'task'], word: ['storyType'] };
+const NON_SECTION_KEYS = ['outcome', 'method', 'story', 'thing', 'show', 'try', 'practice'];
+const isPlainObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
+
+export const normalizePlanEntry = (entry) => {
+  if (!isPlainObject(entry)) return entry;
+  const methodKey = typeof entry.method === 'string' ? entry.method.toLowerCase().replace(/[^a-z]/g, '') : '';
+  let section = SECTION_ALIASES[methodKey];
+  if (!section && typeof entry.tool === 'string' && (entry.method === undefined || entry.method === null || entry.method === entry.tool)) {
+    section = SECTION_BY_TOOL.get(entry.tool);
+  }
+  if (!section) return entry;
+  if (isPlainObject(entry[section]) && !entry.method) return entry;
+  const fields = SECTION_FIELDS[section];
+  const hasFields = (o) => isPlainObject(o) && fields.some((f) => o[f] !== undefined);
+  let body = null;
+  if (isPlainObject(entry[section])) body = entry[section];
+  else {
+    const nestedKey = ['params', 'item', 'numbers', 'details'].find((k) => hasFields(entry[k]));
+    if (nestedKey) body = entry[nestedKey];
+  }
+  const copy = { ...entry };
+  delete copy.method;
+  if (!body) {
+    body = {};
+    for (const [k, v] of Object.entries(entry)) if (!NON_SECTION_KEYS.includes(k)) body[k] = v;
+  }
+  copy[section] = { ...body };
+  return copy;
+};
+
+/**
  * Turn the AI's raw plan into engine items the app can play.
  * Returns { items, notEngine } — notEngine lists outcomes left to today's questions.
  */
@@ -147,7 +199,8 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
   const rejected = [];
   const pools = {};
   const list = Array.isArray(raw?.items) ? raw.items : [];
-  for (const entry of list) {
+  for (const rawEntry of list) {
+    const entry = normalizePlanEntry(rawEntry);
     const idx = Number(entry?.outcome) - 1;
     if (!(idx >= 0 && idx < outcomes.length) || covered.has(idx)) continue;
     if (entry?.place && typeof entry.place === 'object' && !entry.method) {
