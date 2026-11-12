@@ -1,19 +1,20 @@
 import { useMemo, useState } from 'react'
-import { NumberLineTool } from '../tools/NumberLineTool'
+import { EngineTool } from './EngineTool'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 
-type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' }
+type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo' }
 
 /**
  * Plays a lesson's engine items in order: for each outcome, watch the worked
- * example (I do), then take turns (we do). Calls onDone when every step is done.
+ * example (I do), take turns with help (we do), then do the last one alone (you do: no hints
+ * until a miss). A lesson item saved with mode "alone" is played alone too. Calls onDone when every step is done.
  */
-export const EngineLessonBlock = ({ plan, onDone }: { plan: EngineLessonPlan; onDone?: () => void }) => {
+export const EngineLessonBlock = ({ plan, onDone, grade }: { plan: EngineLessonPlan; onDone?: () => void; grade?: number }) => {
   const steps = useMemo<Step[]>(() => {
     const out: Step[] = []
     for (const g of groupEngineItems(plan)) {
       if (g.show) out.push({ item: g.show, kind: 'watch' })
-      for (const t of g.tries) out.push({ item: t, kind: 'turn' })
+      g.tries.forEach((t, k) => out.push({ item: t, kind: t.mode === 'alone' || (g.tries.length >= 2 && k === g.tries.length - 1) ? 'solo' : 'turn' }))
     }
     return out
   }, [plan])
@@ -35,17 +36,16 @@ export const EngineLessonBlock = ({ plan, onDone }: { plan: EngineLessonPlan; on
     <div className="space-y-4" data-engine-step={step.kind}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-800">
-          {step.kind === 'watch' ? 'Watch me' : 'Your turn'} · {index + 1} of {steps.length}
+          {step.kind === 'watch' ? 'Watch me' : step.kind === 'solo' ? 'On your own' : 'Your turn'} · {index + 1} of {steps.length}
         </span>
       </div>
       {story ? <p className="text-lg font-semibold text-slate-800">{story}</p> : null}
-      <NumberLineTool
+      <EngineTool
         key={step.item.id}
-        thingId={step.item.thing}
-        numbers={step.item.numbers}
-        modes={step.kind === 'watch' ? ['show'] : ['try']}
-        allowNew={false}
+        item={step.item}
+        modes={step.kind === 'watch' ? ['show'] : step.kind === 'solo' ? ['alone'] : ['try']}
         autoStart
+        grade={grade}
         onEvent={(e) => {
           if (e.type === 'finished') setFinished(true)
         }}

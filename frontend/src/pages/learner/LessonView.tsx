@@ -13,7 +13,7 @@ import { LessonTeachingFromLesson } from '@/components/learner/LessonTeachingBlo
 import { AdaptiveQuizPanel } from '@/components/learner/AdaptiveQuizPanel'
 import { QuestNextCard, type NextTaskResponse } from '@/components/learner/QuestNextCard'
 import { QuestLessonSwitch } from '@/components/learner/QuestLessonSwitch'
-import { usesQuestNavigation, isGrade1to3 } from '@/lib/complexityBands'
+import { usesQuestNavigation, isGrade1to3, parseGradeNumber } from '@/lib/complexityBands'
 import { useLearnerPath } from '@/hooks/useLearnerPath'
 import { checkpointForLesson } from '@/lib/learnerPathRoad'
 import { LessonSteps, type LessonStage } from '@/components/learner/player/LessonSteps'
@@ -260,6 +260,8 @@ export const LessonView = () => {
 
   const questNav = usesQuestNavigation(lesson.grade)
   const earlyPrimary = isGrade1to3(lesson.grade)
+  const parsedGrade = parseGradeNumber(lesson.grade)
+  const gradeNumber = Number.isFinite(parsedGrade) && parsedGrade >= 1 ? parsedGrade : undefined
   const checkpoint = id ? checkpointForLesson(path.subjects, id) : null
   // Set when this lesson is a detour from a lesson the child found tricky.
   const returnToId = searchParams.get('returnTo')
@@ -322,7 +324,7 @@ export const LessonView = () => {
                 <h2 className="mb-4 font-brand text-2xl font-black text-brand-ink">{lesson.title}</h2>
                 {hasEngine && enginePlan ? (
                   <div className="mb-8">
-                    <EngineLessonBlock plan={enginePlan} onDone={() => setStage('practice')} />
+                    <EngineLessonBlock plan={enginePlan} grade={gradeNumber} onDone={() => setStage('practice')} />
                   </div>
                 ) : null}
                 {hasWrittenTeaching && (

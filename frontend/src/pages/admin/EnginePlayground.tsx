@@ -4,7 +4,12 @@ import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import {
   AnimatedThing,
   MOTION_STATES,
-  NumberLineTool,
+  EngineTool,
+  getMethod,
+  methodsForGrade,
+  mathsLookAlikes,
+  nextContrast,
+  NUMBER_LINE_LADDER,
   THINGS,
   THING_CATEGORIES,
   ThingArt,
@@ -13,12 +18,29 @@ import {
   getThing,
   thingArtSvg,
   thingName,
+  MATHS_STORY_TYPES,
+  REPRESENTATIONS,
+  WORD_LADDER,
+  PLACE_VALUE_LADDERS,
+  PLACE_VALUE_TOOLS,
+  TASK_LABELS,
+  TOOL_GRADES,
+  TOOL_TASKS,
+  isTwoNumberTask,
+  isValidPlaceValueItem,
+  makePlaceValueItem,
+  placeValueLookAlikes,
+  type CompareContrastSet,
+  type PlaceValueTask,
+  type PlaceValueTool,
+  type Representation,
   type CopiesLayout,
+  type EngineNumbers,
+  type MathsContrastSet,
   type EngineLang,
   type MotionState,
   type ThingCategory,
 } from '@/engine'
-import { jumpBackToTen } from '@/engine'
 
 const chipBase =
   'inline-flex items-center gap-2 rounded-full border-2 px-3 min-h-10 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300'
@@ -54,7 +76,109 @@ export const AdminEnginePlayground = () => {
   const [layout, setLayout] = useState<CopiesLayout>('all')
   const [dropKey, setDropKey] = useState(0)
   const [countKey, setCountKey] = useState(0)
-  const [numbers, setNumbers] = useState<jumpBackToTen.JumpBackNumbers>({ a: 34, b: 8 })
+  const [methodId, setMethodId] = useState('jump_back_to_ten')
+  const [grade, setGrade] = useState(3)
+  const [numbers, setNumbers] = useState<EngineNumbers>(() => getMethod('jump_back_to_ten').random(3))
+  const [wordGrade, setWordGrade] = useState(2)
+  const [wordType, setWordType] = useState('joining')
+  const [wordLevel, setWordLevel] = useState(3)
+  const [wordRep, setWordRep] = useState<Representation>('pictorial')
+  const [wordSeed, setWordSeed] = useState(7)
+  const [lineLevel, setLineLevel] = useState(1)
+  // Look-alikes: a set of items that look alike but need different decisions; the button steps through it.
+  const [lookSet, setLookSet] = useState<MathsContrastSet | null>(null)
+  const [lookIdx, setLookIdx] = useState(-1)
+  const [lookSeed, setLookSeed] = useState(1)
+  // Place value: three tools, each with jobs (tasks) and a ladder; comparing has look-alike pairs.
+  const [pvGrade, setPvGrade] = useState(3)
+  const [pvTool, setPvTool] = useState<PlaceValueTool>('bundles')
+  const [pvTask, setPvTask] = useState<PlaceValueTask>('build')
+  const [pvLevel, setPvLevel] = useState(0)
+  const [pvSeed, setPvSeed] = useState(5)
+  const [pvNumbers, setPvNumbers] = useState<{ a: number; b?: number }>(
+    () => makePlaceValueItem({ tool: 'bundles', task: 'build', grade: 3, seed: 5, mode: 'show' })?.numbers ?? { a: 345 }
+  )
+  const [pvLook, setPvLook] = useState<CompareContrastSet | null>(null)
+  const [pvLookIdx, setPvLookIdx] = useState(-1)
+  const pvOk = isValidPlaceValueItem({ tool: pvTool, task: pvTask, numbers: pvNumbers, grade: pvGrade, mode: 'show' })
+  const pvNew = (tool: PlaceValueTool, task: PlaceValueTask, g: number, seed: number) => {
+    setPvLook(null)
+    setPvLookIdx(-1)
+    setPvNumbers(makePlaceValueItem({ tool, task, grade: g, seed, mode: 'show' })?.numbers ?? { a: 0 })
+  }
+  const pvPickTool = (tool: PlaceValueTool) => {
+    const task = TOOL_TASKS[tool].includes(pvTask) ? pvTask : TOOL_TASKS[tool][0]
+    setPvTool(tool)
+    setPvTask(task)
+    setPvLevel(0)
+    pvNew(tool, task, pvGrade, pvSeed)
+  }
+  const pvPickTask = (task: PlaceValueTask) => {
+    setPvTask(task)
+    pvNew(pvTool, task, pvGrade, pvSeed)
+  }
+  const pvPickGrade = (g: number) => {
+    setPvGrade(g)
+    pvNew(pvTool, pvTask, g, pvSeed)
+  }
+  const pvLookAlike = () => {
+    const set = pvLook ?? placeValueLookAlikes(pvSeed, pvGrade, pvTask)
+    if (!set) return
+    const next = nextContrast(set, pvLook ? pvLookIdx : -1)
+    // After the last pair of a set, the next click starts a new set.
+    if (pvLook && next.index === 0) {
+      const fresh = placeValueLookAlikes(pvSeed + 1, pvGrade, pvTask)
+      if (fresh) {
+        setPvSeed(pvSeed + 1)
+        setPvLook(fresh)
+        setPvLookIdx(0)
+        setPvNumbers(fresh.items[0].item)
+        return
+      }
+    }
+    setPvLook(set)
+    setPvLookIdx(next.index)
+    setPvNumbers(next.entry.item)
+  }
+  const method = getMethod(methodId)
+  const hasLook = !!mathsLookAlikes(methodId, 1, grade)
+  const numbersOk = method.isValid(numbers, grade)
+  const gradeMethods = methodsForGrade(grade)
+  const lookAlike = () => {
+    const set = lookSet && lookSet.method === methodId ? lookSet : mathsLookAlikes(methodId, lookSeed, grade)
+    if (!set) return
+    const next = nextContrast(set, set === lookSet ? lookIdx : -1)
+    // After the last item of a set, the next click starts a new set.
+    if (set === lookSet && next.index === 0) {
+      const fresh = mathsLookAlikes(methodId, lookSeed + 1, grade)
+      if (fresh) {
+        setLookSeed(lookSeed + 1)
+        setLookSet(fresh)
+        setLookIdx(0)
+        setNumbers(fresh.items[0].item)
+        return
+      }
+    }
+    setLookSet(set)
+    setLookIdx(next.index)
+    setNumbers(next.entry.item)
+  }
+  const pickMethod = (id: string) => {
+    setLookSet(null)
+    setLookIdx(-1)
+    setMethodId(id)
+    setNumbers(getMethod(id).random(grade))
+  }
+  const pickGrade = (g: number) => {
+    const id = methodsForGrade(g).some((mt) => mt.id === methodId) ? methodId : methodsForGrade(g)[0].id
+    setLookSet(null)
+    setLookIdx(-1)
+    setGrade(g)
+    setMethodId(id)
+    setNumbers(getMethod(id).random(g))
+  }
+  const setNumber = (key: 'a' | 'b' | 'count', raw: string) =>
+    setNumbers((n) => ({ ...n, [key]: raw === '' ? Number.NaN : Number(raw) }))
 
   const problems = useMemo(() => catalogProblems(), [])
   const thing = getThing(thingId)
@@ -87,7 +211,7 @@ export const AdminEnginePlayground = () => {
         <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] border-white/40 p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
           <AdminPageHeader
             title="Teaching engine"
-            subtitle="Things, motions and tools, each stored once. Lessons don't use these yet."
+            subtitle="Things, motions, methods and tools, each stored once. Lessons use them through the planning step."
             icon={Shapes}
             iconClassName="from-amber-500 to-violet-600"
             showWorkflow={false}
@@ -264,9 +388,238 @@ export const AdminEnginePlayground = () => {
             <Request value={{ thing: thingId, count, show: layout === 'groups' ? 'groups_of' : 'all', groupSize }} />
           </Panel>
 
-          <Panel title="Tool: number line" hint="“Show me” plays the method one step per tap (I do). “Let me try” asks the child to tap where to jump (we do), with help after a miss.">
-            <NumberLineTool thingId={thingId} numbers={numbers} onNumbersChange={setNumbers} />
-            <Request value={{ tool: 'number_line', method: jumpBackToTen.METHOD_ID, numbers, thing: thingId }} />
+          <Panel title="Methods and tools" hint="Pick any method and numbers. “Show me” plays the method (I do). “Let me try” lets the child do it with the next move pointed out (we do). “On my own” gives no help until a miss (you do).">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Grade">
+                {[1, 2, 3].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={grade === g}
+                    onClick={() => pickGrade(g)}
+                    className={`px-4 min-h-10 text-sm font-bold ${grade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                  >
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {gradeMethods.map((mt) => (
+                <button
+                  key={mt.id}
+                  type="button"
+                  aria-pressed={methodId === mt.id}
+                  onClick={() => pickMethod(mt.id)}
+                  className={`${chipBase} ${methodId === mt.id ? chipOn : chipOff}`}
+                >
+                  {mt.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-end gap-3">
+              {(['a', 'b', ...(methodId === 'skip_count' ? (['count'] as const) : [])] as const).map((key) => (
+                <label key={key} className="text-sm font-bold text-slate-700">
+                  {key === 'a' ? (methodId === 'skip_count' ? 'Start' : 'First') : key === 'b' ? (methodId === 'skip_count' ? 'Jump size' : methodId === 'count_up_missing' ? 'Total' : 'Second') : 'Jumps'}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    value={Number.isNaN(numbers[key]) ? '' : (numbers[key] ?? '')}
+                    onChange={(e) => setNumber(key, e.target.value)}
+                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                  />
+                </label>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {method.tool === 'number_line' && (
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Number line level">
+                  <span className="text-sm font-bold text-slate-700">Level</span>
+                  {NUMBER_LINE_LADDER.map((l) => (
+                    <button
+                      key={l.level}
+                      type="button"
+                      disabled={l.status !== 'live'}
+                      aria-pressed={lineLevel === l.level}
+                      title={l.status === 'live' ? l.short : `${l.short} (planned)`}
+                      onClick={() => setLineLevel(l.level)}
+                      className={`${chipBase} ${lineLevel === l.level ? chipOn : chipOff} disabled:opacity-50`}
+                    >
+                      {l.level}: {l.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {hasLook && (
+                <button type="button" onClick={lookAlike} className={`${chipBase} ${chipOff}`}>
+                  Try a look-alike
+                </button>
+              )}
+            </div>
+            {hasLook && lookSet && lookIdx >= 0 && (
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                Look-alike {lookIdx + 1} of {lookSet.items.length}: {lookSet.items[lookIdx].note} {lookSet.why}
+              </p>
+            )}
+            {numbersOk ? (
+              <EngineTool
+                key={`${methodId}-${grade}-${lineLevel}`}
+                item={{ method: methodId, tool: method.tool, thing: thingId, numbers }}
+                allowNew
+                grade={grade}
+                toolLevel={lineLevel}
+                onNumbersChange={setNumbers}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                These numbers don't fit “{method.label}” for Grade {grade}.{' '}
+                <button type="button" className="font-bold underline" onClick={() => setNumbers(method.random(grade))}>
+                  Use numbers that fit
+                </button>
+              </div>
+            )}
+            <Request value={{ tool: method.tool, method: methodId, numbers, thing: thingId }} />
+          </Panel>
+
+          <Panel
+            title="Place value"
+            hint="Bundles of sticks, base-ten blocks, the place value chart, the hundred chart and the column board. Show me plays it (I do). Let me try asks the questions and points out the next move (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job and a ladder level."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Place value grade">
+                {[1, 2, 3].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={pvGrade === g}
+                    onClick={() => pvPickGrade(g)}
+                    className={`px-4 min-h-10 text-sm font-bold ${pvGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                  >
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Place value tool">
+              {PLACE_VALUE_TOOLS.map((t) => (
+                <button key={t.id} type="button" aria-pressed={pvTool === t.id} onClick={() => pvPickTool(t.id as PlaceValueTool)} className={`${chipBase} ${pvTool === t.id ? chipOn : chipOff}`}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Job">
+              {TOOL_TASKS[pvTool].map((k) => (
+                <button key={k} type="button" title={TASK_LABELS[k].short} aria-pressed={pvTask === k} onClick={() => pvPickTask(k)} className={`${chipBase} ${pvTask === k ? chipOn : chipOff}`}>
+                  {TASK_LABELS[k].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Place value ladder level">
+              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              {PLACE_VALUE_LADDERS[pvTool].map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={pvLevel === l.level} onClick={() => setPvLevel(l.level)} className={`${chipBase} ${pvLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level}: {l.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-end gap-3">
+              {(['a', ...(isTwoNumberTask(pvTask) ? (['b'] as const) : [])] as const).map((k) => (
+                <label key={k} className="text-sm font-bold text-slate-700">
+                  {isTwoNumberTask(pvTask) ? (k === 'a' ? 'First' : 'Second') : pvTask === 'find' || pvTask === 'move' || pvTask === 'missing' ? 'Start at' : 'Number'}
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    value={Number.isNaN(pvNumbers[k]) ? '' : (pvNumbers[k] ?? '')}
+                    onChange={(e) => setPvNumbers((n) => ({ ...n, [k]: e.target.value === '' ? Number.NaN : Number(e.target.value) }))}
+                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                  />
+                </label>
+              ))}
+              {(pvTask === 'compare' || pvTask === 'column_add' || pvTask === 'column_subtract') && (
+                <button type="button" onClick={pvLookAlike} className={`${chipBase} ${chipOff}`}>
+                  Try a look-alike
+                </button>
+              )}
+            </div>
+            {pvLook && pvLookIdx >= 0 && (pvTask === 'compare' || pvTask === 'column_add' || pvTask === 'column_subtract') && (
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                Look-alike {pvLookIdx + 1} of {pvLook.items.length}: {pvLook.items[pvLookIdx].note} {pvLook.why}
+              </p>
+            )}
+            {pvOk ? (
+              <EngineTool
+                key={`${pvTool}-${pvTask}-${pvGrade}-${pvLevel}`}
+                item={{ method: pvTool, tool: pvTool, thing: '', numbers: { a: pvNumbers.a, b: pvNumbers.b ?? 0 }, task: pvTask, grade: pvGrade, seed: pvSeed }}
+                allowNew
+                grade={pvGrade}
+                toolLevel={pvLevel}
+                onNumbersChange={(n) => setPvNumbers(isTwoNumberTask(pvTask) ? n : { a: n.a })}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                {TOOL_GRADES[pvTool].includes(pvGrade) ? `These numbers don't fit this job for Grade ${pvGrade}.` : `This tool starts in Grade ${TOOL_GRADES[pvTool][0]}.`}{' '}
+                <button type="button" className="font-bold underline" onClick={() => pvNew(pvTool, pvTask, pvGrade, pvSeed)}>
+                  Use numbers that fit
+                </button>
+              </div>
+            )}
+            <Request value={{ tool: pvTool, task: pvTask, numbers: pvNumbers, grade: pvGrade, mode: 'show | try | alone' }} />
+          </Panel>
+
+          <Panel
+            title="Maths words"
+            hint="Word problems the engine writes itself, the same every time for the same seed. Words stay on screen with the picture and the sum. Pick a story type, a ladder level (0 symbols only, up to 6 where the child builds a story) and a way of showing it."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Word problem grade">
+                {[1, 2, 3].map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    aria-pressed={wordGrade === g}
+                    onClick={() => {
+                      setWordGrade(g)
+                      if (g === 1 && wordLevel === 6) setWordLevel(5)
+                    }}
+                    className={`px-4 min-h-10 text-sm font-bold ${wordGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                  >
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Story type">
+              {MATHS_STORY_TYPES.map((t) => (
+                <button key={t.id} type="button" aria-pressed={wordType === t.id} onClick={() => setWordType(t.id)} className={`${chipBase} ${wordType === t.id ? chipOn : chipOff}`}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Ladder level">
+              {WORD_LADDER.filter((l) => l.grades.includes(wordGrade)).map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={wordLevel === l.level} onClick={() => setWordLevel(l.level)} className={`${chipBase} ${wordLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level} · {l.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Representation">
+              {REPRESENTATIONS.map((r) => (
+                <button key={r.id} type="button" title={r.short} aria-pressed={wordRep === r.id} onClick={() => setWordRep(r.id)} className={`${chipBase} ${wordRep === r.id ? chipOn : chipOff}`}>
+                  {r.label}
+                </button>
+              ))}
+            </div>
+            <EngineTool
+              key={`${wordType}-${wordGrade}-${wordLevel}-${wordRep}-${wordSeed}`}
+              item={{ method: 'word_problem', tool: 'word_problem', thing: '', numbers: { a: 0, b: 0 }, storyType: wordType, ladderLevel: wordLevel, seed: wordSeed, grade: wordGrade, representation: wordRep }}
+              allowNew
+              grade={wordGrade}
+              onNewStory={() => setWordSeed((s) => s + 1)}
+            />
+            <Request value={{ tool: 'word_problem', storyType: wordType, ladderLevel: wordLevel, grade: wordGrade, seed: wordSeed, mode: 'show | try | alone', representation: wordRep }} />
           </Panel>
         </div>
       </div>

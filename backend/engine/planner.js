@@ -8,29 +8,18 @@
  *
  * Scope for now: Grade 1–3 maths, Numbers strand.
  */
-import * as jumpBackToTen from './methods/jumpBackToTen.js';
+import { METHODS, METHOD_BY_ID, methodsForGrade } from './methods/index.js';
 import { ENGINE_THINGS, getEngineThing } from './catalog.js';
+import { registry } from './packs/index.js';
+import {
+  PLACE_VALUE_TOOL_IDS, TOOL_TASKS, TOOL_GRADES, TASK_LABELS, isValidPlaceValueItem, isTwoNumberTask, makePlaceValueItem, toolOffers
+} from './packs/maths/placeValue/items.js';
 
 export const ENGINE_PLAN_VERSION = 1;
 
-/** Methods the engine can play, with what the AI needs to choose and fill them. */
-export const ENGINE_METHODS = [
-  {
-    id: jumpBackToTen.METHOD_ID,
-    tool: 'number_line',
-    grades: [1, 2, 3],
-    teaches: 'Subtracting a single-digit number that crosses a ten, by jumping back to the ten first on a number line (e.g. 34 − 8: back 4 to 30, then 4 more to 26).',
-    numbersRule: 'a is a 2-digit number not ending in 0; b is a single digit (2–9) bigger than the ones digit of a.',
-    example: { a: 34, b: 8 },
-    validate: jumpBackToTen.isValid
-  }
-];
-
-const METHOD_BY_ID = new Map(ENGINE_METHODS.map((m) => [m.id, m]));
-
-/** Largest starting number per grade (Grade 1 works within 20). */
-const GRADE_MAX = { 1: 20, 2: 99, 3: 99 };
-export const fitsGrade = (n, gradeNumber) => n.a <= (GRADE_MAX[Number(gradeNumber)] ?? 99);
+/** Methods the engine can play (registry in ./methods/index.js). The grade check lives in each method's isValid. */
+export const ENGINE_METHODS = METHODS;
+export { methodsForGrade };
 
 /** Things suitable for counting stories (no money: coin values would clash with the numbers). */
 const STORY_THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
@@ -44,15 +33,15 @@ export const isEngineScope = (ctx) => {
   return /math/.test(subject) && /number/.test(strand);
 };
 
-export const methodsForGrade = (gradeNumber) => ENGINE_METHODS.filter((m) => m.grades.includes(Number(gradeNumber)));
-
 export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
   const methods = methodsForGrade(ctx.gradeNumber);
   const menu = methods
-    .map((m) => `- id "${m.id}" (tool: ${m.tool}): ${m.teaches}\n  Numbers rule: ${m.numbersRule}\n  Example numbers: ${JSON.stringify(m.example)}`)
+    .map((m) => `- id "${m.id}" (${m.op === 'add' ? 'addition' : m.op === 'sub' ? 'subtraction' : m.op === 'skip' ? 'skip counting' : 'counting'}, tool: ${m.tool}): ${m.teaches}\n  Numbers rule: ${m.ruleFor(ctx.gradeNumber)}\n  Example numbers: ${JSON.stringify(m.exampleFor(ctx.gradeNumber))}`)
     .join('\n');
   const outcomeList = outcomes.map((o, i) => `${i + 1}. ${o}`).join('\n');
-  return `You plan interactive items for a Kenyan CBC Grade ${ctx.grade} maths lesson.
+  const wordMenu = wordProblemPrompt(ctx.gradeNumber);
+  const placeMenu = placeValuePrompt(ctx.gradeNumber);
+  return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
 Learning outcomes:
@@ -61,22 +50,27 @@ ${outcomeList}
 The teaching engine can play ONLY these methods:
 ${menu}
 
+${wordMenu}
+
+${placeMenu}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
 - If yes: give the method id, a thing id that fits the story, a one-line story for a Kenyan child (max 14 words, Kenyan names and places, plain English), "show" numbers for the worked example, and 2 different "try" number sets.
 - If no method fits, use "method": null. Do not force a method that doesn't match the outcome.
 - The JSON below only shows the format. Choose your OWN numbers, names, places and things; do not reuse 34, 8, 52, 7, 43, 6, Wanjiru or mango from it.
-- Numbers MUST follow the method's numbers rule.${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number at 20 or below.' : ''}
+- Pick the method that best matches what each outcome is about (addition, subtraction, counting or skip counting). Different outcomes may use different methods.
+- Numbers MUST follow the method's numbers rule. Use only the number keys the example shows (a, b, and count for skip_count).${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number small, within the limits in each rule.' : ''}
 
 Reply with JSON only:
-{"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}]},{"outcome":2,"method":null}]}`;
+{"items":[{"outcome":1,"method":"jump_back_to_ten","thing":"mango","story":"Wanjiru has 34 mangoes. She sells 8 at the market.","show":{"a":34,"b":8},"try":[{"a":52,"b":7},{"a":43,"b":6}]},{"outcome":2,"word":{"storyType":"taking_away","ladderLevel":3,"representation":"pictorial"}},{"outcome":3,"method":null}]}`;
 };
 
 const cleanStory = (s) =>
   typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, 140) : '';
 
-const toNumbers = (n) => ({ a: Number(n?.a), b: Number(n?.b) });
+const toNumbers = (n) => (n?.count === undefined ? { a: Number(n?.a), b: Number(n?.b) } : { a: Number(n?.a), b: Number(n?.b), count: Number(n.count) });
+const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}`;
 
 /**
  * Turn the AI's raw plan into engine items the app can play.
@@ -91,6 +85,24 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
   for (const entry of list) {
     const idx = Number(entry?.outcome) - 1;
     if (!(idx >= 0 && idx < outcomes.length) || covered.has(idx)) continue;
+    if (entry?.place && typeof entry.place === 'object' && !entry.method) {
+      const place = placeValueItemsFor(entry.place, gradeNumber, idx);
+      if (place.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], thing: '' };
+        place.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no place value item fits this grade' });
+      continue;
+    }
+    if (entry?.word && typeof entry.word === 'object' && !entry.method) {
+      const word = wordItemsFor(entry.word, gradeNumber, idx);
+      if (word.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], method: WORD_ITEM_TOOL, tool: WORD_ITEM_TOOL, thing: '', numbers: { a: 0, b: 0 } };
+        word.forEach((w, k) => items.push({ ...base, ...w, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no word item fits this grade' });
+      continue;
+    }
     if (!entry?.method) continue;
     const method = METHOD_BY_ID.get(entry.method);
     if (!method || !allowed.has(method.id)) {
@@ -99,17 +111,17 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
     }
     const thing = getEngineThing(entry.thing) && STORY_THINGS.includes(entry.thing) ? entry.thing : 'mango';
     const show = toNumbers(entry.show);
-    if (!method.validate(show) || !fitsGrade(show, gradeNumber)) {
-      rejected.push({ outcome: idx + 1, reason: `show numbers ${show.a} − ${show.b} don't fit` });
+    if (!method.isValid(show, gradeNumber)) {
+      rejected.push({ outcome: idx + 1, reason: `show numbers ${JSON.stringify(show)} don't fit ${method.id}` });
       continue;
     }
     const base = { outcomeIndex: idx, outcome: outcomes[idx], method: method.id, tool: method.tool, thing };
     items.push({ ...base, id: `eng-${idx + 1}-show`, mode: 'show', numbers: show, story: cleanStory(entry.story) });
-    const seen = new Set([`${show.a}-${show.b}`]);
+    const seen = new Set([numbersKey(show)]);
     (Array.isArray(entry.try) ? entry.try : []).forEach((t, k) => {
       const n = toNumbers(t);
-      const key = `${n.a}-${n.b}`;
-      if (!method.validate(n) || !fitsGrade(n, gradeNumber) || seen.has(key) || k > 2) return;
+      const key = numbersKey(n);
+      if (!method.isValid(n, gradeNumber) || seen.has(key) || k > 2) return;
       seen.add(key);
       items.push({ ...base, id: `eng-${idx + 1}-try-${k + 1}`, mode: 'try', numbers: n });
     });
@@ -128,7 +140,7 @@ export const planEngineItems = async (ctx, { title, outcomes }, { generateConten
   try {
     const { text } = await generateContent({
       prompt: buildEnginePlanPrompt(ctx, { title, outcomes }),
-      maxTokens: 900,
+      maxTokens: 1200,
       label
     });
     const raw = JSON.parse(extractJsonText(text));
@@ -139,4 +151,146 @@ export const planEngineItems = async (ctx, { title, outcomes }, { generateConten
     console.warn(`[engine] ${label} skipped:`, err?.message || err);
     return null;
   }
+};
+
+/**
+ * Word items: story problems the engine builds itself (engine/packs/maths/storyMaker.js).
+ * The planner may ask for one as { tool: 'word_problem', storyType, ladderLevel, grade, seed, mode, representation }.
+ * The catalog says which story types, ladder levels, modes and representations exist for each grade.
+ */
+export const WORD_ITEM_TOOL = 'word_problem';
+
+/** What the planner can offer for word items in this grade, read from the catalog. */
+export const wordProblemMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  const fits = (x) => x.grades.includes(g);
+  return {
+    storyTypes: cat.storyTypes.filter(fits).map((t) => ({ id: t.id, label: t.label, unknownsByGrade: t.unknownsByGrade[g] })),
+    ladderLevels: cat.ladderLevels.filter(fits).map((l) => ({ level: l.level, label: l.label })),
+    modes: cat.modes.filter(fits).map((m) => m.id),
+    representations: cat.representations.filter(fits).map((r) => r.id)
+  };
+};
+
+/** Is this a word item the engine can build? Checks every field against the catalog. */
+export const isValidWordItem = (item) => {
+  if (!item || typeof item !== 'object' || item.tool !== WORD_ITEM_TOOL) return false;
+  const g = item.grade;
+  if (!Number.isInteger(g) || !Number.isInteger(item.ladderLevel) || !Number.isInteger(item.seed) || item.seed < 0) return false;
+  const cat = registry.catalog();
+  const type = cat.storyTypes.find((t) => t.id === item.storyType);
+  const level = cat.ladderLevels.find((l) => l.level === item.ladderLevel);
+  return Boolean(
+    type && type.grades.includes(g) &&
+    level && level.grades.includes(g) &&
+    cat.modes.some((m) => m.id === item.mode && m.grades.includes(g)) &&
+    cat.representations.some((r) => r.id === item.representation && r.grades.includes(g))
+  );
+};
+
+/** Keep a valid word item as it is; otherwise fall back to a safe first-rung item for the grade (never throws). */
+export const planWordItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  if (isValidWordItem(raw)) return { ...raw };
+  const first = registry.catalog().storyTypes.find((t) => t.grades.includes(grade));
+  if (!first) return null;
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  return { tool: WORD_ITEM_TOOL, storyType: first.id, ladderLevel: 3, grade, seed, mode: 'show', representation: 'pictorial' };
+};
+
+/** Prompt text that offers word problems, read from the catalog for this grade. */
+const wordProblemPrompt = (gradeNumber) => {
+  const m = wordProblemMenu(gradeNumber);
+  if (!m.storyTypes.length) return '';
+  const types = m.storyTypes.map((t) => `"${t.id}" (${t.label}; asks for: ${t.unknownsByGrade.join(', ')})`).join('; ');
+  const levels = m.ladderLevels.map((l) => `${l.level} = ${l.label}`).join('; ');
+  return `The engine can also write WORD PROBLEMS (story sums) by itself, with the numbers, names and answers. Use one when an outcome is about solving a story or word problem. Instead of "method", give "word": {"storyType", "ladderLevel", "representation"} and no numbers.
+- storyType: ${types}
+- ladderLevel (how much reading): ${levels}. Start low for new ideas: Grade 1 levels 2 to 3, Grade 2 levels 3 to 4, Grade 3 levels 3 to 5.
+- representation: ${m.representations.join(', ')}.`;
+};
+
+/**
+ * A word entry from the AI plan becomes a worked example plus two tries (different seeds).
+ * A bad entry falls back to a safe item for the grade (planWordItem). Returns [] if the grade has no word items.
+ */
+const wordItemsFor = (word, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 7;
+  const make = (mode, k) =>
+    planWordItem(
+      { tool: WORD_ITEM_TOOL, storyType: word.storyType, ladderLevel: word.ladderLevel, grade, seed: baseSeed + k, mode, representation: word.representation },
+      grade
+    );
+  const first = make('show', 0);
+  if (!first) return [];
+  // the tries keep what the first item settled on (after any fallback)
+  const tries = [1, 2].map((k) => ({ ...first, mode: 'try', seed: baseSeed + k }));
+  return [first, ...tries];
+};
+
+/**
+ * Place value items: the engine builds the number tasks itself (engine/packs/maths/placeValue).
+ * The planner may ask for one as { tool: 'bundles' | 'base_ten' | 'place_value_chart' | 'hundred_chart' | 'column_board', task, numbers: { a, b? }, grade, mode }.
+ * a is the number to build, read, trade, write in expanded form, find or start from; for the tasks that take two numbers
+ * (compare, chart_add, chart_subtract, column_add, column_subtract) a and b are the two numbers.
+ * The catalog says which tools and tasks exist for each grade.
+ */
+export const PLACE_VALUE_TOOLS = PLACE_VALUE_TOOL_IDS;
+
+/** What the planner can offer for place value in this grade, read from the catalog. */
+export const placeValueMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  return {
+    tools: cat.tools
+      .filter((t) => PLACE_VALUE_TOOL_IDS.includes(t.id) && t.grades.includes(g))
+      .map((t) => ({ id: t.id, label: t.label, tasks: (t.tasks || []).filter((k) => k.grades.includes(g)).map((k) => k.id), levels: (t.ladder || []).map((l) => l.level) })),
+    modes: cat.modes.filter((m) => m.grades.includes(g)).map((m) => m.id)
+  };
+};
+
+/** Normal shape of a place value item: numbers always { a, b } (b is 0 unless the task takes two numbers). */
+const normalizePlaceValue = (raw) => ({
+  tool: raw.tool,
+  task: raw.task,
+  numbers: { a: raw.numbers.a, b: isTwoNumberTask(raw.task) ? raw.numbers.b : 0 },
+  grade: raw.grade,
+  mode: raw.mode,
+  seed: Number.isInteger(raw.seed) && raw.seed >= 0 ? raw.seed : 1
+});
+
+/**
+ * Keep a valid place value item as it is; otherwise fall back to a safe item for the grade: the tool asked for
+ * (or the first tool, when the grade does not have it) with its first task, and numbers made for the grade. Never throws; null for grades with none.
+ */
+export const planPlaceValueItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  if (isValidPlaceValueItem({ ...raw, grade, seed })) return normalizePlaceValue({ ...raw, grade, seed });
+  const tool = PLACE_VALUE_TOOL_IDS.includes(raw?.tool) && TOOL_GRADES[raw.tool].includes(grade) ? raw.tool : PLACE_VALUE_TOOL_IDS[0];
+  const task = toolOffers(tool, raw?.task, grade) ? raw.task : TOOL_TASKS[tool][0];
+  const mode = ['show', 'try', 'alone'].includes(raw?.mode) ? raw.mode : 'show';
+  const made = makePlaceValueItem({ tool, task, grade, seed, mode });
+  return made ? normalizePlaceValue(made) : null;
+};
+
+/** A place value entry from the AI plan becomes a worked example plus two tries (different seeds and numbers). */
+const placeValueItemsFor = (place, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 11;
+  const first = planPlaceValueItem({ tool: place.tool, task: place.task, numbers: place.numbers, grade, seed: baseSeed, mode: 'show' }, grade);
+  if (!first) return [];
+  const tries = [1, 2].map((k) => planPlaceValueItem({ tool: first.tool, task: first.task, grade, seed: baseSeed + k, mode: 'try', numbers: null }, grade));
+  return [first, ...tries.filter(Boolean)];
+};
+
+/** Prompt text that offers the place value tools, read from the catalog for this grade. */
+const placeValuePrompt = (gradeNumber) => {
+  const m = placeValueMenu(gradeNumber);
+  if (!m.tools.length) return '';
+  const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
+  return `The engine can also teach PLACE VALUE with its own tools. Use one when an outcome is about tens and ones, hundreds, reading or building numbers, trading, comparing numbers, finding and moving on the hundred chart, or adding and taking away in columns (carrying and untying). Instead of "method", give "place": {"tool", "task"} and optionally "numbers": {"a", "b"} (b only for the tasks that take two numbers: compare, chart_add, chart_subtract, column_add, column_subtract). Leave the numbers out to let the engine choose numbers that fit the grade.
+- tool and task: ${tools}.`;
 };

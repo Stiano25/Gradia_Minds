@@ -3,7 +3,7 @@
  * (backend/engine/planner.js). Stored in lesson.quiz.engine and sent to learners
  * as lesson.engine. They hold no answer key: the engine works answers out itself.
  */
-export type EngineItemMode = 'show' | 'try'
+export type EngineItemMode = 'show' | 'try' | 'alone'
 
 export type EngineLessonItem = {
   id: string
@@ -13,8 +13,17 @@ export type EngineLessonItem = {
   tool: string
   thing: string
   mode: EngineItemMode
-  numbers: { a: number; b: number }
+  /** a and b as the method defines them; count is only used by skip_count. */
+  numbers: { a: number; b: number; count?: number }
   story?: string
+  /** Word problems (tool 'word_problem'): the story the engine builds from these. */
+  storyType?: string
+  ladderLevel?: number
+  seed?: number
+  grade?: number
+  /** Place value tools (bundles, base_ten, place_value_chart): what to do (build, trade_up, trade_down, read, compare, expanded). */
+  task?: string
+  representation?: 'concrete' | 'pictorial' | 'abstract'
 }
 
 export type EngineLessonPlan = {

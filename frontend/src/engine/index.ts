@@ -1,11 +1,11 @@
 /**
  * The teaching engine ("ABC model"): store each piece once, combine on demand.
  *   A. Things  — engine/things   (drawing, names, tags, feel)
- *   B. Tools   — engine/tools    (number line, …)
+ *   B. Tools   — engine/tools    (number line, counting tray, ten frame)
  *   C. Moves   — inside tools/methods (jump, tap, group, count)
- *   D. Methods — engine/methods  (pure logic: steps, answers, mistakes)
+ *   D. Methods — engine/methods  (pure logic: one registry of methods: steps, answers, mistakes)
  *   E. Motions — engine/motion   (one recipe per state, tuned by feel)
- * Lessons are not connected yet. See docs/learning-blocks-engine-requirements.md.
+ * Lessons use the engine through EngineLessonBlock. See docs/learning-blocks-engine-requirements.md.
  */
 export * from './things/catalog'
 export * from './motion/motions'
@@ -14,5 +14,44 @@ export { AnimatedThing } from './components/AnimatedThing'
 export { ThingCopies, copiesSummary, type CopiesLayout } from './components/ThingCopies'
 export { NumberLineTool, type NumberLineEvent } from './tools/NumberLineTool'
 export * as jumpBackToTen from './methods/jumpBackToTen'
+export * from './methods'
+export { CountingTray } from './tools/CountingTray'
+export { TenFrame } from './tools/TenFrame'
+export { WordProblem, type WordProblemItem } from './tools/WordProblem'
+export { Bundles } from './tools/placeValue/Bundles'
+export { BaseTen } from './tools/placeValue/BaseTen'
+export { PlaceValueChart } from './tools/placeValue/PlaceValueChart'
+export { HundredChart } from './tools/placeValue/HundredChart'
+export { ColumnBoard } from './tools/placeValue/ColumnBoard'
 export { EngineLessonBlock } from './components/EngineLessonBlock'
+export { EngineTool, itemSum } from './components/EngineTool'
 export * from './lessonPlan'
+export * from './core/types'
+export { mulberry32 } from './core/random'
+export { WORD_LADDER } from './core/ladder'
+export * from './core/decision'
+export * from './core/pattern'
+export * from './core/contrast'
+export * from './core/toolLadder'
+export { DecisionCard, useDecision } from './core/DecisionCard'
+export { NUMBER_LINE_LADDER } from './packs/maths/toolLadders'
+export { mathsLookAlikes, type MathsContrastSet } from './packs/maths/contrast'
+export {
+  PLACE_VALUE_TOOLS,
+  PLACE_VALUE_LADDERS,
+  PLACE_VALUE_TOOL_IDS,
+  TOOL_TASKS,
+  TOOL_GRADES,
+  TASK_LABELS,
+  isTwoNumberTask,
+  placeValueLookAlikes,
+  makePlaceValueItem,
+  isValidPlaceValueItem,
+  type PlaceValueTool,
+  type PlaceValueTask,
+  type CompareContrastSet,
+} from './packs/maths/placeValue/items'
+export { numberToWords, expandedForm } from './packs/maths/placeValue/numbers'
+export { MATHS_STORY_TYPES } from './packs/maths/storyTypes'
+export { registry } from './packs'
+export { makeStory, storyBand, type Story, type StoryInput } from './packs/maths/storyMaker'
