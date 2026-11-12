@@ -8,6 +8,7 @@ import { registry } from '../engine/packs/index.js';
 import { makeStory as serverMake, storyBand, allowedUnknowns } from '../engine/packs/maths/storyMaker.js';
 import { MATHS_STORY_TYPES } from '../engine/packs/maths/storyTypes.js';
 import { WORD_BANK_BY_ID } from '../engine/packs/maths/wordBank.js';
+import { storyDecision } from '../engine/packs/maths/decisions.js';
 import * as storyContentModule from '../engine/packs/maths/storyContent.js';
 const { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } = storyContentModule;
 import { ENGINE_THINGS } from '../engine/catalog.js';
@@ -26,7 +27,11 @@ const APP_FILES = [
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
   'packs/maths/storyMaker',
   'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/chart', 'packs/maths/placeValue/column', 'packs/maths/placeValue/items',
-  'packs/maths/openLine', 'packs/maths/index', 'packs/index'
+  'packs/maths/openLine',
+  'packs/maths/numberSense/shared', 'packs/maths/numberSense/quickLooks', 'packs/maths/numberSense/counting', 'packs/maths/numberSense/compareSets', 'packs/maths/numberSense/bonds', 'packs/maths/numberSense/sorting', 'packs/maths/numberSense/patterns', 'packs/maths/numberSense/ordinals', 'packs/maths/numberSense/words', 'packs/maths/numberSense/items',
+  'packs/maths/groups/shared', 'packs/maths/groups/equalGroups', 'packs/maths/groups/arrays', 'packs/maths/groups/skipLine', 'packs/maths/groups/timesTen', 'packs/maths/groups/sharePlates', 'packs/maths/groups/shareOrGroup', 'packs/maths/groups/backHops', 'packs/maths/groups/factFamily', 'packs/maths/groups/items',
+  'packs/maths/fractions/shared', 'packs/maths/fractions/fairShares', 'packs/maths/fractions/isItAHalf', 'packs/maths/fractions/fractionOfGroup', 'packs/maths/fractions/strips', 'packs/maths/fractions/compare', 'packs/maths/fractions/items',
+  'packs/maths/index', 'packs/index'
 ];
 let dir;
 let app = null;
@@ -75,12 +80,16 @@ const expectedAnswer = (s) => {
     return { op: '+', v: n.result + n.change };
   }
   if (s.storyType === 'comparing') return { op: '-', v: n.big - n.small };
+  if (s.storyType === 'equal_groups') return { op: '×', v: n.groups * n.size };
+  if (s.storyType === 'sharing') return { op: '÷', v: n.total / n.groups };
   if (s.unknown === 'whole') return { op: '+', v: n.part1 + n.part2 };
   return { op: '-', v: n.whole - n.part1 };
 };
 
 const allStories = function* () {
   for (const storyType of TYPES) for (const grade of [1, 2, 3]) for (let ladderLevel = 0; ladderLevel <= 6; ladderLevel++) {
+    // equal groups is not for Grade 1
+    if (!MATHS_STORY_TYPES.find((t) => t.id === storyType).grades.includes(grade)) continue;
     for (let seed = 1; seed <= SEEDS; seed++) yield { storyType, grade, ladderLevel, seed };
   }
 };
@@ -101,8 +110,8 @@ test('catalog: top-level shape, and every entry says which grades it fits', () =
   assert.deepEqual(cat.ladderLevels.map((l) => l.level), [0, 1, 2, 3, 4, 5, 6]);
   assert.deepEqual(cat.routineSteps.map((r) => r.id), ['see', 'find_numbers', 'what_asked', 'which_story', 'build', 'check']);
   assert.equal(cat.methods.length, 11);
-  assert.deepEqual(cat.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing']);
-  assert.deepEqual(cat.storyTypes.map((s) => s.pictureModel), ['join_groups', 'take_away', 'part_whole_bar', 'compare_bars']);
+  assert.deepEqual(cat.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing', 'equal_groups', 'sharing']);
+  assert.deepEqual(cat.storyTypes.map((s) => s.pictureModel), ['join_groups', 'take_away', 'part_whole_bar', 'compare_bars', 'equal_groups', 'sharing']);
   for (const key of ['modes', 'representations', 'ladderLevels', 'routineSteps', 'methods', 'tools', 'storyTypes', 'wordBank', 'storySettings']) {
     for (const entry of cat[key]) assert.ok(Array.isArray(entry.grades) && entry.grades.length > 0, `${key} entry has grades`);
   }
@@ -147,7 +156,7 @@ test('makeStory: same seed gives identical stories on the app and the server (30
     assert.deepEqual(serverMake(input), b);
     count++;
   }
-  assert.equal(count, TYPES.length * 3 * 7 * SEEDS);
+  assert.equal(count, (TYPES.length * 3 - 2) * 7 * SEEDS);
 });
 
 test('makeStory: the answer is right, the operation is right, numbers fit the grade band', () => {
@@ -169,13 +178,13 @@ test('makeStory: Grade 1 asks only for the result; change joins in Grade 2, star
   for (const input of allStories()) {
     const s = serverMake(input);
     seen[input.grade].add(s.unknown);
-    if (input.ladderLevel < 4) assert.ok(['result', 'whole', 'diff'].includes(s.unknown), `${s.id} early level`);
+    if (input.ladderLevel < 4) assert.ok(['result', 'whole', 'diff', 'each'].includes(s.unknown), `${s.id} early level`);
     assert.ok(allowedUnknowns(MATHS_STORY_TYPES.find((x) => x.id === input.storyType), input.grade, input.ladderLevel).includes(s.unknown));
     if (input.grade === 1) assert.ok(['result', 'whole', 'diff'].includes(s.unknown), `${s.id} G1`);
     if (input.grade < 3) assert.notEqual(s.unknown, 'start', `${s.id}`);
   }
   assert.deepEqual([...seen[1]].sort(), ['diff', 'result', 'whole']);
-  assert.deepEqual([...seen[2]].sort(), ['change', 'diff', 'part', 'result', 'whole']);
+  assert.deepEqual([...seen[2]].sort(), ['change', 'diff', 'each', 'part', 'result', 'whole']);
   assert.ok(seen[3].has('start'));
 });
 
@@ -224,7 +233,7 @@ test('makeStory: tokens rejoin to the sentence, roles are known, keywords are in
     }
     for (const chip of s.wordChips) assert.ok(WORD_BANK_BY_ID.has(chip.id));
     assert.equal(s.routineHints.length, 6);
-    assert.ok(!/[^\x00-\x7F−]/.test(JSON.stringify(s.sentences)), 'plain text, no emoji');
+    assert.ok(!/[^\x00-\x7F−×÷]/.test(JSON.stringify(s.sentences)), 'plain text, no emoji');
   }
 });
 
@@ -287,6 +296,7 @@ test('isValidWordItem accepts good items and rejects bad ones', () => {
 test('planner: offers the catalog story types per grade and falls back when an item is invalid', () => {
   const menu = wordProblemMenu(1);
   assert.deepEqual(menu.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing']);
+  assert.deepEqual(wordProblemMenu(2).storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing', 'equal_groups', 'sharing']);
   assert.deepEqual(menu.storyTypes[0].unknownsByGrade, ['result']);
   assert.ok(!menu.ladderLevels.some((l) => l.level === 6));
   assert.ok(wordProblemMenu(3).ladderLevels.some((l) => l.level === 6));
@@ -310,7 +320,7 @@ test('no sentence starts with a digit from level 3 up', () => {
 
 test('stories tell what happened: start, action, now, then the question (an action sentence whenever the result is not asked)', () => {
   for (const input of allStories()) {
-    if (input.ladderLevel < 4 || input.ladderLevel > 5 || input.storyType === 'part_whole' || input.storyType === 'comparing') continue;
+    if (input.ladderLevel < 4 || input.ladderLevel > 5 || input.storyType === 'part_whole' || input.storyType === 'comparing' || input.storyType === 'equal_groups' || input.storyType === 'sharing') continue;
     const s = serverMake(input);
     const q = s.sentences.findIndex((x) => x.text === s.question);
     assert.equal(q, input.ladderLevel === 5 ? 0 : s.sentences.length - 1, `${s.id} question place`);
@@ -380,15 +390,18 @@ test('planner: the prompt offers word problems, and the validator turns a word e
   assert.match(prompt, /"taking_away"/);
   assert.doesNotMatch(prompt, /count_all/); // Grade 1 only method still not offered in Grade 2
   const good = validateEnginePlan({ items: [{ outcome: 1, story: 'Wanjiru has mangoes.', word: { storyType: 'joining', ladderLevel: 4, representation: 'concrete' } }] }, { outcomes: ['Solve word problems'], gradeNumber: 2 });
-  assert.equal(good.items.length, 3);
-  assert.deepEqual(good.items.map((i) => i.mode), ['show', 'try', 'try']);
-  assert.ok(good.items.every((i) => i.tool === 'word_problem' && i.storyType === 'joining' && i.ladderLevel === 4 && i.representation === 'concrete' && i.grade === 2));
-  assert.equal(new Set(good.items.map((i) => i.seed)).size, 3);
+  // a word-only outcome goes concrete -> pictorial -> abstract -> grade-level story (the AI's level and representation are replaced)
+  assert.equal(good.items.length, 4);
+  assert.deepEqual(good.items.map((i) => i.mode), ['show', 'try', 'alone', 'alone']);
+  assert.deepEqual(good.items.map((i) => [i.representation, i.ladderLevel]), [['concrete', 1], ['pictorial', 2], ['abstract', 0], ['pictorial', 4]]);
+  assert.deepEqual(good.items.map((i) => i.id), ['eng-1-show', 'eng-1-try-1', 'eng-1-alone-1', 'eng-1-alone-2']);
+  assert.ok(good.items.every((i) => i.tool === 'word_problem' && i.storyType === 'joining' && i.grade === 2 && i.cpa === 'word'));
+  assert.equal(new Set(good.items.map((i) => i.seed)).size, 4);
   assert.ok(good.items.every((i) => isValidWordItem({ ...i, tool: 'word_problem' })));
   assert.equal(good.notEngine.length, 0);
   // an invalid entry falls back to a safe item instead of reaching a child
   const bad = validateEnginePlan({ items: [{ outcome: 1, word: { storyType: 'magic', ladderLevel: 99, representation: 'x' } }] }, { outcomes: ['Solve word problems'], gradeNumber: 1 });
-  assert.equal(bad.items.length, 3);
+  assert.equal(bad.items.length, 4);
   assert.ok(bad.items.every((i) => isValidWordItem({ ...i, tool: 'word_problem' }) && i.grade === 1));
   // grade 4 has no word items: the outcome is left to the usual questions
   const none = validateEnginePlan({ items: [{ outcome: 1, word: { storyType: 'joining', ladderLevel: 3, representation: 'pictorial' } }] }, { outcomes: ['x'], gradeNumber: 4 });
@@ -432,4 +445,134 @@ test('animals only come, are bought, are sold, run away or go home; parts are to
   assert.ok(seenAnimal > 100);
   const pw = serverMake({ storyType: 'part_whole', grade: 2, ladderLevel: 3, seed: 3 });
   assert.match(pw.sentences[0].text, /\b(big|red)\b.*\b(small|blue)\b/);
+});
+
+test('equal groups: groups x size, deterministic per seed, numbers fit the grade, never in Grade 1', () => {
+  const eg = MATHS_STORY_TYPES.find((t) => t.id === 'equal_groups');
+  assert.deepEqual(eg.grades, [2, 3]);
+  assert.deepEqual(eg.unknownsByGrade, { 2: ['result'], 3: ['result'] });
+  assert.ok(!wordProblemMenu(1).storyTypes.some((t) => t.id === 'equal_groups'));
+  assert.equal(isValidWordItem({ tool: 'word_problem', storyType: 'equal_groups', ladderLevel: 3, grade: 1, seed: 1, mode: 'try', representation: 'pictorial' }), false);
+  assert.equal(isValidWordItem({ tool: 'word_problem', storyType: 'equal_groups', ladderLevel: 3, grade: 2, seed: 1, mode: 'try', representation: 'pictorial' }), true);
+  // asked for in Grade 1 anyway, the maker tells it at Grade 2 (the lowest it fits), never at Grade 1
+  assert.equal(serverMake({ storyType: 'equal_groups', grade: 1, ladderLevel: 3, seed: 4 }).grade, 2);
+  for (const grade of [2, 3]) for (let ladderLevel = 0; ladderLevel <= 6; ladderLevel++) {
+    const seen = new Set();
+    for (let seed = 1; seed <= 300; seed++) {
+      const input = { storyType: 'equal_groups', grade, ladderLevel, seed };
+      const s = serverMake(input);
+      assert.deepEqual(serverMake(input), s, `${s.id} same seed`);
+      assert.equal(s.answer, s.numbers.groups * s.numbers.size, `${s.id} answer`);
+      assert.equal(s.numbers.result, s.answer);
+      assert.equal(s.operation, '×');
+      assert.equal(s.unknown, 'result');
+      assert.equal(s.pictureModel, 'equal_groups');
+      assert.equal(s.equationFull, `${s.numbers.groups} × ${s.numbers.size} = ${s.answer}`);
+      assert.ok(s.equation.includes('?'));
+      const { max } = storyBand(grade, ladderLevel);
+      const lim = grade === 2 ? 5 : 10;
+      assert.ok(s.numbers.groups >= 2 && s.numbers.groups <= lim, `${s.id} groups`);
+      assert.ok(s.numbers.size >= 2 && (s.numbers.size <= lim || (grade === 2 && s.numbers.size === 10)), `${s.id} size`);
+      assert.ok(s.answer <= max, `${s.id} total ${s.answer} within ${max}`);
+      seen.add(s.numbers.size);
+      for (const x of s.sentences) {
+        assert.ok((ladderLevel <= 1 || !/ [.?!,]/.test(x.text)) && !/undefined|NaN|\{|\}|\[|\]/.test(x.text), `${s.id}: ${x.text}`);
+        assert.ok(!/\b(then was|was given)\b/i.test(x.text), `${s.id}: ${x.text}`);
+      }
+      if (ladderLevel >= 2 && ladderLevel <= 5) {
+        const text = s.sentences.map((x) => x.text).join(' ');
+        assert.match(text, /\b(groups|baskets?|bags?|bunch(es)?|boxe?s?|sacks?|trays?|plates?|pens?|sheds?|packets?|piles?|bundles?|strings?|bowls?)\b/, `${s.id}: ${text}`);
+        assert.ok(s.question.startsWith('How many'), `${s.id}: ${s.question}`);
+      }
+    }
+    if (grade === 2) assert.ok(seen.has(10) && seen.has(2) && seen.has(5), `grade 2 sizes seen ${[...seen]}`);
+  }
+});
+
+test('equal groups: the decision names equal groups, and the story is told in time order (groups, then each)', () => {
+  const d = storyDecision('equal_groups');
+  assert.equal(d.correct, 'equal_groups');
+  assert.ok(d.options.some((o) => o.id === 'equal_groups' && o.picture === 'equal_groups'));
+  assert.match(d.reasons.equal_groups, /equal groups/i);
+  assert.match(d.reasons.joining, /./);
+  assert.match(d.rule, /same number/);
+  for (let seed = 1; seed <= 100; seed++) {
+    const s = serverMake({ storyType: 'equal_groups', grade: 3, ladderLevel: 4, seed });
+    assert.equal(s.sentences.length, 3, `${s.id}`);
+    const refs = s.sentences.flatMap((x) => x.tokens.filter((t) => t.role === 'number').map((t) => t.ref));
+    assert.deepEqual(refs, ['groups', 'size'], `${s.id} order`);
+    assert.ok(s.wordChips.every((c) => WORD_BANK_BY_ID.get(c.id).storyTypes.includes('equal_groups')));
+  }
+});
+
+test('equal groups: sticks sit in bundles only when each group has ten', () => {
+  let seen = 0;
+  for (let seed = 1; seed <= 200; seed++) for (const grade of [2, 3]) for (const ladderLevel of [3, 4]) {
+    const s = serverMake({ storyType: 'equal_groups', grade, ladderLevel, seed, thingId: 'stick' });
+    if (s.thingId !== 'stick') continue;
+    seen += 1;
+    const text = s.sentences.map((x) => x.text).join(' ');
+    if (s.numbers.size !== 10) assert.doesNotMatch(text, /bundle/, `size ${s.numbers.size}: ${text}`);
+  }
+  assert.ok(seen > 0, 'sticks came up');
+});
+
+test('sharing: total divided by groups, exact, deterministic per seed, numbers fit the grade, never in Grade 1', () => {
+  const sh = MATHS_STORY_TYPES.find((t) => t.id === 'sharing');
+  assert.deepEqual(sh.grades, [2, 3]);
+  assert.deepEqual(sh.unknownsByGrade, { 2: ['each'], 3: ['each'] });
+  assert.ok(!wordProblemMenu(1).storyTypes.some((t) => t.id === 'sharing'));
+  assert.ok(wordProblemMenu(2).storyTypes.some((t) => t.id === 'sharing'));
+  assert.equal(isValidWordItem({ tool: 'word_problem', storyType: 'sharing', ladderLevel: 3, grade: 1, seed: 1, mode: 'try', representation: 'pictorial' }), false);
+  assert.equal(isValidWordItem({ tool: 'word_problem', storyType: 'sharing', ladderLevel: 3, grade: 3, seed: 1, mode: 'try', representation: 'pictorial' }), true);
+  // asked for in Grade 1 anyway, the maker tells it at Grade 2 (the lowest it fits)
+  assert.equal(serverMake({ storyType: 'sharing', grade: 1, ladderLevel: 3, seed: 4 }).grade, 2);
+  for (const grade of [2, 3]) for (let ladderLevel = 0; ladderLevel <= 6; ladderLevel++) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const input = { storyType: 'sharing', grade, ladderLevel, seed };
+      const s = serverMake(input);
+      assert.deepEqual(serverMake(input), s, `${s.id} same seed`);
+      assert.equal(s.numbers.total % s.numbers.groups, 0, `${s.id} exact`);
+      assert.equal(s.answer, s.numbers.total / s.numbers.groups, `${s.id} answer`);
+      assert.equal(s.numbers.each, s.answer);
+      assert.equal(s.operation, '÷');
+      assert.equal(s.unknown, 'each');
+      assert.equal(s.pictureModel, 'sharing');
+      assert.equal(s.equationFull, `${s.numbers.total} ÷ ${s.numbers.groups} = ${s.answer}`);
+      assert.ok(s.equation.includes('?'));
+      const lim = grade === 2 ? 5 : 10;
+      assert.ok(s.numbers.groups >= 2 && s.numbers.groups <= lim, `${s.id} groups`);
+      assert.ok(s.answer >= 2 && s.answer <= lim, `${s.id} each`);
+      if (grade === 2) assert.ok(s.numbers.total <= 25, `${s.id} total ${s.numbers.total} within 25`);
+      assert.ok(s.numbers.total <= storyBand(grade, ladderLevel).max, `${s.id} total within the band`);
+      for (const x of s.sentences) {
+        assert.ok((ladderLevel <= 1 || !/ [.?!,]/.test(x.text)) && !/undefined|NaN|\{|\}|\[|\]/.test(x.text), `${s.id}: ${x.text}`);
+      }
+      if (ladderLevel >= 2 && ladderLevel <= 5) {
+        const text = s.sentences.map((x) => x.text).join(' ');
+        assert.match(text, /\b(share|shares|shared|divides|fair)\b/i, `${s.id}: ${text}`);
+        assert.match(s.question, /^How many .*\beach\b/, `${s.id}: ${s.question}`);
+        if (ladderLevel >= 3) assert.match(s.question, /\b(friend|cousin|classmate|child|neighbour)\b/, `${s.id}: ${s.question}`);
+        assert.ok(s.wordChips.every((c) => WORD_BANK_BY_ID.get(c.id).storyTypes.includes('sharing')), `${s.id} chips`);
+      }
+      if (ladderLevel === 1) assert.ok(s.wordChips.every((c) => WORD_BANK_BY_ID.get(c.id).storyTypes.includes('sharing')));
+    }
+  }
+});
+
+test('sharing: the decision reason mentions sharing, Grade 1 is not offered it, and the story is told total first, then who shares', () => {
+  const d = storyDecision('sharing', 2);
+  assert.equal(d.correct, 'sharing');
+  assert.ok(d.options.some((o) => o.id === 'sharing' && o.picture === 'sharing'));
+  assert.match(d.reasons.sharing, /sharing/i);
+  assert.match(d.reasons.joining, /sharing/i);
+  assert.match(d.rule, /shared out equally/);
+  assert.ok(storyDecision('joining', 1).options.every((o) => o.id !== 'sharing' && o.id !== 'equal_groups'));
+  for (const g of [2, 3]) assert.ok(storyDecision('joining', g).options.some((o) => o.id === 'sharing'));
+  for (let seed = 1; seed <= 100; seed++) {
+    const s = serverMake({ storyType: 'sharing', grade: 3, ladderLevel: 4, seed });
+    assert.equal(s.sentences.length, 3, `${s.id}`);
+    const refs = s.sentences.flatMap((x) => x.tokens.filter((t) => t.role === 'number').map((t) => t.ref));
+    assert.deepEqual(refs, ['total', 'groups'], `${s.id} order`);
+  }
 });

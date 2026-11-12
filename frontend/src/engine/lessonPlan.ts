@@ -31,6 +31,19 @@ export type EngineLessonPlan = {
   items: EngineLessonItem[]
   notEngine: { outcomeIndex: number; outcome: string }[]
   plannedAt?: string
+  /** True when engine planning failed and the lesson uses the old way for every outcome. */
+  failed?: boolean
+  /** True when the engine covers every outcome (no old-way questions or AI diagrams). */
+  engineOnly?: boolean
+  /** Which outcomes (0-based) the engine teaches, and which use the old way (with a reason). */
+  coverage?: {
+    engineOutcomes: number[]
+    oldWayOutcomes: { outcomeIndex: number; outcome: string; reason: string }[]
+  }
+  /** Per outcome (key = outcomeIndex): an easier worked example and turn, used when the child is stuck. */
+  rescue?: Record<string, { show?: EngineLessonItem; try?: EngineLessonItem }>
+  /** Per outcome: how the plan was adapted to this child. */
+  adapt?: Record<string, 'support' | 'core' | 'stretch'>
 }
 
 /** Items grouped per outcome: the worked example first, then the child's turns. */

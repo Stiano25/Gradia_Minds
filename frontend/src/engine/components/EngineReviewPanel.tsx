@@ -38,12 +38,19 @@ export const EngineReviewPanel = ({ plan }: { plan: EngineLessonPlan }) => {
           </div>
         ))
       )}
-      {plan.notEngine.length > 0 && (
+      {plan.failed && <p className="text-xs font-bold text-red-700">Engine planning failed. This lesson uses the old way for every outcome.</p>}
+      {!plan.failed && (plan.coverage?.oldWayOutcomes?.length ?? plan.notEngine.length) > 0 && (
         <div className="text-xs text-slate-600">
-          <p className="font-bold">Not engine yet (AI questions):</p>
+          <p className="font-bold">Not taught by the engine (uses the old way):</p>
           <ul className="list-disc pl-5">
-            {plan.notEngine.map((o) => (
-              <li key={o.outcomeIndex}>{o.outcome}</li>
+            {(plan.coverage?.oldWayOutcomes?.length
+              ? plan.coverage.oldWayOutcomes
+              : plan.notEngine.map((o) => ({ ...o, reason: '' }))
+            ).map((o) => (
+              <li key={o.outcomeIndex}>
+                {o.outcome}
+                {o.reason ? ` (${o.reason})` : ''}
+              </li>
             ))}
           </ul>
         </div>

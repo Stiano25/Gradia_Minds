@@ -122,6 +122,62 @@ const comparing = {
     },
     templates: {},
 };
+const equalGroups = {
+    id: 'equal_groups',
+    label: 'Equal groups: the same number in every group',
+    roles: [
+        { id: 'groups', label: 'Groups' },
+        { id: 'size', label: 'In each group' },
+        { id: 'result', label: 'Total' },
+    ],
+    pictureModel: 'equal_groups',
+    // Not for Grade 1. The total is the only unknown for now (finding a missing factor is division, a later build).
+    grades: [2, 3],
+    unknownsByGrade: { 2: ['result'], 3: ['result'] },
+    unknownRole: { result: 'result' },
+    operations: { result: '×' },
+    equation: { order: ['groups', 'size', 'result'], sign: '×' },
+    questions: {
+        result: ['How many {thing} are there [altogether]?', 'How many {thing} are there [in all]?'],
+    },
+    questions2: ['How many [altogether]?', 'How many [in all]?'],
+    hints: {
+        which_story: 'Every group has the same number in it. They are equal groups.',
+        build: 'Make the groups. Put the same number in each one. Then count them all.',
+        asked: {
+            result: 'We want the total in all the groups.',
+        },
+    },
+    templates: {},
+};
+const sharing = {
+    id: 'sharing',
+    label: 'Sharing: share equally',
+    roles: [
+        { id: 'total', label: 'Total' },
+        { id: 'groups', label: 'Shared among' },
+        { id: 'each', label: 'Each gets' },
+    ],
+    pictureModel: 'sharing',
+    // Not for Grade 1. What each one gets is the only unknown, and the share is always exact (no remainder).
+    grades: [2, 3],
+    unknownsByGrade: { 2: ['each'], 3: ['each'] },
+    unknownRole: { each: 'each' },
+    operations: { each: '÷' },
+    equation: { order: ['total', 'groups', 'each'], sign: '÷' },
+    questions: {
+        each: ['How many {thing} does [each] {c} get?', 'How many {thing} will [each] {c} get?'],
+    },
+    questions2: ['How many does [each] {c} get?', 'How many will [each] one get?'],
+    hints: {
+        which_story: 'The things are shared out so everyone gets the same. That is sharing.',
+        build: 'Make the total. Share them out one at a time until none are left. Count what each one has.',
+        asked: {
+            each: 'We want how many each one gets.',
+        },
+    },
+    templates: {},
+};
 const OF = 'object food';
 joining.templates = {
     2: [
@@ -426,7 +482,93 @@ comparing.templates = {
     ],
 };
 comparing.templates[5] = comparing.templates[4];
-export const MATHS_STORY_TYPES = [joining, takingAway, partWhole, comparing];
+equalGroups.templates = {
+    2: [
+        { t: '{n:groups} {cs} of {n:size} {thing}' },
+        { t: '{n:groups} [groups of] {n:size} {thing}' },
+        { t: '{n:groups} {cs}, [each] with {n:size} {thing}' },
+        { t: '{n:groups} {cs}: {n:size} {thing} [in every] {c}' },
+        { t: '{n:size} {thing} [per] {c}, {n:groups} {cs}' },
+    ],
+    3: [
+        { t: '{name} has {n:groups} {cs}, [each] with {n:size} {thing}.' },
+        { t: '{name} has {n:groups} {cs} with {n:size} {thing} [in every] {c}.' },
+        { t: 'There are {n:groups} {cs} with {n:size} {thing} in [each] {c}.' },
+        { t: '{name} puts {n:size} {thing} in [each] of {n:groups} {cs}.', needs: OF },
+        { t: '{name} keeps {n:size} {thing} in [each] of {n:groups} {cs}.', needs: 'animate' },
+    ],
+    4: [
+        {
+            needs: OF,
+            groups: '{name} has {n:groups} {cs} {place}.',
+            size: '[each] {c} has {n:size} {thing}.',
+            q_result: 'How many {thing} does {who} have [altogether]?',
+        },
+        {
+            groups: 'There are {n:groups} {cs} {place}.',
+            size: '[in every] {c} there are {n:size} {thing}.',
+            q_result: 'How many {thing} are there [altogether]?',
+        },
+        {
+            needs: OF,
+            groups: '{name} has {n:groups} {cs}.',
+            size: '{who} puts {n:size} {thing} in [each] {c}.',
+            q_result: 'How many {thing} does {who} have [in all]?',
+        },
+        {
+            needs: 'animate',
+            groups: '{name} has {n:groups} {cs} {place}.',
+            size: 'There are {n:size} {thing} in [each] {c}.',
+            q_result: 'How many {thing} are there [altogether]?',
+        },
+        {
+            needs: OF,
+            groups: '{name} brings {n:groups} {cs}.',
+            size: 'In [each] {c} there are {n:size} {thing}.',
+            q_result: 'How many {thing} are there [in all]?',
+        },
+    ],
+};
+equalGroups.templates[5] = equalGroups.templates[4];
+// Sharing: told in time order (the total, then who shares it). What each one gets is asked, never told.
+sharing.templates = {
+    2: [
+        { t: '{n:total} {thing} to share [equally] among {n:groups} {cs}' },
+        { t: 'Share {n:total} {thing} [equally] among {n:groups} {cs}' },
+        { t: '{n:total} {thing} shared [equally] among {n:groups} {cs}' },
+        { t: '{n:groups} {cs} share {n:total} {thing} [equally]' },
+    ],
+    3: [
+        { t: '{name} [shares] {n:total} {thing} [equally] among {n:groups} {cs}.' },
+        { t: '{name} divides {n:total} {thing} [equally] among {n:groups} {cs}.' },
+        { t: 'There are {n:total} {thing} for {n:groups} {cs} to share [equally].' },
+        { t: 'Share {n:total} {thing} [equally] among {n:groups} {cs}.' },
+    ],
+    4: [
+        {
+            total: '{name} has {n:total} {thing} {place}.',
+            groups: '{who} [shares] them [equally] among {n:groups} {cs}.',
+            q_each: 'How many {thing} does [each] {c} get?',
+        },
+        {
+            total: 'There are {n:total} {thing} {place}.',
+            groups: '{name} [shares] them [equally] among {n:groups} {cs}.',
+            q_each: 'How many {thing} will [each] {c} get?',
+        },
+        {
+            total: '{name} has {n:total} {thing}.',
+            groups: 'To be [fair], {who} gives each of {n:groups} {cs} the same.',
+            q_each: 'How many {thing} does [each] {c} get?',
+        },
+        {
+            total: '{name} brings {n:total} {thing}.',
+            groups: '{who} [shares] them [equally] among {n:groups} {cs}.',
+            q_each: 'How many {thing} does [each] {c} get?',
+        },
+    ],
+};
+sharing.templates[5] = sharing.templates[4];
+export const MATHS_STORY_TYPES = [joining, takingAway, partWhole, comparing, equalGroups, sharing];
 export const STORY_TYPE_BY_ID = new Map(MATHS_STORY_TYPES.map((t) => [t.id, t]));
 /** Plain data for the catalog (no templates, only how many there are per ladder level). */
 export const describeStoryType = (t) => ({

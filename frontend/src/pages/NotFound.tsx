@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Compass, Home, ArrowLeft, BookOpen, Sparkles, GraduationCap } from 'lucide-react'
+import { Compass, Home, ArrowLeft, BookOpen, LogIn, GraduationCap } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 export const NotFound = () => {
@@ -63,7 +63,7 @@ export const NotFound = () => {
           className="text-sm sm:text-base text-slate-600 mb-8 max-w-sm mx-auto leading-relaxed"
           style={{ fontFamily: 'Manrope, sans-serif' }}
         >
-          Looks like this lesson or path hasn&apos;t been designed into the CBC curriculum yet, or the link wandered off.
+          Looks like this lesson or path hasn&apos;t been added to the curriculum yet, or the link wandered off.
         </p>
 
         {/* Action Buttons */}
@@ -105,7 +105,7 @@ export const NotFound = () => {
               to="/login"
               className="inline-flex items-center gap-1 text-indigo-600 hover:underline font-medium"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <LogIn className="w-3.5 h-3.5" />
               Sign In
             </Link>
             <span>•</span>
@@ -122,7 +122,7 @@ export const NotFound = () => {
 
       {/* Footer watermark */}
       <p className="mt-8 text-xs text-slate-400 font-medium">
-        EduVibe Kenya • CBC Learning Ecosystem
+        EduVibe Kenya • Adaptive learning
       </p>
     </div>
   )

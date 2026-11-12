@@ -138,7 +138,7 @@ const CompareBars = ({ story, order, representation, hot, revealed }: { story: S
 }
 
 /**
- * The picture for a story: join_groups, take_away, part_whole_bar or compare_bars. Concrete = the real things,
+ * The picture for a story: join_groups, take_away, part_whole_bar, compare_bars, equal_groups or sharing. Concrete = the real things,
  * pictorial = dots and bars, abstract = no picture (the number sentence carries it).
  */
 export const WordPicture = ({
@@ -192,6 +192,91 @@ export const WordPicture = ({
 
   if (story.pictureModel === 'compare_bars') return <CompareBars story={story} order={order} representation={representation} hot={hot} revealed={revealed} />
 
+  if (story.pictureModel === 'equal_groups') {
+    const [gr, sz, tot] = order
+    const ng = story.numbers[gr]
+    const ns = story.numbers[sz]
+    const totalUnknown = tot === unknownRole && !revealed
+    const lit = (role: string) => hot.roles.includes(role)
+    const ring = 'border-brand-sun bg-brand-sun-soft ring-4 ring-brand-sun/60'
+    const things = representation === 'concrete' && ng * ns <= 40
+    return (
+      <div className="space-y-2" role="img" aria-label={`${ng} equal groups with ${ns} in each group`}>
+        <div className={`flex flex-wrap items-start justify-center gap-2 rounded-2xl p-1 transition-colors ${lit(gr) ? 'ring-4 ring-brand-sun/60' : ''}`}>
+          {Array.from({ length: ng }, (_, i) => (
+            <div key={i} className={`flex max-w-[7.5rem] flex-wrap justify-center gap-0.5 rounded-2xl border-2 p-1.5 transition-colors ${lit(sz) ? ring : 'border-brand-purple/30 bg-white'}`}>
+              {Array.from({ length: ns }, (_, j) =>
+                things ? (
+                  <span key={j} className="inline-block h-6 w-6">
+                    <ThingArt id={story.thingId} decorative className="block h-full w-full" />
+                  </span>
+                ) : (
+                  <span key={j} className="inline-block h-3.5 w-3.5 rounded-full bg-brand-purple" />
+                )
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className={`rounded-xl border-2 px-2 py-1 text-sm font-bold text-slate-600 ${lit(gr) ? ring : 'border-transparent'}`}>
+            <span className="font-brand text-xl text-brand-ink">{ng}</span> groups
+          </span>
+          <Sign text="×" hot={hot.sign} />
+          <span className={`rounded-xl border-2 px-2 py-1 text-sm font-bold text-slate-600 ${lit(sz) ? ring : 'border-transparent'}`}>
+            <span className="font-brand text-xl text-brand-ink">{ns}</span> in each
+          </span>
+          <Sign text="=" hot={false} />
+          <span className={`rounded-xl border-2 px-2 py-1 font-brand text-2xl font-bold text-brand-ink ${lit(tot) ? ring : 'border-brand-purple/40 bg-brand-purple-soft'}`}>{totalUnknown ? '?' : story.numbers[tot]}</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (story.pictureModel === 'sharing') {
+    // The total sits on top and is dealt onto the plates, one for each who shares. What each plate gets is the ? until it is answered.
+    const [tot, gr, ea] = order
+    const nt = story.numbers[tot]
+    const ng = story.numbers[gr]
+    const ne = story.numbers[ea]
+    const eachUnknown = ea === unknownRole && !revealed
+    const lit = (role: string) => hot.roles.includes(role)
+    const ring = 'border-brand-sun bg-brand-sun-soft ring-4 ring-brand-sun/60'
+    const things = representation === 'concrete' && nt <= 40
+    const mark = (key: number, size: string) =>
+      things ? (
+        <span key={key} className={`inline-block ${size}`}>
+          <ThingArt id={story.thingId} decorative className="block h-full w-full" />
+        </span>
+      ) : (
+        <span key={key} className="inline-block h-3.5 w-3.5 rounded-full bg-brand-purple" />
+      )
+    return (
+      <div className="space-y-2" role="img" aria-label={`${nt} shared equally among ${ng}, so each gets ${eachUnknown ? 'how many?' : ne}`}>
+        <div className={`flex max-w-full flex-wrap justify-center gap-0.5 rounded-2xl border-2 p-1.5 transition-colors ${lit(tot) ? ring : 'border-brand-purple/30 bg-white'}`}>
+          {Array.from({ length: nt }, (_, i) => mark(i, 'h-6 w-6'))}
+        </div>
+        <div className={`flex flex-wrap items-start justify-center gap-2 rounded-2xl p-1 transition-colors ${lit(gr) ? 'ring-4 ring-brand-sun/60' : ''}`}>
+          {Array.from({ length: ng }, (_, i) => (
+            <div key={i} className={`flex min-h-[3rem] min-w-[3.5rem] max-w-[7.5rem] flex-wrap items-center justify-center gap-0.5 rounded-full border-2 p-1.5 transition-colors ${lit(ea) ? ring : 'border-brand-purple/30 bg-white'}`}>
+              {eachUnknown ? <span className="font-brand text-2xl font-bold text-brand-purple">?</span> : Array.from({ length: ne }, (_, j) => mark(j, 'h-6 w-6'))}
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className={`rounded-xl border-2 px-2 py-1 text-sm font-bold text-slate-600 ${lit(tot) ? ring : 'border-transparent'}`}>
+            <span className="font-brand text-xl text-brand-ink">{nt}</span> in all
+          </span>
+          <Sign text="÷" hot={hot.sign} />
+          <span className={`rounded-xl border-2 px-2 py-1 text-sm font-bold text-slate-600 ${lit(gr) ? ring : 'border-transparent'}`}>
+            <span className="font-brand text-xl text-brand-ink">{ng}</span> shares
+          </span>
+          <Sign text="=" hot={false} />
+          <span className={`rounded-xl border-2 px-2 py-1 font-brand text-2xl font-bold text-brand-ink ${lit(ea) ? ring : 'border-brand-purple/40 bg-brand-purple-soft'}`}>{eachUnknown ? '?' : ne}</span>
+        </div>
+      </div>
+    )
+  }
+
   const take = story.pictureModel === 'take_away'
   const [start, change, result] = order
   return (
@@ -222,6 +307,34 @@ export const ModelIcon = ({ model }: { model: string }) => {
         <rect x="4" y="4" width="56" height="12" rx="3" fill="#E9E3F7" stroke={c} strokeWidth="2" />
         <rect x="4" y="22" width="34" height="14" rx="3" fill="#fff" stroke={c} strokeWidth="2" />
         <rect x="40" y="22" width="20" height="14" rx="3" fill="#fff" stroke={c} strokeWidth="2" />
+      </svg>
+    )
+  if (model === 'equal_groups')
+    return (
+      <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden>
+        {[4, 24, 44].map((x) => (
+          <g key={x}>
+            <rect x={x} y="8" width="16" height="24" rx="4" fill="#fff" stroke={c} strokeWidth="2" />
+            <circle cx={x + 5} cy="16" r="2.5" fill={c} />
+            <circle cx={x + 11} cy="16" r="2.5" fill={c} />
+            <circle cx={x + 5} cy="24" r="2.5" fill={c} />
+            <circle cx={x + 11} cy="24" r="2.5" fill={c} />
+          </g>
+        ))}
+      </svg>
+    )
+  if (model === 'sharing')
+    return (
+      <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden>
+        {[10, 18, 26, 34].map((x) => (
+          <circle key={x} cx={x + 6} cy="9" r="3" fill={c} />
+        ))}
+        {[4, 24, 44].map((x) => (
+          <g key={x}>
+            <ellipse cx={x + 8} cy="29" rx="9" ry="7" fill="#fff" stroke={c} strokeWidth="2" />
+            <circle cx={x + 8} cy="29" r="2.5" fill="#F5A524" />
+          </g>
+        ))}
       </svg>
     )
   if (model === 'take_away')
@@ -256,6 +369,8 @@ export const CueIcon = ({ cue }: { cue: string }) => {
   else if (cue === 'group_grows') body = <>{dots([8, 22, 36])}<circle cx="52" cy="20" r="6" fill="#F5A524" /></>
   else if (cue === 'group_shrinks') body = <>{dots([8, 22, 36])}</>
   else if (cue === 'cross_out') body = <>{dots([10, 24, 38])}<circle cx="54" cy="20" r="6" fill="#CBD5E1" /><path d="M49 15l10 10M59 15l-10 10" stroke="#DC2626" strokeWidth="2.5" strokeLinecap="round" /></>
+  else if (cue === 'equal_groups') body = <>{[4, 24, 44].map((x) => <g key={x}><rect x={x} y="8" width="16" height="24" rx="4" fill="#fff" stroke={c} strokeWidth="2" /><circle cx={x + 5} cy="16" r="2.5" fill={c} /><circle cx={x + 11} cy="16" r="2.5" fill={c} /><circle cx={x + 5} cy="24" r="2.5" fill={c} /><circle cx={x + 11} cy="24" r="2.5" fill={c} /></g>)}</>
+  else if (cue === 'sharing') body = <>{[8, 24, 40].map((x) => <circle key={x} cx={x + 8} cy="8" r="3" fill={c} />)}{[4, 24, 44].map((x) => <g key={x}><ellipse cx={x + 8} cy="28" rx="9" ry="7" fill="#fff" stroke={c} strokeWidth="2" /><circle cx={x + 8} cy="28" r="2.5" fill="#F5A524" /></g>)}</>
   else if (cue === 'compare_gap') body = <><rect x="4" y="8" width="56" height="9" rx="3" fill={c} /><rect x="4" y="23" width="34" height="9" rx="3" fill="#CBD5E1" /></>
   else if (cue === 'bar_part') body = <><rect x="4" y="12" width="34" height="16" rx="3" fill="#F5A524" /><rect x="40" y="12" width="20" height="16" rx="3" fill="#fff" stroke={c} strokeWidth="2" /></>
   else if (cue === 'bar_part_other') body = <><rect x="4" y="12" width="34" height="16" rx="3" fill="#fff" stroke={c} strokeWidth="2" /><rect x="40" y="12" width="20" height="16" rx="3" fill="#F5A524" /></>

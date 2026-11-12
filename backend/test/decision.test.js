@@ -119,6 +119,9 @@ test('decision result: errorKind decision on a miss, and the decision id is alwa
 test('story decision: a reason per story type, and what the question asks', () => {
   assert.match(storyDecision('taking_away').reasons.taking_away, /Some went away, so the group gets smaller: taking away\./);
   assert.match(storyDecision('joining').reasons.joining, /bigger/);
+  assert.ok(storyDecision('joining', 1).options.every((o) => o.id !== 'equal_groups'), 'Grade 1 is not offered equal groups');
+  for (const g of [2, 3]) assert.equal(storyDecision('joining', g).options.length, 6);
+  assert.equal(storyDecision('equal_groups', 2).correct, 'equal_groups');
   assert.equal(storyDecision('part_whole').options.find((o) => o.id === 'part_whole').picture, 'part_whole_bar');
   assert.equal(askedReason('joining', 'result'), 'The question asks for the total.');
   assert.equal(askedReason('part_whole', 'whole'), 'The question asks for the total.');
@@ -143,13 +146,27 @@ test('tool ladder: the number line declares levels 0 to 3 and every level is liv
 test('catalog: decisions, pattern steps and look-alike methods are listed', () => {
   const cat = registry.catalog();
   assert.deepEqual(cat.decisions.map((d) => d.id).sort(), [
-    'carry_when', 'chart_move', 'chart_page', 'chart_row', 'chart_tens_first', 'column_for_digit', 'column_start', 'compare_bigger', 'compare_place',
-    'compare_symbol', 'count_on_start', 'hop_size', 'line_which', 'make_ten_first', 'story_type', 'trade_down_when', 'trade_when',
-    'untie_when', 'untie_zero', 'zero_place'
+    'array_in_row', 'array_row_tap', 'array_rows', 'array_same_total', 'array_total', 'array_turned_fact',
+    'array_turned_rows', 'back_divide', 'back_hops_count', 'back_next', 'bond_altogether', 'bond_missing',
+    'bond_next_way', 'bond_role', 'build_part', 'build_teen', 'build_total', 'build_ty', 'bundle_tap', 'carry_when',
+    'chart_move', 'chart_page', 'chart_row', 'chart_tens_first', 'column_for_digit', 'column_start', 'compare_bigger',
+    'compare_count_set', 'compare_how_check', 'compare_match_up', 'compare_place', 'compare_symbol', 'compare_which_more',
+    'compare_words', 'count_how_many', 'count_on_start', 'count_touch_once', 'fam_group', 'fam_odd', 'fam_share',
+    'fam_times', 'fam_turned', 'fc_more_parts', 'fc_tap_bigger', 'fc_which_more', 'fg_answer', 'fg_groups',
+    'fr_bigger_tap', 'fr_how_many_parts', 'fr_is_fraction', 'fr_name', 'fr_shade_tap', 'fr_symbol', 'fr_which_equal',
+    'fs_eighths_in_half', 'fs_eighths_in_quarter', 'fs_quarters_in_half', 'fs_tap_eighth', 'fs_tap_half',
+    'fs_tap_quarter', 'group_count_each', 'group_equal', 'group_equal_now', 'group_how_many', 'group_in_each',
+    'group_move_from', 'group_move_to', 'group_too_many', 'group_total', 'group_total_tap', 'grow_next', 'grow_step',
+    'hop_size', 'line_which', 'make_ten_first', 'number_next', 'number_step', 'odd_which', 'odd_why', 'ordinal_position',
+    'ordinal_start', 'ordinal_who', 'pattern_missing', 'pattern_next', 'pattern_unit', 'sg_bags', 'sg_clue',
+    'sg_each_gets', 'sg_which', 'share_bag_tap', 'share_each_has', 'share_fair', 'share_plate_tap', 'share_round_out',
+    'skip_next', 'skip_times_fact', 'sort_rule', 'sort_where', 'story_type', 'subitise_how_many', 'tens_how_many',
+    'tens_times', 'trade_down_when', 'trade_when', 'untie_when', 'untie_zero', 'word_numeral', 'word_tricky', 'word_word',
+    'zero_place'
   ]);
   assert.ok(cat.decisions.every((d) => d.rule && d.prompt && d.options.length >= 2 && d.grades.length > 0));
   assert.ok(cat.patternSteps.length >= 1);
-  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'column_add', 'column_subtract', 'compare_numbers', 'count_up_missing', 'sub_tens_ones']);
+  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'bigger_fraction', 'column_add', 'column_subtract', 'compare_numbers', 'compare_spread_or_close', 'count_up_missing', 'equal_or_unequal_parts', 'groups_of_or_in_each', 'name_by_parts', 'number_word_teen_or_ty', 'ordinal_front_or_back', 'share_or_group', 'sub_tens_ones']);
 });
 
 test('pattern spotting: the ones stay the same, then predict the next landing', () => {

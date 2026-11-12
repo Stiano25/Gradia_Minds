@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Bell, Check, Sparkles, BookOpen, Award, CheckCircle2, Trash2 } from 'lucide-react'
+import { Bell, Check, Notebook, BookOpen, Medal as Award, CheckCircle as CheckCircle2, Trash as Trash2 } from '@phosphor-icons/react'
 
 export interface AppNotification {
   id: string
@@ -15,7 +15,7 @@ const DEFAULT_ADMIN_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'n-1',
     title: 'Curriculum Framework Loaded',
-    message: 'KICD Term 2 competency strands and performance indicators are active.',
+    message: 'Competency strands and performance indicators are active.',
     time: '10m ago',
     read: false,
     type: 'curriculum',
@@ -87,7 +87,7 @@ export const NotificationBell = () => {
       case 'curriculum':
         return <BookOpen className="w-4 h-4 text-indigo-600" />
       case 'lesson':
-        return <Sparkles className="w-4 h-4 text-purple-600" />
+        return <Notebook className="w-4 h-4 text-purple-600" />
       case 'badge':
         return <Award className="w-4 h-4 text-amber-600" />
       case 'quiz':
@@ -168,7 +168,7 @@ export const NotificationBell = () => {
               {notifications.length === 0 ? (
                 <div className="p-8 text-center flex flex-col items-center justify-center gap-2 text-slate-400">
                   <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center">
-                    <Sparkles className="w-6 h-6 text-slate-400" />
+                    <CheckCircle2 className="w-6 h-6 text-slate-400" />
                   </div>
                   <p className="text-xs font-semibold text-slate-600">All caught up!</p>
                   <p className="text-[11px]">No notifications right now.</p>

@@ -23,6 +23,27 @@ export { BaseTen } from './tools/placeValue/BaseTen'
 export { PlaceValueChart } from './tools/placeValue/PlaceValueChart'
 export { HundredChart } from './tools/placeValue/HundredChart'
 export { ColumnBoard } from './tools/placeValue/ColumnBoard'
+export { QuickLooksTool } from './tools/numberSense/QuickLooksTool'
+export { CountingTool } from './tools/numberSense/CountingTool'
+export { CompareSetsTool } from './tools/numberSense/CompareSetsTool'
+export { BondsTool } from './tools/numberSense/BondsTool'
+export { SortingTool } from './tools/numberSense/SortingTool'
+export { PatternsTool } from './tools/numberSense/PatternsTool'
+export { OrdinalsTool } from './tools/numberSense/OrdinalsTool'
+export { NumberWordsTool } from './tools/numberSense/NumberWordsTool'
+export { EqualGroupsTool } from './tools/groups/EqualGroupsTool'
+export { ArraysTool } from './tools/groups/ArraysTool'
+export { SkipLineTool } from './tools/groups/SkipLineTool'
+export { TimesTenTool } from './tools/groups/TimesTenTool'
+export { SharingPlatesTool } from './tools/groups/SharingPlatesTool'
+export { ShareOrGroupTool } from './tools/groups/ShareOrGroupTool'
+export { BackHopsTool } from './tools/groups/BackHopsTool'
+export { FactFamilyTool } from './tools/groups/FactFamilyTool'
+export { FairSharesTool } from './tools/fractions/FairSharesTool'
+export { IsItAHalfTool } from './tools/fractions/IsItAHalfTool'
+export { FractionOfGroupTool } from './tools/fractions/FractionOfGroupTool'
+export { FractionStripsTool } from './tools/fractions/FractionStripsTool'
+export { CompareFractionsTool } from './tools/fractions/CompareFractionsTool'
 export { EngineLessonBlock } from './components/EngineLessonBlock'
 export { EngineTool, itemSum } from './components/EngineTool'
 export * from './lessonPlan'
@@ -51,6 +72,47 @@ export {
   type PlaceValueTask,
   type CompareContrastSet,
 } from './packs/maths/placeValue/items'
+export {
+  NS_TOOL_IDS,
+  NS_TOOL_LABELS,
+  NS_TOOL_TASKS,
+  NS_TOOL_GRADES,
+  NS_TASK_LABELS,
+  NS_LADDERS,
+  makeNsItem,
+  isValidNsItem,
+  nsLookAlikes,
+  type NsTool,
+  type NsTask,
+} from './packs/maths/numberSense/items'
+export {
+  GP_TOOL_IDS,
+  GP_TOOL_LABELS,
+  GP_TOOL_TASKS,
+  GP_TOOL_GRADES,
+  GP_TASK_GRADES,
+  GP_TASK_LABELS,
+  GP_LADDERS,
+  makeGpItem,
+  isValidGpItem,
+  gpLookAlikes,
+  type GpTool,
+  type GpTask,
+} from './packs/maths/groups/items'
+export {
+  FR_TOOL_IDS,
+  FR_TOOL_LABELS,
+  FR_TOOL_TASKS,
+  FR_TOOL_GRADES,
+  FR_TASK_GRADES,
+  FR_TASK_LABELS,
+  FR_LADDERS,
+  makeFrItem,
+  isValidFrItem,
+  frLookAlikes,
+  type FrTool,
+  type FrTask,
+} from './packs/maths/fractions/items'
 export { numberToWords, expandedForm } from './packs/maths/placeValue/numbers'
 export { MATHS_STORY_TYPES } from './packs/maths/storyTypes'
 export { registry } from './packs'

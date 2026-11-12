@@ -11,10 +11,38 @@ import { PlaceValueChart } from '../tools/placeValue/PlaceValueChart'
 import { HundredChart } from '../tools/placeValue/HundredChart'
 import { ColumnBoard } from '../tools/placeValue/ColumnBoard'
 import { PLACE_VALUE_TOOL_IDS, TASK_LABELS, isTwoNumberTask, type PlaceValueTask } from '../packs/maths/placeValue/items'
+import { QuickLooksTool } from '../tools/numberSense/QuickLooksTool'
+import { CountingTool } from '../tools/numberSense/CountingTool'
+import { CompareSetsTool } from '../tools/numberSense/CompareSetsTool'
+import { BondsTool } from '../tools/numberSense/BondsTool'
+import { SortingTool } from '../tools/numberSense/SortingTool'
+import { PatternsTool } from '../tools/numberSense/PatternsTool'
+import { OrdinalsTool } from '../tools/numberSense/OrdinalsTool'
+import { NumberWordsTool } from '../tools/numberSense/NumberWordsTool'
+import { NS_TOOL_IDS } from '../packs/maths/numberSense/items'
+import { EqualGroupsTool } from '../tools/groups/EqualGroupsTool'
+import { ArraysTool } from '../tools/groups/ArraysTool'
+import { SkipLineTool } from '../tools/groups/SkipLineTool'
+import { TimesTenTool } from '../tools/groups/TimesTenTool'
+import { SharingPlatesTool } from '../tools/groups/SharingPlatesTool'
+import { ShareOrGroupTool } from '../tools/groups/ShareOrGroupTool'
+import { BackHopsTool } from '../tools/groups/BackHopsTool'
+import { FactFamilyTool } from '../tools/groups/FactFamilyTool'
+import { GP_TOOL_IDS } from '../packs/maths/groups/items'
+import { FairSharesTool } from '../tools/fractions/FairSharesTool'
+import { IsItAHalfTool } from '../tools/fractions/IsItAHalfTool'
+import { FractionOfGroupTool } from '../tools/fractions/FractionOfGroupTool'
+import { FractionStripsTool } from '../tools/fractions/FractionStripsTool'
+import { CompareFractionsTool } from '../tools/fractions/CompareFractionsTool'
+import { FR_TOOL_IDS } from '../packs/maths/fractions/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
-type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | 'seed' | 'grade' | 'representation' | 'task'>>
+type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | 'seed' | 'grade' | 'representation' | 'task'>> & {
+  /** Number concept and groups items from the planner carry their numbers here (numbers.a and numbers.b also work). */
+  n?: number
+  b?: number
+}
 
 type EngineToolProps = {
   item: Pick<EngineLessonItem, 'method' | 'tool' | 'thing' | 'numbers'> & WordFields
@@ -53,6 +81,72 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'hundred_chart') return <HundredChart {...pv} />
     if (tool === 'column_board') return <ColumnBoard {...pv} />
     return <PlaceValueChart {...pv} />
+  }
+  if (NS_TOOL_IDS.includes(tool as (typeof NS_TOOL_IDS)[number])) {
+    // number concept tools: numbers.a is the main number and numbers.b the second set or position (0 = let the engine choose)
+    const ns = {
+      task: item.task,
+      n: item.n || item.numbers?.a || undefined,
+      b: item.b || item.numbers?.b || undefined,
+      grade: item.grade ?? grade ?? 1,
+      seed: item.seed ?? 1,
+      toolLevel,
+      modes,
+      allowNew,
+      autoStart,
+      onEvent,
+    }
+    if (tool === 'quick_looks') return <QuickLooksTool {...ns} />
+    if (tool === 'counting') return <CountingTool {...ns} />
+    if (tool === 'compare_sets') return <CompareSetsTool {...ns} />
+    if (tool === 'number_bonds') return <BondsTool {...ns} />
+    if (tool === 'sorting') return <SortingTool {...ns} />
+    if (tool === 'patterns') return <PatternsTool {...ns} />
+    if (tool === 'ordinals') return <OrdinalsTool {...ns} />
+    return <NumberWordsTool {...ns} />
+  }
+  if (GP_TOOL_IDS.includes(tool as (typeof GP_TOOL_IDS)[number])) {
+    // groups tools: numbers.a is the number of groups, rows, plates, bags, hops or bundles and numbers.b how many in each (0 = let the engine choose)
+    const gp = {
+      task: item.task,
+      n: item.n || item.numbers?.a || undefined,
+      b: item.b || item.numbers?.b || undefined,
+      grade: item.grade ?? grade ?? 1,
+      seed: item.seed ?? 1,
+      toolLevel,
+      modes,
+      allowNew,
+      autoStart,
+      onEvent,
+    }
+    if (tool === 'equal_groups') return <EqualGroupsTool {...gp} />
+    if (tool === 'arrays') return <ArraysTool {...gp} />
+    if (tool === 'skip_line') return <SkipLineTool {...gp} />
+    if (tool === 'sharing_plates') return <SharingPlatesTool {...gp} />
+    if (tool === 'share_or_group') return <ShareOrGroupTool {...gp} />
+    if (tool === 'repeated_subtraction') return <BackHopsTool {...gp} />
+    if (tool === 'fact_family') return <FactFamilyTool {...gp} />
+    return <TimesTenTool {...gp} />
+  }
+  if (FR_TOOL_IDS.includes(tool as (typeof FR_TOOL_IDS)[number])) {
+    // fractions tools: numbers.a is the number of equal parts (or groups) and numbers.b how many in each group, or the second parts count when comparing (0 = let the engine choose)
+    const fr = {
+      task: item.task,
+      n: item.n || item.numbers?.a || undefined,
+      b: item.b || item.numbers?.b || undefined,
+      grade: item.grade ?? grade ?? 2,
+      seed: item.seed ?? 1,
+      toolLevel,
+      modes,
+      allowNew,
+      autoStart,
+      onEvent,
+    }
+    if (tool === 'fair_shares') return <FairSharesTool {...fr} />
+    if (tool === 'is_it_a_half') return <IsItAHalfTool {...fr} />
+    if (tool === 'fraction_of_group') return <FractionOfGroupTool {...fr} />
+    if (tool === 'fraction_strips') return <FractionStripsTool {...fr} />
+    return <CompareFractionsTool {...fr} />
   }
   if (tool === 'word_problem' && item.storyType) {
     const word = {

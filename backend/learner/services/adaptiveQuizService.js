@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { twistEngineQuestion } from '../../engine/quizItems.js';
 import { twistAdditionQuestion } from '../../utils/additionTemplate.js';
 import { BKT_MASTERY } from '../../utils/bkt.js';
 import { validatedInteractionType } from '../../utils/interactionTypes.js';
@@ -512,7 +513,9 @@ const scheduleTwin = ({ session, lesson, question, questionId, correct, response
   const twisted = drag
     ? twistCountIntoBoxQuestion(question)
     : numeric
-      ? twistNumericEntryQuestion(question)
+      ? question.source === 'engine'
+        ? twistEngineQuestion(question, { gradeNumber: Number(lesson?.grade) })
+        : twistNumericEntryQuestion(question)
       : twistAdditionQuestion(question);
   if (!twisted.ok) {
     console.warn(`[twin-consistency] ${questionId}: ${twisted.reason}`);

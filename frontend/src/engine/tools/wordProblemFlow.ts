@@ -4,6 +4,7 @@
  */
 import type { RoutineStepId } from '../core/types'
 import type { Story } from '../packs/maths/storyMaker'
+import { GROUP_CONTAINERS } from '../packs/maths/storyContent'
 
 /** The routine steps that apply at a ladder level. Lower levels skip steps that do not apply. */
 export const stepsForLevel = (level: number): RoutineStepId[] => {
@@ -19,6 +20,8 @@ export const PICTURE_CHOICES: { model: string; label: string }[] = [
   { model: 'take_away', label: 'Some, then some go' },
   { model: 'part_whole_bar', label: 'Parts make a whole' },
   { model: 'compare_bars', label: 'Compare two groups' },
+  { model: 'equal_groups', label: 'Equal groups' },
+  { model: 'sharing', label: 'Sharing equally' },
 ]
 
 /** The role the question asks for. */
@@ -55,6 +58,16 @@ export const hotForWord = (storyType: string, wordId: string, unknownRole: strin
     if (wordId === 'how_many_are') return { roles: [unknownRole], sign: false }
     return { roles: ['whole'], sign: true }
   }
+  if (storyType === 'equal_groups') {
+    if (wordId === 'groups_of') return { roles: ['groups'], sign: true }
+    if (wordId === 'altogether' || wordId === 'in_all') return { roles: ['result'], sign: true }
+    return { roles: ['size'], sign: false }
+  }
+  if (storyType === 'sharing') {
+    if (wordId === 'among' || wordId === 'between') return { roles: ['groups'], sign: true }
+    if (wordId === 'each') return { roles: ['each'], sign: false }
+    return { roles: ['total'], sign: true }
+  }
   if (storyType === 'joining') {
     if (wordId === 'more') return { roles: ['change'], sign: true }
     return { roles: ['result'], sign: true }
@@ -68,6 +81,20 @@ export const joinNumbers = (list: number[]) => (list.length <= 2 ? list.join(' a
 /** The frames a level-6 child fills: one line per role, with a blank where the number goes. */
 export const buildFrames = (story: Story, thing: string, order: string[]): { role: string; before: string; after: string }[] => {
   const [a, b] = story.names
+  if (story.storyType === 'equal_groups') {
+    const box = GROUP_CONTAINERS[story.thingId] ?? { one: 'group', many: 'groups' }
+    return [
+      { role: order[0], before: `${a} has `, after: ` ${box.many}.` },
+      { role: order[1], before: `Each ${box.one} has `, after: ` ${thing}.` },
+      { role: order[2], before: `${a} has `, after: ` ${thing} altogether.` },
+    ]
+  }
+  if (story.storyType === 'sharing')
+    return [
+      { role: order[0], before: `${a} has `, after: ` ${thing}.` },
+      { role: order[1], before: `${a} shares them equally among `, after: ' friends.' },
+      { role: order[2], before: 'Each friend gets ', after: ` ${thing}.` },
+    ]
   if (story.storyType === 'joining')
     return [
       { role: order[0], before: `${a} had `, after: ` ${thing}.` },

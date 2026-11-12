@@ -21,6 +21,26 @@ import {
   MATHS_STORY_TYPES,
   REPRESENTATIONS,
   WORD_LADDER,
+  NS_LADDERS,
+  NS_TASK_LABELS,
+  NS_TOOL_GRADES,
+  NS_TOOL_IDS,
+  NS_TOOL_LABELS,
+  NS_TOOL_TASKS,
+  GP_LADDERS,
+  GP_TASK_GRADES,
+  GP_TASK_LABELS,
+  GP_TOOL_GRADES,
+  GP_TOOL_IDS,
+  GP_TOOL_LABELS,
+  GP_TOOL_TASKS,
+  FR_LADDERS,
+  FR_TASK_GRADES,
+  FR_TASK_LABELS,
+  FR_TOOL_GRADES,
+  FR_TOOL_IDS,
+  FR_TOOL_LABELS,
+  FR_TOOL_TASKS,
   PLACE_VALUE_LADDERS,
   PLACE_VALUE_TOOLS,
   TASK_LABELS,
@@ -31,6 +51,12 @@ import {
   makePlaceValueItem,
   placeValueLookAlikes,
   type CompareContrastSet,
+  type GpTask,
+  type GpTool,
+  type FrTask,
+  type FrTool,
+  type NsTask,
+  type NsTool,
   type PlaceValueTask,
   type PlaceValueTool,
   type Representation,
@@ -98,6 +124,60 @@ export const AdminEnginePlayground = () => {
   const [pvNumbers, setPvNumbers] = useState<{ a: number; b?: number }>(
     () => makePlaceValueItem({ tool: 'bundles', task: 'build', grade: 3, seed: 5, mode: 'show' })?.numbers ?? { a: 345 }
   )
+  // Number concept: eight tools (quick looks, counting, comparing sets, bonds, sorting, patterns, ordinals, number words).
+  const [nsGrade, setNsGrade] = useState(1)
+  const [nsTool, setNsTool] = useState<NsTool>('counting')
+  const [nsTask, setNsTask] = useState<NsTask>('count_line')
+  const [nsLevel, setNsLevel] = useState(0)
+  const [nsSeed, setNsSeed] = useState(3)
+  const [nsMode, setNsMode] = useState<'all' | 'show' | 'try' | 'alone'>('all')
+  const nsPickTool = (tool: NsTool) => {
+    setNsTool(tool)
+    setNsTask(NS_TOOL_TASKS[tool][0])
+    setNsLevel(0)
+  }
+  // Equal groups and sharing: eight tools (equal groups, arrays, skip counting line, times ten, sharing plates, sharing or grouping, repeated subtraction, fact family).
+  const [gpGrade, setGpGrade] = useState(1)
+  const [gpTool, setGpTool] = useState<GpTool>('equal_groups')
+  const [gpTask, setGpTask] = useState<GpTask>('groups_equal')
+  const [gpLevel, setGpLevel] = useState(0)
+  const [gpSeed, setGpSeed] = useState(3)
+  const [gpMode, setGpMode] = useState<'all' | 'show' | 'try' | 'alone'>('all')
+  const gpTasksAt = (tool: GpTool, g: number) => GP_TOOL_TASKS[tool].filter((k) => GP_TASK_GRADES[k].includes(g))
+  const gpPickTool = (tool: GpTool) => {
+    setGpTool(tool)
+    setGpTask(gpTasksAt(tool, gpGrade)[0] ?? GP_TOOL_TASKS[tool][0])
+    setGpLevel(0)
+  }
+  const gpPickGrade = (g: number) => {
+    setGpGrade(g)
+    if (!GP_TASK_GRADES[gpTask].includes(g)) setGpTask(gpTasksAt(gpTool, g)[0] ?? gpTask)
+  }
+  // Fractions: five tools (fair shares of a whole, is it a half?, a fraction of a group, fraction strips, comparing fractions). Grade 1 has no fractions in the seed.
+  const [frGrade, setFrGrade] = useState(2)
+  const [frTool, setFrTool] = useState<FrTool>('fair_shares')
+  const [frTask, setFrTask] = useState<FrTask>('cut_shade')
+  const [frLevel, setFrLevel] = useState(0)
+  const [frSeed, setFrSeed] = useState(3)
+  const [frMode, setFrMode] = useState<'all' | 'show' | 'try' | 'alone'>('all')
+  const frToolsAt = (g: number) => FR_TOOL_IDS.filter((t) => FR_TOOL_GRADES[t].includes(g))
+  const frTasksAt = (tool: FrTool, g: number) => FR_TOOL_TASKS[tool].filter((k) => FR_TASK_GRADES[k].includes(g))
+  const frPickTool = (tool: FrTool) => {
+    setFrTool(tool)
+    setFrTask(frTasksAt(tool, frGrade)[0] ?? FR_TOOL_TASKS[tool][0])
+    setFrLevel(0)
+  }
+  const frPickGrade = (g: number) => {
+    setFrGrade(g)
+    if (!FR_TOOL_GRADES[frTool].includes(g)) {
+      const first = frToolsAt(g)[0]
+      if (first) {
+        setFrTool(first)
+        setFrTask(frTasksAt(first, g)[0] ?? FR_TOOL_TASKS[first][0])
+        setFrLevel(0)
+      }
+    } else if (!FR_TASK_GRADES[frTask].includes(g)) setFrTask(frTasksAt(frTool, g)[0] ?? frTask)
+  }
   const [pvLook, setPvLook] = useState<CompareContrastSet | null>(null)
   const [pvLookIdx, setPvLookIdx] = useState(-1)
   const pvOk = isValidPlaceValueItem({ tool: pvTool, task: pvTask, numbers: pvNumbers, grade: pvGrade, mode: 'show' })
@@ -566,6 +646,221 @@ export const AdminEnginePlayground = () => {
               </div>
             )}
             <Request value={{ tool: pvTool, task: pvTask, numbers: pvNumbers, grade: pvGrade, mode: 'show | try | alone' }} />
+          </Panel>
+
+          <Panel
+            title="Number concept"
+            hint="Quick looks, counting, comparing sets, number bonds, sorting, patterns, ordinal positions and number words. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job, a ladder level and a mode."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Number concept grade">
+                {[1, 2, 3].map((g) => (
+                  <button key={g} type="button" aria-pressed={nsGrade === g} onClick={() => setNsGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${nsGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+              <span className="text-sm font-bold text-slate-700">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Number concept mode">
+                {(['all', 'show', 'try', 'alone'] as const).map((m) => (
+                  <button key={m} type="button" aria-pressed={nsMode === m} onClick={() => setNsMode(m)} className={`px-3 min-h-10 text-sm font-bold ${nsMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Number concept tool">
+              {NS_TOOL_IDS.map((t) => (
+                <button key={t} type="button" aria-pressed={nsTool === t} onClick={() => nsPickTool(t)} className={`${chipBase} ${nsTool === t ? chipOn : chipOff}`}>
+                  {NS_TOOL_LABELS[t]}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Number concept job">
+              {NS_TOOL_TASKS[nsTool].map((k) => (
+                <button key={k} type="button" title={NS_TASK_LABELS[k].short} aria-pressed={nsTask === k} onClick={() => setNsTask(k)} className={`${chipBase} ${nsTask === k ? chipOn : chipOff}`}>
+                  {NS_TASK_LABELS[k].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Number concept ladder level">
+              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              {NS_LADDERS[nsTool].map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={nsLevel === l.level} onClick={() => setNsLevel(l.level)} className={`${chipBase} ${nsLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level}: {l.label}
+                </button>
+              ))}
+            </div>
+            {NS_TOOL_GRADES[nsTool].includes(nsGrade) ? (
+              <EngineTool
+                key={`${nsTool}-${nsTask}-${nsGrade}-${nsLevel}-${nsSeed}-${nsMode}`}
+                item={{ method: nsTool, tool: nsTool, thing: '', numbers: { a: 0, b: 0 }, task: nsTask, grade: nsGrade, seed: nsSeed }}
+                modes={nsMode === 'all' ? undefined : [nsMode]}
+                autoStart={nsMode !== 'all'}
+                allowNew
+                grade={nsGrade}
+                toolLevel={nsLevel}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">This tool starts in Grade {NS_TOOL_GRADES[nsTool][0]}.</div>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setNsSeed((v) => v + 1)} className={`${chipBase} ${chipOff}`}>
+                New numbers (seed {nsSeed})
+              </button>
+            </div>
+            <Request value={{ tool: nsTool, task: nsTask, grade: nsGrade, seed: nsSeed, level: nsLevel, mode: 'show | try | alone' }} />
+          </Panel>
+
+          <Panel
+            title="Equal groups and sharing"
+            hint="Equal groups, early multiplication and early division: are the groups equal, making groups equal, groups of, arrays (turn them: 3 × 5 = 5 × 3), skip counting and repeated addition on a line, times ten with bundles, sharing plates (12 ÷ 3 = 4), sharing or grouping, hops back (12 − 3 − 3 − 3 − 3 = 0) and the fact family. Grade 1 has no multiplication or division. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing grade">
+                {[1, 2, 3].map((g) => (
+                  <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+              <span className="text-sm font-bold text-slate-700">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing mode">
+                {(['all', 'show', 'try', 'alone'] as const).map((m) => (
+                  <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing tool">
+              {GP_TOOL_IDS.map((t) => (
+                <button key={t} type="button" aria-pressed={gpTool === t} onClick={() => gpPickTool(t)} className={`${chipBase} ${gpTool === t ? chipOn : chipOff}`}>
+                  {GP_TOOL_LABELS[t]}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing job">
+              {GP_TOOL_TASKS[gpTool].map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  title={GP_TASK_LABELS[k].short}
+                  disabled={!GP_TASK_GRADES[k].includes(gpGrade)}
+                  aria-pressed={gpTask === k}
+                  onClick={() => setGpTask(k)}
+                  className={`${chipBase} ${gpTask === k ? chipOn : chipOff} disabled:opacity-40`}
+                >
+                  {GP_TASK_LABELS[k].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing ladder level">
+              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              {GP_LADDERS[gpTool].map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={gpLevel === l.level} onClick={() => setGpLevel(l.level)} className={`${chipBase} ${gpLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level}: {l.label}
+                </button>
+              ))}
+            </div>
+            {GP_TOOL_GRADES[gpTool].includes(gpGrade) && GP_TASK_GRADES[gpTask].includes(gpGrade) ? (
+              <EngineTool
+                key={`${gpTool}-${gpTask}-${gpGrade}-${gpLevel}-${gpSeed}-${gpMode}`}
+                item={{ method: gpTool, tool: gpTool, thing: '', numbers: { a: 0, b: 0 }, task: gpTask, grade: gpGrade, seed: gpSeed }}
+                modes={gpMode === 'all' ? undefined : [gpMode]}
+                autoStart={gpMode !== 'all'}
+                allowNew
+                grade={gpGrade}
+                toolLevel={gpLevel}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                {GP_TOOL_GRADES[gpTool].includes(gpGrade) ? 'This job starts in Grade 2 (Grade 1 has no multiplication or division).' : `This tool starts in Grade ${GP_TOOL_GRADES[gpTool][0]} (Grade 1 has no multiplication or division).`}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setGpSeed((v) => v + 1)} className={`${chipBase} ${chipOff}`}>
+                New numbers (seed {gpSeed})
+              </button>
+            </div>
+            <Request value={{ tool: gpTool, task: gpTask, grade: gpGrade, seed: gpSeed, level: gpLevel, mode: 'show | try | alone' }} />
+          </Panel>
+
+          <Panel
+            title="Fractions"
+            hint="Halves, quarters and eighths. Cut a chapati, an orange or a bar into equal parts and shade one, decide if a cut is really a half (the parts must be the same size), find a fraction of a group (half of 8 is 4), line up fraction strips (2 quarters = 1 half) and compare unit fractions (Grade 3). Grade 1 has no fractions in the seed. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Fractions grade">
+                {[1, 2, 3].map((g) => (
+                  <button key={g} type="button" aria-pressed={frGrade === g} onClick={() => frPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${frGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+              <span className="text-sm font-bold text-slate-700">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Fractions mode">
+                {(['all', 'show', 'try', 'alone'] as const).map((m) => (
+                  <button key={m} type="button" aria-pressed={frMode === m} onClick={() => setFrMode(m)} className={`px-3 min-h-10 text-sm font-bold ${frMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Fractions tool">
+              {FR_TOOL_IDS.map((t) => (
+                <button key={t} type="button" disabled={!FR_TOOL_GRADES[t].includes(frGrade)} aria-pressed={frTool === t} onClick={() => frPickTool(t)} className={`${chipBase} ${frTool === t ? chipOn : chipOff} disabled:opacity-40`}>
+                  {FR_TOOL_LABELS[t]}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Fractions job">
+              {FR_TOOL_TASKS[frTool].map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  title={FR_TASK_LABELS[k].short}
+                  disabled={!FR_TASK_GRADES[k].includes(frGrade)}
+                  aria-pressed={frTask === k}
+                  onClick={() => setFrTask(k)}
+                  className={`${chipBase} ${frTask === k ? chipOn : chipOff} disabled:opacity-40`}
+                >
+                  {FR_TASK_LABELS[k].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Fractions ladder level">
+              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              {FR_LADDERS[frTool].map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={frLevel === l.level} onClick={() => setFrLevel(l.level)} className={`${chipBase} ${frLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level}: {l.label}
+                </button>
+              ))}
+            </div>
+            {FR_TOOL_GRADES[frTool].includes(frGrade) && FR_TASK_GRADES[frTask].includes(frGrade) ? (
+              <EngineTool
+                key={`${frTool}-${frTask}-${frGrade}-${frLevel}-${frSeed}-${frMode}`}
+                item={{ method: frTool, tool: frTool, thing: '', numbers: { a: 0, b: 0 }, task: frTask, grade: frGrade, seed: frSeed }}
+                modes={frMode === 'all' ? undefined : [frMode]}
+                autoStart={frMode !== 'all'}
+                allowNew
+                grade={frGrade}
+                toolLevel={frLevel}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                {frGrade === 1 ? 'Grade 1 has no fractions in the seed, so the engine offers none.' : FR_TOOL_GRADES[frTool].includes(frGrade) ? `This job starts in Grade ${FR_TASK_GRADES[frTask][0]}.` : `This tool starts in Grade ${FR_TOOL_GRADES[frTool][0]}.`}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setFrSeed((v) => v + 1)} className={`${chipBase} ${chipOff}`}>
+                New numbers (seed {frSeed})
+              </button>
+            </div>
+            <Request value={{ tool: frTool, task: frTask, grade: frGrade, seed: frSeed, level: frLevel, mode: 'show | try | alone' }} />
           </Panel>
 
           <Panel

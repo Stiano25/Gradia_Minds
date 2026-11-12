@@ -54,7 +54,7 @@ const MISS_NOTES: Record<StepErrorKind, string> = {
   word_meaning: 'Look again. Find the words that ask the question.',
   story_type: 'Not quite. Does it get bigger, get smaller, or are there parts?',
   decision: 'Not quite. Think about what happens in the story.',
-  operation: 'Not quite. Do the groups join, or do some go away?',
+  operation: 'Not quite. Do the groups join, do some go away, or is it the same number in every group?',
   calculation: 'Not quite. Count again with the picture.',
 }
 const SHOW_PAUSE = 1000
@@ -78,7 +78,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const chips = useMemo(() => numberChips(story, level >= 6 ? order.map((r) => story.numbers[r]) : knownValues), [story, level, order, knownValues])
   const thingWord = thingName(story.thingId, 2)
   /** The Story step is a decision: which kind of story is it? */
-  const sd = useMemo(() => storyDecision(story.storyType), [story.storyType])
+  const sd = useMemo(() => storyDecision(story.storyType, item.grade), [story.storyType, item.grade])
 
   const [mode, setModeState] = useState<'idle' | OfferedMode>('idle')
   const modeRef = useRef<'idle' | OfferedMode>('idle')
@@ -303,7 +303,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     patch({ built: p.built })
     afterBuild(p)
   }
-  const onSign = (s: '+' | '-') => {
+  const onSign = (s: '+' | '-' | '×' | '÷') => {
     if (progRef.current.built.length < known.length) return setSay({ text: 'Tap the numbers first.' })
     if (s !== sign) return miss('operation')
     const p = { ...progRef.current, sign: true }
@@ -490,7 +490,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   }
 
   const storyActive: ActiveDecision = { point: sd, state: sState, highlight: mode === 'show' ? sd.correct : sState.resolved ? sd.correct : null, interactive: mode !== 'show' }
-  const signChar = sign === '+' ? '+' : '−'
+  const signChar = sign === '+' ? '+' : sign === '×' ? '×' : sign === '÷' ? '÷' : '−'
   const slotView = (role: string) => {
     const isUnknown = role === unknownRole
     const shown = isUnknown ? revealed : level <= 1 || level >= 6 || (showSum ? prog.built.includes(role) || revealed : false)
@@ -631,9 +631,9 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           </div>
           {level < 6 && (
             <div className="flex flex-wrap gap-2" role="group" aria-label="Sign">
-              {(['+', '-'] as const).map((s) => (
-                <button key={s} type="button" ref={reg(`sign:${s}`)} onClick={() => onSign(s)} className={`${toolButtonSide} min-w-14 text-2xl`} aria-label={s === '+' ? 'Plus' : 'Minus'}>
-                  {s === '+' ? '+' : '−'}
+              {(sign === '×' ? (['+', '-', '×'] as const) : sign === '÷' ? (['+', '-', '÷'] as const) : (['+', '-'] as const)).map((s) => (
+                <button key={s} type="button" ref={reg(`sign:${s}`)} onClick={() => onSign(s)} className={`${toolButtonSide} min-w-14 text-2xl`} aria-label={s === '+' ? 'Plus' : s === '×' ? 'Times' : s === '÷' ? 'Divided by' : 'Minus'}>
+                  {s === '+' ? '+' : s === '×' ? '×' : s === '÷' ? '÷' : '−'}
                 </button>
               ))}
             </div>

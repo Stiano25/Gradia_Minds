@@ -87,6 +87,56 @@ export const STORY_SETTINGS = [
     S('river', 'River', 'by the river', ['fish', 'bird', 'butterfly', 'stone', 'shell', 'stick']),
     S('kitchen', 'Kitchen', 'in the kitchen', ['egg', 'tomato', 'banana', 'mandazi', 'chapati', 'cup', 'spoon', 'jug', 'bean', 'sweet_potato']),
 ];
+/**
+ * Equal groups: what the things sit in, by thing id (one, many). Only things listed here can be used in an equal-groups story.
+ * Every story has 2 or more groups, so the plural is always shown.
+ */
+export const GROUP_CONTAINERS = {
+    mango: { one: 'basket', many: 'baskets' },
+    orange: { one: 'basket', many: 'baskets' },
+    apple: { one: 'bag', many: 'bags' },
+    banana: { one: 'bunch', many: 'bunches' },
+    avocado: { one: 'bag', many: 'bags' },
+    pawpaw: { one: 'box', many: 'boxes' },
+    tomato: { one: 'box', many: 'boxes' },
+    maize: { one: 'sack', many: 'sacks' },
+    egg: { one: 'tray', many: 'trays' },
+    mandazi: { one: 'plate', many: 'plates' },
+    chapati: { one: 'plate', many: 'plates' },
+    sweet_potato: { one: 'bag', many: 'bags' },
+    hen: { one: 'pen', many: 'pens' },
+    goat: { one: 'pen', many: 'pens' },
+    sheep: { one: 'pen', many: 'pens' },
+    cow: { one: 'shed', many: 'sheds' },
+    pencil: { one: 'packet', many: 'packets' },
+    crayon: { one: 'box', many: 'boxes' },
+    book: { one: 'pile', many: 'piles' },
+    ruler: { one: 'packet', many: 'packets' },
+    eraser: { one: 'box', many: 'boxes' },
+    chalk: { one: 'box', many: 'boxes' },
+    stick: { one: 'bundle', many: 'bundles' },
+    bead: { one: 'string', many: 'strings' },
+    bottle_top: { one: 'bag', many: 'bags' },
+    stone: { one: 'pile', many: 'piles' },
+    bean: { one: 'bowl', many: 'bowls' },
+    ball: { one: 'bag', many: 'bags' },
+    cup: { one: 'tray', many: 'trays' },
+};
+/**
+ * Sharing: who gets the things (one, many). Every story has 2 or more, so the plural is always shown.
+ */
+export const SHARE_RECIPIENTS = [
+    { one: 'friend', many: 'friends' },
+    { one: 'cousin', many: 'cousins' },
+    { one: 'classmate', many: 'classmates' },
+    { one: 'child', many: 'children' },
+    { one: 'neighbour', many: 'neighbours' },
+];
+/** Things that can be shared out in a story (not animals, and not things that are not handed out). */
+export const SHAREABLE_THINGS = new Set([
+    'mango', 'orange', 'apple', 'banana', 'avocado', 'maize', 'sweet_potato', 'tomato', 'mandazi', 'chapati', 'egg',
+    'pencil', 'crayon', 'book', 'ruler', 'eraser', 'chalk', 'bead', 'bottle_top', 'ball',
+]);
 /** An extra number a harder story may mention. It is about something clearly different (children, days), so it is a fair extra. */
 export const DISTRACTOR_TEMPLATES = [
     'There are {d} children {place}.',

@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { learnerButton } from '@/lib/learnerUi'
-import { ArrowLeft, Play, Clock, Lock } from 'lucide-react'
+import { ArrowLeft, Play, Clock, Lock, Check } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { LazyLottie } from '@/components/ui/LazyLottie'
 import { animationKeyForSubjectId, type AnimationKey } from '@/lib/lottieAnimations'
@@ -264,8 +264,8 @@ export const LearnerLessons = () => {
         )}
         {isFullyCompleted && (
           <div className="absolute -top-2 right-3 rotate-[-3deg] z-20">
-            <span className="inline-flex px-3 py-1 rounded-2xl border-2 border-ev-green-edge bg-ev-green text-[10px] font-black text-white">
-              Completed ✓
+            <span className="inline-flex px-3 py-1 rounded-2xl border-2 border-ev-green-edge bg-ev-green text-[10px] font-black text-white items-center gap-1">
+              Completed <Check className="w-3 h-3" weight="bold" aria-hidden />
             </span>
           </div>
         )}
@@ -280,7 +280,7 @@ export const LearnerLessons = () => {
         {isLocked && (
           <div className="absolute inset-0 flex items-center justify-center bg-white/80 rounded-ev-lg z-10">
             <div className="text-center">
-              <Lock className="w-8 h-8 text-ev-muted mx-auto mb-2" strokeWidth={2.5} />
+              <Lock className="w-8 h-8 text-ev-muted mx-auto mb-2" weight="bold" />
               <p className="text-xs font-semibold text-ev-muted"  >
                 Complete previous lesson to unlock
               </p>
@@ -322,7 +322,7 @@ export const LearnerLessons = () => {
               {lesson.difficulty}
             </span>
             <div className="flex items-center gap-1 ml-auto text-xs text-ev-muted font-medium"  >
-              <Clock className="w-3.5 h-3.5" strokeWidth={2.5} />
+              <Clock className="w-3.5 h-3.5" weight="bold" />
               <span>{lesson.duration}m</span>
             </div>
           </div>
@@ -348,12 +348,12 @@ export const LearnerLessons = () => {
             <div className="flex items-center justify-between mb-2">
               {isLocked ? (
                 <div className="flex items-center gap-1.5 text-ev-muted font-semibold text-sm"  >
-                  <Lock className="w-4 h-4" strokeWidth={2.5} />
+                  <Lock className="w-4 h-4" weight="bold" />
                   <span>Locked</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1.5 text-ev-pink-edge font-semibold text-sm group-hover:gap-2 transition-all"  >
-                  <Play className="w-4 h-4 fill-current" strokeWidth={2.5} />
+                  <Play className="w-4 h-4" weight="fill" />
                   <span>Start Lesson</span>
                 </div>
               )}

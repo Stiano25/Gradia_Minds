@@ -101,12 +101,16 @@ const STORY_CHOICES = {
     taking_away: { picture: 'take_away', label: 'Some, then some go' },
     part_whole: { picture: 'part_whole_bar', label: 'Parts make a whole' },
     comparing: { picture: 'compare_bars', label: 'Compare two groups' },
+    equal_groups: { picture: 'equal_groups', label: 'Equal groups' },
+    sharing: { picture: 'sharing', label: 'Sharing equally' },
 };
 const STORY_SAYS = {
     joining: 'Some more came, so the group gets bigger: joining.',
     taking_away: 'Some went away, so the group gets smaller: taking away.',
     part_whole: 'There are two parts that make one whole: parts and whole.',
     comparing: 'Two groups sit side by side and we ask how many more. The gap is the extra ones, so we take the small number from the big number: comparing.',
+    equal_groups: 'Every group has the same number in it, so it is equal groups. We count the groups and how many are in each one.',
+    sharing: 'We know the total and how many friends share it, and each gets the same, so it is sharing. We find how many each one gets.',
 };
 /** Why a wrong picture does not fit this story. */
 const STORY_NOT = {
@@ -114,12 +118,15 @@ const STORY_NOT = {
     taking_away: 'In this story some go away, so the group gets smaller.',
     part_whole: 'In this story nothing joins or goes away. Two parts make a whole.',
     comparing: 'In this story nothing joins or goes away. Two groups sit side by side and we ask how many more.',
+    equal_groups: 'In this story every group has the same number in it. These are equal groups.',
+    sharing: 'In this story the things are shared out so that each one gets the same. This is sharing.',
 };
-const STORY_RULE = 'Ask: does the group get bigger, get smaller, are there two parts, or are two groups side by side?';
+const STORY_RULE = 'Ask: does the group get bigger, get smaller, are there two parts, are two groups side by side, does every group have the same number in it, or are the things shared out equally?';
 /** The Story step as a decision: which kind of story is it? */
-export const storyDecision = (storyType) => {
-    const ids = Object.keys(STORY_CHOICES);
-    const correct = STORY_CHOICES[storyType] ? storyType : 'joining';
+export const storyDecision = (storyType, grade) => {
+    // Grade 1 has no equal groups or sharing story, so those cards are not offered there
+    const ids = Object.keys(STORY_CHOICES).filter((id) => !(grade === 1 && (id === 'equal_groups' || id === 'sharing') && storyType !== id));
+    const correct = STORY_CHOICES[storyType] && ids.includes(storyType) ? storyType : 'joining';
     const reasons = {};
     for (const id of ids)
         reasons[id] = id === correct ? STORY_SAYS[id] : STORY_NOT[correct];
@@ -138,6 +145,10 @@ export const askedReason = (storyType, unknown) => {
         return 'The question asks for the total.';
     if (storyType === 'taking_away' && unknown === 'result')
         return 'The question asks for what is left.';
+    if (storyType === 'equal_groups')
+        return 'The question asks for the total in all the equal groups.';
+    if (storyType === 'sharing')
+        return 'The question asks how many each one gets.';
     if (unknown === 'diff')
         return 'The question asks how many more. That is the gap between the two groups.';
     return 'The question asks for the missing part.';

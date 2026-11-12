@@ -1,4 +1,4 @@
-import { RotateCcw, Star } from 'lucide-react'
+import { ArrowCounterClockwise as RotateCcw, Star } from '@phosphor-icons/react'
 import { StepButton } from './StepButton'
 import type { LessonRewards } from '../quiz/types'
 
@@ -43,7 +43,7 @@ export const FinishCard = ({ passed, mastered, rewards, onAgain }: FinishCardPro
       className="rounded-ev-lg border-2 border-brand-sun bg-brand-sun/10 p-6 text-center sm:p-8"
       data-lesson-finish="true"
     >
-      <h2 className="font-brand text-3xl font-black text-brand-ink">{title}</h2>
+      <h2 className="font-outfit text-3xl font-black text-brand-ink">{title}</h2>
       <p className="mt-2 text-lg text-brand-ink">{message}</p>
 
       {rewards ? (
@@ -53,8 +53,9 @@ export const FinishCard = ({ passed, mastered, rewards, onAgain }: FinishCardPro
               <Star
                 key={flag}
                 className={`h-10 w-10 ${
-                  rewards.flags[flag] ? 'fill-brand-sun text-brand-sun' : 'text-brand-ink/25'
+                  rewards.flags[flag] ? 'text-brand-sun' : 'text-brand-ink/25'
                 }`}
+                weight={rewards.flags[flag] ? 'fill' : 'regular'}
                 aria-hidden
                 data-star-index={i}
               />

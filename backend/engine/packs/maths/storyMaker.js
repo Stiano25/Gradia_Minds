@@ -6,11 +6,13 @@
  * Ladder levels: 0 symbols only, 1 symbols and one word chip, 2 short phrase, 3 one sentence and
  * a question, 4 two-sentence story and a question, 5 harder wording (question first, numbers as
  * words, and in Grades 2 and 3 an extra number that is not needed), 6 the child builds a story.
+ * Equal groups (Grades 2 and 3) is groups x size = total, with the total as the unknown.
+ * Sharing (Grades 2 and 3) is total ÷ groups = each, with what each one gets as the unknown (always exact).
  */
 import { hashString, mulberry32, pickInt, pickOne } from '../../core/random.js';
 import { NON_RESULT_MIN_LEVEL, STORY_TYPE_BY_ID } from './storyTypes.js';
 import { WORD_BANK_BY_ID } from './wordBank.js';
-import { DISTRACTOR_TEMPLATES, STORY_NAMES, STORY_SETTINGS, STORY_THINGS, maxFor, nameGender, thingKind } from './storyContent.js';
+import { DISTRACTOR_TEMPLATES, GROUP_CONTAINERS, SHARE_RECIPIENTS, SHAREABLE_THINGS, STORY_NAMES, STORY_SETTINGS, STORY_THINGS, maxFor, nameGender, thingKind } from './storyContent.js';
 /** Biggest number allowed: [levels 0-2, levels 3-4, level 5 and up] per grade. */
 const BAND_MAX = { 1: [10, 20, 20], 2: [50, 100, 100], 3: [200, 500, 1000] };
 const clampInt = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.trunc(Number(v)) || lo));
@@ -23,7 +25,7 @@ export const storyBand = (grade, level) => {
 };
 /** Which unknowns a story may ask for at this grade and level. */
 export const allowedUnknowns = (type, grade, level) => {
-    const list = type.unknownsByGrade[clampInt(grade, 1, 3)];
+    const list = type.unknownsByGrade[clampInt(grade, 1, 3)] ?? type.unknownsByGrade[type.grades[0]];
     return level < NON_RESULT_MIN_LEVEL ? [list[0]] : list;
 };
 const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -44,6 +46,8 @@ const CHIP_CHOICES = {
     taking_away: { result: ['left', 'take_away', 'gave_away', 'ate'], change: ['gave_away', 'take_away', 'ate'], start: ['left', 'gave_away'] },
     part_whole: { whole: ['both', 'altogether', 'in_all', 'total'], part: ['the_rest', 'some_are', 'how_many_are'] },
     comparing: { diff: ['how_many_more', 'difference', 'fewer_than', 'more_than'] },
+    equal_groups: { result: ['each', 'groups_of', 'altogether', 'in_every', 'per'] },
+    sharing: { each: ['shares', 'equally', 'each', 'among', 'fair'] },
 };
 /** Templates whose verbs fit this kind of thing (animals come, run away and are sold; objects are given and added). */
 const fitting = (list, kind) => list.filter((f) => !f.needs || f.needs.split(' ').includes(kind));
@@ -97,6 +101,10 @@ const compile = (tpl, ctx, isQuestion = false) => {
                 tokens.push({ text: ctx.name2, role: 'name' });
             else if (key === 'thing')
                 tokens.push({ text: ctx.thing, role: 'thing' });
+            else if (key === 'c')
+                tokens.push({ text: ctx.c, role: 'other' });
+            else if (key === 'cs')
+                tokens.push({ text: ctx.cs, role: 'other' });
             else if (key === 'k1')
                 tokens.push({ text: ctx.k1, role: 'other' });
             else if (key === 'k2')
@@ -122,7 +130,7 @@ const compile = (tpl, ctx, isQuestion = false) => {
     }
     return finish(tokens);
 };
-const SIGN_TEXT = { '+': '+', '-': '−' };
+const SIGN_TEXT = { '+': '+', '-': '−', '×': '×', '÷': '÷' };
 /** The equation as a sentence: numbers, the sign, and a ? for the unknown (none when unknownRole is null). */
 const equationSentence = (type, numbers, unknownRole) => {
     const [a, b, c] = type.equation.order;
@@ -139,7 +147,8 @@ export const makeStory = (input) => {
     const type = STORY_TYPE_BY_ID.get(input.storyType);
     if (!type)
         throw new Error(`Unknown story type ${input.storyType}`);
-    const grade = clampInt(input.grade, 1, 3);
+    // A type that is not for this grade (equal groups or sharing in Grade 1) is told at the lowest grade it fits.
+    const grade = Math.max(clampInt(input.grade, 1, 3), type.grades[0]);
     const level = clampInt(input.ladderLevel, 0, 6);
     const seed = Math.trunc(Number(input.seed)) >>> 0;
     const rand = mulberry32(seed ^ hashString(`${type.id}|${grade}|${level}`));
@@ -152,20 +161,41 @@ export const makeStory = (input) => {
     const { min, max } = storyBand(grade, level);
     const lo = Math.max(4, Math.round(max / 4));
     const total = pickInt(rand, lo, max);
-    const x = pickInt(rand, min, total - min);
-    const y = total - x;
     const [r1, r2, r3] = type.equation.order;
-    const numbers = type.id === 'joining'
-        ? { [r1]: x, [r2]: y, [r3]: total }
-        : type.id === 'taking_away' || type.id === 'comparing'
-            ? { [r1]: total, [r2]: x, [r3]: y } // comparing: the bigger group, the smaller group, and the gap between them
-            : { [r1]: x, [r2]: y, [r3]: total };
+    let numbers;
+    let wanted3 = total;
+    if (type.id === 'equal_groups') {
+        // groups x size. Grade 2: 2 to 5 in a group and up to 5 groups (or 10 in a group); Grade 3: 2 to 10 by 2 to 10.
+        // Level 0 to 2 keep the total within the band; the bands are 50, 100 and 100 or more, so every pair fits.
+        const g = pickInt(rand, 2, grade === 2 ? 5 : 10);
+        const s = grade === 2 && pickInt(rand, 0, 5) === 0 ? 10 : pickInt(rand, 2, grade === 2 ? 5 : 10);
+        numbers = { [r1]: g, [r2]: s, [r3]: g * s };
+        wanted3 = g * s;
+    }
+    else if (type.id === 'sharing') {
+        // total = groups x each, so the share is exact. Grade 2: 2 to 5 shared among 2 to 5 (totals up to 25);
+        // Grade 3: within the 1 to 10 tables. Level 0 to 2 keep the total within the band, so every pair fits.
+        const g = pickInt(rand, 2, grade === 2 ? 5 : 10);
+        const e = pickInt(rand, 2, grade === 2 ? 5 : 10);
+        numbers = { [r1]: g * e, [r2]: g, [r3]: e };
+        wanted3 = g * e;
+    }
+    else {
+        const x = pickInt(rand, min, total - min);
+        const y = total - x;
+        numbers =
+            type.id === 'joining'
+                ? { [r1]: x, [r2]: y, [r3]: total }
+                : type.id === 'taking_away' || type.id === 'comparing'
+                    ? { [r1]: total, [r2]: x, [r3]: y } // comparing: the bigger group, the smaller group, and the gap between them
+                    : { [r1]: x, [r2]: y, [r3]: total };
+    }
     const answer = numbers[unknownRole];
     // 3. Setting and thing: the thing must come in that many (a cow does not come in hundreds)
     const wanted = STORY_THINGS.find((t) => t.id === input.thingId);
     const eligible = (only) => STORY_SETTINGS.map((st) => ({
         st,
-        ids: st.thingIds.filter((id) => (!only || id === only) && maxFor(STORY_THINGS.find((t) => t.id === id), st.id) >= total),
+        ids: st.thingIds.filter((id) => (!only || id === only) && (type.id !== 'equal_groups' || GROUP_CONTAINERS[id]) && (type.id !== 'sharing' || SHAREABLE_THINGS.has(id)) && maxFor(STORY_THINGS.find((t) => t.id === id), st.id) >= wanted3),
     })).filter((e) => e.ids.length > 0);
     const pool = wanted && eligible(wanted.id).length ? eligible(wanted.id) : eligible();
     const picked = pickOne(rand, pool);
@@ -180,7 +210,14 @@ export const makeStory = (input) => {
     const kind = thingKind(thing.tags);
     const kinds = kind === 'animate' ? [['big', 'small']] : [['big', 'small'], ['red', 'blue']];
     const [k1, k2] = pickOne(rand, kinds);
-    const ctx = { name, name2, thing: thing.many, place: setting.phrase, numbers, words: level === 5, d: 0, k1, k2, gender: nameGender(name), mentioned: false };
+    // a bundle always means ten, so sticks only sit in bundles when each group has ten
+    // in a sharing story the same two words name who gets the things: one friend, many friends
+    const box = type.id === 'sharing'
+        ? pickOne(rand, SHARE_RECIPIENTS)
+        : thing.id === 'stick' && numbers.size !== 10
+            ? { one: 'pile', many: 'piles' }
+            : (GROUP_CONTAINERS[thing.id] ?? { one: 'group', many: 'groups' });
+    const ctx = { name, name2, thing: thing.many, place: setting.phrase, numbers, words: level === 5, d: 0, k1, k2, c: box.one, cs: box.many, gender: nameGender(name), mentioned: false };
     const full = equationSentence(type, numbers, null);
     const shown = equationSentence(type, numbers, level <= 1 ? unknownRole : null);
     let sentences = [];

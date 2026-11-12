@@ -49,8 +49,26 @@ export const decisionAsked = (mode: OfferedMode, missed: boolean) => mode === 't
 /** Is the rule written out beside the decision? In show and try always; in alone only after a miss. */
 export const ruleShown = (mode: OfferedMode, missed: boolean) => mode !== 'alone' || missed
 
+const sentenceKey = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+
+/** Join parts into one caption, dropping any sentence that already appeared (case and punctuation ignored). */
+export const joinSentences = (...parts: (string | undefined | null)[]): string => {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const part of parts) {
+    for (const sentence of (part ?? '').split(/(?<=[.!?])\s+/)) {
+      const t = sentence.trim()
+      const key = sentenceKey(t)
+      if (!key || seen.has(key)) continue
+      seen.add(key)
+      out.push(t)
+    }
+  }
+  return out.join(' ')
+}
+
 /** Show me: the sentence for the step, the reason for the right option and then the rule. */
-export const showSentence = (d: DecisionPoint) => `${d.reasons[d.correct]} ${d.rule}`
+export const showSentence = (d: DecisionPoint) => joinSentences(d.reasons[d.correct], d.rule)
 
 /** Look up a reason (never undefined). */
 export const reasonFor = (d: DecisionPoint, optionId: string) => d.reasons[optionId] ?? d.reasons[d.correct]
@@ -84,15 +102,15 @@ export const pickDecision = (d: DecisionPoint, state: DecisionState, pickedId: s
     return {
       state: { wrong, asked: true, resolved: true, helped: true },
       outcome: 'helped',
-      say: `${reasonFor(d, pickedId)} ${reasonFor(d, d.correct)} ${d.rule}`,
+      say: joinSentences(reasonFor(d, pickedId), reasonFor(d, d.correct), d.rule),
       highlight: d.correct,
     }
   }
-  return { state: { ...state, wrong, asked: true }, outcome: 'wrong', say: `${reasonFor(d, pickedId)} ${d.rule}`, highlight: null }
+  return { state: { ...state, wrong, asked: true }, outcome: 'wrong', say: joinSentences(reasonFor(d, pickedId), d.rule), highlight: null }
 }
 
 /** The wording of a miss (the child did the wrong action, or picked wrong): its reason and the rule. */
-export const missSentence = (d: DecisionPoint, optionId: string) => `${reasonFor(d, optionId)} ${d.rule}`
+export const missSentence = (d: DecisionPoint, optionId: string) => joinSentences(reasonFor(d, optionId), d.rule)
 
 /**
  * The step_result a tool emits for a decision. `errorKind` is 'decision' on a miss, and `decisionId` says

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, Loader2, Pencil, X } from 'lucide-react'
+import { Check, CircleNotch, PencilSimple, X } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 
 type EdgeStatus = 'pending_review' | 'active' | 'rejected'
@@ -122,12 +122,12 @@ export const PrerequisiteEdgeQueue = () => {
   }
 
   return (
-    <div className="rounded-[16px] border-2 border-indigo-100 bg-white/80 p-4 space-y-4">
+    <div className="rounded-xl border border-brand-purple-10 bg-white p-4 space-y-4">
       <div>
-        <h2 className="text-base font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <h2 className="text-base font-semibold text-brand-ink">
           Cross-strand prerequisites
         </h2>
-        <p className="mt-1 text-sm text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="mt-1 text-sm text-adm-muted">
           Proposed when a learner gets stuck and Layer 1 has no cross-strand link. Approve before
           they can be used for remediation routing. Grade 1 proposals are paused until question
           format is trustworthy; any leftover Grade 1 edges are marked <strong>re-read</strong>.
@@ -140,12 +140,11 @@ export const PrerequisiteEdgeQueue = () => {
             key={key}
             type="button"
             onClick={() => setStatus(key)}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border-2 ${
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${
               status === key
-                ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-white text-slate-700 border-slate-200'
+                ? 'bg-brand-purple text-white border-brand-purple'
+                : 'bg-white text-brand-ink border-adm-line'
             }`}
-            style={{ fontFamily: 'Manrope, sans-serif' }}
           >
             {key === 'pending_review' ? 'pending' : key}
           </button>
@@ -153,17 +152,17 @@ export const PrerequisiteEdgeQueue = () => {
       </div>
 
       {error && (
-        <p className="text-sm text-red-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-red-700">
           {error}
         </p>
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-adm-muted">
           Loading queue…
         </p>
       ) : edges.length === 0 ? (
-        <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-adm-muted">
           No Layer 2 edges in this filter. They appear after a fail-streak on an outcome with no
           cross-strand link yet.
         </p>
@@ -172,8 +171,8 @@ export const PrerequisiteEdgeQueue = () => {
           {edges.map((edge) => {
             const isEditing = editingId === edge.id
             return (
-              <div key={edge.id} className="rounded-[12px] border-2 border-slate-200 bg-white p-3 space-y-2">
-                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <div key={edge.id} className="rounded-[12px] border border-adm-line bg-white p-3 space-y-2">
+                <div className="flex flex-wrap items-center gap-2 text-[12px]">
                   <span className={`px-2 py-0.5 rounded-full font-semibold ${statusChip(edge.status)}`}>
                     {edge.status}
                   </span>
@@ -182,17 +181,17 @@ export const PrerequisiteEdgeQueue = () => {
                       re-read
                     </span>
                   )}
-                  <span className="text-slate-500">confidence {Number(edge.confidence).toFixed(2)}</span>
+                  <span className="text-adm-muted">confidence {Number(edge.confidence).toFixed(2)}</span>
                 </div>
                 {edge.flaggedForReread && edge.flagReason && (
                   <p className="text-[12px] text-amber-900 bg-amber-50 border border-amber-200 rounded-[10px] p-2">
                     <strong>Flagged for re-review:</strong> {edge.flagReason}
                   </p>
                 )}
-                <p className="text-sm text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <p className="text-sm text-brand-ink">
                   <strong>Stuck on:</strong> {outcomeLabel(edge.outcome)}
                 </p>
-                <p className="text-sm text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <p className="text-sm text-brand-ink">
                   <strong>Needs:</strong> {outcomeLabel(edge.prerequisite)}
                 </p>
                 {isEditing ? (
@@ -200,7 +199,7 @@ export const PrerequisiteEdgeQueue = () => {
                     <textarea
                       value={editReason}
                       onChange={(e) => setEditReason(e.target.value)}
-                      className="w-full px-3 py-2 rounded-[10px] border-2 border-slate-200 text-sm"
+                      className="w-full px-3 py-2 rounded-[10px] border border-adm-line text-sm"
                       rows={2}
                     />
                     <input
@@ -210,24 +209,24 @@ export const PrerequisiteEdgeQueue = () => {
                       step={0.05}
                       value={editConfidence}
                       onChange={(e) => setEditConfidence(e.target.value)}
-                      className="w-28 px-3 py-1.5 rounded-[10px] border-2 border-slate-200 text-sm"
+                      className="w-28 px-3 py-1.5 rounded-[10px] border border-adm-line text-sm"
                     />
                     <button
                       type="button"
                       onClick={() => saveEdit(edge)}
                       disabled={busyId === edge.id}
-                      className="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-semibold"
+                      className="px-3 py-1 rounded-full bg-brand-purple text-white text-xs font-semibold"
                     >
-                      {busyId === edge.id ? <Loader2 className="w-3 h-3 animate-spin" /> : 'Save edit'}
+                      {busyId === edge.id ? <CircleNotch className="w-3 h-3 animate-spin" /> : 'Save edit'}
                     </button>
                   </div>
                 ) : (
-                  <p className="text-[12px] text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                  <p className="text-[12px] text-adm-muted">
                     {edge.reason}
                   </p>
                 )}
                 {edge.rejectReason && (
-                  <p className="text-[11px] text-red-700">Rejected: {edge.rejectReason}</p>
+                  <p className="text-[12px] text-red-700">Rejected: {edge.rejectReason}</p>
                 )}
                 <div className="flex flex-wrap gap-2 pt-1">
                   {edge.status !== 'active' && edge.status !== 'rejected' && (
@@ -255,9 +254,9 @@ export const PrerequisiteEdgeQueue = () => {
                   <button
                     type="button"
                     onClick={() => (isEditing ? setEditingId(null) : startEdit(edge))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-slate-200 text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-adm-line text-xs font-semibold"
                   >
-                    <Pencil className="w-3 h-3" />
+                    <PencilSimple className="w-3 h-3" />
                     {isEditing ? 'Cancel' : 'Edit'}
                   </button>
                 </div>
