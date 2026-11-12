@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSubjectStore } from '@/store/useSubjectStore'
-import { Plus, PencilSimple, Trash, FilePdf, Sparkle, GraduationCap, Books, FileArrowUp } from '@phosphor-icons/react'
+import { Plus, PencilSimple, Trash, FilePdf, FileMagnifyingGlass, GraduationCap, Books, FileArrowUp } from '@phosphor-icons/react'
 import { Subject, Grade } from '@/types'
 import { api } from '@/lib/api'
 import { AiProgressOverlay } from '@/components/ui/AiProgressOverlay'
@@ -159,15 +159,9 @@ export const AdminSubjects = () => {
       sortValue: (s) => s.name,
       render: (s) => {
         const t = subjectTheme(s.name)
-        const T = t.icon
         return (
           <div className="flex min-w-0 items-center gap-3">
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: t.tint, color: t.deep }}
-            >
-              <T size={20} weight="fill" aria-hidden />
-            </span>
+            <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: t.solid }} />
             <div className="min-w-0 max-w-[9.5rem] sm:max-w-[28rem]">
               <p className="truncate font-medium">{s.name}</p>
               {s.description && <p className="truncate text-[13px] text-adm-muted">{s.description}</p>}
@@ -180,7 +174,7 @@ export const AdminSubjects = () => {
       key: 'grade',
       header: 'Grade',
       sortValue: (s) => gradeRank(s.grade),
-      render: (s) => <StatusPill>{gradeLabel(s.grade)}</StatusPill>,
+      render: (s) => <StatusPill tone="muted">{gradeLabel(s.grade)}</StatusPill>,
     },
     {
       key: 'updated',
@@ -201,7 +195,7 @@ export const AdminSubjects = () => {
         <Button
           size="sm"
           variant="secondary"
-          icon={Sparkle}
+          icon={FileMagnifyingGlass}
           loading={parsingSubjectId === s.id}
           onClick={() => handleParsePDF(s)}
         >
@@ -234,28 +228,28 @@ export const AdminSubjects = () => {
         </div>
       )}
 
+      <Toolbar
+        search={searchQuery}
+        onSearch={setSearchQuery}
+        placeholder="Search subjects"
+        count={`${filteredSubjects.length} ${filteredSubjects.length === 1 ? 'subject' : 'subjects'}`}
+        filters={
+          <SelectInput
+            aria-label="Filter by grade"
+            value={selectedGrade}
+            onChange={(e) => setSelectedGrade(e.target.value as Grade | 'all')}
+            className="w-44"
+          >
+            <option value="all">All grades</option>
+            {grades.map((g) => (
+              <option key={g} value={g}>
+                {gradeLabel(g)}
+              </option>
+            ))}
+          </SelectInput>
+        }
+      />
       <Panel padded={false}>
-        <Toolbar
-          search={searchQuery}
-          onSearch={setSearchQuery}
-          placeholder="Search subjects"
-          count={`${filteredSubjects.length} ${filteredSubjects.length === 1 ? 'subject' : 'subjects'}`}
-          filters={
-            <SelectInput
-              aria-label="Filter by grade"
-              value={selectedGrade}
-              onChange={(e) => setSelectedGrade(e.target.value as Grade | 'all')}
-              className="w-44"
-            >
-              <option value="all">All grades</option>
-              {grades.map((g) => (
-                <option key={g} value={g}>
-                  {gradeLabel(g)}
-                </option>
-              ))}
-            </SelectInput>
-          }
-        />
         <DataTable
           caption="Subjects"
           rows={filteredSubjects}
@@ -267,7 +261,7 @@ export const AdminSubjects = () => {
             <RowMenu
               label={`Actions for ${s.name}`}
               items={[
-                { label: 'Read curriculum PDF', icon: Sparkle, disabled: parsingSubjectId === s.id, onClick: () => handleParsePDF(s) },
+                { label: 'Read curriculum PDF', icon: FileMagnifyingGlass, disabled: parsingSubjectId === s.id, onClick: () => handleParsePDF(s) },
                 { label: 'Edit', icon: PencilSimple, onClick: () => handleEditClick(s) },
                 { label: 'Delete', icon: Trash, danger: true, onClick: () => handleDeleteClick(s) },
               ]}

@@ -15,6 +15,9 @@ import { ToastContainer } from '@/components/ui/ToastContainer'
 const AdminDashboard = lazy(() =>
   import('@/pages/admin/Dashboard').then((m) => ({ default: m.AdminDashboard }))
 )
+const AdminReviewQueue = lazy(() =>
+  import('@/pages/admin/ReviewQueue').then((m) => ({ default: m.AdminReviewQueue }))
+)
 const AdminLessons = lazy(() =>
   import('@/pages/admin/Lessons').then((m) => ({ default: m.AdminLessons }))
 )
@@ -137,6 +140,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/review"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminReviewQueue />
             </ProtectedRoute>
           }
         />

@@ -8,7 +8,7 @@ import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { BackgroundBeams } from '@/components/aceternity/BackgroundBeams'
 import { Spotlight } from '@/components/aceternity/Spotlight'
 import { InfiniteMovingCards, type MovingCard } from '@/components/aceternity/InfiniteMovingCards'
-import { GraduationCap, Lock, ShieldCheck, Sparkles } from 'lucide-react'
+import { GraduationCap, Lock, ShieldCheck } from 'lucide-react'
 
 export const Signup = () => {
   const navigate = useNavigate()
@@ -121,7 +121,7 @@ export const Signup = () => {
           <StaggeredEntry className="space-y-4">
             <div className="glassmorphic-card p-5 sm:p-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-primary-100 bg-white/70 px-3 py-1 text-[11px] font-semibold text-text-secondary">
-                <Sparkles className="w-3.5 h-3.5 text-primary-500" />
+                <GraduationCap className="w-3.5 h-3.5 text-primary-500" />
                 Create your EduVibe account
               </div>
               <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-text-primary">

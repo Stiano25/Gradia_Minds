@@ -1,9 +1,11 @@
 import { ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { CaretDown, List, MagnifyingGlass, SignOut, X } from '@phosphor-icons/react'
+import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from 'framer-motion'
+import { CaretDown, List, MagnifyingGlass, SidebarSimple, SignOut, X } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
-import { adminNavGroups, adminNavItems, isAdminNavActive } from '@/config/adminNav'
+import { adminNavGroups, isAdminNavActive } from '@/config/adminNav'
 import { GlobalSearchModal } from '@/components/layout/GlobalSearchModal'
+import { motionTokens, popMotion } from './primitives'
 
 const initials = (name?: string | null) =>
   (name || 'A')
@@ -13,14 +15,113 @@ const initials = (name?: string | null) =>
     .map((p) => p.charAt(0).toUpperCase())
     .join('')
 
-/** compact = icon rail (tablet landscape). Labels stay in the DOM for screen readers. */
-const SidebarNav = ({ onNavigate, compact }: { onNavigate?: () => void; compact?: boolean }) => {
+const STORAGE_KEY = 'adm-sidebar'
+
+const greeting = () => {
+  const h = new Date().getHours()
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+}
+
+const todayLabel = () => {
+  const d = new Date()
+  return `${d.toLocaleDateString('en-GB', { weekday: 'long' })}, ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`
+}
+
+const useIsXl = () => {
+  const query = '(min-width: 1280px)'
+  const [xl, setXl] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setXl(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return xl
+}
+
+/** Rail tooltip: 400ms delay first, then instant while moving between items within 300ms. */
+const useRailTooltip = () => {
+  const [tip, setTip] = useState({ label: '', top: 0, left: 0 })
+  const [shown, setShown] = useState(false)
+  const [instant, setInstant] = useState(false)
+  const [activeKey, setActiveKey] = useState<string | null>(null)
+  const timer = useRef<number | undefined>(undefined)
+  const lastHide = useRef(0)
+  const open = useRef(false)
+
+  const show = (el: HTMLElement, label: string, key: string) => {
+    window.clearTimeout(timer.current)
+    const r = el.getBoundingClientRect()
+    const place = () => {
+      setTip({ label, top: r.top + r.height / 2, left: r.right + 10 })
+      setActiveKey(key)
+    }
+    if (open.current || Date.now() - lastHide.current < 300) {
+      place()
+      setInstant(true)
+      setShown(true)
+      open.current = true
+      return
+    }
+    timer.current = window.setTimeout(() => {
+      place()
+      setInstant(false)
+      open.current = true
+      setShown(true)
+    }, 400)
+  }
+  const hide = () => {
+    window.clearTimeout(timer.current)
+    if (!open.current) return
+    open.current = false
+    lastHide.current = Date.now()
+    setInstant(false)
+    setShown(false)
+    setActiveKey(null)
+  }
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const node = (
+    <div
+      id="adm-rail-tip"
+      role="tooltip"
+      aria-hidden={!shown}
+      className="pointer-events-none fixed z-50 whitespace-nowrap rounded-lg bg-brand-ink px-2.5 py-1.5 text-[12px] font-medium text-white"
+      style={{
+        top: tip.top,
+        left: tip.left,
+        transformOrigin: 'left center',
+        transform: `translateY(-50%) scale(${shown ? 1 : 0.97})`,
+        opacity: shown ? 1 : 0,
+        transition: instant ? 'none' : `opacity ${shown ? 150 : 100}ms ease-out, transform ${shown ? 150 : 100}ms ease-out`,
+      }}
+    >
+      {tip.label}
+    </div>
+  )
+  return { show, hide, node, activeKey }
+}
+
+/** rail = icon-only. Labels stay in the DOM (faded) for screen readers. */
+const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail?: boolean; group: string }) => {
   const { pathname } = useLocation()
+  const tooltip = useRailTooltip()
+  const reduce = useReducedMotion()
+  const [hover, setHover] = useState<string | null>(null)
+  const pillT = reduce ? { duration: 0 } : motionTokens.spring
+  const activePath = adminNavGroups.flatMap((g) => g.items).find((it) => isAdminNavActive(pathname, it))?.path ?? null
+  // The hover pill rests under the active pill and glides back to it when the pointer leaves.
+  const hl = hover ?? activePath
+  useEffect(() => {
+    if (!rail) tooltip.hide()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rail])
   return (
-    <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3.5 pb-4">
+    <LayoutGroup id={group}>
+    <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3.5 pb-4" onMouseLeave={() => setHover(null)}>
       {adminNavGroups.map((group, gi) => (
-        <div key={group.label ?? gi} className={gi === 0 ? '' : compact ? 'mt-4 border-t border-[#F0EEF5] pt-4' : 'mt-5'}>
-          {group.label && !compact && (
+        <div key={group.label ?? gi} className={gi === 0 ? '' : rail ? 'mt-4 border-t border-[#F0EEF5] pt-4' : 'mt-5'}>
+          {group.label && !rail && (
             <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-[#9A95A8]">
               {group.label}
             </p>
@@ -30,23 +131,56 @@ const SidebarNav = ({ onNavigate, compact }: { onNavigate?: () => void; compact?
               const active = isAdminNavActive(pathname, item)
               const Icon = item.icon
               return (
-                <li key={item.path}>
+                <li key={item.path} className="relative" onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(item.path)}>
+                  {hl === item.path && (
+                    <motion.span
+                      layoutId="adm-nav-hover"
+                      aria-hidden
+                      transition={pillT}
+                      className="absolute inset-0 rounded-xl bg-[#F4F2FA]"
+                    />
+                  )}
+                  {active && (
+                    <motion.span
+                      layoutId="adm-nav-active"
+                      aria-hidden
+                      transition={pillT}
+                      className="absolute inset-0 rounded-xl bg-[#EBE6F7] shadow-[inset_0_1px_0_rgba(255,255,255,.8)]"
+                    />
+                  )}
                   <NavLink
                     to={item.path}
                     end={item.exact}
-                    onClick={onNavigate}
-                    title={compact ? item.label : undefined}
+                    onClick={() => {
+                      tooltip.hide()
+                      onNavigate?.()
+                    }}
+                    onMouseEnter={rail ? (e) => tooltip.show(e.currentTarget, item.label, item.path) : undefined}
+                    onMouseLeave={rail ? tooltip.hide : undefined}
+                    onFocus={rail ? (e) => tooltip.show(e.currentTarget, item.label, item.path) : undefined}
+                    onBlur={rail ? tooltip.hide : undefined}
+                    aria-describedby={rail && tooltip.activeKey === item.path ? 'adm-rail-tip' : undefined}
                     aria-current={active ? 'page' : undefined}
-                    className={`press flex h-[42px] items-center gap-3 rounded-xl px-3 text-[14px] ${
-                      compact ? 'justify-center px-0' : ''
-                    } ${
-                      active
-                        ? 'bg-brand-purple-10 font-medium text-brand-purple'
-                        : 'text-[#5A566B] hover:bg-[#F7F6FA] hover:text-brand-ink'
+                    className={`press relative z-10 flex h-[42px] items-center gap-3 overflow-hidden rounded-xl pl-3.5 text-[14px] !shadow-none ${
+                      active ? 'font-medium text-brand-purple' : 'text-[#5A566B] hover:text-brand-ink'
                     }`}
                   >
-                    <Icon size={20} weight={active ? 'fill' : 'regular'} aria-hidden />
-                    <span className={compact ? 'sr-only' : ''}>{item.label}</span>
+                    <motion.span
+                      key={active ? 'on' : 'off'}
+                      initial={active && !reduce ? { scale: 0.8 } : false}
+                      animate={{ scale: 1 }}
+                      transition={pillT}
+                      className="flex shrink-0"
+                    >
+                      <Icon size={20} weight={active ? 'fill' : 'regular'} aria-hidden />
+                    </motion.span>
+                    <span
+                      className={`whitespace-nowrap transition-opacity duration-100 ease-out ${
+                        rail ? 'opacity-0' : 'opacity-100 delay-100'
+                      }`}
+                    >
+                      {item.label}
+                    </span>
                   </NavLink>
                 </li>
               )
@@ -54,38 +188,63 @@ const SidebarNav = ({ onNavigate, compact }: { onNavigate?: () => void; compact?
           </ul>
         </div>
       ))}
+      {rail && tooltip.node}
     </nav>
+    </LayoutGroup>
   )
 }
 
-const SidebarBrand = ({ compact }: { compact?: boolean }) => (
-  <Link
-    to="/admin"
-    className={`block pb-6 pt-6 ${compact ? 'flex justify-center px-3' : 'px-6'}`}
-    aria-label="EduVibe admin home"
-  >
-    {compact ? (
-      <img src="/brand/eduvibe-mark-colour.svg" alt="EduVibe" className="h-9 w-auto" />
-    ) : (
-      <img src="/brand/eduvibe-horizontal-colour.svg" alt="EduVibe" className="h-11 w-auto" />
-    )}
+/** Brand for the mobile drawer. */
+const SidebarBrand = () => (
+  <Link to="/admin" className="block px-6 pb-6 pt-6" aria-label="EduVibe admin home">
+    <img src="/brand/eduvibe-horizontal-colour.svg" alt="EduVibe" className="h-11 w-auto" />
   </Link>
 )
 
-/** Replaces the old footer: one calm status card at the bottom of the sidebar. */
-const SidebarCard = () => (
-  <div className="m-3.5 rounded-2xl bg-tint-sun p-4">
-    <img src="/illustrations/fluent/sun.png" alt="" className="h-12 w-12 object-contain" />
-    <p className="mt-2 font-display text-[15px] font-semibold">All systems normal</p>
-    <p className="mt-0.5 text-[12px] leading-snug text-deep-sun">
-      Lessons and quizzes are being served to learners.
-    </p>
-    <Link
-      to="/admin/analytics"
-      className="press mt-3 inline-flex h-8 items-center rounded-[10px] bg-brand-ink px-3 text-[13px] font-medium text-white"
-    >
-      See analytics
+/** Desktop header: logo cross-fades to the mark; the toggle glides between its two spots (transform only). */
+const DesktopBrand = ({ rail, isXl, collapsed, onToggle }: { rail: boolean; isXl: boolean; collapsed: boolean; onToggle: () => void }) => (
+  <div
+    className={`relative shrink-0 overflow-hidden transition-[height] duration-200 ease-out ${
+      isXl && collapsed ? 'h-[116px]' : 'h-[84px]'
+    }`}
+  >
+    <Link to="/admin" className="absolute left-0 top-0 block h-[84px] w-[190px]" aria-label="EduVibe admin home">
+      <img
+        src="/brand/eduvibe-horizontal-colour.svg"
+        alt={rail ? '' : 'EduVibe'}
+        className={`absolute left-6 top-6 h-11 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-0' : 'opacity-100'}`}
+      />
+      <img
+        src="/brand/eduvibe-mark-colour.svg"
+        alt={rail ? 'EduVibe' : ''}
+        className={`absolute left-5 top-6 h-9 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-100' : 'opacity-0'}`}
+      />
     </Link>
+    {isXl && (
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        aria-expanded={!collapsed}
+        className="press absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted transition-transform duration-200 ease-out hover:bg-brand-purple-10 hover:text-brand-ink"
+        style={{ transform: collapsed ? 'translate(20px, 68px)' : 'translate(192px, 26px)' }}
+      >
+        <SidebarSimple size={20} aria-hidden />
+      </button>
+    )}
+  </div>
+)
+
+/** Quiet one-line status at the bottom of the sidebar. */
+const SidebarCard = ({ rail }: { rail?: boolean }) => (
+  <div className="flex items-center gap-2 overflow-hidden pb-5 pl-[34px] text-[13px] text-adm-muted">
+    <span role="img" aria-label="All systems normal" className="h-2 w-2 shrink-0 rounded-full bg-brand-mint" />
+    <span
+      aria-hidden
+      className={`whitespace-nowrap transition-opacity duration-100 ease-out ${rail ? 'opacity-0' : 'opacity-100 delay-100'}`}
+    >
+      All systems normal
+    </span>
   </div>
 )
 
@@ -94,6 +253,8 @@ const ProfileMenu = () => {
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const viaKeyboard = useRef(false)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     if (!open) return
@@ -113,7 +274,10 @@ const ProfileMenu = () => {
     <div ref={ref} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={(e) => {
+          viaKeyboard.current = e.detail === 0
+          setOpen((o) => !o)
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
@@ -129,38 +293,65 @@ const ProfileMenu = () => {
         <CaretDown size={14} className="text-adm-muted" aria-hidden />
       </button>
 
-      <div
-        role="menu"
-        data-open={open}
-        className="absolute right-0 top-full z-50 mt-2 w-60 origin-top-right rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.25)] transition-[opacity,transform] duration-150 ease-[var(--ease-out-strong)] data-[open=false]:pointer-events-none data-[open=false]:scale-95 data-[open=false]:opacity-0"
-      >
-        <div className="px-3 py-2.5">
-          <p className="truncate text-[14px] font-medium">{user?.name}</p>
-          <p className="truncate text-[12px] text-adm-muted">{user?.email}</p>
-        </div>
-        <div className="my-1 h-px bg-[#F0EEF5]" />
-        <button
-          type="button"
-          role="menuitem"
-          tabIndex={open ? 0 : -1}
-          onClick={() => {
-            logout()
-            navigate('/login')
-          }}
-          className="press flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] hover:bg-brand-purple-10"
-        >
-          <SignOut size={18} aria-hidden />
-          Log out
-        </button>
-      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="menu"
+            {...popMotion('top right', !!reduce || viaKeyboard.current)}
+            className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.25),inset_0_1px_0_#fff]"
+          >
+            <div className="px-3 py-2.5">
+              <p className="truncate text-[14px] font-medium">{user?.name}</p>
+              <p className="truncate text-[12px] text-adm-muted">{user?.email}</p>
+            </div>
+            <div className="my-1 h-px bg-[#F0EEF5]" />
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                logout()
+                navigate('/login')
+              }}
+              className="press flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] hover:bg-brand-purple-10"
+            >
+              <SignOut size={18} aria-hidden />
+              Log out
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
 
 export const AdminShell = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation()
+  const user = useAuthStore((st) => st.user)
+  const reduce = useReducedMotion()
   const [drawer, setDrawer] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const isXl = useIsXl()
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(STORAGE_KEY) === 'collapsed'
+    } catch {
+      return false
+    }
+  })
+  // Below xl the sidebar is always the icon rail; at xl it follows the saved choice.
+  const rail = !isXl || collapsed
+
+  const toggleSidebar = () => {
+    setCollapsed((c) => {
+      const next = !c
+      try {
+        localStorage.setItem(STORAGE_KEY, next ? 'collapsed' : 'expanded')
+      } catch {
+        /* ignore */
+      }
+      return next
+    })
+  }
 
   useEffect(() => setDrawer(false), [pathname])
 
@@ -175,22 +366,26 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const current = adminNavItems.find((i) => isAdminNavActive(pathname, i))
+  const isHome = pathname === '/admin' || pathname === '/admin/'
+  const first = (user?.name || '').trim().split(/\s+/)[0]
 
   return (
-    <div className="adm min-h-screen bg-adm-surface">
-      {/* Full sidebar: 1280 and up */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col bg-white shadow-[1px_0_0_#ECEAF2] xl:flex print:hidden">
-        <SidebarBrand />
-        <SidebarNav />
-        <SidebarCard />
-      </aside>
-
-      {/* Icon rail: 1024 to 1279 */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[76px] flex-col bg-white shadow-[1px_0_0_#ECEAF2] lg:flex xl:hidden print:hidden">
-        <SidebarBrand compact />
-        <SidebarNav compact />
-      </aside>
+    <MotionConfig reducedMotion="user">
+    <div className="adm min-h-screen lg:flex">
+      {/* Desktop sidebar: the white column stretches the full page height; its content sticks to the viewport.
+          Icon rail below 1280, collapsible at 1280 and up. Width is a spring. */}
+      <motion.div
+        initial={false}
+        animate={{ width: rail ? 76 : 240 }}
+        transition={reduce ? { duration: 0 } : motionTokens.spring}
+        className="relative z-30 hidden shrink-0 bg-white shadow-[1px_0_0_#ECEAF2] lg:block print:hidden"
+      >
+        <aside className="sticky top-0 flex h-screen flex-col overflow-hidden">
+          <DesktopBrand rail={rail} isXl={isXl} collapsed={collapsed} onToggle={toggleSidebar} />
+          <SidebarNav rail={rail} group="desktop" />
+          <SidebarCard rail={rail} />
+        </aside>
+      </motion.div>
 
       {/* Drawer: below 1024 */}
       <div className={`fixed inset-0 z-40 lg:hidden ${drawer ? '' : 'pointer-events-none'}`} aria-hidden={!drawer}>
@@ -210,12 +405,12 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
             <X size={20} />
           </button>
           <SidebarBrand />
-          <SidebarNav onNavigate={() => setDrawer(false)} />
+          <SidebarNav onNavigate={() => setDrawer(false)} group="drawer" />
           <SidebarCard />
         </aside>
       </div>
 
-      <div className="lg:pl-[76px] xl:pl-60">
+      <div className="adm-page min-w-0 flex-1">
         <header className="flex flex-wrap items-center gap-3 px-4 pb-1 pt-5 sm:px-7 print:hidden">
           <button
             type="button"
@@ -225,10 +420,19 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
           >
             <List size={22} />
           </button>
-          <div className="min-w-0 flex-1">
-            <p className="text-[13px] text-adm-muted">EduVibe admin</p>
-            <p className="truncate font-display text-[17px] font-semibold leading-tight">{current?.label ?? 'Admin'}</p>
-          </div>
+          {isHome ? (
+            <>
+              <div className="order-last min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-auto">
+                <h1 className="flex flex-wrap items-baseline gap-x-3 font-display text-[20px] font-semibold leading-tight">
+                  <span className="truncate">{`${greeting()}${first ? `, ${first}` : ''}`}</span>
+                  <span className="font-lexend text-[13px] font-normal tracking-normal text-adm-muted">{todayLabel()}</span>
+                </h1>
+              </div>
+              <div className="flex-1 sm:hidden" />
+            </>
+          ) : (
+            <div className="min-w-0 flex-1" />
+          )}
 
           <button
             type="button"
@@ -251,11 +455,28 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
         </header>
 
         <main className="px-4 pb-10 pt-5 sm:px-7">
-          <div className="mx-auto max-w-[1180px]">{children}</div>
+          <div className="mx-auto max-w-[1180px]">
+            {/* Route change: cross-fade with a 6px rise (enter 220ms, exit 120ms). "wait" keeps one page mounted at a time, so no layout jump. */}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={pathname}
+                initial={reduce ? false : { opacity: 0, y: 6 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: reduce ? 0 : 0.22, ease: motionTokens.ease.enter },
+                }}
+                exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.12, ease: motionTokens.ease.exit } }}
+              >
+                {children}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </main>
       </div>
 
       <GlobalSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
+    </MotionConfig>
   )
 }

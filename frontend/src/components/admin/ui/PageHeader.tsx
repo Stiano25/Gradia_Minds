@@ -34,7 +34,7 @@ export const PageHeader = ({
       <div className="min-w-0">
         <h1 className="font-display text-[24px] font-bold leading-tight sm:text-[26px]">{title}</h1>
         {description && (
-          <p className="mt-1.5 max-w-[65ch] text-[15px] text-adm-muted">{description}</p>
+          <p className="mt-1.5 max-w-[65ch] text-[14px] text-adm-muted">{description}</p>
         )}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

@@ -122,7 +122,7 @@ export const AdminNotes = () => {
               </div>
 
               {/* Search & Filters */}
-              <div className="bg-white rounded-xl border border-adm-line p-3 sm:p-4">
+              <div>
                 <div className="space-y-3">
                   <div className="relative">
                     <MagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-adm-muted" />

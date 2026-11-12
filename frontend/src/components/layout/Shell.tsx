@@ -1,7 +1,7 @@
 import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, BookOpen, Sparkle as Sparkles, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart } from '@phosphor-icons/react'
+import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, BookOpen, Lightbulb, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
@@ -17,7 +17,7 @@ const firstName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] 
 const parentNavItems = [
   { label: 'Parent Dashboard', path: '/parent', icon: Heart, exact: true },
   { label: 'Child Performance', path: '/learner/progress', icon: TrendingUp, exact: true },
-  { label: 'Recommendations', path: '/learner/recommendations', icon: Sparkles, exact: false },
+  { label: 'Recommendations', path: '/learner/recommendations', icon: Lightbulb, exact: false },
 ]
 
 const learnerNavItems = [
@@ -25,7 +25,7 @@ const learnerNavItems = [
   { label: 'Lessons', path: '/learner/lessons', icon: BookOpen, exact: false },
   { label: 'Analytics', path: '/learner/progress', icon: TrendingUp, exact: true },
   { label: 'Badges', path: '/learner/badges', icon: Award, exact: true },
-  { label: 'Recommendations', path: '/learner/recommendations', icon: Sparkles, exact: false },
+  { label: 'Recommendations', path: '/learner/recommendations', icon: Lightbulb, exact: false },
 ]
 
 export const Shell = ({ children }: ShellProps) => {

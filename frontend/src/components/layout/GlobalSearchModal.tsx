@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { MagnifyingGlass as Search, BookOpen, SquaresFour as LayoutDashboard, Medal as Award, Sparkle as Sparkles, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
+import { MagnifyingGlass as Search, BookOpen, SquaresFour as LayoutDashboard, Medal as Award, Lightbulb, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 interface SearchItem {
@@ -58,7 +58,7 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'AI-tailored next lessons and practice topics',
     path: '/learner/recommendations',
     category: 'Action',
-    icon: Sparkles,
+    icon: Lightbulb,
     role: 'learner',
   },
 

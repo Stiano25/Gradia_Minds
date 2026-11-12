@@ -1,20 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChartLineUp,
-  CheckCircle,
-  FileText,
-  Percent,
-  UsersThree,
-} from '@phosphor-icons/react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { CheckCircle, UsersThree, Warning } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
-import { useAuthStore } from '@/store/useAuthStore'
 import type { Lesson, Subject } from '@/types'
-import { LinkButton, Notice, PageHeader, Panel, Skel, StatCard, StatusPill } from '@/components/admin/ui'
-import { gradeHeroes, gradeLabel, subjectTheme } from '@/config/subjectTheme'
+import { LinkButton, Notice, RollingNumber, Skel, StatTile, StatusPill, motionTokens } from '@/components/admin/ui'
+import { gradeLabel, subjectTheme } from '@/config/subjectTheme'
 
 type AnalyticsPayload = {
   users: { total: number; learners: number; admins: number }
@@ -30,11 +21,6 @@ type AnalyticsPayload = {
   quizzes: { total: number }
 }
 
-const greeting = () => {
-  const h = new Date().getHours()
-  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
-}
-
 type Sort = 'grade' | 'name' | 'lessons'
 const sorts: { id: Sort; label: string }[] = [
   { id: 'grade', label: 'Grade' },
@@ -42,32 +28,87 @@ const sorts: { id: Sort; label: string }[] = [
   { id: 'lessons', label: 'Most lessons' },
 ]
 
+/** Kindergarten first, then numeric. */
+const gradeCompare = (a: string, b: string) =>
+  (a === 'K' ? -1 : b === 'K' ? 1 : 0) || a.localeCompare(b, undefined, { numeric: true })
+
+const shortGrade = (g: string) => (g === 'K' ? 'K' : `G${g}`)
+
+/** Coverage scale by approved-lesson count. Darkest band takes white text (5.9:1); the others take ink. */
+const bandClass = (n: number) =>
+  n >= 7
+    ? 'bg-[#6E55B0] font-medium text-white'
+    : n >= 5
+      ? 'bg-brand-purple-60 text-brand-ink'
+      : n >= 3
+        ? 'bg-brand-purple-40 text-brand-ink'
+        : 'bg-brand-purple-20 text-brand-ink'
+
+const MotionLink = motion.create(Link)
+
+/** Sections arrive once per session, 40ms apart (rise 8px, spring settle). */
+const SEEN_KEY = 'adm-overview-seen'
+const wasSeen = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 export const AdminDashboard = () => {
-  const user = useAuthStore((s) => s.user)
   const [data, setData] = useState<AnalyticsPayload | null>(null)
   const [subjects, setSubjects] = useState<Subject[]>([])
   const [lessons, setLessons] = useState<Lesson[]>([])
+  const [designGrades, setDesignGrades] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [sort, setSort] = useState<Sort>('grade')
   const [gradeFilter, setGradeFilter] = useState<string>('all')
-  const railRef = useRef<HTMLDivElement>(null)
-  const scrollRail = (dir: 1 | -1) =>
-    railRef.current?.scrollBy({ left: dir * (railRef.current.clientWidth * 0.8), behavior: 'smooth' })
+  const reduce = useReducedMotion()
+  const [arrive] = useState(() => !wasSeen() && !reduce)
+  /** Progress bars fill from 0 on first view only. Turned off shortly after the data has rendered once. */
+  const [fillIn, setFillIn] = useState(arrive)
+  const [hoverRow, setHoverRow] = useState<string | null>(null)
+  const glide = reduce ? { duration: 0 } : motionTokens.spring
+  const section = (i: number) =>
+    arrive
+      ? {
+          initial: { opacity: 0, y: 8 },
+          animate: { opacity: 1, y: 0 },
+          transition: { ...motionTokens.spring, delay: i * 0.04 },
+        }
+      : {}
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SEEN_KEY, '1')
+    } catch {
+      /* ignore */
+    }
+  }, [])
+  useEffect(() => {
+    if (loading) return
+    const t = window.setTimeout(() => setFillIn(false), 1500)
+    return () => window.clearTimeout(t)
+  }, [loading])
 
   useEffect(() => {
     let alive = true
     ;(async () => {
       try {
-        const [a, s, l] = await Promise.all([
+        const [a, s, l, d] = await Promise.all([
           api.admin.getAnalytics() as Promise<AnalyticsPayload>,
           api.admin.getSubjects(),
           api.admin.getLessons(),
+          // Curriculum designs carry a grade each; used only to list extra grades. Optional.
+          api.admin.getCurriculumDesigns().catch(() => []),
         ])
         if (!alive) return
         setData(a)
         setSubjects(s ?? [])
         setLessons(l ?? [])
+        setDesignGrades((d ?? []).map((x) => String(x.grade)))
       } catch (err) {
         if (alive) setError(err instanceof Error ? err.message : 'Could not load the overview.')
       } finally {
@@ -91,7 +132,7 @@ export const AdminDashboard = () => {
     })
     const by: Record<Sort, (a: (typeof list)[number], b: (typeof list)[number]) => number> = {
       grade: (a, b) =>
-        String(a.subject.grade).localeCompare(String(b.subject.grade), undefined, { numeric: true }) ||
+        gradeCompare(String(a.subject.grade), String(b.subject.grade)) ||
         a.subject.name.localeCompare(b.subject.name),
       name: (a, b) => a.subject.name.localeCompare(b.subject.name),
       lessons: (a, b) => b.approved - a.approved,
@@ -99,187 +140,183 @@ export const AdminDashboard = () => {
     return [...list].sort(by[sort])
   }, [subjects, lessons, sort])
 
-  const grades = useMemo(() => {
-    const map = new Map<string, { subjects: typeof rows; approved: number }>()
-    rows.forEach((r) => {
-      const g = String(r.subject.grade)
-      const cur = map.get(g) ?? { subjects: [], approved: 0 }
-      cur.subjects.push(r)
-      cur.approved += r.approved
-      map.set(g, cur)
-    })
-    return [...map.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
-  }, [rows])
+  /** Every grade seen in subjects or curriculum designs. The API has no separate grade list. */
+  const gradeIds = useMemo(() => {
+    const set = new Set<string>(designGrades)
+    subjects.forEach((s) => set.add(String(s.grade)))
+    return [...set].sort(gradeCompare)
+  }, [subjects, designGrades])
+
+  const subjectCountByGrade = useMemo(() => {
+    const m = new Map<string, number>()
+    subjects.forEach((s) => m.set(String(s.grade), (m.get(String(s.grade)) ?? 0) + 1))
+    return m
+  }, [subjects])
 
   const visibleRows = useMemo(
     () => (gradeFilter === 'all' ? rows : rows.filter((r) => String(r.subject.grade) === gradeFilter)),
     [rows, gradeFilter],
   )
 
-  const slices = rows.filter((r) => r.approved > 0).map((r) => ({
-    name: `${r.subject.name} (${gradeLabel(String(r.subject.grade)).replace('Grade ', 'G')})`,
-    value: r.approved,
-    color: r.theme.solid,
-  }))
+  /** Coverage grid: subject name x grade -> approved lessons (null = not offered). */
+  const coverage = useMemo(() => {
+    const names = [...new Set(subjects.map((s) => s.name))].sort((a, b) => a.localeCompare(b))
+    const cell = new Map<string, number>()
+    rows.forEach((r) => {
+      const k = `${r.subject.name}|${r.subject.grade}`
+      cell.set(k, (cell.get(k) ?? 0) + r.approved)
+    })
+    return { names, cell }
+  }, [subjects, rows])
 
-  const approvalRate =
-    data && data.lessons.total > 0 ? Math.round((data.lessons.approved / data.lessons.total) * 100) : 0
-  const first = (user?.name || '').trim().split(/\s+/)[0]
+  const noLessonSubjects = rows.filter((r) => r.approved === 0).length
+  const pending = data?.lessons.pending ?? 0
+
+  const tabs = [{ id: 'all', label: 'All grades', dim: false }].concat(
+    gradeIds.map((g) => ({ id: g, label: gradeLabel(g), dim: !subjectCountByGrade.get(g) })),
+  )
 
   return (
-    <div className="adm-rise">
-      <PageHeader
-        title={`${greeting()}${first ? `, ${first}` : ''}`}
-        description="Here is where content and learners stand today."
-        actions={
-          <LinkButton to="/admin/analytics" variant="secondary" icon={ChartLineUp}>
-            Full analytics
-          </LinkButton>
-        }
-      />
-
+    <div>
       {error && !data && (
-        <div className="mb-5">
+        <div className="mb-10">
           <Notice tone="danger">{error}</Notice>
         </div>
       )}
 
-      {/* 1. Grade hero cards: every grade is reachable by scrolling or the arrows */}
-      <section aria-label="Grades" className="mb-5">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-[18px] font-semibold">
-            Grades <span className="font-lexend text-[13px] font-normal text-adm-muted">{grades.length}</span>
-          </h2>
-          {grades.length > 3 && (
-            <div className="flex gap-2">
-              <button
-                type="button"
-                aria-label="Previous grades"
-                onClick={() => scrollRail(-1)}
-                className="press flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-adm-card hover:bg-brand-purple-10"
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next grades"
-                onClick={() => scrollRail(1)}
-                className="press flex h-9 w-9 items-center justify-center rounded-xl bg-brand-ink text-white"
-              >
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          )}
-        </div>
-        <div
-          ref={railRef}
-          className="-mx-1 flex snap-x snap-mandatory gap-[18px] overflow-x-auto px-1 pb-3 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {loading
-            ? Array.from({ length: 3 }).map((_, i) => (
-                <Skel key={i} className="h-[200px] w-[85%] shrink-0 rounded-[20px] sm:w-[calc(50%-9px)] xl:w-[calc(33.333%-12px)]" />
-              ))
-            : grades.map(([grade, g], i) => {
-                const hero = gradeHeroes[i % gradeHeroes.length]
-                const active = gradeFilter === grade
-                return (
-                  <button
-                    key={grade}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setGradeFilter(active ? 'all' : grade)}
-                    className={`press group relative flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col justify-between gap-3 overflow-hidden rounded-[20px] p-5 text-left shadow-adm-hero sm:w-[calc(50%-9px)] xl:w-[calc(33.333%-12px)] ${
-                      active ? 'ring-4 ring-brand-purple/30 ring-offset-2' : ''
-                    }`}
-                    style={{ background: hero.bg, color: hero.ink }}
-                  >
-                    <img
-                      src={hero.image}
-                      alt=""
-                      className="pointer-events-none absolute -right-6 -top-6 h-44 w-44 object-contain opacity-30 transition-transform duration-300 ease-[var(--ease-out-strong)] group-hover:scale-105 group-hover:-rotate-3"
-                    />
-                    <div className="relative">
-                      <p className="font-display text-[22px] font-bold leading-tight">{gradeLabel(grade)}</p>
-                      <p className="text-[12px] opacity-90">
-                        {g.subjects.length} {g.subjects.length === 1 ? 'subject' : 'subjects'}
-                      </p>
-                    </div>
-                    <div className="relative flex flex-wrap gap-1.5">
-                      {g.subjects.slice(0, 3).map((s) => (
-                        <span key={s.subject.id} className="rounded-full bg-white/25 px-2.5 py-1 text-[12px]">
-                          {s.subject.name}
-                        </span>
-                      ))}
-                      {g.subjects.length > 3 && (
-                        <span className="rounded-full bg-white/25 px-2.5 py-1 text-[12px]">+{g.subjects.length - 3}</span>
-                      )}
-                    </div>
-                    <div className="relative flex items-end justify-between">
-                      <div>
-                        <p className="text-[12px] opacity-90">Approved lessons</p>
-                        <p className="tnum font-display text-[30px] font-bold leading-[1.1]">{g.approved}</p>
-                      </div>
-                      <span className="rounded-xl bg-white/25 px-3 py-2 text-[12px] font-medium">
-                        {active ? 'Showing below' : 'Show subjects'}
-                      </span>
-                    </div>
-                  </button>
-                )
-              })}
-        </div>
-      </section>
-
-      {/* 2. Key numbers */}
-      <section aria-label="Key numbers" className="mb-5 grid grid-cols-1 gap-[18px] sm:grid-cols-2 xl:grid-cols-4">
+      {/* 1. Hero: the brand moment. Purple when something needs review, calm mint when nothing does. */}
+      <motion.section aria-label="Needs you today" {...section(0)}>
         {loading || !data ? (
-          Array.from({ length: 4 }).map((_, i) => <Skel key={i} className="h-[94px] rounded-[18px]" />)
+          <Skel className="h-[148px] rounded-[22px]" />
+        ) : pending > 0 ? (
+          <div
+            className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 text-white shadow-[0_18px_36px_-18px_rgba(62,42,128,.75),inset_0_1px_0_rgba(255,255,255,.2)] sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            style={{ background: 'linear-gradient(135deg, #5B3FA8 0%, #3E2A80 100%)' }}
+          >
+            <span aria-hidden className="adm-orb-a pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/10" />
+            <span aria-hidden className="adm-orb-b pointer-events-none absolute -bottom-32 right-52 h-64 w-64 rounded-full bg-brand-sun/20" />
+            <div className="relative min-w-0">
+              <p className="flex items-center gap-2 text-[13px] text-white/80">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-brand-sun" />
+                Needs you today
+              </p>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <RollingNumber value={pending} className="tnum font-display text-[56px] font-bold leading-none text-white" />
+                <span className="text-[16px]">{pending === 1 ? 'lesson' : 'lessons'} waiting for review</span>
+              </div>
+              <p className="mt-2 text-[14px] text-white/80">
+                Approve before learners see them. {data.lessons.aiGenerated} made by AI.
+              </p>
+            </div>
+            <LinkButton to="/admin/review" variant="sun" className="relative self-start !h-12 !px-6 !text-[15px] sm:self-center">
+              Start reviewing
+            </LinkButton>
+          </div>
         ) : (
-          <>
-            <StatCard
-              label="Learners"
-              value={data.users.learners}
-              note={`${data.users.total} users in total`}
-              icon={UsersThree}
-              tint="#E3EFFB"
-              deep="#2B6CB0"
-            />
-            <StatCard
+          <div
+            className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 shadow-adm-card sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            style={{ background: 'linear-gradient(135deg, #DDF3F0 0%, #ECF9F6 100%)' }}
+          >
+            <span aria-hidden className="adm-orb-a pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/60" />
+            <div className="relative flex min-w-0 items-center gap-4">
+              <img src="/illustrations/fluent/party-popper.png" alt="" className="h-12 w-12 shrink-0 object-contain" />
+              <div>
+                <p className="text-[13px] text-brand-ink/70">Needs you today</p>
+                <p className="mt-1 text-[20px] font-semibold text-brand-ink">Nothing waiting for review</p>
+                <p className="mt-1 text-[14px] text-brand-ink/70">New lessons appear here when they are ready.</p>
+              </div>
+            </div>
+            <LinkButton to="/admin/lessons" variant="secondary" className="relative self-start sm:self-center">
+              View lessons
+            </LinkButton>
+          </div>
+        )}
+      </motion.section>
+
+      {/* 2. Key numbers: three linked tiles, each with its own tint */}
+      <motion.section aria-label="Key numbers" className="mt-6" {...section(1)}>
+        {loading || !data ? (
+          <div className="grid gap-3 sm:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <Skel key={i} className="h-[124px] rounded-[16px]" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-3">
+            <StatTile to="/admin/users" label="Learners" value={data.users.learners} icon={UsersThree} tone="sky" />
+            <StatTile
+              to="/admin/lessons"
               label="Approved lessons"
               value={data.lessons.approved}
               note={`of ${data.lessons.total} lessons`}
               icon={CheckCircle}
-              tint="#DDF3F0"
-              deep="#0F6B5E"
+              tone="mint"
             />
-            <StatCard
-              label="Waiting for review"
-              value={data.lessons.pending}
-              note={`${data.lessons.aiGenerated} made by AI`}
-              icon={FileText}
-              tint="#FEF1D9"
-              deep="#8A5208"
+            <StatTile
+              to="/admin/subjects"
+              label="Subjects with no approved lessons"
+              value={noLessonSubjects}
+              icon={Warning}
+              tone={noLessonSubjects > 0 ? 'sun' : 'neutral'}
             />
-            <StatCard
-              label="Approval rate"
-              value={`${approvalRate}%`}
-              note={`${data.quizzes.total} quizzes, ${data.notes.total} notes`}
-              icon={Percent}
-              tint="#F7E1EC"
-              deep="#A52C66"
-            />
-          </>
+          </div>
         )}
-      </section>
+      </motion.section>
 
-      {/* 3. Subjects and attention */}
-      <div className="grid gap-[18px] xl:grid-cols-3">
-        <Panel padded={false} className="overflow-hidden xl:col-span-2">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-3 pt-[18px] sm:px-[22px]">
+      {/* 3. Grades as tabs: filter the subjects list */}
+      <motion.section aria-label="Grades" className="mt-10" {...section(2)}>
+        {loading ? (
+          <Skel className="h-9 w-full max-w-md" />
+        ) : (
+          gradeIds.length > 0 && (
+            <div
+              role="tablist"
+              aria-label="Filter subjects by grade"
+              className="-mx-1 flex gap-1 overflow-x-auto border-b border-adm-line px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {tabs.map((t) => {
+                const active = gradeFilter === t.id
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setGradeFilter(t.id)}
+                    className={`press relative -mb-px h-10 shrink-0 whitespace-nowrap px-3 text-[14px] ${
+                      active
+                        ? 'font-medium text-brand-purple'
+                        : t.dim
+                          ? 'text-adm-muted/60 hover:text-adm-muted'
+                          : 'text-adm-muted hover:text-brand-ink'
+                    }`}
+                  >
+                    {t.label}
+                    {active && (
+                      <motion.span
+                        layoutId="adm-grade-underline"
+                        aria-hidden
+                        transition={glide}
+                        className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-purple"
+                      />
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          )
+        )}
+      </motion.section>
+
+      {/* 4. Subjects list and coverage grid */}
+      <div className="mt-10 grid gap-10 xl:grid-cols-3">
+        <motion.section aria-label="Subjects" className="xl:col-span-2" {...section(3)}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-[18px] font-semibold">
-              Subjects <span className="font-lexend text-[13px] font-normal text-adm-muted">{visibleRows.length}</span>
+              Subjects{' '}
+              <RollingNumber value={visibleRows.length} className="font-lexend text-[13px] font-normal text-adm-muted" />
             </h2>
-            <div role="group" aria-label="Sort subjects" className="flex gap-1 rounded-xl bg-adm-surface p-1 text-[12px]">
+            <div role="group" aria-label="Sort subjects" className="flex gap-1 rounded-xl bg-white p-1 text-[12px] shadow-adm-card">
               {sorts.map((s) => (
                 <button
                   key={s.id}
@@ -287,7 +324,7 @@ export const AdminDashboard = () => {
                   aria-pressed={sort === s.id}
                   onClick={() => setSort(s.id)}
                   className={`press h-8 rounded-[9px] px-3 ${
-                    sort === s.id ? 'bg-white font-medium text-brand-purple shadow-sm' : 'text-[#5E5A70]'
+                    sort === s.id ? 'bg-brand-purple-10 font-medium text-brand-purple' : 'text-adm-muted'
                   }`}
                 >
                   {s.label}
@@ -295,31 +332,14 @@ export const AdminDashboard = () => {
               ))}
             </div>
           </div>
-          {grades.length > 1 && (
-            <div className="flex flex-wrap gap-2 px-5 pb-3 sm:px-[22px]" role="group" aria-label="Filter by grade">
-              {[['all', 'All grades'], ...grades.map(([g]) => [g, gradeLabel(g)])].map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={gradeFilter === id}
-                  onClick={() => setGradeFilter(id)}
-                  className={`press h-8 rounded-full px-3 text-[12px] ${
-                    gradeFilter === id ? 'bg-brand-ink text-white' : 'bg-adm-surface text-[#4A465C] hover:bg-brand-purple-10'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
           {loading ? (
-            <div className="space-y-3 px-5 pb-5">
+            <div className="mt-3 space-y-3">
               {Array.from({ length: 4 }).map((_, i) => (
                 <Skel key={i} className="h-12 w-full" />
               ))}
             </div>
           ) : visibleRows.length === 0 ? (
-            <div className="flex flex-col items-center px-6 pb-10 pt-4 text-center">
+            <div className="flex flex-col items-center px-6 pb-6 pt-8 text-center">
               <img src="/illustrations/fluent/books.png" alt="" className="h-20 w-20 object-contain" />
               <p className="mt-3 font-display text-[16px] font-semibold">No subjects yet</p>
               <p className="mt-1 max-w-[40ch] text-[13px] text-adm-muted">
@@ -330,52 +350,81 @@ export const AdminDashboard = () => {
               </LinkButton>
             </div>
           ) : (
-            <ul>
+            <ul className="-mx-3 mt-3" onPointerLeave={() => setHoverRow(null)} onBlur={() => setHoverRow(null)}>
               {visibleRows.slice(0, 8).map((r) => {
-                const T = r.theme.icon
                 const total = r.approved + r.pending
                 const pct = total ? Math.round((r.approved / total) * 100) : 0
                 return (
-                  <li key={r.subject.id} className="border-t border-[#F0EEF5]">
+                  <motion.li
+                    key={r.subject.id}
+                    layout={reduce ? false : 'position'}
+                    transition={glide}
+                    className="relative"
+                    onPointerEnter={(e) => e.pointerType === 'mouse' && setHoverRow(r.subject.id)}
+                  >
+                    {hoverRow === r.subject.id && (
+                      <motion.span
+                        layoutId="adm-row-highlight"
+                        aria-hidden
+                        transition={glide}
+                        className="absolute inset-x-0 inset-y-0.5 rounded-[14px] bg-white shadow-adm-card"
+                      />
+                    )}
                     <Link
                       to="/admin/subjects"
-                      className="grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 px-5 py-2.5 hover:bg-[#FAF9FC] sm:grid-cols-[40px_minmax(0,1fr)_120px_104px] sm:gap-3.5 sm:px-[22px]"
+                      onFocus={() => setHoverRow(r.subject.id)}
+                      className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-3 sm:grid-cols-[minmax(0,1fr)_150px_104px] sm:gap-4"
                     >
-                      <span
-                        className="flex h-10 w-10 items-center justify-center rounded-xl"
-                        style={{ background: r.theme.tint, color: r.theme.deep }}
-                      >
-                        <T size={20} weight="fill" aria-hidden />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[14px] font-medium">{r.subject.name}</span>
-                        <span className="tnum block text-[12px] text-adm-muted">
-                          {gradeLabel(String(r.subject.grade))} · {r.approved} approved
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span
+                          aria-hidden
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ background: r.theme.solid }}
+                        />
+                        <span className="min-w-0">
+                          <span className="block truncate text-[14px] font-medium">{r.subject.name}</span>
+                          <span className="tnum block text-[12px] text-adm-muted">
+                            {gradeLabel(String(r.subject.grade))} · {r.approved} approved
+                          </span>
                         </span>
                       </span>
-                      <span
-                        className="hidden h-1.5 rounded-full bg-[#F0EEF5] sm:block"
-                        role="img"
-                        aria-label={`${pct}% of lessons approved`}
-                      >
-                        <span
-                          className="block h-1.5 rounded-full"
-                          style={{ width: `${pct}%`, background: r.theme.solid }}
-                        />
+                      <span className="hidden items-center gap-2 sm:flex">
+                        {total > 0 && (
+                          <>
+                            <span
+                              className="h-1.5 flex-1 overflow-hidden rounded-full bg-adm-line"
+                              role="img"
+                              aria-label={`${r.approved} of ${total} lessons approved`}
+                            >
+                              <motion.span
+                                className="block h-1.5 w-full rounded-full"
+                                style={{ background: r.theme.solid, originX: 0 }}
+                                initial={fillIn ? { scaleX: 0 } : false}
+                                animate={{ scaleX: pct / 100 }}
+                                transition={reduce ? { duration: 0 } : { duration: 0.6, ease: motionTokens.ease.enter, delay: 0.15 }}
+                              />
+                            </span>
+                            <span aria-hidden className="tnum w-9 text-right text-[12px] text-adm-muted">
+                              {r.approved}/{total}
+                            </span>
+                          </>
+                        )}
                       </span>
                       <span className="justify-self-end">
                         {r.pending > 0 ? (
                           <StatusPill tone="warning">{r.pending} to review</StatusPill>
-                        ) : (
+                        ) : r.approved > 0 ? (
                           <StatusPill tone="success">Live</StatusPill>
+                        ) : (
+                          <StatusPill tone="muted">No lessons</StatusPill>
                         )}
                       </span>
                     </Link>
-                  </li>
+                  </motion.li>
                 )
               })}
               {visibleRows.length > 8 && (
-                <li className="border-t border-[#F0EEF5] px-5 py-3 text-[13px] sm:px-[22px]">
+                <li className="px-3 py-3 text-[13px]">
                   <Link to="/admin/subjects" className="font-medium text-brand-purple">
                     View all {visibleRows.length} subjects
                   </Link>
@@ -383,87 +432,98 @@ export const AdminDashboard = () => {
               )}
             </ul>
           )}
-        </Panel>
+        </motion.section>
 
-        <div className="flex flex-col gap-[18px]">
-          {/* Needs attention: first item is the one dark card */}
-          {loading || !data ? (
-            <Skel className="h-[84px] rounded-[18px]" />
-          ) : data.lessons.pending > 0 ? (
-            <Link
-              to="/admin/lessons"
-              className="press flex items-center gap-3 rounded-[18px] bg-brand-ink p-4 text-white shadow-adm-hero"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-sun text-brand-ink">
-                <FileText size={20} weight="fill" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-medium">
-                  {data.lessons.pending} {data.lessons.pending === 1 ? 'lesson' : 'lessons'} to review
-                </span>
-                <span className="block text-[12px] text-brand-purple-40">Approve before learners see them</span>
-              </span>
-              <ArrowRight size={18} aria-hidden />
-            </Link>
+        <motion.section aria-label="Coverage" className="min-w-0" {...section(4)}>
+          <h2 className="font-display text-[18px] font-semibold">Coverage</h2>
+          <p className="mt-0.5 text-[13px] text-adm-muted">Where lessons are missing</p>
+          {loading ? (
+            <Skel className="mt-3 h-48 w-full rounded-[14px]" />
+          ) : coverage.names.length === 0 ? (
+            <p className="py-6 text-[13px] text-adm-muted">Subjects and their lessons will show up here.</p>
           ) : (
-            <Panel className="flex items-center gap-3">
-              <img src="/illustrations/fluent/party-popper.png" alt="" className="h-12 w-12 object-contain" />
-              <div>
-                <p className="text-[14px] font-medium">Nothing waiting for review</p>
-                <p className="text-[12px] text-adm-muted">New lessons appear here when they are ready.</p>
-              </div>
-            </Panel>
-          )}
-
-          <Panel>
-            <h2 className="mb-1 font-display text-[18px] font-semibold">Lessons by subject</h2>
-            {loading ? (
-              <Skel className="mx-auto mt-3 h-40 w-40 rounded-full" />
-            ) : slices.length === 0 ? (
-              <p className="py-6 text-[13px] text-adm-muted">Approved lessons will show up here by subject.</p>
-            ) : (
-              <>
-                <div className="relative mx-auto my-2 h-40 w-40">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={slices}
-                        dataKey="value"
-                        innerRadius={52}
-                        outerRadius={76}
-                        paddingAngle={2}
-                        cornerRadius={4}
-                        stroke="none"
-                        isAnimationActive={false}
-                      >
-                        {slices.map((s) => (
-                          <Cell key={s.name} fill={s.color} />
-                        ))}
-                      </Pie>
-                    </PieChart>
-                  </ResponsiveContainer>
-                  <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">
-                    <span>
-                      <span className="tnum block font-display text-[24px] font-bold leading-none">
-                        {data?.lessons.approved ?? 0}
-                      </span>
-                      <span className="block text-[11px] text-adm-muted">approved</span>
+            <div className="mt-3 rounded-[18px] bg-white p-4 shadow-adm-card">
+              <div className="overflow-x-auto">
+                <div
+                  role="table"
+                  aria-label="Approved lessons by subject and grade"
+                  className="grid w-max items-center gap-1"
+                  style={{ gridTemplateColumns: `100px repeat(${gradeIds.length}, 32px)` }}
+                >
+                  <span role="columnheader" className="sticky left-0 bg-white text-[12px] text-adm-muted">
+                    <span className="sr-only">Subject</span>
+                  </span>
+                  {gradeIds.map((g) => (
+                    <span
+                      key={g}
+                      role="columnheader"
+                      aria-label={gradeLabel(g)}
+                      className="text-center text-[12px] text-adm-muted"
+                    >
+                      {shortGrade(g)}
                     </span>
-                  </div>
-                </div>
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12px]">
-                  {slices.slice(0, 6).map((s) => (
-                    <li key={s.name} className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 shrink-0 rounded-[3px]" style={{ background: s.color }} />
-                      <span className="truncate">{s.name}</span>
-                      <span className="tnum ml-auto font-medium">{s.value}</span>
-                    </li>
                   ))}
-                </ul>
-              </>
-            )}
-          </Panel>
-        </div>
+                  {coverage.names.map((name) => (
+                    <div key={name} role="row" className="contents">
+                      <span
+                        role="rowheader"
+                        title={name}
+                        className="sticky left-0 truncate bg-white pr-1 text-[13px]"
+                      >
+                        {name}
+                      </span>
+                      {gradeIds.map((g) => {
+                        const n = coverage.cell.get(`${name}|${g}`)
+                        if (n === undefined) {
+                          return (
+                            <span
+                              key={g}
+                              role="cell"
+                              aria-label={`${name}, ${gradeLabel(g)}: not offered`}
+                              className="grid h-8 place-items-center text-[13px] text-[#CFCBDA]"
+                            >
+                              –
+                            </span>
+                          )
+                        }
+                        return (
+                          <MotionLink
+                            key={g}
+                            role="cell"
+                            to="/admin/lessons"
+                            aria-label={`${name}, ${gradeLabel(g)}: ${n} approved ${n === 1 ? 'lesson' : 'lessons'}`}
+                            whileHover={reduce ? undefined : { y: -2, scale: 1.08 }}
+                            whileTap={reduce ? undefined : { scale: 0.95 }}
+                            transition={motionTokens.spring}
+                            className={`tnum adm-lift grid h-8 place-items-center rounded-lg text-[13px] hover:z-10 ${
+                              n === 0
+                                ? 'border border-dashed border-brand-sun bg-tint-sun font-medium text-deep-sun'
+                                : bandClass(n)
+                            }`}
+                          >
+                            {n}
+                          </MotionLink>
+                        )
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-adm-muted">
+                <span aria-hidden className="flex gap-0.5">
+                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-20" />
+                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-40" />
+                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-60" />
+                  <span className="h-3 w-3 rounded-[4px] bg-[#6E55B0]" />
+                </span>
+                More approved lessons
+                <span aria-hidden>·</span>
+                <span aria-hidden className="h-3 w-3 rounded-[4px] border border-dashed border-brand-sun bg-tint-sun" />
+                0 = gap to fill
+              </p>
+            </div>
+          )}
+        </motion.section>
       </div>
     </div>
   )

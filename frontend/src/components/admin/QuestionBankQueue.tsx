@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Check, CaretDown, CaretRight, CircleNotch, PencilSimple, Sparkle, X } from '@phosphor-icons/react'
+import { Check, CaretDown, CaretRight, CircleNotch, PencilSimple, ListPlus, X } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { MathText } from '@/components/ui/MathText'
 import { useSubjectStore } from '@/store/useSubjectStore'
@@ -364,7 +364,7 @@ export const QuestionBankQueue = () => {
           disabled={!selectedSubStrand || generating}
           className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-purple text-white text-xs font-semibold disabled:opacity-50"
         >
-          {generating ? <CircleNotch className="w-3.5 h-3.5 animate-spin" /> : <Sparkle className="w-3.5 h-3.5" />}
+          {generating ? <CircleNotch className="w-3.5 h-3.5 animate-spin" /> : <ListPlus className="w-3.5 h-3.5" />}
           Generate original batch
         </button>
       </div>
