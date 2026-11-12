@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Select } from '@/components/ui/Select'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 
 export const LessonForm = () => {
   const { id } = useParams()
@@ -75,9 +74,9 @@ export const LessonForm = () => {
   }
 
   return (
-    <StaggeredEntry>
+    <>
       <div className="max-w-3xl">
-        <h1 className="text-4xl font-bold text-gray-900 mb-section">
+        <h1 className="text-4xl font-semibold text-gray-900 mb-section">
           {isEdit ? 'Edit Lesson' : 'Create New Lesson'}
         </h1>
 
@@ -178,7 +177,7 @@ export const LessonForm = () => {
           </div>
         </form>
       </div>
-    </StaggeredEntry>
+    </>
   )
 }
 

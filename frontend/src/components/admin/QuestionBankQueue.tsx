@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Check, ChevronDown, ChevronRight, Loader2, Pencil, Sparkles, X } from 'lucide-react'
+import { Check, CaretDown, CaretRight, CircleNotch, PencilSimple, ListPlus, X } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { MathText } from '@/components/ui/MathText'
 import { useSubjectStore } from '@/store/useSubjectStore'
@@ -227,14 +227,14 @@ export const QuestionBankQueue = () => {
 
   return (
     <div
-      className="rounded-[16px] border-2 border-indigo-100 bg-white/80 p-4 space-y-4"
+      className="rounded-xl border border-brand-purple-10 bg-white p-4 space-y-4"
       data-testid="question-bank-queue"
     >
       <div>
-        <h2 className="text-base font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <h2 className="text-base font-semibold text-brand-ink">
           Original question bank
         </h2>
-        <p className="mt-1 text-sm text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="mt-1 text-sm text-adm-muted">
           Filter pending items by grade, subject, or sub-strand. Source PDFs above inform style only — never copy them.
           Approve here before lesson generation can pull them. Waiting lessons pick up approved items automatically.
         </p>
@@ -242,7 +242,7 @@ export const QuestionBankQueue = () => {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
+          <label className="block text-xs font-semibold text-adm-muted mb-1">
             Grade
           </label>
           <select
@@ -256,8 +256,7 @@ export const QuestionBankQueue = () => {
                 subStrandId: '',
               })
             }}
-            className="w-full px-3 py-2 rounded-[12px] border-2 border-slate-200 text-sm"
-            style={{ fontFamily: 'Manrope, sans-serif' }}
+            className="w-full px-3 py-2 rounded-[12px] border border-adm-line text-sm"
           >
             <option value="">All grades</option>
             {grades.map((g) => (
@@ -269,7 +268,7 @@ export const QuestionBankQueue = () => {
         </div>
         {filters.grade && (
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
+            <label className="block text-xs font-semibold text-adm-muted mb-1">
               Subject
             </label>
             <select
@@ -282,8 +281,7 @@ export const QuestionBankQueue = () => {
                   subStrandId: '',
                 })
               }}
-              className="w-full px-3 py-2 rounded-[12px] border-2 border-slate-200 text-sm"
-              style={{ fontFamily: 'Manrope, sans-serif' }}
+              className="w-full px-3 py-2 rounded-[12px] border border-adm-line text-sm"
             >
               <option value="">All subjects</option>
               {filteredSubjects.map((s) => (
@@ -296,7 +294,7 @@ export const QuestionBankQueue = () => {
         )}
         {filters.subjectId && (
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
+            <label className="block text-xs font-semibold text-adm-muted mb-1">
               Strand
             </label>
             <select
@@ -308,8 +306,7 @@ export const QuestionBankQueue = () => {
                   subStrandId: '',
                 })
               }}
-              className="w-full px-3 py-2 rounded-[12px] border-2 border-slate-200 text-sm"
-              style={{ fontFamily: 'Manrope, sans-serif' }}
+              className="w-full px-3 py-2 rounded-[12px] border border-adm-line text-sm"
             >
               <option value="">All strands</option>
               {subjectStrands.map((s) => (
@@ -322,7 +319,7 @@ export const QuestionBankQueue = () => {
         )}
         {filters.strandId && (
           <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1" style={{ fontFamily: 'Manrope, sans-serif' }}>
+            <label className="block text-xs font-semibold text-adm-muted mb-1">
               Sub-strand
             </label>
             <select
@@ -333,8 +330,7 @@ export const QuestionBankQueue = () => {
                   subStrandId: e.target.value,
                 })
               }}
-              className="w-full px-3 py-2 rounded-[12px] border-2 border-slate-200 text-sm"
-              style={{ fontFamily: 'Manrope, sans-serif' }}
+              className="w-full px-3 py-2 rounded-[12px] border border-adm-line text-sm"
             >
               <option value="">All sub-strands</option>
               {strandSubStrands.map((s) => (
@@ -353,12 +349,11 @@ export const QuestionBankQueue = () => {
             key={key}
             type="button"
             onClick={() => applyFilters({ ...filters, status: key })}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border-2 ${
+            className={`px-3 py-1 rounded-full text-xs font-semibold border ${
               filters.status === key
-                ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-white text-slate-700 border-slate-200'
+                ? 'bg-brand-purple text-white border-brand-purple'
+                : 'bg-white text-brand-ink border-adm-line'
             }`}
-            style={{ fontFamily: 'Manrope, sans-serif' }}
           >
             {key}
           </button>
@@ -367,26 +362,25 @@ export const QuestionBankQueue = () => {
           type="button"
           onClick={handleGenerate}
           disabled={!selectedSubStrand || generating}
-          className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-semibold disabled:opacity-50"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-purple text-white text-xs font-semibold disabled:opacity-50"
         >
-          {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+          {generating ? <CircleNotch className="w-3.5 h-3.5 animate-spin" /> : <ListPlus className="w-3.5 h-3.5" />}
           Generate original batch
         </button>
       </div>
 
       {error && (
-        <p className="text-sm text-red-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-red-700">
           {error}
         </p>
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-adm-muted">
           Loading queue…
         </p>
       ) : entries.length === 0 ? (
-        <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-sm text-adm-muted">
           No items in this filter. Generate a batch for a sub-strand, then review here.
         </p>
       ) : (
@@ -397,15 +391,15 @@ export const QuestionBankQueue = () => {
             const isEditing = editingId === entry.id
             const isExpanded = isEditing || expandedIds.has(entry.id)
             return (
-              <div key={entry.id} className="rounded-[12px] border-2 border-slate-200 bg-white p-3 space-y-2">
-                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <div key={entry.id} className="rounded-[12px] border border-adm-line bg-white p-3 space-y-2">
+                <div className="flex flex-wrap items-center gap-2 text-[12px]">
                   <span className={`px-2 py-0.5 rounded-full font-semibold ${statusChip(entry.status)}`}>
                     {entry.status}
                   </span>
-                  {entry.grade && <span className="text-slate-500">Grade {entry.grade}</span>}
-                  {entry.subjectName && <span className="text-slate-600">{entry.subjectName}</span>}
-                  {entry.topic && <span className="text-slate-600">{entry.topic}</span>}
-                  {entry.bloomLevel && <span className="text-slate-500">{entry.bloomLevel}</span>}
+                  {entry.grade && <span className="text-adm-muted">Grade {entry.grade}</span>}
+                  {entry.subjectName && <span className="text-adm-muted">{entry.subjectName}</span>}
+                  {entry.topic && <span className="text-adm-muted">{entry.topic}</span>}
+                  {entry.bloomLevel && <span className="text-adm-muted">{entry.bloomLevel}</span>}
                   {entry.qaFlagged && (
                     <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">QA flagged</span>
                   )}
@@ -419,7 +413,7 @@ export const QuestionBankQueue = () => {
                     <textarea
                       value={editStem}
                       onChange={(e) => setEditStem(e.target.value)}
-                      className="w-full px-3 py-2 rounded-[10px] border-2 border-slate-200 text-sm"
+                      className="w-full px-3 py-2 rounded-[10px] border border-adm-line text-sm"
                       rows={2}
                     />
                     {editOptions.map((opt, i) => (
@@ -436,7 +430,7 @@ export const QuestionBankQueue = () => {
                             next[i] = e.target.value
                             setEditOptions(next)
                           }}
-                          className="flex-1 px-3 py-1.5 rounded-[10px] border-2 border-slate-200 text-sm"
+                          className="flex-1 px-3 py-1.5 rounded-[10px] border border-adm-line text-sm"
                         />
                       </div>
                     ))}
@@ -444,7 +438,7 @@ export const QuestionBankQueue = () => {
                       type="button"
                       onClick={() => saveEdit(entry)}
                       disabled={busyId === entry.id}
-                      className="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-semibold"
+                      className="px-3 py-1 rounded-full bg-brand-purple text-white text-xs font-semibold"
                     >
                       Save edit
                     </button>
@@ -454,7 +448,7 @@ export const QuestionBankQueue = () => {
                     <MathText
                       as="p"
                       text={q.question || ''}
-                      className="text-sm font-semibold text-[#0F172A]"
+                      className="text-sm font-semibold text-brand-ink"
                     />
                     {isExpanded &&
                       options.map((option, optIdx) => {
@@ -464,35 +458,33 @@ export const QuestionBankQueue = () => {
                         return (
                           <div
                             key={optIdx}
-                            className={`p-3 rounded-[12px] border-2 ${
-                              isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'
+                            className={`p-3 rounded-[12px] border ${
+                              isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-adm-surface border-adm-line'
                             }`}
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-semibold text-slate-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                              <span className="text-xs font-semibold text-adm-muted">
                                 {String.fromCharCode(65 + optIdx)}.
                               </span>
-                              <span className="text-sm text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                              <span className="text-sm text-brand-ink">
                                 <MathText text={typeof option === 'string' ? option : ''} />
                               </span>
                               {isCorrect && (
                                 <span
-                                  className="ml-auto px-2 py-0.5 text-[10px] font-semibold bg-emerald-100 text-emerald-700 rounded-full"
-                                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                                  className="ml-auto px-2 py-0.5 text-[12px] font-semibold bg-emerald-100 text-emerald-700 rounded-full"
                                 >
                                   Correct
                                 </span>
                               )}
                             </div>
                             {!isCorrect && misconception && (
-                              <p className="mt-1 text-[11px] text-amber-800" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                              <p className="mt-1 text-[12px] text-amber-800">
                                 Diagnoses: <MathText text={misconception} />
                               </p>
                             )}
                             {rationale && (
                               <p
-                                className="mt-1 text-[11px] text-slate-600"
-                                style={{ fontFamily: 'Manrope, sans-serif' }}
+                                className="mt-1 text-[12px] text-adm-muted"
                                 title="Full reasoning for reviewers — not shown to learners"
                               >
                                 Reviewer note: <MathText text={rationale} />
@@ -505,13 +497,13 @@ export const QuestionBankQueue = () => {
                 )}
 
                 {isExpanded && entry.qaIssue && (
-                  <p className="text-[11px] text-amber-800">QA: {entry.qaIssue}</p>
+                  <p className="text-[12px] text-amber-800">QA: {entry.qaIssue}</p>
                 )}
                 {isExpanded && entry.rejectReason && (
-                  <p className="text-[11px] text-red-700">Rejected: {entry.rejectReason}</p>
+                  <p className="text-[12px] text-red-700">Rejected: {entry.rejectReason}</p>
                 )}
                 {isExpanded && entry.styleSourceNote && (
-                  <p className="text-[11px] text-slate-500">{entry.styleSourceNote}</p>
+                  <p className="text-[12px] text-adm-muted">{entry.styleSourceNote}</p>
                 )}
 
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -519,9 +511,9 @@ export const QuestionBankQueue = () => {
                     <button
                       type="button"
                       onClick={() => toggleExpanded(entry.id)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-slate-200 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-adm-line text-xs font-semibold"
                     >
-                      {isExpanded ? <ChevronDown className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
+                      {isExpanded ? <CaretDown className="w-3 h-3" /> : <CaretRight className="w-3 h-3" />}
                       {isExpanded ? 'Hide details' : 'Show details'}
                     </button>
                   )}
@@ -550,9 +542,9 @@ export const QuestionBankQueue = () => {
                   <button
                     type="button"
                     onClick={() => (isEditing ? setEditingId(null) : startEdit(entry))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-slate-200 text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-adm-line text-xs font-semibold"
                   >
-                    <Pencil className="w-3 h-3" />
+                    <PencilSimple className="w-3 h-3" />
                     {isEditing ? 'Cancel' : 'Edit'}
                   </button>
                 </div>

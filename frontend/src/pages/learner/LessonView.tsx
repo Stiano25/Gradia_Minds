@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { learnerButton } from '@/lib/learnerUi'
-import { ArrowLeft, Play } from 'lucide-react'
+import { ArrowLeft, Play } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { Lesson } from '@/types'
@@ -305,7 +305,7 @@ export const LessonView = () => {
               // Placeholder hook: the lesson's own title and description until
               // teaching idea cards supply a real hook.
               <div className="py-6 text-center" data-lesson-stage="hook">
-                <h1 className="font-brand text-3xl font-black tracking-tight text-brand-ink sm:text-5xl">
+                <h1 className="font-outfit text-3xl font-black tracking-tight text-brand-ink sm:text-5xl">
                   {lesson.title}
                 </h1>
                 {lesson.description ? (
@@ -321,7 +321,7 @@ export const LessonView = () => {
 
             {stage === 'show' && hasTeaching && (
               <div data-lesson-stage="show">
-                <h2 className="mb-4 font-brand text-2xl font-black text-brand-ink">{lesson.title}</h2>
+                <h2 className="mb-4 font-outfit text-2xl font-black text-brand-ink">{lesson.title}</h2>
                 {hasEngine && enginePlan ? (
                   <div className="mb-8">
                     <EngineLessonBlock plan={enginePlan} lessonId={id} grade={gradeNumber} onDone={() => setStage('practice')} />

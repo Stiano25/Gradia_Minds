@@ -1,20 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import {
-  Search,
-  BookOpen,
-  LayoutDashboard,
-  Award,
-  Sparkles,
-  BarChart3,
-  Layers,
-  FileText,
-  HelpCircle,
-  Users,
-  Library,
-  CornerDownLeft,
-} from 'lucide-react'
+import { MagnifyingGlass as Search, BookOpen, SquaresFour as LayoutDashboard, Medal as Award, Lightbulb, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 interface SearchItem {
@@ -40,7 +27,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   },
   {
     id: 'l-lessons',
-    title: 'CBC Lessons',
+    title: 'Lessons',
     subtitle: 'Interactive competency-based lessons and activities',
     path: '/learner/lessons',
     category: 'Curriculum',
@@ -71,7 +58,7 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'AI-tailored next lessons and practice topics',
     path: '/learner/recommendations',
     category: 'Action',
-    icon: Sparkles,
+    icon: Lightbulb,
     role: 'learner',
   },
 
@@ -87,7 +74,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   },
   {
     id: 'a-subjects',
-    title: 'Subjects & CBC Designs',
+    title: 'Subjects & curriculum designs',
     subtitle: 'Manage subjects, upload curriculum PDFs, and extract strands',
     path: '/admin/subjects',
     category: 'Curriculum',
@@ -106,7 +93,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   {
     id: 'a-strands',
     title: 'Strands & Sub-strands',
-    subtitle: 'CBC competency framework structure by grade',
+    subtitle: 'Curriculum structure by grade',
     path: '/admin/strands',
     category: 'Curriculum',
     icon: Layers,
