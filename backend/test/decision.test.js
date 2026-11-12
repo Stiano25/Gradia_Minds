@@ -145,7 +145,10 @@ test('tool ladder: the number line declares levels 0 to 3 and every level is liv
 
 test('catalog: decisions, pattern steps and look-alike methods are listed', () => {
   const cat = registry.catalog();
-  assert.deepEqual(cat.decisions.map((d) => d.id).sort(), [
+  assert.deepEqual(cat.decisions.map((d) => d.id).sort(), [...[
+    'add_checks_takeaway', 'add_finds_gap', 'add_finds_takeaway', 'add_three_pair', 'array_turn_answer', 'count_same_moved',
+    'hundreds_with_hundreds', 'ones_only_change', 'order_back', 'order_flip', 'order_next', 'stop_at_ten', 'tens_only_change',
+    'tens_with_tens', 'times_swap_same',
     'array_in_row', 'array_row_tap', 'array_rows', 'array_same_total', 'array_total', 'array_turned_fact',
     'array_turned_rows', 'back_divide', 'back_hops_count', 'back_next', 'bond_altogether', 'bond_missing',
     'bond_next_way', 'bond_role', 'build_part', 'build_teen', 'build_total', 'build_ty', 'bundle_tap', 'carry_when',
@@ -163,7 +166,7 @@ test('catalog: decisions, pattern steps and look-alike methods are listed', () =
     'skip_next', 'skip_times_fact', 'sort_rule', 'sort_where', 'story_type', 'subitise_how_many', 'tens_how_many',
     'tens_times', 'trade_down_when', 'trade_when', 'untie_when', 'untie_zero', 'word_numeral', 'word_tricky', 'word_word',
     'zero_place'
-  ]);
+  ]].sort());
   assert.ok(cat.decisions.every((d) => d.rule && d.prompt && d.options.length >= 2 && d.grades.length > 0));
   assert.ok(cat.patternSteps.length >= 1);
   assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'bigger_fraction', 'column_add', 'column_subtract', 'compare_numbers', 'compare_spread_or_close', 'count_up_missing', 'equal_or_unequal_parts', 'groups_of_or_in_each', 'name_by_parts', 'number_word_teen_or_ty', 'ordinal_front_or_back', 'share_or_group', 'sub_tens_ones']);

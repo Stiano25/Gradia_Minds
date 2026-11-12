@@ -22,7 +22,7 @@ const appRoot = join(here, '../../frontend/src/engine');
 const APP_FILES = [
   'core/modes', 'core/random', 'core/types', 'core/ladder', 'core/registry',
   'core/decision', 'core/toolLadder', 'core/contrast', 'core/pattern',
-  'packs/maths/decisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
+  'packs/maths/decisions', 'packs/maths/whyDecisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
   'methods/jumpBackToTen', 'methods/index',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
   'packs/maths/storyMaker',
@@ -109,7 +109,7 @@ test('catalog: top-level shape, and every entry says which grades it fits', () =
   assert.deepEqual(cat.representations.map((r) => r.id), ['concrete', 'pictorial', 'abstract']);
   assert.deepEqual(cat.ladderLevels.map((l) => l.level), [0, 1, 2, 3, 4, 5, 6]);
   assert.deepEqual(cat.routineSteps.map((r) => r.id), ['see', 'find_numbers', 'what_asked', 'which_story', 'build', 'check']);
-  assert.equal(cat.methods.length, 11);
+  assert.equal(cat.methods.length, 12);
   assert.deepEqual(cat.storyTypes.map((s) => s.id), ['joining', 'taking_away', 'part_whole', 'comparing', 'equal_groups', 'sharing']);
   assert.deepEqual(cat.storyTypes.map((s) => s.pictureModel), ['join_groups', 'take_away', 'part_whole_bar', 'compare_bars', 'equal_groups', 'sharing']);
   for (const key of ['modes', 'representations', 'ladderLevels', 'routineSteps', 'methods', 'tools', 'storyTypes', 'wordBank', 'storySettings']) {

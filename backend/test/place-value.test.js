@@ -423,7 +423,8 @@ test('planner: place value requests are validated and fall back to a safe item',
   assert.equal(planPlaceValueItem({ tool: 'base_ten', task: 'compare', numbers: { a: 1, b: 2 }, mode: 'show' }, 3).tool, 'base_ten');
   assert.equal(planPlaceValueItem(good, 4), null);
   const menu = placeValueMenu(1);
-  assert.deepEqual(menu.tools.map((t) => t.id), [...TOOLS, 'hundred_chart']);
+  assert.deepEqual(menu.tools.map((t) => t.id), [...TOOLS, 'hundred_chart', 'column_board']);
+  assert.deepEqual(menu.tools.find((t) => t.id === 'column_board').tasks, ['column_add']); // Grade 1 adds in columns, no regrouping
   assert.deepEqual(placeValueMenu(3).tools.map((t) => t.id), [...TOOLS, 'hundred_chart', 'column_board']);
   assert.deepEqual(menu.tools.find((t) => t.id === 'place_value_chart').tasks, ['build', 'read', 'expanded', 'compare']);
   assert.deepEqual(placeValueMenu(4).tools, []);

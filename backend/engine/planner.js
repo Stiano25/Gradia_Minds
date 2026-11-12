@@ -96,7 +96,7 @@ For EACH outcome, decide if one engine method teaches it well.
 - If no method fits, use "method": null. Do not force a method that doesn't match the outcome.
 - The JSON below only shows the format. Choose your OWN numbers, names, places and things; do not reuse 34, 8, 52, 7, 43, 6, Wanjiru or mango from it.
 - Pick the method that best matches what each outcome is about (addition, subtraction, counting or skip counting). Different outcomes may use different methods.
-- Numbers MUST follow the method's numbers rule. Use only the number keys the example shows (a, b, and count for skip_count).${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number small, within the limits in each rule.' : ''}
+- Numbers MUST follow the method's numbers rule. Use only the number keys the example shows (a, b, count for skip_count, and c for add_three).${Number(ctx.gradeNumber) === 1 ? '\n- Grade 1: keep every number small, within the limits in each rule.' : ''}
 
 For topic items (place, sense, groups, fractions, word), put the object under its section key ("place", "sense", "groups", "fractions" or "word") and do NOT set "method".
 
@@ -107,8 +107,13 @@ Reply with JSON only:
 const cleanStory = (s) =>
   typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, 140) : '';
 
-const toNumbers = (n) => (n?.count === undefined ? { a: Number(n?.a), b: Number(n?.b) } : { a: Number(n?.a), b: Number(n?.b), count: Number(n.count) });
-const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}`;
+const toNumbers = (n) => {
+  const out = { a: Number(n?.a), b: Number(n?.b) };
+  if (n?.count !== undefined) out.count = Number(n.count);
+  if (n?.c !== undefined) out.c = Number(n.c);
+  return out;
+};
+const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}${n.c !== undefined ? `-${n.c}` : ''}`;
 
 /** Small deterministic random generator, so pools are the same on every run. */
 const mulberry32 = (seed) => {

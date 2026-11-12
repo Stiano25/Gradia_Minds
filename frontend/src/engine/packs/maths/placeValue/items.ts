@@ -8,7 +8,7 @@
  *   a is the number to build, read, trade, write in expanded form, find or start from; for the tasks that take two
  *   numbers (compare, chart_add, chart_subtract, column_add, column_subtract) a and b are the two numbers.
  * Grade bands: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 1000 (comparing starts lower; the hundred chart
- * starts at 1; the column board is for Grades 2 and 3).
+ * starts at 1; the column board is for Grades 2 and 3, and Grade 1 adds without regrouping).
  */
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random'
 import { makeContrastSet, type ContrastGenerators, type ContrastSet } from '../../../core/contrast'
@@ -38,14 +38,18 @@ export type PlaceValueTask =
 
 export const PLACE_VALUE_TOOL_IDS: PlaceValueTool[] = ['bundles', 'base_ten', 'place_value_chart', 'hundred_chart', 'column_board']
 
-/** The grades each tool is for (the column board starts in Grade 2). */
+/** The grades each tool is for (the column board starts in Grade 1 with adding that needs no carrying). */
 export const TOOL_GRADES: Record<PlaceValueTool, number[]> = {
   bundles: [1, 2, 3],
   base_ten: [1, 2, 3],
   place_value_chart: [1, 2, 3],
   hundred_chart: [1, 2, 3],
-  column_board: [2, 3],
+  column_board: [1, 2, 3],
 }
+
+/** Tasks that are for fewer grades than their tool (Grade 1 only adds in columns). */
+export const TASK_GRADES: Partial<Record<PlaceValueTask, number[]>> = { column_subtract: [2, 3] }
+
 
 /** Tasks that take two numbers (a and b). */
 export const TWO_NUMBER_TASKS: PlaceValueTask[] = ['compare', 'chart_add', 'chart_subtract', 'column_add', 'column_subtract']
@@ -131,7 +135,7 @@ const toolEntry = (id: PlaceValueTool, label: string, ladder: ToolLadder): PackT
   label,
   grades: TOOL_GRADES[id],
   ladder,
-  tasks: TOOL_TASKS[id].map((task) => ({ id: task, ...TASK_LABELS[task], grades: TOOL_GRADES[id] })),
+  tasks: TOOL_TASKS[id].map((task) => ({ id: task, ...TASK_LABELS[task], grades: TASK_GRADES[task] ?? TOOL_GRADES[id] })),
 })
 
 export const PLACE_VALUE_TOOLS: PackTool[] = [
@@ -162,7 +166,8 @@ export const toolOffers = (tool: unknown, task: unknown, grade: number) =>
   PLACE_VALUE_TOOL_IDS.includes(tool as PlaceValueTool) &&
   TOOL_TASKS[tool as PlaceValueTool].includes(task as PlaceValueTask) &&
   Number.isInteger(grade) &&
-  TOOL_GRADES[tool as PlaceValueTool].includes(grade)
+  TOOL_GRADES[tool as PlaceValueTool].includes(grade) &&
+  (TASK_GRADES[task as PlaceValueTask] ?? [grade]).includes(grade)
 
 /** Do these numbers fit the task and grade? */
 export const placeValueNumbersFit = (task: PlaceValueTask, n: Partial<PlaceValueNumbers> | null | undefined, grade: number) => {

@@ -7,6 +7,7 @@ import {
   WORD_ITEM_TOOL, isValidWordItem, planWordItem, planPlaceValueItem, planNumberSenseItem, planGroupsItem, planFractionsItem,
   PLACE_VALUE_TOOLS, NUMBER_SENSE_TOOLS, GROUPS_TOOLS, FRACTIONS_TOOLS
 } from '../planner.js';
+import { columnTensPair } from '../packs/maths/placeValue/column.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
 import { fillPlaceholders } from '../content/stepContent.js';
@@ -25,7 +26,7 @@ const METHOD_FOR_PACK_TOOL = { number_line: 'count_on', ten_frame: 'make_ten' };
 // Word ladder level to the representation the CPA sequence uses for it.
 const REPRESENTATION_FOR_LEVEL = (level) => (level === 0 ? 'abstract' : level === 1 ? 'concrete' : 'pictorial');
 
-const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}`;
+const numbersKey = (n) => `${n.a}-${n.b}-${n.count ?? ''}${n.c !== undefined ? `-${n.c}` : ''}`;
 const roundsAt = (state, stageIndex) => (state?.rounds || []).filter((r) => r.stageIndex === stageIndex);
 
 const baseOf = (step) => ({ outcomeIndex: 0, outcome: step.outcome || step.title });
@@ -54,7 +55,8 @@ const topicItem = (step, stage, task, grade, mode, seed) => {
   const section = SECTION_OF.get(stage.tool);
   const req = { tool: stage.tool, ...(task ? { task } : {}), grade, seed, mode };
   let made = null;
-  if (section === 'place') made = planPlaceValueItem({ ...req, numbers: null }, grade);
+  // A column board stage with only:'tens' adds two multiples of 10, so only the tens column changes.
+  if (section === 'place') made = planPlaceValueItem({ ...req, numbers: stage.only === 'tens' && task === 'column_add' ? columnTensPair(seed) : null }, grade);
   else if (section === 'sense') made = planNumberSenseItem(req, grade);
   else if (section === 'groups') made = planGroupsItem(req, grade);
   else if (section === 'fractions') made = planFractionsItem(req, grade);

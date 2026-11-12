@@ -9,6 +9,7 @@ import { MATHS_ROUTINE } from './routine'
 import { MATHS_STORY_TYPES, describeStoryType } from './storyTypes'
 import { WORD_BANK } from './wordBank'
 import { MATHS_DECISIONS, MATHS_PATTERNS } from './decisions'
+import { WHY_DECISIONS } from './whyDecisions'
 import { MATHS_CONTRAST_LIST } from './contrast'
 import { NUMBER_LINE_LADDER } from './toolLadders'
 import { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } from './storyContent'
@@ -26,6 +27,7 @@ export * from './routine'
 export * from './storyContent'
 export * from './storyMaker'
 export * from './decisions'
+export * from './whyDecisions'
 export * from './contrast'
 export * from './toolLadders'
 export * from './placeValue/numbers'
@@ -61,7 +63,7 @@ export const mathsPack: Pack = {
   label: 'Mathematics',
   methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
   tools: MATHS_TOOLS,
-  decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS, ...NS_DECISIONS, ...GP_DECISIONS, ...FR_DECISIONS],
+  decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS, ...NS_DECISIONS, ...GP_DECISIONS, ...FR_DECISIONS, ...WHY_DECISIONS],
   patternSteps: [...MATHS_PATTERNS, ...CHART_PATTERNS, ...NS_PATTERNS, ...GP_PATTERNS, ...FR_PATTERNS],
   contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST, ...NS_CONTRAST_LIST, ...GP_CONTRAST_LIST, ...FR_CONTRAST_LIST],
   storyTypes: MATHS_STORY_TYPES.map(describeStoryType),

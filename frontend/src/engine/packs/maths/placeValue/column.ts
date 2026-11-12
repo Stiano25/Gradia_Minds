@@ -8,6 +8,7 @@
  *   subtract: not enough ones? untie a ten: now we have 10 more ones. A zero in the middle (304 - 128): untie a hundred
  *             into ten tens first, then untie a ten into ten ones.
  * Grade bands: Grade 2 uses 2-digit numbers (a sum up to 100), Grade 3 uses 3-digit numbers (a sum up to 999).
+ * Grade 1 has the no-carry level only: add a 2-digit and a 1-digit number (or two multiples of 10), no column makes 10 or more, sum up to 99.
  */
 import type { DecisionPoint } from '../../../core/decision'
 import type { PackContrast, PackDecision } from '../../../core/registry'
@@ -19,21 +20,28 @@ export type ColumnOp = 'add' | 'subtract'
 
 const fresh = (seed: number, label: string) => mulberry32((Math.trunc(Number(seed)) >>> 0) ^ hashString(label))
 
-/** The numbers a column sum may use (both numbers): Grade 2 10 to 99, Grade 3 100 to 999. Grade 1 has no column board. */
+/** The numbers a column sum may use (both numbers): Grade 1 1 to 99 (adding only, no regrouping), Grade 2 10 to 99, Grade 3 100 to 999. */
 export const columnBand = (grade: number): NumberBand => {
   const g = Math.trunc(Number(grade))
-  return g === 2 ? { min: 10, max: 99 } : g === 3 ? { min: 100, max: 999 } : { min: 1, max: 0 }
+  return g === 1 ? { min: 1, max: 99 } : g === 2 ? { min: 10, max: 99 } : g === 3 ? { min: 100, max: 999 } : { min: 1, max: 0 }
 }
 
-/** The biggest sum: Grade 2 to 100, Grade 3 to 999 (there is no thousands column). */
-export const columnSumMax = (grade: number) => (Math.trunc(Number(grade)) === 2 ? 100 : 999)
+/** The biggest sum: Grade 1 to 99 (no regrouping), Grade 2 to 100, Grade 3 to 999 (there is no thousands column). */
+export const columnSumMax = (grade: number) => {
+  const g = Math.trunc(Number(grade))
+  return g === 1 ? 99 : g === 2 ? 100 : 999
+}
 
-/** Do these numbers make a column sum for this grade? Subtraction needs the first number to be bigger. */
+/** True when no column of a + b makes 10 or more (nothing to carry). */
+const noCarry = (a: number, b: number) => a % 10 + b % 10 <= 9 && Math.floor(a / 10) % 10 + Math.floor(b / 10) % 10 <= 9
+
+/** Do these numbers make a column sum for this grade? Subtraction needs the first number to be bigger. Grade 1: adding only, the bigger number 10 or more, no carrying. */
 export const columnFits = (op: ColumnOp, a: unknown, b: unknown, grade: number): boolean => {
   const g = Math.trunc(Number(grade))
-  if (g !== 2 && g !== 3) return false
+  if (g !== 1 && g !== 2 && g !== 3) return false
   const band = columnBand(g)
   if (!inBand(a, band) || !inBand(b, band)) return false
+  if (g === 1) return op === 'add' && (a as number) >= 10 && (a as number) + (b as number) <= columnSumMax(g) && noCarry(a as number, b as number)
   return op === 'add' ? (a as number) + (b as number) <= columnSumMax(g) : (a as number) > (b as number)
 }
 
@@ -435,15 +443,37 @@ export const COLUMN_CONTRAST: ContrastGenerators<ColumnLookAlike> = { column_add
 
 /** A look-alike set for the column board: the same op, grade and seed always give the same set. */
 export const columnLookAlikes = (op: ColumnOp, seed: number, grade?: number): ColumnContrastSet | null =>
-  makeContrastSet(COLUMN_CONTRAST, op === 'add' ? 'column_add' : 'column_subtract', seed, grade)
+  Math.trunc(Number(grade)) === 1 ? null : makeContrastSet(COLUMN_CONTRAST, op === 'add' ? 'column_add' : 'column_subtract', seed, grade)
 
 export const COLUMN_CONTRAST_LIST: PackContrast[] = [
   { method: 'column_add', why: 'Carrying or not: the ones make less than 10, exactly 10, or more than 10.', grades: [2, 3] },
   { method: 'column_subtract', why: 'Untying or not, and a zero in the middle (304 − 128).', grades: [2, 3] },
 ]
 
+/** A 2-digit number and a 1-digit number whose ones make 9 or less. */
+const onesPair = (rand: () => number): ColumnLookAlike => {
+  const o = pickInt(rand, 0, 8)
+  return { a: pickInt(rand, 1, 9) * 10 + o, b: pickInt(rand, 1, 9 - o) }
+}
+
+/** Grade 1 (no carrying): a 2-digit number plus a 1-digit number (usually), or plus a 2-digit number; every column stays under 10. */
+const gradeOnePair = (rand: () => number): ColumnLookAlike => {
+  if (rand() < 0.65) return onesPair(rand)
+  const t = pickInt(rand, 1, 8)
+  const o = pickInt(rand, 0, 8)
+  return { a: t * 10 + o, b: pickInt(rand, 1, 9 - t) * 10 + pickInt(rand, 0, 9 - o) }
+}
+
 /** Two numbers for a column sum: the same op, grade and seed always give the same pair. */
 export const columnPair = (op: ColumnOp, grade: number, seed: number): ColumnLookAlike => {
+  if (Math.trunc(Number(grade)) === 1) {
+    const rand1 = fresh(seed, 'pair|add|1')
+    for (let tries = 0; tries < 40; tries++) {
+      const p = gradeOnePair(rand1)
+      if (columnFits('add', p.a, p.b, 1)) return p
+    }
+    return { a: 23, b: 4 }
+  }
   const g = Math.trunc(Number(grade)) === 3 ? 3 : 2
   const rand = fresh(seed, `pair|${op}|${g}`)
   if (rand() < 0.5) {
@@ -458,6 +488,13 @@ export const columnPair = (op: ColumnOp, grade: number, seed: number): ColumnLoo
     if (columnFits(op, a, b, g)) return { a, b }
   }
   return op === 'add' ? (g === 3 ? { a: 345, b: 278 } : { a: 37, b: 25 }) : g === 3 ? { a: 304, b: 128 } : { a: 52, b: 27 }
+}
+
+/** Two multiples of 10 for a Grade 1 column sum (only the tens change): 30 + 40. The same seed gives the same pair. */
+export const columnTensPair = (seed: number): ColumnLookAlike => {
+  const rand = fresh(seed, 'pair|add|tens')
+  const t = pickInt(rand, 1, 8)
+  return { a: t * 10, b: pickInt(rand, 1, 9 - t) * 10 }
 }
 
 // ---- What the catalog lists --------------------------------------------------------------------------------------

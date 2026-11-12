@@ -9,7 +9,7 @@
  * Number-line methods also have stages(numbers): the hops grouped as { from, to, size, hops }.
  * Flattening the stages gives steps().
  *
- * numbers = { a, b, count? }. What a and b mean per method is in the numbers rule.
+ * numbers = { a, b, count?, c? }. What a and b mean per method is in the numbers rule (c is only used by add_three).
  * steps() are quantity steps { from, to, size }: hops on a number line (only size 1, 10 or 100,
  * except skip_count), or how many things are on the tray / in the ten frame after each stage.
  *
@@ -167,6 +167,79 @@ const makeTen = define({
     { from: n.a, to: 10, size: 10 - n.a },
     { from: 10, to: n.a + n.b, size: n.a + n.b - 10 }
   ]
+});
+
+/** Three single digits per grade: the digits and the sum (Grade 1 sums to 10, Grade 2 from 11 to 20, Grade 3 from 15 to 27). */
+const THREE = {
+  1: { digit: [1, 8], sum: [3, 10] },
+  2: { digit: [1, 9], sum: [11, 20] },
+  3: { digit: [1, 9], sum: [15, 27] }
+};
+
+/**
+ * How to add three numbers: find two that make 10 first (a full ten frame), then add the third.
+ * When the sum is 10 or less (Grade 1) the friendly number is 5 (a full row). `makes` is null when no two make it.
+ * first and second are the pair added first, third is what is left.
+ */
+export const threePlan = (n) => {
+  const v = [n.a, n.b, n.c];
+  const total = v[0] + v[1] + v[2];
+  const target = total <= 10 ? 5 : 10;
+  const pairs = [[0, 1, 2], [0, 2, 1], [1, 2, 0]];
+  const hit = pairs.find(([i, j]) => v[i] + v[j] === target);
+  const [i, j, k] = hit ?? pairs[0];
+  return { first: v[i], second: v[j], third: v[k], pair: [i, j], target, makes: hit ? target : null, total };
+};
+
+/** Put z in a random slot next to a pair. */
+const threeOf = (pair, z, rand) => {
+  const s = pick(rand, 0, 2);
+  return s === 0 ? { a: z, b: pair[0], c: pair[1] } : s === 1 ? { a: pair[0], b: z, c: pair[1] } : { a: pair[0], b: pair[1], c: z };
+};
+const noTenPair = (n) => threePlan(n).makes === null;
+
+const addThree = define({
+  id: 'add_three',
+  label: 'Add three numbers: make a ten first',
+  op: 'add',
+  tool: 'ten_frame',
+  grades: [1, 2, 3],
+  teaches: 'Adding three single digits by finding two that make 10 first, filling a ten frame with them, then adding the third (e.g. 6 + 7 + 4: 6 and 4 make 10, then 10 + 7 = 17).',
+  byGrade: {
+    1: { rule: 'a, b and c are each from 1 to 8 and a + b + c is at most 10; two of them usually make 5.', example: { a: 2, b: 3, c: 4 } },
+    2: { rule: 'a, b and c are each from 1 to 9 and a + b + c is from 11 to 20; two of them usually make 10.', example: { a: 6, b: 7, c: 4 } },
+    3: { rule: 'a, b and c are each from 1 to 9 and a + b + c is from 15 to 27; two of them often make 10.', example: { a: 7, b: 8, c: 3 } }
+  },
+  isValid: (n, grade) =>
+    fits([1, 2, 3], grade, (gr) => {
+      const B = THREE[gr];
+      const sum = n?.a + n?.b + n?.c;
+      return range(n?.a, B.digit[0], B.digit[1]) && range(n?.b, B.digit[0], B.digit[1]) && range(n?.c, B.digit[0], B.digit[1]) && sum >= B.sum[0] && sum <= B.sum[1];
+    }),
+  random: (grade, rand = Math.random) => {
+    const gr = gradeFor([1, 2, 3], grade);
+    if (gr === 1) {
+      const x = pick(rand, 1, 4);
+      return threeOf([x, 5 - x], pick(rand, 1, 5), rand);
+    }
+    const x = pick(rand, 1, 9);
+    const pairFirst = rand() < (gr === 2 ? 0.75 : 0.6);
+    if (!pairFirst) {
+      for (let k = 0; k < 40; k++) {
+        const n = { a: pick(rand, 2, 9), b: pick(rand, 2, 9), c: pick(rand, 2, 9) };
+        if (n.a + n.b + n.c >= THREE[gr].sum[0] && n.a + n.b + n.c <= THREE[gr].sum[1] && noTenPair(n)) return n;
+      }
+    }
+    return threeOf([x, 10 - x], gr === 2 ? pick(rand, 1, 9) : pick(rand, 5, 9), rand);
+  },
+  answer: (n) => n.a + n.b + n.c,
+  steps: (n) => {
+    const p = threePlan(n);
+    return [
+      { from: p.first, to: p.first + p.second, size: p.second },
+      { from: p.first + p.second, to: p.total, size: p.third }
+    ];
+  }
 });
 
 const JUMP_FORWARD = { 2: { a: [11, 99], cap: 100 }, 3: { a: [101, 999], cap: 1000 } };
@@ -366,6 +439,7 @@ export const METHODS = [
   countOn,
   countBack,
   makeTen,
+  addThree,
   jumpForwardToTen,
   countUpMissing,
   skipCount,

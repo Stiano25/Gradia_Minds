@@ -9,7 +9,7 @@
  *   a is the number to build, read, trade, write in expanded form, find or start from; for the tasks that take two
  *   numbers (compare, chart_add, chart_subtract, column_add, column_subtract) a and b are the two numbers.
  * Grade bands: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 1000 (comparing starts lower; the hundred chart
- * starts at 1; the column board is for Grades 2 and 3).
+ * starts at 1; the column board is for Grades 2 and 3, and Grade 1 adds without regrouping).
  */
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random.js';
 import { makeContrastSet } from '../../../core/contrast.js';
@@ -18,14 +18,16 @@ import { piecesOf, untidyPieces } from './logic.js';
 import { chartBand, chartMoveStages, chartNumber, chartPair, chartSumFits } from './chart.js';
 import { COLUMN_CONTRAST_LIST, columnFits, columnLookAlikes, columnPair, columnPlan } from './column.js';
 export const PLACE_VALUE_TOOL_IDS = ['bundles', 'base_ten', 'place_value_chart', 'hundred_chart', 'column_board'];
-/** The grades each tool is for (the column board starts in Grade 2). */
+/** The grades each tool is for (the column board starts in Grade 1 with adding that needs no carrying). */
 export const TOOL_GRADES = {
     bundles: [1, 2, 3],
     base_ten: [1, 2, 3],
     place_value_chart: [1, 2, 3],
     hundred_chart: [1, 2, 3],
-    column_board: [2, 3],
+    column_board: [1, 2, 3],
 };
+/** Tasks that are for fewer grades than their tool (Grade 1 only adds in columns). */
+export const TASK_GRADES = { column_subtract: [2, 3] };
 /** Tasks that take two numbers (a and b). */
 export const TWO_NUMBER_TASKS = ['compare', 'chart_add', 'chart_subtract', 'column_add', 'column_subtract'];
 export const isTwoNumberTask = (task) => TWO_NUMBER_TASKS.includes(task);
@@ -103,7 +105,7 @@ const toolEntry = (id, label, ladder) => ({
     label,
     grades: TOOL_GRADES[id],
     ladder,
-    tasks: TOOL_TASKS[id].map((task) => ({ id: task, ...TASK_LABELS[task], grades: TOOL_GRADES[id] })),
+    tasks: TOOL_TASKS[id].map((task) => ({ id: task, ...TASK_LABELS[task], grades: TASK_GRADES[task] ?? TOOL_GRADES[id] })),
 });
 export const PLACE_VALUE_TOOLS = [
     toolEntry('bundles', 'Bundles of sticks', BUNDLES_LADDER),
@@ -117,7 +119,8 @@ const bandFor = (task, grade) => (task === 'compare' ? compareBand(grade) : piec
 export const toolOffers = (tool, task, grade) => PLACE_VALUE_TOOL_IDS.includes(tool) &&
     TOOL_TASKS[tool].includes(task) &&
     Number.isInteger(grade) &&
-    TOOL_GRADES[tool].includes(grade);
+    TOOL_GRADES[tool].includes(grade) &&
+    (TASK_GRADES[task] ?? [grade]).includes(grade);
 /** Do these numbers fit the task and grade? */
 export const placeValueNumbersFit = (task, n, grade) => {
     if (task === 'find' || task === 'missing')

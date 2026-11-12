@@ -14,6 +14,7 @@ const stemFor = (method, n) => {
   if (method.id === 'skip_count') {
     return `Start at ${n.a}. Count on in ${n.b}s, ${n.count} times. Where do you land?`;
   }
+  if (method.id === 'add_three') return `${n.a} + ${n.b} + ${n.c} = ?`;
   if (method.op === 'add') return `${n.a} + ${n.b} = ?`;
   if (method.op === 'sub') return `${n.a} − ${n.b} = ?`;
   return null;
@@ -22,6 +23,7 @@ const stemFor = (method, n) => {
 const explanationFor = (method, n, answer) => {
   if (method.id === 'count_up_missing') return `Count up from ${n.a} to ${n.b}: the missing number is ${answer}.`;
   if (method.id === 'skip_count') return `Count on in ${n.b}s from ${n.a}, ${n.count} times, to land on ${answer}.`;
+  if (method.id === 'add_three') return `${n.a} + ${n.b} + ${n.c} = ${answer}.`;
   if (method.op === 'add') return `${n.a} + ${n.b} = ${answer}.`;
   return `${n.a} − ${n.b} = ${answer}.`;
 };
@@ -32,7 +34,7 @@ const buildQuestion = (method, n, { outcomeIndex, outcome, level, id, gradeNumbe
   const stem = stemFor(method, n);
   const answer = method.answer(n);
   if (!stem || !Number.isInteger(answer) || answer < 0) return null;
-  const params = { target: answer, a: n.a, b: n.b, ...(n.count !== undefined ? { count: n.count } : {}) };
+  const params = { target: answer, a: n.a, b: n.b, ...(n.count !== undefined ? { count: n.count } : {}), ...(n.c !== undefined ? { c: n.c } : {}) };
   return numericEntryQuestion({
     id, stem, params, outcomeIndex, outcome, difficulty: DIFFICULTY_BY_LEVEL[level] || 'intermediate',
     explanation: explanationFor(method, n, answer), extra: { engineMethod: method.id }
@@ -95,7 +97,7 @@ export const twistEngineQuestion = (question = {}, { gradeNumber, random = Math.
     const method = METHOD_BY_ID.get(question?.engineMethod);
     if (!method) return { ok: false, reason: 'unknown engine method' };
     const p = question.params || {};
-    const same = (n) => n.a === p.a && n.b === p.b && n.count === p.count;
+    const same = (n) => n.a === p.a && n.b === p.b && n.count === p.count && n.c === p.c;
     const grade = Number(gradeNumber);
     for (let i = 0; i < 20; i++) {
       const n = method.random(grade, random);

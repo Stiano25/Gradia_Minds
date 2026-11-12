@@ -243,7 +243,7 @@ test('column board: the zero decision, chips and look-alike sets', () => {
   }
   const sub3 = columnLookAlikes('subtract', 3, 3).items[2].item;
   assert.ok(columnPlan('subtract', sub3.a, sub3.b).steps.some((s) => s.kind === 'untie_zero'));
-  assert.equal(columnBand(1).min > columnBand(1).max, true);
+  assert.equal(columnBand(4).min > columnBand(4).max, true);
 });
 
 test('column board: ladder levels pick sums with the right amount of regrouping', () => {
@@ -259,7 +259,7 @@ test('column board: ladder levels pick sums with the right amount of regrouping'
 test('items: the two new tools make valid, deterministic items that fit their grades', () => {
   for (const tool of ['hundred_chart', 'column_board']) for (const task of TOOL_TASKS[tool]) for (const grade of [1, 2, 3]) for (let seed = 1; seed <= 60; seed++) {
     const item = makePlaceValueItem({ tool, task, grade, seed, mode: 'try' });
-    if (tool === 'column_board' && grade === 1) { assert.equal(item, null); continue; }
+    if (tool === 'column_board' && grade === 1 && task === 'column_subtract') { assert.equal(item, null); continue; } // Grade 1 only adds in columns
     assert.ok(item, `${tool} ${task} ${grade}`);
     assert.equal(isValidPlaceValueItem(item), true, JSON.stringify(item));
     assert.deepEqual(makePlaceValueItem({ tool, task, grade, seed, mode: 'try' }), item);
@@ -274,7 +274,9 @@ test('catalog: the hundred chart and column board are listed with grades, tasks,
   const hc = cat.tools.find((t) => t.id === 'hundred_chart');
   const cb = cat.tools.find((t) => t.id === 'column_board');
   assert.deepEqual(hc.grades, [1, 2, 3]);
-  assert.deepEqual(cb.grades, [2, 3]);
+  assert.deepEqual(cb.grades, [1, 2, 3]);
+  assert.deepEqual(cb.tasks.find((t) => t.id === 'column_add').grades, [1, 2, 3]);
+  assert.deepEqual(cb.tasks.find((t) => t.id === 'column_subtract').grades, [2, 3]);
   assert.deepEqual(hc.tasks.map((t) => t.id), ['find', 'move', 'missing', 'chart_add', 'chart_subtract']);
   assert.deepEqual(cb.tasks.map((t) => t.id), ['column_add', 'column_subtract']);
   assert.deepEqual(liveLevels(hc.ladder).map((l) => l.level), [0, 1, 2, 3]);
@@ -293,8 +295,8 @@ test('planner: new tools are validated, fall back safely and keep both numbers f
   const chart = { tool: 'hundred_chart', task: 'chart_add', numbers: { a: 34, b: 25 }, grade: 2, mode: 'show' };
   assert.deepEqual(planPlaceValueItem(chart, 2).numbers, { a: 34, b: 25 });
   assert.deepEqual(planPlaceValueItem({ tool: 'hundred_chart', task: 'find', numbers: { a: 47 }, mode: 'show' }, 2).numbers, { a: 47, b: 0 });
-  const fb = planPlaceValueItem(good, 1);
-  assert.ok(fb && fb.tool !== 'column_board' && isValidPlaceValueItem(fb));
+  const fb = planPlaceValueItem(good, 1); // Grade 1 has no column subtract: it falls back to column add
+  assert.ok(fb && fb.tool === 'column_board' && fb.task === 'column_add' && isValidPlaceValueItem(fb));
   for (const raw of [
     { tool: 'column_board', task: 'column_add', numbers: { a: 99, b: 99 }, mode: 'show' },
     { tool: 'column_board', task: 'column_subtract', numbers: { a: 20, b: 90 }, mode: 'try' },
@@ -306,7 +308,7 @@ test('planner: new tools are validated, fall back safely and keep both numbers f
     assert.equal(f.grade, grade);
   }
   assert.ok(placeValueMenu(2).tools.some((t) => t.id === 'column_board'));
-  assert.ok(!placeValueMenu(1).tools.some((t) => t.id === 'column_board'));
+  assert.ok(placeValueMenu(1).tools.some((t) => t.id === 'column_board'));
   assert.ok(placeValueMenu(1).tools.some((t) => t.id === 'hundred_chart'));
 });
 

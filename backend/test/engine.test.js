@@ -107,8 +107,8 @@ test('plan prompt lists only engine methods and story things', () => {
 
 const M = (id) => getMethod(id);
 
-test('registry: eleven methods, each with the shared shape and a valid example', () => {
-  assert.equal(METHODS.length, 11);
+test('registry: twelve methods, each with the shared shape and a valid example', () => {
+  assert.equal(METHODS.length, 12);
   for (const m of METHODS) {
     assert.ok(['add', 'sub', 'count', 'skip'].includes(m.op), m.id);
     assert.ok(['number_line', 'counting_tray', 'ten_frame'].includes(m.tool), m.id);

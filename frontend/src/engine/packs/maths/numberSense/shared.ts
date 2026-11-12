@@ -81,7 +81,7 @@ export const otherThing = (seed: number, label: string, other: string, ids: read
 
 /** A piece to sort or put in a pattern: a thing from the catalog, or a coloured disc (big or small). */
 export type NsColour = 'red' | 'blue' | 'yellow' | 'green'
-export type NsPiece = { id: string; name: string; thing?: string; colour?: NsColour; size?: 'big' | 'small' }
+export type NsPiece = { id: string; name: string; thing?: string; colour?: NsColour; size?: 'big' | 'small'; /** A thing drawn smaller than full size (ordering by size), 0 to 1. */ scale?: number }
 
 export const COLOUR_HEX: Record<NsColour, string> = { red: '#DC2626', blue: '#2563EB', yellow: '#EAB308', green: '#16A34A' }
 export const COLOURS: NsColour[] = ['red', 'blue', 'yellow', 'green']

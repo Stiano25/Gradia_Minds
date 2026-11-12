@@ -3,11 +3,12 @@
  * Mirrors backend/engine/methods/index.js (same rules; test/engine.test.js checks the server copy
  * and that random(grade) / isValid(numbers, grade) agree with this file).
  *
- * numbers = { a, b, count? }. What a and b mean per method:
+ * numbers = { a, b, count?, c? }. What a and b mean per method:
  *   count_all, take_away, count_on, count_back, make_ten, jump_*: a and b as in "a + b" / "a − b"
  *   add_tens_ones, sub_tens_ones: a + b / a − b, b is a 2-digit number (tens first, then ones)
  *   count_up_missing: a + ? = b (b is the total)
  *   skip_count: a is the start, b the jump size, count the number of jumps
+ *   add_three: a + b + c (three single digits; two of them often make 10)
  * steps() are quantity steps { from, to, size }: hops on a number line (only size 1, 10 or 100,
  * except skip_count), or how many things are on the tray / in the ten frame after each stage.
  * stages() (number-line methods) group the hops: { from, to, size, hops }; flattening them gives steps().
@@ -18,7 +19,7 @@
  */
 import * as jumpBackToTen from './jumpBackToTen'
 
-export type EngineNumbers = { a: number; b: number; count?: number }
+export type EngineNumbers = { a: number; b: number; count?: number; c?: number }
 export type MethodStep = { from: number; to: number; size: number }
 export type MethodStage = { from: number; to: number; size: number; hops: number }
 export type MethodOp = 'add' | 'sub' | 'count' | 'skip'
@@ -184,6 +185,74 @@ const makeTen: EngineMethod = {
   random: (_g, r = Math.random) => {
     const a = pick(r, 6, 9)
     return { a, b: pick(r, 11 - a, 9) }
+  },
+}
+
+/** Three single digits per grade: the digits and the sum (Grade 1 sums to 10, Grade 2 from 11 to 20, Grade 3 from 15 to 27). */
+const THREE: Record<number, { digit: [number, number]; sum: [number, number] }> = {
+  1: { digit: [1, 8], sum: [3, 10] },
+  2: { digit: [1, 9], sum: [11, 20] },
+  3: { digit: [1, 9], sum: [15, 27] },
+}
+
+/**
+ * How to add three numbers: find two that make 10 first (a full ten frame), then add the third.
+ * When the sum is 10 or less (Grade 1) the friendly number is 5 (a full row). `makes` is null when no two make it.
+ * first and second are the pair added first, third is what is left. Keep in step with addThreeDecision (packs/maths/decisions.ts).
+ */
+export const threePlan = (n: EngineNumbers) => {
+  const v = [n.a, n.b, n.c as number]
+  const total = v[0] + v[1] + v[2]
+  const target = total <= 10 ? 5 : 10
+  const pairs: [number, number, number][] = [[0, 1, 2], [0, 2, 1], [1, 2, 0]]
+  const hit = pairs.find(([i, j]) => v[i] + v[j] === target)
+  const [i, j, k] = hit ?? pairs[0]
+  return { first: v[i], second: v[j], third: v[k], pair: [i, j] as [number, number], target, makes: hit ? target : null, total }
+}
+
+/** Put z in a random slot next to a pair. */
+const threeOf = (pair: [number, number], z: number, rand: () => number): EngineNumbers => {
+  const s = pick(rand, 0, 2)
+  return s === 0 ? { a: z, b: pair[0], c: pair[1] } : s === 1 ? { a: pair[0], b: z, c: pair[1] } : { a: pair[0], b: pair[1], c: z }
+}
+const noTenPair = (n: EngineNumbers) => threePlan(n).makes === null
+
+const addThree: EngineMethod = {
+  id: 'add_three',
+  label: 'Add three numbers: make a ten first',
+  op: 'add',
+  tool: 'ten_frame',
+  grades: [1, 2, 3],
+  isValid: (n, g) =>
+    fits([1, 2, 3], g, (gr) => {
+      const B = THREE[gr]
+      const sum = n.a + n.b + (n.c as number)
+      return within(n.a, B.digit[0], B.digit[1]) && within(n.b, B.digit[0], B.digit[1]) && within(n.c, B.digit[0], B.digit[1]) && sum >= B.sum[0] && sum <= B.sum[1]
+    }),
+  answer: (n) => n.a + n.b + (n.c as number),
+  steps: (n) => {
+    const p = threePlan(n)
+    return [
+      { from: p.first, to: p.first + p.second, size: p.second },
+      { from: p.first + p.second, to: p.total, size: p.third },
+    ]
+  },
+  title: (n) => ({ before: `${n.a} + ${n.b} + ${n.c} = `, after: '' }),
+  random: (g, r = Math.random) => {
+    const gr = gradeFor([1, 2, 3], g)
+    if (gr === 1) {
+      const x = pick(r, 1, 4)
+      return threeOf([x, 5 - x], pick(r, 1, 5), r)
+    }
+    const x = pick(r, 1, 9)
+    const pairFirst = r() < (gr === 2 ? 0.75 : 0.6)
+    if (!pairFirst) {
+      for (let k = 0; k < 40; k++) {
+        const n = { a: pick(r, 2, 9), b: pick(r, 2, 9), c: pick(r, 2, 9) }
+        if (n.a + n.b + n.c >= THREE[gr].sum[0] && n.a + n.b + n.c <= THREE[gr].sum[1] && noTenPair(n)) return n
+      }
+    }
+    return threeOf([x, 10 - x], gr === 2 ? pick(r, 1, 9) : pick(r, 5, 9), r)
   },
 }
 
@@ -393,6 +462,7 @@ export const METHODS: EngineMethod[] = [
   countOn,
   countBack,
   makeTen,
+  addThree,
   jumpForwardToTen,
   countUpMissing,
   skipCount,

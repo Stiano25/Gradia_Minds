@@ -54,6 +54,7 @@ export const validateSkillMap = () => {
         const tool = toolById.get(st.tool);
         if (!tool) problems.push(`${at}: unknown tool ${st.tool}`);
         else {
+          if (st.only !== undefined && !(st.only === 'tens' && st.tool === 'column_board')) problems.push(`${at}: unknown option only:${st.only} on ${st.tool}`);
           const taskIds = new Set((tool.tasks || []).map((t) => t.id ?? t));
           for (const task of [st.task, ...(st.tasks || [])].filter(Boolean)) {
             if (!taskIds.has(task)) problems.push(`${at}: unknown task ${task} on ${st.tool}`);

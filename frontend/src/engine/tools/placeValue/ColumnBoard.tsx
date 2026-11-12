@@ -58,8 +58,9 @@ const Board = ({
   onNumbersChange,
   onEvent,
 }: PlaceValueToolProps & { task: PlaceValueTask }) => {
-  const op: ColumnOp = task === 'column_subtract' ? 'subtract' : 'add'
-  const g = grade >= 3 ? 3 : 2
+  // Grade 1 only adds, and only without carrying
+  const g = grade >= 3 ? 3 : grade <= 1 ? 1 : 2
+  const op: ColumnOp = task === 'column_subtract' && g !== 1 ? 'subtract' : 'add'
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => columnPairAtLevel(op, g, seed, toolLevel))
   const given = numbers ?? own

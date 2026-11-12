@@ -257,7 +257,7 @@ export const AdminEnginePlayground = () => {
     setMethodId(id)
     setNumbers(getMethod(id).random(g))
   }
-  const setNumber = (key: 'a' | 'b' | 'count', raw: string) =>
+  const setNumber = (key: 'a' | 'b' | 'count' | 'c', raw: string) =>
     setNumbers((n) => ({ ...n, [key]: raw === '' ? Number.NaN : Number(raw) }))
 
   const problems = useMemo(() => catalogProblems(), [])
@@ -499,9 +499,9 @@ export const AdminEnginePlayground = () => {
               ))}
             </div>
             <div className="flex flex-wrap items-end gap-3">
-              {(['a', 'b', ...(methodId === 'skip_count' ? (['count'] as const) : [])] as const).map((key) => (
+              {(['a', 'b', ...(methodId === 'add_three' ? (['c'] as const) : []), ...(methodId === 'skip_count' ? (['count'] as const) : [])] as const).map((key) => (
                 <label key={key} className="text-sm font-bold text-slate-700">
-                  {key === 'a' ? (methodId === 'skip_count' ? 'Start' : 'First') : key === 'b' ? (methodId === 'skip_count' ? 'Jump size' : methodId === 'count_up_missing' ? 'Total' : 'Second') : 'Jumps'}
+                  {key === 'a' ? (methodId === 'skip_count' ? 'Start' : 'First') : key === 'b' ? (methodId === 'skip_count' ? 'Jump size' : methodId === 'count_up_missing' ? 'Total' : 'Second') : key === 'c' ? 'Third' : 'Jumps'}
                   <input
                     type="number"
                     inputMode="numeric"

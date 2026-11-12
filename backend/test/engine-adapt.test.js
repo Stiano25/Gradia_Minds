@@ -119,11 +119,11 @@ test('twistEngineQuestion: different numbers, grading equals method.answer', () 
         const r = twistEngineQuestion(q, { gradeNumber: g });
         assert.ok(r.ok, `${m.id} g${g}`);
         const t = r.question;
-        assert.ok(t.params.a !== q.params.a || t.params.b !== q.params.b || t.params.count !== q.params.count);
+        assert.ok(t.params.a !== q.params.a || t.params.b !== q.params.b || t.params.count !== q.params.count || t.params.c !== q.params.c);
         assert.equal(t.id, q.id);
         assert.equal(t.learningOutcomeKey, q.learningOutcomeKey);
         assert.equal(t.difficulty, q.difficulty);
-        assert.equal(expectedNumericForQuestion(t), METHOD_BY_ID.get(m.id).answer({ a: t.params.a, b: t.params.b, ...(t.params.count !== undefined ? { count: t.params.count } : {}) }));
+        assert.equal(expectedNumericForQuestion(t), METHOD_BY_ID.get(m.id).answer({ a: t.params.a, b: t.params.b, ...(t.params.count !== undefined ? { count: t.params.count } : {}), ...(t.params.c !== undefined ? { c: t.params.c } : {}) }));
         covered++;
       }
     }

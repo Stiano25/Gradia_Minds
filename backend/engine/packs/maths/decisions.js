@@ -95,6 +95,36 @@ export const makeTenDecision = (a, b) => ({
     },
     rule: 'Fill the ten first, then add the rest.',
 });
+// ---- Ten frame: which two make 10 first? -----------------------------------------------------------------------------
+/**
+ * Add three numbers: which two do we add first? The two that make 10 (a full ten frame); a sum of 10 or less looks for 5 (a full row).
+ * When no two make it, the right answer is "none". Keep in step with threePlan (methods/index.ts).
+ */
+export const addThreeDecision = (a, b, c) => {
+    const v = [a, b, c];
+    const target = a + b + c <= 10 ? 5 : 10;
+    const pairs = [['ab', 0, 1, 2], ['ac', 0, 2, 1], ['bc', 1, 2, 0]];
+    const hit = pairs.find(([, i, j]) => v[i] + v[j] === target);
+    const reasons = {};
+    for (const [id, i, j, k] of pairs) {
+        const sum = v[i] + v[j];
+        if (hit && hit[0] === id)
+            reasons[id] = `Yes. ${v[i]} and ${v[j]} make ${target}. Then we only add the ${v[k]} that is left.`;
+        else
+            reasons[id] = hit ? `${v[i]} and ${v[j]} make ${sum}, not ${target}. Look for the two that make ${target}.` : `${v[i]} and ${v[j]} make ${sum}, not ${target}. No two of these make ${target}.`;
+    }
+    reasons.none = hit
+        ? `Look again. ${v[hit[1]]} and ${v[hit[2]]} make ${target}, so we add those first.`
+        : `Yes. No two of these make ${target}, so we add two of them first, then add the third.`;
+    return {
+        id: 'add_three_pair',
+        prompt: `Which two make ${target} first?`,
+        options: [...pairs.map(([id, i, j]) => ({ id, label: `${v[i]} and ${v[j]}` })), { id: 'none', label: `None make ${target}` }],
+        correct: hit ? hit[0] : 'none',
+        reasons,
+        rule: `Look for two that make ${target}. Add them first, then add the third.`,
+    };
+};
 // ---- Word problems: which story, and what is asked ------------------------------------------------
 const STORY_CHOICES = {
     joining: { picture: 'join_groups', label: 'Some, then more come' },
@@ -181,6 +211,7 @@ export const hundredCallout = (v) => (v > 0 && v % 100 === 0 ? `${v}, a new hund
 const LINE_DECISION_METHODS = ['add_tens_ones', 'sub_tens_ones', 'count_up_missing'];
 const lineSample = lineDecision(10, [100, 10, 1]);
 const hopSample = hopSizeDecision({ from: 0, to: 10, size: 10, hops: 1 }, [100, 10, 1]);
+const addThreeSample = addThreeDecision(6, 7, 4);
 const plainOptions = (d) => d.options.map((o) => ({ id: o.id, label: o.label }));
 export const MATHS_DECISIONS = [
     { id: 'line_which', tool: 'number_line', methods: LINE_DECISION_METHODS, prompt: lineSample.prompt, options: plainOptions(lineSample), rule: lineSample.rule, grades: [1, 2, 3] },
@@ -208,6 +239,15 @@ export const MATHS_DECISIONS = [
         ],
         rule: 'Fill the ten first, then add the rest.',
         grades: [1, 2],
+    },
+    {
+        id: 'add_three_pair',
+        tool: 'ten_frame',
+        methods: ['add_three'],
+        prompt: addThreeSample.prompt,
+        options: plainOptions(addThreeSample),
+        rule: addThreeSample.rule,
+        grades: [1, 2, 3],
     },
     {
         id: 'story_type',

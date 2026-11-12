@@ -79,6 +79,7 @@ export const NS_TASK_LABELS: Record<NsTask, { label: string; short: string }> = 
   sort_rule: { label: 'Sort by a rule', short: 'Sort things by colour, size or kind' },
   sort_find_rule: { label: 'What was my rule?', short: 'A sorted set is shown; find the rule' },
   sort_odd: { label: 'Odd one out', short: 'Find the one that is different, and say what the others share' },
+  order_size: { label: 'Order by size', short: 'Touch 3 to 5 things from smallest to biggest, then back from biggest to smallest' },
   pattern_continue: { label: 'Continue the pattern', short: 'AB, ABB or ABC: what comes next?' },
   pattern_missing: { label: 'Find the missing piece', short: 'One piece is missing from the pattern' },
   pattern_unit: { label: 'The part that repeats', short: 'Name the unit that repeats' },
@@ -123,6 +124,7 @@ export const SORTING_LADDER: ToolLadder = [
   { level: 1, id: 'sort_by_size_or_kind', label: 'Sort by size or kind', short: 'The rule is told; kind comes from what a thing is', status: 'live' },
   { level: 2, id: 'find_the_rule', label: 'What was my rule?', short: 'A sorted set is shown; the child finds the rule', status: 'live' },
   { level: 3, id: 'odd_one_out', label: 'Odd one out', short: 'Find the one that is different and say why', status: 'live' },
+  { level: 4, id: 'order_by_size', label: 'Order by size', short: 'Smallest to biggest, then biggest to smallest; say why the order flips', status: 'live' },
 ]
 
 export const PATTERNS_LADDER: ToolLadder = [
@@ -171,7 +173,7 @@ export const nsTaskForLevel = (tool: NsTool, level: number): NsTask => {
     case 'number_bonds':
       return at<BondTask>(['bond_whole', 'bond_missing', 'bond_ways', 'bond_missing'])
     case 'sorting':
-      return at<SortTask>(['sort_rule', 'sort_rule', 'sort_find_rule', 'sort_odd'])
+      return at<SortTask>(['sort_rule', 'sort_rule', 'sort_find_rule', 'sort_odd', 'order_size'])
     case 'patterns':
       return at<PatternTask>(['pattern_continue', 'pattern_continue', 'pattern_grow', 'pattern_number'])
     case 'ordinals':
@@ -355,6 +357,9 @@ const DECISION_SPECS: DecisionSpec[] = [
   { id: 'sort_rule', tool: 'sorting', task: 'sort_find_rule' },
   { id: 'odd_which', tool: 'sorting', task: 'sort_odd' },
   { id: 'odd_why', tool: 'sorting', task: 'sort_odd' },
+  { id: 'order_next', tool: 'sorting', task: 'order_size' },
+  { id: 'order_back', tool: 'sorting', task: 'order_size' },
+  { id: 'order_flip', tool: 'sorting', task: 'order_size' },
   { id: 'pattern_next', tool: 'patterns', task: 'pattern_continue' },
   { id: 'pattern_missing', tool: 'patterns', task: 'pattern_missing' },
   { id: 'pattern_unit', tool: 'patterns', task: 'pattern_unit' },

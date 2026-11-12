@@ -37,7 +37,7 @@ export const DiscAt = ({ colour, size, x, y, opacity = 1 }: { colour: keyof type
 
 /** A piece of a pattern or a sorting set: a thing or a disc. */
 export const PieceAt = ({ piece, x, y, size = 10, opacity = 1 }: { piece: NsPiece; x: number; y: number; size?: number; opacity?: number }) =>
-  piece.thing ? <ThingAt id={piece.thing} x={x} y={y} size={size} opacity={opacity} /> : <DiscAt colour={piece.colour ?? 'red'} size={piece.size ?? 'big'} x={x} y={y} opacity={opacity} />
+  piece.thing ? <ThingAt id={piece.thing} x={x} y={y} size={size * (piece.scale ?? 1)} opacity={opacity} /> : <DiscAt colour={piece.colour ?? 'red'} size={piece.size ?? 'big'} x={x} y={y} opacity={opacity} />
 
 /** A small piece drawn on its own (for answer buttons). */
 export const PieceChip = ({ piece, className = 'h-8 w-8' }: { piece: NsPiece; className?: string }) => (

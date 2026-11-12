@@ -50,8 +50,11 @@ test('allPrerequisitesOf is transitive and has no repeats', () => {
   assert.deepEqual(allPrerequisitesOf('1C1'), []);
 });
 
-test('gap steps with no tool have no stages, and concept, whole number and fraction steps have no word stage', () => {
-  for (const id of ['1C3', '1A5', '2A4', '3A3']) assert.deepEqual(getStep(id).stages, []);
+test('every step has stages (no tool gaps left), and concept, whole number and fraction steps have no word stage', () => {
+  for (const s of SKILL_STEPS) assert.ok(s.stages.length > 0, `${s.id} has no stages`);
+  assert.deepEqual(getStep('1C3').stages, [{ tool: 'sorting', kind: 'pack', task: 'order_size' }]);
+  for (const id of ['1A5', '2A4', '3A3']) assert.deepEqual(getStep(id).stages.map((x) => x.tool || x.storyType), ['add_three', 'joining']);
+  assert.ok(SKILL_STEPS.every((s) => !s.why?.isNew), 'every why question is an engine decision now');
   for (const s of SKILL_STEPS.filter((x) => ['concept', 'whole_numbers', 'fractions'].includes(x.subStrand))) {
     assert.ok(!s.stages.some((st) => st.kind === 'word'), s.id);
   }
