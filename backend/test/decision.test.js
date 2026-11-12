@@ -119,6 +119,9 @@ test('decision result: errorKind decision on a miss, and the decision id is alwa
 test('story decision: a reason per story type, and what the question asks', () => {
   assert.match(storyDecision('taking_away').reasons.taking_away, /Some went away, so the group gets smaller: taking away\./);
   assert.match(storyDecision('joining').reasons.joining, /bigger/);
+  assert.ok(storyDecision('joining', 1).options.every((o) => o.id !== 'equal_groups'), 'Grade 1 is not offered equal groups');
+  for (const g of [2, 3]) assert.equal(storyDecision('joining', g).options.length, 5);
+  assert.equal(storyDecision('equal_groups', 2).correct, 'equal_groups');
   assert.equal(storyDecision('part_whole').options.find((o) => o.id === 'part_whole').picture, 'part_whole_bar');
   assert.equal(askedReason('joining', 'result'), 'The question asks for the total.');
   assert.equal(askedReason('part_whole', 'whole'), 'The question asks for the total.');

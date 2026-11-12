@@ -34,7 +34,8 @@ export const SkipLineTool = ({ task = 'skip_count', n, b, grade = 1, seed = 1, t
   const hopSteps = scene.steps.map((s, i) => ({ i, hop: s.meta?.hop as number | undefined })).filter((h) => h.hop !== undefined) as { i: number; hop: number }[]
   const started = run.idx >= 0
   const shown = started ? hopSteps.filter((h) => run.idx >= h.i).length : 0
-  const landed = started ? hopSteps.filter((h) => run.done > h.i).length : 0
+  // Show me says the landing as soon as a hop starts, so the title and the line count it then; the child's modes wait for the answer
+  const landed = started ? hopSteps.filter((h) => (run.mode === 'show' ? run.idx >= h.i : run.done > h.i)).length : 0
   const pos = (v: number) => X0 + (v / total) * (X1 - X0)
   const counts = Array.from({ length: landed }, (_, i) => (i + 1) * step)
   const factAt = idOf('skip_times_fact')

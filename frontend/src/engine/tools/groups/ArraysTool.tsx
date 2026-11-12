@@ -31,7 +31,9 @@ export const ArraysTool = ({ task = 'array_read', n, b, grade = 2, seed = 1, too
   const idOf = (id: string) => scene.steps.findIndex((s) => s.id === id)
   const { n: rows, b: cols, total } = scene
   const turnTask = scene.task === 'array_turn'
-  const turned = turnTask && run.idx >= idOf('ar_turn') && run.idx >= 0
+  // turned from the moment the turn step starts, and it stays turned when the run ends (until the child starts again)
+  const turnIdx = idOf('ar_turn')
+  const turned = turnTask && turnIdx >= 0 && (run.idx >= turnIdx || run.done > turnIdx)
   const factDone = turnTask && run.done > idOf('array_turned_fact')
   const allDone = run.done >= scene.steps.length
   const totalDone = !turnTask && run.done > idOf('array_total')

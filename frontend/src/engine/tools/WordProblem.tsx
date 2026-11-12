@@ -78,7 +78,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const chips = useMemo(() => numberChips(story, level >= 6 ? order.map((r) => story.numbers[r]) : knownValues), [story, level, order, knownValues])
   const thingWord = thingName(story.thingId, 2)
   /** The Story step is a decision: which kind of story is it? */
-  const sd = useMemo(() => storyDecision(story.storyType), [story.storyType])
+  const sd = useMemo(() => storyDecision(story.storyType, item.grade), [story.storyType, item.grade])
 
   const [mode, setModeState] = useState<'idle' | OfferedMode>('idle')
   const modeRef = useRef<'idle' | OfferedMode>('idle')

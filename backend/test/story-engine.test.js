@@ -499,3 +499,15 @@ test('equal groups: the decision names equal groups, and the story is told in ti
     assert.ok(s.wordChips.every((c) => WORD_BANK_BY_ID.get(c.id).storyTypes.includes('equal_groups')));
   }
 });
+
+test('equal groups: sticks sit in bundles only when each group has ten', () => {
+  let seen = 0;
+  for (let seed = 1; seed <= 200; seed++) for (const grade of [2, 3]) for (const ladderLevel of [3, 4]) {
+    const s = serverMake({ storyType: 'equal_groups', grade, ladderLevel, seed, thingId: 'stick' });
+    if (s.thingId !== 'stick') continue;
+    seen += 1;
+    const text = s.sentences.map((x) => x.text).join(' ');
+    if (s.numbers.size !== 10) assert.doesNotMatch(text, /bundle/, `size ${s.numbers.size}: ${text}`);
+  }
+  assert.ok(seen > 0, 'sticks came up');
+});

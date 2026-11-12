@@ -120,9 +120,10 @@ const STORY_NOT = {
 };
 const STORY_RULE = 'Ask: does the group get bigger, get smaller, are there two parts, are two groups side by side, or does every group have the same number in it?';
 /** The Story step as a decision: which kind of story is it? */
-export const storyDecision = (storyType) => {
-    const ids = Object.keys(STORY_CHOICES);
-    const correct = STORY_CHOICES[storyType] ? storyType : 'joining';
+export const storyDecision = (storyType, grade) => {
+    // Grade 1 has no equal groups story, so its card is not offered there
+    const ids = Object.keys(STORY_CHOICES).filter((id) => !(grade === 1 && id === 'equal_groups' && storyType !== 'equal_groups'));
+    const correct = STORY_CHOICES[storyType] && ids.includes(storyType) ? storyType : 'joining';
     const reasons = {};
     for (const id of ids)
         reasons[id] = id === correct ? STORY_SAYS[id] : STORY_NOT[correct];

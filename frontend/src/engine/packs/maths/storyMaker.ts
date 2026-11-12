@@ -271,7 +271,8 @@ export const makeStory = (input: StoryInput): Story => {
   const kinds = kind === 'animate' ? [['big', 'small']] : [['big', 'small'], ['red', 'blue']]
   const [k1, k2] = pickOne(rand, kinds)
 
-  const box = GROUP_CONTAINERS[thing.id] ?? { one: 'group', many: 'groups' }
+  // a bundle always means ten, so sticks only sit in bundles when each group has ten
+  const box = thing.id === 'stick' && numbers.size !== 10 ? { one: 'pile', many: 'piles' } : (GROUP_CONTAINERS[thing.id] ?? { one: 'group', many: 'groups' })
   const ctx: Ctx = { name, name2, thing: thing.many, place: setting.phrase, numbers, words: level === 5, d: 0, k1, k2, c: box.one, cs: box.many, gender: nameGender(name), mentioned: false }
   const full = equationSentence(type, numbers, null)
   const shown = equationSentence(type, numbers, level <= 1 ? unknownRole : null)

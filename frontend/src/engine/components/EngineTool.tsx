@@ -28,7 +28,11 @@ import { GP_TOOL_IDS } from '../packs/maths/groups/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
-type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | 'seed' | 'grade' | 'representation' | 'task'>>
+type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | 'seed' | 'grade' | 'representation' | 'task'>> & {
+  /** Number concept and groups items from the planner carry their numbers here (numbers.a and numbers.b also work). */
+  n?: number
+  b?: number
+}
 
 type EngineToolProps = {
   item: Pick<EngineLessonItem, 'method' | 'tool' | 'thing' | 'numbers'> & WordFields
@@ -72,8 +76,8 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     // number concept tools: numbers.a is the main number and numbers.b the second set or position (0 = let the engine choose)
     const ns = {
       task: item.task,
-      n: item.numbers?.a || undefined,
-      b: item.numbers?.b || undefined,
+      n: item.n || item.numbers?.a || undefined,
+      b: item.b || item.numbers?.b || undefined,
       grade: item.grade ?? grade ?? 1,
       seed: item.seed ?? 1,
       toolLevel,
@@ -95,8 +99,8 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     // groups tools: numbers.a is the number of groups, rows, hops or bundles and numbers.b how many in each (0 = let the engine choose)
     const gp = {
       task: item.task,
-      n: item.numbers?.a || undefined,
-      b: item.numbers?.b || undefined,
+      n: item.n || item.numbers?.a || undefined,
+      b: item.b || item.numbers?.b || undefined,
       grade: item.grade ?? grade ?? 1,
       seed: item.seed ?? 1,
       toolLevel,
