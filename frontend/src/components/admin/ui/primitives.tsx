@@ -12,7 +12,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import { MagnifyingGlass, X, CaretDown, Check, type Icon } from '@phosphor-icons/react'
+import { Link } from 'react-router-dom'
+import { MagnifyingGlass, X, CaretDown, Check, ArrowUpRight, type Icon } from '@phosphor-icons/react'
 import { Button } from './Button'
 
 /* ---------- Panel ---------- */
@@ -80,6 +81,38 @@ export const StatRow = ({
       </div>
     ))}
   </dl>
+)
+
+/* ---------- Stat tile: crisp linked number tile (no shadow at rest) ---------- */
+export const StatTile = ({
+  to,
+  label,
+  value,
+  note,
+  warn,
+}: {
+  to: string
+  label: string
+  value: string | number
+  note?: string
+  /** Tint the number sun (use only when the value signals a gap). */
+  warn?: boolean
+}) => (
+  <Link
+    to={to}
+    className="group relative block rounded-[14px] border border-[#ECEAF2] bg-white p-[18px] transition-[border-color,box-shadow,scale] duration-150 ease-out hover:border-[#D3CEE0] hover:shadow-adm-card active:scale-[0.98] sm:p-5"
+  >
+    <ArrowUpRight
+      size={16}
+      aria-hidden
+      className="absolute right-4 top-4 text-adm-muted transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+    />
+    <p className="pr-6 text-[13px] text-adm-muted">{label}</p>
+    <p className={`tnum mt-2 font-display text-[32px] font-semibold leading-none tracking-tight ${warn ? 'text-deep-sun' : ''}`}>
+      {value}
+    </p>
+    {note && <p className="tnum mt-1.5 text-[12px] text-adm-muted">{note}</p>}
+  </Link>
 )
 
 /* ---------- Status pill ---------- */

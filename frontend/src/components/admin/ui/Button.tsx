@@ -18,7 +18,7 @@ const sizes: Record<Size, string> = {
 }
 
 export const buttonClass = (variant: Variant = 'primary', size: Size = 'md', extra = '') =>
-  `press inline-flex shrink-0 items-center justify-center rounded-xl font-medium whitespace-nowrap disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${extra}`
+  `inline-flex shrink-0 items-center justify-center rounded-xl font-medium whitespace-nowrap transition-[scale,background-color,color,box-shadow] duration-[120ms] ease-out [&:not(:disabled)]:active:scale-[0.97] disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${extra}`
 
 type Common = { variant?: Variant; size?: Size; icon?: Icon; loading?: boolean; children?: ReactNode }
 
