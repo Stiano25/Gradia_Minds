@@ -1,12 +1,14 @@
 /**
- * Place value items: the three tools (bundles of sticks, base-ten blocks, place value chart), what each can
- * be asked to do, the numbers that fit each grade, tool ladders, look-alike pairs for comparing, and the
+ * Place value items: the five tools (bundles of sticks, base-ten blocks, place value chart, hundred chart, column
+ * board), what each can be asked to do, the numbers that fit each grade, tool ladders, look-alike pairs, and the
  * check a planner request must pass. Pure logic. Mirrors backend/engine/packs/maths/placeValue/items.js
  * (generated: npm run gen:engine).
  *
  * An item the planner may request: { tool, task, numbers: { a, b? }, grade, mode, seed? }.
- *   a is the number to build, read, trade or write in expanded form; for 'compare' a and b are the two numbers.
- * Grade bands: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 999 (comparing starts lower).
+ *   a is the number to build, read, trade, write in expanded form, find or start from; for the tasks that take two
+ *   numbers (compare, chart_add, chart_subtract, column_add, column_subtract) a and b are the two numbers.
+ * Grade bands: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 1000 (comparing starts lower; the hundred chart
+ * starts at 1; the column board is for Grades 2 and 3).
  */
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random'
 import { makeContrastSet, type ContrastGenerators, type ContrastSet } from '../../../core/contrast'
@@ -15,17 +17,47 @@ import type { PackContrast, PackTool } from '../../../core/registry'
 import type { ToolLadder } from '../../../core/toolLadder'
 import { compareBand, digitsOf, inBand, pieceBand, type NumberBand } from './numbers'
 import { piecesOf, untidyPieces, type Pieces } from './logic'
+import { chartBand, chartMoveStages, chartNumber, chartPair, chartSumFits } from './chart'
+import { COLUMN_CONTRAST_LIST, columnFits, columnLookAlikes, columnPair, columnPlan, type ColumnOp } from './column'
 
-export type PlaceValueTool = 'bundles' | 'base_ten' | 'place_value_chart'
-export type PlaceValueTask = 'build' | 'trade_up' | 'trade_down' | 'read' | 'compare' | 'expanded'
+export type PlaceValueTool = 'bundles' | 'base_ten' | 'place_value_chart' | 'hundred_chart' | 'column_board'
+export type PlaceValueTask =
+  | 'build'
+  | 'trade_up'
+  | 'trade_down'
+  | 'read'
+  | 'compare'
+  | 'expanded'
+  | 'find'
+  | 'move'
+  | 'missing'
+  | 'chart_add'
+  | 'chart_subtract'
+  | 'column_add'
+  | 'column_subtract'
 
-export const PLACE_VALUE_TOOL_IDS: PlaceValueTool[] = ['bundles', 'base_ten', 'place_value_chart']
+export const PLACE_VALUE_TOOL_IDS: PlaceValueTool[] = ['bundles', 'base_ten', 'place_value_chart', 'hundred_chart', 'column_board']
+
+/** The grades each tool is for (the column board starts in Grade 2). */
+export const TOOL_GRADES: Record<PlaceValueTool, number[]> = {
+  bundles: [1, 2, 3],
+  base_ten: [1, 2, 3],
+  place_value_chart: [1, 2, 3],
+  hundred_chart: [1, 2, 3],
+  column_board: [2, 3],
+}
+
+/** Tasks that take two numbers (a and b). */
+export const TWO_NUMBER_TASKS: PlaceValueTask[] = ['compare', 'chart_add', 'chart_subtract', 'column_add', 'column_subtract']
+export const isTwoNumberTask = (task: unknown) => TWO_NUMBER_TASKS.includes(task as PlaceValueTask)
 
 /** What each tool can be asked to do (the first task is the safe fallback). */
 export const TOOL_TASKS: Record<PlaceValueTool, PlaceValueTask[]> = {
   bundles: ['build', 'trade_up', 'trade_down', 'read'],
   base_ten: ['build', 'trade_up', 'trade_down', 'read', 'compare'],
   place_value_chart: ['build', 'read', 'expanded', 'compare'],
+  hundred_chart: ['find', 'move', 'missing', 'chart_add', 'chart_subtract'],
+  column_board: ['column_add', 'column_subtract'],
 }
 
 export const TASK_LABELS: Record<PlaceValueTask, { label: string; short: string }> = {
@@ -35,6 +67,13 @@ export const TASK_LABELS: Record<PlaceValueTask, { label: string; short: string 
   read: { label: 'Read the number', short: 'Pieces or digits are shown; the child says the number' },
   compare: { label: 'Compare two numbers', short: 'Biggest place first; more than, less than, the same as' },
   expanded: { label: 'Expanded form', short: '752 is 700 + 50 + 2' },
+  find: { label: 'Find a number', short: 'A number is named; the child finds it on the chart' },
+  move: { label: 'Move on the chart', short: '+10 goes down, -10 up, +1 right, -1 left' },
+  missing: { label: 'Missing numbers', short: 'Blank cells are filled in by the pattern' },
+  chart_add: { label: 'Add by moving', short: 'Add a 2-digit number: move the tens, then the ones' },
+  chart_subtract: { label: 'Take away by moving', short: 'Take away a 2-digit number: move the tens, then the ones' },
+  column_add: { label: 'Add in columns', short: 'Ones first; 10 or more? Tie a bundle and carry it' },
+  column_subtract: { label: 'Take away in columns', short: 'Ones first; not enough? Untie a ten' },
 }
 
 // ---- Tool ladders ------------------------------------------------------------------------------------------
@@ -57,23 +96,50 @@ export const CHART_LADDER: ToolLadder = [
   { level: 2, id: 'expanded_form', label: 'Expanded form', short: 'Write 752 as 700 + 50 + 2', status: 'live' },
 ]
 
+export const HUNDRED_CHART_LADDER: ToolLadder = [
+  { level: 0, id: 'find_and_move', label: 'Find a number', short: 'The way is shown: down is ten more, right is one more', status: 'live' },
+  { level: 1, id: 'move_the_way', label: 'Move +1, +10, -1, -10', short: 'The child decides which way to move', status: 'live' },
+  { level: 2, id: 'missing_numbers', label: 'Missing numbers', short: 'Blank cells are filled in by the pattern', status: 'live' },
+  { level: 3, id: 'add_by_moving', label: 'Add and take away by moving', short: 'A 2-digit number: move the tens, then the ones (the same hops as the number line)', status: 'live' },
+]
+
+export const COLUMN_LADDER: ToolLadder = [
+  { level: 0, id: 'no_regrouping', label: 'No carrying or untying', short: 'Every column is easy: the sum is worked in columns with bundles', status: 'live' },
+  { level: 1, id: 'one_regroup', label: 'Carry or untie once', short: 'One column needs a bundle carried or a ten untied', status: 'live' },
+  { level: 2, id: 'chains_and_zeros', label: 'Carry twice, zero in the middle', short: 'More than one carry, or untying across a zero (304 - 128)', status: 'live' },
+]
+
 export const PLACE_VALUE_LADDERS: Record<PlaceValueTool, ToolLadder> = {
   bundles: BUNDLES_LADDER,
   base_ten: BASE_TEN_LADDER,
   place_value_chart: CHART_LADDER,
+  hundred_chart: HUNDRED_CHART_LADDER,
+  column_board: COLUMN_LADDER,
 }
 
 /** The task a tool plays at a ladder level when none is asked for. */
 export const taskForLevel = (tool: PlaceValueTool, level: number): PlaceValueTask => {
   if (tool === 'bundles') return level >= 2 ? 'trade_down' : 'build'
   if (tool === 'base_ten') return level >= 2 ? 'read' : level === 1 ? 'trade_up' : 'build'
+  if (tool === 'hundred_chart') return level >= 3 ? 'chart_add' : level === 2 ? 'missing' : level === 1 ? 'move' : 'find'
+  if (tool === 'column_board') return 'column_add'
   return level >= 2 ? 'expanded' : 'build'
 }
 
+const toolEntry = (id: PlaceValueTool, label: string, ladder: ToolLadder): PackTool => ({
+  id,
+  label,
+  grades: TOOL_GRADES[id],
+  ladder,
+  tasks: TOOL_TASKS[id].map((task) => ({ id: task, ...TASK_LABELS[task], grades: TOOL_GRADES[id] })),
+})
+
 export const PLACE_VALUE_TOOLS: PackTool[] = [
-  { id: 'bundles', label: 'Bundles of sticks', grades: [1, 2, 3], ladder: BUNDLES_LADDER, tasks: TOOL_TASKS.bundles.map((id) => ({ id, ...TASK_LABELS[id], grades: [1, 2, 3] })) },
-  { id: 'base_ten', label: 'Base-ten blocks', grades: [1, 2, 3], ladder: BASE_TEN_LADDER, tasks: TOOL_TASKS.base_ten.map((id) => ({ id, ...TASK_LABELS[id], grades: [1, 2, 3] })) },
-  { id: 'place_value_chart', label: 'Place value chart', grades: [1, 2, 3], ladder: CHART_LADDER, tasks: TOOL_TASKS.place_value_chart.map((id) => ({ id, ...TASK_LABELS[id], grades: [1, 2, 3] })) },
+  toolEntry('bundles', 'Bundles of sticks', BUNDLES_LADDER),
+  toolEntry('base_ten', 'Base-ten blocks', BASE_TEN_LADDER),
+  toolEntry('place_value_chart', 'Place value chart', CHART_LADDER),
+  toolEntry('hundred_chart', 'Hundred chart', HUNDRED_CHART_LADDER),
+  toolEntry('column_board', 'Column board', COLUMN_LADDER),
 ]
 
 // ---- Numbers -----------------------------------------------------------------------------------------------
@@ -96,11 +162,14 @@ export const toolOffers = (tool: unknown, task: unknown, grade: number) =>
   PLACE_VALUE_TOOL_IDS.includes(tool as PlaceValueTool) &&
   TOOL_TASKS[tool as PlaceValueTool].includes(task as PlaceValueTask) &&
   Number.isInteger(grade) &&
-  grade >= 1 &&
-  grade <= 3
+  TOOL_GRADES[tool as PlaceValueTool].includes(grade)
 
 /** Do these numbers fit the task and grade? */
 export const placeValueNumbersFit = (task: PlaceValueTask, n: Partial<PlaceValueNumbers> | null | undefined, grade: number) => {
+  if (task === 'find' || task === 'missing') return !!n && inBand(n.a, chartBand(grade))
+  if (task === 'move') return !!n && chartMoveStages(n.a as number, grade, 0) !== null
+  if (task === 'chart_add' || task === 'chart_subtract') return !!n && chartSumFits(task === 'chart_add' ? 'add' : 'subtract', n.a, n.b, grade)
+  if (task === 'column_add' || task === 'column_subtract') return !!n && columnFits(task === 'column_add' ? 'add' : 'subtract', n.a, n.b, grade)
   const band = bandFor(task, grade)
   if (!n || !inBand(n.a, band)) return false
   if (task === 'compare') return inBand(n.b, band)
@@ -137,8 +206,19 @@ const pickNumber = (rand: () => number, task: PlaceValueTask, grade: number): nu
   return h * 100 + t * 10 + o
 }
 
-/** Same grade, same seed: the same number. A different seed gives a different one (when the band allows). */
-export const placeValueNumber = (task: PlaceValueTask, grade: number, seed: number): number => pickNumber(fresh(seed, `n|${task}|${grade}`), task, grade)
+/** Same grade, same seed: the same number. A different seed gives a different one (when the band allows). Grade 3 sometimes gives 1000 (10 hundreds). */
+export const placeValueNumber = (task: PlaceValueTask, grade: number, seed: number): number => {
+  if (task === 'find' || task === 'missing') return chartNumber(grade, seed)
+  if (task === 'move') {
+    for (let k = 0; k < 40; k++) {
+      const n = chartNumber(grade, seed + k)
+      if (chartMoveStages(n, grade, seed) !== null) return n
+    }
+    return grade === 1 ? 7 : grade === 2 ? 45 : 345
+  }
+  if (grade === 3 && task !== 'trade_up' && task !== 'trade_down' && task !== 'compare' && Math.trunc(Number(seed)) % 23 === 0) return 1000
+  return pickNumber(fresh(seed, `n|${task}|${grade}`), task, grade)
+}
 
 // ---- Look-alike pairs for comparing ------------------------------------------------------------------------
 
@@ -192,10 +272,14 @@ const compareSet = (seed: number, grade?: number) => {
 export const PLACE_VALUE_CONTRAST: ContrastGenerators<CompareLookAlike> = { compare_numbers: compareSet }
 
 /** A look-alike set for comparing: the same seed and grade always give the same set. */
-export const placeValueLookAlikes = (seed: number, grade?: number): CompareContrastSet | null => makeContrastSet(PLACE_VALUE_CONTRAST, 'compare_numbers', seed, grade)
+export const placeValueLookAlikes = (seed: number, grade?: number, task: PlaceValueTask = 'compare'): CompareContrastSet | null =>
+  task === 'column_add' || task === 'column_subtract'
+    ? columnLookAlikes(task === 'column_add' ? 'add' : 'subtract', seed, grade)
+    : makeContrastSet(PLACE_VALUE_CONTRAST, 'compare_numbers', seed, grade)
 
 export const PLACE_VALUE_CONTRAST_LIST: PackContrast[] = [
   { method: 'compare_numbers', why: 'Swapped digits, a zero in a different place, and a number just before a new ten or hundred.', grades: [1, 2, 3] },
+  ...COLUMN_CONTRAST_LIST,
 ]
 
 /** Two numbers to compare (never the same unless asked): the same seed gives the same pair. */
@@ -211,12 +295,36 @@ export const comparePair = (grade: number, seed: number): CompareLookAlike => {
   return { a, b }
 }
 
+/** How many times a column sum regroups: carries (add) or untied pieces (subtract). */
+export const columnRegroups = (op: ColumnOp, a: number, b: number) => {
+  const steps = columnPlan(op, a, b).steps
+  return op === 'add' ? steps.filter((s) => s.kind === 'carry' && s.yes).length : steps.filter((s) => s.kind === 'untie').length
+}
+
+/** A column sum at a ladder level: 0 no regrouping, 1 one regroup, 2 more than one (or a zero in the middle). */
+export const columnPairAtLevel = (op: ColumnOp, grade: number, seed: number, level: number) => {
+  for (let k = 0; k < 120; k++) {
+    const p = columnPair(op, grade, seed + k * 7)
+    const r = columnRegroups(op, p.a, p.b)
+    if (level <= 0 ? r === 0 : level === 1 ? r === 1 : r >= 2) return p
+  }
+  return columnPair(op, grade, seed)
+}
+
+/** The numbers for a task: a only, or a and b for the tasks that take two. */
+export const placeValueNumbers = (task: PlaceValueTask, grade: number, seed: number): PlaceValueNumbers => {
+  if (task === 'compare') return comparePair(grade, seed)
+  if (task === 'chart_add' || task === 'chart_subtract') return chartPair(task === 'chart_add' ? 'add' : 'subtract', grade, seed)
+  if (task === 'column_add' || task === 'column_subtract') return columnPair(task === 'column_add' ? 'add' : 'subtract', grade, seed)
+  return { a: placeValueNumber(task, grade, seed) }
+}
+
 /** Build an item for a tool, task, grade and seed (the numbers fit the grade). null when the tool does not offer the task. */
 export const makePlaceValueItem = (o: { tool: PlaceValueTool; task: PlaceValueTask; grade: number; seed: number; mode: OfferedMode }): PlaceValueItem | null => {
   const grade = Math.trunc(Number(o.grade))
   if (!toolOffers(o.tool, o.task, grade)) return null
   const seed = Math.trunc(Number(o.seed)) >>> 0
-  const numbers: PlaceValueNumbers = o.task === 'compare' ? comparePair(grade, seed) : { a: placeValueNumber(o.task, grade, seed) }
+  const numbers: PlaceValueNumbers = placeValueNumbers(o.task, grade, seed)
   return { tool: o.tool, task: o.task, numbers, grade, mode: o.mode, seed }
 }
 

@@ -15,9 +15,6 @@ import {
   stageTryLead,
   type EngineNumbers,
   type LineMistake,
-  type MethodStage,
-  type MethodStep,
-  type EngineMethod,
 } from '../methods'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolMode, type ToolSay } from './events'
 import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } from '../core/modes'
@@ -30,6 +27,9 @@ import { NUMBER_LINE_LADDER, DEFAULT_LINE_LEVEL } from '../packs/maths/toolLadde
 import { countOnStartDecision, hasLineDecisions, hopSizeDecision, hundredCallout, lineDecision, lineRule, linePattern } from '../packs/maths/decisions'
 import { LineZoomButton } from './LineZoomButton'
 import { buildViews, type LineView } from './lineView'
+import { onesLine, onesLineFits, stagesOf } from './lineStages'
+import { OpenNumberLine } from './OpenNumberLine'
+import { openLineFits } from '../packs/maths/openLine'
 import { TensOnesBlocks, tensOnesSentence } from './TensOnesBlocks'
 import { ShowSteps } from './ShowSteps'
 import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
@@ -66,30 +66,6 @@ type Say = ToolSay
 
 export type NumberLineEvent = ToolEvent
 
-/** Group hops into runs of equal hops (used when a method gives no stages, or its stages do not match the hops). */
-const groupSteps = (plan: MethodStep[]): MethodStage[] => {
-  const out: MethodStage[] = []
-  for (const s of plan) {
-    const last = out[out.length - 1]
-    const dir = s.to > s.from ? 1 : -1
-    if (last && last.size === s.size && (last.to > last.from ? 1 : -1) === dir && last.to === s.from) {
-      last.to = s.to
-      last.hops += 1
-    } else out.push({ from: s.from, to: s.to, size: s.size, hops: 1 })
-  }
-  return out
-}
-
-const stagesOf = (m: EngineMethod, n: EngineNumbers, plan: MethodStep[]): MethodStage[] => {
-  try {
-    const st = m.stages?.(n)
-    if (st && st.length > 0 && st.reduce((a, s) => a + s.hops, 0) === plan.length) return st
-  } catch {
-    // fall through to grouping the hops
-  }
-  return groupSteps(plan)
-}
-
 type NumberLineToolProps = {
   thingId: string
   /** Which number-line method to play (default jump_back_to_ten, so older saved plans still play). */
@@ -109,7 +85,33 @@ type NumberLineToolProps = {
   toolLevel?: number
 }
 
-export const NumberLineTool = ({
+/**
+ * The number line. Plays the ladder level asked for (NUMBER_LINE_LADDER): 0 every one marked (small numbers), 1 tens then zoom,
+ * 2 the child chooses the hop and the line, 3 the open number line (a blank line the child draws on). A level the plan cannot
+ * use (the ones line for big numbers, the open line for skip counting) plays the nearest level below it.
+ */
+export const NumberLineTool = (props: NumberLineToolProps) => {
+  const { methodId = jumpBackToTen.METHOD_ID, numbers, onNumbersChange, grade, toolLevel = DEFAULT_LINE_LEVEL } = props
+  const m = getMethod(methodId)
+  const [own, setOwn] = useState<EngineNumbers>(() => numbers ?? m.random(grade))
+  const requested = numbers ?? own
+  const usable = (() => {
+    try {
+      return m.steps(requested).length > 0
+    } catch {
+      return false
+    }
+  })()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const fallback = useMemo(() => m.random(grade), [m.id, grade])
+  const n = usable ? requested : fallback
+  const wantsOpen = playableLevel(NUMBER_LINE_LADDER, toolLevel) >= 3
+  const open = wantsOpen && m.id !== 'skip_count' && openLineFits(stagesOf(m, n, m.steps(n)), 520)
+  const shared = { ...props, numbers: n, onNumbersChange: onNumbersChange ?? setOwn }
+  return open ? <OpenNumberLine {...shared} /> : <LinedNumberLine {...shared} />
+}
+
+const LinedNumberLine = ({
   thingId,
   methodId = jumpBackToTen.METHOD_ID,
   numbers,
@@ -121,26 +123,30 @@ export const NumberLineTool = ({
   grade,
   toolLevel = DEFAULT_LINE_LEVEL,
 }: NumberLineToolProps) => {
-  const m = getMethod(methodId)
-  const skip = m.id === 'skip_count'
-  const [own, setOwn] = useState<EngineNumbers>(numbers ?? m.random(grade))
+  const baseM = getMethod(methodId)
+  const skip = baseM.id === 'skip_count'
+  const [own, setOwn] = useState<EngineNumbers>(numbers ?? baseM.random(grade))
   const requested = numbers ?? own
   // Saved numbers always play, even ones the method would not pick today. Only numbers that give
   // no hops (or make the method throw) are swapped for ones that fit, so the line never reads an empty plan.
   const usable = (() => {
     try {
-      return m.steps(requested).length > 0
+      return baseM.steps(requested).length > 0
     } catch {
       return false
     }
   })()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const fallback = useMemo(() => m.random(grade), [m.id, grade])
+  const fallback = useMemo(() => baseM.random(grade), [baseM.id, grade])
   const n = usable ? requested : fallback
   const setNumbers = (next: EngineNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
+  // Level 0: every hop is a hop of one, on a line with every one marked (only when the whole line fits in 21 ticks).
+  const onesOk = toolLevel <= 0 && onesLineFits(baseM, n)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const m = useMemo(() => (onesOk ? onesLine(baseM, n) : baseM), [baseM, onesOk, n.a, n.b, n.count])
   const line = m.line
 
-  const numKey = `${m.id}|${n.a}|${n.b}|${n.count ?? ''}`
+  const numKey = `${m.id}|${n.a}|${n.b}|${n.count ?? ''}|${onesOk ? 'ones' : ''}`
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const plan = useMemo(() => m.steps(n), [numKey])
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -162,7 +168,7 @@ export const NumberLineTool = ({
     return X0 + ((v - w.min) * (X1 - X0)) / (w.max - w.min)
   }, [])
   // "Break it apart": add/take away tens then ones starts from the second number as tens and ones.
-  const splits = m.id === 'add_tens_ones' || m.id === 'sub_tens_ones'
+  const splits = !onesOk && (m.id === 'add_tens_ones' || m.id === 'sub_tens_ones')
   const tensHops = stageList.filter((s) => s.size === 10).reduce((a, s) => a + s.hops, 0)
   // Count up to a missing number hops tens too, but its split is the answer, so the pieces show at the end.
   const countUp = m.id === 'count_up_missing'
@@ -170,7 +176,7 @@ export const NumberLineTool = ({
   const sizes = useMemo(() => [...new Set(plan.map((p) => p.size))], [plan])
   const decisionsOn = hasLineDecisions(stageList)
   const mixed = decisionsOn && sizes.length > 1
-  const level = playableLevel(NUMBER_LINE_LADDER, toolLevel)
+  const level = onesOk ? 0 : Math.max(1, playableLevel(NUMBER_LINE_LADDER, toolLevel))
   /** Level 2: the child picks the hop size, then the line. */
   const chooses = level >= 2 && decisionsOn
   const ruleText = lineRule(sizes)

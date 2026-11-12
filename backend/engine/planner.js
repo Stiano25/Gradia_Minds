@@ -12,7 +12,7 @@ import { METHODS, METHOD_BY_ID, methodsForGrade } from './methods/index.js';
 import { ENGINE_THINGS, getEngineThing } from './catalog.js';
 import { registry } from './packs/index.js';
 import {
-  PLACE_VALUE_TOOL_IDS, TOOL_TASKS, TASK_LABELS, isValidPlaceValueItem, makePlaceValueItem, toolOffers
+  PLACE_VALUE_TOOL_IDS, TOOL_TASKS, TOOL_GRADES, TASK_LABELS, isValidPlaceValueItem, isTwoNumberTask, makePlaceValueItem, toolOffers
 } from './packs/maths/placeValue/items.js';
 
 export const ENGINE_PLAN_VERSION = 1;
@@ -232,8 +232,9 @@ const wordItemsFor = (word, gradeNumber, idx) => {
 
 /**
  * Place value items: the engine builds the number tasks itself (engine/packs/maths/placeValue).
- * The planner may ask for one as { tool: 'bundles' | 'base_ten' | 'place_value_chart', task, numbers: { a, b? }, grade, mode }.
- * a is the number to build, read, trade or write in expanded form; for 'compare' a and b are the two numbers.
+ * The planner may ask for one as { tool: 'bundles' | 'base_ten' | 'place_value_chart' | 'hundred_chart' | 'column_board', task, numbers: { a, b? }, grade, mode }.
+ * a is the number to build, read, trade, write in expanded form, find or start from; for the tasks that take two numbers
+ * (compare, chart_add, chart_subtract, column_add, column_subtract) a and b are the two numbers.
  * The catalog says which tools and tasks exist for each grade.
  */
 export const PLACE_VALUE_TOOLS = PLACE_VALUE_TOOL_IDS;
@@ -250,11 +251,11 @@ export const placeValueMenu = (gradeNumber) => {
   };
 };
 
-/** Normal shape of a place value item: numbers always { a, b } (b is 0 unless the task compares two numbers). */
+/** Normal shape of a place value item: numbers always { a, b } (b is 0 unless the task takes two numbers). */
 const normalizePlaceValue = (raw) => ({
   tool: raw.tool,
   task: raw.task,
-  numbers: { a: raw.numbers.a, b: raw.task === 'compare' ? raw.numbers.b : 0 },
+  numbers: { a: raw.numbers.a, b: isTwoNumberTask(raw.task) ? raw.numbers.b : 0 },
   grade: raw.grade,
   mode: raw.mode,
   seed: Number.isInteger(raw.seed) && raw.seed >= 0 ? raw.seed : 1
@@ -262,13 +263,13 @@ const normalizePlaceValue = (raw) => ({
 
 /**
  * Keep a valid place value item as it is; otherwise fall back to a safe item for the grade: the tool asked for
- * (or the first tool) with its first task, and numbers made for the grade. Never throws; null for grades with none.
+ * (or the first tool, when the grade does not have it) with its first task, and numbers made for the grade. Never throws; null for grades with none.
  */
 export const planPlaceValueItem = (raw, gradeNumber) => {
   const grade = Number(gradeNumber);
   const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
   if (isValidPlaceValueItem({ ...raw, grade, seed })) return normalizePlaceValue({ ...raw, grade, seed });
-  const tool = PLACE_VALUE_TOOL_IDS.includes(raw?.tool) ? raw.tool : PLACE_VALUE_TOOL_IDS[0];
+  const tool = PLACE_VALUE_TOOL_IDS.includes(raw?.tool) && TOOL_GRADES[raw.tool].includes(grade) ? raw.tool : PLACE_VALUE_TOOL_IDS[0];
   const task = toolOffers(tool, raw?.task, grade) ? raw.task : TOOL_TASKS[tool][0];
   const mode = ['show', 'try', 'alone'].includes(raw?.mode) ? raw.mode : 'show';
   const made = makePlaceValueItem({ tool, task, grade, seed, mode });
@@ -290,6 +291,6 @@ const placeValuePrompt = (gradeNumber) => {
   const m = placeValueMenu(gradeNumber);
   if (!m.tools.length) return '';
   const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
-  return `The engine can also teach PLACE VALUE with its own tools. Use one when an outcome is about tens and ones, hundreds, reading or building numbers, trading, or comparing numbers. Instead of "method", give "place": {"tool", "task"} and optionally "numbers": {"a", "b"} (b only for compare). Leave the numbers out to let the engine choose numbers that fit the grade.
+  return `The engine can also teach PLACE VALUE with its own tools. Use one when an outcome is about tens and ones, hundreds, reading or building numbers, trading, comparing numbers, finding and moving on the hundred chart, or adding and taking away in columns (carrying and untying). Instead of "method", give "place": {"tool", "task"} and optionally "numbers": {"a", "b"} (b only for the tasks that take two numbers: compare, chart_add, chart_subtract, column_add, column_subtract). Leave the numbers out to let the engine choose numbers that fit the grade.
 - tool and task: ${tools}.`;
 };

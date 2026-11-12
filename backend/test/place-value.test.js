@@ -333,7 +333,7 @@ test('catalog: the three place value tools, with grades, tasks and ladders', () 
   }
   assert.deepEqual(PLACE_VALUE_LADDERS.bundles.map((l) => l.id), ['guided_build', 'build_alone', 'trade_both_ways']);
   assert.deepEqual(PLACE_VALUE_LADDERS.place_value_chart.map((l) => l.id), ['values_shown', 'values_hidden', 'expanded_form']);
-  assert.deepEqual(PLACE_VALUE_TOOLS.map((t) => t.id), TOOLS);
+  assert.deepEqual(PLACE_VALUE_TOOLS.map((t) => t.id), [...TOOLS, 'hundred_chart', 'column_board']);
   assert.ok(TOOL_TASKS.base_ten.includes('compare') && TOOL_TASKS.place_value_chart.includes('compare') && !TOOL_TASKS.bundles.includes('compare'));
   assert.ok(TOOL_TASKS.place_value_chart.includes('expanded'));
   // the existing tools are still there
@@ -353,7 +353,7 @@ test('items: every tool, task, grade and seed makes a valid item with numbers th
     else assert.equal(item.numbers.b, undefined);
     if (grade === 1) assert.ok(item.numbers.a <= 20 && (task === 'compare' || item.numbers.a >= 10));
     if (grade === 2) assert.ok(item.numbers.a <= 99);
-    if (grade === 3 && task !== 'compare') assert.ok(item.numbers.a >= 100 && item.numbers.a <= 999);
+    if (grade === 3 && task !== 'compare') assert.ok(item.numbers.a >= 100 && item.numbers.a <= 1000);
     count++;
   }
   assert.equal(count, (4 + 5 + 4) * 3 * 80);
@@ -416,7 +416,8 @@ test('planner: place value requests are validated and fall back to a safe item',
   assert.equal(planPlaceValueItem({ tool: 'base_ten', task: 'compare', numbers: { a: 1, b: 2 }, mode: 'show' }, 3).tool, 'base_ten');
   assert.equal(planPlaceValueItem(good, 4), null);
   const menu = placeValueMenu(1);
-  assert.deepEqual(menu.tools.map((t) => t.id), TOOLS);
+  assert.deepEqual(menu.tools.map((t) => t.id), [...TOOLS, 'hundred_chart']);
+  assert.deepEqual(placeValueMenu(3).tools.map((t) => t.id), [...TOOLS, 'hundred_chart', 'column_board']);
   assert.deepEqual(menu.tools.find((t) => t.id === 'place_value_chart').tasks, ['build', 'read', 'expanded', 'compare']);
   assert.deepEqual(placeValueMenu(4).tools, []);
 });

@@ -24,7 +24,9 @@ import {
   PLACE_VALUE_LADDERS,
   PLACE_VALUE_TOOLS,
   TASK_LABELS,
+  TOOL_GRADES,
   TOOL_TASKS,
+  isTwoNumberTask,
   isValidPlaceValueItem,
   makePlaceValueItem,
   placeValueLookAlikes,
@@ -120,12 +122,12 @@ export const AdminEnginePlayground = () => {
     pvNew(pvTool, pvTask, g, pvSeed)
   }
   const pvLookAlike = () => {
-    const set = pvLook ?? placeValueLookAlikes(pvSeed, pvGrade)
+    const set = pvLook ?? placeValueLookAlikes(pvSeed, pvGrade, pvTask)
     if (!set) return
     const next = nextContrast(set, pvLook ? pvLookIdx : -1)
     // After the last pair of a set, the next click starts a new set.
     if (pvLook && next.index === 0) {
-      const fresh = placeValueLookAlikes(pvSeed + 1, pvGrade)
+      const fresh = placeValueLookAlikes(pvSeed + 1, pvGrade, pvTask)
       if (fresh) {
         setPvSeed(pvSeed + 1)
         setPvLook(fresh)
@@ -482,7 +484,7 @@ export const AdminEnginePlayground = () => {
 
           <Panel
             title="Place value"
-            hint="Bundles of sticks, base-ten blocks and the place value chart. Show me plays it (I do). Let me try asks the questions and points out the next move (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job and a ladder level."
+            hint="Bundles of sticks, base-ten blocks, the place value chart, the hundred chart and the column board. Show me plays it (I do). Let me try asks the questions and points out the next move (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job and a ladder level."
           >
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold text-slate-700">Grade</span>
@@ -523,9 +525,9 @@ export const AdminEnginePlayground = () => {
               ))}
             </div>
             <div className="flex flex-wrap items-end gap-3">
-              {(['a', ...(pvTask === 'compare' ? (['b'] as const) : [])] as const).map((k) => (
+              {(['a', ...(isTwoNumberTask(pvTask) ? (['b'] as const) : [])] as const).map((k) => (
                 <label key={k} className="text-sm font-bold text-slate-700">
-                  {pvTask === 'compare' ? (k === 'a' ? 'First' : 'Second') : 'Number'}
+                  {isTwoNumberTask(pvTask) ? (k === 'a' ? 'First' : 'Second') : pvTask === 'find' || pvTask === 'move' || pvTask === 'missing' ? 'Start at' : 'Number'}
                   <input
                     type="number"
                     inputMode="numeric"
@@ -535,13 +537,13 @@ export const AdminEnginePlayground = () => {
                   />
                 </label>
               ))}
-              {pvTask === 'compare' && (
+              {(pvTask === 'compare' || pvTask === 'column_add' || pvTask === 'column_subtract') && (
                 <button type="button" onClick={pvLookAlike} className={`${chipBase} ${chipOff}`}>
                   Try a look-alike
                 </button>
               )}
             </div>
-            {pvTask === 'compare' && pvLook && pvLookIdx >= 0 && (
+            {pvLook && pvLookIdx >= 0 && (pvTask === 'compare' || pvTask === 'column_add' || pvTask === 'column_subtract') && (
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
                 Look-alike {pvLookIdx + 1} of {pvLook.items.length}: {pvLook.items[pvLookIdx].note} {pvLook.why}
               </p>
@@ -553,11 +555,11 @@ export const AdminEnginePlayground = () => {
                 allowNew
                 grade={pvGrade}
                 toolLevel={pvLevel}
-                onNumbersChange={(n) => setPvNumbers(pvTask === 'compare' ? n : { a: n.a })}
+                onNumbersChange={(n) => setPvNumbers(isTwoNumberTask(pvTask) ? n : { a: n.a })}
               />
             ) : (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-                These numbers don't fit this job for Grade {pvGrade}.{' '}
+                {TOOL_GRADES[pvTool].includes(pvGrade) ? `These numbers don't fit this job for Grade ${pvGrade}.` : `This tool starts in Grade ${TOOL_GRADES[pvTool][0]}.`}{' '}
                 <button type="button" className="font-bold underline" onClick={() => pvNew(pvTool, pvTask, pvGrade, pvSeed)}>
                   Use numbers that fit
                 </button>

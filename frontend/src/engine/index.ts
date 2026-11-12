@@ -21,6 +21,8 @@ export { WordProblem, type WordProblemItem } from './tools/WordProblem'
 export { Bundles } from './tools/placeValue/Bundles'
 export { BaseTen } from './tools/placeValue/BaseTen'
 export { PlaceValueChart } from './tools/placeValue/PlaceValueChart'
+export { HundredChart } from './tools/placeValue/HundredChart'
+export { ColumnBoard } from './tools/placeValue/ColumnBoard'
 export { EngineLessonBlock } from './components/EngineLessonBlock'
 export { EngineTool, itemSum } from './components/EngineTool'
 export * from './lessonPlan'
@@ -39,7 +41,9 @@ export {
   PLACE_VALUE_LADDERS,
   PLACE_VALUE_TOOL_IDS,
   TOOL_TASKS,
+  TOOL_GRADES,
   TASK_LABELS,
+  isTwoNumberTask,
   placeValueLookAlikes,
   makePlaceValueItem,
   isValidPlaceValueItem,

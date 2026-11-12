@@ -14,6 +14,8 @@ import { NUMBER_LINE_LADDER } from './toolLadders.js';
 import { STORY_NAMES, STORY_SETTINGS, STORY_THINGS } from './storyContent.js';
 import { PLACE_VALUE_DECISIONS } from './placeValue/decisions.js';
 import { PLACE_VALUE_CONTRAST_LIST, PLACE_VALUE_TOOLS } from './placeValue/items.js';
+import { CHART_DECISIONS, CHART_PATTERNS } from './placeValue/chart.js';
+import { COLUMN_DECISIONS } from './placeValue/column.js';
 export * from './storyTypes.js';
 export * from './wordBank.js';
 export * from './routine.js';
@@ -26,6 +28,9 @@ export * from './placeValue/numbers.js';
 export * from './placeValue/logic.js';
 export * from './placeValue/decisions.js';
 export * from './placeValue/items.js';
+export * from './placeValue/chart.js';
+export * from './placeValue/column.js';
+export * from './openLine.js';
 const unionGrades = (tool) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b);
 /** Tools children use. Methods name their tool by id; the word problem tool is for stories. */
 export const MATHS_TOOLS = [
@@ -40,8 +45,8 @@ export const mathsPack = {
     label: 'Mathematics',
     methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
     tools: MATHS_TOOLS,
-    decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS],
-    patternSteps: MATHS_PATTERNS,
+    decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS],
+    patternSteps: [...MATHS_PATTERNS, ...CHART_PATTERNS],
     contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST],
     storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
     wordBank: WORD_BANK,

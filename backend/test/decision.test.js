@@ -127,26 +127,29 @@ test('story decision: a reason per story type, and what the question asks', () =
   assert.equal(askedReason('part_whole', 'part'), 'The question asks for the missing part.');
 });
 
-test('tool ladder: the number line declares levels 0 to 3, level 3 is planned', () => {
+test('tool ladder: the number line declares levels 0 to 3 and every level is live', () => {
   assert.deepEqual(NUMBER_LINE_LADDER.map((l) => l.level), [0, 1, 2, 3]);
-  assert.equal(NUMBER_LINE_LADDER.find((l) => l.level === 3).status, 'planned');
-  assert.deepEqual(liveLevels(NUMBER_LINE_LADDER).map((l) => l.level), [1, 2]);
-  assert.equal(playableLevel(NUMBER_LINE_LADDER, 3), 2);
-  assert.equal(playableLevel(NUMBER_LINE_LADDER, 0), 1);
+  assert.equal(NUMBER_LINE_LADDER.find((l) => l.level === 3).status, 'live');
+  assert.equal(NUMBER_LINE_LADDER.find((l) => l.level === 0).status, 'live');
+  assert.deepEqual(liveLevels(NUMBER_LINE_LADDER).map((l) => l.level), [0, 1, 2, 3]);
+  assert.equal(playableLevel(NUMBER_LINE_LADDER, 3), 3);
+  assert.equal(playableLevel(NUMBER_LINE_LADDER, 0), 0);
   assert.equal(playableLevel(NUMBER_LINE_LADDER, 1), 1);
+  assert.equal(playableLevel(NUMBER_LINE_LADDER, 9), 3);
   const tool = registry.catalog().tools.find((t) => t.id === 'number_line');
-  assert.deepEqual(tool.ladder.map((l) => [l.level, l.status]), [[0, 'planned'], [1, 'live'], [2, 'live'], [3, 'planned']]);
+  assert.deepEqual(tool.ladder.map((l) => [l.level, l.status]), [[0, 'live'], [1, 'live'], [2, 'live'], [3, 'live']]);
 });
 
 test('catalog: decisions, pattern steps and look-alike methods are listed', () => {
   const cat = registry.catalog();
   assert.deepEqual(cat.decisions.map((d) => d.id).sort(), [
-    'column_for_digit', 'compare_bigger', 'compare_place', 'compare_symbol', 'count_on_start', 'hop_size', 'line_which', 'make_ten_first',
-    'story_type', 'trade_down_when', 'trade_when', 'zero_place'
+    'carry_when', 'chart_move', 'chart_page', 'chart_row', 'chart_tens_first', 'column_for_digit', 'column_start', 'compare_bigger', 'compare_place',
+    'compare_symbol', 'count_on_start', 'hop_size', 'line_which', 'make_ten_first', 'story_type', 'trade_down_when', 'trade_when',
+    'untie_when', 'untie_zero', 'zero_place'
   ]);
   assert.ok(cat.decisions.every((d) => d.rule && d.prompt && d.options.length >= 2 && d.grades.length > 0));
   assert.ok(cat.patternSteps.length >= 1);
-  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'compare_numbers', 'count_up_missing', 'sub_tens_ones']);
+  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'column_add', 'column_subtract', 'compare_numbers', 'count_up_missing', 'sub_tens_ones']);
 });
 
 test('pattern spotting: the ones stay the same, then predict the next landing', () => {

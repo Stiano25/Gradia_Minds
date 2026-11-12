@@ -25,8 +25,8 @@ const APP_FILES = [
   'methods/jumpBackToTen', 'methods/index',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
   'packs/maths/storyMaker',
-  'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/items',
-  'packs/maths/index', 'packs/index'
+  'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/chart', 'packs/maths/placeValue/column', 'packs/maths/placeValue/items',
+  'packs/maths/openLine', 'packs/maths/index', 'packs/index'
 ];
 let dir;
 let app = null;

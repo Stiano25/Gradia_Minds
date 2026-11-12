@@ -8,7 +8,9 @@ import { WordProblem } from '../tools/WordProblem'
 import { Bundles } from '../tools/placeValue/Bundles'
 import { BaseTen } from '../tools/placeValue/BaseTen'
 import { PlaceValueChart } from '../tools/placeValue/PlaceValueChart'
-import { PLACE_VALUE_TOOL_IDS, TASK_LABELS, type PlaceValueTask } from '../packs/maths/placeValue/items'
+import { HundredChart } from '../tools/placeValue/HundredChart'
+import { ColumnBoard } from '../tools/placeValue/ColumnBoard'
+import { PLACE_VALUE_TOOL_IDS, TASK_LABELS, isTwoNumberTask, type PlaceValueTask } from '../packs/maths/placeValue/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
@@ -25,18 +27,18 @@ type EngineToolProps = {
   /** Word problems: what the "New story" button does. */
   onNewStory?: () => void
   onEvent?: (e: ToolEvent) => void
-  /** Ladder level of the tool (number line: 1 tens then zoom, 2 the child chooses; place value tools: 0 to 2, see their ladders). */
+  /** Ladder level of the tool (number line: 0 ones line, 1 tens then zoom, 2 the child chooses, 3 open line; place value tools: see their ladders). */
   toolLevel?: number
 }
 
-/** Picks the tool a lesson item asks for (number_line, counting_tray, ten_frame, word_problem, bundles, base_ten or place_value_chart) and plays it. */
+/** Picks the tool a lesson item asks for (number_line, counting_tray, ten_frame, word_problem, bundles, base_ten, place_value_chart, hundred_chart or column_board) and plays it. */
 export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, onNumbersChange, onNewStory, onEvent, toolLevel }: EngineToolProps) => {
   const tool = item.tool || getMethod(item.method).tool
   if (PLACE_VALUE_TOOL_IDS.includes(tool as (typeof PLACE_VALUE_TOOL_IDS)[number])) {
     const task = item.task as PlaceValueTask | undefined
     const pv = {
       task,
-      numbers: task === 'compare' ? { a: item.numbers.a, b: item.numbers.b } : { a: item.numbers.a },
+      numbers: isTwoNumberTask(task) ? { a: item.numbers.a, b: item.numbers.b } : { a: item.numbers.a },
       grade: item.grade ?? grade ?? 2,
       seed: item.seed ?? 1,
       toolLevel,
@@ -48,6 +50,8 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     }
     if (tool === 'bundles') return <Bundles {...pv} />
     if (tool === 'base_ten') return <BaseTen {...pv} />
+    if (tool === 'hundred_chart') return <HundredChart {...pv} />
+    if (tool === 'column_board') return <ColumnBoard {...pv} />
     return <PlaceValueChart {...pv} />
   }
   if (tool === 'word_problem' && item.storyType) {
@@ -71,6 +75,8 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
 export const itemSum = (item: Pick<EngineLessonItem, 'method' | 'numbers'> & WordFields) => {
   if (item.task) {
     const label = TASK_LABELS[item.task as PlaceValueTask]?.label ?? item.task
+    if (item.task === 'chart_add' || item.task === 'column_add') return `${item.numbers.a} + ${item.numbers.b}`
+    if (item.task === 'chart_subtract' || item.task === 'column_subtract') return `${item.numbers.a} − ${item.numbers.b}`
     return item.task === 'compare' ? `${label}: ${item.numbers.a} and ${item.numbers.b}` : `${label}: ${item.numbers.a}`
   }
   if (item.storyType) return makeStory({ storyType: item.storyType, grade: item.grade ?? 1, ladderLevel: item.ladderLevel ?? 3, seed: item.seed ?? 1 }).equation

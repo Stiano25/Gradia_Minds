@@ -3,7 +3,8 @@
  * column is worth and how a zero holds a place. Pure logic (no drawing).
  * Mirrors backend/engine/packs/maths/placeValue/numbers.js (generated: npm run gen:engine).
  *
- * Grade bands: Grade 1 to 20, Grade 2 to 100, Grade 3 to 1000 (the tools build up to 999; the words go to 1000).
+ * Grade bands: Grade 1 to 20, Grade 2 to 100, Grade 3 to 1000. The tools show 1000 as 10 hundreds with a note
+ * ("10 hundreds make 1 thousand."); there is no thousands column.
  */
 import { numberWord } from '../storyMaker'
 
@@ -24,10 +25,13 @@ export const TEN_RULE = 'Ten ones make one ten. Ten tens make one hundred.'
 
 export type Digits = { hundreds: number; tens: number; ones: number }
 
-/** The digit in each place (0 to 999; 1000 is words only). */
+/** What 1000 is made of in the tools: 10 hundreds (there is no thousands column yet). */
+export const THOUSAND_NOTE = '10 hundreds make 1 thousand.'
+
+/** The digit in each place (0 to 999). 1000 is shown as 10 hundreds, 0 tens and 0 ones, with a note (THOUSAND_NOTE). */
 export const digitsOf = (n: number): Digits => {
   const v = Math.max(0, Math.trunc(Number(n)) || 0)
-  return { hundreds: Math.floor(v / 100) % 10, tens: Math.floor(v / 10) % 10, ones: v % 10 }
+  return { hundreds: v === 1000 ? 10 : Math.floor(v / 100) % 10, tens: Math.floor(v / 10) % 10, ones: v % 10 }
 }
 
 /** "3 hundreds", "1 ten", "0 ones". */
@@ -87,7 +91,7 @@ export const placeSentence = (n: number) => {
   const d = digitsOf(n)
   const parts = used.map((p) => placeCount(d[p], p))
   const body = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
-  return `${n} is ${body}.`
+  return `${n} is ${body}.${n === 1000 ? ` ${THOUSAND_NOTE}` : ''}`
 }
 
 /** The places inside a number (after its first digit) that hold a zero. 705 gives ['tens']; 750 gives ['ones']. */
@@ -106,21 +110,23 @@ export const zeroNote = (n: number): string | null => {
 
 /** The sentence a child hears when a digit goes into its column: "The 7 is in the hundreds. 7 hundreds = 700." */
 export const digitInColumn = (digit: number, place: PlaceId) =>
-  digit === 0 ? `Nothing in the ${PLACE_WORD[place].many}, so we write 0.` : `The ${digit} is in the ${PLACE_WORD[place].many}. ${columnValueText(digit, place)}.`
+  digit === 0
+    ? `Nothing in the ${PLACE_WORD[place].many}, so we write 0.`
+    : `The ${digit} is in the ${PLACE_WORD[place].many}. ${columnValueText(digit, place)}.${place === 'hundreds' && digit === 10 ? ` ${THOUSAND_NOTE}` : ''}`
 
 /** Numbers a task may use, by grade. */
 export type NumberBand = { min: number; max: number }
 
-/** Build, trade, read and expanded form: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 999. */
+/** Build, trade, read and expanded form: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 1000 (1000 is 10 hundreds). */
 export const pieceBand = (grade: number): NumberBand => {
   const g = Math.trunc(Number(grade))
-  return g === 1 ? { min: 10, max: 20 } : g === 2 ? { min: 10, max: 99 } : { min: 100, max: 999 }
+  return g === 1 ? { min: 10, max: 20 } : g === 2 ? { min: 10, max: 99 } : { min: 100, max: 1000 }
 }
 
 /** Comparing reaches lower (so that 99 against 100 fits Grade 3). */
 export const compareBand = (grade: number): NumberBand => {
   const g = Math.trunc(Number(grade))
-  return g === 1 ? { min: 1, max: 20 } : g === 2 ? { min: 10, max: 99 } : { min: 10, max: 999 }
+  return g === 1 ? { min: 1, max: 20 } : g === 2 ? { min: 10, max: 99 } : { min: 10, max: 1000 }
 }
 
 export const inBand = (n: unknown, band: NumberBand) => Number.isInteger(n) && (n as number) >= band.min && (n as number) <= band.max

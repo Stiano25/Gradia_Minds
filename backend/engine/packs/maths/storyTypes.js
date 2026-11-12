@@ -110,7 +110,9 @@ const comparing = {
     questions: {
         diff: ['[how many more] {thing} does {name} have than {name2}?', 'How many [fewer] {thing} does {name2} have than {name}?'],
     },
-    questions2: ['[how many more]?', 'How many [fewer]?'],
+    // Level 2 shows only two numbers, so the short question must always be there and must always ask for the gap
+    // ("How many more?"). "How many fewer?" would leave the child asking: fewer than whom?
+    questions2: ['[how many more]?'],
     hints: {
         which_story: 'Two groups to compare. We ask how many more.',
         build: 'Line up the two groups. The extra ones are the gap. Take the small number from the big number.',
