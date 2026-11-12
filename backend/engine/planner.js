@@ -21,6 +21,10 @@ import {
   GP_TOOL_IDS, GP_TOOL_TASKS, GP_TOOL_GRADES, GP_TASK_LABELS, isValidGpItem, makeGpItem
 } from './packs/maths/groups/items.js';
 import { gpOffers } from './packs/maths/groups/shared.js';
+import {
+  FR_TOOL_IDS, FR_TOOL_TASKS, FR_TOOL_GRADES, FR_TASK_LABELS, isValidFrItem, makeFrItem
+} from './packs/maths/fractions/items.js';
+import { frOffers } from './packs/maths/fractions/shared.js';
 
 export const ENGINE_PLAN_VERSION = 1;
 
@@ -50,6 +54,7 @@ export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
   const placeMenu = placeValuePrompt(ctx.gradeNumber);
   const senseMenu = numberSensePrompt(ctx.gradeNumber);
   const groupsText = groupsPrompt(ctx.gradeNumber);
+  const fractionsText = fractionsPrompt(ctx.gradeNumber);
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
@@ -66,6 +71,7 @@ ${placeMenu}
 ${senseMenu}
 
 ${groupsText}
+${fractionsText}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
@@ -123,6 +129,15 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
         groups.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
         covered.add(idx);
       } else rejected.push({ outcome: idx + 1, reason: 'no groups item fits this grade' });
+      continue;
+    }
+    if (entry?.fractions && typeof entry.fractions === 'object' && !entry.method) {
+      const fractions = fractionsItemsFor(entry.fractions, gradeNumber, idx);
+      if (fractions.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], thing: '' };
+        fractions.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no fractions item fits this grade' });
       continue;
     }
     if (entry?.word && typeof entry.word === 'object' && !entry.method) {
@@ -481,5 +496,86 @@ const groupsPrompt = (gradeNumber) => {
 - share_or_group: read a story and decide sharing (we know how many groups) or grouping (we know how many in each group), then model it with plates or bags.
 - repeated_subtraction: hops back on a number line, 12 - 3 - 3 - 3 - 3 = 0, four hops, so 12 ÷ 3 = 4.
 - fact_family: one array or set of equal groups gives 3 x 4, 4 x 3, 12 ÷ 3 and 12 ÷ 4.
+- tool and task: ${tools}.`;
+};
+/**
+ * Fractions items (halves, quarters and eighths): the engine builds these itself (engine/packs/maths/fractions).
+ * The planner may ask for one as { tool, task, n?, b? } under "fractions"; the engine fills in grade, mode and seed.
+ * Fair shares: n is the number of equal parts (2, 4 or 8). Fraction of a group: b is how many in each group. Compare: n and b are the two parts counts.
+ * Leave them out to let the engine choose. Grade 1 has no fractions in the seed, so no fractions item is offered there.
+ * Grade 2: halves and quarters of a whole. Grade 3: halves, quarters and eighths of a whole and of a group, and comparing unit fractions.
+ */
+export const FRACTIONS_TOOLS = FR_TOOL_IDS;
+
+/** What the planner can offer for fractions items in this grade, read from the catalog. */
+export const fractionsMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  return {
+    tools: cat.tools
+      .filter((t) => FR_TOOL_IDS.includes(t.id) && t.grades.includes(g))
+      .map((t) => ({ id: t.id, label: t.label, tasks: (t.tasks || []).filter((k) => k.grades.includes(g)).map((k) => k.id), levels: (t.ladder || []).map((l) => l.level) })),
+    modes: cat.modes.filter((m) => m.grades.includes(g)).map((m) => m.id)
+  };
+};
+
+/** Normal shape of a fractions item: only the fields the engine uses. */
+const normalizeFr = (raw) => ({
+  tool: raw.tool,
+  task: raw.task,
+  grade: raw.grade,
+  mode: raw.mode,
+  seed: raw.seed,
+  ...(raw.level !== undefined ? { level: raw.level } : {}),
+  ...(raw.n !== undefined ? { n: raw.n } : {}),
+  ...(raw.b !== undefined ? { b: raw.b } : {})
+});
+
+/**
+ * Keep a valid fractions item as it is; otherwise fall back to a safe item for the grade: the tool asked for (or the first
+ * tool the grade has) with the task asked for if the grade offers it, else the tool's first task the grade offers, and
+ * numbers the engine chooses for the grade. Never throws; null when nothing fits (Grade 1 has no fractions).
+ */
+export const planFractionsItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  const mode = ['show', 'try', 'alone'].includes(raw?.mode) ? raw.mode : 'show';
+  const candidate = { ...raw, grade, seed, mode };
+  if (isValidFrItem(candidate)) return normalizeFr(candidate);
+  const tool = FR_TOOL_IDS.includes(raw?.tool) && FR_TOOL_GRADES[raw.tool].includes(grade) ? raw.tool : FR_TOOL_IDS.find((id) => FR_TOOL_GRADES[id].includes(grade));
+  if (!tool) return null;
+  const task = frOffers(tool, raw?.task, grade) ? raw.task : FR_TOOL_TASKS[tool].find((k) => frOffers(tool, k, grade));
+  if (!task) return null;
+  const made = makeFrItem({ tool, task, grade, seed, mode });
+  return made ? normalizeFr(made) : null;
+};
+
+/** A fractions entry from the AI plan becomes a worked example plus two tries (different seeds and numbers). */
+const fractionsItemsFor = (fractions, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 19;
+  const first = planFractionsItem({ tool: fractions.tool, task: fractions.task, n: fractions.n ?? fractions.numbers?.n, b: fractions.b ?? fractions.numbers?.b, grade, seed: baseSeed, mode: 'show' }, grade);
+  if (!first) return [];
+  const tries = [1, 2].map((k) => planFractionsItem({ tool: first.tool, task: first.task, grade, seed: baseSeed + k, mode: 'try' }, grade));
+  return [first, ...tries.filter(Boolean)];
+};
+
+/** Prompt text that offers the fractions tools, read from the catalog for this grade (nothing in Grade 1). */
+const fractionsPrompt = (gradeNumber) => {
+  const m = fractionsMenu(gradeNumber);
+  if (!m.tools.length) return '';
+  const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${FR_TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
+  const band = Number(gradeNumber) === 2 ? ' Grade 2 has halves and quarters of a whole only.' : ' Grade 3 has halves, quarters and eighths of a whole and of a group, and comparing unit fractions.';
+  const g2 = Number(gradeNumber) === 2;
+  const LINES = {
+    fair_shares: g2 ? '- fair_shares: cut a chapati, orange or bar into equal parts, shade one part, name it (one half, one quarter) and write it (1/2, 1/4).' : '- fair_shares: cut a chapati, orange or bar into equal parts, shade one part, name it (one half, one quarter, one eighth) and write it (1/2, 1/4, 1/8).',
+    is_it_a_half: '- is_it_a_half: two cuts side by side, decide which has equal parts and why the other one is not a half or a quarter (the parts are not the same size).',
+    fraction_of_group: '- fraction_of_group: half of 8 mangoes, a quarter of 12 sweets: share the group into equal groups; one group is the answer (Grade 3).',
+    fraction_strips: g2 ? '- fraction_strips: strips of halves and quarters lined up: 2 quarters are as long as 1 half.' : '- fraction_strips: strips of halves, quarters and eighths lined up: 2 quarters are as long as 1 half.',
+    compare_fractions: '- compare_fractions: which is more, one half or one quarter of the same whole: more parts means smaller parts (Grade 3).'
+  };
+  const lines = m.tools.map((t) => LINES[t.id]).join('\n');
+  return `The engine can also teach FRACTIONS (unit fractions) with its own tools. Use one when an outcome is about ${g2 ? 'halves or quarters' : 'halves, quarters or eighths'}, equal parts, a fraction of a whole or of a group, fraction strips or comparing fractions. Instead of "method", give "fractions": {"tool", "task"} and leave the numbers out so the engine chooses numbers that fit the grade.${band}
+${lines}
 - tool and task: ${tools}.`;
 };

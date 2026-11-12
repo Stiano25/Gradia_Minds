@@ -82,7 +82,7 @@ export const ordinalScene = (o) => {
         ],
         correct: 'front',
         reasons: {
-            front: 'Yes. The front is first. The one at the front is 1st.',
+            front: 'Yes. The front is first.',
             back: 'The back is last. If we start at the back, we count the wrong way. Start at the front.',
         },
         rule: START_RULE,

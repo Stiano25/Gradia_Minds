@@ -93,7 +93,7 @@ export const shareScene = (o: GpSceneOptions): ShareScene => {
         ],
         correct: 'same',
         reasons: {
-          same: 'Yes. Sharing fairly means every plate gets the same.',
+          same: 'Yes. That is fair.',
           first: 'That is not fair. Everyone must get the same, so we go round the plates in turn.',
           some: 'That is not fair. Every plate gets some. We go round the plates in turn.',
         },

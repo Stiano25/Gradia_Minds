@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { isChildTurn, type OfferedMode } from '../../core/modes'
 import { usePulse } from '../../core/guide'
-import { MAX_DECISION_MISSES, showSentence } from '../../core/decision'
+import { MAX_DECISION_MISSES, joinSentences, showSentence } from '../../core/decision'
 import type { WalkStep } from '../../core/useWalkthrough'
 import type { Representation } from '../../core/types'
 import type { NsStep } from '../../packs/maths/numberSense/shared'
@@ -146,7 +146,7 @@ export const useNsRun = ({
     guide.miss()
     missesRef.current += 1
     missRef.current?.(st)
-    S.setSay({ text: `${reason} ${st.point.rule}`, tone: 'bad' })
+    S.setSay({ text: joinSentences(reason, st.point.rule), tone: 'bad' })
     if (missesRef.current >= MAX_DECISION_MISSES) {
       S.emitDecision(st.point, 'helped', missesRef.current, ms)
       accept(st, st.target ? st.target(histRef.current) : id)

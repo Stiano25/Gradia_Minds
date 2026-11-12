@@ -143,8 +143,8 @@ export const patternScene = (o: NsSceneOptions): PatternScene => {
     const right = letterAt(idx)
     const reasons: Record<string, string> = {}
     for (const l of distinct) {
-      const lead = task === 'pattern_missing' ? `Look at the pattern. ${unitWords} comes again and again.` : `After ${nameAt(idx - 1)} comes ${kinds[right].name}.`
-      reasons[l] = l === right ? `Yes. ${lead} The part that repeats is ${unitWords}.` : `${lead} It is ${kinds[right].name}, not ${kinds[l].name}. The part that repeats is ${unitWords}.`
+      const lead = task === 'pattern_missing' ? `Look at the pattern. The part that repeats is ${unitWords}.` : `After ${nameAt(idx - 1)} comes ${kinds[right].name}.`
+      reasons[l] = l === right ? `Yes. ${lead}` : `${lead} It is ${kinds[right].name}, not ${kinds[l].name}.`
     }
     steps.push(
       choose({
@@ -177,7 +177,7 @@ export const patternScene = (o: NsSceneOptions): PatternScene => {
       options: shuffled(rand, unitOptions),
       correct: 'unit',
       reasons: {
-        unit: `Yes. ${unitWords} comes again and again. It is the part that repeats.`,
+        unit: `Yes. ${unitWords} is the part that repeats.`,
         short: `${short} is only part of it. After ${short} the pattern goes on with ${unit[len - 1]}. The part that repeats is ${unitWords}.`,
         long: `${long} is too long. The pattern starts again after ${unitWords}.`,
       },

@@ -29,6 +29,12 @@ import { ShareOrGroupTool } from '../tools/groups/ShareOrGroupTool'
 import { BackHopsTool } from '../tools/groups/BackHopsTool'
 import { FactFamilyTool } from '../tools/groups/FactFamilyTool'
 import { GP_TOOL_IDS } from '../packs/maths/groups/items'
+import { FairSharesTool } from '../tools/fractions/FairSharesTool'
+import { IsItAHalfTool } from '../tools/fractions/IsItAHalfTool'
+import { FractionOfGroupTool } from '../tools/fractions/FractionOfGroupTool'
+import { FractionStripsTool } from '../tools/fractions/FractionStripsTool'
+import { CompareFractionsTool } from '../tools/fractions/CompareFractionsTool'
+import { FR_TOOL_IDS } from '../packs/maths/fractions/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
@@ -121,6 +127,26 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'repeated_subtraction') return <BackHopsTool {...gp} />
     if (tool === 'fact_family') return <FactFamilyTool {...gp} />
     return <TimesTenTool {...gp} />
+  }
+  if (FR_TOOL_IDS.includes(tool as (typeof FR_TOOL_IDS)[number])) {
+    // fractions tools: numbers.a is the number of equal parts (or groups) and numbers.b how many in each group, or the second parts count when comparing (0 = let the engine choose)
+    const fr = {
+      task: item.task,
+      n: item.n || item.numbers?.a || undefined,
+      b: item.b || item.numbers?.b || undefined,
+      grade: item.grade ?? grade ?? 2,
+      seed: item.seed ?? 1,
+      toolLevel,
+      modes,
+      allowNew,
+      autoStart,
+      onEvent,
+    }
+    if (tool === 'fair_shares') return <FairSharesTool {...fr} />
+    if (tool === 'is_it_a_half') return <IsItAHalfTool {...fr} />
+    if (tool === 'fraction_of_group') return <FractionOfGroupTool {...fr} />
+    if (tool === 'fraction_strips') return <FractionStripsTool {...fr} />
+    return <CompareFractionsTool {...fr} />
   }
   if (tool === 'word_problem' && item.storyType) {
     const word = {

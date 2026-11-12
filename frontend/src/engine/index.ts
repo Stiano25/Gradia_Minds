@@ -39,6 +39,11 @@ export { SharingPlatesTool } from './tools/groups/SharingPlatesTool'
 export { ShareOrGroupTool } from './tools/groups/ShareOrGroupTool'
 export { BackHopsTool } from './tools/groups/BackHopsTool'
 export { FactFamilyTool } from './tools/groups/FactFamilyTool'
+export { FairSharesTool } from './tools/fractions/FairSharesTool'
+export { IsItAHalfTool } from './tools/fractions/IsItAHalfTool'
+export { FractionOfGroupTool } from './tools/fractions/FractionOfGroupTool'
+export { FractionStripsTool } from './tools/fractions/FractionStripsTool'
+export { CompareFractionsTool } from './tools/fractions/CompareFractionsTool'
 export { EngineLessonBlock } from './components/EngineLessonBlock'
 export { EngineTool, itemSum } from './components/EngineTool'
 export * from './lessonPlan'
@@ -94,6 +99,20 @@ export {
   type GpTool,
   type GpTask,
 } from './packs/maths/groups/items'
+export {
+  FR_TOOL_IDS,
+  FR_TOOL_LABELS,
+  FR_TOOL_TASKS,
+  FR_TOOL_GRADES,
+  FR_TASK_GRADES,
+  FR_TASK_LABELS,
+  FR_LADDERS,
+  makeFrItem,
+  isValidFrItem,
+  frLookAlikes,
+  type FrTool,
+  type FrTask,
+} from './packs/maths/fractions/items'
 export { numberToWords, expandedForm } from './packs/maths/placeValue/numbers'
 export { MATHS_STORY_TYPES } from './packs/maths/storyTypes'
 export { registry } from './packs'
