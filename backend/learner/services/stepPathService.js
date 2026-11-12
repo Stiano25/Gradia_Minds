@@ -54,8 +54,11 @@ const describeNext = (states, grade, now) => {
   const step = skillMap.getStep(next.stepId);
   const state = states[next.stepId];
   const seed = seedFor(state, now);
-  if (next.type === 'review') return { ...next, activity: buildReviewActivity(step, state, { grade, seed }) };
-  return { ...next, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed }) };
+  const title = step.title;
+  const lastTwo = (state?.rounds || []).slice(-2);
+  const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
+  if (next.type === 'review') return { ...next, title, activity: buildReviewActivity(step, state, { grade, seed }) };
+  return { ...next, title, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed }) };
 };
 
 export const createStepPathService = (store) => {

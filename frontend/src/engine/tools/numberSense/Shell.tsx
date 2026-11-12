@@ -4,6 +4,7 @@ import { DecisionCard } from '../../core/DecisionCard'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent } from '../events'
 import { ShowSteps } from '../ShowSteps'
 import type { NsRun } from './useNsRun'
+import { ModeControls } from '../../core/SystemDriven'
 
 export { ToolTitle } from '../placeValue/Shell'
 
@@ -31,7 +32,7 @@ export type NsToolProps = {
 
 /** Show me, Let me try, On my own and New. */
 export const NsModeButtons = ({ run, modes, allowNew, onNew }: { run: NsRun; modes: OfferedMode[]; allowNew: boolean; onNew: () => void }) => (
-  <div className="flex flex-wrap gap-2">
+  <ModeControls className="flex flex-wrap gap-2">
     {modes.includes('show') && run.mode !== 'show' && (
       <button type="button" onClick={run.startShow} className={toolButtonMain}>
         {MODE_LABELS.show}
@@ -52,7 +53,7 @@ export const NsModeButtons = ({ run, modes, allowNew, onNew }: { run: NsRun; mod
         New
       </button>
     )}
-  </div>
+  </ModeControls>
 )
 
 /** Under the picture: the question card, "Watch again", and the mode buttons. */

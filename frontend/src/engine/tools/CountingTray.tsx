@@ -12,6 +12,7 @@ import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
 import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } from '../core/modes'
 import { carryHand, hideHand, useGuide, usePulse } from '../core/guide'
 import { GuideHand, GuideOutline } from '../core/GuideMarks'
+import { ModeControls } from '../core/SystemDriven'
 
 /**
  * Block B — Tool: counting tray. Plays "count all" (add) and "take away" (subtract).
@@ -657,7 +658,7 @@ export const CountingTray = ({
       {phase === 'answer' && <AnswerChoices answer={answer} wrong={wrong} onPick={onPick} />}
       <p className="sr-only" aria-live="polite">{`${live} on the tray`}</p>
       {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
-      <div className="flex flex-wrap gap-2">
+      <ModeControls className="flex flex-wrap gap-2">
         {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
             {MODE_LABELS.show}
@@ -678,7 +679,7 @@ export const CountingTray = ({
             New numbers
           </button>
         )}
-      </div>
+      </ModeControls>
     </div>
   )
 }

@@ -26,6 +26,7 @@ import {
   stepsForLevel,
   type Hot,
 } from './wordProblemFlow'
+import { ModeControls } from '../core/SystemDriven'
 
 export type WordProblemItem = {
   storyType: string
@@ -650,7 +651,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       )}
       {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
 
-      <div className="flex flex-wrap gap-2">
+      <ModeControls className="flex flex-wrap gap-2">
         {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
             {MODE_LABELS.show}
@@ -671,7 +672,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
             New story
           </button>
         )}
-      </div>
+      </ModeControls>
     </div>
   )
 }

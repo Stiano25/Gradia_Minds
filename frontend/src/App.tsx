@@ -78,6 +78,9 @@ const LearnerBadges = lazy(() =>
 const LearnerProgress = lazy(() =>
   import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
 )
+const LearnPath = lazy(() =>
+  import('@/pages/learner/LearnPath').then((m) => ({ default: m.LearnPath }))
+)
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 )
@@ -288,6 +291,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="learner">
               <LessonView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/learner/learn"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <LearnPath />
             </ProtectedRoute>
           }
         />

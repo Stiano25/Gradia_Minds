@@ -33,6 +33,7 @@ import { openLineFits } from '../packs/maths/openLine'
 import { TensOnesBlocks, tensOnesSentence } from './TensOnesBlocks'
 import { ShowSteps } from './ShowSteps'
 import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
+import { ModeControls } from '../core/SystemDriven'
 
 /**
  * Block B — Tool: number line. Plays any number-line method from the registry.
@@ -954,7 +955,7 @@ const LinedNumberLine = ({
         </p>
       )}
       {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
-      <div className="flex flex-wrap gap-2">
+      <ModeControls className="flex flex-wrap gap-2">
         {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
             {MODE_LABELS.show}
@@ -975,7 +976,7 @@ const LinedNumberLine = ({
             New numbers
           </button>
         )}
-      </div>
+      </ModeControls>
     </div>
   )
 }

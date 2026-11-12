@@ -577,6 +577,14 @@ class ApiClient {
     getNextTask: () => this.request<unknown>('/learner/next-task'),
     getLessonChoices: () => this.request<unknown>('/learner/lesson-choices'),
     getPath: () => this.request<any>('/learner/path'),
+    // System-driven lesson player (step path)
+    getPathNext: () => this.request<any>('/learner/path/next'),
+    postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
+      this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
+    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
+      this.request<any>('/learner/path/review', { method: 'POST', body: JSON.stringify(body) }),
+    postPathWhy: (stepId: string) =>
+      this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId }) }),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
     getRewards: () =>
       this.request<{ totalStars: number; weekLessons: number; weeklyGoal: number; weekStart: string }>(

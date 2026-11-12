@@ -15,6 +15,7 @@ import { GuideHand, GuideOutline } from '../core/GuideMarks'
 import { DecisionCard, useDecision } from '../core/DecisionCard'
 import { decisionResult, showSentence, type DecisionPick, type DecisionPoint } from '../core/decision'
 import { makeTenDecision } from '../packs/maths/decisions'
+import { ModeControls } from '../core/SystemDriven'
 
 /**
  * Block B — Tool: ten frame. Plays "make a ten" (e.g. 8 + 5): fill the first frame
@@ -475,7 +476,7 @@ export const TenFrame = ({
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {phase === 'answer' && <AnswerChoices answer={answer} wrong={wrong} onPick={onPick} />}
       {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}
-      <div className="flex flex-wrap gap-2">
+      <ModeControls className="flex flex-wrap gap-2">
         {modes.includes('show') && mode !== 'show' && (
           <button type="button" onClick={onShowMe} className={toolButtonMain}>
             {MODE_LABELS.show}
@@ -496,7 +497,7 @@ export const TenFrame = ({
             New numbers
           </button>
         )}
-      </div>
+      </ModeControls>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { MODE_LABELS, type OfferedMode, type ToolMode } from '../../core/modes'
 import type { PlaceValueNumbers, PlaceValueTask } from '../../packs/maths/placeValue/items'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolSay } from '../events'
+import { ModeControls } from '../../core/SystemDriven'
 
 /** What every place value tool takes. */
 export type PlaceValueToolProps = {
@@ -51,7 +52,7 @@ export const ModeButtons = ({
   onNew: () => void
   allowNew: boolean
 }) => (
-  <div className="flex flex-wrap gap-2">
+  <ModeControls className="flex flex-wrap gap-2">
     {modes.includes('show') && mode !== 'show' && (
       <button type="button" onClick={onShow} className={toolButtonMain}>
         {MODE_LABELS.show}
@@ -72,7 +73,7 @@ export const ModeButtons = ({
         New numbers
       </button>
     )}
-  </div>
+  </ModeControls>
 )
 
 /** Words for the answer buttons: a number, with its words under it when asked. */
