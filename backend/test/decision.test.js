@@ -143,13 +143,17 @@ test('tool ladder: the number line declares levels 0 to 3 and every level is liv
 test('catalog: decisions, pattern steps and look-alike methods are listed', () => {
   const cat = registry.catalog();
   assert.deepEqual(cat.decisions.map((d) => d.id).sort(), [
-    'carry_when', 'chart_move', 'chart_page', 'chart_row', 'chart_tens_first', 'column_for_digit', 'column_start', 'compare_bigger', 'compare_place',
-    'compare_symbol', 'count_on_start', 'hop_size', 'line_which', 'make_ten_first', 'story_type', 'trade_down_when', 'trade_when',
-    'untie_when', 'untie_zero', 'zero_place'
+    'bond_altogether', 'bond_missing', 'bond_next_way', 'bond_role', 'build_part', 'build_teen', 'build_total', 'build_ty', 'carry_when',
+    'chart_move', 'chart_page', 'chart_row', 'chart_tens_first', 'column_for_digit', 'column_start', 'compare_bigger', 'compare_count_set',
+    'compare_how_check', 'compare_match_up', 'compare_place', 'compare_symbol', 'compare_which_more', 'compare_words', 'count_how_many',
+    'count_on_start', 'count_touch_once', 'grow_next', 'grow_step', 'hop_size', 'line_which', 'make_ten_first', 'number_next', 'number_step',
+    'odd_which', 'odd_why', 'ordinal_position', 'ordinal_start', 'ordinal_who', 'pattern_missing', 'pattern_next', 'pattern_unit', 'sort_rule',
+    'sort_where', 'story_type', 'subitise_how_many', 'trade_down_when', 'trade_when', 'untie_when', 'untie_zero', 'word_numeral', 'word_tricky',
+    'word_word', 'zero_place'
   ]);
   assert.ok(cat.decisions.every((d) => d.rule && d.prompt && d.options.length >= 2 && d.grades.length > 0));
   assert.ok(cat.patternSteps.length >= 1);
-  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'column_add', 'column_subtract', 'compare_numbers', 'count_up_missing', 'sub_tens_ones']);
+  assert.deepEqual(cat.contrastSets.map((c) => c.method).sort(), ['add_tens_ones', 'column_add', 'column_subtract', 'compare_numbers', 'compare_spread_or_close', 'count_up_missing', 'number_word_teen_or_ty', 'ordinal_front_or_back', 'sub_tens_ones']);
 });
 
 test('pattern spotting: the ones stay the same, then predict the next landing', () => {

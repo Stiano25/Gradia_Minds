@@ -14,6 +14,9 @@ import { registry } from './packs/index.js';
 import {
   PLACE_VALUE_TOOL_IDS, TOOL_TASKS, TOOL_GRADES, TASK_LABELS, isValidPlaceValueItem, isTwoNumberTask, makePlaceValueItem, toolOffers
 } from './packs/maths/placeValue/items.js';
+import {
+  NS_TOOL_IDS, NS_TOOL_TASKS, NS_TOOL_GRADES, NS_TASK_LABELS, isValidNsItem, makeNsItem, nsOffers
+} from './packs/maths/numberSense/items.js';
 
 export const ENGINE_PLAN_VERSION = 1;
 
@@ -41,6 +44,7 @@ export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
   const outcomeList = outcomes.map((o, i) => `${i + 1}. ${o}`).join('\n');
   const wordMenu = wordProblemPrompt(ctx.gradeNumber);
   const placeMenu = placeValuePrompt(ctx.gradeNumber);
+  const senseMenu = numberSensePrompt(ctx.gradeNumber);
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
@@ -53,6 +57,8 @@ ${menu}
 ${wordMenu}
 
 ${placeMenu}
+
+${senseMenu}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
@@ -92,6 +98,15 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
         place.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
         covered.add(idx);
       } else rejected.push({ outcome: idx + 1, reason: 'no place value item fits this grade' });
+      continue;
+    }
+    if (entry?.sense && typeof entry.sense === 'object' && !entry.method) {
+      const sense = numberSenseItemsFor(entry.sense, gradeNumber, idx);
+      if (sense.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], thing: '' };
+        sense.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no number concept item fits this grade' });
       continue;
     }
     if (entry?.word && typeof entry.word === 'object' && !entry.method) {
@@ -292,5 +307,83 @@ const placeValuePrompt = (gradeNumber) => {
   if (!m.tools.length) return '';
   const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
   return `The engine can also teach PLACE VALUE with its own tools. Use one when an outcome is about tens and ones, hundreds, reading or building numbers, trading, comparing numbers, finding and moving on the hundred chart, or adding and taking away in columns (carrying and untying). Instead of "method", give "place": {"tool", "task"} and optionally "numbers": {"a", "b"} (b only for the tasks that take two numbers: compare, chart_add, chart_subtract, column_add, column_subtract). Leave the numbers out to let the engine choose numbers that fit the grade.
+- tool and task: ${tools}.`;
+};
+
+/**
+ * Number concept items (number sense): the engine builds these itself (engine/packs/maths/numberSense).
+ * The planner may ask for one as { tool, task, n?, b?, flip? } under "sense"; the engine fills in grade, mode and seed.
+ * n is the main number (dots or things, whole of a bond, first set, line length, number a word says, step of a pattern),
+ * b is the second set (compare tasks) or the position asked for (ordinals). Leave them out to let the engine choose.
+ */
+export const NUMBER_SENSE_TOOLS = NS_TOOL_IDS;
+
+/** What the planner can offer for number concept items in this grade, read from the catalog. */
+export const numberSenseMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  return {
+    tools: cat.tools
+      .filter((t) => NS_TOOL_IDS.includes(t.id) && t.grades.includes(g))
+      .map((t) => ({ id: t.id, label: t.label, tasks: (t.tasks || []).filter((k) => k.grades.includes(g)).map((k) => k.id), levels: (t.ladder || []).map((l) => l.level) })),
+    modes: cat.modes.filter((m) => m.grades.includes(g)).map((m) => m.id)
+  };
+};
+
+/** Normal shape of a number concept item: only the fields the engine uses. */
+const normalizeNs = (raw) => ({
+  tool: raw.tool,
+  task: raw.task,
+  grade: raw.grade,
+  mode: raw.mode,
+  seed: raw.seed,
+  ...(raw.level !== undefined ? { level: raw.level } : {}),
+  ...(raw.n !== undefined ? { n: raw.n } : {}),
+  ...(raw.b !== undefined ? { b: raw.b } : {}),
+  ...(raw.flip !== undefined ? { flip: raw.flip } : {})
+});
+
+/**
+ * Keep a valid number concept item as it is; otherwise fall back to a safe item for the grade: the tool asked for
+ * (or the first tool) with its first task unless the asked task is offered, and numbers the engine chooses for the grade.
+ * Never throws; null when nothing fits.
+ */
+export const planNumberSenseItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  const mode = ['show', 'try', 'alone'].includes(raw?.mode) ? raw.mode : 'show';
+  const candidate = { ...raw, grade, seed, mode };
+  if (isValidNsItem(candidate)) return normalizeNs(candidate);
+  const tool = NS_TOOL_IDS.includes(raw?.tool) && NS_TOOL_GRADES[raw.tool].includes(grade) ? raw.tool : NS_TOOL_IDS.find((id) => NS_TOOL_GRADES[id].includes(grade));
+  if (!tool) return null;
+  const task = nsOffers(tool, raw?.task, grade) ? raw.task : NS_TOOL_TASKS[tool][0];
+  const made = makeNsItem({ tool, task, grade, seed, mode });
+  return made ? normalizeNs(made) : null;
+};
+
+/** A number concept entry from the AI plan becomes a worked example plus two tries (different seeds and numbers). */
+const numberSenseItemsFor = (sense, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 13;
+  const first = planNumberSenseItem({ tool: sense.tool, task: sense.task, n: sense.n ?? sense.numbers?.n, b: sense.b ?? sense.numbers?.b, flip: sense.flip, grade, seed: baseSeed, mode: 'show' }, grade);
+  if (!first) return [];
+  const tries = [1, 2].map((k) => planNumberSenseItem({ tool: first.tool, task: first.task, grade, seed: baseSeed + k, mode: 'try' }, grade));
+  return [first, ...tries.filter(Boolean)];
+};
+
+/** Prompt text that offers the number concept tools, read from the catalog for this grade. */
+const numberSensePrompt = (gradeNumber) => {
+  const m = numberSenseMenu(gradeNumber);
+  if (!m.tools.length) return '';
+  const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${NS_TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
+  return `The engine can also teach NUMBER CONCEPTS with its own tools. Use one when an outcome is about seeing how many, counting, comparing sets, number bonds, sorting, patterns, positions or number words. Instead of "method", give "sense": {"tool", "task"} and leave the numbers out so the engine chooses numbers that fit the grade.
+- quick_looks: seeing how many at a glance (subitising) without counting, with dice patterns, a ten frame or scattered dots.
+- counting: touching each thing once, and "the last number tells how many".
+- compare_sets: more, fewer or the same, by matching up or counting.
+- number_bonds: parts that make a whole, bonds of 5 and 10 (and to 20 at the end of Grade 1), missing parts and all the ways.
+- sorting: sorting things by a rule and naming the rule, finding the odd one out.
+- patterns: AB, ABB and ABC patterns, growing patterns and number patterns (counting by 2, 5, 10).
+- ordinals: first, second, third and so on up to 20th, with who is where in a line.
+- number_words: reading and matching number words with numerals and things (fourteen = four + teen).
 - tool and task: ${tools}.`;
 };

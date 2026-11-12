@@ -474,7 +474,7 @@ const Board = ({
               const hideBottom = b < PLACE_VALUE[p]
               const hideAnswer = c.answer === 0 && plan.answer < PLACE_VALUE[p]
               return (
-                <div key={p} className={`min-w-0 space-y-1 rounded-xl border-2 p-1 text-center ${focus ? 'border-brand-sun bg-brand-sun-soft/50' : 'border-transparent'}`}>
+                <div key={p} className={`flex min-w-0 flex-col gap-1 rounded-xl border-2 p-1 text-center ${focus ? 'border-brand-sun bg-brand-sun-soft/50' : 'border-transparent'}`}>
                   <button
                     type="button"
                     ref={(el) => {
@@ -490,7 +490,7 @@ const Board = ({
                     ref={(el) => {
                       refs.current[`pile-${p}`] = el
                     }}
-                    className="flex min-h-24 items-center justify-center rounded-lg border border-slate-200 bg-white p-1"
+                    className="flex min-h-24 flex-1 items-center justify-center rounded-lg border border-slate-200 bg-white p-1"
                     aria-label={`${PLACE_WORD[p].label} pieces`}
                   >
                     {pile(p, c)}

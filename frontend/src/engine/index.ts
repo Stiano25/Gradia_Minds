@@ -23,6 +23,14 @@ export { BaseTen } from './tools/placeValue/BaseTen'
 export { PlaceValueChart } from './tools/placeValue/PlaceValueChart'
 export { HundredChart } from './tools/placeValue/HundredChart'
 export { ColumnBoard } from './tools/placeValue/ColumnBoard'
+export { QuickLooksTool } from './tools/numberSense/QuickLooksTool'
+export { CountingTool } from './tools/numberSense/CountingTool'
+export { CompareSetsTool } from './tools/numberSense/CompareSetsTool'
+export { BondsTool } from './tools/numberSense/BondsTool'
+export { SortingTool } from './tools/numberSense/SortingTool'
+export { PatternsTool } from './tools/numberSense/PatternsTool'
+export { OrdinalsTool } from './tools/numberSense/OrdinalsTool'
+export { NumberWordsTool } from './tools/numberSense/NumberWordsTool'
 export { EngineLessonBlock } from './components/EngineLessonBlock'
 export { EngineTool, itemSum } from './components/EngineTool'
 export * from './lessonPlan'
@@ -51,6 +59,19 @@ export {
   type PlaceValueTask,
   type CompareContrastSet,
 } from './packs/maths/placeValue/items'
+export {
+  NS_TOOL_IDS,
+  NS_TOOL_LABELS,
+  NS_TOOL_TASKS,
+  NS_TOOL_GRADES,
+  NS_TASK_LABELS,
+  NS_LADDERS,
+  makeNsItem,
+  isValidNsItem,
+  nsLookAlikes,
+  type NsTool,
+  type NsTask,
+} from './packs/maths/numberSense/items'
 export { numberToWords, expandedForm } from './packs/maths/placeValue/numbers'
 export { MATHS_STORY_TYPES } from './packs/maths/storyTypes'
 export { registry } from './packs'

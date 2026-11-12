@@ -26,7 +26,9 @@ const APP_FILES = [
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
   'packs/maths/storyMaker',
   'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/chart', 'packs/maths/placeValue/column', 'packs/maths/placeValue/items',
-  'packs/maths/openLine', 'packs/maths/index', 'packs/index'
+  'packs/maths/openLine',
+  'packs/maths/numberSense/shared', 'packs/maths/numberSense/quickLooks', 'packs/maths/numberSense/counting', 'packs/maths/numberSense/compareSets', 'packs/maths/numberSense/bonds', 'packs/maths/numberSense/sorting', 'packs/maths/numberSense/patterns', 'packs/maths/numberSense/ordinals', 'packs/maths/numberSense/words', 'packs/maths/numberSense/items',
+  'packs/maths/index', 'packs/index'
 ];
 let dir;
 let app = null;

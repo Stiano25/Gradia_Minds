@@ -11,6 +11,15 @@ import { PlaceValueChart } from '../tools/placeValue/PlaceValueChart'
 import { HundredChart } from '../tools/placeValue/HundredChart'
 import { ColumnBoard } from '../tools/placeValue/ColumnBoard'
 import { PLACE_VALUE_TOOL_IDS, TASK_LABELS, isTwoNumberTask, type PlaceValueTask } from '../packs/maths/placeValue/items'
+import { QuickLooksTool } from '../tools/numberSense/QuickLooksTool'
+import { CountingTool } from '../tools/numberSense/CountingTool'
+import { CompareSetsTool } from '../tools/numberSense/CompareSetsTool'
+import { BondsTool } from '../tools/numberSense/BondsTool'
+import { SortingTool } from '../tools/numberSense/SortingTool'
+import { PatternsTool } from '../tools/numberSense/PatternsTool'
+import { OrdinalsTool } from '../tools/numberSense/OrdinalsTool'
+import { NumberWordsTool } from '../tools/numberSense/NumberWordsTool'
+import { NS_TOOL_IDS } from '../packs/maths/numberSense/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
@@ -53,6 +62,29 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'hundred_chart') return <HundredChart {...pv} />
     if (tool === 'column_board') return <ColumnBoard {...pv} />
     return <PlaceValueChart {...pv} />
+  }
+  if (NS_TOOL_IDS.includes(tool as (typeof NS_TOOL_IDS)[number])) {
+    // number concept tools: numbers.a is the main number and numbers.b the second set or position (0 = let the engine choose)
+    const ns = {
+      task: item.task,
+      n: item.numbers?.a || undefined,
+      b: item.numbers?.b || undefined,
+      grade: item.grade ?? grade ?? 1,
+      seed: item.seed ?? 1,
+      toolLevel,
+      modes,
+      allowNew,
+      autoStart,
+      onEvent,
+    }
+    if (tool === 'quick_looks') return <QuickLooksTool {...ns} />
+    if (tool === 'counting') return <CountingTool {...ns} />
+    if (tool === 'compare_sets') return <CompareSetsTool {...ns} />
+    if (tool === 'number_bonds') return <BondsTool {...ns} />
+    if (tool === 'sorting') return <SortingTool {...ns} />
+    if (tool === 'patterns') return <PatternsTool {...ns} />
+    if (tool === 'ordinals') return <OrdinalsTool {...ns} />
+    return <NumberWordsTool {...ns} />
   }
   if (tool === 'word_problem' && item.storyType) {
     const word = {

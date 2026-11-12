@@ -16,6 +16,7 @@ import { PLACE_VALUE_DECISIONS } from './placeValue/decisions'
 import { PLACE_VALUE_CONTRAST_LIST, PLACE_VALUE_TOOLS } from './placeValue/items'
 import { CHART_DECISIONS, CHART_PATTERNS } from './placeValue/chart'
 import { COLUMN_DECISIONS } from './placeValue/column'
+import { NS_CONTRAST_LIST, NS_DECISIONS, NS_PATTERNS, NS_TOOLS } from './numberSense/items'
 
 export * from './storyTypes'
 export * from './wordBank'
@@ -32,6 +33,8 @@ export * from './placeValue/items'
 export * from './placeValue/chart'
 export * from './placeValue/column'
 export * from './openLine'
+export * from './numberSense/shared'
+export * from './numberSense/items'
 
 const unionGrades = (tool: string) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b)
 
@@ -42,6 +45,7 @@ export const MATHS_TOOLS: PackTool[] = [
   { id: 'ten_frame', label: 'Ten frame', grades: unionGrades('ten_frame') },
   { id: 'word_problem', label: 'Word problem', grades: [1, 2, 3] },
   ...PLACE_VALUE_TOOLS,
+  ...NS_TOOLS,
 ]
 
 export const mathsPack: Pack = {
@@ -49,9 +53,9 @@ export const mathsPack: Pack = {
   label: 'Mathematics',
   methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
   tools: MATHS_TOOLS,
-  decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS],
-  patternSteps: [...MATHS_PATTERNS, ...CHART_PATTERNS],
-  contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST],
+  decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS, ...NS_DECISIONS],
+  patternSteps: [...MATHS_PATTERNS, ...CHART_PATTERNS, ...NS_PATTERNS],
+  contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST, ...NS_CONTRAST_LIST],
   storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
   wordBank: WORD_BANK,
   routine: MATHS_ROUTINE,
