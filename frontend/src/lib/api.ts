@@ -555,6 +555,22 @@ class ApiClient {
         method: 'POST',
         body: JSON.stringify(data),
       }),
+    submitEngineEvidence: (
+      lessonId: string,
+      body: {
+        itemId: string
+        correct: boolean
+        hintsUsed: number
+        errorKind: string | null
+        toolLevel: string | number | null
+        methodId: string | null
+        ms: number | null
+      }
+    ) =>
+      this.request<unknown>(`/learner/lessons/${lessonId}/engine-evidence`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
     getAdaptiveReview: (lessonId: string) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-review`),
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),

@@ -324,7 +324,7 @@ export const LessonView = () => {
                 <h2 className="mb-4 font-brand text-2xl font-black text-brand-ink">{lesson.title}</h2>
                 {hasEngine && enginePlan ? (
                   <div className="mb-8">
-                    <EngineLessonBlock plan={enginePlan} grade={gradeNumber} onDone={() => setStage('practice')} />
+                    <EngineLessonBlock plan={enginePlan} lessonId={id} grade={gradeNumber} onDone={() => setStage('practice')} />
                   </div>
                 ) : null}
                 {hasWrittenTeaching && (

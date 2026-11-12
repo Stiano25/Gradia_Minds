@@ -21,6 +21,7 @@ import {
   getSkillMastery,
   startAdaptiveQuiz,
   nextAdaptiveQuiz,
+  submitEngineEvidence,
   getAdaptiveReview
 } from '../controllers/adaptiveController.js';
 import { getProgressReport } from '../controllers/progressReportController.js';
@@ -59,6 +60,7 @@ router.get('/lessons/:lessonId/scaffold', getScaffoldForLesson);
 router.post('/lessons/:lessonId/adaptive-start', startAdaptiveQuiz);
 router.post('/lessons/:lessonId/adaptive-next', nextAdaptiveQuiz);
 router.get('/lessons/:lessonId/adaptive-review', getAdaptiveReview);
+router.post('/lessons/:lessonId/engine-evidence', submitEngineEvidence);
 
 // Collections (param = parent id)
 router.get('/subjects', getLearnerSubjects);

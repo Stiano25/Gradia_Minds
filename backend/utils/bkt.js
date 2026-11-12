@@ -43,6 +43,8 @@ export const guessForAttempt = (a, fallbackG = BKT_DEFAULTS.pG) => {
       return 0.1;
     case 'matching_pairs':
       return 0.1;
+    case 'engine_step':
+      return 0.1;
     case 'multiple_choice':
     case 'odd_one_out': {
       const n = Number(a.optionCount);

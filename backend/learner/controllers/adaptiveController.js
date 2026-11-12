@@ -3,6 +3,7 @@ import { SkillAttempt, SkillMastery, BktSkillParams } from '../../models/SkillAt
 import { Lesson } from '../../models/Lesson.js';
 import { findScaffoldLesson } from '../../admin/services/scaffoldService.js';
 import { outcomeKey } from '../../utils/outcomeKey.js';
+import { buildEngineEvidence } from '../../engine/evidence.js';
 import { signSession, verifySession, stripSignature } from '../services/sessionSigner.js';
 import { skillsKnown } from '../../utils/lessonUnlock.js';
 import { recordLessonRewards } from '../services/rewardsService.js';
@@ -304,6 +305,7 @@ const recordOneAttempt = async ({
   interactionType = null,
   optionCount = null,
   responseValue = null,
+  misconceptionKey = null,
   masteryRows = []
 }) => {
   const shown = modalityShown || profile.preferredModality || 'mixed';
@@ -349,7 +351,7 @@ const recordOneAttempt = async ({
     bloomLevel: bloomLevel || null,
     correct,
     selectedOptionIndex: selected,
-    misconceptionKey: correct ? null : distractor?.misconception || null,
+    misconceptionKey: correct ? null : distractor?.misconception || misconceptionKey || null,
     modalityShown: shown,
     attemptInSkillStreak,
     responseTimeMs,
@@ -496,6 +498,57 @@ export const startAdaptiveQuiz = async (req, res) => {
   } catch (error) {
     console.error('Error starting adaptive quiz:', error);
     res.status(500).json({ error: error.message || 'Failed to start adaptive quiz' });
+  }
+};
+
+/** Record one played engine item (Your turn / On your own) as a skill attempt. */
+export const submitEngineEvidence = async (req, res) => {
+  try {
+    const userId = getUserId(req);
+    if (!userId) return res.status(401).json({ error: 'Unauthorized' });
+
+    const lessonId = req.params.lessonId;
+    const [lesson, profile, masteryRows] = await Promise.all([
+      Lesson.findByIdForAdaptive(lessonId),
+      LearnerProfile.getOrCreate(userId),
+      SkillMastery.findByUser(userId)
+    ]);
+    if (!lesson || lesson.status !== 'approved') {
+      return res.status(404).json({ error: 'Lesson not found' });
+    }
+
+    const ev = buildEngineEvidence({ lesson, body: req.body });
+    if (ev.error) return res.status(ev.status || 400).json({ error: ev.error });
+
+    const recorded = await recordOneAttempt({
+      userId,
+      lesson,
+      question: { skillFocus: ev.skillFocus, distractors: [] },
+      questionId: ev.questionId,
+      selected: null,
+      correct: ev.correct,
+      learningOutcomeKey: ev.learningOutcomeKey,
+      modalityShown: 'visual',
+      profile,
+      responseTimeMs: ev.responseTimeMs,
+      phase: ev.phase,
+      interactionType: ev.interactionType,
+      responseValue: ev.responseValue,
+      misconceptionKey: ev.misconceptionKey,
+      masteryRows
+    });
+    const m = recorded.mastery || null;
+    res.json({
+      ok: true,
+      mastery: {
+        learningOutcomeKey: ev.learningOutcomeKey,
+        bktPKnow: m?.bktPKnow ?? null,
+        status: m?.status ?? null
+      }
+    });
+  } catch (error) {
+    console.error('Error recording engine evidence:', error);
+    res.status(500).json({ error: 'Failed to record engine evidence' });
   }
 };
 
