@@ -1,6 +1,7 @@
 /**
  * Groups items: the four tools (equal groups, arrays, skip counting on a line, times ten with bundles), what each can be
  * asked to do, tool ladders, the numbers that fit each grade, a look-alike set, and the check a planner request must pass.
+ * Division (Grades 2 and 3 only, exact): sharing plates, sharing or grouping, repeated subtraction on a line, and the fact family.
  * Pure logic. Mirrors backend/engine/packs/maths/groups/items.js (generated: npm run gen:engine).
  *
  * An item the planner may request: { tool, task, grade, mode, seed?, level?, n?, b? }.
@@ -17,6 +18,10 @@ import { EQUAL_TASKS, equalGroupLookAlikes, equalGroupsScene } from './equalGrou
 import { ARRAY_TASKS, arrayScene } from './arrays'
 import { SKIP_TASKS, skipScene } from './skipLine'
 import { TEN_TASKS, timesTenScene } from './timesTen'
+import { SHARE_TASKS, shareScene } from './sharePlates'
+import { DECIDE_TASKS, shareGroupLookAlikes, shareOrGroupScene } from './shareOrGroup'
+import { BACK_TASKS, backScene } from './backHops'
+import { FAMILY_TASKS, familyScene } from './factFamily'
 
 export { GP_TOOL_IDS, GP_TOOL_TASKS, GP_TOOL_GRADES, GP_TASK_GRADES }
 export type { GpTool, GpTask }
@@ -26,6 +31,10 @@ export const GP_TOOL_LABELS: Record<GpTool, string> = {
   arrays: 'Arrays',
   skip_line: 'Skip counting line',
   times_ten: 'Times ten',
+  sharing_plates: 'Sharing plates',
+  share_or_group: 'Sharing or grouping?',
+  repeated_subtraction: 'Repeated subtraction',
+  fact_family: 'Multiplication and division link',
 }
 
 export const GP_TASK_LABELS: Record<GpTask, { label: string; short: string }> = {
@@ -37,6 +46,12 @@ export const GP_TASK_LABELS: Record<GpTask, { label: string; short: string }> = 
   skip_count: { label: 'Skip count', short: 'Hops of the same size on a line: 4, 8, 12' },
   skip_times: { label: 'Hops and times', short: '4 + 4 + 4 = 12, then 3 × 4 = 12 (Grades 2 and 3)' },
   ten_bundles: { label: 'Bundles of ten', short: '4 bundles = 4 tens = 4 × 10 = 40 (Grades 2 and 3)' },
+  share_one: { label: 'Share one at a time', short: 'Deal one to each plate in turn: 12 shared among 3 is 4 each, 12 ÷ 3 = 4 (Grades 2 and 3)' },
+  share_groups: { label: 'Share by groups', short: 'Put 2 on each plate at once: faster, same answer (Grades 2 and 3)' },
+  decide_model: { label: 'Sharing or grouping?', short: 'Read a story, decide sharing (we know the groups) or grouping (we know how many in each), then model it' },
+  back_hops: { label: 'Hops back', short: '12 − 3 − 3 − 3 − 3 = 0: four hops, so 12 ÷ 3 = 4 (Grades 2 and 3)' },
+  family_array: { label: 'Fact family from an array', short: '3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4 from one array' },
+  family_groups: { label: 'Fact family from groups', short: '3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4 from equal groups' },
 }
 
 // ---- Tool ladders ------------------------------------------------------------------------------------------
@@ -64,11 +79,35 @@ export const TEN_LADDER: ToolLadder = [
   { level: 1, id: 'up_to_10_tens', label: 'More tens', short: 'Up to 10 tens in Grade 2 and 9 tens in Grade 3', status: 'live' },
 ]
 
+export const SHARE_LADDER: ToolLadder = [
+  { level: 0, id: 'one_at_a_time', label: 'One at a time', short: 'Deal one to each plate in turn, then say how many each plate has', status: 'live' },
+  { level: 1, id: 'by_groups', label: 'By groups', short: 'Put 2 or more on each plate at once: faster, same answer', status: 'live' },
+]
+
+export const DECIDE_LADDER: ToolLadder = [
+  { level: 0, id: 'small_stories', label: 'Small stories', short: 'Sharing or grouping with 2 or 3 groups and small numbers', status: 'live' },
+  { level: 1, id: 'more_stories', label: 'More stories', short: 'Sharing or grouping with every number the grade allows', status: 'live' },
+]
+
+export const BACK_LADDER: ToolLadder = [
+  { level: 0, id: 'hops_of_2_to_5', label: 'Hops of 2 to 5', short: 'Take away 2 to 5 again and again: 12 − 3 − 3 − 3 − 3 = 0', status: 'live' },
+  { level: 1, id: 'bigger_hops', label: 'Bigger hops', short: 'Hops of 6 to 10 (Grade 3)', status: 'live' },
+]
+
+export const FAMILY_LADDER: ToolLadder = [
+  { level: 0, id: 'from_an_array', label: 'From an array', short: 'One array gives 3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4', status: 'live' },
+  { level: 1, id: 'from_equal_groups', label: 'From equal groups', short: 'The same four facts from equal groups', status: 'live' },
+]
+
 export const GP_LADDERS: Record<GpTool, ToolLadder> = {
   equal_groups: EQUAL_LADDER,
   arrays: ARRAYS_LADDER,
   skip_line: SKIP_LADDER,
   times_ten: TEN_LADDER,
+  sharing_plates: SHARE_LADDER,
+  share_or_group: DECIDE_LADDER,
+  repeated_subtraction: BACK_LADDER,
+  fact_family: FAMILY_LADDER,
 }
 
 /** The task a tool plays at a ladder level when none is asked for. */
@@ -81,6 +120,14 @@ export const gpTaskForLevel = (tool: GpTool, level: number): GpTask => {
       return ARRAY_TASKS[Math.min(l, ARRAY_TASKS.length - 1)]
     case 'skip_line':
       return l <= 1 ? SKIP_TASKS[0] : SKIP_TASKS[1]
+    case 'sharing_plates':
+      return SHARE_TASKS[Math.min(l, SHARE_TASKS.length - 1)]
+    case 'share_or_group':
+      return DECIDE_TASKS[0]
+    case 'repeated_subtraction':
+      return BACK_TASKS[0]
+    case 'fact_family':
+      return FAMILY_TASKS[Math.min(l, FAMILY_TASKS.length - 1)]
     default:
       return TEN_TASKS[0]
   }
@@ -124,6 +171,14 @@ export const buildGpScene = (tool: GpTool, o: GpSceneOptions) => {
       return arrayScene(o)
     case 'skip_line':
       return skipScene(o)
+    case 'sharing_plates':
+      return shareScene(o)
+    case 'share_or_group':
+      return shareOrGroupScene(o)
+    case 'repeated_subtraction':
+      return backScene(o)
+    case 'fact_family':
+      return familyScene(o)
     default:
       return timesTenScene(o)
   }
@@ -163,13 +218,15 @@ export type GpContrastSet = ContrastSet<GpLookAlike>
 
 export const GP_CONTRAST: ContrastGenerators<GpLookAlike> = {
   groups_of_or_in_each: (seed, grade) => equalGroupLookAlikes(seed, grade),
+  share_or_group: (seed, grade) => shareGroupLookAlikes(seed, grade),
 }
 
 export const GP_CONTRAST_METHOD: Partial<Record<GpTool, string>> = {
   equal_groups: 'groups_of_or_in_each',
+  share_or_group: 'share_or_group',
 }
 
-/** A look-alike set for a tool (equal groups); null for the others. */
+/** A look-alike set for a tool (equal groups, sharing or grouping); null for the others. */
 export const gpLookAlikes = (tool: GpTool, seed: number, grade?: number): GpContrastSet | null => {
   const method = GP_CONTRAST_METHOD[tool]
   return method ? makeContrastSet(GP_CONTRAST, method, seed, grade) : null
@@ -177,6 +234,7 @@ export const gpLookAlikes = (tool: GpTool, seed: number, grade?: number): GpCont
 
 export const GP_CONTRAST_LIST: PackContrast[] = [
   { method: 'groups_of_or_in_each', why: 'Groups of and in each group are different numbers: 3 groups of 4 and 4 groups of 3 look different but make the same total.', grades: [2, 3] },
+  { method: 'share_or_group', why: 'The same numbers can ask different questions. Sharing: we know how many groups and find how many in each. Grouping: we know how many in each group and find how many groups.', grades: [2, 3] },
 ]
 
 // ---- What the catalog lists --------------------------------------------------------------------------------
@@ -207,6 +265,23 @@ const DECISION_SPECS: DecisionSpec[] = [
   { id: 'bundle_tap', tool: 'times_ten', task: 'ten_bundles' },
   { id: 'tens_how_many', tool: 'times_ten', task: 'ten_bundles' },
   { id: 'tens_times', tool: 'times_ten', task: 'ten_bundles' },
+  { id: 'share_fair', tool: 'sharing_plates', task: 'share_one' },
+  { id: 'share_round_out', tool: 'sharing_plates', task: 'share_groups' },
+  { id: 'share_plate_tap', tool: 'sharing_plates', task: 'share_one' },
+  { id: 'share_each_has', tool: 'sharing_plates', task: 'share_one' },
+  { id: 'sg_which', tool: 'share_or_group', task: 'decide_model' },
+  { id: 'sg_clue', tool: 'share_or_group', task: 'decide_model' },
+  { id: 'share_bag_tap', tool: 'share_or_group', task: 'decide_model' },
+  { id: 'sg_each_gets', tool: 'share_or_group', task: 'decide_model' },
+  { id: 'sg_bags', tool: 'share_or_group', task: 'decide_model' },
+  { id: 'back_next', tool: 'repeated_subtraction', task: 'back_hops' },
+  { id: 'back_hops_count', tool: 'repeated_subtraction', task: 'back_hops' },
+  { id: 'back_divide', tool: 'repeated_subtraction', task: 'back_hops' },
+  { id: 'fam_times', tool: 'fact_family', task: 'family_array' },
+  { id: 'fam_turned', tool: 'fact_family', task: 'family_array' },
+  { id: 'fam_share', tool: 'fact_family', task: 'family_array' },
+  { id: 'fam_group', tool: 'fact_family', task: 'family_array' },
+  { id: 'fam_odd', tool: 'fact_family', task: 'family_array' },
 ]
 
 /** A real decision (or tap) from a scene, found by id: the first seed and grade that asks it. */
@@ -231,5 +306,8 @@ export const GP_DECISIONS: PackDecision[] = DECISION_SPECS.flatMap((spec) => {
 export const GP_PATTERNS: PackPattern[] = [
   { id: 'skip_next_landing', tool: 'skip_line', note: 'Every hop is the same size: add it to where you are to find the next landing (4, 8, 12).', grades: [1, 2, 3] },
   { id: 'array_turn_same', tool: 'arrays', note: 'Turn an array: rows and columns swap, but the total stays the same (3 × 5 = 5 × 3).', grades: [2, 3] },
+  { id: 'share_turns', tool: 'sharing_plates', note: 'Deal in turn: each plate gets one, then one more. Every plate always has the same, and putting more on at once gives the same answer.', grades: [2, 3] },
+  { id: 'back_hop_next', tool: 'repeated_subtraction', note: 'Every hop takes away the same: take it away again to find the next landing (12, 9, 6, 3, 0). The number of hops is the answer to the division.', grades: [2, 3] },
+  { id: 'fact_family_same', tool: 'fact_family', note: 'Three numbers make four facts: 3 × 4 = 12, 4 × 3 = 12, 12 ÷ 3 = 4 and 12 ÷ 4 = 3. Division undoes multiplication.', grades: [2, 3] },
   { id: 'times_ten_next', tool: 'times_ten', note: 'Each bundle adds one ten: 10, 20, 30. n tens is n × 10.', grades: [2, 3] },
 ]

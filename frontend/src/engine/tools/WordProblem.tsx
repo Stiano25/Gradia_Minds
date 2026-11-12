@@ -303,7 +303,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     patch({ built: p.built })
     afterBuild(p)
   }
-  const onSign = (s: '+' | '-' | '×') => {
+  const onSign = (s: '+' | '-' | '×' | '÷') => {
     if (progRef.current.built.length < known.length) return setSay({ text: 'Tap the numbers first.' })
     if (s !== sign) return miss('operation')
     const p = { ...progRef.current, sign: true }
@@ -490,7 +490,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   }
 
   const storyActive: ActiveDecision = { point: sd, state: sState, highlight: mode === 'show' ? sd.correct : sState.resolved ? sd.correct : null, interactive: mode !== 'show' }
-  const signChar = sign === '+' ? '+' : sign === '×' ? '×' : '−'
+  const signChar = sign === '+' ? '+' : sign === '×' ? '×' : sign === '÷' ? '÷' : '−'
   const slotView = (role: string) => {
     const isUnknown = role === unknownRole
     const shown = isUnknown ? revealed : level <= 1 || level >= 6 || (showSum ? prog.built.includes(role) || revealed : false)
@@ -631,9 +631,9 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           </div>
           {level < 6 && (
             <div className="flex flex-wrap gap-2" role="group" aria-label="Sign">
-              {(sign === '×' ? (['+', '-', '×'] as const) : (['+', '-'] as const)).map((s) => (
-                <button key={s} type="button" ref={reg(`sign:${s}`)} onClick={() => onSign(s)} className={`${toolButtonSide} min-w-14 text-2xl`} aria-label={s === '+' ? 'Plus' : s === '×' ? 'Times' : 'Minus'}>
-                  {s === '+' ? '+' : s === '×' ? '×' : '−'}
+              {(sign === '×' ? (['+', '-', '×'] as const) : sign === '÷' ? (['+', '-', '÷'] as const) : (['+', '-'] as const)).map((s) => (
+                <button key={s} type="button" ref={reg(`sign:${s}`)} onClick={() => onSign(s)} className={`${toolButtonSide} min-w-14 text-2xl`} aria-label={s === '+' ? 'Plus' : s === '×' ? 'Times' : s === '÷' ? 'Divided by' : 'Minus'}>
+                  {s === '+' ? '+' : s === '×' ? '×' : s === '÷' ? '÷' : '−'}
                 </button>
               ))}
             </div>

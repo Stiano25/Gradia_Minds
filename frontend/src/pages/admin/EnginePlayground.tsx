@@ -127,7 +127,7 @@ export const AdminEnginePlayground = () => {
     setNsTask(NS_TOOL_TASKS[tool][0])
     setNsLevel(0)
   }
-  // Equal groups: four tools (equal groups, arrays, skip counting line, times ten).
+  // Equal groups and sharing: eight tools (equal groups, arrays, skip counting line, times ten, sharing plates, sharing or grouping, repeated subtraction, fact family).
   const [gpGrade, setGpGrade] = useState(1)
   const [gpTool, setGpTool] = useState<GpTool>('equal_groups')
   const [gpTask, setGpTask] = useState<GpTask>('groups_equal')
@@ -680,12 +680,12 @@ export const AdminEnginePlayground = () => {
           </Panel>
 
           <Panel
-            title="Equal groups"
-            hint="Equal groups and early multiplication: are the groups equal, making groups equal, groups of, arrays (turn them: 3 × 5 = 5 × 3), skip counting and repeated addition on a line, and times ten with bundles. Grade 1 has no multiplication. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
+            title="Equal groups and sharing"
+            hint="Equal groups, early multiplication and early division: are the groups equal, making groups equal, groups of, arrays (turn them: 3 × 5 = 5 × 3), skip counting and repeated addition on a line, times ten with bundles, sharing plates (12 ÷ 3 = 4), sharing or grouping, hops back (12 − 3 − 3 − 3 − 3 = 0) and the fact family. Grade 1 has no multiplication or division. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
           >
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups grade">
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing grade">
                 {[1, 2, 3].map((g) => (
                   <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
                     Grade {g}
@@ -693,7 +693,7 @@ export const AdminEnginePlayground = () => {
                 ))}
               </div>
               <span className="text-sm font-bold text-slate-700">Mode</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups mode">
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
                   <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
@@ -701,14 +701,14 @@ export const AdminEnginePlayground = () => {
                 ))}
               </div>
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups tool">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing tool">
               {GP_TOOL_IDS.map((t) => (
                 <button key={t} type="button" aria-pressed={gpTool === t} onClick={() => gpPickTool(t)} className={`${chipBase} ${gpTool === t ? chipOn : chipOff}`}>
                   {GP_TOOL_LABELS[t]}
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups job">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing job">
               {GP_TOOL_TASKS[gpTool].map((k) => (
                 <button
                   key={k}
@@ -723,7 +723,7 @@ export const AdminEnginePlayground = () => {
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups ladder level">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing ladder level">
               <span className="self-center text-sm font-bold text-slate-700">Level</span>
               {GP_LADDERS[gpTool].map((l) => (
                 <button key={l.level} type="button" title={l.short} aria-pressed={gpLevel === l.level} onClick={() => setGpLevel(l.level)} className={`${chipBase} ${gpLevel === l.level ? chipOn : chipOff}`}>
@@ -743,7 +743,7 @@ export const AdminEnginePlayground = () => {
               />
             ) : (
               <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-                {GP_TOOL_GRADES[gpTool].includes(gpGrade) ? 'This job starts in Grade 2 (Grade 1 has no multiplication).' : `This tool starts in Grade ${GP_TOOL_GRADES[gpTool][0]} (Grade 1 has no multiplication).`}
+                {GP_TOOL_GRADES[gpTool].includes(gpGrade) ? 'This job starts in Grade 2 (Grade 1 has no multiplication or division).' : `This tool starts in Grade ${GP_TOOL_GRADES[gpTool][0]} (Grade 1 has no multiplication or division).`}
               </div>
             )}
             <div className="flex flex-wrap items-center gap-2">

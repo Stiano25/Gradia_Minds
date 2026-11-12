@@ -408,7 +408,8 @@ const numberSensePrompt = (gradeNumber) => {
  * Groups items (equal groups and early multiplication): the engine builds these itself (engine/packs/maths/groups).
  * The planner may ask for one as { tool, task, n?, b? } under "groups"; the engine fills in grade, mode and seed.
  * n is the number of groups, rows, hops or bundles of ten; b is how many in each group or row, or the size of a hop.
- * Leave them out to let the engine choose. Grade 1 has no multiplication (only equal or not, making groups equal and skip counting).
+ * Leave them out to let the engine choose. Grade 1 has no multiplication or division (only equal or not, making groups equal and skip counting).
+ * Division tools (sharing_plates, share_or_group, repeated_subtraction, fact_family) start in Grade 2 and only divide exactly.
  */
 export const GROUPS_TOOLS = GP_TOOL_IDS;
 
@@ -470,11 +471,15 @@ const groupsPrompt = (gradeNumber) => {
   const m = groupsMenu(gradeNumber);
   if (!m.tools.length) return '';
   const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${GP_TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
-  const times = Number(gradeNumber) === 1 ? ' Grade 1 has no multiplication: only whether groups are equal, making groups equal and skip counting by 2, 5 and 10.' : '';
-  return `The engine can also teach EQUAL GROUPS and early multiplication with its own tools. Use one when an outcome is about equal groups, groups of, arrays, repeated addition, skip counting or times ten. Instead of "method", give "groups": {"tool", "task"} and leave the numbers out so the engine chooses numbers that fit the grade.${times}
+  const times = Number(gradeNumber) === 1 ? ' Grade 1 has no multiplication and no division: only whether groups are equal, making groups equal and skip counting by 2, 5 and 10.' : '';
+  return `The engine can also teach EQUAL GROUPS, early multiplication and early division with its own tools. Use one when an outcome is about equal groups, groups of, arrays, repeated addition, skip counting, times ten, sharing equally, grouping, repeated subtraction or the link between multiplication and division. Instead of "method", give "groups": {"tool", "task"} and leave the numbers out so the engine chooses numbers that fit the grade.${times}
 - equal_groups: are the groups equal, making groups equal by moving things, and groups of (3 groups of 4, altogether).
 - arrays: rows and columns, reading 3 rows of 5, and turning an array (3 x 5 = 5 x 3).
 - skip_line: hops of the same size on a number line: skip counting, repeated addition and times.
 - times_ten: bundles of ten sticks, n tens is n x 10.
+- sharing_plates: share things onto plates (12 shared among 3 is 4 each), one at a time or by groups; written 12 ÷ 3 = 4 (Grades 2 and 3; exact, no remainders).
+- share_or_group: read a story and decide sharing (we know how many groups) or grouping (we know how many in each group), then model it with plates or bags.
+- repeated_subtraction: hops back on a number line, 12 - 3 - 3 - 3 - 3 = 0, four hops, so 12 ÷ 3 = 4.
+- fact_family: one array or set of equal groups gives 3 x 4, 4 x 3, 12 ÷ 3 and 12 ÷ 4.
 - tool and task: ${tools}.`;
 };

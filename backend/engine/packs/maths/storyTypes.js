@@ -150,6 +150,34 @@ const equalGroups = {
     },
     templates: {},
 };
+const sharing = {
+    id: 'sharing',
+    label: 'Sharing: share equally',
+    roles: [
+        { id: 'total', label: 'Total' },
+        { id: 'groups', label: 'Shared among' },
+        { id: 'each', label: 'Each gets' },
+    ],
+    pictureModel: 'sharing',
+    // Not for Grade 1. What each one gets is the only unknown, and the share is always exact (no remainder).
+    grades: [2, 3],
+    unknownsByGrade: { 2: ['each'], 3: ['each'] },
+    unknownRole: { each: 'each' },
+    operations: { each: '÷' },
+    equation: { order: ['total', 'groups', 'each'], sign: '÷' },
+    questions: {
+        each: ['How many {thing} does [each] {c} get?', 'How many {thing} will [each] {c} get?'],
+    },
+    questions2: ['How many does [each] {c} get?', 'How many will [each] one get?'],
+    hints: {
+        which_story: 'The things are shared out so everyone gets the same. That is sharing.',
+        build: 'Make the total. Share them out one at a time until none are left. Count what each one has.',
+        asked: {
+            each: 'We want how many each one gets.',
+        },
+    },
+    templates: {},
+};
 const OF = 'object food';
 joining.templates = {
     2: [
@@ -502,7 +530,45 @@ equalGroups.templates = {
     ],
 };
 equalGroups.templates[5] = equalGroups.templates[4];
-export const MATHS_STORY_TYPES = [joining, takingAway, partWhole, comparing, equalGroups];
+// Sharing: told in time order (the total, then who shares it). What each one gets is asked, never told.
+sharing.templates = {
+    2: [
+        { t: '{n:total} {thing} to share [equally] among {n:groups} {cs}' },
+        { t: 'Share {n:total} {thing} [equally] among {n:groups} {cs}' },
+        { t: '{n:total} {thing} shared [equally] among {n:groups} {cs}' },
+        { t: '{n:groups} {cs} share {n:total} {thing} [equally]' },
+    ],
+    3: [
+        { t: '{name} [shares] {n:total} {thing} [equally] among {n:groups} {cs}.' },
+        { t: '{name} divides {n:total} {thing} [equally] among {n:groups} {cs}.' },
+        { t: 'There are {n:total} {thing} for {n:groups} {cs} to share [equally].' },
+        { t: 'Share {n:total} {thing} [equally] among {n:groups} {cs}.' },
+    ],
+    4: [
+        {
+            total: '{name} has {n:total} {thing} {place}.',
+            groups: '{who} [shares] them [equally] among {n:groups} {cs}.',
+            q_each: 'How many {thing} does [each] {c} get?',
+        },
+        {
+            total: 'There are {n:total} {thing} {place}.',
+            groups: '{name} [shares] them [equally] among {n:groups} {cs}.',
+            q_each: 'How many {thing} will [each] {c} get?',
+        },
+        {
+            total: '{name} has {n:total} {thing}.',
+            groups: 'To be [fair], {who} gives each of {n:groups} {cs} the same.',
+            q_each: 'How many {thing} does [each] {c} get?',
+        },
+        {
+            total: '{name} brings {n:total} {thing}.',
+            groups: '{who} [shares] them [equally] among {n:groups} {cs}.',
+            q_each: 'How many {thing} does [each] {c} get?',
+        },
+    ],
+};
+sharing.templates[5] = sharing.templates[4];
+export const MATHS_STORY_TYPES = [joining, takingAway, partWhole, comparing, equalGroups, sharing];
 export const STORY_TYPE_BY_ID = new Map(MATHS_STORY_TYPES.map((t) => [t.id, t]));
 /** Plain data for the catalog (no templates, only how many there are per ladder level). */
 export const describeStoryType = (t) => ({

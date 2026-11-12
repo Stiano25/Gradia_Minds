@@ -24,6 +24,10 @@ import { EqualGroupsTool } from '../tools/groups/EqualGroupsTool'
 import { ArraysTool } from '../tools/groups/ArraysTool'
 import { SkipLineTool } from '../tools/groups/SkipLineTool'
 import { TimesTenTool } from '../tools/groups/TimesTenTool'
+import { SharingPlatesTool } from '../tools/groups/SharingPlatesTool'
+import { ShareOrGroupTool } from '../tools/groups/ShareOrGroupTool'
+import { BackHopsTool } from '../tools/groups/BackHopsTool'
+import { FactFamilyTool } from '../tools/groups/FactFamilyTool'
 import { GP_TOOL_IDS } from '../packs/maths/groups/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
@@ -96,7 +100,7 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     return <NumberWordsTool {...ns} />
   }
   if (GP_TOOL_IDS.includes(tool as (typeof GP_TOOL_IDS)[number])) {
-    // groups tools: numbers.a is the number of groups, rows, hops or bundles and numbers.b how many in each (0 = let the engine choose)
+    // groups tools: numbers.a is the number of groups, rows, plates, bags, hops or bundles and numbers.b how many in each (0 = let the engine choose)
     const gp = {
       task: item.task,
       n: item.n || item.numbers?.a || undefined,
@@ -112,6 +116,10 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'equal_groups') return <EqualGroupsTool {...gp} />
     if (tool === 'arrays') return <ArraysTool {...gp} />
     if (tool === 'skip_line') return <SkipLineTool {...gp} />
+    if (tool === 'sharing_plates') return <SharingPlatesTool {...gp} />
+    if (tool === 'share_or_group') return <ShareOrGroupTool {...gp} />
+    if (tool === 'repeated_subtraction') return <BackHopsTool {...gp} />
+    if (tool === 'fact_family') return <FactFamilyTool {...gp} />
     return <TimesTenTool {...gp} />
   }
   if (tool === 'word_problem' && item.storyType) {

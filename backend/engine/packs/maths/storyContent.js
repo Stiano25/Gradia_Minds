@@ -122,6 +122,21 @@ export const GROUP_CONTAINERS = {
     ball: { one: 'bag', many: 'bags' },
     cup: { one: 'tray', many: 'trays' },
 };
+/**
+ * Sharing: who gets the things (one, many). Every story has 2 or more, so the plural is always shown.
+ */
+export const SHARE_RECIPIENTS = [
+    { one: 'friend', many: 'friends' },
+    { one: 'cousin', many: 'cousins' },
+    { one: 'classmate', many: 'classmates' },
+    { one: 'child', many: 'children' },
+    { one: 'neighbour', many: 'neighbours' },
+];
+/** Things that can be shared out in a story (not animals, and not things that are not handed out). */
+export const SHAREABLE_THINGS = new Set([
+    'mango', 'orange', 'apple', 'banana', 'avocado', 'maize', 'sweet_potato', 'tomato', 'mandazi', 'chapati', 'egg',
+    'pencil', 'crayon', 'book', 'ruler', 'eraser', 'chalk', 'bead', 'bottle_top', 'ball',
+]);
 /** An extra number a harder story may mention. It is about something clearly different (children, days), so it is a fair extra. */
 export const DISTRACTOR_TEMPLATES = [
     'There are {d} children {place}.',

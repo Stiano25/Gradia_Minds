@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { ThingAt } from '../numberSense/art'
 
 /**
- * Drawing helpers for the groups tools (equal groups, arrays, skip counting line, times ten). Things, the stage, the
+ * Drawing helpers for the groups tools (equal groups, arrays, skip counting line, times ten, sharing plates and bags). Things, the stage, the
  * tappable spots, rings and badges all come from the number sense art; this file only adds what groups need: where
  * groups and their things sit, a tappable bar for a whole row, and a thing that glides to a new place.
  */
@@ -47,6 +47,47 @@ export const groupLayout = (n: number, maxSize: number): GroupLayout => {
     }),
   }
 }
+
+/** Where the pile of things to share sits (rows across the top of the picture) and how big each one is drawn. */
+export const pileLayout = (total: number) => {
+  const w = 120
+  const perRow = Math.min(total, 12)
+  const pitch = Math.min(9, 112 / perRow)
+  const rows = Math.ceil(total / perRow)
+  return {
+    w,
+    h: rows * pitch + 4,
+    size: pitch * 0.9,
+    slot: (i: number) => {
+      const row = Math.floor(i / perRow)
+      const inRow = Math.min(perRow, total - row * perRow)
+      return { x: (w - inRow * pitch) / 2 + pitch / 2 + (i % perRow) * pitch, y: 2 + pitch / 2 + row * pitch }
+    },
+  }
+}
+
+/** A plate: a round plate with a rim, centred on x, y. */
+export const PlateArt = ({ x, y, r, colour, lit = false }: { x: number; y: number; r: number; colour: string; lit?: boolean }) => (
+  <g aria-hidden>
+    <circle cx={x} cy={y} r={r} fill={lit ? '#FFF3D6' : '#fff'} stroke={colour} strokeWidth={1.2} />
+    <circle cx={x} cy={y} r={r * 0.82} fill="none" stroke={colour} strokeWidth={0.4} opacity={0.6} />
+  </g>
+)
+
+/** A bag (a sack tied at the top), centred on x, y, `w` across and `h` high. */
+export const BagArt = ({ x, y, w, h, colour }: { x: number; y: number; w: number; h: number; colour: string }) => (
+  <g aria-hidden>
+    <path
+      d={`M ${x - w * 0.5} ${y + h * 0.5} Q ${x - w * 0.66} ${y + h * 0.02} ${x - w * 0.2} ${y - h * 0.3} L ${x + w * 0.2} ${y - h * 0.3} Q ${x + w * 0.66} ${y + h * 0.02} ${x + w * 0.5} ${y + h * 0.5} Z`}
+      fill="#FFF3D6"
+      stroke={colour}
+      strokeWidth={1}
+      strokeLinejoin="round"
+    />
+    <path d={`M ${x - w * 0.2} ${y - h * 0.3} L ${x - w * 0.3} ${y - h * 0.5} M ${x + w * 0.2} ${y - h * 0.3} L ${x + w * 0.3} ${y - h * 0.5}`} fill="none" stroke={colour} strokeWidth={1} strokeLinecap="round" />
+    <line x1={x - w * 0.22} y1={y - h * 0.22} x2={x + w * 0.22} y2={y - h * 0.22} stroke={colour} strokeWidth={0.9} />
+  </g>
+)
 
 /** A thing that glides from where it started by (dx, dy) when `moved` turns on. */
 export const Glide = ({ id, x, y, size, dx = 0, dy = 0, moved }: { id: string; x: number; y: number; size: number; dx?: number; dy?: number; moved: boolean }) => (

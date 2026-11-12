@@ -6,18 +6,25 @@
  * Mirrors backend/engine/packs/maths/groups/shared.js (generated: npm run gen:engine).
  *
  * Grade bands (from the Grade 1 to 3 maths seed):
- *   Grade 1: no multiplication. "Are the groups equal?", making equal groups, and skip counting by 2, 5 and 10 (within 20).
+ *   Grade 1: no multiplication and no division. "Are the groups equal?", making equal groups, and skip counting by 2, 5 and 10 (within 20).
  *   Grade 2: repeated addition (group sizes 2 to 5, up to 5 groups), multiplying by 2, 3, 4, 5 and 10, arrays and times ten (within 100).
  *   Grade 3: single digit times 1 to 10, times ten up to 9 x 10 = 90.
+ * Division (Grades 2 and 3 only, always exact, no remainders):
+ *   Grade 2: share or group totals up to 25 by 2, 3, 4 and 5 (sharing plates, sharing or grouping, hops back, the fact family).
+ *   Grade 3: repeated subtraction (up to 5 hops) and the multiplication and division link within the 1 to 10 tables (up to 9 x 10 = 90).
  */
 import { pickInt } from '../../../core/random.js';
 import { fresh, gradeOf, inRange } from '../numberSense/shared.js';
-export const GP_TOOL_IDS = ['equal_groups', 'arrays', 'skip_line', 'times_ten'];
+export const GP_TOOL_IDS = ['equal_groups', 'arrays', 'skip_line', 'times_ten', 'sharing_plates', 'share_or_group', 'repeated_subtraction', 'fact_family'];
 export const GP_TOOL_TASKS = {
     equal_groups: ['groups_equal', 'groups_make', 'groups_count'],
     arrays: ['array_read', 'array_turn'],
     skip_line: ['skip_count', 'skip_times'],
     times_ten: ['ten_bundles'],
+    sharing_plates: ['share_one', 'share_groups'],
+    share_or_group: ['decide_model'],
+    repeated_subtraction: ['back_hops'],
+    fact_family: ['family_array', 'family_groups'],
 };
 /** The grades that see each job (Grade 1 has no multiplication). */
 export const GP_TASK_GRADES = {
@@ -29,14 +36,26 @@ export const GP_TASK_GRADES = {
     skip_count: [1, 2, 3],
     skip_times: [2, 3],
     ten_bundles: [2, 3],
+    share_one: [2, 3],
+    share_groups: [2, 3],
+    decide_model: [2, 3],
+    back_hops: [2, 3],
+    family_array: [2, 3],
+    family_groups: [2, 3],
 };
 /** Jobs that show the times sign. None is offered in Grade 1. */
-export const GP_TIMES_TASKS = ['groups_count', 'array_read', 'array_turn', 'skip_times', 'ten_bundles'];
+export const GP_TIMES_TASKS = ['groups_count', 'array_read', 'array_turn', 'skip_times', 'ten_bundles', 'family_array', 'family_groups'];
+/** Jobs that show the division sign. None is offered in Grade 1. */
+export const GP_DIVIDE_TASKS = ['share_one', 'share_groups', 'decide_model', 'back_hops', 'family_array', 'family_groups'];
 export const GP_TOOL_GRADES = {
     equal_groups: [1, 2, 3],
     arrays: [2, 3],
     skip_line: [1, 2, 3],
     times_ten: [2, 3],
+    sharing_plates: [2, 3],
+    share_or_group: [2, 3],
+    repeated_subtraction: [2, 3],
+    fact_family: [2, 3],
 };
 /** Groups and how many in each group, for equal groups. */
 export const EQUAL_RANGE = {
@@ -50,6 +69,38 @@ export const ARRAY_RANGE = {
     2: { n: { min: 2, max: 5 }, b: { min: 2, max: 5 } },
     3: { n: { min: 2, max: 9 }, b: { min: 2, max: 10 } },
 };
+/**
+ * Sharing and grouping (plates and bags): n is the number of plates or bags (groups), b is how many in each. The total is
+ * n x b, so every division is exact. Grade 2 divides up to 25 by 2, 3, 4 and 5; Grade 3 adds bigger shares (up to 5 x 10).
+ */
+export const DIV_RANGE = {
+    1: { n: { min: 2, max: 5 }, b: { min: 2, max: 5 } },
+    2: { n: { min: 2, max: 5 }, b: { min: 2, max: 5 } },
+    3: { n: { min: 2, max: 5 }, b: { min: 2, max: 10 } },
+};
+export const divRange = (grade) => DIV_RANGE[gradeOf(grade)];
+/** Sharing or grouping at a ladder level: level 0 starts small (2 or 3 groups, up to 4 in each), then the whole grade range. */
+export const decideRange = (grade, level) => {
+    const r = divRange(grade);
+    return level <= 0 ? { n: { min: 2, max: 3 }, b: { min: 2, max: Math.min(4, r.b.max) } } : r;
+};
+/** The sizes of the rounds when things are put on plates by groups ("2 on each plate at once"): 5 is 2, 2 and 1. */
+export const shareChunks = (b) => {
+    const c = b <= 5 ? 2 : b % 3 === 0 ? 3 : b % 5 === 0 ? 5 : 2;
+    const out = [];
+    for (let left = b; left > 0; left -= c)
+        out.push(Math.min(c, left));
+    return out;
+};
+/** Hops back on the line (repeated subtraction): at most 5 hops, and the hop sizes a grade may use. */
+export const BACK_MAX_HOPS = 5;
+export const backSteps = (grade) => (gradeOf(grade) === 3 ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : [2, 3, 4, 5]);
+export const backStepsAt = (grade, level) => {
+    const all = backSteps(grade);
+    const some = all.filter((s) => (level <= 0 ? s <= 5 : s >= 6));
+    return some.length ? some : all;
+};
+export const backFits = (grade, n, b) => backSteps(grade).includes(b) && inRange(n, { min: 2, max: BACK_MAX_HOPS });
 /** Bundles of ten at a ladder level: up to 5, then as many as the grade allows (10 tens in Grade 2, 9 tens in Grade 3). */
 export const tenRange = (grade, level) => {
     const g = gradeOf(grade);
@@ -96,19 +147,29 @@ export const gpNumbersFit = (task, grade, n, b) => {
         return true;
     if (task === 'ten_bundles')
         return b === undefined && inRange(n, tenRange(g, 1));
+    if (task === 'back_hops') {
+        if (b === undefined)
+            return inRange(n, { min: 2, max: BACK_MAX_HOPS });
+        return Number.isInteger(n) && Number.isInteger(b) && backFits(g, n, b);
+    }
     if (task === 'skip_count' || task === 'skip_times') {
         if (b === undefined)
             return skipSteps(task, g).some((s) => inRange(n, { min: 2, max: skipMaxHops(task, g, s) }));
         return Number.isInteger(n) && Number.isInteger(b) && skipFits(task, g, n, b);
     }
-    const r = task === 'array_read' || task === 'array_turn' ? arrayRange(g) : equalRange(g);
+    const r = task === 'array_read' || task === 'array_turn' || task === 'family_array' || task === 'family_groups'
+        ? arrayRange(g)
+        : task === 'share_one' || task === 'share_groups' || task === 'decide_model'
+            ? divRange(g)
+            : equalRange(g);
     if (!inRange(n, r.n))
         return false;
     if (b === undefined)
         return true;
     if (!inRange(b, r.b))
         return false;
-    return task === 'array_turn' ? n !== b : true;
+    // a turn and a fact family only teach something when the two numbers differ
+    return task === 'array_turn' || task === 'family_array' || task === 'family_groups' ? n !== b : true;
 };
 /** A number inside the range, from the seed and a label. */
 export const gpPick = (seed, label, r) => pickInt(fresh(seed, label), r.min, r.max);
@@ -118,5 +179,7 @@ export const countWords = (k, thing) => `${k} ${k === 1 ? thing.one : thing.many
 export const repeatedSum = (n, b) => Array.from({ length: n }, () => b).join(' + ');
 /** "4, 8, 12": the skip counts up to hop n. */
 export const skipCounts = (n, b) => Array.from({ length: n }, (_, i) => (i + 1) * b).join(', ');
+/** "12 − 3 − 3 − 3 − 3 = 0": take b away n times from n x b. */
+export const repeatedTake = (n, b) => [n * b, ...Array.from({ length: n }, () => b)].join(' − ') + ' = 0';
 /** "4 = 4 ≠ 3": how a list of group sizes compares, pair by pair. */
 export const relationText = (list) => list.reduce((out, v, i) => (i === 0 ? String(v) : `${out} ${v === list[i - 1] ? '=' : '≠'} ${v}`), '');

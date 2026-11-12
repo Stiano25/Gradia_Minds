@@ -21,6 +21,7 @@ export const PICTURE_CHOICES: { model: string; label: string }[] = [
   { model: 'part_whole_bar', label: 'Parts make a whole' },
   { model: 'compare_bars', label: 'Compare two groups' },
   { model: 'equal_groups', label: 'Equal groups' },
+  { model: 'sharing', label: 'Sharing equally' },
 ]
 
 /** The role the question asks for. */
@@ -62,6 +63,11 @@ export const hotForWord = (storyType: string, wordId: string, unknownRole: strin
     if (wordId === 'altogether' || wordId === 'in_all') return { roles: ['result'], sign: true }
     return { roles: ['size'], sign: false }
   }
+  if (storyType === 'sharing') {
+    if (wordId === 'among' || wordId === 'between') return { roles: ['groups'], sign: true }
+    if (wordId === 'each') return { roles: ['each'], sign: false }
+    return { roles: ['total'], sign: true }
+  }
   if (storyType === 'joining') {
     if (wordId === 'more') return { roles: ['change'], sign: true }
     return { roles: ['result'], sign: true }
@@ -83,6 +89,12 @@ export const buildFrames = (story: Story, thing: string, order: string[]): { rol
       { role: order[2], before: `${a} has `, after: ` ${thing} altogether.` },
     ]
   }
+  if (story.storyType === 'sharing')
+    return [
+      { role: order[0], before: `${a} has `, after: ` ${thing}.` },
+      { role: order[1], before: `${a} shares them equally among `, after: ' friends.' },
+      { role: order[2], before: 'Each friend gets ', after: ` ${thing}.` },
+    ]
   if (story.storyType === 'joining')
     return [
       { role: order[0], before: `${a} had `, after: ` ${thing}.` },

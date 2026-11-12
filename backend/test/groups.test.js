@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   GP_TOOL_IDS, GP_TOOL_TASKS, GP_TOOL_GRADES, GP_TASK_GRADES, GP_DECISIONS, makeGpItem, isValidGpItem, buildGpScene, gpLevelOf, gpLookAlikes
 } from '../engine/packs/maths/groups/items.js';
-import { GP_TIMES_TASKS, gpNumbersFit, gpOffers, skipSteps, skipMaxHops } from '../engine/packs/maths/groups/shared.js';
+import { GP_TIMES_TASKS, GP_DIVIDE_TASKS, BACK_MAX_HOPS, backSteps, shareChunks, gpNumbersFit, gpOffers, skipSteps, skipMaxHops } from '../engine/packs/maths/groups/shared.js';
 import { registry } from '../engine/packs/index.js';
 import { buildEnginePlanPrompt, validateEnginePlan, planGroupsItem, groupsMenu } from '../engine/planner.js';
 
@@ -23,10 +23,12 @@ test('catalog lists every groups tool with grade bands, tasks and decisions', ()
     assert.ok(t.ladder.length >= 1);
     assert.ok(cat.decisions.some((d) => d.tool === id), `${id} has a decision`);
   }
-  assert.equal(GP_TOOL_IDS.length, 4);
+  assert.equal(GP_TOOL_IDS.length, 8);
   assert.ok(GP_DECISIONS.length >= 20);
   for (const d of GP_DECISIONS) assert.ok(d.prompt && d.rule && d.options.length >= 2, d.id);
   assert.ok(cat.contrastSets.some((c) => c.method === 'groups_of_or_in_each'));
+  assert.ok(cat.contrastSets.some((c) => c.method === 'share_or_group'));
+  assert.ok(cat.patternSteps.some((p) => p.tool === 'repeated_subtraction'));
   assert.ok(cat.patternSteps.some((p) => p.tool === 'skip_line'));
 });
 
@@ -84,11 +86,15 @@ test('Grade 1 has no multiplication: no times jobs, and no times sign or repeate
   for (const tool of GP_TOOL_IDS) for (const task of GP_TOOL_TASKS[tool]) {
     if (GP_TIMES_TASKS.includes(task)) assert.equal(gpOffers(tool, task, 1), false, `${task} is not offered in Grade 1`);
   }
+  for (const tool of GP_TOOL_IDS) for (const task of GP_TOOL_TASKS[tool]) {
+    if (GP_DIVIDE_TASKS.includes(task)) assert.equal(gpOffers(tool, task, 1), false, `${task} is not offered in Grade 1`);
+  }
   const g1 = combos.filter((c) => c.grade === 1);
   assert.deepEqual([...new Set(g1.map((c) => c.task))].sort(), ['groups_equal', 'groups_make', 'skip_count']);
   for (const c of g1) for (let seed = 1; seed <= 20; seed++) {
     const text = JSON.stringify(sceneOf(c, seed).steps.map((s) => [s.say, s.after, s.decision, s.point && s.point.prompt]));
     assert.ok(!text.includes('×'), `${c.task} G1 has no times sign`);
+    assert.ok(!text.includes('÷'), `${c.task} G1 has no division sign`);
     assert.ok(!/\d \+ \d/.test(text), `${c.task} G1 has no repeated addition`);
   }
 });
@@ -258,10 +264,12 @@ test('planner fallback gives groups items for an equal-groups lesson, and the pr
       assert.ok(isValidGpItem(it));
     }
     assert.deepEqual(r.items, validateEnginePlan({ items: [entry] }, { outcomes, gradeNumber: grade }).items);
-    assert.equal(groupsMenu(grade).tools.length, 4);
+    assert.equal(groupsMenu(grade).tools.length, 8);
     const prompt = buildEnginePlanPrompt({ gradeNumber: grade, grade: `${grade}`, strand: { name: 'Numbers' }, subStrand: { name: 'Multiplication' } }, { title: 'T', outcomes });
     assert.match(prompt, /EQUAL GROUPS/);
     assert.match(prompt, /times_ten/);
+    assert.match(prompt, /sharing_plates/);
+    assert.match(prompt, /repeated_subtraction/);
   }
   // Grade 1: only equal groups and skip counting, with no multiplication
   const m1 = groupsMenu(1);
@@ -269,8 +277,199 @@ test('planner fallback gives groups items for an equal-groups lesson, and the pr
   assert.deepEqual(m1.tools.find((t) => t.id === 'equal_groups').tasks, ['groups_equal', 'groups_make']);
   assert.deepEqual(m1.tools.find((t) => t.id === 'skip_line').tasks, ['skip_count']);
   const p1 = buildEnginePlanPrompt({ gradeNumber: 1, grade: '1', strand: { name: 'Numbers' }, subStrand: { name: 'Groups' } }, { title: 'T', outcomes });
-  assert.match(p1, /Grade 1 has no multiplication/);
+  assert.match(p1, /Grade 1 has no multiplication and no division/);
   const r1 = validateEnginePlan({ items: [{ outcome: 1, groups: { tool: 'arrays', task: 'array_read' } }] }, { outcomes, gradeNumber: 1 });
   assert.equal(r1.items.length, 3);
   for (const it of r1.items) assert.equal(it.tool, 'equal_groups');
+});
+
+// ---- Sharing and early division ---------------------------------------------------------------------------------
+
+const DIVISION_TOOLS = ['sharing_plates', 'share_or_group', 'repeated_subtraction', 'fact_family'];
+const divCombos = combos.filter((c) => DIVISION_TOOLS.includes(c.tool));
+
+test('division tools: Grades 2 and 3 only, and the numbers divide exactly', () => {
+  assert.deepEqual(DIVISION_TOOLS.map((t) => GP_TOOL_GRADES[t]), [[2, 3], [2, 3], [2, 3], [2, 3]]);
+  assert.equal(divCombos.length, 6 * 2);
+  assert.equal(divCombos.filter((c) => c.grade === 1).length, 0);
+  for (const c of divCombos) for (let seed = 1; seed <= 40; seed++) {
+    const s = sceneOf(c, seed);
+    const divisor = s.tool === 'share_or_group' ? s.divisor : s.tool === 'repeated_subtraction' || s.tool === 'fact_family' ? s.b : s.n;
+    assert.equal(s.total, s.n * s.b, `${c.tool}/${c.task} total`);
+    assert.equal(s.total % divisor, 0, `${c.tool}/${c.task} divides exactly`);
+    if (c.grade === 2) {
+      assert.ok(s.total <= 25, `${c.tool}/${c.task} G2 total ${s.total}`);
+      assert.ok([2, 3, 4, 5].includes(s.n) && [2, 3, 4, 5].includes(s.b), `${c.tool}/${c.task} G2 ${s.n}x${s.b}`);
+    } else {
+      assert.ok(s.total <= 90, `${c.tool}/${c.task} G3 total ${s.total}`);
+    }
+  }
+  assert.equal(gpNumbersFit('share_one', 2, 3, 6), false);
+  assert.equal(gpNumbersFit('share_one', 3, 3, 6), true);
+  assert.equal(gpNumbersFit('share_one', 3, 6, 4), false);
+  assert.equal(gpNumbersFit('back_hops', 2, 5, 5), true);
+  assert.equal(gpNumbersFit('back_hops', 2, 6, 3), false);
+  assert.equal(gpNumbersFit('back_hops', 2, 4, 7), false);
+  assert.equal(gpNumbersFit('back_hops', 3, 4, 7), true);
+  assert.equal(gpNumbersFit('family_array', 3, 4, 4), false);
+  assert.equal(gpNumbersFit('family_groups', 2, 6, 3), false);
+  assert.equal(gpNumbersFit('family_array', 3, 9, 10), true);
+  assert.equal(isValidGpItem({ tool: 'sharing_plates', task: 'share_one', grade: 1, mode: 'show' }), false);
+  assert.equal(isValidGpItem({ tool: 'sharing_plates', task: 'share_one', grade: 2, mode: 'show', n: 3, b: 4 }), true);
+  assert.equal(isValidGpItem({ tool: 'sharing_plates', task: 'share_one', grade: 2, mode: 'show', n: 6, b: 4 }), false);
+});
+
+test('sharing plates: one at a time goes round the plates in turn, by groups puts the chunk on each plate', () => {
+  for (const grade of [2, 3]) for (let seed = 1; seed <= 40; seed++) {
+    const one = buildGpScene('sharing_plates', { task: 'share_one', grade, level: 0, seed });
+    const taps = one.steps.filter((x) => x.kind === 'tap');
+    assert.equal(taps.length, one.n * one.b, 'one tap for each round of one');
+    taps.forEach((t, k) => assert.equal(t.target([]), `p${k % one.n}`));
+    const wrong = taps[0].check(`p${one.n - 1}`, []);
+    assert.ok(typeof wrong === 'string' && wrong.length > 5);
+    const each = one.steps.find((x) => x.id === 'share_each_has');
+    assert.equal(each.decision.correct, String(one.b));
+    assert.equal(each.after, `${one.total} ÷ ${one.n} = ${one.b}`);
+    assert.match(one.steps[one.steps.length - 1].say, new RegExp(`${one.total} shared among ${one.n} is ${one.b}`));
+    assert.ok(one.steps.some((x) => x.id === 'share_fair'));
+
+    const groups = buildGpScene('sharing_plates', { task: 'share_groups', grade, level: 1, seed });
+    assert.equal(groups.chunks.reduce((a, c) => a + c, 0), groups.b, 'rounds add up to each plate');
+    assert.equal(groups.steps.filter((x) => x.kind === 'tap').length, groups.n * groups.chunks.length);
+    if (groups.b > 2) assert.ok(groups.chunks.length < groups.b, 'by groups is faster');
+    assert.equal(groups.steps.find((x) => x.id === 'share_round_out').decision.correct, String(groups.n * groups.chunks[0]));
+    assert.equal(groups.steps.find((x) => x.id === 'share_each_has').decision.correct, String(groups.b));
+  }
+  assert.deepEqual(shareChunks(5), [2, 2, 1]);
+  assert.deepEqual(shareChunks(4), [2, 2]);
+  assert.deepEqual(shareChunks(9), [3, 3, 3]);
+  assert.deepEqual(shareChunks(10), [5, 5]);
+  assert.deepEqual(shareChunks(2), [2]);
+});
+
+test('sharing or grouping: the decision, its reason, the model and the sentence all agree', () => {
+  const kinds = new Set();
+  for (const grade of [2, 3]) for (let seed = 1; seed <= 60; seed++) for (const level of [0, 1]) {
+    const s = buildGpScene('share_or_group', { task: 'decide_model', grade, level, seed });
+    kinds.add(s.kind);
+    const which = s.steps.find((x) => x.id === 'sg_which').decision;
+    assert.equal(which.correct, s.kind);
+    for (const o of which.options) assert.ok(which.reasons[o.id].length > 10);
+    const wrongId = s.kind === 'share' ? 'group' : 'share';
+    assert.match(which.reasons[wrongId], new RegExp(`${s.kind === 'share' ? s.n : s.b}`));
+    assert.equal(s.steps.find((x) => x.id === 'sg_clue').decision.correct, s.kind === 'share' ? 'groups' : 'each');
+    if (s.kind === 'share') {
+      assert.match(s.situation, new RegExp(`${s.total} .* shared among ${s.n} children`));
+      assert.equal(s.divisor, s.n);
+      assert.equal(s.answer, s.b);
+      assert.equal(s.steps.filter((x) => x.kind === 'tap').length, s.n * s.chunks.length);
+      assert.equal(s.steps.find((x) => x.id === 'sg_each_gets').decision.correct, String(s.b));
+    } else {
+      assert.match(s.situation, new RegExp(`We put ${s.b} in each bag`));
+      assert.equal(s.divisor, s.b);
+      assert.equal(s.answer, s.n);
+      const taps = s.steps.filter((x) => x.kind === 'tap');
+      assert.equal(taps.length, s.n);
+      taps.forEach((t) => assert.equal(t.target([]), 'pile'));
+      assert.equal(s.steps.find((x) => x.id === 'sg_bags').decision.correct, String(s.n));
+    }
+    assert.equal(s.total / s.divisor, s.answer);
+    const ids = s.steps.map((x) => x.id);
+    assert.ok(ids.indexOf('sg_which') < ids.indexOf('sg_clue') && ids.indexOf('sg_clue') < ids.indexOf('sg_model'));
+    if (level === 0) assert.ok(s.n <= 3 && s.b <= 4);
+  }
+  assert.deepEqual([...kinds].sort(), ['group', 'share']);
+});
+
+test('repeated subtraction: hops back from the total to 0, and the number of hops is the quotient', () => {
+  const seen = new Set();
+  for (const grade of [2, 3]) for (let seed = 1; seed <= 60; seed++) for (const level of [0, 1]) {
+    const s = buildGpScene('repeated_subtraction', { task: 'back_hops', grade, level, seed });
+    seen.add(`${grade}-${s.b}`);
+    assert.ok(s.n >= 2 && s.n <= BACK_MAX_HOPS);
+    assert.ok(backSteps(grade).includes(s.b));
+    assert.equal(s.total, s.n * s.b);
+    const hops = s.steps.filter((x) => x.meta && x.meta.hop);
+    assert.equal(hops.length, s.n);
+    hops.forEach((x, i) => assert.equal(x.meta.hop, i + 1));
+    for (const x of hops.filter((h) => h.decision)) assert.equal(x.decision.correct, String(s.total - x.meta.hop * s.b));
+    assert.equal(s.steps.find((x) => x.id === 'back_hops_count').decision.correct, String(s.n));
+    const divide = s.steps.find((x) => x.id === 'back_divide');
+    assert.equal(divide.decision.correct, String(s.n));
+    assert.match(divide.decision.prompt, new RegExp(`${s.total} ÷ ${s.b} = \\?`));
+    assert.equal(divide.after, `${s.total} ÷ ${s.b} = ${s.n}`);
+    const sum = s.steps.find((x) => x.id === 'bk_sum').say;
+    assert.ok(sum.startsWith(`${s.total} − ${s.b}`) && sum.includes('= 0'));
+  }
+  assert.ok([...seen].filter((x) => x.startsWith('2-')).every((x) => Number(x.slice(2)) <= 5));
+  assert.ok([...seen].some((x) => x.startsWith('3-') && Number(x.slice(2)) >= 6));
+});
+
+test('fact family: three numbers, four true facts', () => {
+  for (const c of divCombos.filter((x) => x.tool === 'fact_family')) for (let seed = 1; seed <= 40; seed++) {
+    const s = sceneOf(c, seed);
+    assert.notEqual(s.n, s.b);
+    assert.equal(s.facts.length, 4);
+    const [a, b, d1, d2] = s.facts;
+    assert.equal(a.text, `${s.n} × ${s.b} = ${s.total}`);
+    assert.equal(b.text, `${s.b} × ${s.n} = ${s.total}`);
+    assert.equal(d1.text, `${s.total} ÷ ${s.n} = ${s.b}`);
+    assert.equal(d2.text, `${s.total} ÷ ${s.b} = ${s.n}`);
+    for (const f of s.facts) {
+      const m = f.text.match(/^(\d+) ([×÷]) (\d+) = (\d+)$/);
+      assert.ok(m, f.text);
+      const [x, y, z] = [Number(m[1]), Number(m[3]), Number(m[4])];
+      assert.equal(m[2] === '×' ? x * y : x / y, z, `${f.text} is true`);
+      assert.ok(f.hidden.endsWith('= ?'));
+    }
+    assert.equal(s.steps.find((x) => x.id === 'fam_times').decision.correct, String(s.total));
+    assert.equal(s.steps.find((x) => x.id === 'fam_turned').decision.correct, String(s.total));
+    assert.equal(s.steps.find((x) => x.id === 'fam_share').decision.correct, String(s.b));
+    assert.equal(s.steps.find((x) => x.id === 'fam_group').decision.correct, String(s.n));
+    const odd = s.steps.find((x) => x.id === 'fam_odd').decision;
+    assert.equal(odd.correct, 'wrong');
+    assert.ok(!s.facts.some((f) => f.text === odd.options.find((o) => o.id === 'wrong').label));
+    for (const o of odd.options.filter((o) => o.id !== 'wrong')) assert.ok(s.facts.some((f) => f.text === o.label));
+  }
+});
+
+test('look-alikes: sharing against grouping use the same numbers for different questions', () => {
+  for (const grade of [2, 3]) for (let seed = 1; seed <= 30; seed++) {
+    const set = gpLookAlikes('share_or_group', seed, grade);
+    assert.equal(set.items.length, 3);
+    for (const it of set.items) {
+      assert.ok(it.note.length > 0);
+      assert.ok(isValidGpItem({ tool: 'share_or_group', task: 'decide_model', grade, mode: 'show', n: it.item.n, b: it.item.b }), JSON.stringify(it.item));
+    }
+    assert.deepEqual(set, gpLookAlikes('share_or_group', seed, grade));
+    assert.notDeepEqual(set.items[0].item, set.items[1].item);
+    assert.deepEqual(set.items[1].item, set.items[2].item);
+  }
+});
+
+test('planner accepts, rejects and falls back for the division tools', () => {
+  const good = { tool: 'sharing_plates', task: 'share_one', grade: 2, mode: 'show', seed: 4, n: 3, b: 4 };
+  assert.deepEqual(planGroupsItem(good, 2), good);
+  const outcomes = ['Share 12 sweets among 3 children'];
+  for (const grade of [2, 3]) {
+    for (const tool of DIVISION_TOOLS) {
+      const r = validateEnginePlan({ items: [{ outcome: 1, groups: { tool, task: 'bad_task', n: 99 } }] }, { outcomes, gradeNumber: grade });
+      assert.equal(r.items.length, 3);
+      for (const it of r.items) {
+        assert.equal(it.tool, tool);
+        assert.ok(isValidGpItem(it));
+      }
+    }
+    const ok = validateEnginePlan({ items: [{ outcome: 1, groups: { tool: 'repeated_subtraction', task: 'back_hops' } }] }, { outcomes, gradeNumber: grade });
+    assert.deepEqual(ok.items.map((i) => i.mode), ['show', 'try', 'try']);
+    assert.equal(groupsMenu(grade).tools.find((t) => t.id === 'fact_family').tasks.length, 2);
+  }
+  const r1 = validateEnginePlan({ items: [{ outcome: 1, groups: { tool: 'sharing_plates', task: 'share_one' } }] }, { outcomes, gradeNumber: 1 });
+  assert.equal(r1.items.length, 3);
+  for (const it of r1.items) {
+    assert.equal(it.tool, 'equal_groups');
+    assert.ok(!GP_DIVIDE_TASKS.includes(it.task));
+  }
+  assert.equal(groupsMenu(1).tools.some((t) => DIVISION_TOOLS.includes(t.id)), false);
+  assert.equal(isValidGpItem({ ...good, grade: 1 }), false);
 });

@@ -12,7 +12,7 @@ export type WordBankEntry = {
   storyTypes: string[]
   /** What the picture shows for this word. */
   pictureCue: string
-  sign: '+' | '-' | '×' | null
+  sign: '+' | '-' | '×' | '÷' | null
   caution: string
   /** Kiswahili. Empty when not yet sure. */
   sw: string
@@ -24,7 +24,7 @@ const W = (
   meaning: string,
   storyTypes: string[],
   pictureCue: string,
-  sign: '+' | '-' | '×' | null,
+  sign: '+' | '-' | '×' | '÷' | null,
   sw: string,
   caution = ''
 ): WordBankEntry => ({ id: word.replace(/ /g, '_'), word, meaning, storyTypes, pictureCue, sign, caution, sw, grades: [1, 2, 3] })
@@ -44,10 +44,15 @@ export const WORD_BANK: WordBankEntry[] = [
   W('less than', 'Smaller than another number or group.', ['comparing'], 'compare_gap', null, '', 'We say "less than" for numbers: 5 is less than 7. For things we count we say "fewer than".'),
   W('how many more', 'Asks for the gap: how many extra the bigger group has.', ['comparing'], 'compare_gap', '-', '', 'Nobody gets any more here, so we do not add. We find the gap by taking the small number from the big number.'),
   W('difference', 'The gap between two numbers: how much bigger one is than the other.', ['comparing'], 'compare_gap', '-', '', 'We find it by taking the small number from the big number.'),
-  W('each', 'Every one of the groups. Every group has the same number.', ['equal_groups'], 'equal_groups', '×', 'kila', 'It tells the size of one group. The groups are all the same size.'),
+  W('each', 'Every one of the groups. Every group has the same number.', ['equal_groups', 'sharing'], 'equal_groups', '×', 'kila', 'It tells the size of one group. The groups are all the same size.'),
   W('groups of', 'Some groups, and every group has the same number in it.', ['equal_groups'], 'equal_groups', '×', '', '3 groups of 4 means 4 and 4 and 4.'),
   W('in every', 'In each one of the groups. The same number goes in every group.', ['equal_groups'], 'equal_groups', '×', 'katika kila'),
   W('per', 'For each one. 4 per basket means 4 in every basket.', ['equal_groups'], 'equal_groups', '×', '', 'It also shows up in "per day" and "per week". Here it means in each group.'),
+  W('shares', 'Gives out the things so that everyone gets some.', ['sharing'], 'sharing', '÷', '', 'Sharing is fair only when everyone gets the same number.'),
+  W('equally', 'The same for everyone. Nobody gets more than the others.', ['sharing'], 'sharing', '÷', 'kwa usawa'),
+  W('among', 'Shared out to each one of the group.', ['sharing'], 'sharing', '÷', '', 'We share among 3 friends, so there are 3 shares.'),
+  W('between', 'Shared out to each one of two (or a few).', ['sharing'], 'sharing', '÷', '', 'Used when sharing with two. For three or more we say "among".'),
+  W('fair', 'Everyone gets the same, so nobody has more.', ['sharing'], 'sharing', '÷', '', 'A fair share means equal shares.'),
   W('both', 'The two of them together.', ['part_whole'], 'whole_bar', '+', 'wote wawili'),
   W('some are', 'A part of the whole has this thing.', ['part_whole'], 'bar_part', null, 'baadhi ni'),
   W('the rest', 'The other part that is left over.', ['part_whole'], 'bar_part_other', '-', 'zilizobaki'),
