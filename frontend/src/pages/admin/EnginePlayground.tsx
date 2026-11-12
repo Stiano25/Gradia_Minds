@@ -27,6 +27,13 @@ import {
   NS_TOOL_IDS,
   NS_TOOL_LABELS,
   NS_TOOL_TASKS,
+  GP_LADDERS,
+  GP_TASK_GRADES,
+  GP_TASK_LABELS,
+  GP_TOOL_GRADES,
+  GP_TOOL_IDS,
+  GP_TOOL_LABELS,
+  GP_TOOL_TASKS,
   PLACE_VALUE_LADDERS,
   PLACE_VALUE_TOOLS,
   TASK_LABELS,
@@ -37,6 +44,8 @@ import {
   makePlaceValueItem,
   placeValueLookAlikes,
   type CompareContrastSet,
+  type GpTask,
+  type GpTool,
   type NsTask,
   type NsTool,
   type PlaceValueTask,
@@ -117,6 +126,23 @@ export const AdminEnginePlayground = () => {
     setNsTool(tool)
     setNsTask(NS_TOOL_TASKS[tool][0])
     setNsLevel(0)
+  }
+  // Equal groups: four tools (equal groups, arrays, skip counting line, times ten).
+  const [gpGrade, setGpGrade] = useState(1)
+  const [gpTool, setGpTool] = useState<GpTool>('equal_groups')
+  const [gpTask, setGpTask] = useState<GpTask>('groups_equal')
+  const [gpLevel, setGpLevel] = useState(0)
+  const [gpSeed, setGpSeed] = useState(3)
+  const [gpMode, setGpMode] = useState<'all' | 'show' | 'try' | 'alone'>('all')
+  const gpTasksAt = (tool: GpTool, g: number) => GP_TOOL_TASKS[tool].filter((k) => GP_TASK_GRADES[k].includes(g))
+  const gpPickTool = (tool: GpTool) => {
+    setGpTool(tool)
+    setGpTask(gpTasksAt(tool, gpGrade)[0] ?? GP_TOOL_TASKS[tool][0])
+    setGpLevel(0)
+  }
+  const gpPickGrade = (g: number) => {
+    setGpGrade(g)
+    if (!GP_TASK_GRADES[gpTask].includes(g)) setGpTask(gpTasksAt(gpTool, g)[0] ?? gpTask)
   }
   const [pvLook, setPvLook] = useState<CompareContrastSet | null>(null)
   const [pvLookIdx, setPvLookIdx] = useState(-1)
@@ -651,6 +677,81 @@ export const AdminEnginePlayground = () => {
               </button>
             </div>
             <Request value={{ tool: nsTool, task: nsTask, grade: nsGrade, seed: nsSeed, level: nsLevel, mode: 'show | try | alone' }} />
+          </Panel>
+
+          <Panel
+            title="Equal groups"
+            hint="Equal groups and early multiplication: are the groups equal, making groups equal, groups of, arrays (turn them: 3 × 5 = 5 × 3), skip counting and repeated addition on a line, and times ten with bundles. Grade 1 has no multiplication. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
+          >
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm font-bold text-slate-700">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups grade">
+                {[1, 2, 3].map((g) => (
+                  <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    Grade {g}
+                  </button>
+                ))}
+              </div>
+              <span className="text-sm font-bold text-slate-700">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups mode">
+                {(['all', 'show', 'try', 'alone'] as const).map((m) => (
+                  <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                    {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups tool">
+              {GP_TOOL_IDS.map((t) => (
+                <button key={t} type="button" aria-pressed={gpTool === t} onClick={() => gpPickTool(t)} className={`${chipBase} ${gpTool === t ? chipOn : chipOff}`}>
+                  {GP_TOOL_LABELS[t]}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups job">
+              {GP_TOOL_TASKS[gpTool].map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  title={GP_TASK_LABELS[k].short}
+                  disabled={!GP_TASK_GRADES[k].includes(gpGrade)}
+                  aria-pressed={gpTask === k}
+                  onClick={() => setGpTask(k)}
+                  className={`${chipBase} ${gpTask === k ? chipOn : chipOff} disabled:opacity-40`}
+                >
+                  {GP_TASK_LABELS[k].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups ladder level">
+              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              {GP_LADDERS[gpTool].map((l) => (
+                <button key={l.level} type="button" title={l.short} aria-pressed={gpLevel === l.level} onClick={() => setGpLevel(l.level)} className={`${chipBase} ${gpLevel === l.level ? chipOn : chipOff}`}>
+                  {l.level}: {l.label}
+                </button>
+              ))}
+            </div>
+            {GP_TOOL_GRADES[gpTool].includes(gpGrade) && GP_TASK_GRADES[gpTask].includes(gpGrade) ? (
+              <EngineTool
+                key={`${gpTool}-${gpTask}-${gpGrade}-${gpLevel}-${gpSeed}-${gpMode}`}
+                item={{ method: gpTool, tool: gpTool, thing: '', numbers: { a: 0, b: 0 }, task: gpTask, grade: gpGrade, seed: gpSeed }}
+                modes={gpMode === 'all' ? undefined : [gpMode]}
+                autoStart={gpMode !== 'all'}
+                allowNew
+                grade={gpGrade}
+                toolLevel={gpLevel}
+              />
+            ) : (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                {GP_TOOL_GRADES[gpTool].includes(gpGrade) ? 'This job starts in Grade 2 (Grade 1 has no multiplication).' : `This tool starts in Grade ${GP_TOOL_GRADES[gpTool][0]} (Grade 1 has no multiplication).`}
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setGpSeed((v) => v + 1)} className={`${chipBase} ${chipOff}`}>
+                New numbers (seed {gpSeed})
+              </button>
+            </div>
+            <Request value={{ tool: gpTool, task: gpTask, grade: gpGrade, seed: gpSeed, level: gpLevel, mode: 'show | try | alone' }} />
           </Panel>
 
           <Panel

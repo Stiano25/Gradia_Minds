@@ -17,6 +17,10 @@ import {
 import {
   NS_TOOL_IDS, NS_TOOL_TASKS, NS_TOOL_GRADES, NS_TASK_LABELS, isValidNsItem, makeNsItem, nsOffers
 } from './packs/maths/numberSense/items.js';
+import {
+  GP_TOOL_IDS, GP_TOOL_TASKS, GP_TOOL_GRADES, GP_TASK_LABELS, isValidGpItem, makeGpItem
+} from './packs/maths/groups/items.js';
+import { gpOffers } from './packs/maths/groups/shared.js';
 
 export const ENGINE_PLAN_VERSION = 1;
 
@@ -45,6 +49,7 @@ export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
   const wordMenu = wordProblemPrompt(ctx.gradeNumber);
   const placeMenu = placeValuePrompt(ctx.gradeNumber);
   const senseMenu = numberSensePrompt(ctx.gradeNumber);
+  const groupsText = groupsPrompt(ctx.gradeNumber);
   return `You plan interactive items for a Kenyan Grade ${ctx.grade} maths lesson.
 Lesson: "${title}" (${ctx.strand?.name} → ${ctx.subStrand?.name})
 
@@ -59,6 +64,8 @@ ${wordMenu}
 ${placeMenu}
 
 ${senseMenu}
+
+${groupsText}
 Things you may use in stories (ids): ${STORY_THINGS.join(', ')}
 
 For EACH outcome, decide if one engine method teaches it well.
@@ -107,6 +114,15 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
         sense.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
         covered.add(idx);
       } else rejected.push({ outcome: idx + 1, reason: 'no number concept item fits this grade' });
+      continue;
+    }
+    if (entry?.groups && typeof entry.groups === 'object' && !entry.method) {
+      const groups = groupsItemsFor(entry.groups, gradeNumber, idx);
+      if (groups.length) {
+        const base = { outcomeIndex: idx, outcome: outcomes[idx], thing: '' };
+        groups.forEach((p, k) => items.push({ ...base, ...p, method: p.tool, id: `eng-${idx + 1}-${k === 0 ? 'show' : 'try-' + k}`, story: k === 0 ? cleanStory(entry.story) : undefined }));
+        covered.add(idx);
+      } else rejected.push({ outcome: idx + 1, reason: 'no groups item fits this grade' });
       continue;
     }
     if (entry?.word && typeof entry.word === 'object' && !entry.method) {
@@ -385,5 +401,80 @@ const numberSensePrompt = (gradeNumber) => {
 - patterns: AB, ABB and ABC patterns, growing patterns and number patterns (counting by 2, 5, 10).
 - ordinals: first, second, third and so on up to 20th, with who is where in a line.
 - number_words: reading and matching number words with numerals and things (fourteen = four + teen).
+- tool and task: ${tools}.`;
+};
+
+/**
+ * Groups items (equal groups and early multiplication): the engine builds these itself (engine/packs/maths/groups).
+ * The planner may ask for one as { tool, task, n?, b? } under "groups"; the engine fills in grade, mode and seed.
+ * n is the number of groups, rows, hops or bundles of ten; b is how many in each group or row, or the size of a hop.
+ * Leave them out to let the engine choose. Grade 1 has no multiplication (only equal or not, making groups equal and skip counting).
+ */
+export const GROUPS_TOOLS = GP_TOOL_IDS;
+
+/** What the planner can offer for groups items in this grade, read from the catalog. */
+export const groupsMenu = (gradeNumber) => {
+  const g = Number(gradeNumber);
+  const cat = registry.catalog();
+  return {
+    tools: cat.tools
+      .filter((t) => GP_TOOL_IDS.includes(t.id) && t.grades.includes(g))
+      .map((t) => ({ id: t.id, label: t.label, tasks: (t.tasks || []).filter((k) => k.grades.includes(g)).map((k) => k.id), levels: (t.ladder || []).map((l) => l.level) })),
+    modes: cat.modes.filter((m) => m.grades.includes(g)).map((m) => m.id)
+  };
+};
+
+/** Normal shape of a groups item: only the fields the engine uses. */
+const normalizeGp = (raw) => ({
+  tool: raw.tool,
+  task: raw.task,
+  grade: raw.grade,
+  mode: raw.mode,
+  seed: raw.seed,
+  ...(raw.level !== undefined ? { level: raw.level } : {}),
+  ...(raw.n !== undefined ? { n: raw.n } : {}),
+  ...(raw.b !== undefined ? { b: raw.b } : {})
+});
+
+/**
+ * Keep a valid groups item as it is; otherwise fall back to a safe item for the grade: the tool asked for (or the first
+ * tool the grade has) with the task asked for if the grade offers it, else the tool's first task the grade offers, and
+ * numbers the engine chooses for the grade. Never throws; null when nothing fits.
+ */
+export const planGroupsItem = (raw, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  const seed = Number.isInteger(raw?.seed) && raw.seed >= 0 ? raw.seed : 1;
+  const mode = ['show', 'try', 'alone'].includes(raw?.mode) ? raw.mode : 'show';
+  const candidate = { ...raw, grade, seed, mode };
+  if (isValidGpItem(candidate)) return normalizeGp(candidate);
+  const tool = GP_TOOL_IDS.includes(raw?.tool) && GP_TOOL_GRADES[raw.tool].includes(grade) ? raw.tool : GP_TOOL_IDS.find((id) => GP_TOOL_GRADES[id].includes(grade));
+  if (!tool) return null;
+  const task = gpOffers(tool, raw?.task, grade) ? raw.task : GP_TOOL_TASKS[tool].find((k) => gpOffers(tool, k, grade));
+  if (!task) return null;
+  const made = makeGpItem({ tool, task, grade, seed, mode });
+  return made ? normalizeGp(made) : null;
+};
+
+/** A groups entry from the AI plan becomes a worked example plus two tries (different seeds and numbers). */
+const groupsItemsFor = (groups, gradeNumber, idx) => {
+  const grade = Number(gradeNumber);
+  const baseSeed = 100 * (idx + 1) + 17;
+  const first = planGroupsItem({ tool: groups.tool, task: groups.task, n: groups.n ?? groups.numbers?.n, b: groups.b ?? groups.numbers?.b, grade, seed: baseSeed, mode: 'show' }, grade);
+  if (!first) return [];
+  const tries = [1, 2].map((k) => planGroupsItem({ tool: first.tool, task: first.task, grade, seed: baseSeed + k, mode: 'try' }, grade));
+  return [first, ...tries.filter(Boolean)];
+};
+
+/** Prompt text that offers the groups tools, read from the catalog for this grade. */
+const groupsPrompt = (gradeNumber) => {
+  const m = groupsMenu(gradeNumber);
+  if (!m.tools.length) return '';
+  const tools = m.tools.map((t) => `"${t.id}" (${t.label}; tasks: ${t.tasks.map((k) => `${k} = ${GP_TASK_LABELS[k].label.toLowerCase()}`).join(', ')})`).join('; ');
+  const times = Number(gradeNumber) === 1 ? ' Grade 1 has no multiplication: only whether groups are equal, making groups equal and skip counting by 2, 5 and 10.' : '';
+  return `The engine can also teach EQUAL GROUPS and early multiplication with its own tools. Use one when an outcome is about equal groups, groups of, arrays, repeated addition, skip counting or times ten. Instead of "method", give "groups": {"tool", "task"} and leave the numbers out so the engine chooses numbers that fit the grade.${times}
+- equal_groups: are the groups equal, making groups equal by moving things, and groups of (3 groups of 4, altogether).
+- arrays: rows and columns, reading 3 rows of 5, and turning an array (3 x 5 = 5 x 3).
+- skip_line: hops of the same size on a number line: skip counting, repeated addition and times.
+- times_ten: bundles of ten sticks, n tens is n x 10.
 - tool and task: ${tools}.`;
 };

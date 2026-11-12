@@ -17,6 +17,7 @@ import { PLACE_VALUE_CONTRAST_LIST, PLACE_VALUE_TOOLS } from './placeValue/items
 import { CHART_DECISIONS, CHART_PATTERNS } from './placeValue/chart.js';
 import { COLUMN_DECISIONS } from './placeValue/column.js';
 import { NS_CONTRAST_LIST, NS_DECISIONS, NS_PATTERNS, NS_TOOLS } from './numberSense/items.js';
+import { GP_CONTRAST_LIST, GP_DECISIONS, GP_PATTERNS, GP_TOOLS } from './groups/items.js';
 export * from './storyTypes.js';
 export * from './wordBank.js';
 export * from './routine.js';
@@ -34,6 +35,8 @@ export * from './placeValue/column.js';
 export * from './openLine.js';
 export * from './numberSense/shared.js';
 export * from './numberSense/items.js';
+export * from './groups/shared.js';
+export * from './groups/items.js';
 const unionGrades = (tool) => [...new Set(METHODS.filter((m) => m.tool === tool).flatMap((m) => m.grades))].sort((a, b) => a - b);
 /** Tools children use. Methods name their tool by id; the word problem tool is for stories. */
 export const MATHS_TOOLS = [
@@ -43,15 +46,16 @@ export const MATHS_TOOLS = [
     { id: 'word_problem', label: 'Word problem', grades: [1, 2, 3] },
     ...PLACE_VALUE_TOOLS,
     ...NS_TOOLS,
+    ...GP_TOOLS,
 ];
 export const mathsPack = {
     id: 'maths',
     label: 'Mathematics',
     methods: METHODS.map((m) => ({ id: m.id, label: m.label, op: m.op, tool: m.tool, grades: m.grades })),
     tools: MATHS_TOOLS,
-    decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS, ...NS_DECISIONS],
-    patternSteps: [...MATHS_PATTERNS, ...CHART_PATTERNS, ...NS_PATTERNS],
-    contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST, ...NS_CONTRAST_LIST],
+    decisions: [...MATHS_DECISIONS, ...PLACE_VALUE_DECISIONS, ...CHART_DECISIONS, ...COLUMN_DECISIONS, ...NS_DECISIONS, ...GP_DECISIONS],
+    patternSteps: [...MATHS_PATTERNS, ...CHART_PATTERNS, ...NS_PATTERNS, ...GP_PATTERNS],
+    contrastSets: [...MATHS_CONTRAST_LIST, ...PLACE_VALUE_CONTRAST_LIST, ...NS_CONTRAST_LIST, ...GP_CONTRAST_LIST],
     storyTypes: MATHS_STORY_TYPES.map(describeStoryType),
     wordBank: WORD_BANK,
     routine: MATHS_ROUTINE,

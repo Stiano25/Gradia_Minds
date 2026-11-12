@@ -111,6 +111,42 @@ export const STORY_SETTINGS: StorySetting[] = [
   S('kitchen', 'Kitchen', 'in the kitchen', ['egg', 'tomato', 'banana', 'mandazi', 'chapati', 'cup', 'spoon', 'jug', 'bean', 'sweet_potato']),
 ]
 
+/**
+ * Equal groups: what the things sit in, by thing id (one, many). Only things listed here can be used in an equal-groups story.
+ * Every story has 2 or more groups, so the plural is always shown.
+ */
+export const GROUP_CONTAINERS: Record<string, { one: string; many: string }> = {
+  mango: { one: 'basket', many: 'baskets' },
+  orange: { one: 'basket', many: 'baskets' },
+  apple: { one: 'bag', many: 'bags' },
+  banana: { one: 'bunch', many: 'bunches' },
+  avocado: { one: 'bag', many: 'bags' },
+  pawpaw: { one: 'box', many: 'boxes' },
+  tomato: { one: 'box', many: 'boxes' },
+  maize: { one: 'sack', many: 'sacks' },
+  egg: { one: 'tray', many: 'trays' },
+  mandazi: { one: 'plate', many: 'plates' },
+  chapati: { one: 'plate', many: 'plates' },
+  sweet_potato: { one: 'bag', many: 'bags' },
+  hen: { one: 'pen', many: 'pens' },
+  goat: { one: 'pen', many: 'pens' },
+  sheep: { one: 'pen', many: 'pens' },
+  cow: { one: 'shed', many: 'sheds' },
+  pencil: { one: 'packet', many: 'packets' },
+  crayon: { one: 'box', many: 'boxes' },
+  book: { one: 'pile', many: 'piles' },
+  ruler: { one: 'packet', many: 'packets' },
+  eraser: { one: 'box', many: 'boxes' },
+  chalk: { one: 'box', many: 'boxes' },
+  stick: { one: 'bundle', many: 'bundles' },
+  bead: { one: 'string', many: 'strings' },
+  bottle_top: { one: 'bag', many: 'bags' },
+  stone: { one: 'pile', many: 'piles' },
+  bean: { one: 'bowl', many: 'bowls' },
+  ball: { one: 'bag', many: 'bags' },
+  cup: { one: 'tray', many: 'trays' },
+}
+
 /** An extra number a harder story may mention. It is about something clearly different (children, days), so it is a fair extra. */
 export const DISTRACTOR_TEMPLATES: string[] = [
   'There are {d} children {place}.',

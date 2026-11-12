@@ -20,6 +20,11 @@ import { PatternsTool } from '../tools/numberSense/PatternsTool'
 import { OrdinalsTool } from '../tools/numberSense/OrdinalsTool'
 import { NumberWordsTool } from '../tools/numberSense/NumberWordsTool'
 import { NS_TOOL_IDS } from '../packs/maths/numberSense/items'
+import { EqualGroupsTool } from '../tools/groups/EqualGroupsTool'
+import { ArraysTool } from '../tools/groups/ArraysTool'
+import { SkipLineTool } from '../tools/groups/SkipLineTool'
+import { TimesTenTool } from '../tools/groups/TimesTenTool'
+import { GP_TOOL_IDS } from '../packs/maths/groups/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
@@ -85,6 +90,25 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'patterns') return <PatternsTool {...ns} />
     if (tool === 'ordinals') return <OrdinalsTool {...ns} />
     return <NumberWordsTool {...ns} />
+  }
+  if (GP_TOOL_IDS.includes(tool as (typeof GP_TOOL_IDS)[number])) {
+    // groups tools: numbers.a is the number of groups, rows, hops or bundles and numbers.b how many in each (0 = let the engine choose)
+    const gp = {
+      task: item.task,
+      n: item.numbers?.a || undefined,
+      b: item.numbers?.b || undefined,
+      grade: item.grade ?? grade ?? 1,
+      seed: item.seed ?? 1,
+      toolLevel,
+      modes,
+      allowNew,
+      autoStart,
+      onEvent,
+    }
+    if (tool === 'equal_groups') return <EqualGroupsTool {...gp} />
+    if (tool === 'arrays') return <ArraysTool {...gp} />
+    if (tool === 'skip_line') return <SkipLineTool {...gp} />
+    return <TimesTenTool {...gp} />
   }
   if (tool === 'word_problem' && item.storyType) {
     const word = {

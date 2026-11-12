@@ -575,7 +575,7 @@ test('comparing stories: the words, the hints and the story-type decision say wh
   const d = storyDecision('comparing');
   wellFormed(d);
   assert.equal(d.correct, 'comparing');
-  assert.equal(d.options.length, 4);
+  assert.equal(d.options.length, 5);
   assert.equal(d.options.find((o) => o.id === 'comparing').picture, 'compare_bars');
   assert.match(d.reasons.comparing, /take the small number from the big number/);
   assert.match(d.reasons.joining, /Two groups sit side by side/);
