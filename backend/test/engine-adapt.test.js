@@ -18,7 +18,9 @@ const makeEngine = () => {
   return plan;
 };
 const row = (over) => ({ learningOutcomeKey: outcomeKey(OUT), bktPKnow: 0.6, bktNObservations: 2, status: 'learning', ...over });
-const tries = (e, o = 0) => e.items.filter((i) => i.outcomeIndex === o && i.mode === 'try');
+// tool tries only: the CPA word steps are tries too, but adapt never rebuilds them
+const tries = (e, o = 0) => e.items.filter((i) => i.outcomeIndex === o && i.mode === 'try' && i.tool !== 'word_problem');
+const shape = (e, o = 0) => e.items.filter((i) => i.outcomeIndex === o).map((i) => `${i.mode}:${i.tool === 'word_problem' ? `${i.representation}${i.ladderLevel}` : 'tool'}`);
 
 test('bands', () => {
   const e = makeEngine();
@@ -65,9 +67,25 @@ test('core keeps original tries; non-method outcomes untouched; input not mutate
   assert.equal(JSON.stringify(e), snap);
   assert.deepEqual(tries(a, 1), tries(e, 1));
   const core = adaptEnginePlan(e, [], {});
-  assert.deepEqual(tries(core).map((i) => i.id), ['eng-1-try-1', 'eng-1-try-2']);
+  // the plan keeps one tool try now (the other tries became CPA word steps)
+  assert.deepEqual(tries(core).map((i) => i.id), ['eng-1-try-1']);
   assert.equal(core.rescue['0'].show.id, 'eng-1-pool-1');
   assert.equal(a.adapt['1'], undefined);
+});
+
+test('adapt keeps the CPA word and alone steps in order; stretch drops only the concrete word try', () => {
+  const e = makeEngine();
+  const full = ['show:tool', 'try:tool', 'try:concrete1', 'try:pictorial2', 'alone:abstract0', 'alone:pictorial4'];
+  assert.deepEqual(shape(e), full);
+  const word = (x) => x.items.filter((i) => i.outcomeIndex === 0 && i.tool === 'word_problem');
+  const wordIds = word(e).map((i) => i.id);
+  assert.deepEqual(shape(adaptEnginePlan(e, [], {})), full);
+  const support = adaptEnginePlan(e, [row({ bktPKnow: 0.1 })], {});
+  assert.deepEqual(shape(support), ['show:tool', 'try:tool', 'try:tool', 'try:tool', ...full.slice(2)]);
+  assert.deepEqual(word(support).map((i) => i.id), wordIds);
+  const stretch = adaptEnginePlan(e, [row({ bktPKnow: 0.95, bktNObservations: 9 })], {});
+  assert.deepEqual(shape(stretch), ['show:tool', 'try:tool', 'try:tool', 'try:pictorial2', 'alone:abstract0', 'alone:pictorial4']);
+  assert.deepEqual(word(stretch).map((i) => i.id), wordIds.filter((id) => id !== wordIds[0]));
 });
 
 test('engine without pools or bad input is returned unchanged', () => {

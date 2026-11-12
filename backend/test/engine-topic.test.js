@@ -16,30 +16,35 @@ test('fractions named in outcome text', () => {
   assert.deepEqual(fractionsNamedInOutcome('Use 11/2 sweets'), []);
 });
 
+// The CPA step adds an On my own item at the end; the ladder itself is the show and tries.
+const ladder = (res) => res.items.filter((i) => i.mode !== 'alone');
+
 test('fractions ladder: show the first named fraction, try each remaining one', () => {
   const res = validateEnginePlan(frPlan('fraction_of_group', 'group_half'), { outcomes: ['Identify 1/2, 1/4 and 1/8 as part of a group'], gradeNumber: 3 });
-  assert.deepEqual(res.items.map((i) => [i.mode, i.task, i.n]), [['show', 'group_half', 2], ['try', 'group_quarter', 4], ['try', 'group_eighth', 8]]);
-  res.items.forEach((i) => assert.ok(isValidFrItem({ tool: i.tool, task: i.task, grade: i.grade, mode: i.mode, seed: i.seed, n: i.n, b: i.b })));
-  assert.equal(new Set(res.items.map((i) => i.seed)).size, 3);
+  assert.deepEqual(ladder(res).map((i) => [i.mode, i.task, i.n]), [['show', 'group_half', 2], ['try', 'group_quarter', 4], ['try', 'group_eighth', 8]]);
+  ladder(res).forEach((i) => assert.ok(isValidFrItem({ tool: i.tool, task: i.task, grade: i.grade, mode: i.mode, seed: i.seed, n: i.n, b: i.b })));
+  assert.equal(new Set(ladder(res).map((i) => i.seed)).size, 3);
 });
 
 test('fractions ladder: two named fractions get two tries (last repeated with a new seed)', () => {
   const res = validateEnginePlan(frPlan('fraction_of_group', 'group_quarter'), { outcomes: ['Find a half or a quarter of a group'], gradeNumber: 3 });
-  assert.deepEqual(res.items.map((i) => [i.mode, i.task]), [['show', 'group_half'], ['try', 'group_quarter'], ['try', 'group_quarter']]);
-  assert.notEqual(res.items[1].seed, res.items[2].seed);
+  assert.deepEqual(ladder(res).map((i) => [i.mode, i.task]), [['show', 'group_half'], ['try', 'group_quarter'], ['try', 'group_quarter']]);
+  assert.notEqual(ladder(res)[1].seed, ladder(res)[2].seed);
 });
 
 test('fractions ladder: fair_shares uses levels, eighths dropped in Grade 2', () => {
   const g3 = validateEnginePlan(frPlan('fair_shares', 'cut_shade'), { outcomes: ['Identify 1/2, 1/4 and 1/8 as part of a whole'], gradeNumber: 3 });
-  assert.deepEqual(g3.items.map((i) => i.n), [2, 4, 8]);
+  assert.deepEqual(ladder(g3).map((i) => i.n), [2, 4, 8]);
   const g2 = validateEnginePlan(frPlan('fair_shares', 'cut_shade'), { outcomes: ['Identify 1/2, 1/4 and 1/8 as part of a whole'], gradeNumber: 2 });
-  assert.deepEqual(g2.items.map((i) => i.n), [2, 4, 4]);
+  assert.deepEqual(ladder(g2).map((i) => i.n), [2, 4, 4]);
 });
 
 test('fractions ladder: one or none named keeps the usual items', () => {
   const res = validateEnginePlan(frPlan('fraction_of_group', 'group_half'), { outcomes: ['Find a fraction of a group'], gradeNumber: 3 });
-  assert.equal(res.items.length, 3);
-  assert.ok(res.items.every((i) => i.task === 'group_half'));
+  assert.equal(ladder(res).length, 3);
+  // plus one On my own on the same tool (no fractions story type exists, so no word step)
+  assert.deepEqual(res.items.map((i) => i.id), ['eng-1-show', 'eng-1-try-1', 'eng-1-try-2', 'eng-1-alone-1']);
+  assert.ok(ladder(res).every((i) => i.task === 'group_half'));
 });
 
 const topicItem = (tool, task, extra = {}) => ({ outcomeIndex: 0, outcome: 'An outcome', tool, task, method: tool, mode: 'show', ...extra });

@@ -5,7 +5,14 @@ import {
 } from '../engine/packs/maths/fractions/items.js';
 import { frNumbersFit, frOffers, frParts, equalCut, isEqualCut, FR_WHOLE, UNEQUAL_CUTS, GROUP_PARTS, GROUP_EACH } from '../engine/packs/maths/fractions/shared.js';
 import { registry } from '../engine/packs/index.js';
-import { buildEnginePlanPrompt, validateEnginePlan, planFractionsItem, fractionsMenu } from '../engine/planner.js';
+import { buildEnginePlanPrompt, planFractionsItem, fractionsMenu } from '../engine/planner.js';
+import { validateEnginePlan as validateEnginePlanCpa } from '../engine/planner.js';
+// These tests check the planner's own show + tries. The CPA-Word steps added after them (On my own, word steps)
+// are covered in engine-cpa.test.js, so they are filtered out here.
+const validateEnginePlan = (...args) => {
+  const r = validateEnginePlanCpa(...args);
+  return { ...r, items: r.items.filter((i) => i.mode !== 'alone' && i.tool !== 'word_problem') };
+};
 
 const combos = [];
 for (const tool of FR_TOOL_IDS) for (const task of FR_TOOL_TASKS[tool]) for (const grade of FR_TASK_GRADES[task]) combos.push({ tool, task, grade });

@@ -57,6 +57,11 @@ export const adaptEnginePlan = (engine, masteryRows, { gradeNumber } = {}) => {
       adapt[String(o)] = band;
       const used = new Set();
 
+      // Stretch: skip the concrete word step (Let me try with real things); every other CPA step stays in place.
+      if (band === 'stretch') {
+        items = items.filter((it) => !(it?.outcomeIndex === o && it.tool === 'word_problem' && it.mode === 'try' && it.representation === 'concrete'));
+      }
+
       if (band !== 'core' && tries.length) {
         const want = band === 'support' ? SUPPORT_TRIES : STRETCH_TRIES;
         const order = band === 'support' ? ['easy', 'medium'] : ['hard', 'medium'];

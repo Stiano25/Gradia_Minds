@@ -21,6 +21,7 @@ import {
   GP_TOOL_IDS, GP_TOOL_TASKS, GP_TOOL_GRADES, GP_TASK_LABELS, isValidGpItem, makeGpItem
 } from './packs/maths/groups/items.js';
 import { gpOffers } from './packs/maths/groups/shared.js';
+import { toolRepresentation, storyTypeForOp, storyTypeForTopic, METHOD_WORD_STEPS, WORD_ONLY_STEPS, TOPIC_WORD_STEP } from './cpaSequence.js';
 import {
   FR_TOOL_IDS, FR_TOOL_TASKS, FR_TOOL_GRADES, FR_TASK_LABELS, isValidFrItem, makeFrItem
 } from './packs/maths/fractions/items.js';
@@ -275,7 +276,88 @@ export const validateEnginePlan = (raw, { outcomes, gradeNumber }) => {
     covered.add(idx);
   }
   const notEngine = outcomes.map((o, i) => ({ outcomeIndex: i, outcome: o })).filter((o) => !covered.has(o.outcomeIndex));
-  return { items, notEngine, rejected, pools };
+  return { items: extendWithCpa(items, gradeNumber), notEngine, rejected, pools };
+};
+
+/** One word item for a CPA step, or null when the engine cannot build it for this grade. */
+const cpaWordItem = (first, step, storyType, grade, seed) => {
+  const raw = { tool: WORD_ITEM_TOOL, storyType, ladderLevel: step.ladderLevel, grade, seed, mode: step.mode, representation: step.representation };
+  if (!isValidWordItem(raw)) return null;
+  return {
+    outcomeIndex: first.outcomeIndex, outcome: first.outcome, method: WORD_ITEM_TOOL, tool: WORD_ITEM_TOOL, thing: '', numbers: { a: 0, b: 0 },
+    ...raw, cpa: 'word'
+  };
+};
+
+/** A fresh "On my own" item on the same tool and task as `last` (new seed, numbers chosen by the engine). Null when nothing fits. */
+const topicAloneItem = (last, grade, seed) => {
+  const section = SECTION_BY_TOOL.get(last.tool);
+  const req = { tool: last.tool, task: last.task, grade, seed, mode: 'alone', ...(last.level !== undefined ? { level: last.level } : {}) };
+  let made = null;
+  if (section === 'place') made = planPlaceValueItem({ ...req, numbers: null }, grade);
+  else if (section === 'sense') made = planNumberSenseItem(req, grade);
+  else if (section === 'groups') made = planGroupsItem(req, grade);
+  else if (section === 'fractions') made = planFractionsItem(req, grade);
+  if (!made || made.tool !== last.tool) return null;
+  return { outcomeIndex: last.outcomeIndex, outcome: last.outcome, thing: '', ...made, method: made.tool };
+};
+
+/**
+ * Number the finished steps of one outcome: ids eng-<o>-show, eng-<o>-try-<k>, eng-<o>-alone-<k> (k from 1),
+ * and a cpa field (concrete | pictorial | abstract | word) on each.
+ */
+const numberSteps = (steps, idx) => {
+  let tries = 0;
+  let alones = 0;
+  return steps.map((it) => {
+    const id = it.mode === 'show' ? `eng-${idx + 1}-show` : it.mode === 'alone' ? `eng-${idx + 1}-alone-${++alones}` : `eng-${idx + 1}-try-${++tries}`;
+    const cpa = it.tool === WORD_ITEM_TOOL ? 'word' : toolRepresentation(it.tool);
+    return { ...it, id, cpa };
+  });
+};
+
+/**
+ * Stretch each outcome's validated items into a CPA-Word sequence (see cpaSequence.js):
+ * method outcomes get Show me, Let me try (tool), Let me try (word, concrete then pictorial), On my own (word, abstract, then a harder story);
+ * topic outcomes keep their steps and add an On my own with the same tool plus one story when a story type fits;
+ * word-only outcomes go concrete, pictorial, abstract, grade-level story. A step the engine cannot build is skipped.
+ */
+const extendWithCpa = (items, gradeNumber) => {
+  const grade = Number(gradeNumber);
+  const order = [];
+  for (const it of items) if (!order.includes(it.outcomeIndex)) order.push(it.outcomeIndex);
+  const out = [];
+  for (const idx of order) {
+    const mine = items.filter((it) => it.outcomeIndex === idx);
+    const first = mine[0];
+    const seed0 = 100 * (idx + 1) + 23;
+    let steps = mine;
+    if (first.tool === WORD_ITEM_TOOL) {
+      const storyType = first.storyType;
+      const built = WORD_ONLY_STEPS(grade).map((step, k) => ({ step, item: cpaWordItem(first, step, storyType, grade, first.seed + 10 + k) }));
+      if (built[0].item) {
+        steps = built.filter((b) => b.item).map((b) => b.item);
+        steps[0] = { ...steps[0], story: first.story };
+      }
+    } else if (SECTION_BY_TOOL.has(first.tool)) {
+      const last = mine[mine.length - 1];
+      const alone = topicAloneItem(last, grade, (last.seed ?? seed0) + 10);
+      steps = alone ? [...mine, alone] : [...mine];
+      const storyType = storyTypeForTopic(last.tool, last.task);
+      if (storyType) {
+        const word = cpaWordItem(first, TOPIC_WORD_STEP(grade), storyType, grade, seed0 + 5);
+        if (word) steps.push(word);
+      }
+    } else {
+      const method = METHOD_BY_ID.get(first.method);
+      const storyType = method ? storyTypeForOp(method.op) : null;
+      const tools = mine.filter((it) => it.mode === 'show' || it.mode === 'try');
+      const words = storyType ? METHOD_WORD_STEPS(grade).map((step, k) => cpaWordItem(first, step, storyType, grade, seed0 + k)).filter(Boolean) : [];
+      if (words.length) steps = [tools.find((it) => it.mode === 'show'), tools.find((it) => it.mode === 'try'), ...words].filter(Boolean);
+    }
+    out.push(...numberSteps(steps, idx));
+  }
+  return out;
 };
 
 /**

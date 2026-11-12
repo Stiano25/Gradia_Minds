@@ -22,7 +22,14 @@ import { makeStory } from '../engine/packs/maths/storyMaker.js';
 import { MATHS_STORY_TYPES } from '../engine/packs/maths/storyTypes.js';
 import { WORD_BANK_BY_ID } from '../engine/packs/maths/wordBank.js';
 import { storyDecision, askedReason } from '../engine/packs/maths/decisions.js';
-import { buildEnginePlanPrompt, validateEnginePlan, planPlaceValueItem, placeValueMenu } from '../engine/planner.js';
+import { buildEnginePlanPrompt, planPlaceValueItem, placeValueMenu } from '../engine/planner.js';
+import { validateEnginePlan as validateEnginePlanCpa } from '../engine/planner.js';
+// These tests check the planner's own show + tries. The CPA-Word steps added after them (On my own, word steps)
+// are covered in engine-cpa.test.js, so they are filtered out here.
+const validateEnginePlan = (...args) => {
+  const r = validateEnginePlanCpa(...args);
+  return { ...r, items: r.items.filter((i) => i.mode !== 'alone' && i.tool !== 'word_problem') };
+};
 
 const wellFormed = (d) => {
   assert.ok(d.id && d.prompt && d.rule, `${d.id} has an id, a prompt and a rule`);

@@ -2,21 +2,22 @@ import { useRef, useState } from 'react'
 import { EngineTool } from './EngineTool'
 import { api } from '@/lib/api'
 import type { StepResult } from '../core/types'
+import { MODE_LABELS } from '../core/modes'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 
 type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean }
 
 /**
  * Plays a lesson's engine items in order: for each outcome, watch the worked
- * example (I do), take turns with help (we do), then do the last one alone (you do: no hints
- * until a miss). A lesson item saved with mode "alone" is played alone too. Calls onDone when every step is done.
+ * example (Show me), take turns with help (Let me try), then do the items saved with mode "alone" on their own
+ * (On my own: no hints until a miss). Calls onDone when every step is done.
  */
 export const EngineLessonBlock = ({ plan, onDone, grade, lessonId }: { plan: EngineLessonPlan; onDone?: () => void; grade?: number; lessonId?: string }) => {
   const [steps, setSteps] = useState<Step[]>(() => {
     const out: Step[] = []
     for (const g of groupEngineItems(plan)) {
       if (g.show) out.push({ item: g.show, kind: 'watch' })
-      g.tries.forEach((t, k) => out.push({ item: t, kind: t.mode === 'alone' || (g.tries.length >= 2 && k === g.tries.length - 1) ? 'solo' : 'turn' }))
+      g.tries.forEach((t) => out.push({ item: t, kind: t.mode === 'alone' ? 'solo' : 'turn' }))
     }
     return out
   })
@@ -80,7 +81,7 @@ export const EngineLessonBlock = ({ plan, onDone, grade, lessonId }: { plan: Eng
     <div className="space-y-4" data-engine-step={step.kind}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-800">
-          {step.kind === 'watch' ? 'Watch me' : step.kind === 'solo' ? 'On your own' : 'Your turn'} · {index + 1} of {steps.length}
+          {step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try} · {index + 1} of {steps.length}
         </span>
       </div>
       {step.rescue ? (
