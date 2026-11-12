@@ -48,24 +48,29 @@ const changedOnly = (before, after) => {
   return out;
 };
 
-const describeNext = (states, grade, now) => {
+const describeNext = async (states, grade, now, loadContent = null) => {
   const next = nextActivity(skillMap, states, grade, now);
   if (next.type === 'none') return { ...next, activity: null };
   const step = skillMap.getStep(next.stepId);
   const state = states[next.stepId];
   const seed = seedFor(state, now);
+  let content = null;
+  if (loadContent) {
+    try { content = (await loadContent(step.id)) || null; } catch { content = null; }
+  }
   const title = step.title;
   const lastTwo = (state?.rounds || []).slice(-2);
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
-  if (next.type === 'review') return { ...next, title, activity: buildReviewActivity(step, state, { grade, seed }) };
-  return { ...next, title, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed }) };
+  if (next.type === 'review') return { ...next, title, activity: buildReviewActivity(step, state, { grade, seed, content }) };
+  return { ...next, title, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
-export const createStepPathService = (store) => {
+/** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */
+export const createStepPathService = (store, { loadContent = null } = {}) => {
   const loadStates = (learnerId) => store.load(learnerId);
   const saveStates = (learnerId, changed) => store.save(learnerId, changed);
 
-  const getNext = async (learnerId, grade, now) => describeNext(await loadStates(learnerId), grade, now);
+  const getNext = async (learnerId, grade, now) => describeNext(await loadStates(learnerId), grade, now, loadContent);
 
   const submitRound = async (learnerId, grade, { stepId, correct, hinted }, now) => {
     const step = stepOrThrow(stepId);
@@ -77,7 +82,7 @@ export const createStepPathService = (store) => {
     if (target) after[target.id] = startLearning(after[target.id]);
     await saveStates(learnerId, changedOnly(before, after));
     const state = after[stepId];
-    return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, next: describeNext(after, grade, now) };
+    return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, next: await describeNext(after, grade, now, loadContent) };
   };
 
   const submitReview = async (learnerId, grade, { stepId, correct, hinted }, now) => {
@@ -86,7 +91,7 @@ export const createStepPathService = (store) => {
     if (!before[stepId] || before[stepId].status !== 'finished') throw new StepPathError('NOT_FINISHED', `Step ${stepId} is not finished`);
     const after = { ...before, [stepId]: recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now) };
     await saveStates(learnerId, changedOnly(before, after));
-    return { state: after[stepId], next: describeNext(after, grade, now) };
+    return { state: after[stepId], next: await describeNext(after, grade, now, loadContent) };
   };
 
   const markWhy = async (learnerId, { stepId }) => {
@@ -100,5 +105,7 @@ export const createStepPathService = (store) => {
   return { loadStates, saveStates, getNext, submitRound, submitReview, markWhy };
 };
 
-const real = createStepPathService(supabaseStore);
+const real = createStepPathService(supabaseStore, {
+  loadContent: async (stepId) => (await import('../../admin/services/stepContentService.js')).supabaseStepContentStore.approvedFor(stepId)
+});
 export const { loadStates, saveStates, getNext, submitRound, submitReview, markWhy } = real;

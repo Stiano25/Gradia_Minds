@@ -9,6 +9,7 @@ import {
 } from '../planner.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
+import { fillPlaceholders } from '../content/stepContent.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
 const ITEMS_PER_ACTIVITY = 3;
@@ -97,6 +98,32 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => 
   return out;
 };
 
+/** Spoken lines for a 'show' item, with {a}, {b}, {answer} filled from that item's own numbers. Lines whose numbers are unknown are left out. */
+const narrationFor = (showMe, item) => {
+  const method = getMethod(item.method);
+  const n = item.numbers || {};
+  const values = { a: n.a, b: n.b, answer: method && item.cpa !== 'word' && Number.isFinite(n.a) ? method.answer(n) : undefined };
+  const intro = fillPlaceholders(showMe.intro, values);
+  return { intro: intro ?? '', lines: showMe.lines.map((l) => fillPlaceholders(l, values)).filter((l) => l !== null) };
+};
+
+/**
+ * Adds approved words to items (the numbers stay the engine's own). Word items do not take a setting or names, so the chosen
+ * story is attached as item.storyContext { setting, names, thing, sentence } (sentence keeps {a} and {b}).
+ */
+const attachContent = (items, content) => {
+  if (!content) return items;
+  return items.map((item) => {
+    const out = { ...item };
+    if (item.mode === 'show' && content.showMe) out.narration = narrationFor(content.showMe, item);
+    if (item.cpa === 'word' && content.stories?.length) {
+      const story = pickOne(mulberry32(Number.isInteger(item.seed) ? item.seed : 1), content.stories);
+      out.storyContext = { setting: story.setting, names: [...story.names], thing: story.thing, sentence: story.sentence };
+    }
+    return out;
+  });
+};
+
 const gradeOf = (step, grade) => Number(step.grade) || Number(grade);
 
 /**
@@ -104,20 +131,22 @@ const gradeOf = (step, grade) => Number(step.grade) || Number(grade);
  * showMe: one 'show' item then 2 'try' items at the current stage. Otherwise 3 items: 'try' at the first stage, 'alone' after it.
  * Number rules use the step's own grade (a method may not exist for an older child's grade).
  */
-export const buildActivity = (step, state, { grade, showMe = false, seed = 1 } = {}) => {
+export const buildActivity = (step, state, { grade, showMe = false, seed = 1, content = null } = {}) => {
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
   const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
-  const items = buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes);
+  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content);
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
-  if (needsWhy(step, state)) activity.why = step.why;
+  if (needsWhy(step, state)) {
+    activity.why = content?.why ? { ...step.why, childPrompt: content.why.childPrompt, explanation: content.why.explanation } : step.why;
+  }
   return activity;
 };
 
 /** A review: 3 'alone' items at the step's last stage. */
-export const buildReviewActivity = (step, state, { grade, seed = 1 } = {}) => {
+export const buildReviewActivity = (step, state, { grade, seed = 1, content = null } = {}) => {
   const stageIndex = step.stages.length - 1;
   const stage = step.stages[stageIndex];
-  const items = buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone'));
+  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content);
   return { stepId: step.id, stageIndex, stage, showMe: false, review: true, items };
 };

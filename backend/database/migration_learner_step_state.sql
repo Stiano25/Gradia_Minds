@@ -1,6 +1,6 @@
 -- Per-child progress on skill-map steps (engine/rules/path.js state, stored as JSON).
 CREATE TABLE IF NOT EXISTS learner_step_state (
-  learner_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  learner_id UUID NOT NULL,
   step_id TEXT NOT NULL,
   state JSONB NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
