@@ -2,6 +2,8 @@ import { Subject } from '../../models/Subject.js';
 import { Strand } from '../../models/Strand.js';
 import { SubStrand } from '../../models/SubStrand.js';
 import { Lesson } from '../../models/Lesson.js';
+import { SkillMastery } from '../../models/SkillAttempt.js';
+import { adaptEnginePlan } from '../../engine/adapt.js';
 import { findSimilarLessonsWithAI } from '../../admin/services/aiService.js';
 import { User } from '../../models/User.js';
 import { getDbClient } from '../../config/supabase.js';
@@ -310,10 +312,21 @@ export const getLearnerLesson = async (req, res) => {
       }
     }
 
+    let adaptedEngine = lesson.quiz?.engine || null;
+    if (adaptedEngine?.pools && userId) {
+      try {
+        const masteryRows = await SkillMastery.findByUser(userId);
+        adaptedEngine = adaptEnginePlan(adaptedEngine, masteryRows, { gradeNumber: Number(lesson.grade) });
+      } catch (err) {
+        console.warn('Engine adapt skipped:', err?.message || err);
+        adaptedEngine = lesson.quiz?.engine || null;
+      }
+    }
+
     res.json({
       ...lesson,
       quiz: sanitizeQuizForLearner(lesson.quiz),
-      engine: lesson.quiz?.engine || null,
+      engine: adaptedEngine,
       progress: progress?.progress ?? 0,
       isCompleted: lessonIsDone(progress),
       isUnlocked,

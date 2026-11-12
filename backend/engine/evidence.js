@@ -26,7 +26,16 @@ export const buildEngineEvidence = ({ lesson, body }) => {
   }
   if (b.ms != null && !Number.isFinite(Number(b.ms))) return fail(400, 'ms must be a number or null');
 
-  const item = items.find((it) => it?.id === b.itemId);
+  let item = items.find((it) => it?.id === b.itemId);
+  if (!item) {
+    // Adapted lessons send practice-pool ids: eng-<o>-pool-<k> maps to pools[o-1].sets[k-1].
+    const m = /^eng-(\d+)-pool-(\d+)$/.exec(b.itemId);
+    const pools = lesson?.quiz?.engine?.pools || lesson?.engine?.pools;
+    const pool = m && pools && typeof pools === 'object' ? pools[String(Number(m[1]) - 1)] : null;
+    if (pool && Array.isArray(pool.sets) && pool.sets[Number(m[2]) - 1]) {
+      item = { id: b.itemId, outcome: pool.outcome, method: pool.method, mode: 'try' };
+    }
+  }
   if (!item) return fail(404, 'Engine item not found');
   if (item.mode === 'show') return fail(400, 'Watch-me items are not recorded');
   const outcomeText = typeof item.outcome === 'string' ? item.outcome.trim() : '';

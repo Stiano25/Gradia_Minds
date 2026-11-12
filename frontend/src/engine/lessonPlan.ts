@@ -31,6 +31,10 @@ export type EngineLessonPlan = {
   items: EngineLessonItem[]
   notEngine: { outcomeIndex: number; outcome: string }[]
   plannedAt?: string
+  /** Per outcome (key = outcomeIndex): an easier worked example and turn, used when the child is stuck. */
+  rescue?: Record<string, { show?: EngineLessonItem; try?: EngineLessonItem }>
+  /** Per outcome: how the plan was adapted to this child. */
+  adapt?: Record<string, 'support' | 'core' | 'stretch'>
 }
 
 /** Items grouped per outcome: the worked example first, then the child's turns. */
