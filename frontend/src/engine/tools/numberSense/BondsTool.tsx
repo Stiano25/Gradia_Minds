@@ -42,7 +42,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
   const cells = whole <= 5 ? 5 : whole <= 10 ? 10 : 20
   const rows = cells / 5
   const gap = cells > 10 ? 4 : 0
-  const h = Math.max(58, Y0 + rows * CELL + gap + 10)
+  const h = Math.max(66, Y0 + rows * CELL + gap + 10)
   const cellXY = (i: number) => {
     const r = Math.floor(i / 5)
     return { x: X0 + (i % 5) * CELL, y: Y0 + r * CELL + (r >= 2 ? gap : 0) }
@@ -58,7 +58,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
     <div className="space-y-3">
       <ToolTitle title={eq} say={run.S.sayNow} />
       {words && <p className="font-brand-body text-lg font-bold capitalize text-brand-purple">{words}.</p>}
-      <Stage w={120} h={h} label={`${A} and ${hideB ? 'some more' : B} in a frame, and a bond diagram`}>
+      <Stage w={134} h={h} label={`${A} and ${hideB ? 'some more' : B} in a frame, and a bond diagram`}>
         {Array.from({ length: cells }, (_, i) => {
           const { x, y } = cellXY(i)
           const inA = i < A
@@ -72,19 +72,19 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
             </g>
           )
         })}
-        <line x1={100} y1={20} x2={89} y2={37} stroke={INK} strokeWidth={0.8} />
-        <line x1={100} y1={20} x2={111} y2={37} stroke={INK} strokeWidth={0.8} />
+        <line x1={100} y1={19} x2={92} y2={37} stroke={INK} strokeWidth={0.8} />
+        <line x1={108} y1={19} x2={116} y2={37} stroke={INK} strokeWidth={0.8} />
         {[
-          { x: 100, y: 14, text: hideWhole ? '?' : String(whole), fill: '#fff', stroke: PURPLE, label: 'whole' },
-          { x: 88, y: 44, text: String(A), fill: '#EEE9F8', stroke: PURPLE, label: 'part' },
-          { x: 112, y: 44, text: hideB ? '?' : String(B), fill: '#FFF3D6', stroke: SUN, label: 'part' },
+          { x: 104, y: 13, text: hideWhole ? '?' : String(whole), fill: '#fff', stroke: PURPLE, label: 'whole', side: true },
+          { x: 90, y: 45, text: String(A), fill: '#EEE9F8', stroke: PURPLE, label: 'part', side: false },
+          { x: 118, y: 45, text: hideB ? '?' : String(B), fill: '#FFF3D6', stroke: SUN, label: 'part', side: false },
         ].map((c, i) => (
           <g key={i}>
             <circle cx={c.x} cy={c.y} r={8} fill={c.fill} stroke={c.stroke} strokeWidth={1.2} />
             <text x={c.x} y={c.y + 2.6} textAnchor="middle" fontSize={8} fontWeight={700} fill={INK} className="font-brand">
               {c.text}
             </text>
-            <text x={c.x} y={c.y + 13} textAnchor="middle" fontSize={4} fill={INK} className="font-brand-body">
+            <text x={c.side ? c.x + 11 : c.x} y={c.side ? c.y + 1.5 : c.y + 14} textAnchor={c.side ? 'start' : 'middle'} fontSize={4.4} fill={INK} className="font-brand-body">
               {c.label}
             </text>
           </g>

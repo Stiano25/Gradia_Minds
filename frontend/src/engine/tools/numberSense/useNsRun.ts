@@ -190,13 +190,18 @@ export const useNsRun = ({
       },
     }))
 
+  // the item a run was started for: when the item changes, nothing from the old run shows (caption, question card)
+  const startedFor = useRef(itemKey)
+
   const startShow = () => {
+    startedFor.current = itemKey
     reset()
     S.setModeNow('show')
     walk.start(showList())
   }
 
   const startChild = (as: 'try' | 'alone') => {
+    startedFor.current = itemKey
     reset()
     S.setModeNow(as)
     begin(0, as)
@@ -230,7 +235,10 @@ export const useNsRun = ({
   /** Can a tap do something right now? (a tap step is open and the child is acting) */
   const tapping = isChildTurn(mode) && tapOpen
 
-  return { S, mode, idx, done, hist, labels, showTarget, cur, tapping, startShow, startChild, onTap, refFor, reset }
+  const stale = startedFor.current !== itemKey || mode === 'idle'
+  const shown = stale ? { ...S, sayNow: { text: '' }, decision: { ...S.decision, active: null } } : S
+
+  return { S: shown, mode, idx, done, hist, labels, showTarget, cur, tapping, startShow, startChild, onTap, refFor, reset }
 }
 
 export type NsRun = ReturnType<typeof useNsRun>

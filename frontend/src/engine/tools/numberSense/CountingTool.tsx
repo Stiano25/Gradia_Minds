@@ -24,9 +24,11 @@ export const CountingTool = ({ task = 'count_line', n, grade = 1, seed = 1, tool
   const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'concrete', toolLevel: level, methodId: `counting_${scene.task}`, modes, autoStart, onEvent })
   const target = nextTarget(run)
   const said = run.hist.length
+  // Show me names the next thing before it lights, so the title counts it as soon as the caption says its number
+  const now = run.mode === 'show' && run.showTarget && !run.hist.includes(run.showTarget) ? said + 1 : said
   const counted = said >= scene.n
   const { w, h, size } = scene
-  const title = said === 0 ? 'Count them' : `${said} · ${numberToWords(said)}`
+  const title = now === 0 ? 'Count them' : `${now} · ${numberToWords(now)}`
 
   return (
     <div className="space-y-3">
