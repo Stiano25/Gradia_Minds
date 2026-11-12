@@ -65,6 +65,23 @@ export const StatCard = ({
   </Panel>
 )
 
+/* ---------- Quiet stat row: small figures on the page background ---------- */
+export const StatRow = ({
+  items,
+}: {
+  items: { label: string; value: string | number; note?: string }[]
+}) => (
+  <dl className="flex flex-wrap gap-x-8 gap-y-4">
+    {items.map((k) => (
+      <div key={k.label}>
+        <dt className="text-[13px] text-adm-muted">{k.label}</dt>
+        <dd className="tnum mt-1 font-display text-[20px] font-semibold leading-tight">{k.value}</dd>
+        {k.note && <dd className="text-[12px] text-adm-muted">{k.note}</dd>}
+      </div>
+    ))}
+  </dl>
+)
+
 /* ---------- Status pill ---------- */
 const tones = {
   neutral: 'bg-brand-purple-10 text-brand-purple',
@@ -222,7 +239,7 @@ export const TextArea = (p: TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <textarea {...p} className={`${controlCls} h-auto min-h-24 py-2.5 ${p.className ?? ''}`} />
 )
 
-/* ---------- Toolbar (search + filters + count) ---------- */
+/* ---------- Toolbar (search + filters + count): plain row on the page, above the table card ---------- */
 export const Toolbar = ({
   search,
   onSearch,
@@ -236,7 +253,7 @@ export const Toolbar = ({
   filters?: ReactNode
   count?: string
 }) => (
-  <div className="flex flex-col gap-3 border-b border-[#F0EEF5] p-4 sm:flex-row sm:items-center">
+  <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center">
     <div className="relative sm:w-72">
       <MagnifyingGlass
         size={18}
@@ -249,10 +266,10 @@ export const Toolbar = ({
         onChange={(e) => onSearch(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className={`${controlCls} pl-10`}
+        className={`${controlCls} !bg-white pl-10`}
       />
     </div>
-    {filters && <div className="flex flex-wrap items-center gap-2">{filters}</div>}
+    {filters && <div className="flex flex-wrap items-center gap-3 [&_button]:!bg-white">{filters}</div>}
     {count && <p className="tnum text-[13px] text-adm-muted sm:ml-auto">{count}</p>}
   </div>
 )

@@ -72,22 +72,18 @@ const SidebarBrand = ({ compact }: { compact?: boolean }) => (
   </Link>
 )
 
-/** Replaces the old footer: one calm status card at the bottom of the sidebar. */
-const SidebarCard = () => (
-  <div className="m-3.5 rounded-2xl bg-tint-sun p-4">
-    <img src="/illustrations/fluent/sun.png" alt="" className="h-12 w-12 object-contain" />
-    <p className="mt-2 font-display text-[15px] font-semibold">All systems normal</p>
-    <p className="mt-0.5 text-[12px] leading-snug text-deep-sun">
-      Lessons and quizzes are being served to learners.
-    </p>
-    <Link
-      to="/admin/analytics"
-      className="press mt-3 inline-flex h-8 items-center rounded-[10px] bg-brand-ink px-3 text-[13px] font-medium text-white"
-    >
-      See analytics
-    </Link>
-  </div>
-)
+/** Quiet one-line status at the bottom of the sidebar. */
+const SidebarCard = ({ compact }: { compact?: boolean }) =>
+  compact ? (
+    <div className="flex justify-center pb-5" title="All systems normal">
+      <span role="img" aria-label="All systems normal" className="h-2 w-2 rounded-full bg-brand-mint" />
+    </div>
+  ) : (
+    <div className="flex items-center gap-2 px-6 pb-5 text-[13px] text-adm-muted">
+      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-brand-mint" />
+      All systems normal
+    </div>
+  )
 
 const ProfileMenu = () => {
   const { user, logout } = useAuthStore()
@@ -190,6 +186,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[76px] flex-col bg-white shadow-[1px_0_0_#ECEAF2] lg:flex xl:hidden print:hidden">
         <SidebarBrand compact />
         <SidebarNav compact />
+        <SidebarCard compact />
       </aside>
 
       {/* Drawer: below 1024 */}

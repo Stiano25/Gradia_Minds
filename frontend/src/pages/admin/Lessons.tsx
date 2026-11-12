@@ -249,7 +249,7 @@ export const AdminLessons = () => {
         <div className="min-w-0 max-w-[46ch]">
           <p className="flex items-center gap-2 font-medium">
             <span className="truncate">{l.title}</span>
-            {l.isAIGenerated && <StatusPill tone="info">AI</StatusPill>}
+            {l.isAIGenerated && <StatusPill tone="muted">AI</StatusPill>}
           </p>
           {l.description && <p className="truncate text-[13px] text-adm-muted">{l.description}</p>}
           {(l.status === 'pending' || l.status === 'draft') &&
@@ -285,7 +285,7 @@ export const AdminLessons = () => {
               Review
             </Button>
             {canApprove(l) && (
-              <Button size="sm" icon={Check} onClick={() => handleApprove(l)}>
+              <Button size="sm" variant="secondary" icon={Check} onClick={() => handleApprove(l)}>
                 Approve
               </Button>
             )}
@@ -294,7 +294,7 @@ export const AdminLessons = () => {
     },
   ]
 
-  const selectCls = 'w-full'
+  const selectCls = 'w-full !bg-white'
   const subjectOptions = [...filteredSubjects].sort((a, b) => a.name.localeCompare(b.name))
 
   return (
@@ -309,8 +309,8 @@ export const AdminLessons = () => {
         }
       />
 
-      <Panel className="mb-6">
-        <div className="grid gap-4 sm:grid-cols-3">
+      <div className="mb-3">
+        <div className="grid gap-3 sm:grid-cols-3">
           <Field label="Grade">
             <SelectInput
               className={selectCls}
@@ -369,11 +369,11 @@ export const AdminLessons = () => {
           </Field>
         </div>
         {selectedSubject && subjectStrands.length === 0 && (
-          <p className="mt-4 text-[13px] text-adm-muted">
+          <p className="mt-3 text-[13px] text-adm-muted">
             Strands appear after you attach a curriculum PDF to the subject and read it on the Subjects page.
           </p>
         )}
-      </Panel>
+      </div>
 
       {!selectedStrand ? (
         <Panel padded={false}>
@@ -384,8 +384,9 @@ export const AdminLessons = () => {
           />
         </Panel>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-5">
-          <Panel className="lg:col-span-2" padded={false}>
+        <Panel padded={false} className="overflow-hidden">
+        <div className="grid items-start lg:grid-cols-5">
+          <div className="border-b border-adm-line lg:col-span-2 lg:border-b-0 lg:border-r">
             <div className="border-b border-adm-line px-5 py-4">
               <SectionTitle>Units</SectionTitle>
               <p className="-mt-3 text-[13px] text-adm-muted">In curriculum order</p>
@@ -421,9 +422,9 @@ export const AdminLessons = () => {
                 })}
               </ul>
             )}
-          </Panel>
+          </div>
 
-          <Panel className="lg:col-span-3" padded={false}>
+          <div className="lg:col-span-3">
             {!selectedSubStrand ? (
               <EmptyState icon={Books} title="Select a unit" body="Its lessons will appear here." />
             ) : (
@@ -470,8 +471,9 @@ export const AdminLessons = () => {
                 />
               </>
             )}
-          </Panel>
+          </div>
         </div>
+        </Panel>
       )}
 
       <ConfirmDialog

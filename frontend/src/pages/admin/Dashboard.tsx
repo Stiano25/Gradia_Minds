@@ -5,7 +5,7 @@ import { ChartLineUp } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { Lesson, Subject } from '@/types'
-import { LinkButton, Notice, PageHeader, Panel, Skel, StatusPill } from '@/components/admin/ui'
+import { LinkButton, Notice, PageHeader, Panel, Skel, StatRow, StatusPill } from '@/components/admin/ui'
 import { gradeLabel, subjectTheme } from '@/config/subjectTheme'
 
 type AnalyticsPayload = {
@@ -184,7 +184,7 @@ export const AdminDashboard = () => {
       </section>
 
       {/* 2. Key numbers: a quiet row */}
-      <section aria-label="Key numbers" className="mt-10 border-t border-adm-line pt-6">
+      <section aria-label="Key numbers" className="mt-8">
         {loading || !data ? (
           <div className="flex flex-wrap gap-8">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -192,8 +192,8 @@ export const AdminDashboard = () => {
             ))}
           </div>
         ) : (
-          <dl className="flex flex-wrap gap-x-8 gap-y-4">
-            {[
+          <StatRow
+            items={[
               { label: 'Learners', value: data.users.learners, note: `${data.users.total} users in total` },
               { label: 'Approved lessons', value: data.lessons.approved, note: `of ${data.lessons.total} lessons` },
               {
@@ -201,14 +201,8 @@ export const AdminDashboard = () => {
                 value: `${approvalRate}%`,
                 note: `${data.quizzes.total} quizzes, ${data.notes.total} notes`,
               },
-            ].map((k) => (
-              <div key={k.label}>
-                <dt className="text-[13px] text-adm-muted">{k.label}</dt>
-                <dd className="tnum mt-1 font-display text-[20px] font-semibold leading-tight">{k.value}</dd>
-                <dd className="text-[12px] text-adm-muted">{k.note}</dd>
-              </div>
-            ))}
-          </dl>
+            ]}
+          />
         )}
       </section>
 
@@ -224,8 +218,8 @@ export const AdminDashboard = () => {
               className="-mx-1 flex gap-1 overflow-x-auto border-b border-adm-line px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {[
-                { id: 'all', label: 'All grades', count: rows.length },
-                ...grades.map(([g, v]) => ({ id: g, label: gradeLabel(g), count: v.subjects.length })),
+                { id: 'all', label: 'All grades' },
+                ...grades.map(([g]) => ({ id: g, label: gradeLabel(g) })),
               ].map((t) => {
                 const active = gradeFilter === t.id
                 return (
@@ -241,7 +235,7 @@ export const AdminDashboard = () => {
                         : 'border-transparent text-adm-muted hover:text-brand-ink'
                     }`}
                   >
-                    {t.label} <span className={`tnum ml-1 text-[13px] ${active ? '' : 'text-adm-muted'}`}>{t.count}</span>
+                    {t.label}
                   </button>
                 )
               })}
