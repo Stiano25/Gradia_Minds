@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { GraduationCap, Sparkles, Lightbulb, Star, Trophy, Heart, Rocket } from 'lucide-react'
+import { GraduationCap, Lightbulb, Star, Trophy, Heart, Rocket } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 // Squiggly Divider Component
@@ -81,7 +81,7 @@ export const Landing = () => {
                 whileHover={{ scale: 1.05 }}
                 className="inline-flex items-center gap-2 rounded-3xl border border-indigo-200/50 bg-indigo-50/30 px-3 py-1.5 text-[11px] font-medium text-text-secondary"
               >
-                <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+                <GraduationCap className="w-3.5 h-3.5 text-indigo-500" />
                 Built for Kenyan classrooms and busy parents
               </motion.span>
 

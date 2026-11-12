@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
+import { CheckCircle, UsersThree, Warning } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
 import type { Lesson, Subject } from '@/types'
-import { LinkButton, Notice, Panel, Skel, StatTile, StatusPill } from '@/components/admin/ui'
+import { LinkButton, Notice, RollingNumber, Skel, StatTile, StatusPill, motionTokens } from '@/components/admin/ui'
 import { gradeLabel, subjectTheme } from '@/config/subjectTheme'
 
 type AnalyticsPayload = {
@@ -33,10 +34,27 @@ const gradeCompare = (a: string, b: string) =>
 
 const shortGrade = (g: string) => (g === 'K' ? 'K' : `G${g}`)
 
+/** Coverage scale by approved-lesson count. Darkest band takes white text (5.9:1); the others take ink. */
 const bandClass = (n: number) =>
-  n >= 6 ? 'bg-brand-purple-40' : n >= 3 ? 'bg-brand-purple-20' : 'bg-brand-purple-10'
+  n >= 7
+    ? 'bg-[#6E55B0] font-medium text-white'
+    : n >= 5
+      ? 'bg-brand-purple-60 text-brand-ink'
+      : n >= 3
+        ? 'bg-brand-purple-40 text-brand-ink'
+        : 'bg-brand-purple-20 text-brand-ink'
 
-const glide = { duration: 0.2, ease: 'easeOut' } as const
+const MotionLink = motion.create(Link)
+
+/** Sections arrive once per session, 40ms apart (rise 8px, spring settle). */
+const SEEN_KEY = 'adm-overview-seen'
+const wasSeen = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 export const AdminDashboard = () => {
   const [data, setData] = useState<AnalyticsPayload | null>(null)
@@ -48,6 +66,32 @@ export const AdminDashboard = () => {
   const [sort, setSort] = useState<Sort>('grade')
   const [gradeFilter, setGradeFilter] = useState<string>('all')
   const reduce = useReducedMotion()
+  const [arrive] = useState(() => !wasSeen() && !reduce)
+  /** Progress bars fill from 0 on first view only. Turned off shortly after the data has rendered once. */
+  const [fillIn, setFillIn] = useState(arrive)
+  const [hoverRow, setHoverRow] = useState<string | null>(null)
+  const glide = reduce ? { duration: 0 } : motionTokens.spring
+  const section = (i: number) =>
+    arrive
+      ? {
+          initial: { opacity: 0, y: 8 },
+          animate: { opacity: 1, y: 0 },
+          transition: { ...motionTokens.spring, delay: i * 0.04 },
+        }
+      : {}
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SEEN_KEY, '1')
+    } catch {
+      /* ignore */
+    }
+  }, [])
+  useEffect(() => {
+    if (loading) return
+    const t = window.setTimeout(() => setFillIn(false), 1500)
+    return () => window.clearTimeout(t)
+  }, [loading])
 
   useEffect(() => {
     let alive = true
@@ -133,89 +177,94 @@ export const AdminDashboard = () => {
   )
 
   return (
-    <div className="adm-rise">
+    <div>
       {error && !data && (
         <div className="mb-10">
           <Notice tone="danger">{error}</Notice>
         </div>
       )}
 
-      {/* 1. Hero: what needs the admin today (the only raised card) */}
-      <section aria-label="Needs you today">
+      {/* 1. Hero: the brand moment. Purple when something needs review, calm mint when nothing does. */}
+      <motion.section aria-label="Needs you today" {...section(0)}>
         {loading || !data ? (
-          <Skel className="h-[148px] rounded-[18px]" />
+          <Skel className="h-[148px] rounded-[22px]" />
+        ) : pending > 0 ? (
+          <div
+            className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 text-white shadow-[0_18px_36px_-18px_rgba(62,42,128,.75),inset_0_1px_0_rgba(255,255,255,.2)] sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            style={{ background: 'linear-gradient(135deg, #5B3FA8 0%, #3E2A80 100%)' }}
+          >
+            <span aria-hidden className="adm-orb-a pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/10" />
+            <span aria-hidden className="adm-orb-b pointer-events-none absolute -bottom-32 right-52 h-64 w-64 rounded-full bg-brand-sun/20" />
+            <div className="relative min-w-0">
+              <p className="flex items-center gap-2 text-[13px] text-white/80">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-brand-sun" />
+                Needs you today
+              </p>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <RollingNumber value={pending} className="tnum font-display text-[56px] font-bold leading-none text-white" />
+                <span className="text-[16px]">{pending === 1 ? 'lesson' : 'lessons'} waiting for review</span>
+              </div>
+              <p className="mt-2 text-[14px] text-white/80">
+                Approve before learners see them. {data.lessons.aiGenerated} made by AI.
+              </p>
+            </div>
+            <LinkButton to="/admin/review" variant="sun" className="relative self-start !h-12 !px-6 !text-[15px] sm:self-center">
+              Start reviewing
+            </LinkButton>
+          </div>
         ) : (
-          <Panel className="relative flex flex-col gap-6 overflow-hidden sm:flex-row sm:items-center sm:justify-between">
-            {pending > 0 && <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-brand-sun" />}
-            {pending > 0 ? (
-              <>
-                <div className="min-w-0">
-                  <p className="flex items-center gap-2 text-[13px] text-adm-muted">
-                    <span aria-hidden className="h-2 w-2 rounded-full bg-brand-sun" />
-                    Needs you today
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="tnum font-display text-[48px] font-bold leading-none">{pending}</span>
-                    <span className="text-[16px]">
-                      {pending === 1 ? 'lesson' : 'lessons'} waiting for review
-                    </span>
-                  </div>
-                  <p className="mt-2 text-[14px] text-adm-muted">
-                    Approve before learners see them. {data.lessons.aiGenerated} made by AI.
-                  </p>
-                </div>
-                <LinkButton to="/admin/lessons" variant="primary" className="self-start sm:self-center">
-                  Start reviewing
-                </LinkButton>
-              </>
-            ) : (
-              <>
-                <div className="flex min-w-0 items-center gap-4">
-                  <img src="/illustrations/fluent/party-popper.png" alt="" className="h-12 w-12 shrink-0 object-contain" />
-                  <div>
-                    <p className="text-[13px] text-adm-muted">Needs you today</p>
-                    <p className="mt-1 text-[20px] font-semibold">Nothing waiting for review</p>
-                    <p className="mt-1 text-[14px] text-adm-muted">New lessons appear here when they are ready.</p>
-                  </div>
-                </div>
-                <LinkButton to="/admin/lessons" variant="secondary" className="self-start sm:self-center">
-                  View lessons
-                </LinkButton>
-              </>
-            )}
-          </Panel>
+          <div
+            className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 shadow-adm-card sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            style={{ background: 'linear-gradient(135deg, #DDF3F0 0%, #ECF9F6 100%)' }}
+          >
+            <span aria-hidden className="adm-orb-a pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/60" />
+            <div className="relative flex min-w-0 items-center gap-4">
+              <img src="/illustrations/fluent/party-popper.png" alt="" className="h-12 w-12 shrink-0 object-contain" />
+              <div>
+                <p className="text-[13px] text-brand-ink/70">Needs you today</p>
+                <p className="mt-1 text-[20px] font-semibold text-brand-ink">Nothing waiting for review</p>
+                <p className="mt-1 text-[14px] text-brand-ink/70">New lessons appear here when they are ready.</p>
+              </div>
+            </div>
+            <LinkButton to="/admin/lessons" variant="secondary" className="relative self-start sm:self-center">
+              View lessons
+            </LinkButton>
+          </div>
         )}
-      </section>
+      </motion.section>
 
-      {/* 2. Key numbers: three linked tiles */}
-      <section aria-label="Key numbers" className="mt-6">
+      {/* 2. Key numbers: three linked tiles, each with its own tint */}
+      <motion.section aria-label="Key numbers" className="mt-6" {...section(1)}>
         {loading || !data ? (
           <div className="grid gap-3 sm:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
-              <Skel key={i} className="h-[104px] rounded-[14px]" />
+              <Skel key={i} className="h-[124px] rounded-[16px]" />
             ))}
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-3">
-            <StatTile to="/admin/users" label="Learners" value={data.users.learners} />
+            <StatTile to="/admin/users" label="Learners" value={data.users.learners} icon={UsersThree} tone="sky" />
             <StatTile
               to="/admin/lessons"
               label="Approved lessons"
               value={data.lessons.approved}
               note={`of ${data.lessons.total} lessons`}
+              icon={CheckCircle}
+              tone="mint"
             />
             <StatTile
               to="/admin/subjects"
               label="Subjects with no approved lessons"
               value={noLessonSubjects}
-              warn={noLessonSubjects > 0}
+              icon={Warning}
+              tone={noLessonSubjects > 0 ? 'sun' : 'neutral'}
             />
           </div>
         )}
-      </section>
+      </motion.section>
 
       {/* 3. Grades as tabs: filter the subjects list */}
-      <section aria-label="Grades" className="mt-10">
+      <motion.section aria-label="Grades" className="mt-10" {...section(2)}>
         {loading ? (
           <Skel className="h-9 w-full max-w-md" />
         ) : (
@@ -247,7 +296,7 @@ export const AdminDashboard = () => {
                       <motion.span
                         layoutId="adm-grade-underline"
                         aria-hidden
-                        transition={reduce ? { duration: 0 } : glide}
+                        transition={glide}
                         className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-purple"
                       />
                     )}
@@ -257,16 +306,17 @@ export const AdminDashboard = () => {
             </div>
           )
         )}
-      </section>
+      </motion.section>
 
       {/* 4. Subjects list and coverage grid */}
       <div className="mt-10 grid gap-10 xl:grid-cols-3">
-        <section aria-label="Subjects" className="xl:col-span-2">
+        <motion.section aria-label="Subjects" className="xl:col-span-2" {...section(3)}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-[18px] font-semibold">
-              Subjects <span className="font-lexend text-[13px] font-normal text-adm-muted">{visibleRows.length}</span>
+              Subjects{' '}
+              <RollingNumber value={visibleRows.length} className="font-lexend text-[13px] font-normal text-adm-muted" />
             </h2>
-            <div role="group" aria-label="Sort subjects" className="flex gap-1 rounded-xl bg-white p-1 text-[12px]">
+            <div role="group" aria-label="Sort subjects" className="flex gap-1 rounded-xl bg-white p-1 text-[12px] shadow-adm-card">
               {sorts.map((s) => (
                 <button
                   key={s.id}
@@ -300,7 +350,7 @@ export const AdminDashboard = () => {
               </LinkButton>
             </div>
           ) : (
-            <ul className="mt-3">
+            <ul className="-mx-3 mt-3" onPointerLeave={() => setHoverRow(null)} onBlur={() => setHoverRow(null)}>
               {visibleRows.slice(0, 8).map((r) => {
                 const total = r.approved + r.pending
                 const pct = total ? Math.round((r.approved / total) * 100) : 0
@@ -309,11 +359,21 @@ export const AdminDashboard = () => {
                     key={r.subject.id}
                     layout={reduce ? false : 'position'}
                     transition={glide}
-                    className="border-t border-adm-line"
+                    className="relative"
+                    onPointerEnter={(e) => e.pointerType === 'mouse' && setHoverRow(r.subject.id)}
                   >
+                    {hoverRow === r.subject.id && (
+                      <motion.span
+                        layoutId="adm-row-highlight"
+                        aria-hidden
+                        transition={glide}
+                        className="absolute inset-x-0 inset-y-0.5 rounded-[14px] bg-white shadow-adm-card"
+                      />
+                    )}
                     <Link
                       to="/admin/subjects"
-                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 hover:bg-white/60 sm:grid-cols-[minmax(0,1fr)_150px_104px] sm:gap-4"
+                      onFocus={() => setHoverRow(r.subject.id)}
+                      className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-3 sm:grid-cols-[minmax(0,1fr)_150px_104px] sm:gap-4"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <span
@@ -332,13 +392,16 @@ export const AdminDashboard = () => {
                         {total > 0 && (
                           <>
                             <span
-                              className="h-1.5 flex-1 rounded-full bg-adm-line"
+                              className="h-1.5 flex-1 overflow-hidden rounded-full bg-adm-line"
                               role="img"
                               aria-label={`${r.approved} of ${total} lessons approved`}
                             >
-                              <span
-                                className="block h-1.5 rounded-full"
-                                style={{ width: `${pct}%`, background: r.theme.solid }}
+                              <motion.span
+                                className="block h-1.5 w-full rounded-full"
+                                style={{ background: r.theme.solid, originX: 0 }}
+                                initial={fillIn ? { scaleX: 0 } : false}
+                                animate={{ scaleX: pct / 100 }}
+                                transition={reduce ? { duration: 0 } : { duration: 0.6, ease: motionTokens.ease.enter, delay: 0.15 }}
                               />
                             </span>
                             <span aria-hidden className="tnum w-9 text-right text-[12px] text-adm-muted">
@@ -361,7 +424,7 @@ export const AdminDashboard = () => {
                 )
               })}
               {visibleRows.length > 8 && (
-                <li className="border-t border-adm-line py-3 text-[13px]">
+                <li className="px-3 py-3 text-[13px]">
                   <Link to="/admin/subjects" className="font-medium text-brand-purple">
                     View all {visibleRows.length} subjects
                   </Link>
@@ -369,9 +432,9 @@ export const AdminDashboard = () => {
               )}
             </ul>
           )}
-        </section>
+        </motion.section>
 
-        <section aria-label="Coverage" className="min-w-0">
+        <motion.section aria-label="Coverage" className="min-w-0" {...section(4)}>
           <h2 className="font-display text-[18px] font-semibold">Coverage</h2>
           <p className="mt-0.5 text-[13px] text-adm-muted">Where lessons are missing</p>
           {loading ? (
@@ -379,7 +442,7 @@ export const AdminDashboard = () => {
           ) : coverage.names.length === 0 ? (
             <p className="py-6 text-[13px] text-adm-muted">Subjects and their lessons will show up here.</p>
           ) : (
-            <div className="mt-3 rounded-[14px] border border-[#ECEAF2] bg-white p-4">
+            <div className="mt-3 rounded-[18px] bg-white p-4 shadow-adm-card">
               <div className="overflow-x-auto">
                 <div
                   role="table"
@@ -424,17 +487,22 @@ export const AdminDashboard = () => {
                           )
                         }
                         return (
-                          <Link
+                          <MotionLink
                             key={g}
                             role="cell"
                             to="/admin/lessons"
                             aria-label={`${name}, ${gradeLabel(g)}: ${n} approved ${n === 1 ? 'lesson' : 'lessons'}`}
-                            className={`tnum grid h-8 place-items-center rounded-lg text-[13px] transition-[scale] duration-150 ease-out hover:ring-2 hover:ring-brand-purple/30 active:scale-95 ${
-                              n === 0 ? 'bg-brand-sun-10 font-medium text-deep-sun' : `${bandClass(n)} text-brand-ink`
+                            whileHover={reduce ? undefined : { y: -2, scale: 1.08 }}
+                            whileTap={reduce ? undefined : { scale: 0.95 }}
+                            transition={motionTokens.spring}
+                            className={`tnum adm-lift grid h-8 place-items-center rounded-lg text-[13px] hover:z-10 ${
+                              n === 0
+                                ? 'border border-dashed border-brand-sun bg-tint-sun font-medium text-deep-sun'
+                                : bandClass(n)
                             }`}
                           >
                             {n}
-                          </Link>
+                          </MotionLink>
                         )
                       })}
                     </div>
@@ -443,18 +511,19 @@ export const AdminDashboard = () => {
               </div>
               <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-adm-muted">
                 <span aria-hidden className="flex gap-0.5">
-                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-10" />
                   <span className="h-3 w-3 rounded-[4px] bg-brand-purple-20" />
                   <span className="h-3 w-3 rounded-[4px] bg-brand-purple-40" />
+                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-60" />
+                  <span className="h-3 w-3 rounded-[4px] bg-[#6E55B0]" />
                 </span>
-                Approved lessons
+                More approved lessons
                 <span aria-hidden>·</span>
-                <span aria-hidden className="h-3 w-3 rounded-[4px] bg-brand-sun-10 ring-1 ring-brand-sun/40" />
-                gap
+                <span aria-hidden className="h-3 w-3 rounded-[4px] border border-dashed border-brand-sun bg-tint-sun" />
+                0 = gap to fill
               </p>
             </div>
           )}
-        </section>
+        </motion.section>
       </div>
     </div>
   )

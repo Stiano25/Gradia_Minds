@@ -6,6 +6,7 @@ import {
   UsersThree,
   ChartLineUp,
   ClipboardText,
+  Checks,
   type Icon,
 } from '@phosphor-icons/react'
 
@@ -45,6 +46,12 @@ export const adminNavGroups: AdminNavGroup[] = [
         path: '/admin/subjects',
         icon: GraduationCap,
         description: 'Add subjects and read in curriculum PDFs',
+      },
+      {
+        label: 'Review',
+        path: '/admin/review',
+        icon: Checks,
+        description: 'Approve or reject lessons waiting for review',
       },
       {
         label: 'Lessons',

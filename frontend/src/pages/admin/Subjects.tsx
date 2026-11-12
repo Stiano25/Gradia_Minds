@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSubjectStore } from '@/store/useSubjectStore'
-import { Plus, PencilSimple, Trash, FilePdf, Sparkle, GraduationCap, Books, FileArrowUp } from '@phosphor-icons/react'
+import { Plus, PencilSimple, Trash, FilePdf, FileMagnifyingGlass, GraduationCap, Books, FileArrowUp } from '@phosphor-icons/react'
 import { Subject, Grade } from '@/types'
 import { api } from '@/lib/api'
 import { AiProgressOverlay } from '@/components/ui/AiProgressOverlay'
@@ -195,7 +195,7 @@ export const AdminSubjects = () => {
         <Button
           size="sm"
           variant="secondary"
-          icon={Sparkle}
+          icon={FileMagnifyingGlass}
           loading={parsingSubjectId === s.id}
           onClick={() => handleParsePDF(s)}
         >
@@ -261,7 +261,7 @@ export const AdminSubjects = () => {
             <RowMenu
               label={`Actions for ${s.name}`}
               items={[
-                { label: 'Read curriculum PDF', icon: Sparkle, disabled: parsingSubjectId === s.id, onClick: () => handleParsePDF(s) },
+                { label: 'Read curriculum PDF', icon: FileMagnifyingGlass, disabled: parsingSubjectId === s.id, onClick: () => handleParsePDF(s) },
                 { label: 'Edit', icon: PencilSimple, onClick: () => handleEditClick(s) },
                 { label: 'Delete', icon: Trash, danger: true, onClick: () => handleDeleteClick(s) },
               ]}

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Compass, Home, ArrowLeft, BookOpen, Sparkles, GraduationCap } from 'lucide-react'
+import { Compass, Home, ArrowLeft, BookOpen, LogIn, GraduationCap } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 export const NotFound = () => {
@@ -105,7 +105,7 @@ export const NotFound = () => {
               to="/login"
               className="inline-flex items-center gap-1 text-indigo-600 hover:underline font-medium"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <LogIn className="w-3.5 h-3.5" />
               Sign In
             </Link>
             <span>•</span>

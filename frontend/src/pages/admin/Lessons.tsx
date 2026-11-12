@@ -3,7 +3,7 @@ import { useLessonStore } from '@/store/useLessonStore'
 import { useSubjectStore } from '@/store/useSubjectStore'
 import { useStrandStore } from '@/store/useStrandStore'
 import { useSubStrandStore } from '@/store/useSubStrandStore'
-import { PencilSimple, Trash, Sparkle, Check, X, Books, GraduationCap, Eye, ListChecks } from '@phosphor-icons/react'
+import { PencilSimple, Trash, Stack, BookOpenText, Check, X, Books, GraduationCap, Eye, ListChecks } from '@phosphor-icons/react'
 import { Lesson, Strand, Subject, SubStrand, Grade } from '@/types'
 import { LessonFormModal } from '@/components/modals/LessonFormModal'
 import { LessonReviewModal } from '@/components/admin/LessonReviewModal'
@@ -436,7 +436,7 @@ export const AdminLessons = () => {
                       {subStrandLessons.length} {subStrandLessons.length === 1 ? 'lesson' : 'lessons'}
                     </p>
                   </div>
-                  <Button icon={Sparkle} onClick={() => setGenerateModal({ isOpen: true })}>
+                  <Button icon={Stack} onClick={() => setGenerateModal({ isOpen: true })}>
                     {subStrandLessons.length ? 'Generate more' : 'Generate lessons'}
                   </Button>
                 </div>
@@ -462,10 +462,10 @@ export const AdminLessons = () => {
                   )}
                   empty={
                     <EmptyState
-                      icon={Sparkle}
+                      icon={BookOpenText}
                       title="No lessons yet"
                       body="Generate two short lessons to start. You can review each before learners see it."
-                      action={<Button icon={Sparkle} onClick={() => setGenerateModal({ isOpen: true })}>Generate lessons</Button>}
+                      action={<Button icon={Stack} onClick={() => setGenerateModal({ isOpen: true })}>Generate lessons</Button>}
                     />
                   }
                 />
@@ -504,7 +504,7 @@ export const AdminLessons = () => {
             <Button variant="secondary" disabled={isGeneratingLessons} onClick={() => setGenerateModal({ isOpen: false })}>
               Cancel
             </Button>
-            <Button icon={Sparkle} loading={isGeneratingLessons} onClick={generateLessons}>
+            <Button icon={Stack} loading={isGeneratingLessons} onClick={generateLessons}>
               Generate
             </Button>
           </>

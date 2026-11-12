@@ -42,6 +42,10 @@ interface LessonReviewModalProps {
   onEdit: (lesson: Lesson) => void
   onApprove: (lesson: Lesson) => Promise<void>
   onLessonUpdated?: (lesson: Lesson) => void
+  /** Render the review content without the dialog or footer (used by the review queue). */
+  inline?: boolean
+  /** Inline mode: reports the current (possibly edited) visual briefs so the host can save them before approving. */
+  onBriefsChange?: (briefs: LessonVisualBrief[]) => void
 }
 
 export const LessonReviewModal = ({
@@ -51,6 +55,8 @@ export const LessonReviewModal = ({
   onEdit,
   onApprove,
   onLessonUpdated,
+  inline = false,
+  onBriefsChange,
 }: LessonReviewModalProps) => {
   const [lesson, setLesson] = useState(initialLesson)
   const [reviewTab, setReviewTab] = useState<ReviewTab>('quiz')
@@ -91,6 +97,11 @@ export const LessonReviewModal = ({
     setQaFilter('all')
     setTopUpMessage(null)
   }, [initialLesson.id, isOpen])
+
+  useEffect(() => {
+    onBriefsChange?.(briefs)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [briefs])
 
   const questions = lesson.quiz?.questions || []
   const coverageReport = lesson.quiz?.coverageReport
@@ -464,64 +475,7 @@ export const LessonReviewModal = ({
     return null
   }
 
-  return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={`Review: ${lesson.title}`}
-      size="xl"
-      footer={
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-white border border-adm-line hover:bg-adm-surface transition-all text-sm font-semibold text-brand-ink"
-          >
-            Close
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onEdit(lesson)
-              onClose()
-            }}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple-10 hover:bg-brand-purple-20 transition-all text-sm font-semibold text-brand-purple flex items-center justify-center"
-          >
-            <PencilSimple className="w-4 h-4 mr-2" />
-            Edit Lesson
-          </button>
-          <button
-            type="button"
-            disabled={approving || !canApprove}
-            title={
-              canApprove
-                ? 'Approve lesson'
-                : 'Cannot approve until the quiz has questions. Review pending bank items for this lesson.'
-            }
-            onClick={async () => {
-              if (!canApprove) return
-              setApproving(true)
-              try {
-                if (briefs.length > 0) {
-                  await api.admin.updateLessonVisuals(lesson.id, {
-                    visualBriefs: briefs,
-                    contentBlocks: lesson.contentBlocks || lesson.quiz?.contentBlocks,
-                  })
-                }
-                await onApprove(lesson)
-                onClose()
-              } finally {
-                setApproving(false)
-              }
-            }}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold flex items-center justify-center disabled:opacity-60"
-          >
-            {approving ? <CircleNotch className="w-4 h-4 mr-2 animate-spin" /> : <Check className="w-4 h-4 mr-2" />}
-            Approve Lesson
-          </button>
-        </div>
-      }
-    >
+  const body = (
       <div className="space-y-4">
         <p className="text-sm text-adm-muted">
           {lesson.description}
@@ -1343,6 +1297,70 @@ export const LessonReviewModal = ({
           </div>
         )}
       </div>
+  )
+
+  // Inline mode: the review queue page supplies its own actions, so only the content is rendered.
+  if (inline) return body
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={`Review: ${lesson.title}`}
+      size="xl"
+      footer={
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex-1 px-4 py-2.5 rounded-lg bg-white border border-adm-line hover:bg-adm-surface transition-all text-sm font-semibold text-brand-ink"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onEdit(lesson)
+              onClose()
+            }}
+            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple-10 hover:bg-brand-purple-20 transition-all text-sm font-semibold text-brand-purple flex items-center justify-center"
+          >
+            <PencilSimple className="w-4 h-4 mr-2" />
+            Edit Lesson
+          </button>
+          <button
+            type="button"
+            disabled={approving || !canApprove}
+            title={
+              canApprove
+                ? 'Approve lesson'
+                : 'Cannot approve until the quiz has questions. Review pending bank items for this lesson.'
+            }
+            onClick={async () => {
+              if (!canApprove) return
+              setApproving(true)
+              try {
+                if (briefs.length > 0) {
+                  await api.admin.updateLessonVisuals(lesson.id, {
+                    visualBriefs: briefs,
+                    contentBlocks: lesson.contentBlocks || lesson.quiz?.contentBlocks,
+                  })
+                }
+                await onApprove(lesson)
+                onClose()
+              } finally {
+                setApproving(false)
+              }
+            }}
+            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold flex items-center justify-center disabled:opacity-60"
+          >
+            {approving ? <CircleNotch className="w-4 h-4 mr-2 animate-spin" /> : <Check className="w-4 h-4 mr-2" />}
+            Approve Lesson
+          </button>
+        </div>
+      }
+    >
+      {body}
     </Modal>
   )
 }

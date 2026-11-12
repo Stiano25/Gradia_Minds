@@ -122,7 +122,7 @@ export function DataTable<T>({
                   <tr
                     key={rowKey(row)}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    className={`border-b border-[#F0EEF5] last:border-0 hover:bg-[#FAF9FC] ${onRowClick ? 'cursor-pointer' : ''}`}
+                    className={`border-b border-[#F0EEF5] last:border-0 hover:bg-[#F8F6FC] ${onRowClick ? 'cursor-pointer' : ''}`}
                   >
                     {columns.map((c) => (
                       <td

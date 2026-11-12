@@ -13,8 +13,44 @@ import {
   useState,
 } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import { MagnifyingGlass, X, CaretDown, Check, ArrowUpRight, type Icon } from '@phosphor-icons/react'
 import { Button } from './Button'
+
+/* ---------- EduVibe Porcelain physics (mirrors the --adm-* CSS tokens in globals.css) ---------- */
+type Bezier = [number, number, number, number]
+export const motionTokens = {
+  /** seconds, named by how often they happen */
+  duration: { reflex: 0.12, action: 0.24, event: 0.6 },
+  ease: {
+    enter: [0.2, 0.8, 0.25, 1] as Bezier,
+    exit: [0.55, 0, 0.85, 0.25] as Bezier,
+    settle: [0.2, 0.9, 0.3, 1] as Bezier,
+    press: [0.3, 0.7, 0.4, 1] as Bezier,
+  },
+  /** Arrivals only. Exits use ease.exit with no bounce (R6). */
+  spring: { type: 'spring', stiffness: 420, damping: 32, mass: 0.8 } as const,
+  pressDepth: 1,
+}
+
+/**
+ * Origin-aware popover motion: scale .96 to 1 + fade, 160ms in, 110ms out.
+ * `skip` = keyboard open or reduced motion: no entry animation, instant exit (R12).
+ */
+export const popMotion = (origin: string, skip: boolean) =>
+  skip
+    ? {
+        initial: false as const,
+        animate: { opacity: 1, scale: 1 },
+        exit: { opacity: 0, transition: { duration: 0 } },
+        style: { transformOrigin: origin },
+      }
+    : {
+        initial: { opacity: 0, scale: 0.96 },
+        animate: { opacity: 1, scale: 1, transition: { duration: 0.16, ease: motionTokens.ease.enter } },
+        exit: { opacity: 0, scale: 0.96, transition: { duration: 0.11, ease: motionTokens.ease.exit } },
+        style: { transformOrigin: origin },
+      }
 
 /* ---------- Panel ---------- */
 export const Panel = ({
@@ -83,37 +119,102 @@ export const StatRow = ({
   </dl>
 )
 
-/* ---------- Stat tile: crisp linked number tile (no shadow at rest) ---------- */
+/* ---------- Rolling number: digits roll when the value changes, never on first render ---------- */
+export const RollingNumber = ({ value, className = '' }: { value: string | number; className?: string }) => {
+  const reduce = useReducedMotion()
+  const text = String(value)
+  const prev = useRef(value)
+  const dir = Number(value) >= Number(prev.current) ? 1 : -1
+  useEffect(() => {
+    prev.current = value
+  }, [value])
+  const chars = text.split('')
+  return (
+    <span role="img" aria-label={text} className={`inline-flex ${className}`}>
+      {chars.map((ch, i) => (
+        <span key={chars.length - 1 - i} aria-hidden className="relative inline-block">
+          <AnimatePresence initial={false} mode="popLayout">
+            <motion.span
+              key={ch}
+              className="inline-block"
+              initial={reduce ? false : { y: dir > 0 ? '65%' : '-65%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1, transition: reduce ? { duration: 0 } : motionTokens.spring }}
+              exit={{
+                y: dir > 0 ? '-65%' : '65%',
+                opacity: 0,
+                transition: { duration: reduce ? 0 : motionTokens.duration.reflex, ease: motionTokens.ease.exit },
+              }}
+            >
+              {ch}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+      ))}
+    </span>
+  )
+}
+
+/* ---------- Stat tile: linked number tile with its own tint, lift and cursor-follow highlight ---------- */
+const tileTones = {
+  neutral: { bg: 'bg-white', chip: 'bg-brand-purple-10 text-brand-purple', num: 'text-brand-ink' },
+  sky: { bg: 'bg-tint-sky', chip: 'bg-white/75 text-deep-sky', num: 'text-deep-sky' },
+  mint: { bg: 'bg-tint-mint', chip: 'bg-white/75 text-deep-mint', num: 'text-deep-mint' },
+  sun: { bg: 'bg-tint-sun', chip: 'bg-white/75 text-deep-sun', num: 'text-deep-sun' },
+} as const
+
 export const StatTile = ({
   to,
   label,
   value,
   note,
-  warn,
+  icon: I,
+  tone = 'neutral',
 }: {
   to: string
   label: string
   value: string | number
   note?: string
-  /** Tint the number sun (use only when the value signals a gap). */
-  warn?: boolean
-}) => (
-  <Link
-    to={to}
-    className="group relative block rounded-[14px] border border-[#ECEAF2] bg-white p-[18px] transition-[border-color,box-shadow,scale] duration-150 ease-out hover:border-[#D3CEE0] hover:shadow-adm-card active:scale-[0.98] sm:p-5"
-  >
-    <ArrowUpRight
-      size={16}
-      aria-hidden
-      className="absolute right-4 top-4 text-adm-muted transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-    />
-    <p className="pr-6 text-[13px] text-adm-muted">{label}</p>
-    <p className={`tnum mt-2 font-display text-[32px] font-semibold leading-none tracking-tight ${warn ? 'text-deep-sun' : ''}`}>
-      {value}
-    </p>
-    {note && <p className="tnum mt-1.5 text-[12px] text-adm-muted">{note}</p>}
-  </Link>
-)
+  icon?: Icon
+  /** Tint identity. Use sun only when the value signals a gap. The label and note carry the meaning too (R14). */
+  tone?: keyof typeof tileTones
+}) => {
+  const reduce = useReducedMotion()
+  const t = tileTones[tone]
+  const follow = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
+  return (
+    <motion.div
+      onPointerMove={reduce ? undefined : follow}
+      whileHover={reduce ? undefined : { y: -2 }}
+      whileTap={reduce ? undefined : { scale: 0.985 }}
+      transition={motionTokens.spring}
+      className={`adm-lift group rounded-[16px] shadow-adm-card ${t.bg}`}
+    >
+      <span aria-hidden className="adm-glow-layer" />
+      <Link to={to} className="relative block rounded-[inherit] p-[18px] sm:p-5">
+        <ArrowUpRight
+          size={16}
+          aria-hidden
+          className="absolute right-4 top-4 text-brand-ink/60 transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        />
+        {I && (
+          <span className={`mb-3 flex h-8 w-8 items-center justify-center rounded-[10px] ${t.chip}`}>
+            <I size={18} weight="fill" aria-hidden />
+          </span>
+        )}
+        <p className="pr-6 text-[13px] text-brand-ink/70">{label}</p>
+        <p className={`tnum mt-1.5 font-display text-[32px] font-semibold leading-none tracking-tight ${t.num}`}>
+          <RollingNumber value={value} />
+        </p>
+        {note && <p className="tnum mt-1.5 text-[12px] text-brand-ink/70">{note}</p>}
+      </Link>
+    </motion.div>
+  )
+}
 
 /* ---------- Status pill ---------- */
 const tones = {
@@ -200,6 +301,8 @@ export const SelectInput = ({
 }: SelectHTMLAttributes<HTMLSelectElement>) => {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const viaKeyboard = useRef(false)
+  const reduce = useReducedMotion()
   const options = useMemo(() => collectOptions(children), [children])
   const current = options.find((o) => o.value === String(value ?? ''))
 
@@ -230,7 +333,11 @@ export const SelectInput = ({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={rest['aria-label']}
-        onClick={() => setOpen((o) => !o)}
+        onClick={(e) => {
+          // detail 0 = opened from the keyboard: no animation (frequent action).
+          viaKeyboard.current = e.detail === 0
+          setOpen((o) => !o)
+        }}
         className={`${controlCls} press flex items-center justify-between gap-2 text-left ${className}`}
       >
         <span className={`truncate ${current ? '' : 'text-adm-muted'}`}>{current?.label ?? 'Select'}</span>
@@ -240,10 +347,12 @@ export const SelectInput = ({
           className={`shrink-0 text-adm-muted transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
         />
       </button>
+      <AnimatePresence>
       {open && (
-        <ul
+        <motion.ul
           role="listbox"
-          className="adm-pop absolute left-0 top-full z-40 mt-1.5 max-h-64 min-w-full overflow-y-auto rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.28)]"
+          {...popMotion('top left', !!reduce || viaKeyboard.current)}
+          className="absolute left-0 top-full z-40 mt-1.5 max-h-64 min-w-full overflow-y-auto rounded-2xl bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(30,27,46,0.28),inset_0_1px_0_#fff]"
         >
           {options.map((o) => {
             const on = o.value === String(value ?? '')
@@ -263,8 +372,9 @@ export const SelectInput = ({
               </li>
             )
           })}
-        </ul>
+        </motion.ul>
       )}
+      </AnimatePresence>
     </div>
   )
 }
@@ -380,46 +490,61 @@ export const Dialog = ({
     }
   }, [open, locked, onClose])
 
-  if (!open) return null
+  const reduce = useReducedMotion()
   const w = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl', full: 'max-w-6xl' }[width]
 
+  const exitT = { duration: reduce ? 0 : 0.12, ease: motionTokens.ease.exit }
+
   return (
-    <div className="adm fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div
-        className="adm-fade absolute inset-0 bg-brand-ink/45 backdrop-blur-[2px]"
-        onClick={() => !locked && onClose()}
-        aria-hidden
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className={`adm-pop relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden rounded-t-[24px] bg-white shadow-[0_30px_80px_-20px_rgba(30,27,46,0.45)] sm:rounded-[24px]`}
-      >
-        <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-6">
-          <div>
-            <h2 className="font-display text-[22px] font-bold leading-tight">{title}</h2>
-            {description && <p className="mt-1 text-[14px] text-adm-muted">{description}</p>}
-          </div>
-          {!locked && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              className="press -mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-xl bg-adm-surface text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {open && (
+          <div className="adm fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
+            <motion.div
+              className="absolute inset-0 bg-brand-ink/45 backdrop-blur-[2px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { duration: reduce ? 0 : 0.2, ease: motionTokens.ease.enter } }}
+              exit={{ opacity: 0, transition: exitT }}
+              onClick={() => !locked && onClose()}
+              aria-hidden
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={title}
+              initial={reduce ? false : { opacity: 0, scale: 0.97, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0, transition: reduce ? { duration: 0 } : motionTokens.spring }}
+              exit={{ opacity: 0, scale: 0.98, y: 4, transition: exitT }}
+              style={{ transformOrigin: 'center' }}
+              className={`relative flex max-h-[92vh] w-full ${w} flex-col overflow-hidden rounded-t-[24px] bg-white shadow-[0_30px_80px_-20px_rgba(30,27,46,0.45),inset_0_1px_0_#fff] sm:rounded-[24px]`}
             >
-              <X size={20} />
-            </button>
-          )}
-        </div>
-        <div className="overflow-y-auto px-6 pb-5 pt-2">{children}</div>
-        {footer && (
-          <div className="flex flex-col-reverse gap-2 bg-[#FAF9FC] px-6 py-4 sm:flex-row sm:justify-end">
-            {footer}
+              <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-6">
+                <div>
+                  <h2 className="font-display text-[22px] font-bold leading-tight">{title}</h2>
+                  {description && <p className="mt-1 text-[14px] text-adm-muted">{description}</p>}
+                </div>
+                {!locked && (
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close"
+                    className="press -mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-xl bg-adm-surface text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+                  >
+                    <X size={20} />
+                  </button>
+                )}
+              </div>
+              <div className="overflow-y-auto px-6 pb-5 pt-2">{children}</div>
+              {footer && (
+                <div className="flex flex-col-reverse gap-2 bg-[#FAF9FC] px-6 py-4 sm:flex-row sm:justify-end">
+                  {footer}
+                </div>
+              )}
+            </motion.div>
           </div>
         )}
-      </div>
-    </div>
+      </AnimatePresence>
+    </MotionConfig>
   )
 }
 
