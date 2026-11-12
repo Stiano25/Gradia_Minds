@@ -1,8 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useNoteStore } from '@/store/useNoteStore'
 import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { ArrowLeft, Plus, Edit, Trash2, FileText, Search } from 'lucide-react'
+import { ArrowLeft, Plus, PencilSimple, Trash, FileText, MagnifyingGlass } from '@phosphor-icons/react'
 import { DeleteModal } from '@/components/modals/DeleteModal'
 import { NoteFormModal } from '@/components/modals/NoteFormModal'
 import { Note } from '@/types'
@@ -84,29 +83,29 @@ export const AdminNotes = () => {
   }
 
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px] pt-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-          <StaggeredEntry>
+    <div className="adm-rise">
+      <div>
+        <div>
+          <>
             <div className="space-y-4">
               {/* Header */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <Link
                     to="/admin"
-                    className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                   >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
                       <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                         Manage Notes
                       </h1>
-                      <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <p className="text-xs text-adm-muted hidden sm:block">
                         Create, edit, and organize educational content
                       </p>
                     </div>
@@ -114,8 +113,7 @@ export const AdminNotes = () => {
                 </div>
                 <button
                   onClick={handleAddClick}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-brand-purple text-white font-semibold hover:bg-[#4E3593] transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
                 >
                   <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span className="hidden sm:inline">Add Note</span>
@@ -124,25 +122,23 @@ export const AdminNotes = () => {
               </div>
 
               {/* Search & Filters */}
-              <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4">
+              <div>
                 <div className="space-y-3">
                   <div className="relative">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
+                    <MagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-adm-muted" />
                     <input
                       type="text"
                       placeholder="Search notes..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3 rounded-[20px] bg-white/70 backdrop-blur-md border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
                     />
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <select
                       value={filterGrade}
                       onChange={(e) => setFilterGrade(e.target.value)}
-                      className="px-4 py-2.5 rounded-[20px] bg-white/70 backdrop-blur-md border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
                     >
                       <option value="all">All Grades</option>
                       <option value="K">Kindergarten</option>
@@ -157,8 +153,7 @@ export const AdminNotes = () => {
                     <select
                       value={filterDifficulty}
                       onChange={(e) => setFilterDifficulty(e.target.value)}
-                      className="px-4 py-2.5 rounded-[20px] bg-white/70 backdrop-blur-md border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
                     >
                       <option value="all">All Difficulties</option>
                       <option value="beginner">Beginner</option>
@@ -171,8 +166,8 @@ export const AdminNotes = () => {
 
               {/* Error Message */}
               {error && (
-                <div className="bg-red-50 border-2 border-red-200 rounded-[20px] p-4">
-                  <p className="text-sm text-red-700" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+                  <p className="text-sm text-red-700">
                     {error}
                   </p>
                 </div>
@@ -180,8 +175,8 @@ export const AdminNotes = () => {
 
               {/* Loading State */}
               {isLoading && notes.length === 0 && (
-                <div className="bg-white/80 backdrop-blur-md rounded-[24px] border-2 border-slate-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="bg-white rounded-xl border border-adm-line p-12 text-center">
+                  <p className="text-lg font-semibold text-brand-ink">
                     Loading notes...
                   </p>
                 </div>
@@ -193,38 +188,38 @@ export const AdminNotes = () => {
                   {filteredNotes.map((note) => (
                     <div
                       key={note.id}
-                      className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4 hover:border-indigo-300 transition-all"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-brand-purple-40 transition-all"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
                           <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                         </div>
                         <div className="flex gap-1.5">
                           <button
                             onClick={() => handleEditClick(note)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 flex items-center justify-center transition-all"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-purple-10 hover:bg-brand-purple-20 flex items-center justify-center transition-all"
                           >
-                            <Edit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600" />
+                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-purple" />
                           </button>
                           <button
                             onClick={() => handleDeleteClick(note)}
                             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
                           >
-                            <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
+                            <Trash className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
                           </button>
                         </div>
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-1.5 line-clamp-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-1.5 line-clamp-2">
                         {note.title}
                       </h3>
-                      <p className="text-xs text-text-secondary mb-3 line-clamp-2 hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <p className="text-xs text-adm-muted mb-3 line-clamp-2 hidden sm:block">
                         {note.description}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
-                        <span className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 rounded-full" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-brand-purple text-brand-purple rounded-full">
                           G{note.grade}
                         </span>
-                        <span className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-700 rounded-full capitalize" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-brand-purple text-emerald-700 rounded-full capitalize">
                           {note.difficulty.slice(0, 3)}
                         </span>
                       </div>
@@ -232,17 +227,17 @@ export const AdminNotes = () => {
                   ))}
                 </div>
               ) : (
-                <div className="bg-white/80 backdrop-blur-md rounded-[24px] border-2 border-slate-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="bg-white rounded-xl border border-adm-line p-12 text-center">
+                  <p className="text-lg font-semibold text-brand-ink mb-2">
                     No notes found
                   </p>
-                  <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                  <p className="text-sm text-adm-muted">
                     Try adjusting your search or filters
                   </p>
                 </div>
               )}
             </div>
-          </StaggeredEntry>
+          </>
         </div>
       </div>
 

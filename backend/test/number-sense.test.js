@@ -4,7 +4,14 @@ import {
   NS_TOOL_IDS, NS_TOOL_TASKS, NS_TOOL_GRADES, NS_DECISIONS, makeNsItem, isValidNsItem, nsNumbersFit, buildNsScene, ladderLevelOf
 } from '../engine/packs/maths/numberSense/items.js';
 import { registry } from '../engine/packs/index.js';
-import { buildEnginePlanPrompt, validateEnginePlan, planNumberSenseItem, numberSenseMenu } from '../engine/planner.js';
+import { buildEnginePlanPrompt, planNumberSenseItem, numberSenseMenu } from '../engine/planner.js';
+import { validateEnginePlan as validateEnginePlanCpa } from '../engine/planner.js';
+// These tests check the planner's own show + tries. The CPA-Word steps added after them (On my own, word steps)
+// are covered in engine-cpa.test.js, so they are filtered out here.
+const validateEnginePlan = (...args) => {
+  const r = validateEnginePlanCpa(...args);
+  return { ...r, items: r.items.filter((i) => i.mode !== 'alone' && i.tool !== 'word_problem') };
+};
 
 const GRADES = [1, 2, 3];
 const GRADE_MAX = { 1: 20, 2: 100, 3: 1000 };

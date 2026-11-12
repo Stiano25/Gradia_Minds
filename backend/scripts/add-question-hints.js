@@ -33,7 +33,7 @@ const eligible = (q) =>
   q.options.length >= 2 &&
   q.options.every((o) => typeof o === 'string');
 
-const buildPrompt = (grade, batch) => `Write one hint per question for Kenyan CBC Grade ${grade} children.
+const buildPrompt = (grade, batch) => `Write one hint per question for Kenyan Grade ${grade} children.
 A hint is a nudge toward the METHOD, at most 12 words, in simple words a child that age can read.
 Say what to notice or try, not the full method. Never state or imply the answer.
 Never use a number or word that is one of the options. Never reword the question as the hint.

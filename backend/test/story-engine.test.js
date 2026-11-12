@@ -390,15 +390,18 @@ test('planner: the prompt offers word problems, and the validator turns a word e
   assert.match(prompt, /"taking_away"/);
   assert.doesNotMatch(prompt, /count_all/); // Grade 1 only method still not offered in Grade 2
   const good = validateEnginePlan({ items: [{ outcome: 1, story: 'Wanjiru has mangoes.', word: { storyType: 'joining', ladderLevel: 4, representation: 'concrete' } }] }, { outcomes: ['Solve word problems'], gradeNumber: 2 });
-  assert.equal(good.items.length, 3);
-  assert.deepEqual(good.items.map((i) => i.mode), ['show', 'try', 'try']);
-  assert.ok(good.items.every((i) => i.tool === 'word_problem' && i.storyType === 'joining' && i.ladderLevel === 4 && i.representation === 'concrete' && i.grade === 2));
-  assert.equal(new Set(good.items.map((i) => i.seed)).size, 3);
+  // a word-only outcome goes concrete -> pictorial -> abstract -> grade-level story (the AI's level and representation are replaced)
+  assert.equal(good.items.length, 4);
+  assert.deepEqual(good.items.map((i) => i.mode), ['show', 'try', 'alone', 'alone']);
+  assert.deepEqual(good.items.map((i) => [i.representation, i.ladderLevel]), [['concrete', 1], ['pictorial', 2], ['abstract', 0], ['pictorial', 4]]);
+  assert.deepEqual(good.items.map((i) => i.id), ['eng-1-show', 'eng-1-try-1', 'eng-1-alone-1', 'eng-1-alone-2']);
+  assert.ok(good.items.every((i) => i.tool === 'word_problem' && i.storyType === 'joining' && i.grade === 2 && i.cpa === 'word'));
+  assert.equal(new Set(good.items.map((i) => i.seed)).size, 4);
   assert.ok(good.items.every((i) => isValidWordItem({ ...i, tool: 'word_problem' })));
   assert.equal(good.notEngine.length, 0);
   // an invalid entry falls back to a safe item instead of reaching a child
   const bad = validateEnginePlan({ items: [{ outcome: 1, word: { storyType: 'magic', ladderLevel: 99, representation: 'x' } }] }, { outcomes: ['Solve word problems'], gradeNumber: 1 });
-  assert.equal(bad.items.length, 3);
+  assert.equal(bad.items.length, 4);
   assert.ok(bad.items.every((i) => isValidWordItem({ ...i, tool: 'word_problem' }) && i.grade === 1));
   // grade 4 has no word items: the outcome is left to the usual questions
   const none = validateEnginePlan({ items: [{ outcome: 1, word: { storyType: 'joining', ladderLevel: 3, representation: 'pictorial' } }] }, { outcomes: ['x'], gradeNumber: 4 });

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Lexend:wght@400;500;600&family=Caveat:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lexend:wght@400;500;600&family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @theme {
   --color-primary-50: #F3E8FF;
@@ -42,21 +42,6 @@
   /* Two families only: Fredoka for display, Manrope for reading. */
   --font-sans: 'Fredoka', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
-
-  /* ------------------------------------------------------------------ */
-  /* New brand identity (Nov 2026). Use these on new and revamped        */
-  /* screens: purple primary, sun accent, ink text. Outfit for headings, */
-  /* Lexend for body.                                                    */
-  /* ------------------------------------------------------------------ */
-  --color-brand-purple: #5B3FA8;
-  --color-brand-purple-deep: #46308A;
-  --color-brand-purple-soft: #EEE9F8;
-  --color-brand-sun: #F5A524;
-  --color-brand-sun-soft: #FEF3DC;
-  --color-brand-ink: #1E1B2E;
-  --font-brand: 'Outfit', system-ui, sans-serif;
-  --font-brand-body: 'Lexend', system-ui, sans-serif;
-  --font-hint: 'Caveat', cursive;
 
   --radius-bento: 24px;
   --radius-bento-lg: 32px;
@@ -565,3 +550,167 @@
     page-break-after: auto;
   }
 }
+
+
+/* ====================================================================== */
+/* EduVibe brand tokens (brand guidelines v1.0) + admin scope.             */
+/* ====================================================================== */
+@theme {
+  --color-brand-purple: #5B3FA8;
+  --color-brand-purple-80: #7C65B9;
+  --color-brand-purple-60: #9D8CCB;
+  --color-brand-purple-40: #BDB2DC;
+  --color-brand-purple-20: #DED9EE;
+  --color-brand-purple-10: #EFECF6;
+  --color-brand-sun: #F5A524;
+  --color-brand-sun-20: #FDEDD3;
+  --color-brand-sun-10: #FEF6E9;
+  --color-brand-ink: #1E1B2E;
+  --color-brand-sky: #3D8BDB;
+  --color-brand-mint: #1FA79A;
+  --color-brand-berry: #C23A7B;
+  --color-brand-coral: #FF7A59;
+
+  /* Neutral ramp derived from Ink, for borders and quiet text. */
+  --color-adm-line: #E6E3EE;
+  --color-adm-line-strong: #D3CEE0;
+  --color-adm-muted: #6B6780;
+  --color-adm-surface: #F4F3F8;
+
+  /* Tints (backgrounds for tiles and chips) and deeper tones (text on tints). */
+  --color-tint-sun: #FEF1D9;   --color-deep-sun: #8A5208;
+  --color-tint-sky: #E3EFFB;   --color-deep-sky: #2B6CB0;
+  --color-tint-mint: #DDF3F0;  --color-deep-mint: #0F6B5E;
+  --color-tint-berry: #F7E1EC; --color-deep-berry: #A52C66;
+  --color-tint-coral: #FFE8E1; --color-deep-coral: #B83A16; /* 4.9:1 on tint-coral (was #C2441E, 4.3:1) */
+
+  /* EduVibe Porcelain rest shadow (same value as --adm-shadow-rest below; literal because theme vars resolve at :root). */
+  --shadow-adm-card: 0 0 0 1px rgba(30,27,46,.04), 0 1px 1px rgba(30,27,46,.04), 0 10px 24px -12px rgba(30,27,46,.16), inset 0 1px 0 #fff;
+  --shadow-adm-hero: 0 14px 30px -16px rgba(30,27,46,.45);
+
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+  --font-lexend: 'Lexend', system-ui, sans-serif;
+  --font-caveat: 'Caveat', cursive;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---------------------------------------------------------------------- */
+/* EduVibe Porcelain: Attend's Porcelain material mapped to the brand.     */
+/* Tokens + physics are scoped to .adm. Contrast (checked):                */
+/*   inkMuted on surface 5.4:1, on page 4.9:1; done 5.5, waiting 5.7,      */
+/*   refused 4.9 (each on its soft background).                            */
+/* ---------------------------------------------------------------------- */
+.adm {
+  --adm-page: #F5F3FA;
+  --adm-surface: #FFFFFF;
+  --adm-surface-sunken: #EEEBF6;
+  --adm-ink: #1E1B2E;
+  --adm-ink-muted: #6B6780;
+  --adm-line: #E6E3EE;
+  --adm-action: #5B3FA8;
+  --adm-action-ink: #FFFFFF;
+  --adm-focus: #5B3FA8;
+  --adm-done: #0F6B5E;     --adm-done-soft: #DDF3F0;
+  --adm-waiting: #8A5208;  --adm-waiting-soft: #FEF1D9;
+  --adm-refused: #B83A16;  --adm-refused-soft: #FFE8E1;
+
+  --adm-radius-control: 12px;
+  --adm-radius-card: 18px;
+  --adm-radius-pill: 999px;
+
+  --adm-shadow-rest: 0 0 0 1px rgba(30,27,46,.04), 0 1px 1px rgba(30,27,46,.04), 0 10px 24px -12px rgba(30,27,46,.16), inset 0 1px 0 #fff;
+  --adm-shadow-raised: 0 0 0 1px rgba(91,63,168,.08), 0 2px 3px rgba(30,27,46,.05), 0 18px 32px -14px rgba(91,63,168,.34), inset 0 1px 0 #fff;
+  --adm-shadow-pressed: inset 0 2px 5px rgba(30,27,46,.16), inset 0 0 0 1px rgba(30,27,46,.06);
+  --adm-shadow-btn: inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(30,27,46,.22), 0 8px 16px -8px rgba(91,63,168,.55);
+  --adm-shadow-btn-sun: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(138,82,8,.35), 0 10px 18px -8px rgba(245,165,36,.75);
+
+  --adm-duration-reflex: 120ms;
+  --adm-duration-action: 240ms;
+  --adm-duration-event: 600ms;
+  --adm-ease-enter: cubic-bezier(.2,.8,.25,1);
+  --adm-ease-exit: cubic-bezier(.55,0,.85,.25);
+  --adm-ease-settle: cubic-bezier(.2,.9,.3,1);
+  --adm-ease-press: cubic-bezier(.3,.7,.4,1);
+  --adm-press-depth: 1px;
+
+  font-family: var(--font-lexend);
+  color: var(--adm-ink);
+  background: var(--adm-page);
+  -webkit-font-smoothing: antialiased;
+}
+/* Page: warm lavender with a faint brand-purple wash behind the top of the content. */
+.adm-page {
+  background:
+    radial-gradient(ellipse 70% 340px at 50% 0, rgba(91,63,168,.085), transparent 72%),
+    var(--adm-page);
+}
+.adm h1, .adm h2, .adm h3, .adm .font-display {
+  font-family: var(--font-outfit);
+  letter-spacing: -0.02em;
+}
+.adm .tnum { font-variant-numeric: tabular-nums; }
+.adm button:not(:disabled), .adm [role="button"] { cursor: pointer; }
+/* Controls sink on press (pressDepth + pressed inset shadow) instead of only scaling. */
+.adm .press {
+  transition: transform var(--adm-duration-reflex) var(--adm-ease-press), box-shadow var(--adm-duration-reflex) var(--adm-ease-press), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.adm .press:active:not(:disabled) { transform: translateY(var(--adm-press-depth)); box-shadow: var(--adm-shadow-pressed); }
+.adm :focus-visible { outline: 2px solid var(--adm-focus); outline-offset: 2px; }
+
+/* Lift: raised shadow fades in on a pseudo-element (opacity only); the lift itself is a framer-motion spring. */
+.adm-lift { position: relative; }
+.adm-lift::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: var(--adm-shadow-raised); opacity: 0;
+  transition: opacity var(--adm-duration-action) var(--adm-ease-enter);
+}
+.adm-lift:hover::after, .adm-lift:focus-visible::after { opacity: 1; }
+
+/* Cursor-follow highlight. A fixed-size soft circle moved by transform; JS sets --mx/--my (px). */
+.adm-glow-layer { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.adm-glow-layer::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 68%);
+  transform: translate3d(var(--mx, 50%), var(--my, 50%), 0); opacity: 0;
+  transition: opacity var(--adm-duration-action) var(--adm-ease-enter), transform 140ms var(--adm-ease-enter);
+}
+@media (hover: hover) and (pointer: fine) {
+  .adm-lift:hover .adm-glow-layer::before { opacity: 1; }
+}
+@media (hover: none), (pointer: coarse) {
+  .adm-glow-layer { display: none; }
+}
+
+/* Hero orbs: one slow drift, runs once (4.5s) and stops (R13). Reduced motion lands on the end state (R12). */
+@keyframes adm-drift-a { from { transform: translate3d(-5%, 7%, 0) scale(.95); } to { transform: translate3d(4%, -5%, 0) scale(1.04); } }
+@keyframes adm-drift-b { from { transform: translate3d(6%, -6%, 0) scale(1.04); } to { transform: translate3d(-4%, 5%, 0) scale(.96); } }
+.adm-orb-a { animation: adm-drift-a 4.5s var(--adm-ease-settle) both; }
+.adm-orb-b { animation: adm-drift-b 4.5s var(--adm-ease-settle) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .adm * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .adm-glow-layer { display: none; }
+}
+
+@keyframes adm-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes adm-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.adm-pop { animation: adm-pop 180ms var(--ease-out-strong); }
+.adm-fade { animation: adm-fade 160ms ease-out; }
+.adm-rise { animation: adm-rise 220ms var(--ease-out-strong); }
+@keyframes adm-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.adm-skel { background: linear-gradient(90deg, #EFECF6 25%, #F7F5FB 50%, #EFECF6 75%); background-size: 200% 100%; animation: adm-shimmer 1.4s linear infinite; border-radius: 6px; }
+
+/* Native selects still used on a few screens: match the custom dropdown. */
+.adm select {
+  appearance: none;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  background: var(--color-adm-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%236B6680'%3E%3Cpath d='M213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E") no-repeat right 0.875rem center / 0.875rem;
+  padding: 0 2.25rem 0 0.875rem;
+  font-size: 14px;
+}
+.adm select:hover { background-color: #EEECF4; }
+.adm select:focus { outline: none; border-color: var(--color-brand-purple); box-shadow: 0 0 0 4px rgba(91,63,168,.1); }

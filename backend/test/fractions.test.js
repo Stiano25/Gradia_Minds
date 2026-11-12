@@ -5,7 +5,14 @@ import {
 } from '../engine/packs/maths/fractions/items.js';
 import { frNumbersFit, frOffers, frParts, equalCut, isEqualCut, FR_WHOLE, UNEQUAL_CUTS, GROUP_PARTS, GROUP_EACH } from '../engine/packs/maths/fractions/shared.js';
 import { registry } from '../engine/packs/index.js';
-import { buildEnginePlanPrompt, validateEnginePlan, planFractionsItem, fractionsMenu } from '../engine/planner.js';
+import { buildEnginePlanPrompt, planFractionsItem, fractionsMenu } from '../engine/planner.js';
+import { validateEnginePlan as validateEnginePlanCpa } from '../engine/planner.js';
+// These tests check the planner's own show + tries. The CPA-Word steps added after them (On my own, word steps)
+// are covered in engine-cpa.test.js, so they are filtered out here.
+const validateEnginePlan = (...args) => {
+  const r = validateEnginePlanCpa(...args);
+  return { ...r, items: r.items.filter((i) => i.mode !== 'alone' && i.tool !== 'word_problem') };
+};
 
 const combos = [];
 for (const tool of FR_TOOL_IDS) for (const task of FR_TOOL_TASKS[tool]) for (const grade of FR_TASK_GRADES[task]) combos.push({ tool, task, grade });
@@ -365,7 +372,7 @@ test('planner accepts good fractions items and rejects bad ones', () => {
 });
 
 test('planner fallback gives fractions items, and the prompt offers them by grade', () => {
-  const outcomes = ['Identify half, a quarter and an eighth of a group'];
+  const outcomes = ['Find a fraction of a group'];
   const entry = { outcome: 1, fractions: { tool: 'fraction_of_group', task: 'bad_task', n: 99 } };
   const r = validateEnginePlan({ items: [entry] }, { outcomes, gradeNumber: 3 });
   assert.equal(r.items.length, 3);

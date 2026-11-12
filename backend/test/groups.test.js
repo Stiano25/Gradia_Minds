@@ -5,7 +5,14 @@ import {
 } from '../engine/packs/maths/groups/items.js';
 import { GP_TIMES_TASKS, GP_DIVIDE_TASKS, BACK_MAX_HOPS, backSteps, shareChunks, gpNumbersFit, gpOffers, skipSteps, skipMaxHops } from '../engine/packs/maths/groups/shared.js';
 import { registry } from '../engine/packs/index.js';
-import { buildEnginePlanPrompt, validateEnginePlan, planGroupsItem, groupsMenu } from '../engine/planner.js';
+import { buildEnginePlanPrompt, planGroupsItem, groupsMenu } from '../engine/planner.js';
+import { validateEnginePlan as validateEnginePlanCpa } from '../engine/planner.js';
+// These tests check the planner's own show + tries. The CPA-Word steps added after them (On my own, word steps)
+// are covered in engine-cpa.test.js, so they are filtered out here.
+const validateEnginePlan = (...args) => {
+  const r = validateEnginePlanCpa(...args);
+  return { ...r, items: r.items.filter((i) => i.mode !== 'alone' && i.tool !== 'word_problem') };
+};
 
 const GRADES = [1, 2, 3];
 const combos = [];

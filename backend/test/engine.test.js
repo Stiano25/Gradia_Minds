@@ -65,10 +65,12 @@ test('plan validation keeps good items, drops bad numbers, falls back the rest',
     ]
   };
   const { items, notEngine } = validateEnginePlan(raw, { outcomes, gradeNumber: 3 });
-  assert.equal(items.length, 2); // show + one valid try (40−3 invalid, duplicate dropped)
+  // show + one valid try (40−3 invalid, duplicate dropped), then the CPA word steps (3-digit: Grade 3 joining/taking away stories)
+  assert.deepEqual(items.map((i) => i.mode), ['show', 'try', 'try', 'try', 'alone', 'alone']);
   assert.equal(items[0].mode, 'show');
   assert.deepEqual(items[0].numbers, { a: 134, b: 8 });
   assert.equal(items[1].mode, 'try');
+  assert.equal(items[1].tool, 'number_line');
   assert.deepEqual(notEngine.map((o) => o.outcomeIndex), [1]);
 });
 
@@ -79,7 +81,7 @@ test('plan validation rejects invented methods, unknown things and Grade 1 numbe
   const big = validateEnginePlan({ items: [{ outcome: 1, method: 'jump_back_to_ten', show: { a: 34, b: 8 } }] }, { outcomes, gradeNumber: 1 });
   assert.equal(big.items.length, 0);
   const ok = validateEnginePlan({ items: [{ outcome: 1, method: 'jump_back_to_ten', thing: 'unicorn', show: { a: 14, b: 6 } }] }, { outcomes, gradeNumber: 1 });
-  assert.equal(ok.items.length, 1);
+  assert.equal(ok.items.length, 5); // show + the CPA word steps (no tool try was given)
   assert.equal(ok.items[0].thing, 'mango'); // unknown thing replaced by a safe default
 });
 
