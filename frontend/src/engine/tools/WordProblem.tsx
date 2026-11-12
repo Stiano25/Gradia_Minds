@@ -38,6 +38,9 @@ export type WordProblemItem = {
   representation?: Representation
 }
 
+/** Approved words for a story: the sentence still holds {a} and {b}, filled here from the story's own two known numbers. */
+export type StoryContext = { setting: string; names: string[]; thing: string; sentence: string }
+
 type Props = {
   item: WordProblemItem
   modes?: OfferedMode[]
@@ -46,6 +49,8 @@ type Props = {
   autoStart?: boolean
   onNewStory?: () => void
   onEvent?: (e: ToolEvent) => void
+  /** Optional approved story words. When given (levels 2 to 5, two known numbers) they replace the default story text. */
+  storyContext?: StoryContext
 }
 
 type Prog = { read: boolean; found: string[]; asked: boolean; story: boolean; built: string[]; sign: boolean; answered: boolean; blanks: string[] }
@@ -61,7 +66,7 @@ const MISS_NOTES: Record<StepErrorKind, string> = {
 const SHOW_PAUSE = 1000
 
 /** Word problems: read a story, find what matters, pick the picture, build the sum, answer, check. */
-export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew = false, autoStart = false, onNewStory, onEvent }: Props) => {
+export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew = false, autoStart = false, onNewStory, onEvent, storyContext }: Props) => {
   const rep: Representation = representation ?? item.representation ?? 'pictorial'
   const story = useMemo(
     () => makeStory({ storyType: item.storyType, grade: item.grade, ladderLevel: item.ladderLevel, seed: item.seed, thingId: item.thing }),
@@ -75,7 +80,18 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const unknownRole = roleOfUnknown(story)
   const known = knownRoles(story, order)
   const knownValues = known.map((r) => story.numbers[r])
-  const qIdx = level >= 3 && level <= 5 ? story.sentences.findIndex((s) => s.text === story.question) : -1
+  const shownSentences = useMemo(() => {
+    if (!storyContext || level < 2 || level > 5 || known.length !== 2) return story.sentences
+    const tokens: StoryToken[] = storyContext.sentence
+      .split(/(\{a\}|\{b\})/)
+      .filter((t) => t !== '')
+      .map((t) => (t === '{a}' || t === '{b}' ? { text: String(story.numbers[known[t === '{a}' ? 0 : 1]]), role: 'number' as const, ref: known[t === '{a}' ? 0 : 1] } : { text: t, role: 'other' as const }))
+    const own = { text: storyContext.sentence, tokens }
+    const asked = story.sentences.find((x) => x.text === story.question)
+    if (level < 3 || !asked) return [own]
+    return story.sentences.indexOf(asked) === 0 ? [asked, own] : [own, asked]
+  }, [storyContext, story, level, known])
+  const qIdx = level >= 3 && level <= 5 ? shownSentences.findIndex((s) => s.text === story.question) : -1
   const chips = useMemo(() => numberChips(story, level >= 6 ? order.map((r) => story.numbers[r]) : knownValues), [story, level, order, knownValues])
   const thingWord = thingName(story.thingId, 2)
   /** The Story step is a decision: which kind of story is it? */
@@ -446,7 +462,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   }
 
   const sentenceView = (si: number) => {
-    const s = story.sentences[si]
+    const s = shownSentences[si]
     let firstAsk = true
     return (
       <p
@@ -538,7 +554,10 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
 
       {level >= 2 && (
         <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
-          {story.sentences.map((_, si) => sentenceView(si))}
+          {shownSentences !== story.sentences && storyContext?.setting ? (
+            <p className="text-sm font-extrabold uppercase tracking-wider text-slate-500">{storyContext.setting}</p>
+          ) : null}
+          {shownSentences.map((_, si) => sentenceView(si))}
           {level === 2 && <p className="font-brand-body text-xl font-semibold text-brand-ink sm:text-2xl">{story.question}</p>}
           {level >= 2 && level <= 5 && story.wordChips.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1" aria-label="Words to know">

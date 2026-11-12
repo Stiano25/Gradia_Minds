@@ -9,7 +9,7 @@ import { api } from '@/lib/api'
  * plays it, reports how it went and moves on. The child never picks a mode.
  */
 
-type Why = { decision?: string; text?: string }
+type Why = { decision?: string; text?: string; childPrompt?: string; explanation?: string }
 type Activity = {
   stepId: string
   stageIndex: number
@@ -39,7 +39,7 @@ const WhyQuestion = ({ why, onDone, busy }: { why: Why; onDone: () => void; busy
       <p className="font-brand text-xl font-bold text-ev-ink sm:text-2xl">Let's think about why.</p>
       {decision ? (
         <>
-          <p className="text-lg font-semibold text-slate-800">{decision.prompt}</p>
+          <p className="text-lg font-semibold text-slate-800">{why.childPrompt || decision.prompt}</p>
           <div className="flex flex-wrap gap-3">
             {decision.options.map((o) => (
               <button
@@ -57,7 +57,7 @@ const WhyQuestion = ({ why, onDone, busy }: { why: Why; onDone: () => void; busy
         </>
       ) : (
         <>
-          <p className="text-lg font-semibold text-slate-800">{why.text || 'Think about how you solved it. Why did it work?'}</p>
+          <p className="text-lg font-semibold text-slate-800">{why.childPrompt || why.text || 'Think about how you solved it. Why did it work?'}</p>
           {!thought ? (
             <button type="button" onClick={() => setThought(true)} className={learnerButton('secondary', 'lg')}>
               I thought about it
@@ -67,6 +67,7 @@ const WhyQuestion = ({ why, onDone, busy }: { why: Why; onDone: () => void; busy
           )}
         </>
       )}
+      {answered && why.explanation ? <p className="text-lg font-semibold text-violet-700">{why.explanation}</p> : null}
       {answered ? (
         <button type="button" onClick={onDone} disabled={busy} className={learnerButton('green', 'lg')}>
           Continue

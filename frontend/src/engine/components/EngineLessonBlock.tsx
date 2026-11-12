@@ -109,6 +109,20 @@ export const EngineLessonBlock = ({
         </p>
       ) : null}
       {story ? <p className="text-lg font-semibold text-slate-800">{story}</p> : null}
+      {step.kind === 'watch' && step.item.narration ? (
+        <div className="space-y-2 rounded-2xl bg-violet-50 p-4" data-engine-narration>
+          {step.item.narration.intro ? <p className="font-brand text-xl font-bold text-ev-ink sm:text-2xl">{step.item.narration.intro}</p> : null}
+          {step.item.narration.lines.length > 0 ? (
+            <ul className="space-y-1">
+              {step.item.narration.lines.map((line, i) => (
+                <li key={i} className="text-lg font-semibold text-violet-800 sm:text-xl">
+                  {line}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
       <EngineTool
         key={step.item.id}
         item={step.item}

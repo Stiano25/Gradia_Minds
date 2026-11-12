@@ -24,6 +24,10 @@ export type EngineLessonItem = {
   /** Place value tools (bundles, base_ten, place_value_chart): what to do (build, trade_up, trade_down, read, compare, expanded). */
   task?: string
   representation?: 'concrete' | 'pictorial' | 'abstract'
+  /** Approved words for a show item (step path): numbers already filled in. */
+  narration?: { intro: string; lines: string[] }
+  /** Approved words for a word item (step path): the sentence still holds {a} and {b}. */
+  storyContext?: { setting: string; names: string[]; thing: string; sentence: string }
 }
 
 export type EngineLessonPlan = {

@@ -43,6 +43,34 @@ const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
 
+export type SkillMapStep = {
+  id: string
+  grade: number
+  subStrand: string
+  title: string
+  kind: 'core' | 'added' | 'stretch'
+  gap?: string | null
+  stages: { kind: string; tool?: string; storyType?: string }[]
+  why?: { decision?: string; text?: string } | null
+  buildsOn?: string[]
+  outcome?: string
+}
+export type StepContent = {
+  showMe?: { intro: string; lines: string[] }
+  stories?: { setting: string; names: string[]; thing: string; sentence: string }[]
+  why?: { childPrompt: string; explanation: string }
+}
+export type StepContentRow = {
+  id: string
+  step_id: string
+  version: number
+  status: 'draft' | 'approved' | 'rejected'
+  content: StepContent
+  provider?: string | null
+}
+export type StepContentItem = { stepId: string; latest: StepContentRow | null; approved: StepContentRow | null }
+export type StepContentGenerateResult = { stepId: string; ok: boolean; row?: StepContentRow; problems?: string[] }
+
 class ApiClient {
   private baseUrl: string;
 
@@ -91,11 +119,13 @@ class ApiClient {
         code?: string;
         error?: string;
         status?: number;
+        problems?: string[];
       };
       if (error.details) errorObj.details = error.details;
       if (error.hint) errorObj.hint = error.hint;
       if (error.code) errorObj.code = error.code;
       if (error.error) errorObj.error = error.error;
+      if (Array.isArray(error.problems)) errorObj.problems = error.problems;
       errorObj.status = response.status;
       throw errorObj;
     }
@@ -205,6 +235,30 @@ class ApiClient {
         method: 'PATCH',
         body: JSON.stringify({ question }),
       }),
+
+    // Step content (words for skill-map steps)
+    getSkillMap: () => this.request<{ steps: SkillMapStep[] }>('/admin/skill-map'),
+    listStepContent: (params?: { grade?: number | string; subStrand?: string }) => {
+      const qs = new URLSearchParams()
+      if (params?.grade) qs.set('grade', String(params.grade))
+      if (params?.subStrand) qs.set('subStrand', params.subStrand)
+      const suffix = qs.toString() ? `?${qs.toString()}` : ''
+      return this.request<{ items: StepContentItem[] }>(`/admin/step-content${suffix}`)
+    },
+    generateStepContent: (body: { stepId: string } | { grade: number; subStrand: string }) =>
+      this.request<{ results: StepContentGenerateResult[] }>('/admin/step-content/generate', {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    updateStepContent: (id: string, content: StepContent) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ content }),
+      }),
+    approveStepContent: (id: string) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}/approve`, { method: 'POST' }),
+    rejectStepContent: (id: string) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}/reject`, { method: 'POST' }),
 
     listPrerequisiteEdges: (params?: { status?: string; limit?: number }) => {
       const qs = new URLSearchParams()

@@ -4,7 +4,7 @@ import type { EngineLessonItem } from '../lessonPlan'
 import { CountingTray } from '../tools/CountingTray'
 import { NumberLineTool } from '../tools/NumberLineTool'
 import { TenFrame } from '../tools/TenFrame'
-import { WordProblem } from '../tools/WordProblem'
+import { WordProblem, type StoryContext } from '../tools/WordProblem'
 import { Bundles } from '../tools/placeValue/Bundles'
 import { BaseTen } from '../tools/placeValue/BaseTen'
 import { PlaceValueChart } from '../tools/placeValue/PlaceValueChart'
@@ -42,6 +42,8 @@ type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | '
   /** Number concept and groups items from the planner carry their numbers here (numbers.a and numbers.b also work). */
   n?: number
   b?: number
+  /** Word problems: approved story words from the step path. */
+  storyContext?: StoryContext
 }
 
 type EngineToolProps = {
@@ -157,7 +159,7 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
       thing: item.thing,
       representation: item.representation,
     }
-    return <WordProblem item={word} modes={modes} allowNew={allowNew} autoStart={autoStart} onNewStory={onNewStory} onEvent={onEvent} />
+    return <WordProblem item={word} modes={modes} allowNew={allowNew} autoStart={autoStart} onNewStory={onNewStory} onEvent={onEvent} storyContext={item.storyContext} />
   }
   const common = { thingId: item.thing, methodId: item.method, numbers: item.numbers, modes, allowNew, autoStart, grade, onNumbersChange, onEvent }
   if (tool === 'counting_tray') return <CountingTray {...common} />
