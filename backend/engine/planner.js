@@ -45,7 +45,19 @@ export const isEngineScope = (ctx) => {
   return /math/.test(subject) && /number/.test(strand);
 };
 
-export const buildEnginePlanPrompt = (ctx, { title, outcomes }) => {
+/** Plain-language scope check for the admin UI: { ok, reason }. */
+export const engineScopeCheck = (ctx) => {
+  if (isEngineScope(ctx)) return { ok: true, reason: null };
+  const subject = ctx?.subject?.name || 'this subject';
+  const strand = ctx?.strand?.name || 'this strand';
+  const grade = ctx?.gradeNumber != null ? ` (Grade ${ctx.gradeNumber})` : '';
+  return {
+    ok: false,
+    reason: `The teaching engine doesn't cover ${subject} · ${strand}${grade} yet, so lessons can't be generated for it. Today it covers Grade 1–3 Mathematics, Numbers.`
+  };
+};
+
+export const buildEnginePlanPrompt =(ctx, { title, outcomes }) => {
   const methods = methodsForGrade(ctx.gradeNumber);
   const menu = methods
     .map((m) => `- id "${m.id}" (${m.op === 'add' ? 'addition' : m.op === 'sub' ? 'subtraction' : m.op === 'skip' ? 'skip counting' : 'counting'}, tool: ${m.tool}): ${m.teaches}\n  Numbers rule: ${m.ruleFor(ctx.gradeNumber)}\n  Example numbers: ${JSON.stringify(m.exampleFor(ctx.gradeNumber))}`)

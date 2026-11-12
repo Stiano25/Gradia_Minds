@@ -89,7 +89,8 @@ export const createAIGeneratedLessons = async (req, res) => {
         send({
           type: 'error',
           percent: 100,
-          message: error.message || 'Failed to generate AI lessons'
+          message: error.message || 'Failed to generate AI lessons',
+          ...(error.code === 'ENGINE_SCOPE' ? { code: 'ENGINE_SCOPE' } : {})
         });
       }
       return res.end();
@@ -112,6 +113,9 @@ export const createAIGeneratedLessons = async (req, res) => {
     res.setHeader('X-Generation-Output-Tokens', String(usage.outputTokens));
     res.status(201).json(lessons);
   } catch (error) {
+    if (error.code === 'ENGINE_SCOPE') {
+      return res.status(422).json({ error: error.message, code: 'ENGINE_SCOPE' });
+    }
     console.error('Error generating AI lessons:', error);
     res.status(500).json({ error: error.message || 'Failed to generate AI lessons' });
   }

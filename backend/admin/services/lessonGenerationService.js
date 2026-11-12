@@ -1,6 +1,6 @@
 import { cleanHint } from '../../utils/questionHint.js';
 import { generateContent } from '../../providers/contentProvider.js';
-import { planEngineItems, isEngineScope, ENGINE_PLAN_VERSION } from '../../engine/planner.js';
+import { planEngineItems, isEngineScope, engineScopeCheck,ENGINE_PLAN_VERSION } from '../../engine/planner.js';
 import { buildEngineQuizQuestions } from '../../engine/quizItems.js';
 import { buildTopicQuizQuestions } from '../../engine/topicQuiz.js';
 import { splitOutcomeCoverage, applyEngineVisualPolicy } from '../../engine/coverage.js';
@@ -1526,6 +1526,13 @@ export const generateLessonsFromSubStrand = async (
     const total = Math.max(1, Number(numberOfLessons) || 2);
     reportProgress(onProgress, 4, 'Loading curriculum…');
     const ctx = await loadGenerationContext(subStrandId);
+
+    const scope = engineScopeCheck(ctx);
+    if (!scope.ok) {
+      const scopeErr = new Error(scope.reason);
+      scopeErr.code = 'ENGINE_SCOPE';
+      throw scopeErr;
+    }
 
     reportProgress(onProgress, 12, 'Retrieving exam exemplars…');
 

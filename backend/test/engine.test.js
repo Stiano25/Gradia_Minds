@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import * as jb from '../engine/methods/jumpBackToTen.js';
 import { ENGINE_THINGS } from '../engine/catalog.js';
-import { isEngineScope, validateEnginePlan, buildEnginePlanPrompt } from '../engine/planner.js';
+import { isEngineScope, engineScopeCheck, validateEnginePlan, buildEnginePlanPrompt } from '../engine/planner.js';
 import { METHODS, getMethod, methodsForGrade } from '../engine/methods/index.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -54,6 +54,16 @@ test('engine scope: Grade 1–3 maths, Numbers strand only', () => {
   assert.equal(isEngineScope(ctx(3, 'Mathematics', 'Measurement')), false);
   assert.equal(isEngineScope(ctx(4, 'Mathematics', 'Numbers')), false);
   assert.equal(isEngineScope(ctx(2, 'English', 'Numbers')), false);
+});
+
+test('engineScopeCheck returns ok or a plain reason', () => {
+  const ctx = (grade, subject, strand) => ({ gradeNumber: grade, subject: { name: subject }, strand: { name: strand } });
+  assert.equal(engineScopeCheck(ctx(2, 'Mathematics', 'Numbers')).ok, true);
+  const eng = engineScopeCheck(ctx(2, 'English', 'Reading'));
+  assert.equal(eng.ok, false);
+  assert.match(eng.reason, /doesn't cover English · Reading \(Grade 2\)/);
+  assert.equal(engineScopeCheck(ctx(4, 'Mathematics', 'Numbers')).ok, false);
+  assert.equal(engineScopeCheck(ctx(2, 'Mathematics', 'Measurement')).ok, false);
 });
 
 test('plan validation keeps good items, drops bad numbers, falls back the rest', () => {
