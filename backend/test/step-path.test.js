@@ -98,6 +98,7 @@ test('service: a new child gets the first open Grade 1 step with show me', async
   assert.equal(next.type, 'step');
   assert.equal(next.stepId, first.id);
   assert.equal(next.showMe, true);
+  assert.equal(next.childTitle, first.childTitle);
   assert.equal(next.activity.showMe, true);
   assert.equal(next.activity.items[0].mode, 'show');
 });

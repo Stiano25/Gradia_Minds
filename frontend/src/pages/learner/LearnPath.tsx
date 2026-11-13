@@ -18,8 +18,9 @@ type Activity = {
   items: EngineLessonItem[]
   why?: Why
   title?: string
+  childTitle?: string
 }
-type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; showReason?: 'new' | 'struggle' | null; activity?: Activity | null }
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; showReason?: 'new' | 'struggle' | null; activity?: Activity | null }
 type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result'
 type Result = { headline: string; detail: string }
 
@@ -53,7 +54,7 @@ const WhyQuestion = ({ why, onDone, busy }: { why: Why; onDone: () => void; busy
               </button>
             ))}
           </div>
-          {answered ? <p className="text-lg font-semibold text-violet-700">{decision.rule}</p> : null}
+          {answered && !why.explanation ? <p className="text-lg font-semibold text-violet-700">{decision.rule}</p> : null}
         </>
       ) : (
         <>
@@ -98,7 +99,7 @@ export const LearnPath = () => {
         return
       }
       results.current = []
-      setActivity({ ...next.activity, title: next.title ?? next.activity.title })
+      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle })
       setRetrying(next.showReason ? next.showReason === 'struggle' : !!next.activity.showMe && lastMissed.current === next.activity.stepId)
       setRound((r) => r + 1)
       setPhase('playing')
@@ -111,6 +112,11 @@ export const LearnPath = () => {
   useEffect(() => {
     void load()
   }, [load])
+
+  // a new card (activity, why question or result) always starts at the top
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [phase])
 
   const plan = useMemo<EngineLessonPlan | null>(() => {
     if (!activity) return null
@@ -168,6 +174,7 @@ export const LearnPath = () => {
     setPhase('result')
   }
 
+  const headTitle = activity?.childTitle || activity?.title
   const header = !activity
     ? ''
     : activity.review
@@ -175,11 +182,11 @@ export const LearnPath = () => {
       : activity.showMe
         ? retrying
           ? "Let's try again together"
-          : activity.title
-            ? `Let's learn: ${activity.title}`
+          : headTitle
+            ? `Let's learn: ${headTitle}`
             : "Let's learn something new"
-        : activity.title
-          ? `Let's practise: ${activity.title}`
+        : headTitle
+          ? `Let's practise: ${headTitle}`
           : "Let's practise"
 
   return (

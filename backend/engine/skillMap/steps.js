@@ -11,6 +11,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Sort objects by one rule (colour, shape, size)",
+    childTitle: "Sort by one rule",
     kind: "core",
     stages: [
       {"tool":"sorting","kind":"pack"},
@@ -25,6 +26,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Pair and match objects one to one",
+    childTitle: "Match one to one",
     kind: "core",
     stages: [
       {"tool":"compare_sets","kind":"pack","task":"compare_match"},
@@ -39,6 +41,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Order objects smallest to biggest and back",
+    childTitle: "Small to big",
     kind: "core",
     stages: [
       {"tool":"sorting","kind":"pack","task":"order_size"},
@@ -53,6 +56,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Make and continue a pattern with objects",
+    childTitle: "Make a pattern",
     kind: "core",
     stages: [
       {"tool":"patterns","kind":"pack"},
@@ -67,6 +71,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "See 1 to 6 without counting",
+    childTitle: "See it without counting",
     kind: "added",
     stages: [
       {"tool":"quick_looks","kind":"pack","task":"look_dice","tasks":["look_dice","look_frame","look_scatter"]},
@@ -81,6 +86,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Count objects, touching each once",
+    childTitle: "Count each once",
     kind: "added",
     stages: [
       {"tool":"counting","kind":"pack","task":"count_line","tasks":["count_line","count_scattered"]},
@@ -95,6 +101,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Say number names in order to 50",
+    childTitle: "Say numbers in order",
     kind: "core",
     stages: [
       {"tool":"counting","kind":"pack","task":"count_line"},
@@ -110,6 +117,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "Show numbers 1 to 30 with objects",
+    childTitle: "Show numbers with things",
     kind: "core",
     stages: [
       {"tool":"counting","kind":"pack"},
@@ -125,6 +133,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "concept",
     title: "A group has one count, however you move it",
+    childTitle: "Same count, moved",
     kind: "core",
     stages: [
       {"tool":"counting","kind":"pack","task":"count_scattered"},
@@ -139,6 +148,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Count forward to 100",
+    childTitle: "Count to 100",
     kind: "core",
     stages: [
       {"tool":"number_line","kind":"pack","levels":[0,1,2,3]},
@@ -154,6 +164,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Count backward from 100",
+    childTitle: "Count back from 100",
     kind: "core",
     stages: [
       {"tool":"number_line","kind":"pack"},
@@ -169,6 +180,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Show numbers 1 to 50 with objects",
+    childTitle: "Show numbers to 50",
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack","task":"build"},
@@ -184,6 +196,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Teen numbers are ten and some more",
+    childTitle: "Teen numbers",
     kind: "added",
     stages: [
       {"tool":"ten_frame","kind":"pack"},
@@ -199,6 +212,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Tens and ones place value",
+    childTitle: "Tens and ones",
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack","task":"trade_up"},
@@ -215,6 +229,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Read and write 1 to 50 in figures",
+    childTitle: "Write numbers to 50",
     kind: "core",
     stages: [
       {"tool":"place_value_chart","kind":"pack","task":"read"},
@@ -230,6 +245,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Write 1 to 10 in words",
+    childTitle: "Number words to ten",
     kind: "core",
     stages: [
       {"tool":"number_words","kind":"pack"},
@@ -244,6 +260,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Compare two numbers",
+    childTitle: "Which is more?",
     kind: "added",
     stages: [
       {"tool":"compare_sets","kind":"pack","task":"compare_count"},
@@ -259,6 +276,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "whole_numbers",
     title: "Missing numbers in patterns to 20",
+    childTitle: "Find the missing number",
     kind: "core",
     stages: [
       {"tool":"number_line","kind":"pack"},
@@ -274,6 +292,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Number bonds to 5, then to 10",
+    childTitle: "Number bonds",
     kind: "added",
     stages: [
       {"tool":"number_bonds","kind":"pack","task":"bond_whole","tasks":["bond_whole","bond_missing","bond_ways"]},
@@ -288,6 +307,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Adding is putting groups together",
+    childTitle: "Put groups together",
     kind: "core",
     stages: [
       {"tool":"count_all","kind":"method"},
@@ -303,6 +323,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Use + and = in a sentence",
+    childTitle: "Add in a sentence",
     kind: "core",
     stages: [
       {"kind":"word","storyType":"joining","levels":[0,1]},
@@ -317,6 +338,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add two single digits, sum up to 10",
+    childTitle: "Add two numbers",
     kind: "core",
     stages: [
       {"tool":"count_all","kind":"method"},
@@ -333,6 +355,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add three single digits, sum up to 10",
+    childTitle: "Add three numbers",
     kind: "core",
     stages: [
       {"tool":"add_three","kind":"method"},
@@ -347,6 +370,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, no regrouping, sum up to 100",
+    childTitle: "Add ones to tens",
     kind: "core",
     stages: [
       {"tool":"count_on","kind":"method"},
@@ -364,6 +388,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add multiples of 10 up to 100, vertically",
+    childTitle: "Add tens",
     kind: "core",
     stages: [
       {"tool":"skip_count","kind":"method","jump":10},
@@ -381,6 +406,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Missing numbers in addition patterns to 100",
+    childTitle: "Missing add numbers",
     kind: "core",
     stages: [
       {"tool":"skip_count","kind":"method"},
@@ -397,6 +423,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Make a ten to add, sum 11 to 18",
+    childTitle: "Make a ten",
     kind: "stretch",
     stages: [
       {"tool":"make_ten","kind":"method"},
@@ -412,6 +439,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Subtracting is taking away",
+    childTitle: "Take away",
     kind: "core",
     stages: [
       {"tool":"take_away","kind":"method"},
@@ -427,6 +455,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Use − and = in a sentence",
+    childTitle: "Take away in a sentence",
     kind: "core",
     stages: [
       {"kind":"word","storyType":"taking_away","levels":[0,1]},
@@ -441,6 +470,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Subtract single digits",
+    childTitle: "Take away small numbers",
     kind: "core",
     stages: [
       {"tool":"take_away","kind":"method"},
@@ -457,6 +487,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Take a 1-digit from a 2-digit number using facts",
+    childTitle: "Take ones from tens",
     kind: "core",
     stages: [
       {"tool":"count_back","kind":"method"},
@@ -473,6 +504,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Adding and subtracting undo each other",
+    childTitle: "Add and take away",
     kind: "core",
     stages: [
       {"tool":"count_up_missing","kind":"method"},
@@ -488,6 +520,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Comparing: how many more?",
+    childTitle: "How many more?",
     kind: "added",
     stages: [
       {"kind":"word","storyType":"comparing","levels":[0,1]},
@@ -502,6 +535,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Subtract multiples of 10 up to 90",
+    childTitle: "Take away tens",
     kind: "core",
     stages: [
       {"tool":"skip_count","kind":"method"},
@@ -518,6 +552,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Missing numbers in subtraction patterns to 100",
+    childTitle: "Missing take-away numbers",
     kind: "core",
     stages: [
       {"tool":"hundred_chart","kind":"pack","task":"missing"},
@@ -533,6 +568,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "concept",
     title: "Show numbers 1 to 100 with objects around them",
+    childTitle: "Show numbers to 100",
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack","task":"build"},
@@ -548,6 +584,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "concept",
     title: "Read numbers 1 to 100 in figures",
+    childTitle: "Read numbers to 100",
     kind: "core",
     stages: [
       {"tool":"hundred_chart","kind":"pack","task":"find"},
@@ -563,6 +600,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Count forward and back to 100 from any number",
+    childTitle: "Count from any number",
     kind: "core",
     stages: [
       {"tool":"number_line","kind":"pack"},
@@ -578,6 +616,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Place value up to hundreds",
+    childTitle: "Hundreds, tens, ones",
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack","task":"trade_up","tasks":["trade_up","trade_down"]},
@@ -594,6 +633,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Write a number as hundreds + tens + ones",
+    childTitle: "Break up a number",
     kind: "added",
     stages: [
       {"tool":"place_value_chart","kind":"pack","task":"expanded"},
@@ -608,6 +648,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Compare numbers using place value, with < and >",
+    childTitle: "Bigger or smaller",
     kind: "added",
     stages: [
       {"tool":"base_ten","kind":"pack","task":"compare"},
@@ -623,6 +664,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Read and write 1 to 20 in words",
+    childTitle: "Number words to twenty",
     kind: "core",
     stages: [
       {"tool":"number_words","kind":"pack","task":"words_build","tasks":["words_build","words_match"]},
@@ -637,6 +679,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Skip on the number line by 2, 5 and 10",
+    childTitle: "Skip counting",
     kind: "core",
     stages: [
       {"tool":"skip_line","kind":"pack","task":"skip_count"},
@@ -652,6 +695,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "whole_numbers",
     title: "Missing numbers in patterns to 100",
+    childTitle: "Missing numbers to 100",
     kind: "core",
     stages: [
       {"tool":"hundred_chart","kind":"pack","task":"missing"},
@@ -667,6 +711,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "fractions",
     title: "Equal shares are fair shares",
+    childTitle: "Fair shares",
     kind: "added",
     stages: [
       {"tool":"fair_shares","kind":"pack","task":"cut_shade"},
@@ -681,6 +726,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "fractions",
     title: "A half is one of 2 equal parts of a whole",
+    childTitle: "Halves",
     kind: "core",
     stages: [
       {"tool":"fair_shares","kind":"pack"},
@@ -697,6 +743,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "fractions",
     title: "A quarter is one of 4 equal parts of a whole",
+    childTitle: "Quarters",
     kind: "core",
     stages: [
       {"tool":"fair_shares","kind":"pack"},
@@ -713,6 +760,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Make a ten to add, sum 11 to 18",
+    childTitle: "Make a ten again",
     kind: "core",
     stages: [
       {"tool":"make_ten","kind":"method"},
@@ -728,6 +776,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, no regrouping",
+    childTitle: "Add ones, no carrying",
     kind: "core",
     stages: [
       {"tool":"count_on","kind":"method"},
@@ -744,6 +793,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, with regrouping",
+    childTitle: "Add ones and carry",
     kind: "core",
     stages: [
       {"tool":"jump_forward_to_ten","kind":"method"},
@@ -760,6 +810,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add three single digits, sum up to 20",
+    childTitle: "Add three to twenty",
     kind: "core",
     stages: [
       {"tool":"add_three","kind":"method"},
@@ -774,6 +825,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add two 2-digit numbers, no regrouping",
+    childTitle: "Add tens and ones",
     kind: "core",
     stages: [
       {"tool":"add_tens_ones","kind":"method"},
@@ -790,6 +842,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add two 2-digit numbers, with regrouping, sum up to 100",
+    childTitle: "Add two numbers, carry",
     kind: "core",
     stages: [
       {"tool":"add_tens_ones","kind":"method"},
@@ -806,6 +859,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Missing numbers in addition patterns to 100",
+    childTitle: "Missing numbers to 100",
     kind: "core",
     stages: [
       {"tool":"count_up_missing","kind":"method"},
@@ -822,6 +876,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "subtraction",
     title: "Subtract up to 2-digit numbers, no regrouping",
+    childTitle: "Take away 2-digit numbers",
     kind: "core",
     stages: [
       {"tool":"count_back","kind":"method"},
@@ -839,6 +894,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "subtraction",
     title: "Adding and subtracting undo each other, to 100",
+    childTitle: "Add and take, undo it",
     kind: "core",
     stages: [
       {"tool":"count_up_missing","kind":"method"},
@@ -854,6 +910,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "subtraction",
     title: "Missing numbers in 2-digit subtraction",
+    childTitle: "Find the missing take-away",
     kind: "core",
     stages: [
       {"tool":"count_up_missing","kind":"method"},
@@ -869,6 +926,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "subtraction",
     title: "Missing numbers in subtraction patterns to 100",
+    childTitle: "Missing take-away patterns",
     kind: "core",
     stages: [
       {"tool":"hundred_chart","kind":"pack","task":"missing"},
@@ -885,6 +943,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "subtraction",
     title: "Subtract with regrouping",
+    childTitle: "Take away and swap",
     kind: "stretch",
     stages: [
       {"tool":"jump_back_to_ten","kind":"method"},
@@ -901,6 +960,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "multiplication",
     title: "Equal groups",
+    childTitle: "Equal groups",
     kind: "added",
     stages: [
       {"tool":"equal_groups","kind":"pack","task":"groups_equal","tasks":["groups_equal","groups_make"]},
@@ -916,6 +976,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "multiplication",
     title: "Multiplication is repeated addition, numbers 1 to 5, up to 5 times",
+    childTitle: "Adding the same again",
     kind: "core",
     stages: [
       {"tool":"equal_groups","kind":"pack","task":"groups_count"},
@@ -932,6 +993,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "multiplication",
     title: "Write repeated addition with ×",
+    childTitle: "Write times sums",
     kind: "core",
     stages: [
       {"tool":"equal_groups","kind":"pack"},
@@ -948,6 +1010,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "multiplication",
     title: "Multiply single digits by 1, 2, 3, 4, 5 and 10",
+    childTitle: "Times tables",
     kind: "core",
     stages: [
       {"tool":"arrays","kind":"pack","task":"array_read","tasks":["array_read","array_turn"]},
@@ -965,6 +1028,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "division",
     title: "Division is sharing equally",
+    childTitle: "Sharing equally",
     kind: "core",
     stages: [
       {"tool":"sharing_plates","kind":"pack","task":"share_one"},
@@ -980,6 +1044,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "division",
     title: "Division is making equal groups",
+    childTitle: "Make equal groups",
     kind: "core",
     stages: [
       {"tool":"sharing_plates","kind":"pack","task":"share_groups"},
@@ -996,6 +1061,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "division",
     title: "Write division with ÷",
+    childTitle: "Write with divide",
     kind: "core",
     stages: [
       {"kind":"word","storyType":"sharing","levels":[0,1,2]},
@@ -1010,6 +1076,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "division",
     title: "Divide up to 25 by 2, 3, 4 and 5, no remainder",
+    childTitle: "Share up to 25",
     kind: "core",
     stages: [
       {"tool":"sharing_plates","kind":"pack"},
@@ -1026,6 +1093,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "concept",
     title: "Ordinal numbers for position, 1st to 20th",
+    childTitle: "First, second, third",
     kind: "core",
     stages: [
       {"tool":"ordinals","kind":"pack"},
@@ -1040,6 +1108,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Count forward and back from 1 to 1,000",
+    childTitle: "Count to 1,000",
     kind: "core",
     stages: [
       {"tool":"number_line","kind":"pack"},
@@ -1055,6 +1124,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Place value up to thousands",
+    childTitle: "Thousands, hundreds, tens, ones",
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack"},
@@ -1071,6 +1141,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Zero holds a place",
+    childTitle: "Zero holds a place",
     kind: "added",
     stages: [
       {"tool":"place_value_chart","kind":"pack","task":"build","tasks":["build","read"]},
@@ -1085,6 +1156,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Read numbers 1 to 1,000 in figures",
+    childTitle: "Read big numbers",
     kind: "core",
     stages: [
       {"tool":"place_value_chart","kind":"pack","task":"read","tasks":["read","expanded"]},
@@ -1099,6 +1171,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Compare numbers up to 1,000",
+    childTitle: "Compare big numbers",
     kind: "added",
     stages: [
       {"tool":"base_ten","kind":"pack","task":"compare"},
@@ -1114,6 +1187,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Read and write 1 to 100 in words",
+    childTitle: "Number words to 100",
     kind: "core",
     stages: [
       {"tool":"number_words","kind":"pack"},
@@ -1128,6 +1202,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Skip on the number line, including by 100",
+    childTitle: "Skip by 100",
     kind: "core",
     stages: [
       {"tool":"skip_line","kind":"pack"},
@@ -1143,6 +1218,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "whole_numbers",
     title: "Missing numbers in patterns to 1,000",
+    childTitle: "Missing numbers to 1,000",
     kind: "core",
     stages: [
       {"tool":"hundred_chart","kind":"pack","task":"missing"},
@@ -1158,6 +1234,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "fractions",
     title: "An eighth is one of 8 equal parts of a whole",
+    childTitle: "Eighths",
     kind: "core",
     stages: [
       {"tool":"fair_shares","kind":"pack"},
@@ -1173,6 +1250,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "fractions",
     title: "A half of a group",
+    childTitle: "Half of a group",
     kind: "core",
     stages: [
       {"tool":"fraction_of_group","kind":"pack","task":"group_half"},
@@ -1187,6 +1265,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "fractions",
     title: "A quarter and an eighth of a group",
+    childTitle: "Parts of a group",
     kind: "core",
     stages: [
       {"tool":"fraction_of_group","kind":"pack","task":"group_quarter","tasks":["group_quarter","group_eighth"]},
@@ -1201,6 +1280,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "fractions",
     title: "Compare unit fractions",
+    childTitle: "Which part is bigger?",
     kind: "stretch",
     stages: [
       {"tool":"compare_fractions","kind":"pack","task":"compare_unit"},
@@ -1215,6 +1295,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Add a 3-digit and up to a 2-digit number, no regrouping",
+    childTitle: "Add hundreds",
     kind: "core",
     stages: [
       {"tool":"count_on","kind":"method"},
@@ -1232,6 +1313,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "The same, with one regrouping, sum up to 1,000",
+    childTitle: "Add hundreds and carry",
     kind: "core",
     stages: [
       {"tool":"jump_forward_to_ten","kind":"method"},
@@ -1248,6 +1330,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Add three single digits, sum up to 27",
+    childTitle: "Add three, bigger sums",
     kind: "core",
     stages: [
       {"tool":"add_three","kind":"method"},
@@ -1262,6 +1345,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Add two 3-digit numbers, no regrouping",
+    childTitle: "Add 3-digit numbers",
     kind: "core",
     stages: [
       {"tool":"column_board","kind":"pack","task":"column_add"},
@@ -1277,6 +1361,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Add two 3-digit numbers, one regrouping, sum up to 1,000",
+    childTitle: "Add 3-digit and carry",
     kind: "core",
     stages: [
       {"tool":"column_board","kind":"pack","task":"column_add"},
@@ -1292,6 +1377,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Missing numbers in addition patterns to 1,000",
+    childTitle: "Missing add numbers to 1,000",
     kind: "core",
     stages: [
       {"tool":"count_up_missing","kind":"method"},
@@ -1307,6 +1393,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Create addition patterns to 1,000",
+    childTitle: "Make add patterns",
     kind: "core",
     stages: [
       {"tool":"patterns","kind":"pack"},
@@ -1323,6 +1410,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "subtraction",
     title: "Subtract up to 3-digit numbers, no regrouping",
+    childTitle: "Take away hundreds",
     kind: "core",
     stages: [
       {"tool":"count_back","kind":"method"},
@@ -1340,6 +1428,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "subtraction",
     title: "Subtract with one regrouping",
+    childTitle: "Swap hundreds to take away",
     kind: "core",
     stages: [
       {"tool":"jump_back_to_ten","kind":"method"},
@@ -1356,6 +1445,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "subtraction",
     title: "Missing numbers in subtraction",
+    childTitle: "Find the missing part",
     kind: "core",
     stages: [
       {"tool":"count_up_missing","kind":"method"},
@@ -1371,6 +1461,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "subtraction",
     title: "Missing numbers in subtraction patterns to 1,000",
+    childTitle: "Missing patterns to 1,000",
     kind: "core",
     stages: [
       {"tool":"hundred_chart","kind":"pack"},
@@ -1387,6 +1478,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "multiplication",
     title: "Multiply by 6 to 10",
+    childTitle: "Times 6 to 10",
     kind: "core",
     stages: [
       {"tool":"skip_line","kind":"pack"},
@@ -1404,6 +1496,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "multiplication",
     title: "Multiply single digits by 1 to 10 in stories",
+    childTitle: "Times in stories",
     kind: "core",
     stages: [
       {"kind":"word","storyType":"equal_groups","levels":[0,1,2]},
@@ -1418,6 +1511,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "division",
     title: "Division as repeated subtraction, up to 5 times",
+    childTitle: "Take away again",
     kind: "core",
     stages: [
       {"tool":"repeated_subtraction","kind":"pack"},
@@ -1433,6 +1527,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "division",
     title: "Multiplication and division undo each other, up to 9 × 10",
+    childTitle: "Times and share undo",
     kind: "core",
     stages: [
       {"tool":"fact_family","kind":"pack"},

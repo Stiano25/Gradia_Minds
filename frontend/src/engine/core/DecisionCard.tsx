@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { newDecisionState, pickDecision, type DecisionPick, type DecisionPoint, type DecisionState } from './decision'
+import { SystemDrivenContext } from './SystemDriven'
 
 /**
  * Draws a decision point (see core/decision.ts for the behaviour) and the hook a tool uses to run one.
@@ -95,9 +96,13 @@ export const DecisionCard = ({
   showRule?: boolean
 }) => {
   const { point, state, highlight, interactive } = active
+  // System driven: the line above the picture already asks the question, so ask it once. After a miss that line
+  // shows the reason instead, so the question comes back here.
+  const systemDriven = useContext(SystemDrivenContext)
+  const askHere = !systemDriven || state.wrong.length > 0
   return (
     <div className="space-y-2 rounded-2xl border-2 border-brand-purple bg-white p-3" role="group" aria-label={point.prompt}>
-      <p className="font-brand text-xl font-bold text-brand-ink sm:text-2xl">{point.prompt}</p>
+      {askHere && <p className="font-brand text-xl font-bold text-brand-ink sm:text-2xl">{point.prompt}</p>}
       <div className="flex flex-wrap gap-2">
         {point.options.map((o) => {
           const lit = highlight === o.id

@@ -66,3 +66,14 @@ test('addition steps with tools end with a joining word stage', () => {
   assert.deepEqual(s.stages.map((x) => x.tool || x.storyType), ['count_all', 'count_on', 'joining']);
   assert.deepEqual(s.why, { decision: 'count_on_start', alsoDecisions: ['line_which'] });
 });
+
+test('every step has a short child title, unique within its sub-strand', () => {
+  const seen = new Set();
+  for (const s of SKILL_STEPS) {
+    assert.ok(typeof s.childTitle === 'string' && s.childTitle.trim(), `${s.id} has a childTitle`);
+    assert.ok(s.childTitle.trim().split(/\s+/).length <= 5, `${s.id} childTitle is at most 5 words`);
+    const key = `${s.subStrand}|${s.childTitle.toLowerCase()}`;
+    assert.ok(!seen.has(key), `${s.id} childTitle repeats in ${s.subStrand}`);
+    seen.add(key);
+  }
+});

@@ -59,10 +59,11 @@ const describeNext = async (states, grade, now, loadContent = null) => {
     try { content = (await loadContent(step.id)) || null; } catch { content = null; }
   }
   const title = step.title;
+  const childTitle = step.childTitle || step.title;
   const lastTwo = (state?.rounds || []).slice(-2);
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
-  if (next.type === 'review') return { ...next, title, activity: buildReviewActivity(step, state, { grade, seed, content }) };
-  return { ...next, title, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
+  if (next.type === 'review') return { ...next, title, childTitle, activity: buildReviewActivity(step, state, { grade, seed, content }) };
+  return { ...next, title, childTitle, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
 /** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */
