@@ -144,8 +144,9 @@ export const ParentDashboard = () => {
             <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-indigo-600" /></div>
           ) : progress ? (
             <>
-              <section className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+              <section className="grid grid-cols-2 gap-3 lg:grid-cols-6">
                 {[
+                  ['Steps finished', progress.summary.stepsTotal ? `${progress.summary.stepsFinished ?? 0} of ${progress.summary.stepsTotal}` : '-'],
                   ['Lessons completed', progress.summary.lessonsCompleted],
                   ['Average score', scoreLabel(progress.summary.averageScore)],
                   ['Mastery rate', scoreLabel(progress.summary.masteryRate)],

@@ -157,6 +157,8 @@ export interface LearnerProgressReport {
   learner?: { name?: string | null; grade?: string | null; email?: string | null }
   generatedAt?: string
   summary?: {
+    stepsFinished?: number
+    stepsTotal?: number
     lessonsTracked: number
     completed: number
     inProgress: number

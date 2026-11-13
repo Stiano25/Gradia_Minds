@@ -1,5 +1,6 @@
 import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
+import { summarizeSteps } from '../../admin/services/learnerReportMath.js';
 import * as skillMap from '../../engine/skillMap/index.js';
 
 const LINKS = 'parent_child_links';
@@ -100,6 +101,20 @@ export const getChildProgress = async (parentId, childId) => {
   if (!child || child.role !== 'learner') {
     throw Object.assign(new Error('Learner account not found'), { status: 404 });
   }
+
+  const stepStates = {};
+  try {
+    const { data: stepRows, error: stepError } = await getDbClient().from('learner_step_state').select('step_id, state').eq('learner_id', childId);
+    if (stepError) throw stepError;
+    for (const row of stepRows || []) {
+      let state = row.state;
+      if (typeof state === 'string') { try { state = JSON.parse(state); } catch { continue; } }
+      if (state && typeof state === 'object') stepStates[row.step_id] = state;
+    }
+  } catch (error) {
+    console.error('Error loading step progress:', error);
+  }
+  const steps = summarizeSteps(stepStates, child.grade);
 
   const db = getDbClient();
   const [progressRes, masteryRes, attemptsRes] = await Promise.all([
@@ -212,6 +227,8 @@ export const getChildProgress = async (parentId, childId) => {
   return {
     child: publicChild(child),
     summary: {
+      stepsFinished: steps.finished,
+      stepsTotal: steps.total,
       lessonsCompleted: progressRows.filter((row) => row.completed).length,
       lessonsStarted: progressRows.length,
       averageScore: percent(
