@@ -1,8 +1,9 @@
 import express from 'express';
-import { getSkillMap } from '../controllers/stepContentController.js';
+import { getSkillMap, preview } from '../controllers/stepContentController.js';
 
 const router = express.Router();
 
 router.get('/', getSkillMap);
+router.get('/:stepId/preview', preview);
 
 export default router;

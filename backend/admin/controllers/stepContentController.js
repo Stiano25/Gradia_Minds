@@ -15,6 +15,12 @@ export const getSkillMap = (req, res) => {
   });
 };
 
+export const preview = (req, res) => {
+  try {
+    res.json(service.previewStep(req.params.stepId));
+  } catch (error) { sendError(res, error, 'Failed to build the preview'); }
+};
+
 export const list = async (req, res) => {
   try {
     res.json({ items: await service.listStepContent({ grade: req.query.grade, subStrand: req.query.subStrand }) });

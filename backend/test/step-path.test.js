@@ -78,7 +78,9 @@ test('buildActivity: why is attached only when needsWhy is true', () => {
   const step = find((s) => s.why && s.stages.some((st) => st.kind !== 'word') && s.stages.length >= 2);
   const lastNonWord = step.stages.reduce((acc, st, i) => (st.kind !== 'word' ? i : acc), -1);
   const state = learning(lastNonWord, [{ correct: true, hinted: false, at: 1, stageIndex: lastNonWord }]);
-  assert.deepEqual(buildActivity(step, state, { grade: step.grade }).why, step.why);
+  const why = buildActivity(step, state, { grade: step.grade }).why;
+  assert.equal(why.decision, step.why.decision); // the engine adds its own short child prompt
+  assert.ok(why.childPrompt);
   assert.equal(buildActivity(step, { ...state, whyAsked: true }, { grade: step.grade }).why, undefined);
 });
 

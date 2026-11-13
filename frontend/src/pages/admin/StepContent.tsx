@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChatText, Sparkle, X } from '@phosphor-icons/react'
-import { api, type SkillMapStep, type StepContent, type StepContentItem, type StepContentRow } from '@/lib/api'
-import { registry } from '@/engine'
+import { api, type SkillMapStep, type StepContent, type StepContentItem, type StepContentRow, type StepPreview } from '@/lib/api'
 import { toast } from '@/store/useToastStore'
 import {
   Button, DataTable, EmptyState, Field, Notice, PageHeader, Panel, SectionTitle, SelectInput, StatusPill, TextArea, TextInput,
@@ -24,15 +23,6 @@ const statusOf = (item?: StepContentItem): Status => {
 const stageLabel = (s: SkillMapStep['stages'][number]) =>
   s.kind === 'word' ? `Word problem (${s.storyType ?? ''})` : `${s.tool ?? s.kind}`
 
-type ShowStage = { stageIndex: number; intro: string; lines: string[] }
-
-/** Show me entries in the new shape; the old shape { intro, lines } counts as stage 0. */
-const showStagesOf = (c: StepContent): ShowStage[] => {
-  const sm = c.showMe
-  if (!sm) return []
-  return 'stages' in sm ? sm.stages : [{ stageIndex: 0, intro: sm.intro, lines: sm.lines }]
-}
-
 const stageName = (step: SkillMapStep | null, i: number) => {
   const s = step?.stages[i]
   return s ? stageLabel(s) : `Stage ${i + 1}`
@@ -40,28 +30,12 @@ const stageName = (step: SkillMapStep | null, i: number) => {
 
 const clone = (c: StepContent): StepContent => JSON.parse(JSON.stringify(c))
 
-const whyQuestionOf = (step: SkillMapStep) => {
-  if (!step.why) return null
-  if (step.why.decision) {
-    const d = registry.catalog().decisions.find((x) => x.id === step.why?.decision)
-    if (d?.prompt) return d.prompt
-  }
-  return step.why.text || null
-}
+const needsStories = (s: SkillMapStep) => s.stages.some((x) => x.kind === 'word')
 
-/** Read-only view of one version of the words. */
-const ContentView = ({ content, step }: { content: StepContent; step: SkillMapStep | null }) => (
+/** Read-only view of the stories of one version (an old version may also hold Show me and why words; they are no longer used). */
+const ContentView = ({ content }: { content: StepContent }) => (
   <div className="space-y-3 text-[14px]">
-    {showStagesOf(content).map((st) => (
-      <div key={st.stageIndex}>
-        <p className="font-medium">Intro: {stageName(step, st.stageIndex)}</p>
-        <p>{st.intro}</p>
-        <ul className="mt-1 list-disc pl-5 text-adm-muted">
-          {st.lines.map((l, i) => <li key={i}>{l}</li>)}
-        </ul>
-      </div>
-    ))}
-    {content.stories && (
+    {content.stories?.length ? (
       <div>
         <p className="font-medium">Stories</p>
         <ul className="space-y-1.5">
@@ -74,26 +48,63 @@ const ContentView = ({ content, step }: { content: StepContent; step: SkillMapSt
           ))}
         </ul>
       </div>
-    )}
-    {content.why && (
-      <div>
-        <p className="font-medium">Why question</p>
-        <p>{content.why.childPrompt}</p>
-        <p className="text-adm-muted">{content.why.explanation}</p>
-      </div>
+    ) : (
+      <p className="text-adm-muted">No stories in this version.</p>
     )}
   </div>
 )
 
+/** What the engine writes itself: the Show me lines per stage (sample numbers, seed 1) and the why words. Read only. */
+const EnginePreview = ({ step }: { step: SkillMapStep }) => {
+  const [preview, setPreview] = useState<StepPreview | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let live = true
+    setPreview(null)
+    setError('')
+    api.admin
+      .getStepPreview(step.id)
+      .then((p) => { if (live) setPreview(p) })
+      .catch((err) => { if (live) setError(err instanceof Error ? err.message : 'Could not load the preview.') })
+    return () => { live = false }
+  }, [step.id])
+  if (error) return <Notice tone="danger">{error}</Notice>
+  if (!preview) return <p className="text-[14px] text-adm-muted">Loading what the engine writes...</p>
+  return (
+    <div className="space-y-3 text-[14px]">
+      {preview.stages.map((st) => (
+        <div key={st.stageIndex} className="rounded-xl bg-adm-surface p-3">
+          <p className="text-[13px] font-medium">Show me: {stageName(step, st.stageIndex)}</p>
+          {st.narration ? (
+            <>
+              <p>{st.narration.intro}</p>
+              <ul className="mt-1 list-disc pl-5 text-adm-muted">
+                {st.narration.lines.map((l, i) => <li key={i}>{l}</li>)}
+              </ul>
+            </>
+          ) : (
+            <p className="text-adm-muted">No sample available.</p>
+          )}
+          {st.problems.length > 0 && <p className="mt-1 text-[12px] text-deep-coral">{st.problems.join('; ')}</p>}
+        </div>
+      ))}
+      {preview.why && (
+        <div className="rounded-xl bg-adm-surface p-3">
+          <p className="text-[13px] font-medium">Why question</p>
+          <p>{preview.why.childPrompt}</p>
+          <p className="text-adm-muted">{preview.why.explanation}</p>
+        </div>
+      )}
+      <p className="text-[12px] text-adm-muted">The engine writes these itself from each tool's steps and each decision's rule. They use sample numbers and cannot be edited here.</p>
+    </div>
+  )
+}
+
 const Editor = ({
-  row, step, onChanged,
-}: { row: StepContentRow; step: SkillMapStep | null; onChanged: () => Promise<void> }) => {
-  // An old-shape draft is shown in the new shape (stage 0); saving writes the new shape.
-  const upgrade = (c: StepContent): StepContent => {
-    const k = clone(c)
-    if (k.showMe && !('stages' in k.showMe)) k.showMe = { stages: showStagesOf(k) }
-    return k
-  }
+  row, onChanged,
+}: { row: StepContentRow; onChanged: () => Promise<void> }) => {
+  // Only the stories are edited. Old drafts may still carry showMe and why; they are dropped here and on save.
+  const upgrade = (c: StepContent): StepContent => ({ stories: clone(c).stories ?? [] })
   const [form, setForm] = useState<StepContent>(() => upgrade(row.content))
   const [saved, setSaved] = useState<StepContent>(() => upgrade(row.content))
   const [busy, setBusy] = useState<'' | 'save' | 'approve' | 'reject'>('')
@@ -127,7 +138,7 @@ const Editor = ({
     try {
       if (kind === 'approve') await api.admin.approveStepContent(row.id)
       else await api.admin.rejectStepContent(row.id)
-      toast.success(kind === 'approve' ? 'Approved. Children will see these words.' : 'Draft rejected.', kind === 'approve' ? 'Approved' : 'Rejected')
+      toast.success(kind === 'approve' ? 'Approved. Children will see these stories.' : 'Draft rejected.', kind === 'approve' ? 'Approved' : 'Rejected')
       await onChanged()
     } catch (err) {
       fail(err, kind === 'approve' ? 'Could not approve' : 'Could not reject')
@@ -136,16 +147,8 @@ const Editor = ({
     }
   }
 
-  const setShow = (stageIndex: number, patch: Partial<ShowStage>) =>
-    setForm((f) => ({
-      ...f,
-      showMe: { stages: showStagesOf(f).map((st) => (st.stageIndex === stageIndex ? { ...st, ...patch } : st)) },
-    }))
   const setStory = (i: number, patch: Partial<NonNullable<StepContent['stories']>[number]>) =>
     setForm((f) => ({ ...f, stories: (f.stories ?? []).map((s, k) => (k === i ? { ...s, ...patch } : s)) }))
-  const setWhy = (patch: Partial<NonNullable<StepContent['why']>>) =>
-    setForm((f) => ({ ...f, why: { childPrompt: '', explanation: '', ...f.why, ...patch } }))
-
   return (
     <div className="space-y-4">
       {problems.length > 0 && (
@@ -154,22 +157,7 @@ const Editor = ({
           <ul className="mt-1 list-disc pl-5">{problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
         </Notice>
       )}
-      {showStagesOf(form).map((st) => (
-        <div key={st.stageIndex} className="space-y-3 rounded-xl bg-adm-surface p-3">
-          <p className="text-[13px] font-medium">Show me: {stageName(step, st.stageIndex)}</p>
-          <Field label="Intro" hint="Use {a}, {b} and {answer} for numbers. No digits. Only describe this tool's way.">
-            <TextInput value={st.intro} onChange={(e) => setShow(st.stageIndex, { intro: e.target.value })} />
-          </Field>
-          <Field label="Lines (one per line, 2 to 4)">
-            <TextArea
-              rows={4}
-              value={st.lines.join('\n')}
-              onChange={(e) => setShow(st.stageIndex, { lines: e.target.value.split('\n') })}
-            />
-          </Field>
-        </div>
-      ))}
-      {form.stories && (
+      {form.stories && form.stories.length > 0 && (
         <div className="space-y-3">
           <p className="text-[13px] font-medium">Stories (the sentence must contain {'{a}'} and {'{b}'})</p>
           {form.stories.map((s, i) => (
@@ -193,16 +181,6 @@ const Editor = ({
               </Field>
             </div>
           ))}
-        </div>
-      )}
-      {form.why && (
-        <div className="space-y-3">
-          <Field label="Why question the child sees">
-            <TextInput value={form.why.childPrompt} onChange={(e) => setWhy({ childPrompt: e.target.value })} />
-          </Field>
-          <Field label="Explanation (shown after the child answers)">
-            <TextArea rows={3} value={form.why.explanation} onChange={(e) => setWhy({ explanation: e.target.value })} />
-          </Field>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2">
@@ -246,7 +224,7 @@ export const AdminStepContent = () => {
     () => steps.filter((s) => s.grade === grade && s.subStrand === subStrand),
     [steps, grade, subStrand]
   )
-  const teachable = rows.filter((s) => s.stages.length > 0)
+  const teachable = rows.filter((s) => s.stages.length > 0 && needsStories(s))
 
   const reload = useCallback(async () => {
     if (!subStrand) return
@@ -274,6 +252,7 @@ export const AdminStepContent = () => {
     try {
       const res = await api.admin.generateStepContent(body)
       const bad = res.results.filter((r) => !r.ok)
+      const written = res.results.filter((r) => r.ok && !r.skipped)
       setProblems((p) => {
         const next = { ...p }
         for (const r of res.results) {
@@ -283,7 +262,8 @@ export const AdminStepContent = () => {
         return next
       })
       if (bad.length) toast.error(`${bad.length} of ${res.results.length} step(s) failed. See the table.`, 'Some steps failed')
-      else toast.success(`Wrote ${res.results.length} draft(s).`, 'Generated')
+      else if (!written.length) toast.success('No stories needed: the engine writes these steps itself.', 'Nothing to generate')
+      else toast.success(`Wrote ${written.length} draft(s).`, 'Generated')
       await reload()
     } catch (err) {
       const e = err as ApiError
@@ -317,6 +297,7 @@ export const AdminStepContent = () => {
       header: 'Status',
       render: (s) => {
         if (!s.stages.length) return <span className="text-adm-muted">n/a</span>
+        if (!needsStories(s)) return <StatusPill tone="info">Engine-written</StatusPill>
         const st = statusOf(items[s.id])
         return <StatusPill tone={STATUS_TONE[st]}>{STATUS_LABEL[st]}</StatusPill>
       },
@@ -328,12 +309,16 @@ export const AdminStepContent = () => {
       render: (s) =>
         s.stages.length ? (
           <div className="flex justify-end gap-2">
-            <Button size="sm" variant="secondary" onClick={() => setSelected(s.id)} disabled={!items[s.id]?.latest && !items[s.id]?.approved}>
+            <Button size="sm" variant="secondary" onClick={() => setSelected(s.id)}>
               Open
             </Button>
-            <Button size="sm" variant="secondary" icon={Sparkle} loading={generating.includes(s.id)} disabled={generating.length > 0} onClick={() => void runGenerate([s.id], { stepId: s.id })}>
-              Generate
-            </Button>
+            {needsStories(s) ? (
+              <Button size="sm" variant="secondary" icon={Sparkle} loading={generating.includes(s.id)} disabled={generating.length > 0} onClick={() => void runGenerate([s.id], { stepId: s.id })}>
+                Generate
+              </Button>
+            ) : (
+              <span className="self-center text-[13px] text-adm-muted">Engine-written, nothing to generate</span>
+            )}
           </div>
         ) : (
           <span className="text-[13px] text-adm-muted">No engine tool yet</span>
@@ -344,13 +329,12 @@ export const AdminStepContent = () => {
   const step = rows.find((s) => s.id === selected) ?? null
   const item = step ? items[step.id] : undefined
   const draft = item?.latest?.status === 'draft' ? item.latest : null
-  const whyQuestion = step ? whyQuestionOf(step) : null
 
   return (
     <div className="adm-rise">
       <PageHeader
         title="Step content"
-        description="The words children read for each skill step. The AI writes a draft, you edit it and approve it. Children only see approved words."
+        description="The engine writes the Show me lines and the why words for every step. The AI only writes story settings for word problems: you edit them and approve them. Children only see approved stories."
         actions={
           <Button
             icon={Sparkle}
@@ -404,28 +388,35 @@ export const AdminStepContent = () => {
           <div className="mb-5 space-y-1 text-[14px]">
             {step.outcome && <p><span className="font-medium">Outcome: </span>{step.outcome}</p>}
             <p><span className="font-medium">Tools: </span>{step.stages.map(stageLabel).join(', ') || 'none'}</p>
-            <p><span className="font-medium">Why question: </span>{whyQuestion ?? 'none'}</p>
           </div>
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div>
-              <p className="mb-3 font-display text-[15px] font-semibold">Latest draft</p>
-              {draft ? (
-                <Editor key={draft.id} row={draft} step={step} onChanged={reload} />
-              ) : (
-                <p className="text-[14px] text-adm-muted">
-                  {item?.latest ? `The latest version is ${item.latest.status}. Generate a new draft to edit.` : 'No draft yet.'}
-                </p>
-              )}
-            </div>
-            <div>
-              <p className="mb-3 font-display text-[15px] font-semibold">Approved (what children see)</p>
-              {item?.approved ? (
-                <ContentView content={item.approved.content} step={step} />
-              ) : (
-                <p className="text-[14px] text-adm-muted">Nothing approved yet. Children see the default words.</p>
-              )}
-            </div>
+          <div className="mb-6">
+            <p className="mb-3 font-display text-[15px] font-semibold">Written by the engine (read only)</p>
+            <EnginePreview step={step} />
           </div>
+          {needsStories(step) ? (
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div>
+                <p className="mb-3 font-display text-[15px] font-semibold">Latest draft (stories)</p>
+                {draft ? (
+                  <Editor key={draft.id} row={draft} onChanged={reload} />
+                ) : (
+                  <p className="text-[14px] text-adm-muted">
+                    {item?.latest ? `The latest version is ${item.latest.status}. Generate a new draft to edit.` : 'No draft yet.'}
+                  </p>
+                )}
+              </div>
+              <div>
+                <p className="mb-3 font-display text-[15px] font-semibold">Approved (what children see)</p>
+                {item?.approved ? (
+                  <ContentView content={item.approved.content} />
+                ) : (
+                  <p className="text-[14px] text-adm-muted">Nothing approved yet. Children see the default story words.</p>
+                )}
+              </div>
+            </div>
+          ) : (
+            <p className="text-[14px] text-adm-muted">Engine-written, nothing to generate.</p>
+          )}
         </Panel>
       )}
     </div>

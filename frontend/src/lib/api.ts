@@ -56,7 +56,7 @@ export type SkillMapStep = {
   outcome?: string
 }
 export type StepContent = {
-  /** New shape: one entry per Show me stage. The old shape { intro, lines } may still be in saved drafts (it means stage 0). */
+  /** Old drafts may still carry showMe and why; the engine now writes those itself and ignores them. Only stories are edited. */
   showMe?: { stages: { stageIndex: number; intro: string; lines: string[] }[] } | { intro: string; lines: string[] }
   stories?: { setting: string; names: string[]; thing: string; sentence: string }[]
   why?: { childPrompt: string; explanation: string }
@@ -70,7 +70,14 @@ export type StepContentRow = {
   provider?: string | null
 }
 export type StepContentItem = { stepId: string; latest: StepContentRow | null; approved: StepContentRow | null }
-export type StepContentGenerateResult = { stepId: string; ok: boolean; row?: StepContentRow; problems?: string[] }
+export type StepContentGenerateResult = { stepId: string; ok: boolean; skipped?: boolean; message?: string; row?: StepContentRow; problems?: string[] }
+/** What the engine writes itself for a step: a sample Show me narration per stage and the why words (read only). */
+export type StepPreview = {
+  stepId: string
+  needsStories: boolean
+  stages: { stageIndex: number; kind: string; tool: string | null; storyType: string | null; narration: { intro: string; lines: string[] } | null; problems: string[] }[]
+  why: { childPrompt: string; explanation: string } | null
+}
 
 class ApiClient {
   private baseUrl: string;
@@ -239,6 +246,7 @@ class ApiClient {
 
     // Step content (words for skill-map steps)
     getSkillMap: () => this.request<{ steps: SkillMapStep[] }>('/admin/skill-map'),
+    getStepPreview: (stepId: string) => this.request<StepPreview>(`/admin/skill-map/${encodeURIComponent(stepId)}/preview`),
     listStepContent: (params?: { grade?: number | string; subStrand?: string }) => {
       const qs = new URLSearchParams()
       if (params?.grade) qs.set('grade', String(params.grade))

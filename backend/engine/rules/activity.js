@@ -10,7 +10,7 @@ import {
 import { columnTensPair } from '../packs/maths/placeValue/column.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
-import { fillPlaceholders } from '../content/stepContent.js';
+import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
 const ITEMS_PER_ACTIVITY = 3;
@@ -102,43 +102,21 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => 
   return out;
 };
 
-/** Spoken lines for a 'show' item, with {a}, {b}, {c}, {big}, {small}, {step}, {answer} filled from that item's own numbers. Lines whose numbers are unknown are left out. */
-const narrationFor = (showMe, item, stageIndex) => {
-  const entry = Array.isArray(showMe.stages) ? showMe.stages.find((e) => e.stageIndex === stageIndex) : stageIndex === 0 ? showMe : null; // old shape { intro, lines } = stage 0 only
-  if (!entry) return null;
-  showMe = entry;
-  const method = getMethod(item.method);
-  const n = item.numbers || {};
-  const two = Number.isFinite(n.a) && Number.isFinite(n.b);
-  const values = {
-    a: n.a, b: n.b, c: n.c,
-    big: two ? Math.max(n.a, n.b) : undefined, small: two ? Math.min(n.a, n.b) : undefined, // count_on: a and b can be either way round
-    step: item.method === 'skip_count' ? n.b : undefined, // skip_count: b is the jump size
-    answer: method && item.cpa !== 'word' && Number.isFinite(n.a) ? method.answer(n) : undefined
-  };
-  const intro = fillPlaceholders(showMe.intro, values);
-  return { intro: intro ?? '', lines: showMe.lines.map((l) => fillPlaceholders(l, values)).filter((l) => l !== null) };
-};
-
 /**
- * Adds approved words to items (the numbers stay the engine's own). Word items do not take a setting or names, so the chosen
- * story is attached as item.storyContext { setting, names, thing, sentence } (sentence keeps {a} and {b}).
+ * Adds words to items (the numbers stay the engine's own). Every 'show' item gets its narration from the engine itself
+ * (engineNarration.js): no saved content is needed. Word items do not take a setting or names, so an approved story is
+ * attached as item.storyContext { setting, names, thing, sentence } (sentence keeps {a} and {b}). Old saved content may still
+ * carry showMe and why; they are ignored.
  */
-const attachContent = (items, content, stageIndex) => {
-  if (!content) return items;
-  return items.map((item) => {
-    const out = { ...item };
-    if (item.mode === 'show' && content.showMe) {
-      const narration = narrationFor(content.showMe, item, stageIndex);
-      if (narration) out.narration = narration;
-    }
-    if (item.cpa === 'word' && content.stories?.length) {
-      const story = pickOne(mulberry32(Number.isInteger(item.seed) ? item.seed : 1), content.stories);
-      out.storyContext = { setting: story.setting, names: [...story.names], thing: story.thing, sentence: story.sentence };
-    }
-    return out;
-  });
-};
+const attachContent = (step, items, content, stageIndex) => items.map((item) => {
+  const out = { ...item };
+  if (item.mode === 'show') out.narration = narrationForStage(step, stageIndex, item);
+  if (item.cpa === 'word' && content?.stories?.length) {
+    const story = pickOne(mulberry32(Number.isInteger(item.seed) ? item.seed : 1), content.stories);
+    out.storyContext = { setting: story.setting, names: [...story.names], thing: story.thing, sentence: story.sentence };
+  }
+  return out;
+});
 
 const gradeOf = (step, grade) => Number(step.grade) || Number(grade);
 
@@ -151,10 +129,12 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
   const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
-  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex);
+  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex);
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
   if (needsWhy(step, state)) {
-    activity.why = content?.why ? { ...step.why, childPrompt: content.why.childPrompt, explanation: content.why.explanation } : step.why;
+    const w = whyForStep(step);
+    // The player already shows the decision's rule after the answer, so an explanation that only repeats it is left out.
+    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }) } : step.why;
   }
   return activity;
 };
@@ -163,6 +143,6 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
 export const buildReviewActivity = (step, state, { grade, seed = 1, content = null } = {}) => {
   const stageIndex = step.stages.length - 1;
   const stage = step.stages[stageIndex];
-  const items = attachContent(buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content, stageIndex);
+  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content, stageIndex);
   return { stepId: step.id, stageIndex, stage, showMe: false, review: true, items };
 };

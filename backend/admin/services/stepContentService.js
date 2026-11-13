@@ -1,7 +1,10 @@
-// Generates, stores and approves the words for skill-map steps. DeepSeek (via the shared provider) writes the words;
-// engine/content/stepContent.js validates them. Children only see approved rows (see learner/services/stepPathService.js).
+// Generates, stores and approves the story contexts for skill-map steps. DeepSeek (via the shared provider) writes only the
+// stories of word problems; engine/content/stepContent.js validates them. The Show me and why words are written by the engine
+// itself (engine/content/engineNarration.js). Children only see approved rows (see learner/services/stepPathService.js).
 import * as skillMap from '../../engine/skillMap/index.js';
-import { buildStepContentPrompt, validateStepContent, storyUsage, expectedNamesFor } from '../../engine/content/stepContent.js';
+import { buildStepContentPrompt, validateStepContent, storyUsage, expectedNamesFor, hasWordStage } from '../../engine/content/stepContent.js';
+import { narrationForStage, narrationProblems, whyForStep } from '../../engine/content/engineNarration.js';
+import { buildActivity } from '../../engine/rules/activity.js';
 
 export class StepContentError extends Error {
   constructor(code, message, status = 400) {
@@ -84,6 +87,8 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
   const generateStepContent = async (stepId, { provider = null, createdBy = null, avoid = null } = {}) => {
     const step = skillMap.getStep(stepId);
     if (!step || !step.stages?.length) throw new StepContentError('ENGINE_SCOPE', `Step ${stepId} is not in the skill map or has no stages`);
+    // No word stage means no story to write: the engine writes this step's words itself, so nothing is sent or saved.
+    if (!hasWordStage(step)) return { stepId, ok: true, skipped: true, message: 'No stories needed: the engine writes this step\'s words.' };
     const exemplars = await getExemplars(step);
     const expectedNames = expectedNamesFor(step);
     const prompt = buildStepContentPrompt(step, { exemplars, avoid, expectedNames });
@@ -102,9 +107,10 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
   };
 
   const generateSubStrand = async (grade, subStrand, opts = {}) => {
-    const steps = skillMap.stepsForSubStrand(grade, subStrand).filter((s) => s.stages.length);
-    if (!steps.length) throw new StepContentError('ENGINE_SCOPE', `No teachable steps for grade ${grade} ${subStrand}`);
-    const results = [];
+    const all = skillMap.stepsForSubStrand(grade, subStrand).filter((s) => s.stages.length);
+    if (!all.length) throw new StepContentError('ENGINE_SCOPE', `No teachable steps for grade ${grade} ${subStrand}`);
+    const steps = all.filter(hasWordStage);
+    const results = all.filter((s) => !hasWordStage(s)).map((s) => ({ stepId: s.id, ok: true, skipped: true, message: 'No stories needed: the engine writes this step\'s words.' }));
     for (const s of steps) {
       try {
         // Names, things and settings already used by the other steps' latest drafts (this run's drafts are in the store too).
@@ -167,8 +173,24 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
     return store.update(id, { content: result.content });
   };
 
-  return { generateStepContent, generateSubStrand, listStepContent, approve, reject, updateDraft };
+  /**
+   * What the engine itself writes for a step: for each stage a sample Show me activity (seed 1) with its narration, and the why
+   * words. Read only; nothing is saved. Used by the admin page as a preview next to the stories.
+   */
+  const previewStep = (stepId) => {
+    const step = skillMap.getStep(stepId);
+    if (!step || !step.stages?.length) throw new StepContentError('ENGINE_SCOPE', `Step ${stepId} is not in the skill map or has no stages`, 404);
+    const stages = step.stages.map((stage, stageIndex) => {
+      const activity = buildActivity(step, { stageIndex, rounds: [] }, { grade: step.grade, showMe: true, seed: 1 });
+      const item = activity.items.find((i) => i.mode === 'show') || null;
+      const narration = item ? (item.narration || narrationForStage(step, stageIndex, item)) : null;
+      return { stageIndex, kind: stage.kind, tool: stage.tool || null, storyType: stage.storyType || null, narration, problems: narration ? narrationProblems(narration) : ['no sample item'] };
+    });
+    return { stepId, needsStories: hasWordStage(step), stages, why: whyForStep(step) };
+  };
+
+  return { generateStepContent, generateSubStrand, listStepContent, approve, reject, updateDraft, previewStep };
 };
 
 const real = createStepContentService({ store: supabaseStepContentStore });
-export const { generateStepContent, generateSubStrand, listStepContent, approve, reject, updateDraft } = real;
+export const { generateStepContent, generateSubStrand, listStepContent, approve, reject, updateDraft, previewStep } = real;
