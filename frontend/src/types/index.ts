@@ -1,3 +1,4 @@
+import type { EngineLessonPlan } from '@/engine/lessonPlan'
 export type UserRole = 'admin' | 'learner' | 'parent'
 
 export interface User {
@@ -15,6 +16,7 @@ export interface ParentChild {
   email: string
   grade: string | null
   linkedAt?: string
+  needsHelp?: Array<{ stepId: string; title: string }>
 }
 
 export interface ParentChildProgress {
@@ -201,6 +203,8 @@ export interface Quiz {
   contentBlocks?: LessonContentBlock[]
   visualBriefs?: LessonVisualBrief[]
   visualAssets?: LessonVisualAsset[]
+  /** Teaching engine items planned at generation (Grade 1–3 Numbers). */
+  engine?: EngineLessonPlan | null
   createdAt?: string
   updatedAt?: string
 }
@@ -362,6 +366,8 @@ export interface Lesson {
   examples?: string[]
   summary?: string
   quiz?: Quiz
+  /** Learner payload copy of quiz.engine. */
+  engine?: EngineLessonPlan | null
   visualAssets?: LessonVisualAsset[]
   visualBriefs?: LessonVisualBrief[]
   contentBlocks?: LessonContentBlock[]
@@ -388,6 +394,29 @@ export interface LearnerProgress {
   completed: boolean
   progress: number // 0-100
   lastAccessed: string
+}
+
+export type PathMapStepState = 'done' | 'current' | 'locked' | 'open'
+
+export interface PathMapStep {
+  id: string
+  title: string
+  state: PathMapStepState
+  stars: number | null
+}
+
+export interface PathMapSection {
+  key: string
+  title: string
+  done: number
+  total: number
+  steps: PathMapStep[]
+}
+
+export interface PathMap {
+  grade: number
+  currentStepId: string | null
+  sections: PathMapSection[]
 }
 
 export * from './api'

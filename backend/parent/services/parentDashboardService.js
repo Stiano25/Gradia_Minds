@@ -1,5 +1,6 @@
 import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
+import * as skillMap from '../../engine/skillMap/index.js';
 
 const LINKS = 'parent_child_links';
 
@@ -9,6 +10,30 @@ const publicChild = (child) => ({
   email: child.email,
   grade: child.grade || null
 });
+
+/** Steps each child was moved on from (state.needsHelp), as short notes. Any failure means no notes. */
+const needsHelpNotes = async (childIds) => {
+  const out = new Map();
+  if (!childIds.length) return out;
+  try {
+    const { data, error } = await getDbClient().from('learner_step_state').select('learner_id, step_id, state').in('learner_id', childIds);
+    if (error) throw error;
+    for (const row of data || []) {
+      let state = row.state;
+      if (typeof state === 'string') { try { state = JSON.parse(state); } catch { continue; } }
+      if (!state || state.needsHelp !== true) continue;
+      const step = skillMap.getStep(row.step_id);
+      if (!step) continue;
+      const list = out.get(row.learner_id) || [];
+      list.push({ stepId: step.id, title: step.childTitle || step.title });
+      out.set(row.learner_id, list);
+    }
+  } catch (error) {
+    console.error('Error loading needs-help notes:', error);
+    return new Map();
+  }
+  return out;
+};
 
 export const listLinkedChildren = async (parentId) => {
   const { data, error } = await getDbClient()
@@ -20,10 +45,11 @@ export const listLinkedChildren = async (parentId) => {
 
   const children = await User.findByIds((data || []).map((row) => row.child_id));
   const byId = new Map(children.map((child) => [child.id, child]));
+  const notes = await needsHelpNotes(children.map((child) => child.id));
   return (data || [])
     .map((row) => {
       const child = byId.get(row.child_id);
-      return child ? { ...publicChild(child), linkedAt: row.linked_at } : null;
+      return child ? { ...publicChild(child), linkedAt: row.linked_at, needsHelp: notes.get(child.id) || [] } : null;
     })
     .filter(Boolean);
 };

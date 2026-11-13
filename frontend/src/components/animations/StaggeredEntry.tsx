@@ -5,13 +5,15 @@ interface StaggeredEntryProps {
   children: ReactNode
   delay?: number
   className?: string
+  /** Render at full opacity immediately, no entry animation. */
+  instant?: boolean
 }
 
-export const StaggeredEntry = ({ children, delay = 0.1, className = '' }: StaggeredEntryProps) => {
+export const StaggeredEntry = ({ children, delay = 0.1, className = '', instant = false }: StaggeredEntryProps) => {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!containerRef.current) return
+    if (instant || !containerRef.current) return
 
     const children = containerRef.current.children
     gsap.fromTo(
@@ -28,7 +30,7 @@ export const StaggeredEntry = ({ children, delay = 0.1, className = '' }: Stagge
         ease: 'power3.out',
       }
     )
-  }, [delay])
+  }, [delay, instant])
 
   return (
     <div ref={containerRef} className={className}>

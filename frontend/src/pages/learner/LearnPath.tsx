@@ -1,0 +1,329 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan } from '@/engine'
+import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
+import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
+import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
+import type { PathMap, PathMapSection } from '@/types'
+import { parseGradeNumber } from '@/lib/complexityBands'
+import { useAuthStore } from '@/store/useAuthStore'
+import { api } from '@/lib/api'
+import { getPathNextCached, getPathMapCached, invalidateEngine } from '@/lib/learnerEngineCache'
+
+/**
+ * The lesson player where the system decides everything: it fetches one activity at a time from the step path,
+ * plays it, reports how it went and moves on. The child never picks a mode.
+ */
+
+type Why = { decision?: string; text?: string; childPrompt?: string; explanation?: string }
+type Activity = {
+  stepId: string
+  stageIndex: number
+  showMe: boolean
+  review?: boolean
+  items: EngineLessonItem[]
+  why?: Why
+  title?: string
+  childTitle?: string
+}
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; showReason?: 'new' | 'struggle' | null; activity?: Activity | null }
+type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result'
+type Result = { headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
+
+const decisionFor = (id?: string) => {
+  if (!id) return null
+  const found = registry.catalog().decisions.find((d) => d.id === id)
+  return found ? { prompt: found.prompt, options: found.options ?? [], rule: found.rule } : null
+}
+
+const WhyQuestion = ({
+  why,
+  onDone,
+  busy,
+  young,
+  header,
+  total,
+}: {
+  why: Why
+  onDone: () => void
+  busy: boolean
+  young: boolean
+  header: string
+  total: number
+}) => {
+  const decision = useMemo(() => decisionFor(why.decision), [why.decision])
+  const [picked, setPicked] = useState<string | null>(null)
+  const [thought, setThought] = useState(false)
+  const answered = decision ? picked !== null : thought
+  const text = focusText(young)
+  // Engine "tap the picture" decisions carry placeholder options (ids right/other) that mean nothing as cards.
+  // Detected only so it can be reported; the cards are shown exactly as the engine sent them.
+  const placeholderOptions = !!decision && decision.options.length === 2 && decision.options[0].id === 'right' && decision.options[1].id === 'other'
+  return (
+    <FocusShell
+      title={header}
+      center={<ProgressDots index={Math.max(1, total)} total={Math.max(1, total)} />}
+      right={<ModePill label="Think why" tone="purple" />}
+      footer={
+        <>
+          <span />
+          <SunButton young={young} onClick={onDone} disabled={busy || !answered}>
+            Continue
+          </SunButton>
+        </>
+      }
+    >
+      <div className="flex w-full flex-1 flex-col justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto [@media(min-height:800px)]:gap-[calc(32_*_var(--ev-s))]">
+        <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]">
+          {why.childPrompt || (decision ? decision.prompt : why.text || 'Think about how you solved it. Why did it work?')}
+        </p>
+        {decision ? (
+          <>
+            <div className="grid gap-[calc(24_*_var(--ev-s))] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]" data-why-placeholder-options={placeholderOptions ? 'true' : undefined}>
+              {decision.options.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  onClick={() => setPicked(o.id)}
+                  aria-pressed={picked === o.id}
+                  className={`flex min-h-[calc(180_*_var(--ev-s))] items-center justify-center rounded-[calc(28_*_var(--ev-s))] p-[calc(24_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${
+                    picked === o.id ? 'border-[3px] border-[#5B3FA8] bg-[#F7F5FB] shadow-[0_5px_0_#5B3FA8]' : 'border-2 border-[#DED9EE] bg-white shadow-[0_5px_0_#DED9EE]'
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            {answered && !why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{decision.rule}</p> : null}
+          </>
+        ) : !thought ? (
+          <div>
+            <button
+              type="button"
+              onClick={() => setThought(true)}
+              className="min-h-[calc(64_*_var(--ev-s))] w-full rounded-[calc(28_*_var(--ev-s))] border-2 border-[#DED9EE] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] shadow-[0_5px_0_#DED9EE] sm:w-auto"
+            >
+              I thought about it
+            </button>
+          </div>
+        ) : (
+          <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>Great thinking!</p>
+        )}
+        {answered && why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{why.explanation}</p> : null}
+      </div>
+    </FocusShell>
+  )
+}
+
+export const LearnPath = () => {
+  const userGrade = useAuthStore((s) => s.user?.grade)
+  const gradeNum = parseGradeNumber(userGrade)
+  const young = !(gradeNum >= 3)
+  const [phase, setPhase] = useState<Phase>('loading')
+  const [error, setError] = useState('')
+  const [activity, setActivity] = useState<Activity | null>(null)
+  const [round, setRound] = useState(0)
+  const [result, setResult] = useState<Result | null>(null)
+  const [retrying, setRetrying] = useState(false)
+  const results = useRef<{ correct: boolean; hinted: boolean }[]>([])
+  const lastMissed = useRef<string | null>(null)
+  // the journey map as it was before the round, to spot a section that has just been finished
+  const prevMap = useRef<PathMap | null>(null)
+  const userId = useAuthStore((s) => s.user?.id)
+  // set when saving a round failed, so "Try again" re-sends it instead of skipping it
+  const [saveFailed, setSaveFailed] = useState(false)
+
+  const load = useCallback(async () => {
+    setPhase('loading')
+    setError('')
+    try {
+      const next = (await getPathNextCached()) as NextResponse
+      if (next.type === 'none' || !next.activity) {
+        setActivity(null)
+        setPhase('none')
+        return
+      }
+      results.current = []
+      if (!prevMap.current) {
+        getPathMapCached()
+          .then((m) => {
+            if (!prevMap.current) prevMap.current = m
+          })
+          .catch(() => {})
+      }
+      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle })
+      setRetrying(next.showReason ? next.showReason === 'struggle' : !!next.activity.showMe && lastMissed.current === next.activity.stepId)
+      setRound((r) => r + 1)
+      setPhase('playing')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong.')
+      setPhase('error')
+    }
+  }, [])
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  // a new card (activity, why question or result) always starts at the top
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [phase])
+
+  const plan = useMemo<EngineLessonPlan | null>(() => {
+    if (!activity) return null
+    return {
+      version: 1,
+      items: activity.items.map((i) => ({ ...i, outcomeIndex: 0, outcome: activity.title || '' })),
+      notEngine: [],
+    }
+    // a new activity always comes with a new round number
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round])
+
+  const finishItems = async () => {
+    if (!activity) return
+    setPhase('saving')
+    const rs = results.current
+    const correct = rs.length > 0 && rs.every((r) => r.correct)
+    const hinted = rs.some((r) => r.hinted)
+    setSaveFailed(false)
+    try {
+      if (activity.review) {
+        await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted })
+        invalidateEngine()
+        setResult(
+          correct
+            ? { headline: 'You remembered it!', detail: 'Well done.' }
+            : { headline: 'Good try!', detail: "We'll practise this again soon." }
+        )
+      } else {
+        const res = await api.learner.postPathRound({ stepId: activity.stepId, correct, hinted })
+        invalidateEngine()
+        lastMissed.current = correct && !hinted ? null : activity.stepId
+        if (res?.steppedBackTo) {
+          setResult({ headline: "Let's practise something that helps first", detail: 'Then we will come back to this.' })
+        } else if (res?.finished) {
+          let section: PathMapSection | undefined
+          try {
+            const after = await getPathMapCached(true)
+            const done = newlyCompletedSection(prevMap.current, after)
+            prevMap.current = after
+            if (done && !readCelebrated(userId).includes(done.key)) section = done
+          } catch {
+            // the map is only needed for the section celebration; the normal result still shows
+          }
+          setResult({
+            headline: 'You did it!',
+            detail: 'You have learned this one. Well done!',
+            title: activity.childTitle || activity.title,
+            nextUp: res?.next?.type && res.next.type !== 'none' ? res.next.childTitle || res.next.title : undefined,
+            section,
+          })
+        } else if (correct && !hinted) {
+          setResult({ headline: 'Great job!', detail: 'You got them all right.' })
+        } else {
+          setResult({ headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
+        }
+      }
+      setPhase(activity.why && !activity.review ? 'why' : 'result')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save your answers.')
+      setSaveFailed(true)
+      setPhase('error')
+    }
+  }
+
+  const finishWhy = async () => {
+    if (!activity) return
+    setPhase('saving')
+    try {
+      await api.learner.postPathWhy(activity.stepId)
+      invalidateEngine()
+    } catch (err) {
+      console.warn('Could not save the why question:', err)
+    }
+    setPhase('result')
+  }
+
+  // a finished section is celebrated once, wherever it is seen first
+  useEffect(() => {
+    if (phase === 'result' && result?.section) markSectionCelebrated(userId, result.section.key)
+  }, [phase, result, userId])
+
+  const headTitle = activity?.childTitle || activity?.title
+  const header = !activity
+    ? ''
+    : activity.review
+      ? 'Quick check'
+      : activity.showMe
+        ? retrying
+          ? "Let's try again together"
+          : headTitle
+            ? `Let's learn: ${headTitle}`
+            : "Let's learn something new"
+        : headTitle
+          ? `Let's practise: ${headTitle}`
+          : "Let's practise"
+
+  if (phase === 'playing' && activity && plan) {
+    return (
+      <EngineLessonBlock
+        key={`${activity.stepId}-${round}`}
+        plan={plan}
+        systemDriven
+        focus={{ title: header, young }}
+        onItemResult={(_item, r) => results.current.push(r)}
+        onDone={() => void finishItems()}
+      />
+    )
+  }
+
+  if (phase === 'why' && activity?.why) {
+    return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} header={header} total={activity.items.length} />
+  }
+
+  return (
+    <FocusShell>
+      <div className="flex w-full flex-1 flex-col items-center justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(24_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto">
+        {phase === 'loading' || phase === 'saving' ? (
+          <p className="py-[calc(64_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#5F5C6E]" role="status">
+            {phase === 'loading' ? 'Getting your next activity...' : 'Saving...'}
+          </p>
+        ) : null}
+
+        {phase === 'error' ? (
+          <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#EFECF6] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
+            <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#1E1B2E]">Oops, let's try that again.</p>
+            <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#5F5C6E]">{error}</p>
+            <PurpleButton onClick={() => void (saveFailed ? finishItems() : load())}>Try again</PurpleButton>
+          </div>
+        ) : null}
+
+        {phase === 'none' ? (
+          <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#F7F5FB] p-[calc(40_*_var(--ev-s))] text-center">
+            <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E]">You've finished everything for now</p>
+            <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">Great work! Come back soon for more.</p>
+          </div>
+        ) : null}
+
+        {phase === 'result' && result?.section ? (
+          <SectionCelebrationCard section={result.section} onNext={() => void load()} />
+        ) : null}
+
+        {phase === 'result' && result && !result.section ? (
+          <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
+            <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F7F5FB]" />
+            <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
+            <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{result.title || result.detail}</p>
+            {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {result.nextUp}</p> : null}
+            <div className="relative pt-[calc(16_*_var(--ev-s))]">
+              <SunButton young={false} onClick={() => void load()}>
+                Next
+              </SunButton>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </FocusShell>
+  )
+}

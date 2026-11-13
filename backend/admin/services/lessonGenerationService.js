@@ -1,5 +1,9 @@
 import { cleanHint } from '../../utils/questionHint.js';
 import { generateContent } from '../../providers/contentProvider.js';
+import { planEngineItems, isEngineScope, engineScopeCheck,ENGINE_PLAN_VERSION } from '../../engine/planner.js';
+import { buildEngineQuizQuestions } from '../../engine/quizItems.js';
+import { buildTopicQuizQuestions } from '../../engine/topicQuiz.js';
+import { splitOutcomeCoverage, applyEngineVisualPolicy } from '../../engine/coverage.js';
 import { SubStrand } from '../../models/SubStrand.js';
 import { Strand } from '../../models/Strand.js';
 import { Subject } from '../../models/Subject.js';
@@ -29,6 +33,7 @@ import {
   BANK_SIZE,
   SESSION_MAIN_MAX,
   QUIZ_SOURCE_TEMPLATES,
+  QUIZ_SOURCE_FIXED_POOL,
   isTemplateBackedQuiz,
   fixedPoolTargetSize
 } from '../../utils/quizSessionSize.js';
@@ -1522,6 +1527,13 @@ export const generateLessonsFromSubStrand = async (
     reportProgress(onProgress, 4, 'Loading curriculum…');
     const ctx = await loadGenerationContext(subStrandId);
 
+    const scope = engineScopeCheck(ctx);
+    if (!scope.ok) {
+      const scopeErr = new Error(scope.reason);
+      scopeErr.code = 'ENGINE_SCOPE';
+      throw scopeErr;
+    }
+
     reportProgress(onProgress, 12, 'Retrieving exam exemplars…');
 
     const { Lesson } = await import('../../models/Lesson.js');
@@ -1574,11 +1586,49 @@ export const generateLessonsFromSubStrand = async (
       shell = applyAssignedShellOutcome(shell, ctx, lessonOrder, usedTitles);
       if (shell.title) usedTitles.push(shell.title);
 
-      // ——— Phase 2: quiz — templates, or approved bank (no 30-item AI pad) ———
+      const targetOutcomes = resolveTargetOutcomes(shell, ctx);
+
+      // ——— Engine first (Grade 1–3 Numbers): the engine replaces the old way for every outcome it covers. ———
+      // Never blocks generation: planning never throws, and the topic/method question builders are wrapped.
+      const engineScope = isEngineScope(ctx);
+      let engine = null;
+      let engineQs = [];
+      let coverage = null;
+      if (engineScope) {
+        reportProgress(onProgress, start + span * 0.45, `Lesson ${i + 1}: planning interactive items…`);
+        engine = await planEngineItems(
+          ctx,
+          { title: shell?.title || '', outcomes: targetOutcomes },
+          { generateContent, extractJsonText, label: `lesson ${i + 1} engine plan` }
+        );
+        if (engine) {
+          try {
+            const all = [
+              ...buildEngineQuizQuestions(engine, { gradeNumber: ctx.gradeNumber }),
+              ...buildTopicQuizQuestions(engine, { gradeNumber: ctx.gradeNumber })
+            ];
+            coverage = splitOutcomeCoverage(engine, all, targetOutcomes);
+            const coveredSet = new Set(coverage.engineOutcomes.map((idx) => idx + 1));
+            engineQs = all.filter((q) => coveredSet.has(Number(q.learningOutcomeIndex)));
+          } catch (qErr) {
+            console.warn(`Lesson ${i + 1} engine quiz skipped:`, qErr?.message || qErr);
+            engineQs = [];
+            coverage = splitOutcomeCoverage(engine, [], targetOutcomes);
+          }
+        } else {
+          console.warn(
+            `Lesson ${i + 1}: ENGINE PLANNING FAILED for an engine-scope lesson — falling back to the old way (templates / bank / AI diagrams) for every outcome`
+          );
+        }
+      }
+      const coveredIdx1 = new Set((coverage?.engineOutcomes || []).map((idx) => idx + 1));
+      const engineOnly = !!coverage && targetOutcomes.length > 0 && coverage.oldWayOutcomes.length === 0;
+
+      // ——— Phase 2: quiz — old way only for outcomes the engine does not cover ———
       const bankQuestions = [];
       const seenStems = new Set();
-      const targetOutcomes = resolveTargetOutcomes(shell, ctx);
-      const contentSource = resolveContentSource(ctx, targetOutcomes);
+      const originalSource = resolveContentSource(ctx, targetOutcomes);
+      let contentSource = originalSource;
       let quizTemplates = [];
 
       const appendChunkQuestions = (rawQuestions, chunkIdx) => {
@@ -1594,21 +1644,40 @@ export const generateLessonsFromSubStrand = async (
         return added;
       };
 
-      if (contentSource === QUIZ_SOURCE_TEMPLATES) {
+      // Templates for outcomes the engine covers are dropped.
+      const gapTemplates =
+        !engineOnly && originalSource === QUIZ_SOURCE_TEMPLATES
+          ? laddersForOutcomes(ctx, targetOutcomes).filter(
+              (t) => !coveredIdx1.has(Number(t.learningOutcomeIndex))
+            )
+          : [];
+
+      if (engineOnly) {
+        // Every outcome is engine-covered: no templates, no bank pull, no AI bank batch, no QA call.
+        contentSource = QUIZ_SOURCE_FIXED_POOL;
+        console.log(`Lesson ${i + 1}: engine-only quiz (${engineQs.length} engine questions); old quiz phase skipped`);
+      } else if (gapTemplates.length > 0) {
         reportProgress(
           onProgress,
           start + span * 0.55,
           `Lesson ${i + 1}/${total}: attaching reviewed templates…`
         );
-        quizTemplates = laddersForOutcomes(ctx, targetOutcomes);
+        quizTemplates = gapTemplates;
         const seeds = seedQuestionsFromTemplates(quizTemplates);
         for (const q of seeds) {
           bankQuestions.push({ ...q, _chunk: 'template' });
         }
+        if (coveredIdx1.size > 0) {
+          // Mixed lesson: a template-backed quiz only serves templates, so engine questions would never be asked.
+          // Use the questions path: engine questions plus the remaining templates as fixed seed questions.
+          contentSource = QUIZ_SOURCE_FIXED_POOL;
+          quizTemplates = [];
+        }
         console.log(
-          `Lesson ${i + 1}: template-backed (${quizTemplates.length} templates, ${seeds.length} seeds)`
+          `Lesson ${i + 1}: template-backed (${gapTemplates.length} templates, ${seeds.length} seeds${coveredIdx1.size > 0 ? '; mixed with engine, questions path' : ''})`
         );
       } else {
+        if (originalSource === QUIZ_SOURCE_TEMPLATES) contentSource = QUIZ_SOURCE_FIXED_POOL;
         const pullCount = fixedPoolTargetSize(targetOutcomes.length);
         try {
           const { pullApprovedBankQuestions, generateQuestionBankBatch } = await import(
@@ -1619,14 +1688,23 @@ export const generateLessonsFromSubStrand = async (
             grade: ctx.grade,
             count: pullCount
           });
-          const added = appendChunkQuestions(pulled, 'bank');
+          const coveredKeys = new Set(
+            [...coveredIdx1].map((n) => outcomeKey(targetOutcomes[n - 1]))
+          );
+          const forGaps = pulled.filter(
+            (q) =>
+              !coveredIdx1.has(Number(q?.learningOutcomeIndex)) &&
+              !(q?.learningOutcomeKey && coveredKeys.has(q.learningOutcomeKey))
+          );
+          const added = appendChunkQuestions(forGaps, 'bank');
           console.log(
             `Lesson ${i + 1}: pulled ${added} approved question-bank entries (${pulled.length} candidates)`
           );
-          const { uncovered } = checkOutcomeCoverage(bankQuestions, targetOutcomes);
+          const { uncovered: uncoveredAll } = checkOutcomeCoverage(bankQuestions, targetOutcomes);
+          const uncovered = uncoveredAll.filter((n) => !coveredIdx1.has(n));
           const gap = Math.max(
             0,
-            SESSION_MAIN_MAX - bankQuestions.length,
+            SESSION_MAIN_MAX - engineQs.length - bankQuestions.length,
             uncovered.length
           );
           if (gap > 0) {
@@ -1654,7 +1732,7 @@ export const generateLessonsFromSubStrand = async (
           );
         }
 
-        if (bankQuestions.length < SESSION_MAIN_MAX) {
+        if (bankQuestions.length + engineQs.length < SESSION_MAIN_MAX) {
           console.warn(
             `Lesson ${i + 1}: approved bank has ${bankQuestions.length}/${SESSION_MAIN_MAX} items — session will be limited until pending review lands`
           );
@@ -1662,7 +1740,7 @@ export const generateLessonsFromSubStrand = async (
       }
 
       let pendingBankCount = 0;
-      if (contentSource !== QUIZ_SOURCE_TEMPLATES) {
+      if (contentSource !== QUIZ_SOURCE_TEMPLATES && !engineOnly) {
         try {
           const { QuestionBankEntry } = await import('../../models/QuestionBankEntry.js');
           const pendingRows = await QuestionBankEntry.list({
@@ -1709,7 +1787,7 @@ export const generateLessonsFromSubStrand = async (
           `Lesson ${i + 1} coverage: real=[${report.realCovered.join(',')}] remapped=[${report.remapped.join(',')}] missing=[${report.stillMissing.join(',')}]`
         );
       }
-      if ((mapped.quiz?.questions || []).length === 0 && contentSource !== QUIZ_SOURCE_TEMPLATES) {
+      if ((mapped.quiz?.questions || []).length === 0 && contentSource !== QUIZ_SOURCE_TEMPLATES && !engineOnly) {
         console.warn(
           `Lesson ${i + 1}: 0 approved questions, ${pendingBankCount} pending in queue — reviewable, not approvable until bank review`
         );
@@ -1719,13 +1797,79 @@ export const generateLessonsFromSubStrand = async (
         );
       }
 
-      if (contentSource !== QUIZ_SOURCE_TEMPLATES && (mapped.quiz?.questions || []).length > 0) {
+      // Quiz QA runs only on old-way questions (engine questions are added after, and are not AI-written).
+      if (!engineOnly && contentSource !== QUIZ_SOURCE_TEMPLATES && (mapped.quiz?.questions || []).length > 0) {
         if (isQuizQaEnabled()) {
           reportProgress(onProgress, start + span * 0.93, `Lesson ${i + 1}: running quiz QA…`);
           await runQuizQAPass(mapped.quiz.questions, { label: `lesson ${i + 1}`, ctx });
         } else {
           applyQuizQualityGates(mapped.quiz.questions);
         }
+      }
+
+      // Save the engine plan and what it covers. Never blocks generation.
+      if (engine) {
+        try {
+          const engineWithCoverage = {
+            ...engine,
+            coverage,
+            engineOnly
+          };
+          mapped.quiz = { ...(mapped.quiz || {}), engine: engineWithCoverage };
+          if (engineQs.length) {
+            // Old questions for covered outcomes are dropped; the cap applies only to old questions.
+            const oldQuestions = (mapped.quiz.questions || [])
+              .filter((q) => !coveredIdx1.has(Number(q.learningOutcomeIndex)))
+              .slice(0, BANK_SIZE);
+            const policy = applyEngineVisualPolicy(
+              {
+                visualBriefs: mapped.visualBriefs,
+                contentBlocks: mapped.contentBlocks,
+                questions: [...engineQs, ...oldQuestions]
+              },
+              { engineOnly, coveredIndices: coverage.engineOutcomes }
+            );
+            const outcomesForReport = mapped.learningObjectives?.length ? mapped.learningObjectives : targetOutcomes;
+            mapped.quiz = {
+              ...mapped.quiz,
+              questions: policy.questions,
+              bankStats: computeBankStats(policy.questions, mapped.quiz.templates || []),
+              coverageReport: buildCoverageReport(policy.questions, outcomesForReport, {
+                templates: mapped.quiz.templates?.length ? mapped.quiz.templates : null
+              }),
+              visualBriefs: policy.visualBriefs,
+              contentBlocks: policy.contentBlocks
+            };
+            mapped.visualBriefs = policy.visualBriefs;
+            mapped.contentBlocks = policy.contentBlocks;
+            console.log(
+              `Lesson ${i + 1} engine quiz: ${engineQs.length} engine question(s) for outcome(s) [${coverage.engineOutcomes.map((n) => n + 1).join(',')}]; old way for [${coverage.oldWayOutcomes.map((o) => o.outcomeIndex + 1).join(',')}]`
+            );
+          }
+          console.log(
+            `Lesson ${i + 1} engine: ${engine.items.length} item(s); not engine: ${engine.notEngine.length} outcome(s); engineOnly=${engineOnly}`
+          );
+        } catch (eErr) {
+          console.warn(`Lesson ${i + 1} engine post-processing skipped:`, eErr?.message || eErr);
+        }
+      } else if (engineScope) {
+        // Engine planning failed: the lesson stays the full old way, and the review page can say so.
+        mapped.quiz = {
+          ...(mapped.quiz || {}),
+          engine: {
+            version: ENGINE_PLAN_VERSION,
+            items: [],
+            pools: {},
+            notEngine: targetOutcomes.map((outcome, outcomeIndex) => ({ outcomeIndex, outcome })),
+            failed: true,
+            coverage: {
+              engineOutcomes: [],
+              oldWayOutcomes: targetOutcomes.map((outcome, outcomeIndex) => ({ outcomeIndex, outcome, reason: 'Engine planning failed' }))
+            },
+            engineOnly: false,
+            plannedAt: new Date().toISOString()
+          }
+        };
       }
 
       lessons.push(mapped);

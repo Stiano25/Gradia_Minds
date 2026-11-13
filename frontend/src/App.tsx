@@ -54,6 +54,12 @@ const AdminKnowledgeBank = lazy(() =>
 const AdminLearnerReports = lazy(() =>
   import('@/pages/admin/LearnerReports').then((m) => ({ default: m.AdminLearnerReports }))
 )
+const AdminEnginePlayground = lazy(() =>
+  import('@/pages/admin/EnginePlayground').then((m) => ({ default: m.AdminEnginePlayground }))
+)
+const AdminStepContent = lazy(() =>
+  import('@/pages/admin/StepContent').then((m) => ({ default: m.AdminStepContent }))
+)
 
 const LearnerDashboard = lazy(() =>
   import('@/pages/learner/Dashboard').then((m) => ({ default: m.LearnerDashboard }))
@@ -74,6 +80,9 @@ const LearnerBadges = lazy(() =>
 )
 const LearnerProgress = lazy(() =>
   import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
+)
+const LearnPath = lazy(() =>
+  import('@/pages/learner/LearnPath').then((m) => ({ default: m.LearnPath }))
 )
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
@@ -224,6 +233,22 @@ function App() {
           }
         />
         <Route
+          path="/admin/engine"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminEnginePlayground />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/step-content"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminStepContent />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/admin/knowledge"
           element={
             <ProtectedRoute requiredRole="admin">
@@ -277,6 +302,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="learner">
               <LessonView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/learner/learn"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <LearnPath />
             </ProtectedRoute>
           }
         />

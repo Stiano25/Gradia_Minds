@@ -1,4 +1,5 @@
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { EngineLessonBlock, hasEngineItems } from '@/engine'
 import { useState, useEffect, useCallback } from 'react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
@@ -12,7 +13,7 @@ import { LessonTeachingFromLesson } from '@/components/learner/LessonTeachingBlo
 import { AdaptiveQuizPanel } from '@/components/learner/AdaptiveQuizPanel'
 import { QuestNextCard, type NextTaskResponse } from '@/components/learner/QuestNextCard'
 import { QuestLessonSwitch } from '@/components/learner/QuestLessonSwitch'
-import { usesQuestNavigation, isGrade1to3 } from '@/lib/complexityBands'
+import { usesQuestNavigation, isGrade1to3, parseGradeNumber } from '@/lib/complexityBands'
 import { useLearnerPath } from '@/hooks/useLearnerPath'
 import { checkpointForLesson } from '@/lib/learnerPathRoad'
 import { LessonSteps, type LessonStage } from '@/components/learner/player/LessonSteps'
@@ -28,7 +29,7 @@ export const LessonView = () => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const user = useAuthStore((s) => s.user)
-  const { path } = useLearnerPath({ enabled: usesQuestNavigation(user?.grade) })
+  const { path } = useLearnerPath({ enabled: usesQuestNavigation(user?.grade) && !isGrade1to3(user?.grade) })
   const [lesson, setLesson] = useState<Lesson | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -259,12 +260,18 @@ export const LessonView = () => {
 
   const questNav = usesQuestNavigation(lesson.grade)
   const earlyPrimary = isGrade1to3(lesson.grade)
+  const parsedGrade = parseGradeNumber(lesson.grade)
+  const gradeNumber = Number.isFinite(parsedGrade) && parsedGrade >= 1 ? parsedGrade : undefined
   const checkpoint = id ? checkpointForLesson(path.subjects, id) : null
   // Set when this lesson is a detour from a lesson the child found tricky.
   const returnToId = searchParams.get('returnTo')
-  const hasTeaching =
+  const enginePlan = lesson.engine ?? lesson.quiz?.engine ?? null
+  const hasEngine = hasEngineItems(enginePlan)
+  // Grade 1–3 skip long written teaching; engine items (watch me / your turn) teach instead.
+  const hasWrittenTeaching =
     !earlyPrimary &&
     Boolean(lesson.content || (lesson.contentBlocks && lesson.contentBlocks.length > 0))
+  const hasTeaching = hasEngine || hasWrittenTeaching
   const hasQuiz =
     Boolean(lesson.quiz) &&
     ((lesson.quiz?.questionCount ?? lesson.quiz?.questions?.length) || 0) > 0
@@ -287,7 +294,7 @@ export const LessonView = () => {
             Back
           </button>
 
-          {questNav && id ? <QuestLessonSwitch currentLessonId={id} /> : null}
+          {questNav && id && !isGrade1to3(user?.grade) ? <QuestLessonSwitch currentLessonId={id} /> : null}
 
           {idle.paused ? <IdlePauseOverlay onResume={idle.resume} /> : null}
 
@@ -315,6 +322,12 @@ export const LessonView = () => {
             {stage === 'show' && hasTeaching && (
               <div data-lesson-stage="show">
                 <h2 className="mb-4 font-outfit text-2xl font-black text-brand-ink">{lesson.title}</h2>
+                {hasEngine && enginePlan ? (
+                  <div className="mb-8">
+                    <EngineLessonBlock plan={enginePlan} lessonId={id} grade={gradeNumber} onDone={() => setStage('practice')} />
+                  </div>
+                ) : null}
+                {hasWrittenTeaching && (
                 <LessonTeachingFromLesson
                   lesson={lesson}
                   showDiagrams={
@@ -324,6 +337,7 @@ export const LessonView = () => {
                     Boolean(lesson.images?.length)
                   }
                 />
+                )}
                 <div className="mt-8 text-center">
                   <StepButton onClick={() => setStage('practice')}>I am ready to try</StepButton>
                 </div>

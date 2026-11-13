@@ -2,27 +2,20 @@ import type { ReactNode } from 'react'
 
 type LearnerPageProps = {
   children: ReactNode
-  /** "wide" is for catalog grids; "default" keeps a comfortable reading measure. */
+  /** Kept for existing callers; learner pages are now full-bleed, so both variants are full width. */
   width?: 'default' | 'wide'
   className?: string
 }
 
-const WIDTHS = {
-  default: 'max-w-[1100px]',
-  wide: 'max-w-[1320px]',
-} as const
-
 /**
  * The single page frame for every learner screen.
  *
- * The page is a faint blue-grey rather than white so the white cards on top
- * of it read as raised objects. Nothing here draws a border.
+ * It lives inside the learner frame's scrolling main area (see Shell), so it
+ * is full-bleed: no max-width, just page padding. Nothing here draws a border.
  */
-export const LearnerPage = ({ children, width = 'default', className = '' }: LearnerPageProps) => (
-  <div className="min-h-screen bg-ev-page text-ev-ink">
-    <div
-      className={`mx-auto w-full ${WIDTHS[width]} px-4 py-4 sm:px-6 sm:py-6 print:p-0 ${className}`.trim()}
-    >
+export const LearnerPage = ({ children, className = '' }: LearnerPageProps) => (
+  <div className="min-h-full bg-[#F8F7F7] text-ev-ink">
+    <div className={`w-full px-3 py-3 sm:px-6 sm:py-6 lg:px-10 print:p-0 ${className}`.trim()}>
       {children}
     </div>
   </div>

@@ -14,6 +14,8 @@ import knowledgeRoutes from './knowledge.js';
 import questionBankRoutes from './questionBank.js';
 import layer2PrerequisiteRoutes from './layer2Prerequisite.js';
 import learnerReportRoutes from './learnerReport.js';
+import stepContentRoutes from './stepContent.js';
+import skillMapRoutes from './skillMap.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
 
 const router = express.Router();
@@ -35,6 +37,8 @@ router.use('/knowledge', knowledgeRoutes);
 router.use('/question-bank', questionBankRoutes);
 router.use('/prerequisite-edges', layer2PrerequisiteRoutes);
 router.use('/reports', learnerReportRoutes);
+router.use('/step-content', stepContentRoutes);
+router.use('/skill-map', skillMapRoutes);
 
 export default router;
 

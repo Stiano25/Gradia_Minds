@@ -129,6 +129,17 @@ export const ParentDashboard = () => {
             {children.map((child) => <option key={child.id} value={child.id}>{child.name} · Grade {child.grade || '—'}</option>)}
           </select>
 
+          {(children.find((child) => child.id === selectedId)?.needsHelp || []).length > 0 && (
+            <section className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
+              <h2 className="text-sm font-black text-slate-900">Needs a little help</h2>
+              <ul className="mt-2 space-y-1 text-sm text-slate-700">
+                {(children.find((child) => child.id === selectedId)?.needsHelp || []).map((note) => (
+                  <li key={note.stepId}>Needs a little help with: <b>{note.title}</b>. We moved on for now and will come back to it.</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {loadingProgress ? (
             <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-indigo-600" /></div>
           ) : progress ? (

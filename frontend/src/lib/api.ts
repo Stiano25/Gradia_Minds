@@ -1,4 +1,5 @@
 import type {
+  PathMap,
   User,
   CurriculumDesign,
   Subject,
@@ -42,6 +43,42 @@ import type {
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
+
+export type SkillMapStep = {
+  id: string
+  grade: number
+  subStrand: string
+  title: string
+  kind: 'core' | 'added' | 'stretch'
+  gap?: string | null
+  stages: { kind: string; tool?: string; storyType?: string }[]
+  why?: { decision?: string; text?: string } | null
+  buildsOn?: string[]
+  outcome?: string
+}
+export type StepContent = {
+  /** Old drafts may still carry showMe and why; the engine now writes those itself and ignores them. Only stories are edited. */
+  showMe?: { stages: { stageIndex: number; intro: string; lines: string[] }[] } | { intro: string; lines: string[] }
+  stories?: { setting: string; names: string[]; thing: string; sentence: string }[]
+  why?: { childPrompt: string; explanation: string }
+}
+export type StepContentRow = {
+  id: string
+  step_id: string
+  version: number
+  status: 'draft' | 'approved' | 'rejected'
+  content: StepContent
+  provider?: string | null
+}
+export type StepContentItem = { stepId: string; latest: StepContentRow | null; approved: StepContentRow | null }
+export type StepContentGenerateResult = { stepId: string; ok: boolean; skipped?: boolean; message?: string; row?: StepContentRow; problems?: string[] }
+/** What the engine writes itself for a step: a sample Show me narration per stage and the why words (read only). */
+export type StepPreview = {
+  stepId: string
+  needsStories: boolean
+  stages: { stageIndex: number; kind: string; tool: string | null; storyType: string | null; narration: { intro: string; lines: string[] } | null; problems: string[] }[]
+  why: { childPrompt: string; explanation: string } | null
+}
 
 class ApiClient {
   private baseUrl: string;
@@ -91,11 +128,13 @@ class ApiClient {
         code?: string;
         error?: string;
         status?: number;
+        problems?: string[];
       };
       if (error.details) errorObj.details = error.details;
       if (error.hint) errorObj.hint = error.hint;
       if (error.code) errorObj.code = error.code;
       if (error.error) errorObj.error = error.error;
+      if (Array.isArray(error.problems)) errorObj.problems = error.problems;
       errorObj.status = response.status;
       throw errorObj;
     }
@@ -205,6 +244,31 @@ class ApiClient {
         method: 'PATCH',
         body: JSON.stringify({ question }),
       }),
+
+    // Step content (words for skill-map steps)
+    getSkillMap: () => this.request<{ steps: SkillMapStep[] }>('/admin/skill-map'),
+    getStepPreview: (stepId: string) => this.request<StepPreview>(`/admin/skill-map/${encodeURIComponent(stepId)}/preview`),
+    listStepContent: (params?: { grade?: number | string; subStrand?: string }) => {
+      const qs = new URLSearchParams()
+      if (params?.grade) qs.set('grade', String(params.grade))
+      if (params?.subStrand) qs.set('subStrand', params.subStrand)
+      const suffix = qs.toString() ? `?${qs.toString()}` : ''
+      return this.request<{ items: StepContentItem[] }>(`/admin/step-content${suffix}`)
+    },
+    generateStepContent: (body: { stepId: string } | { grade: number; subStrand: string }) =>
+      this.request<{ results: StepContentGenerateResult[] }>('/admin/step-content/generate', {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    updateStepContent: (id: string, content: StepContent) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ content }),
+      }),
+    approveStepContent: (id: string) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}/approve`, { method: 'POST' }),
+    rejectStepContent: (id: string) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}/reject`, { method: 'POST' }),
 
     listPrerequisiteEdges: (params?: { status?: string; limit?: number }) => {
       const qs = new URLSearchParams()
@@ -555,12 +619,37 @@ class ApiClient {
         method: 'POST',
         body: JSON.stringify(data),
       }),
+    submitEngineEvidence: (
+      lessonId: string,
+      body: {
+        itemId: string
+        correct: boolean
+        hintsUsed: number
+        errorKind: string | null
+        toolLevel: string | number | null
+        methodId: string | null
+        ms: number | null
+      }
+    ) =>
+      this.request<unknown>(`/learner/lessons/${lessonId}/engine-evidence`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
     getAdaptiveReview: (lessonId: string) =>
       this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-review`),
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
     getNextTask: () => this.request<unknown>('/learner/next-task'),
     getLessonChoices: () => this.request<unknown>('/learner/lesson-choices'),
     getPath: () => this.request<any>('/learner/path'),
+    // System-driven lesson player (step path)
+    getPathNext: () => this.request<any>('/learner/path/next'),
+    getPathMap: () => this.request<PathMap>('/learner/path/map'),
+    postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
+      this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
+    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
+      this.request<any>('/learner/path/review', { method: 'POST', body: JSON.stringify(body) }),
+    postPathWhy: (stepId: string) =>
+      this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId }) }),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
     getRewards: () =>
       this.request<{ totalStars: number; weekLessons: number; weeklyGoal: number; weekStart: string }>(

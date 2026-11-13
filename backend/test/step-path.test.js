@@ -1,0 +1,215 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as map from '../engine/skillMap/index.js';
+import { buildActivity, buildReviewActivity } from '../engine/rules/activity.js';
+import { blankState } from '../engine/rules/path.js';
+import { createStepPathService } from '../learner/services/stepPathService.js';
+
+const DAY = 24 * 3600 * 1000;
+const learning = (stageIndex, rounds = []) => ({ ...blankState(), status: 'learning', stageIndex, rounds });
+const find = (pred) => map.SKILL_STEPS.find((s) => s.stages.length && pred(s));
+const stageIdx = (step, pred) => step.stages.findIndex(pred);
+
+const fakeStore = () => {
+  const rows = new Map();
+  return {
+    rows,
+    load: async (id) => ({ ...(rows.get(id) || {}) }),
+    save: async (id, changed) => rows.set(id, { ...(rows.get(id) || {}), ...JSON.parse(JSON.stringify(changed)) })
+  };
+};
+
+test('buildActivity: method stage, show me gives show + 2 try', () => {
+  const step = find((s) => s.stages[0].kind === 'method');
+  const a = buildActivity(step, null, { grade: step.grade, showMe: true, seed: 3 });
+  assert.equal(a.stepId, step.id);
+  assert.equal(a.stageIndex, 0);
+  assert.deepEqual(a.items.map((i) => i.mode), ['show', 'try', 'try']);
+  assert.ok(a.items.every((i) => i.method === step.stages[0].tool && i.numbers && i.tool && i.id));
+  assert.equal(a.why, undefined);
+});
+
+test('buildActivity: not show me gives 3 try at first stage, 3 alone at later stages', () => {
+  const step = find((s) => s.stages.length >= 2 && s.stages[0].kind === 'method');
+  assert.deepEqual(buildActivity(step, learning(0, [{ correct: true, hinted: true, at: 1, stageIndex: 0 }]), { grade: step.grade }).items.map((i) => i.mode), ['try', 'try', 'try']);
+  const later = buildActivity(step, learning(1, [{ correct: true, hinted: false, at: 1, stageIndex: 0 }, { correct: true, hinted: true, at: 2, stageIndex: 1 }]), { grade: step.grade });
+  assert.equal(later.stageIndex, 1);
+  assert.deepEqual(later.items.map((i) => i.mode), ['alone', 'alone', 'alone']);
+});
+
+test('buildActivity: pack stage with tasks rotates through them', () => {
+  const step = find((s) => s.stages.some((st) => st.kind === 'pack' && st.tasks?.length > 1));
+  if (!step) return; // the map may list no multi-task stage
+  const i = stageIdx(step, (st) => st.kind === 'pack' && st.tasks?.length > 1);
+  const st = step.stages[i];
+  const a = buildActivity(step, learning(i, [{ correct: false, hinted: false, at: 1, stageIndex: i }]), { grade: step.grade, seed: 4 });
+  assert.ok(a.items.every((it) => st.tasks.includes(it.task)));
+  assert.ok(new Set(a.items.map((it) => it.task)).size > 1);
+});
+
+test('buildActivity: pack stage builds a topic item with its task', () => {
+  const step = find((s) => s.stages[0].kind === 'pack' && s.stages[0].tool === 'bundles' && s.stages[0].task);
+  const a = buildActivity(step, null, { grade: step.grade, showMe: true, seed: 9 });
+  assert.equal(a.items.length, 3);
+  assert.ok(a.items.every((it) => it.tool === 'bundles' && it.task === step.stages[0].task));
+});
+
+test('buildActivity: every teachable stage of every step builds 3 items', () => {
+  for (const step of map.SKILL_STEPS.filter((s) => s.stages.length)) {
+    step.stages.forEach((_, i) => {
+      const a = buildActivity(step, learning(i), { grade: step.grade, showMe: true, seed: 2 });
+      assert.equal(a.items.length, 3, `${step.id} stage ${i}`);
+    });
+  }
+});
+
+test('buildActivity: word stage uses the story type and moves up levels after clean rounds', () => {
+  const step = find((s) => s.stages.some((st) => st.kind === 'word' && st.levels.length > 1));
+  const i = stageIdx(step, (st) => st.kind === 'word' && st.levels.length > 1);
+  const st = step.stages[i];
+  const first = buildActivity(step, learning(i), { grade: step.grade, seed: 1 });
+  assert.ok(first.items.every((it) => it.tool === 'word_problem' && it.storyType === st.storyType && it.ladderLevel === st.levels[0]));
+  const clean = [{ correct: true, hinted: false, at: 1, stageIndex: i }, { correct: true, hinted: false, at: 2, stageIndex: i }, { correct: true, hinted: false, at: 3, stageIndex: i }];
+  const later = buildActivity(step, learning(i, clean), { grade: step.grade, seed: 1 });
+  assert.ok(later.items.every((it) => it.ladderLevel === st.levels[st.levels.length - 1]));
+});
+
+test('buildActivity: why is attached only when needsWhy is true', () => {
+  const step = find((s) => s.why && s.stages.some((st) => st.kind !== 'word') && s.stages.length >= 2);
+  const lastNonWord = step.stages.reduce((acc, st, i) => (st.kind !== 'word' ? i : acc), -1);
+  const state = learning(lastNonWord, [{ correct: true, hinted: false, at: 1, stageIndex: lastNonWord }]);
+  const why = buildActivity(step, state, { grade: step.grade }).why;
+  assert.equal(why.decision, step.why.decision); // the engine adds its own short child prompt
+  assert.ok(why.childPrompt);
+  assert.equal(buildActivity(step, { ...state, whyAsked: true }, { grade: step.grade }).why, undefined);
+});
+
+test('buildReviewActivity: 3 alone items at the last stage', () => {
+  const step = find((s) => s.stages.length >= 2);
+  const a = buildReviewActivity(step, null, { grade: step.grade });
+  assert.equal(a.stageIndex, step.stages.length - 1);
+  assert.deepEqual(a.items.map((i) => i.mode), ['alone', 'alone', 'alone']);
+});
+
+test('service: a new child gets the first open Grade 1 step with show me', async () => {
+  const svc = createStepPathService(fakeStore());
+  const next = await svc.getNext('kid', 1, 1000);
+  const first = map.SKILL_STEPS.find((s) => s.grade === 1 && s.stages.length && s.buildsOn.length === 0);
+  assert.equal(next.type, 'step');
+  assert.equal(next.stepId, first.id);
+  assert.equal(next.showMe, true);
+  assert.equal(next.childTitle, first.childTitle);
+  assert.equal(next.activity.showMe, true);
+  assert.equal(next.activity.items[0].mode, 'show');
+});
+
+test('service: clean rounds advance the step until it finishes, and the state is saved', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const id = (await svc.getNext('kid', 1, 1000)).stepId;
+  const step = map.getStep(id);
+  let res;
+  let t = 1000;
+  for (let n = 0; n < step.stages.length + 2 && !res?.finished; n++) {
+    res = await svc.submitRound('kid', 1, { stepId: id, correct: true, hinted: false }, (t += 1000));
+  }
+  assert.equal(res.finished, true);
+  assert.equal(res.state.status, 'finished');
+  assert.equal(res.steppedBackTo, null);
+  assert.notEqual(res.next.stepId, id);
+  assert.equal(store.rows.get('kid')[id].status, 'finished');
+});
+
+test('service: 3 wrong rounds in a row step back to a prerequisite', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const step = map.SKILL_STEPS.find((s) => s.grade === 1 && s.stages.length && s.buildsOn.some((p) => map.getStep(p)?.stages.length));
+  const prereq = step.buildsOn.find((p) => map.getStep(p)?.stages.length);
+  // make every prerequisite look finished except the one we expect, which is untouched (not started)
+  let res;
+  for (let n = 0; n < 3; n++) res = await svc.submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false }, 1000 + n * 5000);
+  assert.ok(res.steppedBackTo, 'stepped back');
+  assert.ok(step.buildsOn.includes(res.steppedBackTo));
+  assert.equal(store.rows.get('kid')[res.steppedBackTo].status, 'learning');
+  assert.ok(prereq);
+});
+
+test('service: a review comes back when due, and a clean review pushes it out', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const id = (await svc.getNext('kid', 1, 1000)).stepId;
+  const step = map.getStep(id);
+  let res;
+  let t = 1000;
+  for (let n = 0; n < step.stages.length + 2 && !res?.finished; n++) {
+    res = await svc.submitRound('kid', 1, { stepId: id, correct: true, hinted: false }, (t += 1000));
+  }
+  const dueAt = res.state.review.dueAt;
+  assert.notEqual((await svc.getNext('kid', 1, t)).type === 'review', true);
+  const due = await svc.getNext('kid', 1, dueAt + 1);
+  assert.equal(due.type, 'review');
+  assert.equal(due.stepId, id);
+  assert.equal(due.activity.items.length, 3);
+  assert.ok(due.activity.items.every((i) => i.mode === 'alone'));
+  const rev = await svc.submitReview('kid', 1, { stepId: id, correct: true, hinted: false }, dueAt + 2);
+  assert.ok(rev.state.review.dueAt > dueAt + 2);
+  assert.ok(rev.state.review.dueAt - (dueAt + 2) >= DAY / 24);
+  await assert.rejects(() => svc.submitReview('kid', 1, { stepId: 'nope', correct: true }, 1), { code: 'UNKNOWN_STEP' });
+});
+
+test('service: markWhy saves whyAsked', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const id = (await svc.getNext('kid', 1, 1000)).stepId;
+  const out = await svc.markWhy('kid', { stepId: id });
+  assert.equal(out.state.whyAsked, true);
+  assert.equal(store.rows.get('kid')[id].whyAsked, true);
+});
+
+test('1A7 skip counting always jumps in tens', async () => {
+  const { buildActivity } = await import('../engine/rules/activity.js');
+  const skillMap = await import('../engine/skillMap/index.js');
+  const step = skillMap.getStep('1A7');
+  for (let seed = 1; seed <= 20; seed++) {
+    const act = buildActivity(step, null, { grade: 1, showMe: true, seed });
+    for (const item of act.items) assert.equal(item.numbers.b, 10);
+  }
+});
+
+test('service: 3 wrong rounds on a first step (nothing to step back to) park it and flag needs help', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const step = map.SKILL_STEPS.find((s) => s.grade === 1 && s.stages.length && !s.buildsOn.some((p) => map.getStep(p)?.stages.length));
+  let res;
+  for (let n = 0; n < 3; n++) res = await svc.submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false }, 1000 + n * 5000);
+  assert.equal(res.steppedBackTo, null);
+  assert.equal(res.state.needsHelp, true);
+  assert.equal(res.state.parkedUntil, 11000 + DAY);
+  assert.equal(store.rows.get('kid')[step.id].needsHelp, true);
+  assert.notEqual(res.next.stepId, step.id);
+});
+
+test('buildMap: sections cover the grade, current matches getNext', async () => {
+  for (const grade of [1, 2, 3]) {
+    const svc = createStepPathService(fakeStore());
+    const now = 1_000_000;
+    const check = async () => {
+      const m = await svc.getMap('kid', grade, now);
+      const next = await svc.getNext('kid', grade, now);
+      assert.equal(m.grade, grade);
+      assert.equal(m.currentStepId, next.stepId ?? null);
+      assert.equal(m.sections.reduce((n, s) => n + s.total, 0), map.stepsForGrade(grade).length);
+      for (const s of m.sections) {
+        assert.equal(s.steps.length, s.total);
+        assert.equal(s.done, s.steps.filter((x) => x.state === 'done').length);
+        for (const st of s.steps) assert.ok(st.id && st.title && ['done', 'current', 'locked'].includes(st.state) && st.stars === null);
+      }
+      return m;
+    };
+    const fresh = await check();
+    assert.equal(fresh.sections[0].title, 'First steps');
+    assert.equal(fresh.sections.flatMap((s) => s.steps).filter((x) => x.state === 'current').length, 1);
+    await svc.submitRound('kid', grade, { stepId: fresh.currentStepId, correct: true, hinted: false }, now);
+    await check();
+  }
+});

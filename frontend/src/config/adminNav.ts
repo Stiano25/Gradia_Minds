@@ -7,6 +7,8 @@ import {
   ChartLineUp,
   ClipboardText,
   Checks,
+  Shapes,
+  ChatText,
   type Icon,
 } from '@phosphor-icons/react'
 
@@ -64,6 +66,18 @@ export const adminNavGroups: AdminNavGroup[] = [
         path: '/admin/knowledge',
         icon: Exam,
         description: 'Upload past papers to ground AI quizzes',
+      },
+      {
+        label: 'Engine',
+        path: '/admin/engine',
+        icon: Shapes,
+        description: 'Try the teaching engine',
+      },
+      {
+        label: 'Step content',
+        path: '/admin/step-content',
+        icon: ChatText,
+        description: 'Write and approve the words for each skill step',
       },
     ],
   },

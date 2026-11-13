@@ -10,7 +10,8 @@ import { animationKeyForSubjectId, type AnimationKey } from '@/lib/lottieAnimati
 import { LessonJourney } from '@/components/learner/LessonJourney'
 import type { Lesson, Subject, Strand, SubStrand } from '@/types'
 import { useAuthStore } from '@/store/useAuthStore'
-import { QUEST_COPY, usesQuestNavigation } from '@/lib/complexityBands'
+import { QUEST_COPY, isGrade1to3, usesQuestNavigation } from '@/lib/complexityBands'
+import { PathMapPage } from '@/components/learner/journey/PathMapPage'
 import { subjectTone } from '@/lib/learnerUi'
 
 interface LessonWithUnlock extends Lesson {
@@ -30,7 +31,8 @@ const extractThemeNumber = (theme: string | null | undefined): number | null => 
 
 export const LearnerLessons = () => {
   const [searchParams] = useSearchParams()
-  const questNav = usesQuestNavigation(useAuthStore((s) => s.user)?.grade)
+  const userGrade = useAuthStore((s) => s.user)?.grade
+  const questNav = usesQuestNavigation(userGrade)
   const subjectId = searchParams.get('subject')
   const strandId = searchParams.get('strand')
   const substrandId = searchParams.get('substrand')
@@ -186,11 +188,14 @@ export const LearnerLessons = () => {
   if (catalogMode) {
     return (
       <LearnerPage width="wide">
-        <Link to="/learner" className={learnerButton('secondary', 'md', 'mb-6')}>
-          <ArrowLeft className="w-5 h-5" />
-          Back
+        <Link
+          to="/learner"
+          className="group -mb-1 -mt-3 hidden min-h-[44px] w-fit items-center gap-1.5 text-[14px] text-[#6C727F] hover:text-[#1F2228] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FA8]/40 md:flex"
+        >
+          <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />
+          Back to home
         </Link>
-        <LessonJourney heading={QUEST_COPY.lessons} />
+        {isGrade1to3(userGrade) ? <PathMapPage /> : <LessonJourney heading={QUEST_COPY.lessons} />}
       </LearnerPage>
     )
   }
