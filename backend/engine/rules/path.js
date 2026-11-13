@@ -21,6 +21,10 @@ const HINTED_REVIEW_EASE_STEP = 0.15;
 export const WRONG_IN_A_ROW_TO_STEP_DOWN = 2;
 export const WRONG_IN_A_ROW_TO_STEP_BACK = 3;
 export const CLEAN_ROUNDS_TO_FINISH = 2;
+/** A step steps back to its prerequisites at most this many times; after that the child stays on it with Show me (no endless loop). */
+export const MAX_STEP_BACKS = 2;
+/** The same answer sent again within this many ms of the last round is a double submit, not a new round. */
+export const DUPLICATE_WINDOW_MS = 2000;
 
 const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
 const clampInterval = (ms) => Math.min(MAX_INTERVAL, Math.max(MIN_INTERVAL, ms));
@@ -98,6 +102,7 @@ const reviewDue = (state, now) => !!state && state.status === 'finished' && stat
 export const stepBackTarget = (map, step, states, now) => {
   const state = states[step.id];
   if (!state) return null;
+  if ((state.stepBacks || 0) >= MAX_STEP_BACKS) return null;
   const lastThree = tail(state.rounds, WRONG_IN_A_ROW_TO_STEP_BACK);
   if (lastThree.length < WRONG_IN_A_ROW_TO_STEP_BACK || !lastThree.every((r) => !r.correct)) return null;
   for (const id of step.buildsOn) {
@@ -107,6 +112,16 @@ export const stepBackTarget = (map, step, states, now) => {
     if (!ps || ps.status !== 'finished' || (now != null && reviewDue(ps, now))) return p;
   }
   return null;
+};
+
+/** Counts one step-back on the step that struggled (stepBackTarget stops offering one after MAX_STEP_BACKS). */
+export const noteStepBack = (state) => ({ ...(state || blankState()), stepBacks: ((state && state.stepBacks) || 0) + 1 });
+
+/** Is this round the same as the one just recorded (a double tap or a repeated request)? */
+export const isDuplicateRound = (state, { correct, hinted }, now) => {
+  const last = state?.rounds?.[state.rounds.length - 1];
+  if (!last || !Number.isFinite(Number(now)) || !Number.isFinite(last.at)) return false;
+  return last.correct === !!correct && last.hinted === !!hinted && now >= last.at && now - last.at < DUPLICATE_WINDOW_MS;
 };
 
 export const recordReview = (state, { correct, hinted = false }, now) => {

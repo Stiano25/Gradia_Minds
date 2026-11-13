@@ -9,6 +9,12 @@ export const PLACEHOLDERS = ['a', 'b'];
 /** Word limits. Short on purpose: the child is 6 to 9 and is assumed to know nothing yet. */
 export const LIMITS = { sentence: 15, storySentences: 1, minStories: 3, maxStories: 5 };
 /** Filler and praise the validator refuses (case-insensitive). Any exclamation mark is refused too. */
+/** The most characters the validator reads in a reply, and in any one text field. Longer is refused. */
+export const MAX_REPLY_CHARS = 20000;
+export const MAX_FIELD_CHARS = 200;
+/** Text that talks to the AI instead of the child (prompt injection) is refused. */
+const INJECTION = /ignore (all |any |the )?(previous|prior|above|earlier)|disregard|system prompt|instructions?\b|you are (now )?an? (ai|assistant|model)|as an ai\b/i;
+const URL_LIKE = /https?:|www\.|:\/\/|\b[a-z0-9-]+\.(com|org|net|io|co|ke|info|xyz)\b/i;
 export const BANNED_PHRASES = ['well done', 'great job', 'let us', "let's", 'today we will'];
 
 /** The only first names the AI may use in stories (checked by the validator, case-insensitive). */
@@ -207,6 +213,10 @@ const textProblems = (label, value, { allowPlaceholders, maxWords, maxSentences 
   const out = [];
   if (!isText(value)) return [`${label} must be a non-empty string`];
   const s = value.trim();
+  if (s.length > MAX_FIELD_CHARS) out.push(`${label} is longer than ${MAX_FIELD_CHARS} characters`);
+  if (/[<>]/.test(s)) out.push(`${label} has < or > (plain text only, no HTML)`);
+  if (URL_LIKE.test(s)) out.push(`${label} has a web address (plain text only)`);
+  if (INJECTION.test(s)) out.push(`${label} talks to the AI instead of telling a story`);
   if (maxWords && wordCount(s) > maxWords) out.push(`${label} has ${wordCount(s)} words (maximum ${maxWords})`);
   if (maxSentences && sentenceCount(s) > maxSentences) out.push(`${label} has ${sentenceCount(s)} sentences (maximum ${maxSentences})`);
   if (s.includes('!')) out.push(`${label} has an exclamation mark (keep it calm and plain)`);
@@ -247,6 +257,9 @@ const storyShapeProblem = (at, sentence, types, names) => {
  */
 export const validateStepContent = (step, raw, { expectedNames = null, expectedThings = null } = {}) => {
   const problems = [];
+  if (hasWordStage(step) && typeof raw === 'string' && raw.length > MAX_REPLY_CHARS) {
+    return { ok: false, content: null, problems: [`The reply is too long (${raw.length} characters, maximum ${MAX_REPLY_CHARS})`] };
+  }
   const data = parseJson(raw);
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     if (!hasWordStage(step)) return { ok: true, content: {}, problems: [] };

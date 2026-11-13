@@ -2,7 +2,8 @@
 // Database access is kept in the small store at the bottom, so tests can pass a fake one.
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
-  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, startLearning, markWhyAsked
+  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, startLearning, markWhyAsked, noteStepBack,
+  isDuplicateRound, DUPLICATE_WINDOW_MS
 } from '../../engine/rules/path.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
 
@@ -42,6 +43,32 @@ const stepOrThrow = (stepId) => {
   return step;
 };
 
+const STATUSES = ['open', 'learning', 'finished'];
+const finite = (v) => typeof v === 'number' && Number.isFinite(v);
+
+/** A saved state the rules can use, or null. Corrupted rows (not an object, missing fields, a stage that does not exist) count as blank. */
+const cleanState = (raw, step) => {
+  let s = raw;
+  if (typeof s === 'string') { try { s = JSON.parse(s); } catch { return null; } }
+  if (!s || typeof s !== 'object' || Array.isArray(s) || !step?.stages?.length) return null;
+  if (!STATUSES.includes(s.status) || !Number.isInteger(s.stageIndex) || s.stageIndex < 0 || s.stageIndex >= step.stages.length) return null;
+  if (!Array.isArray(s.rounds) || !s.rounds.every((r) => r && typeof r === 'object' && Number.isInteger(r.stageIndex) && finite(r.at))) return null;
+  const rv = s.review;
+  if (!rv || typeof rv !== 'object' || !finite(rv.intervalMs) || !finite(rv.ease) || !finite(rv.count) || (rv.dueAt !== null && !finite(rv.dueAt))) return null;
+  if (s.status === 'finished' && rv.dueAt === null) return null;
+  return s;
+};
+
+const cleanStates = (raw) => {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const id of Object.keys(raw)) {
+    const state = cleanState(raw[id], skillMap.getStep(id));
+    if (state) out[id] = state;
+  }
+  return out;
+};
+
 const changedOnly = (before, after) => {
   const out = {};
   for (const id of Object.keys(after)) if (after[id] !== before[id]) out[id] = after[id];
@@ -68,7 +95,7 @@ const describeNext = async (states, grade, now, loadContent = null) => {
 
 /** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */
 export const createStepPathService = (store, { loadContent = null } = {}) => {
-  const loadStates = (learnerId) => store.load(learnerId);
+  const loadStates = async (learnerId) => cleanStates(await store.load(learnerId));
   const saveStates = (learnerId, changed) => store.save(learnerId, changed);
 
   const getNext = async (learnerId, grade, now) => describeNext(await loadStates(learnerId), grade, now, loadContent);
@@ -76,11 +103,19 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
   const submitRound = async (learnerId, grade, { stepId, correct, hinted }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
+    if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
+      // The same answer arrived again within the window: nothing is recorded or saved a second time.
+      const state = before[stepId];
+      return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
+    }
     const isClean = !!correct && !hinted;
     let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted }, now) };
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
     const target = stepBackTarget(skillMap, step, after, now);
-    if (target) after[target.id] = startLearning(after[target.id]);
+    if (target) {
+      after[target.id] = startLearning(after[target.id]);
+      after[stepId] = noteStepBack(after[stepId]);
+    }
     await saveStates(learnerId, changedOnly(before, after));
     const state = after[stepId];
     return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, next: await describeNext(after, grade, now, loadContent) };
@@ -90,7 +125,11 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (!before[stepId] || before[stepId].status !== 'finished') throw new StepPathError('NOT_FINISHED', `Step ${stepId} is not finished`);
-    const after = { ...before, [stepId]: recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now) };
+    const last = before[stepId].lastReviewAt;
+    if (finite(last) && now >= last && now - last < DUPLICATE_WINDOW_MS) {
+      return { state: before[stepId], duplicate: true, next: await describeNext(before, grade, now, loadContent) };
+    }
+    const after = { ...before, [stepId]: { ...recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now), lastReviewAt: now } };
     await saveStates(learnerId, changedOnly(before, after));
     return { state: after[stepId], next: await describeNext(after, grade, now, loadContent) };
   };

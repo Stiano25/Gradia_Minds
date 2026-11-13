@@ -127,7 +127,7 @@ test('service: 3 wrong rounds in a row step back to a prerequisite', async () =>
   const prereq = step.buildsOn.find((p) => map.getStep(p)?.stages.length);
   // make every prerequisite look finished except the one we expect, which is untouched (not started)
   let res;
-  for (let n = 0; n < 3; n++) res = await svc.submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false }, 1000 + n);
+  for (let n = 0; n < 3; n++) res = await svc.submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false }, 1000 + n * 5000);
   assert.ok(res.steppedBackTo, 'stepped back');
   assert.ok(step.buildsOn.includes(res.steppedBackTo));
   assert.equal(store.rows.get('kid')[res.steppedBackTo].status, 'learning');

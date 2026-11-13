@@ -3,7 +3,7 @@
 // stages: tools in CPA order. kind 'method' = an engine method id, 'pack' = a tool id (optional task, or tasks when the
 // doc lists several for one stage), 'word' = a word problem story type with the levels to use.
 // why: {decision} = an engine decision id (alsoDecisions = more from the same row), {text, isNew} = a question not built yet.
-// A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c), from its own title; see limits.js.
+// A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c) / minOperand (the biggest of a, b, c is at least this), from its own title; see limits.js.
 // A pack stage may carry only:"tens" (column board): the numbers are two multiples of 10, so only the tens column changes.
 
 export const SKILL_STEPS = [
@@ -374,6 +374,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, no regrouping, sum up to 100",
+    minOperand: 10,
     maxAnswer: 100,
     childTitle: "Add ones to tens",
     kind: "core",
@@ -496,6 +497,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Take a 1-digit from a 2-digit number using facts",
+    minOperand: 10,
     maxOperand: 20,
     childTitle: "Take ones from tens",
     kind: "core",
@@ -788,6 +790,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, no regrouping",
+    minOperand: 10,
     childTitle: "Add ones, no carrying",
     kind: "core",
     stages: [
@@ -805,6 +808,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, with regrouping",
+    minOperand: 10,
     childTitle: "Add ones and carry",
     kind: "core",
     stages: [
@@ -1309,6 +1313,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Add a 3-digit and up to a 2-digit number, no regrouping",
+    minOperand: 100,
     childTitle: "Add hundreds",
     kind: "core",
     stages: [
@@ -1327,6 +1332,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "The same, with one regrouping, sum up to 1,000",
+    minOperand: 100,
     maxAnswer: 1000,
     childTitle: "Add hundreds and carry",
     kind: "core",

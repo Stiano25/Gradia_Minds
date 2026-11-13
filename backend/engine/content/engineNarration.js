@@ -421,7 +421,8 @@ const PACK_NARRATION = {
   },
   place_value_chart: (item) => {
     const { a, b } = item.numbers || {};
-    if (!isNum(a)) return fin('Use the place value chart.', ['Look at the chart.', 'Each column tells what a digit is worth.']);
+    // 1000 has no hundreds, tens or ones to read (the thousands column is not built yet): say the general words.
+    if (!isNum(a) || a >= 1000) return fin('Use the place value chart.', ['Look at the chart.', 'Each column tells what a digit is worth.']);
     const [h, t, o] = digitsOf(a);
     const big = a >= 100;
     if (item.task === 'read') {
