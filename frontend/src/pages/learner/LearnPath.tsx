@@ -87,6 +87,8 @@ export const LearnPath = () => {
   const [retrying, setRetrying] = useState(false)
   const results = useRef<{ correct: boolean; hinted: boolean }[]>([])
   const lastMissed = useRef<string | null>(null)
+  // set when saving a round failed, so "Try again" re-sends it instead of skipping it
+  const [saveFailed, setSaveFailed] = useState(false)
 
   const load = useCallback(async () => {
     setPhase('loading')
@@ -135,6 +137,7 @@ export const LearnPath = () => {
     const rs = results.current
     const correct = rs.length > 0 && rs.every((r) => r.correct)
     const hinted = rs.some((r) => r.hinted)
+    setSaveFailed(false)
     try {
       if (activity.review) {
         await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted })
@@ -159,6 +162,7 @@ export const LearnPath = () => {
       setPhase(activity.why && !activity.review ? 'why' : 'result')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your answers.')
+      setSaveFailed(true)
       setPhase('error')
     }
   }
@@ -202,7 +206,7 @@ export const LearnPath = () => {
           <div className={`${LEARNER_CARD} space-y-4 p-6 text-center`} role="alert">
             <p className="text-xl font-bold text-ev-ink">Oops, something went wrong.</p>
             <p className="text-base text-slate-600">{error}</p>
-            <button type="button" onClick={() => void load()} className={learnerButton('blue', 'lg')}>
+            <button type="button" onClick={() => void (saveFailed ? finishItems() : load())} className={learnerButton('blue', 'lg')}>
               Try again
             </button>
           </div>
