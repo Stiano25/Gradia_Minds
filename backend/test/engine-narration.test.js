@@ -206,3 +206,30 @@ test('each step\'s why decision fits its stages (reviewed list)', () => {
     assert.ok(ok || viaWord, `${step.id}: decision ${d.id} (tool ${d.tool}) does not belong to its stages ${[...tools].join(', ')}`);
   }
 });
+
+test('word-stage narration finds the unknown the item asks for (joining: how many altogether, not how many come)', () => {
+  const find = (type, grade, level, seed) => narrationForStage({ stages: [{ kind: 'word', storyType: type }] }, 0, { cpa: 'word', storyType: type, grade, ladderLevel: level, seed });
+  const textOf = (n) => text(n).toLowerCase();
+  for (let seed = 1; seed <= 30; seed++) {
+    const j = textOf(find('joining', 1, 1, seed));
+    assert.ok(/altogether/.test(j) && !/find how many come/.test(j), j);
+    const t = textOf(find('taking_away', 1, 1, seed));
+    assert.ok(/what is left/.test(t) && !/find how many go/.test(t), t);
+    assert.ok(/how many more/.test(textOf(find('comparing', 1, 1, seed))));
+    assert.ok(/find the two parts/.test(textOf(find('part_whole', 1, 1, seed))) && /find the whole|to find the whole/.test(textOf(find('part_whole', 1, 1, seed))));
+    assert.ok(/altogether/.test(textOf(find('equal_groups', 2, 1, seed))));
+    const s = textOf(find('sharing', 2, 1, seed));
+    assert.ok(/each one gets/.test(s) && !/find how many get a share/.test(s), s);
+    for (const [type, g] of [['joining', 3], ['taking_away', 3], ['part_whole', 2], ['part_whole', 3]]) {
+      for (const level of [1, 4, 5]) assert.deepEqual(narrationProblems(find(type, g, level, seed)), [], `${type} g${g} l${level}`);
+    }
+  }
+  // higher grades can ask for the change, the start or the missing part: the words follow
+  const seen = { change: false, start: false, part: false };
+  for (let seed = 1; seed <= 60; seed++) {
+    if (/how many came to make/.test(textOf(find('joining', 3, 5, seed)))) seen.change = true;
+    if (/at the start\.$/.test(textOf(find('joining', 3, 5, seed)))) seen.start = true;
+    if (/other part/.test(textOf(find('part_whole', 3, 5, seed)))) seen.part = true;
+  }
+  assert.deepEqual(seen, { change: true, start: true, part: true });
+});

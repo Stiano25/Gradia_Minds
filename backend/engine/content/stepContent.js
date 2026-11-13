@@ -35,6 +35,42 @@ export const expectedNamesFor = (step) => {
   });
 };
 
+/** Everyday Kenyan countable things, as plural nouns. Each story is assigned one (expectedThingsFor). */
+export const KENYAN_THINGS = [
+  'mangoes', 'eggs', 'mandazi', 'sweets', 'pencils', 'books', 'cups', 'goats', 'chickens', 'oranges',
+  'bananas', 'avocados', 'tomatoes', 'onions', 'maize cobs', 'bottle tops', 'marbles', 'balloons', 'stones', 'shoes',
+  'chapatis', 'cabbages', 'sukuma bunches', 'buckets', 'fish', 'cows', 'beads', 'sticks', 'leaves', 'potatoes'
+];
+
+/**
+ * The thing each story must use, one per story, decided by the engine from the step's place in the skill map.
+ * A step's five things are consecutive in the list and each step moves on by 7, so things differ within a step, neighbouring
+ * steps share none, and story 1 is a different thing in each of 30 steps in a row.
+ */
+export const expectedThingsFor = (step) => {
+  const idx = Math.max(0, SKILL_STEPS.findIndex((s) => s.id === step?.id));
+  const n = KENYAN_THINGS.length;
+  return Array.from({ length: MAX_STORIES }, (_, k) => KENYAN_THINGS[(idx * 7 + k) % n]);
+};
+
+/** Spellings a thing may take (singular or plural, last word only), so "mango" matches "mangoes" and "leaf" matches "leaves". */
+const thingForms = (thing) => {
+  const words = String(thing).trim().toLowerCase().replace(/^(?:the|some|a|an)\s+/, '').split(/\s+/);
+  const last = words.pop() || '';
+  const forms = new Set([last]);
+  if (last.endsWith('s')) forms.add(last.slice(0, -1));
+  if (last.endsWith('es')) forms.add(last.slice(0, -2));
+  if (last.endsWith('ies')) forms.add(`${last.slice(0, -3)}y`);
+  if (last.endsWith('ves')) forms.add(`${last.slice(0, -3)}f`);
+  return { head: words.join(' '), forms };
+};
+/** Is `got` the assigned thing (singular or plural)? */
+export const sameThing = (got, want) => {
+  const a = thingForms(got);
+  const b = thingForms(want);
+  return a.head === b.head && [...a.forms].some((f) => b.forms.has(f));
+};
+
 /**
  * What each story type means, what {a} and {b} are in it (the order of the engine's known numbers, see
  * frontend/src/engine/packs/maths/storyTypes.ts), and the small list of words a sentence must contain at least one of,
@@ -90,19 +126,17 @@ const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const wordCount = (s) => String(s).trim().split(/\s+/).filter(Boolean).length;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Names, things and settings used in stories of drafts (rows with content.stories), for the "do not reuse" prompt block. */
+/** Names and settings used in stories of drafts (rows with content.stories), for the "do not reuse" prompt block. */
 export const storyUsage = (contents) => {
   const names = new Set();
-  const things = new Set();
   const settings = new Set();
   for (const c of contents) {
     for (const s of c?.stories || []) {
       (s.names || []).forEach((n) => isText(n) && names.add(n.trim()));
-      if (isText(s.thing)) things.add(s.thing.trim().toLowerCase());
       if (isText(s.setting)) settings.add(s.setting.trim().toLowerCase());
     }
   }
-  return { names: [...names], things: [...things], settings: [...settings] };
+  return { names: [...names], settings: [...settings] };
 };
 
 const guideText = (type) => {
@@ -119,9 +153,10 @@ const guideText = (type) => {
  * The prompt asking for strict JSON: only the stories. Returns '' for a step with no word stage (nothing to write).
  * `exemplars` is an optional block of style examples (text).
  */
-export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, expectedNames = null } = {}) => {
+export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, expectedNames = null, expectedThings = null } = {}) => {
   if (!hasWordStage(step)) return '';
   const pairs = expectedNames || expectedNamesFor(step);
+  const things = expectedThings || expectedThingsFor(step);
   const types = storyTypesOf(step);
   return [
     'You write short child-friendly story settings for maths word problems. The maths engine does all numbers, checks and teaching words; you write the stories only.',
@@ -131,12 +166,12 @@ export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, exp
     `Learning outcome: ${step.outcome || step.title}`,
     `What the story must show:\n${types.map(guideText).join('\n')}`,
     `Use exactly these names, one pair per story, in this order: ${pairs.map((p, k) => `story ${k + 1}: ${p[0]} and ${p[1]}`).join(', ')}. If you write fewer stories, use the first pairs. Use no other names.`,
-    avoid?.things?.length ? `Do not reuse these things (other steps already use them): ${avoid.things.join(', ')}.` : '',
+    `Use exactly these things, one per story, in this order: ${things.map((t, k) => `story ${k + 1} thing: ${t}`).join(', ')}. If you write fewer stories, use the first things.`,
     avoid?.settings?.length ? `Do not reuse these settings (other steps already use them): ${avoid.settings.join(', ')}.` : '',
     '',
     'Rules:',
-    `- Write ${LIMITS.minStories} to ${LIMITS.maxStories} stories. Each story uses a different thing and a different setting.`,
-    '- Use Kenyan settings (market, shamba, matatu, school, home) and everyday Kenyan things (mangoes, maize cobs, eggs, pencils, mandazi).',
+    `- Write ${LIMITS.minStories} to ${LIMITS.maxStories} stories. Each story uses its own thing (given above) and a different setting.`,
+    '- Use Kenyan settings (market, shamba, matatu, school, home) and the thing given for that story.',
     `- The sentence is one sentence in the present tense, at most ${LIMITS.sentence} words, and uses {a} and {b} (no other placeholder, no {answer}). Do not write any digits.`,
     '- Use the story type above: the sentence must show what happens, not only say who has what.',
     '- One named child does the action (eats, gives away, loses, gets, picks, shares). The other named child may appear only in a different role, for example the child who receives or the friend who shares. Never write "X and Y have {a} things and take away {b}".',
@@ -144,7 +179,7 @@ export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, exp
     '- Do not change the maths and do not invent numbers.',
     exemplars ? `\n${exemplars}\n` : '',
     'Reply with strict JSON only, no code fences, no commentary, in exactly this shape:',
-    `{ "stories": [${LIMITS.minStories} to ${LIMITS.maxStories} items, each { "setting": string, "names": [exactly 2 first names, the pair given for that story], "thing": string (a plural noun, an everyday Kenyan object), "sentence": string using {a} and {b}, at most ${LIMITS.sentence} words }] }`
+    `{ "stories": [${LIMITS.minStories} to ${LIMITS.maxStories} items, each { "setting": string, "names": [exactly 2 first names, the pair given for that story], "thing": string (the thing given for that story, a plural noun), "sentence": string using {a} and {b}, at most ${LIMITS.sentence} words }] }`
   ].filter((l) => l !== '').join('\n');
 };
 
@@ -210,7 +245,7 @@ const storyShapeProblem = (at, sentence, types, names) => {
  * Only stories are read: an old reply that also has showMe or why is accepted and those parts are ignored.
  * A step with no word stage needs nothing, so content is {}.
  */
-export const validateStepContent = (step, raw, { expectedNames = null } = {}) => {
+export const validateStepContent = (step, raw, { expectedNames = null, expectedThings = null } = {}) => {
   const problems = [];
   const data = parseJson(raw);
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -228,6 +263,7 @@ export const validateStepContent = (step, raw, { expectedNames = null } = {}) =>
         if (!s || typeof s !== 'object') { problems.push(`${at} must be an object`); return; }
         problems.push(...textProblems(`${at}.setting`, s.setting, { allowPlaceholders: false }));
         problems.push(...textProblems(`${at}.thing`, s.thing, { allowPlaceholders: false }));
+        if (expectedThings?.[i] && isText(s.thing) && !sameThing(s.thing, expectedThings[i])) problems.push(`${at}.thing must be ${expectedThings[i]}`);
         const namesOk = Array.isArray(s.names) && s.names.length === 2 && s.names.every(isText);
         if (!namesOk) problems.push(`${at}.names must be 2 non-empty names`);
         else {

@@ -2,7 +2,7 @@
 // stories of word problems; engine/content/stepContent.js validates them. The Show me and why words are written by the engine
 // itself (engine/content/engineNarration.js). Children only see approved rows (see learner/services/stepPathService.js).
 import * as skillMap from '../../engine/skillMap/index.js';
-import { buildStepContentPrompt, validateStepContent, storyUsage, expectedNamesFor, hasWordStage } from '../../engine/content/stepContent.js';
+import { buildStepContentPrompt, validateStepContent, storyUsage, expectedNamesFor, expectedThingsFor, hasWordStage } from '../../engine/content/stepContent.js';
 import { narrationForStage, narrationProblems, whyForStep } from '../../engine/content/engineNarration.js';
 import { buildActivity } from '../../engine/rules/activity.js';
 
@@ -73,7 +73,7 @@ const defaultProvider = async () => {
 /** Retries after the first attempt (3 attempts in all), each sending back the specific problems. */
 const MAX_RETRIES = 2;
 /** The most names, things and settings sent as "do not reuse" (the most recent), so the name list never runs out. */
-const AVOID_CAP = { names: 12, things: 20, settings: 20 };
+const AVOID_CAP = { names: 12, settings: 20 };
 
 const SYSTEM = 'You reply with one strict JSON object and nothing else.';
 
@@ -91,13 +91,14 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
     if (!hasWordStage(step)) return { stepId, ok: true, skipped: true, message: 'No stories needed: the engine writes this step\'s words.' };
     const exemplars = await getExemplars(step);
     const expectedNames = expectedNamesFor(step);
-    const prompt = buildStepContentPrompt(step, { exemplars, avoid, expectedNames });
+    const expectedThings = expectedThingsFor(step);
+    const prompt = buildStepContentPrompt(step, { exemplars, avoid, expectedNames, expectedThings });
     let reply = await callProvider(provider, prompt);
-    let result = validateStepContent(step, reply.text, { expectedNames });
+    let result = validateStepContent(step, reply.text, { expectedNames, expectedThings });
     for (let retries = 0; !result.ok && retries < MAX_RETRIES; retries++) {
       const retry = `${prompt}\n\nYour previous reply was rejected for these problems:\n${result.problems.map((p) => `- ${p}`).join('\n')}\nReply again with corrected strict JSON only.`;
       reply = await callProvider(provider, retry);
-      result = validateStepContent(step, reply.text, { expectedNames });
+      result = validateStepContent(step, reply.text, { expectedNames, expectedThings });
     }
     if (!result.ok) return { stepId, ok: false, problems: result.problems };
     const existing = await store.list([stepId]);
@@ -120,7 +121,7 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
           return latest?.content;
         }).filter(Boolean);
         const used = storyUsage(contents);
-        const avoid = { names: used.names.slice(-AVOID_CAP.names), things: used.things.slice(-AVOID_CAP.things), settings: used.settings.slice(-AVOID_CAP.settings) };
+        const avoid = { names: used.names.slice(-AVOID_CAP.names), settings: used.settings.slice(-AVOID_CAP.settings) };
         results.push(await generateStepContent(s.id, { ...opts, avoid }));
       } catch (err) {
         results.push({ stepId: s.id, ok: false, problems: [err.message || String(err)] });

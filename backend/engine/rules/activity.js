@@ -10,6 +10,7 @@ import {
 import { columnTensPair } from '../packs/maths/placeValue/column.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
+import { withinStepLimits } from '../skillMap/limits.js';
 import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
@@ -35,16 +36,23 @@ const methodItem = (step, methodId, grade, mode, seed, seen, toolLevel, jump) =>
   const method = getMethod(methodId);
   if (!method) return null;
   const rand = mulberry32(seed);
+  const fits = (n) => withinStepLimits(step, method, n) && method.isValid(n, grade);
   let numbers = null;
   for (let tries = 0; tries < 50; tries++) {
     const n = method.random(grade, rand);
     if (jump && n.b !== jump) continue; // a stage may fix the jump size (e.g. tens only for 1A7)
-    if (method.isValid(n, grade) && !seen.has(numbersKey(n))) { numbers = n; break; }
+    if (fits(n) && !seen.has(numbersKey(n))) { numbers = n; break; }
+  }
+  // Every number set already used (or the draws above all missed the step's limits): accept a repeat, but never break a limit.
+  for (let tries = 0; !numbers && tries < 200; tries++) {
+    const n = method.random(grade, rand);
+    if (jump && n.b !== jump) continue;
+    if (fits(n)) numbers = n;
   }
   if (!numbers) {
     numbers = method.random(grade, rand);
     if (jump) numbers = { ...numbers, b: jump };
-    if (!method.isValid(numbers, grade)) return null;
+    if (!fits(numbers)) return null;
   }
   seen.add(numbersKey(numbers));
   return {

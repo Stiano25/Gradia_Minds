@@ -3,6 +3,7 @@
 // stages: tools in CPA order. kind 'method' = an engine method id, 'pack' = a tool id (optional task, or tasks when the
 // doc lists several for one stage), 'word' = a word problem story type with the levels to use.
 // why: {decision} = an engine decision id (alsoDecisions = more from the same row), {text, isNew} = a question not built yet.
+// A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c), from its own title; see limits.js.
 // A pack stage may carry only:"tens" (column board): the numbers are two multiples of 10, so only the tens column changes.
 
 export const SKILL_STEPS = [
@@ -307,6 +308,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Adding is putting groups together",
+    maxAnswer: 10,
     childTitle: "Put groups together",
     kind: "core",
     stages: [
@@ -338,6 +340,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add two single digits, sum up to 10",
+    maxAnswer: 10,
     childTitle: "Add two numbers",
     kind: "core",
     stages: [
@@ -355,6 +358,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add three single digits, sum up to 10",
+    maxAnswer: 10,
     childTitle: "Add three numbers",
     kind: "core",
     stages: [
@@ -370,6 +374,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add a 2-digit and a 1-digit number, no regrouping, sum up to 100",
+    maxAnswer: 100,
     childTitle: "Add ones to tens",
     kind: "core",
     stages: [
@@ -388,6 +393,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Add multiples of 10 up to 100, vertically",
+    maxAnswer: 100,
     childTitle: "Add tens",
     kind: "core",
     stages: [
@@ -423,6 +429,8 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "addition",
     title: "Make a ten to add, sum 11 to 18",
+    minAnswer: 11,
+    maxAnswer: 18,
     childTitle: "Make a ten",
     kind: "stretch",
     stages: [
@@ -470,6 +478,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Subtract single digits",
+    maxOperand: 9,
     childTitle: "Take away small numbers",
     kind: "core",
     stages: [
@@ -487,6 +496,7 @@ export const SKILL_STEPS = [
     grade: 1,
     subStrand: "subtraction",
     title: "Take a 1-digit from a 2-digit number using facts",
+    maxOperand: 20,
     childTitle: "Take ones from tens",
     kind: "core",
     stages: [
@@ -760,6 +770,8 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Make a ten to add, sum 11 to 18",
+    minAnswer: 11,
+    maxAnswer: 18,
     childTitle: "Make a ten again",
     kind: "core",
     stages: [
@@ -810,6 +822,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add three single digits, sum up to 20",
+    maxAnswer: 20,
     childTitle: "Add three to twenty",
     kind: "core",
     stages: [
@@ -842,6 +855,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "addition",
     title: "Add two 2-digit numbers, with regrouping, sum up to 100",
+    maxAnswer: 100,
     childTitle: "Add two numbers, carry",
     kind: "core",
     stages: [
@@ -1313,6 +1327,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "The same, with one regrouping, sum up to 1,000",
+    maxAnswer: 1000,
     childTitle: "Add hundreds and carry",
     kind: "core",
     stages: [
@@ -1330,6 +1345,7 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Add three single digits, sum up to 27",
+    maxAnswer: 27,
     childTitle: "Add three, bigger sums",
     kind: "core",
     stages: [

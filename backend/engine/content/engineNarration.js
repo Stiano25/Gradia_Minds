@@ -8,6 +8,7 @@
 import { getMethod, threePlan } from '../methods/index.js';
 import '../packs/index.js';
 import { registry } from '../core/registry.js';
+import { makeStory } from '../packs/maths/storyMaker.js';
 
 export const NARRATION_LIMITS = { intro: 10, line: 12, minLines: 2, maxLines: 4, childPrompt: 10, explanation: 20 };
 
@@ -179,20 +180,30 @@ const METHOD_NARRATION = {
 
 // ---- word stages: one template per story type -------------------------------------------------------------------
 
+// Each takes the unknown the item asks for (result, change, start, whole, part, diff, each) and says what the child finds.
 const STORY_NARRATION = {
-  joining: () => fin('Joining means some are there, then more come.', [
+  joining: (u) => fin('Joining means some are there, then more come.', [
     'Look at the story. Some are there at the start.',
-    'Then more come. Find how many come.',
-    'Adding puts the groups together.',
-    'Add the two numbers to find how many now.'
+    u === 'start' ? 'Then more come. We know how many there are now.' : 'Then more come.',
+    u === 'change' ? 'Now there are more than at the start.' : 'Adding puts the groups together.',
+    u === 'change' ? 'Find how many came to make the total.'
+      : u === 'start' ? 'Find how many there were at the start.'
+        : 'Add the two numbers to find how many altogether.'
   ]),
-  taking_away: () => fin('Taking away means some go.', [
+  taking_away: (u) => fin('Taking away means some go.', [
     'Look at the story. Some are there at the start.',
-    'Then some go away. Find how many go.',
+    u === 'start' ? 'Then some go away. We know how many are left.' : 'Then some go away.',
     'Taking away makes the group smaller.',
-    'Take the ones that go from the start. Count what is left.'
+    u === 'change' ? 'Find how many went away from the start.'
+      : u === 'start' ? 'Find how many there were at the start.'
+        : 'Take the ones that go from the start. Count what is left.'
   ]),
-  part_whole: () => fin('Parts make a whole.', [
+  part_whole: (u) => fin('Parts make a whole.', u === 'part' ? [
+    'Look at the story. Find the whole and one part.',
+    'The whole is all of the things together.',
+    'Part and part make the whole.',
+    'Find the other part, the one that is missing.'
+  ] : [
     'Look at the story. Find the two parts.',
     'The whole is all of the things together.',
     'Part and part make the whole.',
@@ -208,14 +219,21 @@ const STORY_NARRATION = {
     'Look at the story. Find how many groups there are.',
     'Find how many are in each group.',
     'Add the same number once for each group.',
-    'Times means that many groups of the same size.'
+    'The answer is how many there are altogether.'
   ]),
   sharing: () => fin('Sharing means everyone gets the same.', [
     'Look at the story. Find the total to share.',
-    'Find how many get a share.',
+    'Find how many children share it.',
     'Give one each, again and again, until none are left.',
     'Count how many each one gets.'
   ])
+};
+
+/** Which unknown a word item asks for, worked out by the story maker from the item's own grade, level and seed. */
+const unknownOf = (it) => {
+  try {
+    return makeStory({ storyType: it.storyType, grade: it.grade, ladderLevel: it.ladderLevel, seed: it.seed }).unknown;
+  } catch { return null; }
 };
 
 // ---- pack tools ---------------------------------------------------------------------------------------------------
@@ -654,7 +672,7 @@ export const narrationForStage = (step, stageIndex, item) => {
   let out = null;
   if (isWord) {
     const make = STORY_NARRATION[stage?.storyType || it.storyType];
-    out = make ? make() : null;
+    out = make ? make(unknownOf({ ...it, storyType: stage?.storyType || it.storyType })) : null;
   } else {
     const method = getMethod(it.method) || (stage?.kind === 'method' ? getMethod(stage.tool) : null);
     const n = it.numbers || {};

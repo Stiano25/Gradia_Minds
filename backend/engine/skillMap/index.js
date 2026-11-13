@@ -1,6 +1,9 @@
 // The skill map: lookups over SKILL_STEPS plus a checker that lists anything wrong with the data.
 import { SKILL_STEPS } from './steps.js';
 import { mathsPack } from '../packs/maths/index.js';
+import { getMethod } from '../methods/index.js';
+import { mulberry32 } from '../core/random.js';
+import { LIMIT_KEYS, hasLimits, withinStepLimits } from './limits.js';
 
 export { SKILL_STEPS };
 
@@ -46,10 +49,20 @@ export const validateSkillMap = () => {
       if (!target) problems.push(`${s.id}: unknown buildsOn ${b}`);
       else if (target.grade > s.grade) problems.push(`${s.id}: buildsOn ${b} is from a later grade`);
     }
+    for (const k of LIMIT_KEYS) if (s[k] !== undefined && !Number.isInteger(s[k])) problems.push(`${s.id}: ${k} must be a whole number`);
     s.stages.forEach((st, i) => {
       const at = `${s.id} stage ${i}`;
       if (st.kind === 'method') {
         if (!methodIds.has(st.tool)) problems.push(`${at}: unknown method ${st.tool}`);
+        else if (hasLimits(s)) {
+          const method = getMethod(st.tool);
+          let found = false;
+          for (let seed = 1; seed <= 200 && !found; seed++) {
+            const n = method.random(s.grade, mulberry32(seed));
+            if ((!st.jump || n.b === st.jump) && method.isValid(n, s.grade) && withinStepLimits(s, method, n)) found = true;
+          }
+          if (!found) problems.push(`${at}: method ${st.tool} cannot make an item within the step limits`);
+        }
       } else if (st.kind === 'pack') {
         const tool = toolById.get(st.tool);
         if (!tool) problems.push(`${at}: unknown tool ${st.tool}`);

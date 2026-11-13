@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
 import {
-  buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, STORY_GUIDE, expectedNamesFor, hasWordStage, storyTypesOf
+  buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, STORY_GUIDE, expectedNamesFor, expectedThingsFor, KENYAN_THINGS, sameThing, hasWordStage, storyTypesOf
 } from '../engine/content/stepContent.js';
 import { createStepContentService } from '../admin/services/stepContentService.js';
 import { buildActivity } from '../engine/rules/activity.js';
@@ -20,13 +20,13 @@ const SENTENCE = {
   equal_groups: (k) => `There are {a} bags with {b} ${k} in each bag.`,
   sharing: (k) => `One child shares {a} ${k} equally among {b} friends.`
 };
-const THINGS = ['mangoes', 'maize cobs', 'pencils', 'eggs', 'mandazi'];
 const SETTINGS = ['at the market', 'on the shamba', 'at school', 'in the matatu', 'at home'];
 
 const goodFor = (step, count = 3) => {
   const type = storyTypesOf(step)[0];
   const names = expectedNamesFor(step);
-  return { stories: Array.from({ length: count }, (_, i) => ({ setting: SETTINGS[i], names: names[i], thing: THINGS[i], sentence: SENTENCE[type](THINGS[i]) })) };
+  const things = expectedThingsFor(step);
+  return { stories: Array.from({ length: count }, (_, i) => ({ setting: SETTINGS[i], names: names[i], thing: things[i], sentence: SENTENCE[type](things[i]) })) };
 };
 
 const fakeStore = () => {
@@ -50,7 +50,7 @@ test('prompt asks only for stories, with the engine names, and explains the stor
   assert.ok(p.includes(`story 1: ${pairs[0][0]} and ${pairs[0][1]}`) && p.includes(`story 5: ${pairs[4][0]} and ${pairs[4][1]}`));
   assert.ok(/Kenyan/.test(p) && p.includes(`at most ${LIMITS.sentence} words`) && p.includes('{a} and {b}'));
   assert.ok(/One named child does the action/.test(p));
-  assert.ok(/different thing and a different setting/.test(p));
+  assert.ok(/its own thing/.test(p) && /different setting/.test(p));
 });
 
 test('the prompt explains the step\'s story type: meaning, what {a} and {b} are, and the words the sentence needs', () => {
@@ -72,12 +72,49 @@ test('a step with no word stage gets no prompt and nothing to validate', () => {
   assert.deepEqual(validateStepContent(noWordStep, '{}'), { ok: true, content: {}, problems: [] });
 });
 
-test('prompt lists things and settings to avoid', () => {
+test('prompt lists settings to avoid; things are assigned, not avoided', () => {
   const p = buildStepContentPrompt(wordStep, { avoid: { names: ['Amina'], things: ['mangoes'], settings: ['at the market'] } });
   assert.ok(!p.includes('Do not reuse these names'));
-  assert.ok(p.includes('Do not reuse these things') && p.includes('mangoes'));
+  assert.ok(!p.includes('Do not reuse these things'));
   assert.ok(p.includes('Do not reuse these settings') && p.includes('at the market'));
-  assert.ok(!buildStepContentPrompt(wordStep).includes('Do not reuse these things'));
+  assert.ok(!buildStepContentPrompt(wordStep).includes('Do not reuse these settings'));
+});
+
+test('each story is assigned a thing: distinct per story, neighbouring steps share none, story 1 differs between steps', () => {
+  assert.equal(new Set(KENYAN_THINGS).size, KENYAN_THINGS.length);
+  assert.ok(KENYAN_THINGS.length >= 30);
+  const steps = map.SKILL_STEPS;
+  for (let i = 0; i + 1 < steps.length; i++) {
+    const x = expectedThingsFor(steps[i]);
+    const y = expectedThingsFor(steps[i + 1]);
+    assert.equal(new Set(x).size, x.length, steps[i].id);
+    assert.ok(!y.some((t) => x.includes(t)), `${steps[i].id} and ${steps[i + 1].id} share a thing`);
+  }
+  // the first stories of the 8 Grade 1 subtraction steps are all different
+  const firsts = map.SKILL_STEPS.filter((s) => /^1S/.test(s.id) && hasWordStage(s)).map((s) => expectedThingsFor(s)[0]);
+  assert.ok(firsts.length >= 3);
+  assert.equal(new Set(firsts).size, firsts.length);
+  const first30 = steps.slice(0, 30).map((s) => expectedThingsFor(s)[0]);
+  assert.equal(new Set(first30).size, 30);
+  const p = buildStepContentPrompt(wordStep);
+  const t = expectedThingsFor(wordStep);
+  assert.ok(p.includes(`story 1 thing: ${t[0]}`) && p.includes(`story 5 thing: ${t[4]}`));
+});
+
+test('validator rejects a story whose thing is not the assigned one (singular or plural is fine)', () => {
+  const want = expectedThingsFor(wordStep);
+  const expectedThings = want;
+  assert.equal(validateStepContent(wordStep, goodFor(wordStep), { expectedThings }).ok, true);
+  const c = goodFor(wordStep);
+  c.stories[1].thing = want[1] === 'eggs' ? 'books' : 'eggs';
+  const r = validateStepContent(wordStep, c, { expectedThings });
+  assert.equal(r.ok, false);
+  assert.ok(r.problems.some((x) => x.includes('stories[1].thing must be')));
+  const single = goodFor(wordStep);
+  single.stories[0].thing = 'Mango';
+  assert.equal(validateStepContent(wordStep, single, { expectedThings: ['mangoes', ...want.slice(1)] }).ok, true);
+  assert.ok(sameThing('mango', 'mangoes') && sameThing('shoe', 'shoes') && sameThing('leaf', 'leaves') && sameThing('maize cob', 'maize cobs') && sameThing('the eggs', 'eggs'));
+  assert.ok(!sameThing('mango', 'oranges') && !sameThing('bottle tops', 'tops'));
 });
 
 test('validator accepts a good reply (also in a code fence) and keeps only the stories', () => {
@@ -231,7 +268,7 @@ test('service: a step with no word stage is "no stories needed": no AI call, not
   assert.equal(store.rows.length, 0);
 });
 
-test('service: a sub-strand run asks only for steps with a word stage and passes earlier things and settings on', async () => {
+test('service: a sub-strand run asks only for steps with a word stage and passes earlier settings on', async () => {
   const group = map.SKILL_STEPS.filter((s) => s.grade === 1 && s.subStrand === 'addition' && s.stages.length);
   const withWords = group.filter(hasWordStage);
   assert.ok(withWords.length >= 2 && withWords.length < group.length, 'the group mixes word and non-word steps');
@@ -244,9 +281,9 @@ test('service: a sub-strand run asks only for steps with a word stage and passes
   assert.equal(results.filter((r) => r.skipped).length, group.length - withWords.length);
   assert.ok(results.filter((r) => r.ok && !r.skipped).length >= 2, JSON.stringify(results.map((r) => r.problems)));
   assert.equal(store.rows.length, withWords.length);
-  assert.ok(!prompts[0].includes('Do not reuse these things'));
-  const later = prompts.find((p, i) => i > 0 && p.includes('Do not reuse these things'));
-  assert.ok(later && later.includes('mangoes') && later.includes('at the market'));
+  assert.ok(!prompts[0].includes('Do not reuse these settings'));
+  const later = prompts.find((p, i) => i > 0 && p.includes('Do not reuse these settings'));
+  assert.ok(later && later.includes('at the market') && !later.includes('Do not reuse these things'));
 });
 
 test('service: updateDraft keeps only stories; an old draft with showMe and why is still accepted', async () => {

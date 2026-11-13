@@ -77,3 +77,49 @@ test('every step has a short child title, unique within its sub-strand', () => {
     seen.add(key);
   }
 });
+
+test('step number limits: 1A4 never builds a sum over 10, whatever the seed (count_all and count_on)', async () => {
+  const { buildActivity } = await import('../engine/rules/activity.js');
+  const { getMethod } = await import('../engine/methods/index.js');
+  const step = getStep('1A4');
+  assert.equal(step.maxAnswer, 10);
+  for (let seed = 1; seed <= 200; seed++) {
+    for (let stageIndex = 0; stageIndex < 2; stageIndex++) {
+      const act = buildActivity(step, { stageIndex, rounds: [] }, { grade: 1, showMe: true, seed });
+      assert.ok(act.items.length);
+      for (const it of act.items) assert.ok(getMethod(it.method).answer(it.numbers) <= 10, `seed ${seed}: ${JSON.stringify(it.numbers)}`);
+    }
+  }
+});
+
+test('step number limits: every limited step builds items inside its limits; 1S3 uses single digits, 1S4 starts at 20 or less', async () => {
+  const { buildActivity } = await import('../engine/rules/activity.js');
+  const { getMethod } = await import('../engine/methods/index.js');
+  const limited = SKILL_STEPS.filter((s) => s.maxAnswer !== undefined || s.minAnswer !== undefined || s.maxOperand !== undefined);
+  assert.ok(limited.length >= 10);
+  assert.equal(getStep('1S3').maxOperand, 9);
+  assert.equal(getStep('1S4').maxOperand, 20);
+  for (const step of limited) {
+    step.stages.forEach((st, stageIndex) => {
+      if (st.kind !== 'method') return;
+      for (let seed = 1; seed <= 40; seed++) {
+        for (const it of buildActivity(step, { stageIndex, rounds: [] }, { grade: step.grade, showMe: true, seed }).items) {
+          const m = getMethod(it.method);
+          const ans = m.answer(it.numbers);
+          if (step.maxAnswer !== undefined) assert.ok(ans <= step.maxAnswer, `${step.id} seed ${seed}`);
+          if (step.minAnswer !== undefined) assert.ok(ans >= step.minAnswer, `${step.id} seed ${seed}`);
+          if (step.maxOperand !== undefined) assert.ok([it.numbers.a, it.numbers.b, it.numbers.c].filter((v) => v !== undefined).every((v) => v <= step.maxOperand), `${step.id} seed ${seed}`);
+        }
+      }
+    });
+  }
+});
+
+test('validateSkillMap flags a limit the method cannot meet', async () => {
+  const step = getStep('1A4');
+  step.maxAnswer = 3; // count_on never adds to less than 6
+  try {
+    assert.ok(validateSkillMap().some((p) => p.startsWith('1A4') && /within the step limits/.test(p)));
+  } finally { step.maxAnswer = 10; }
+  assert.deepEqual(validateSkillMap(), []);
+});
