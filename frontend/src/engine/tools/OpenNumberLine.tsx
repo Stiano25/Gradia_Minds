@@ -580,7 +580,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
 
 /** The sentence under the title. */
 const ToolTitleSay = ({ say }: { say: { text: string; tone?: 'good' | 'bad' } }) => (
-  <p className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`} aria-live="polite">
+  <p className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`} aria-live="polite">
     {say.text}
   </p>
 )

@@ -720,7 +720,7 @@ const ChartGrid = ({
             const cls = isMarker
               ? 'border-brand-purple bg-brand-purple text-white'
               : flash === v
-                ? 'border-red-500 bg-red-100 text-red-700'
+                ? 'border-brand-sun bg-brand-sun-20 text-brand-ink'
                 : open
                   ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-2 ring-brand-sun/70'
                   : on

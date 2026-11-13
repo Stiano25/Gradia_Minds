@@ -175,3 +175,16 @@ test('1A7 skip counting always jumps in tens', async () => {
     for (const item of act.items) assert.equal(item.numbers.b, 10);
   }
 });
+
+test('service: 3 wrong rounds on a first step (nothing to step back to) park it and flag needs help', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const step = map.SKILL_STEPS.find((s) => s.grade === 1 && s.stages.length && !s.buildsOn.some((p) => map.getStep(p)?.stages.length));
+  let res;
+  for (let n = 0; n < 3; n++) res = await svc.submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false }, 1000 + n * 5000);
+  assert.equal(res.steppedBackTo, null);
+  assert.equal(res.state.needsHelp, true);
+  assert.equal(res.state.parkedUntil, 11000 + DAY);
+  assert.equal(store.rows.get('kid')[step.id].needsHelp, true);
+  assert.notEqual(res.next.stepId, step.id);
+});

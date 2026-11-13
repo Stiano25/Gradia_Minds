@@ -2,7 +2,7 @@
 // Database access is kept in the small store at the bottom, so tests can pass a fake one.
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
-  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, startLearning, markWhyAsked, noteStepBack,
+  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack,
   isDuplicateRound, DUPLICATE_WINDOW_MS
 } from '../../engine/rules/path.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
@@ -115,6 +115,8 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
     if (target) {
       after[target.id] = startLearning(after[target.id]);
       after[stepId] = noteStepBack(after[stepId]);
+    } else if (shouldPark(skillMap, step, after, now)) {
+      after[stepId] = park(after[stepId], now);
     }
     await saveStates(learnerId, changedOnly(before, after));
     const state = after[stepId];

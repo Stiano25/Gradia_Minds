@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as realMap from '../engine/skillMap/index.js';
 import {
-  MIN_INTERVAL, MAX_INTERVAL, START_EASE, MIN_EASE, BASE_FIRST, creditPrerequisites, isFinished, recordRound, needsShowMe, needsWhy, stepBackTarget, recordReview, isOpen, nextActivity, markWhyAsked, startLearning
+  MIN_INTERVAL, MAX_INTERVAL, START_EASE, MIN_EASE, BASE_FIRST, creditPrerequisites, isFinished, recordRound, needsShowMe, needsWhy, stepBackTarget, recordReview, isOpen, nextActivity, markWhyAsked, startLearning, noteStepBack, shouldPark, park, isParked, PARK_MS
 } from '../engine/rules/path.js';
 
 const HOUR = 3600000;
@@ -255,4 +255,92 @@ test('real map: a Grade 2 child with no history starts at the first open Grade 2
   assert.equal(next.type, 'step');
   assert.equal(next.stepId, '2C1');
   assert.equal(nextActivity(realMap, {}, 1, 0).stepId, '1C1');
+});
+
+// Move on and tell the parent
+const roundsBad = (step, n, st, t0 = 1000) => play(step, Array(n).fill(bad), st, t0);
+
+test('park: 3 wrong in a row with no step-back target parks the step and flags needs help', () => {
+  const steps = [mk('S', 1)];
+  const map = mapOf(steps);
+  const st = roundsBad(steps[0], 2, undefined);
+  assert.equal(shouldPark(map, steps[0], { S: st }, 5000), false);
+  const st3 = roundsBad(steps[0], 1, st, 3000);
+  assert.equal(shouldPark(map, steps[0], { S: st3 }, 5000), true);
+  const parked = park(st3, 5000);
+  assert.equal(parked.needsHelp, true);
+  assert.equal(parked.parkedUntil, 5000 + PARK_MS);
+  assert.equal(PARK_MS, DAY);
+  assert.equal(isParked(parked, 5000 + PARK_MS - 1), true);
+  assert.equal(isParked(parked, 5000 + PARK_MS), false);
+  assert.equal(shouldPark(map, steps[0], { S: parked }, 6000), false);
+});
+
+test('park: does not park while a step-back target exists', () => {
+  const steps = [mk('P', 1), mk('S', 1, ['P'])];
+  const map = mapOf(steps);
+  const st = roundsBad(steps[1], 3, undefined);
+  assert.equal(stepBackTarget(map, steps[1], { S: st }, 10).id, 'P');
+  assert.equal(shouldPark(map, steps[1], { S: st }, 10), false);
+});
+
+test('park: after the step backs are used up, only fresh wrong rounds count', () => {
+  const steps = [mk('P', 1), mk('S', 1, ['P'])];
+  const map = mapOf(steps);
+  let st = { ...roundsBad(steps[1], 3, undefined), stepBacks: 1 };
+  st = noteStepBack(st);
+  assert.equal(st.stepBacks, 2);
+  const states = { S: st };
+  assert.equal(shouldPark(map, steps[1], states, 10), false);
+  st = roundsBad(steps[1], 2, st, 5000);
+  assert.equal(shouldPark(map, steps[1], { S: st }, 10), false);
+  st = roundsBad(steps[1], 1, st, 9000);
+  assert.equal(shouldPark(map, steps[1], { S: st }, 10), true);
+});
+
+test('park: coming back needs 3 fresh wrong rounds', () => {
+  const steps = [mk('S', 1)];
+  const map = mapOf(steps);
+  let st = park(roundsBad(steps[0], 3, undefined), 5000);
+  const later = 5000 + PARK_MS + 1;
+  assert.equal(shouldPark(map, steps[0], { S: st }, later), false);
+  st = roundsBad(steps[0], 2, st, later);
+  assert.equal(shouldPark(map, steps[0], { S: st }, later + 10), false);
+  st = roundsBad(steps[0], 1, st, later + 100);
+  assert.equal(shouldPark(map, steps[0], { S: st }, later + 200), true);
+});
+
+test('nextActivity: a parked step is skipped for another open step, and returns after PARK_MS', () => {
+  const steps = [mk('A', 1), mk('B', 1)];
+  const map = mapOf(steps);
+  const parked = park(roundsBad(steps[0], 3, undefined), 5000);
+  const states = { A: parked };
+  assert.equal(nextActivity(map, states, 1, 6000).stepId, 'B');
+  const back = nextActivity(map, states, 1, 5000 + PARK_MS);
+  assert.equal(back.stepId, 'A');
+  assert.equal(back.showMe, true);
+});
+
+test('nextActivity: a parked learning step is skipped for another learning step', () => {
+  const steps = [mk('A', 1), mk('B', 1)];
+  const map = mapOf(steps);
+  const states = { A: park(roundsBad(steps[0], 3, undefined), 5000), B: play(steps[1], [ok], undefined) };
+  assert.equal(nextActivity(map, states, 1, 6000).stepId, 'B');
+});
+
+test('nextActivity: the parked step is returned when nothing else is available', () => {
+  const steps = [mk('A', 1)];
+  const map = mapOf(steps);
+  const states = { A: park(roundsBad(steps[0], 3, undefined), 5000) };
+  assert.deepEqual(nextActivity(map, states, 1, 6000), { type: 'step', stepId: 'A', showMe: true });
+});
+
+test('park: needs help clears when the step is finished', () => {
+  const step = mk('S', 1, [], [{ tool: 'a', kind: 'method' }]);
+  let st = park(roundsBad(step, 3, undefined), 5000);
+  assert.equal(st.needsHelp, true);
+  st = play(step, [ok, ok], st, 9000);
+  assert.equal(st.status, 'finished');
+  assert.equal(st.needsHelp, undefined);
+  assert.equal(st.parkedUntil, undefined);
 });

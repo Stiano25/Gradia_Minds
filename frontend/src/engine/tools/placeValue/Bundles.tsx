@@ -487,7 +487,7 @@ export const Bundles = ({
                 aria-disabled={!childTurn || phase !== 'work'}
                 onClick={() => onTap(kind, i)}
                 aria-label={`${kind === 'loose' ? 'Loose stick' : kind === 'bundles' ? 'Bundle of ten' : 'Big bundle'} ${i + 1}`}
-                className={`${size} rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${picked ? 'bg-brand-sun-soft ring-4 ring-brand-sun' : 'ring-0'}`}
+                className={`${size} min-h-11 min-w-11 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${picked ? 'bg-brand-sun-soft ring-4 ring-brand-sun' : 'ring-0'}`}
               >
                 {art}
               </button>

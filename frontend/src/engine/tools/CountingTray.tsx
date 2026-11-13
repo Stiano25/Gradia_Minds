@@ -553,7 +553,7 @@ export const CountingTray = ({
         {title.after}
       </div>
       <p
-        className={`min-h-8 font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+        className={`min-h-8 font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
         aria-live="polite"
       >
         {sayNow.text}
@@ -624,7 +624,7 @@ export const CountingTray = ({
                 itemRefs.current[i] = el
               }}
               className="absolute left-0 top-0"
-              style={{ width: size, height: size, opacity: 0 }}
+              style={{ width: size, height: size, minWidth: 44, minHeight: 44, opacity: 0 }}
             >
               <button
                 type="button"

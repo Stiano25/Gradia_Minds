@@ -548,7 +548,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   return (
     <div className="space-y-3">
       <RoutineRow steps={steps} current={mode === 'idle' || finished ? -1 : stepIdx} done={finished || (mode === 'show' && walk.finished) ? steps.length : mode === 'idle' ? 0 : stepIdx} />
-      <p className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`} aria-live="polite">
+      <p className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`} aria-live="polite">
         {sayNow.text}
       </p>
 

@@ -94,7 +94,7 @@ export const Hit = ({
     aria-label={label}
     aria-disabled={disabled}
     onClick={onClick}
-    className="absolute rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+    className="absolute min-h-11 min-w-11 rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
     style={{ left: `${((x - size / 2) / w) * 100}%`, top: `${((y - size / 2) / h) * 100}%`, width: `${(size / w) * 100}%`, height: `${(size / h) * 100}%` }}
   />
 )

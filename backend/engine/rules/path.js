@@ -23,9 +23,14 @@ export const WRONG_IN_A_ROW_TO_STEP_BACK = 3;
 export const CLEAN_ROUNDS_TO_FINISH = 2;
 /** A step steps back to its prerequisites at most this many times; after that the child stays on it with Show me (no endless loop). */
 export const MAX_STEP_BACKS = 2;
+/** With no step back left, 3 wrong in a row parks the step for this long; the child moves on and the parent is told. */
+export const PARK_MS = DAY;
 /** The same answer sent again within this many ms of the last round is a double submit, not a new round. */
 export const DUPLICATE_WINDOW_MS = 2000;
 
+const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound'];
+const clearParkMarks = (state) => { for (const k of PARK_MARKS) delete state[k]; return state; };
+const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
 const clampInterval = (ms) => Math.min(MAX_INTERVAL, Math.max(MIN_INTERVAL, ms));
 
@@ -70,6 +75,7 @@ export const recordRound = (step, state, { correct, hinted }, now) => {
   const next = { ...base, status: 'learning', stageIndex, rounds, review: { ...base.review } };
   if (isFinished(step, next)) {
     next.status = 'finished';
+    clearParkMarks(next);
     const wrong = rounds.filter((r) => !r.correct).length;
     const hinted = rounds.filter((r) => r.correct && r.hinted).length;
     const intervalMs = clampInterval(BASE_FIRST * WRONG_ROUND_FACTOR ** wrong * HINTED_ROUND_FACTOR ** hinted);
@@ -115,7 +121,29 @@ export const stepBackTarget = (map, step, states, now) => {
 };
 
 /** Counts one step-back on the step that struggled (stepBackTarget stops offering one after MAX_STEP_BACKS). */
-export const noteStepBack = (state) => ({ ...(state || blankState()), stepBacks: ((state && state.stepBacks) || 0) + 1 });
+export const noteStepBack = (state) => {
+  const s = state || blankState();
+  return { ...s, stepBacks: (s.stepBacks || 0) + 1, stepBackAtRound: s.rounds.length };
+};
+
+/** Step is parked: set aside until parkedUntil. */
+export const isParked = (state, now) => !!state && finite(state.parkedUntil) && state.parkedUntil > now;
+
+/**
+ * Park rule: no step-back target (none left, or nothing to step back to) and 3 wrong in a row, counted only among rounds
+ * since the last park or step-back (so coming back to the step needs 3 fresh wrong rounds).
+ */
+export const shouldPark = (map, step, states, now) => {
+  const state = states[step.id];
+  if (!state || state.status === 'finished' || isParked(state, now)) return false;
+  if (stepBackTarget(map, step, states, now)) return false;
+  const since = Math.max(state.parkedAtRound || 0, state.stepBackAtRound || 0);
+  const recent = tail(state.rounds.slice(since), WRONG_IN_A_ROW_TO_STEP_BACK);
+  return recent.length === WRONG_IN_A_ROW_TO_STEP_BACK && recent.every((r) => !r.correct);
+};
+
+/** Sets the step aside for PARK_MS and flags that the child needs help. */
+export const park = (state, now) => ({ ...state, parkedUntil: now + PARK_MS, needsHelp: true, parkedAtRound: state.rounds.length });
 
 /** Is this round the same as the one just recorded (a double tap or a repeated request)? */
 export const isDuplicateRound = (state, { correct, hinted }, now) => {
@@ -125,7 +153,7 @@ export const isDuplicateRound = (state, { correct, hinted }, now) => {
 };
 
 export const recordReview = (state, { correct, hinted = false }, now) => {
-  if (!correct) return { ...state, status: 'learning', stageIndex: 0, rounds: [], review: blankReview() };
+  if (!correct) return clearParkMarks({ ...state, status: 'learning', stageIndex: 0, rounds: [], review: blankReview() });
   const { intervalMs, ease, count } = state.review;
   const next = hinted
     ? { intervalMs: intervalMs * HINTED_REVIEW_FACTOR, ease: Math.max(MIN_EASE, ease - HINTED_REVIEW_EASE_STEP) }
@@ -174,9 +202,11 @@ export const nextActivity = (map, states, grade, now) => {
     .sort((a, b) => states[a].review.dueAt - states[b].review.dueAt || order.get(a) - order.get(b));
   if (due.length) return { type: 'review', stepId: due[0] };
 
+  let parked = null; // first parked learning step: used only if nothing else is available
   for (const step of map.SKILL_STEPS) {
     const st = states[step.id];
     if (st && st.status === 'learning' && step.stages.length) {
+      if (isParked(st, now)) { parked = parked || step; continue; }
       return { type: 'step', stepId: step.id, showMe: needsShowMe(step, st) };
     }
   }
@@ -185,5 +215,6 @@ export const nextActivity = (map, states, grade, now) => {
     if (step.grade !== Number(grade) || !step.stages.length || !notStarted(states[step.id])) continue;
     if (isOpen(map, step, states, Number(grade))) return { type: 'step', stepId: step.id, showMe: needsShowMe(step, states[step.id]) };
   }
+  if (parked) return { type: 'step', stepId: parked.id, showMe: true };
   return { type: 'none' };
 };

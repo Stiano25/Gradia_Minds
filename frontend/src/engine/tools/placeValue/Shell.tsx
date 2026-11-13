@@ -26,7 +26,7 @@ export const ToolTitle = ({ title, say }: { title: React.ReactNode; say: ToolSay
       {title}
     </div>
     <p
-      className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'text-red-600' : 'text-brand-ink'}`}
+      className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
       aria-live="polite"
     >
       {say.text}

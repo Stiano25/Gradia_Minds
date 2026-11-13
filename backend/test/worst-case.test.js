@@ -79,7 +79,7 @@ test('always wrong for 30 rounds: no crash, steps back to prerequisites, Show me
     for (const [id, c] of backsBySource) assert.ok(c <= MAX_STEP_BACKS, `${id} stepped back ${c} times`);
     // and the last rounds are not an A,B,A,B bounce
     const tailIds = log.slice(-8).map((e) => e.stepId);
-    assert.ok(new Set(tailIds).size <= 2 && !tailIds.every((id, i) => i === 0 || id !== tailIds[i - 1]), `grade ${grade}: bouncing ${tailIds.join(',')}`);
+    assert.ok(!(new Set(tailIds).size <= 2 && tailIds.every((id, i) => i === 0 || id !== tailIds[i - 1])), `grade ${grade}: bouncing ${tailIds.join(',')}`);
   }
   assert.ok(steppedBack >= 1, 'a child who is always wrong is stepped back to prerequisites (grades 2 and 3 start on later skills)');
 });
