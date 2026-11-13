@@ -27,7 +27,7 @@ import {
 import { getProgressReport } from '../controllers/progressReportController.js';
 import { getLessonChoices, getNextTask } from '../controllers/nextTaskController.js';
 import { getLearnerPath } from '../controllers/pathController.js';
-import { getPathNext, postPathRound, postPathReview, postPathWhy } from '../controllers/stepPathController.js';
+import { getPathNext, getPathMap, postPathRound, postPathReview, postPathWhy } from '../controllers/stepPathController.js';
 import { getRewards } from '../controllers/rewardsController.js';
 import { registerLearner, loginLearner, refreshToken } from '../controllers/authController.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
@@ -57,6 +57,7 @@ router.get('/next-task', getNextTask);
 router.get('/lesson-choices', getLessonChoices);
 router.get('/path', getLearnerPath);
 router.get('/path/next', getPathNext);
+router.get('/path/map', getPathMap);
 router.post('/path/round', postPathRound);
 router.post('/path/review', postPathReview);
 router.post('/path/why', postPathWhy);

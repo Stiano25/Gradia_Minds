@@ -1,4 +1,4 @@
-import { getNext, submitRound, submitReview, markWhy, StepPathError } from '../services/stepPathService.js';
+import { getNext, getMap, submitRound, submitReview, markWhy, StepPathError } from '../services/stepPathService.js';
 import { User } from '../../models/User.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
 
@@ -38,6 +38,7 @@ const withLearner = (handler) => async (req, res) => {
 const resultBody = (body) => ({ stepId: String(body.stepId || ''), correct: body.correct === true, hinted: body.hinted === true });
 
 export const getPathNext = withLearner(({ userId, grade, now }) => getNext(userId, grade, now));
+export const getPathMap = withLearner(({ userId, grade, now }) => getMap(userId, grade, now));
 export const postPathRound = withLearner(({ userId, grade, body, now }) => submitRound(userId, grade, resultBody(body), now));
 export const postPathReview = withLearner(({ userId, grade, body, now }) => submitReview(userId, grade, resultBody(body), now));
 export const postPathWhy = withLearner(({ userId, body }) => markWhy(userId, { stepId: String(body.stepId || '') }));

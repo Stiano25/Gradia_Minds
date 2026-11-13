@@ -7,6 +7,7 @@ import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
 import { RewardsChip } from './RewardsChip'
 import { GlobalSearchModal } from './GlobalSearchModal'
+import { LearnerFrame } from './LearnerFrame'
 
 interface ShellProps {
   children: ReactNode
@@ -29,7 +30,14 @@ const learnerNavItems = [
   { label: 'Recommendations', path: '/learner/recommendations', icon: Lightbulb, exact: false },
 ]
 
+/** Learners get the full-height learner frame; admin and parent keep the original frame. */
 export const Shell = ({ children }: ShellProps) => {
+  const role = useAuthStore((s) => s.user?.role)
+  if (role !== 'admin' && role !== 'parent') return <LearnerFrame>{children}</LearnerFrame>
+  return <StaffShell>{children}</StaffShell>
+}
+
+const StaffShell = ({ children }: ShellProps) => {
   const { user, logout } = useAuthStore()
   const location = useLocation()
   const navigate = useNavigate()

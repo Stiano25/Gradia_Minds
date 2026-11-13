@@ -396,4 +396,27 @@ export interface LearnerProgress {
   lastAccessed: string
 }
 
+export type PathMapStepState = 'done' | 'current' | 'locked' | 'open'
+
+export interface PathMapStep {
+  id: string
+  title: string
+  state: PathMapStepState
+  stars: number | null
+}
+
+export interface PathMapSection {
+  key: string
+  title: string
+  done: number
+  total: number
+  steps: PathMapStep[]
+}
+
+export interface PathMap {
+  grade: number
+  currentStepId: string | null
+  sections: PathMapSection[]
+}
+
 export * from './api'

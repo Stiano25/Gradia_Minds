@@ -93,12 +93,47 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   return { ...next, title, childTitle, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
+const SECTION_TITLES = {
+  concept: 'First steps', whole_numbers: 'Big numbers', fractions: 'Fractions', addition: 'Adding',
+  subtraction: 'Taking away', multiplication: 'Times', division: 'Sharing'
+};
+const sectionTitle = (key) => SECTION_TITLES[key] || String(key).split(/[_\s]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+/**
+ * The learner's whole map for a grade, in skill-map order, grouped by sub-strand. Read only.
+ * done = saved status 'finished'; current = the step nextActivity picks (same call as getNext), unless it is already finished (a due review),
+ * in which case it stays 'done' and currentStepId still names it; everything else is 'locked'. 'open' is not used: the engine only ever plays the current step.
+ * stars: nothing per-step is stored yet, so always null.
+ */
+export const buildMap = (states, grade, now) => {
+  const next = nextActivity(skillMap, states, grade, now);
+  const currentStepId = next.type === 'none' ? null : next.stepId;
+  const sections = [];
+  const byKey = new Map();
+  for (const step of skillMap.stepsForGrade(grade)) {
+    let section = byKey.get(step.subStrand);
+    if (!section) {
+      section = { key: step.subStrand, title: sectionTitle(step.subStrand), done: 0, total: 0, steps: [] };
+      byKey.set(step.subStrand, section);
+      sections.push(section);
+    }
+    const finished = states[step.id]?.status === 'finished';
+    const state = finished ? 'done' : step.id === currentStepId ? 'current' : 'locked';
+    section.total += 1;
+    if (finished) section.done += 1;
+    section.steps.push({ id: step.id, title: step.childTitle || step.title, state, stars: null });
+  }
+  return { grade: Number(grade), currentStepId, sections };
+};
+
 /** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */
 export const createStepPathService = (store, { loadContent = null } = {}) => {
   const loadStates = async (learnerId) => cleanStates(await store.load(learnerId));
   const saveStates = (learnerId, changed) => store.save(learnerId, changed);
 
   const getNext = async (learnerId, grade, now) => describeNext(await loadStates(learnerId), grade, now, loadContent);
+
+  const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
   const submitRound = async (learnerId, grade, { stepId, correct, hinted }, now) => {
     const step = stepOrThrow(stepId);
@@ -144,10 +179,10 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
     return { state };
   };
 
-  return { loadStates, saveStates, getNext, submitRound, submitReview, markWhy };
+  return { loadStates, saveStates, getNext, getMap, submitRound, submitReview, markWhy };
 };
 
 const real = createStepPathService(supabaseStore, {
   loadContent: async (stepId) => (await import('../../admin/services/stepContentService.js')).supabaseStepContentStore.approvedFor(stepId)
 });
-export const { loadStates, saveStates, getNext, submitRound, submitReview, markWhy } = real;
+export const { loadStates, saveStates, getNext, getMap, submitRound, submitReview, markWhy } = real;

@@ -1,4 +1,5 @@
 import type {
+  PathMap,
   User,
   CurriculumDesign,
   Subject,
@@ -642,6 +643,7 @@ class ApiClient {
     getPath: () => this.request<any>('/learner/path'),
     // System-driven lesson player (step path)
     getPathNext: () => this.request<any>('/learner/path/next'),
+    getPathMap: () => this.request<PathMap>('/learner/path/map'),
     postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
       this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
     postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean }) =>

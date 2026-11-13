@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ComponentProps } from 'react'
+import { FocusShell, ModePill, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
 import { EngineTool } from './EngineTool'
 import { api } from '@/lib/api'
 import type { StepResult } from '../core/types'
@@ -20,6 +21,7 @@ export const EngineLessonBlock = ({
   lessonId,
   systemDriven = false,
   onItemResult,
+  focus,
 }: {
   plan: EngineLessonPlan
   onDone?: () => void
@@ -29,6 +31,8 @@ export const EngineLessonBlock = ({
   systemDriven?: boolean
   /** Called when the child finishes a turn (not a watched example): was it right, and was a hint used. */
   onItemResult?: (item: EngineLessonItem, result: { correct: boolean; hinted: boolean }) => void
+  /** Presentation only: render the full-width focus layout (top bar, stage, action bar). */
+  focus?: { title?: string; young: boolean }
 }) => {
   const [steps, setSteps] = useState<Step[]>(() => {
     const out: Step[] = []
@@ -95,6 +99,80 @@ export const EngineLessonBlock = ({
     else setIndex((i) => i + 1)
   }
 
+  const onToolEvent: ComponentProps<typeof EngineTool>['onEvent'] = (e) => {
+    if (step.kind !== 'watch') {
+      if (e.type === 'step_result') results.current.push(e.result)
+      else if (e.type === 'mistake') mistakes.current += 1
+      else if (e.type === 'finished') {
+        const correct = sendEvidence(step.item)
+        if (!correct && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)
+      }
+    }
+    if (e.type === 'finished') setFinished(true)
+  }
+
+  if (focus) {
+    const text = focusText(focus.young)
+    const hasSide = !!(step.rescue || story || (step.kind === 'watch' && step.item.narration))
+    const label = systemDriven ? (step.kind === 'watch' ? 'Watch' : 'Your turn') : step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try
+    return (
+      <SystemDrivenContext.Provider value={systemDriven}>
+        <FocusShell
+          title={focus.title}
+          center={<ProgressDots index={index} total={steps.length} />}
+          right={<ModePill label={label} tone={step.kind === 'watch' ? 'purple' : 'sun'} />}
+          footer={
+            <>
+              <span />
+              <SunButton young={focus.young} onClick={next} disabled={!finished}>
+                {isLast ? 'Done' : step.kind === 'watch' ? 'Now you try' : 'Next one'}
+              </SunButton>
+            </>
+          }
+        >
+          <div className="flex w-full flex-1 flex-col gap-3 max-md:contents md:min-h-0 lg:flex-row lg:gap-6 [@media(min-height:800px)]:gap-5" data-engine-step={step.kind}>
+            {hasSide ? (
+              <div className="flex flex-col gap-[10px] max-md:order-2 max-md:mt-[10px] md:gap-3 lg:min-h-0 lg:w-[clamp(280px,28%,420px)] lg:shrink-0 lg:overflow-y-auto [@media(min-height:800px)]:gap-5">
+                {step.rescue ? (
+                  <p className={`font-lexend font-semibold text-[#5B3FA8] ${text} [@media(max-height:799px)]:lg:!text-[20px]`} data-engine-rescue>
+                    Let's look at an easier one together.
+                  </p>
+                ) : null}
+                {story ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
+                {step.kind === 'watch' && step.item.narration ? (
+                  <div className="space-y-2 rounded-[24px] border-[1.5px] border-[#EFECF6] bg-white p-3 md:p-4 md:[@media(min-height:800px)]:p-6" data-engine-narration>
+                    {step.item.narration.intro ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{step.item.narration.intro}</p> : null}
+                    {step.item.narration.lines.length > 0 ? (
+                      <ul className="space-y-2">
+                        {step.item.narration.lines.map((line, i) => (
+                          <li key={i} className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            <div className="flex min-w-0 flex-1 flex-col max-md:order-1 max-md:min-h-[max(100%,300px)] max-md:shrink-0 md:min-h-0">
+              <Stage key={step.item.id} watchOnly={step.kind === 'watch'}>
+                <EngineTool
+                  key={step.item.id}
+                  item={step.item}
+                  modes={step.kind === 'watch' ? ['show'] : step.kind === 'solo' ? ['alone'] : ['try']}
+                  autoStart
+                  grade={grade}
+                  onEvent={onToolEvent}
+                />
+              </Stage>
+            </div>
+          </div>
+        </FocusShell>
+      </SystemDrivenContext.Provider>
+    )
+  }
+
   return (
     <SystemDrivenContext.Provider value={systemDriven}>
     <div className="space-y-4" data-engine-step={step.kind}>
@@ -129,17 +207,7 @@ export const EngineLessonBlock = ({
         modes={step.kind === 'watch' ? ['show'] : step.kind === 'solo' ? ['alone'] : ['try']}
         autoStart
         grade={grade}
-        onEvent={(e) => {
-          if (step.kind !== 'watch') {
-            if (e.type === 'step_result') results.current.push(e.result)
-            else if (e.type === 'mistake') mistakes.current += 1
-            else if (e.type === 'finished') {
-              const correct = sendEvidence(step.item)
-              if (!correct && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)
-            }
-          }
-          if (e.type === 'finished') setFinished(true)
-        }}
+        onEvent={onToolEvent}
       />
       {finished ? (
         <button

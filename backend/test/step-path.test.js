@@ -188,3 +188,28 @@ test('service: 3 wrong rounds on a first step (nothing to step back to) park it 
   assert.equal(store.rows.get('kid')[step.id].needsHelp, true);
   assert.notEqual(res.next.stepId, step.id);
 });
+
+test('buildMap: sections cover the grade, current matches getNext', async () => {
+  for (const grade of [1, 2, 3]) {
+    const svc = createStepPathService(fakeStore());
+    const now = 1_000_000;
+    const check = async () => {
+      const m = await svc.getMap('kid', grade, now);
+      const next = await svc.getNext('kid', grade, now);
+      assert.equal(m.grade, grade);
+      assert.equal(m.currentStepId, next.stepId ?? null);
+      assert.equal(m.sections.reduce((n, s) => n + s.total, 0), map.stepsForGrade(grade).length);
+      for (const s of m.sections) {
+        assert.equal(s.steps.length, s.total);
+        assert.equal(s.done, s.steps.filter((x) => x.state === 'done').length);
+        for (const st of s.steps) assert.ok(st.id && st.title && ['done', 'current', 'locked'].includes(st.state) && st.stars === null);
+      }
+      return m;
+    };
+    const fresh = await check();
+    assert.equal(fresh.sections[0].title, 'First steps');
+    assert.equal(fresh.sections.flatMap((s) => s.steps).filter((x) => x.state === 'current').length, 1);
+    await svc.submitRound('kid', grade, { stepId: fresh.currentStepId, correct: true, hinted: false }, now);
+    await check();
+  }
+});

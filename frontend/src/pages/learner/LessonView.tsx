@@ -29,7 +29,7 @@ export const LessonView = () => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const user = useAuthStore((s) => s.user)
-  const { path } = useLearnerPath({ enabled: usesQuestNavigation(user?.grade) })
+  const { path } = useLearnerPath({ enabled: usesQuestNavigation(user?.grade) && !isGrade1to3(user?.grade) })
   const [lesson, setLesson] = useState<Lesson | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -294,7 +294,7 @@ export const LessonView = () => {
             Back
           </button>
 
-          {questNav && id ? <QuestLessonSwitch currentLessonId={id} /> : null}
+          {questNav && id && !isGrade1to3(user?.grade) ? <QuestLessonSwitch currentLessonId={id} /> : null}
 
           {idle.paused ? <IdlePauseOverlay onResume={idle.resume} /> : null}
 

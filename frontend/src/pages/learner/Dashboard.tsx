@@ -15,7 +15,8 @@ import { useLessonStore } from '@/store/useLessonStore'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import { flattenPathLessons, useLearnerPath } from '@/hooks/useLearnerPath'
-import { usesQuestNavigation } from '@/lib/complexityBands'
+import { isGrade1to3, usesQuestNavigation } from '@/lib/complexityBands'
+import { JourneyHome } from '@/components/learner/journey/JourneyHome'
 
 type ProgressReport = {
   learner: { name?: string | null; grade?: string | null; email?: string | null }
@@ -46,13 +47,15 @@ export const LearnerDashboard = () => {
   const { lessons } = useLessonStore()
   const user = useAuthStore((s) => s.user)
   const questNav = usesQuestNavigation(user?.grade)
+  const journeyMap = isGrade1to3(user?.grade)
   const [searchQuery, setSearchQuery] = useState('')
   const [report, setReport] = useState<ProgressReport | null>(null)
   const [reportError, setReportError] = useState<string | null>(null)
   const [loadingReport, setLoadingReport] = useState(true)
   const [nextTask, setNextTask] = useState<NextTaskResponse | null>(null)
-  const [loadingNextTask, setLoadingNextTask] = useState(questNav)
-  const { path, loading: loadingPath } = useLearnerPath({ enabled: questNav })
+  const [loadingNextTask, setLoadingNextTask] = useState(questNav && !journeyMap)
+  // Grades 1-3 use the engine (path/next + path/map); the legacy road is Grade 4+ only.
+  const { path, loading: loadingPath } = useLearnerPath({ enabled: questNav && !journeyMap })
   const pathLessons = flattenPathLessons(path.subjects)
   const hasOpenLessons = pathLessons.some(({ lesson }) => lesson.isUnlocked && !lesson.isDone)
 
@@ -83,7 +86,7 @@ export const LearnerDashboard = () => {
   }, [])
 
   useEffect(() => {
-    if (!questNav) return
+    if (!questNav || journeyMap) return
     let cancelled = false
     const load = async () => {
       setLoadingNextTask(true)
@@ -100,7 +103,7 @@ export const LearnerDashboard = () => {
     return () => {
       cancelled = true
     }
-  }, [questNav])
+  }, [questNav, journeyMap])
 
   const filteredLessons = lessons.filter((lesson) => {
     const matchesSearch =
@@ -117,10 +120,10 @@ export const LearnerDashboard = () => {
 
   return (
     <LearnerPage>
-      <StaggeredEntry>
+      <StaggeredEntry instant={questNav}>
             <div className="print:hidden">
               {questNav ? (
-                <div className="space-y-5">
+                <div className="space-y-3 sm:space-y-[calc(16_*_var(--ev-s))]">
                   <QuestNextCard
                     data={nextTask}
                     loading={loadingNextTask}
@@ -128,14 +131,16 @@ export const LearnerDashboard = () => {
                     hasOpenLessons={hasOpenLessons}
                     showGreeting
                   />
-                  {path.subjects.length > 0 || loadingPath ? (
+                  {journeyMap ? (
+                    <JourneyHome />
+                  ) : path.subjects.length > 0 || loadingPath ? (
                     <LearnerPathBoard
                       subjects={path.subjects}
                       currentLessonId={path.currentLessonId}
                       loading={loadingPath}
                     />
                   ) : null}
-                  <UnitCompleteCelebration subjects={path.subjects} />
+                  {!journeyMap ? <UnitCompleteCelebration subjects={path.subjects} /> : null}
                 </div>
               ) : (
                 <>

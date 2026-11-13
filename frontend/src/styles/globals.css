@@ -90,6 +90,12 @@
 }
 
 @layer base {
+  :root {
+    /* One learner scale, as a length of 0.8px-1px so calc(N * var(--ev-s)) gives px.
+       0.8 at 600px tall or less, 1.0 at 1100px tall or more, linear between. */
+    --ev-s: clamp(0.8px, calc(0.8px + (100vh - 600px) * 0.0004), 1px);
+  }
+
   * {
     @apply border-0;
   }
@@ -590,6 +596,7 @@
 
   --font-outfit: 'Outfit', system-ui, sans-serif;
   --font-lexend: 'Lexend', system-ui, sans-serif;
+  --font-brand: 'Outfit', system-ui, sans-serif;
   --font-caveat: 'Caveat', cursive;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -714,3 +721,126 @@
 }
 .adm select:hover { background-color: #EEECF4; }
 .adm select:focus { outline: none; border-color: var(--color-brand-purple); box-shadow: 0 0 0 4px rgba(91,63,168,.1); }
+
+/* ===== Learner: welcome banner decoration ===== */
+@keyframes ev-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes ev-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes ev-balloon {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+.ev-bob { animation: ev-bob 3.2s ease-in-out infinite; }
+.ev-twinkle { animation: ev-twinkle 2.6s ease-in-out infinite; }
+.ev-balloon { animation: ev-balloon 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ev-bob, .ev-twinkle, .ev-balloon { animation: none; }
+}
+
+/* ===== Learner: journey map ===== */
+@keyframes jm-ring {
+  0% { transform: scale(0.7); opacity: 0.55; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes jm-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes jm-flow {
+  to { stroke-dashoffset: -48; }
+}
+@keyframes jm-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(70px); }
+}
+@keyframes jm-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+@keyframes jm-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes jm-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@keyframes jm-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-26px); }
+}
+@keyframes jm-sheen {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  60%, 100% { transform: translateX(230%) skewX(-20deg); }
+}
+.jm-ring { animation: jm-ring 2.4s ease-out infinite; }
+.jm-ring-2 { animation-delay: 1.2s; }
+.jm-hop { animation: jm-hop 1.2s ease-in-out infinite; }
+.jm-flow { animation: jm-flow 1.6s linear infinite; }
+.jm-drift { animation: jm-drift 16s ease-in-out infinite alternate; }
+.jm-float { animation: jm-float 5s ease-in-out infinite; }
+.jm-spin { animation: jm-spin 4s linear infinite; transform-origin: 50% 50%; }
+.jm-sway { animation: jm-sway 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.jm-bounce { animation: jm-bounce 1.3s ease-in-out infinite; }
+.jm-sheen { animation: jm-sheen 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .jm-ring, .jm-hop, .jm-flow, .jm-drift, .jm-float, .jm-spin, .jm-sway, .jm-bounce, .jm-sheen { animation: none; }
+  .jm-ring { opacity: 0.35; transform: scale(1.3); }
+}
+
+/* ===== Learner: badges page ===== */
+@keyframes bd-twinkle {
+  0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.45; }
+  50% { transform: scale(1.1) rotate(20deg); opacity: 1; }
+}
+.bd-twinkle { animation: bd-twinkle 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bd-twinkle { animation: none; opacity: 0.8; }
+}
+
+/* ===== Learner: lesson stage ===== */
+/* Answer buttons inside the lesson stage are at least 48px. Absolutely positioned picture hit areas
+   and the hundred-chart cells keep their own sizes so the pictures are not distorted. */
+.ev-stage :where(button, [role="button"]):not(.absolute):not([role="gridcell"]) {
+  min-height: 48px;
+  min-width: 48px;
+  font-size: max(1em, 17px);
+  padding-inline: max(14px, 1em);
+}
+
+/* ===== Learner: section celebration ===== */
+@keyframes sc-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes sc-float {
+  0%, 100% { transform: translateY(0) rotate(var(--sc-rot, 0deg)); }
+  50% { transform: translateY(-14px) rotate(calc(var(--sc-rot, 0deg) + 12deg)); }
+}
+.sc-pop { animation: sc-pop 600ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.sc-float { animation: sc-float 4.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-pop, .sc-float { animation: none; }
+}
+
+/* Learner top bar: soft grey shimmer on the title's trailing words */
+@keyframes ev-platinum {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.ev-platinum-text {
+  background: linear-gradient(90deg, #8A8F98, #C9CCD1, #8A8F98);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ev-platinum 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-platinum-text { animation: none; background: none; color: #8A8F98; -webkit-text-fill-color: #8A8F98; }
+}

@@ -62,6 +62,16 @@ const SVGNS = 'http://www.w3.org/2000/svg'
 const HOP_GAP = 150
 const HOP_SECONDS = 0.65
 
+/** A small seeded random source, so numbers picked for an item are the same on every render. */
+const seededRand = (key: string) => {
+  let s = 2166136261
+  for (let i = 0; i < key.length; i++) s = Math.imul(s ^ key.charCodeAt(i), 16777619) >>> 0
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0
+    return s / 4294967296
+  }
+}
+
 type Mode = ToolMode
 type Say = ToolSay
 
@@ -96,6 +106,7 @@ export const NumberLineTool = (props: NumberLineToolProps) => {
   const m = getMethod(methodId)
   const [own, setOwn] = useState<EngineNumbers>(() => numbers ?? m.random(grade))
   const requested = numbers ?? own
+  const seedKey = `${m.id}|${requested.a}|${requested.b}|${requested.count ?? ''}|${grade ?? ''}`
   const usable = (() => {
     try {
       return m.steps(requested).length > 0
@@ -104,7 +115,7 @@ export const NumberLineTool = (props: NumberLineToolProps) => {
     }
   })()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const fallback = useMemo(() => m.random(grade), [m.id, grade])
+  const fallback = useMemo(() => m.random(grade, seededRand(seedKey)), [seedKey])
   const n = usable ? requested : fallback
   const wantsOpen = playableLevel(NUMBER_LINE_LADDER, toolLevel) >= 3
   const open = wantsOpen && m.id !== 'skip_count' && openLineFits(stagesOf(m, n, m.steps(n)), 520)
@@ -126,8 +137,9 @@ const LinedNumberLine = ({
 }: NumberLineToolProps) => {
   const baseM = getMethod(methodId)
   const skip = baseM.id === 'skip_count'
-  const [own, setOwn] = useState<EngineNumbers>(numbers ?? baseM.random(grade))
+  const [own, setOwn] = useState<EngineNumbers>(() => numbers ?? baseM.random(grade))
   const requested = numbers ?? own
+  const seedKey = `${baseM.id}|${requested.a}|${requested.b}|${requested.count ?? ''}|${grade ?? ''}`
   // Saved numbers always play, even ones the method would not pick today. Only numbers that give
   // no hops (or make the method throw) are swapped for ones that fit, so the line never reads an empty plan.
   const usable = (() => {
@@ -138,7 +150,7 @@ const LinedNumberLine = ({
     }
   })()
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const fallback = useMemo(() => baseM.random(grade), [baseM.id, grade])
+  const fallback = useMemo(() => baseM.random(grade, seededRand(seedKey)), [seedKey])
   const n = usable ? requested : fallback
   const setNumbers = (next: EngineNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
   // Level 0: every hop is a hop of one, on a line with every one marked (only when the whole line fits in 21 ticks).
@@ -867,7 +879,7 @@ const LinedNumberLine = ({
         {title.after}
       </div>
       <p
-        className={`min-h-8 font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
+        className={`${isChildTurn(mode) ? 'min-h-[6.5rem]' : 'min-h-8'} font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
         aria-live="polite"
       >
         {sayNow.text}
@@ -940,13 +952,15 @@ const LinedNumberLine = ({
           </g>
         </svg>
       </div>
-      {predict && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="What comes next?">
-          {patternChoices(predict.pat).map((v) => (
-            <button key={v} type="button" disabled={predict.wrong.includes(v)} onClick={() => onPredict(v)} className={`${toolButtonSide} min-w-14 text-xl disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white`}>
-              {v}
-            </button>
-          ))}
+      {/* The row keeps its height whether or not the choices show, so the page does not shift under the child's finger. */}
+      {(predict || (mode === 'try' && stageList.some((s) => linePattern(s)))) && (
+        <div className="flex min-h-14 flex-wrap gap-2" role="group" aria-label="What comes next?">
+          {predict &&
+            patternChoices(predict.pat).map((v) => (
+              <button key={v} type="button" disabled={predict.wrong.includes(v)} onClick={() => onPredict(v)} className={`${toolButtonSide} min-w-14 text-xl disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white`}>
+                {v}
+              </button>
+            ))}
         </div>
       )}
       {earlier.length > 0 && (
