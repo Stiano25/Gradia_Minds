@@ -336,11 +336,10 @@ export const SKILL_STEPS = [
     kind: "core",
     stages: [
       {"tool":"add_three","kind":"method"},
-      {"kind":"word","storyType":"joining","levels":[0,1]},
     ],
     buildsOn: ["1A4","1A1"],
     why: {"decision":"add_three_pair"},
-    gap: null,
+    gap: "Word problems with three numbers not built yet",
     outcome: "add 3-single digit numbers up to a sum of 10 in different contexts",
   },
   {
@@ -367,7 +366,7 @@ export const SKILL_STEPS = [
     title: "Add multiples of 10 up to 100, vertically",
     kind: "core",
     stages: [
-      {"tool":"skip_count","kind":"method"},
+      {"tool":"skip_count","kind":"method","jump":10},
       {"tool":"hundred_chart","kind":"pack"},
       {"tool":"column_board","kind":"pack","task":"column_add","only":"tens"},
       {"kind":"word","storyType":"joining","levels":[0,1]},
@@ -764,11 +763,10 @@ export const SKILL_STEPS = [
     kind: "core",
     stages: [
       {"tool":"add_three","kind":"method"},
-      {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["1A5","2A1"],
     why: {"decision":"add_three_pair"},
-    gap: null,
+    gap: "Word problems with three numbers not built yet",
     outcome: "add 3-single digit numbers up to a sum of 20",
   },
   {
@@ -1253,11 +1251,10 @@ export const SKILL_STEPS = [
     kind: "core",
     stages: [
       {"tool":"add_three","kind":"method"},
-      {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["2A4"],
     why: {"decision":"add_three_pair"},
-    gap: null,
+    gap: "Word problems with three numbers not built yet",
     outcome: "add three single digit numbers with sum up to 27",
   },
   {

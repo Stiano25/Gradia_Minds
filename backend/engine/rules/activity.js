@@ -31,17 +31,19 @@ const roundsAt = (state, stageIndex) => (state?.rounds || []).filter((r) => r.st
 
 const baseOf = (step) => ({ outcomeIndex: 0, outcome: step.outcome || step.title });
 
-const methodItem = (step, methodId, grade, mode, seed, seen, toolLevel) => {
+const methodItem = (step, methodId, grade, mode, seed, seen, toolLevel, jump) => {
   const method = getMethod(methodId);
   if (!method) return null;
   const rand = mulberry32(seed);
   let numbers = null;
   for (let tries = 0; tries < 50; tries++) {
     const n = method.random(grade, rand);
+    if (jump && n.b !== jump) continue; // a stage may fix the jump size (e.g. tens only for 1A7)
     if (method.isValid(n, grade) && !seen.has(numbersKey(n))) { numbers = n; break; }
   }
   if (!numbers) {
     numbers = method.random(grade, rand);
+    if (jump) numbers = { ...numbers, b: jump };
     if (!method.isValid(numbers, grade)) return null;
   }
   seen.add(numbersKey(numbers));
@@ -82,7 +84,7 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => 
   modes.forEach((mode, k) => {
     const itemSeed = (seed + stageIndex * 101 + k * 7) >>> 0;
     let item = null;
-    if (stage.kind === 'method') item = methodItem(step, stage.tool, grade, mode, itemSeed, seen);
+    if (stage.kind === 'method') item = methodItem(step, stage.tool, grade, mode, itemSeed, seen, undefined, stage.jump);
     else if (stage.kind === 'word') {
       item = wordItem(step, stage, levels ? levels[Math.min(cleanCount, levels.length - 1)] : 1, grade, mode, itemSeed);
     } else if (stage.kind === 'pack') {
@@ -100,14 +102,20 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => 
   return out;
 };
 
-/** Spoken lines for a 'show' item, with {a}, {b}, {answer} filled from that item's own numbers. Lines whose numbers are unknown are left out. */
+/** Spoken lines for a 'show' item, with {a}, {b}, {c}, {big}, {small}, {step}, {answer} filled from that item's own numbers. Lines whose numbers are unknown are left out. */
 const narrationFor = (showMe, item, stageIndex) => {
   const entry = Array.isArray(showMe.stages) ? showMe.stages.find((e) => e.stageIndex === stageIndex) : stageIndex === 0 ? showMe : null; // old shape { intro, lines } = stage 0 only
   if (!entry) return null;
   showMe = entry;
   const method = getMethod(item.method);
   const n = item.numbers || {};
-  const values = { a: n.a, b: n.b, answer: method && item.cpa !== 'word' && Number.isFinite(n.a) ? method.answer(n) : undefined };
+  const two = Number.isFinite(n.a) && Number.isFinite(n.b);
+  const values = {
+    a: n.a, b: n.b, c: n.c,
+    big: two ? Math.max(n.a, n.b) : undefined, small: two ? Math.min(n.a, n.b) : undefined, // count_on: a and b can be either way round
+    step: item.method === 'skip_count' ? n.b : undefined, // skip_count: b is the jump size
+    answer: method && item.cpa !== 'word' && Number.isFinite(n.a) ? method.answer(n) : undefined
+  };
   const intro = fillPlaceholders(showMe.intro, values);
   return { intro: intro ?? '', lines: showMe.lines.map((l) => fillPlaceholders(l, values)).filter((l) => l !== null) };
 };

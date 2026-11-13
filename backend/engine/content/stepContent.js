@@ -1,10 +1,12 @@
 // Words for one skill-map step: the prompt we send to the AI, and the validator for what comes back. Pure: no clock, no database, no LLM.
-// The AI writes words only. Numbers stay with the engine, so digits are refused everywhere except inside {a}, {b} and {answer}.
-import '../skillMap/index.js';
+// The AI writes words only. Numbers stay with the engine, so digits are refused everywhere except inside the placeholders ({a}, {b}, {answer}, and per method {big}, {small}, {c}, {step}).
+import { SKILL_STEPS } from '../skillMap/index.js';
 import '../packs/index.js'; // makes sure the maths pack is registered (the catalog is empty without it)
 import { registry } from '../core/registry.js';
 
-export const PLACEHOLDERS = ['a', 'b', 'answer'];
+export const PLACEHOLDERS = ['a', 'b', 'answer', 'big', 'small', 'c', 'step'];
+/** Placeholders every Show me stage and story sentence may use; a method adds more through ROLE_HINTS[id].extra. */
+const BASE_PLACEHOLDERS = ['a', 'b', 'answer'];
 /** Word limits. Short on purpose: the child is 6 to 9 and is assumed to know nothing yet. */
 export const LIMITS = {
   intro: 10, line: 12, sentence: 15, childPrompt: 10, explanation: 20,
@@ -21,6 +23,22 @@ export const KENYAN_FIRST_NAMES = [
 ];
 const NAME_SET = new Set(KENYAN_FIRST_NAMES.map((n) => n.toLowerCase()));
 
+/** Most stories a step may have; the engine hands out this many name pairs. */
+export const MAX_STORIES = 5;
+
+/**
+ * Name pairs the AI must use, one per story, decided by the engine from the step's place in the skill map.
+ * The list is walked in order (two names per pair), so neighbouring steps never share a name or a pair.
+ */
+export const expectedNamesFor = (step) => {
+  const idx = Math.max(0, SKILL_STEPS.findIndex((s) => s.id === step?.id));
+  const n = KENYAN_FIRST_NAMES.length;
+  return Array.from({ length: MAX_STORIES }, (_, k) => {
+    const g = (idx * MAX_STORIES + k) * 2;
+    return [KENYAN_FIRST_NAMES[g % n], KENYAN_FIRST_NAMES[(g + 1) % n]];
+  });
+};
+
 const STOPWORDS = new Set(['the', 'a', 'an', 'and', 'or', 'then', 'to', 'of', 'in', 'on', 'at', 'it', 'is', 'we', 'you', 'one', 'so', 'for', 'that', 'this', 'with', 'are', 'be', 'by', 'as', 'can', 'will', 'our', 'your', 'if', 'do', 'not']);
 
 /**
@@ -33,24 +51,49 @@ const STOPWORDS = new Set(['the', 'a', 'an', 'and', 'or', 'then', 'to', 'of', 'i
  */
 export const ROLE_HINTS = {
   count_all: { a: 'the first group of things', b: 'the second group of things', answer: 'how many there are altogether', aIsStart: false },
-  count_on: { a: 'the bigger number you start on', b: 'how many hops (counts) you make on', answer: 'the number where you land', aIsStart: true },
+  // count_on: engine/methods/index.js random() gives a = the bigger number, but isValid accepts a and b either way round, so a is NOT guaranteed to be the start. {big} and {small} are filled per item.
+  count_on: {
+    a: 'one of the two numbers (it can be the bigger or the smaller one, so never call it bigger or smaller)',
+    b: 'the other of the two numbers (it can be the bigger or the smaller one, so never call it bigger or smaller)',
+    answer: 'the number where you land', aIsStart: false, abUnordered: true, bigIsStart: true,
+    extra: { big: 'the bigger of the two numbers: the number you start on', small: 'the smaller of the two numbers: how many hops (counts) you make on' }
+  },
   count_back: { a: 'the number you start on', b: 'how many hops you make back', answer: 'the number where you land', aIsStart: true },
   take_away: { a: 'how many there are at the start', b: 'how many you take away', answer: 'how many are left', aIsStart: true },
   make_ten: { a: 'the first number (the one you fill up to ten)', b: 'the second number (you break it to make the ten)', answer: 'the total of both', aIsStart: false },
-  add_three: { a: 'the first number', b: 'the second number (there is no placeholder for the third number: say "the last number")', answer: 'the total of all three', aIsStart: false },
+  add_three: {
+    a: 'the first number', b: 'the second number', answer: 'the total of all three', aIsStart: false,
+    extra: { c: 'the third number' }, needs: ['a', 'b', 'c']
+  },
   jump_forward_to_ten: { a: 'the number you start on', b: 'how many you add (hop to the next ten first, then the rest)', answer: 'the number where you land', aIsStart: true },
   jump_back_to_ten: { a: 'the number you start on', b: 'how many you take back (hop back to the ten first, then the rest)', answer: 'the number where you land', aIsStart: true },
   count_up_missing: { a: 'the smaller number you start on', b: 'the bigger number you want to reach', answer: 'the missing number: how many hops it takes to get from {a} up to {b}', aIsStart: true, answerIsCount: true },
-  skip_count: { a: 'the number you start on', b: 'the size of each jump (the number of jumps has no placeholder)', answer: 'the number where you land after the last jump', aIsStart: true },
+  // skip_count: a = start, b = jump size, count = number of jumps (engine/methods/index.js). {step} is filled from b; the AI is told not to use {b} so the jump size always reads as {step}.
+  skip_count: {
+    a: 'the number you start on', b: 'not used here: never write {b} in this stage', answer: 'the number where you land after the last jump', aIsStart: true, noB: true,
+    extra: { step: 'the jump size, how far each jump goes (the number of jumps has no placeholder)' }
+  },
   add_tens_ones: { a: 'the number you start on', b: 'the two-digit number you add (add its tens first, then its ones)', answer: 'the total', aIsStart: true },
   sub_tens_ones: { a: 'the number you start on', b: 'the two-digit number you take away (take its tens first, then its ones)', answer: 'what is left', aIsStart: true }
+};
+
+/** Placeholders a Show me stage may use. Method stages: the base three plus the method's extras. Anything else: the base three. */
+export const allowedPlaceholders = (stage) => {
+  const r = stage?.kind === 'method' ? ROLE_HINTS[stage.tool] : null;
+  return [...BASE_PLACEHOLDERS, ...Object.keys(r?.extra || {})];
 };
 
 /** The placeholder sentence for one Show me stage, put into the prompt. */
 export const placeholderHint = (stage) => {
   const r = stage.kind === 'method' ? ROLE_HINTS[stage.tool] : null;
   if (!r) return 'Placeholders for this stage: none. Do not use {a}, {b} or {answer}; the engine picks the numbers on screen, so only say what to look at or do.';
-  return `Placeholders for this stage: {a} is ${r.a}; {b} is ${r.b}; {answer} is ${r.answer}.${r.answerIsCount ? '' : ' Never use {answer} as a number of hops, jumps or times.'}`;
+  const extra = Object.entries(r.extra || {}).map(([k, v]) => `; {${k}} is ${v}`).join('');
+  const out = [`Placeholders for this stage: {a} is ${r.a}; {b} is ${r.b}; {answer} is ${r.answer}${extra}.`];
+  if (!r.answerIsCount) out.push('Never use {answer} as a number of hops, jumps or times.');
+  if (r.extra?.big) out.push('Whenever you say bigger or smaller, use {big} and {small}. Never say bigger, biggest, smaller or smallest next to {a} or {b}.');
+  if (r.needs) out.push(`The lines together must use ${r.needs.map((k) => `{${k}}`).join(', ')}, so the child sees every number.`);
+  if (r.noB) out.push('Never use {b} in this stage. Never write "{b} each time" or "jumps of {b}"; say the jump size with {step}.');
+  return out.join(' ');
 };
 
 /**
@@ -62,7 +105,13 @@ export const MATHS_WORDING_RULES = [
   { when: (r) => !r.answerIsCount, test: new RegExp(`\\{answer\\}\\s+${COUNT_WORDS}`, 'i'), say: '{answer} is where you land (or a total), not how many hops or times' },
   { when: (r) => !r.answerIsCount, test: /\b(?:hop|hops|jump|jumps)\s+(?:back\s+|on\s+|forward\s+)?\{answer\}/i, say: '{answer} is where you land (or a total), so do not hop or jump {answer}' },
   { when: (r) => r.aIsStart, test: new RegExp(`\\{a\\}\\s+${COUNT_WORDS}`, 'i'), say: '{a} is where you start, not a number of hops or jumps' },
-  { when: (r) => r.aIsStart, test: /\b(?:hop|hops|jump|jumps)\s+(?:back\s+|on\s+|forward\s+)?\{a\}/i, say: '{a} is where you start, so do not hop or jump {a}' }
+  { when: (r) => r.aIsStart, test: /\b(?:hop|hops|jump|jumps)\s+(?:back\s+|on\s+|forward\s+)?\{a\}/i, say: '{a} is where you start, so do not hop or jump {a}' },
+  { when: (r) => r.abUnordered, test: new RegExp(`\\{[ab]\\}\\s+${COUNT_WORDS}`, 'i'), say: '{a} and {b} can be either way round: use {big} (where you start) and {small} (the hops)' },
+  { when: (r) => r.abUnordered, test: /\b(?:hop|hops|jump|jumps)\s+(?:back\s+|on\s+|forward\s+)?\{[ab]\}/i, say: '{a} and {b} can be either way round: use {big} (where you start) and {small} (the hops)' },
+  { when: (r) => r.bigIsStart, test: new RegExp(`\\{big\\}\\s+${COUNT_WORDS}`, 'i'), say: '{big} is where you start, not a number of hops or jumps' },
+  { when: (r) => r.bigIsStart, test: /\b(?:hop|hops|jump|jumps)\s+(?:back\s+|on\s+|forward\s+)?\{big\}/i, say: '{big} is where you start, so do not hop or jump {big}' },
+  { when: (r) => r.extra?.big, test: /\b(?:bigger|biggest|smaller|smallest)\b(?:\W+\w+){0,2}?\W+\{[ab]\}|\{[ab]\}(?:\W+\w+){0,2}?\W+(?:bigger|biggest|smaller|smallest)\b/i, say: 'do not say bigger or smaller next to {a} or {b}: use {big} and {small}' },
+  { when: (r) => r.noB, test: /\{b\}\s+each\s+time|\bjumps?\s+of\s+\{b\}/i, say: '{b} is not the jump size here: use {step}' }
 ];
 
 const mathsWordingProblems = (label, text, stage) => {
@@ -114,14 +163,23 @@ const describeOf = (x) => {
 };
 
 /** One stage in plain words: its label plus the catalog description or show steps when there is one. */
-const stageWords = (cat, stage) => {
+const stageWords = (cat, stage, grade) => {
   const label = toolLabel(cat, stage);
   if (stage.kind === 'word') return label;
   const list = stage.kind === 'method' ? cat.methods : cat.tools;
   const found = list.find((x) => x.id === stage.tool);
   const onTool = stage.kind === 'method' && found?.tool ? ` (done with the ${cat.tools.find((t) => t.id === found.tool)?.label || found.tool})` : '';
   const extra = describeOf(found);
-  return `${label}${onTool}${extra ? `: ${extra}` : ''}`;
+  return `${label}${onTool}${extra ? `: ${extra}` : ''}${stage.kind === 'pack' ? packTaskWords(found, stage, grade) : ''}`;
+};
+
+/** For a pack stage: the tool's tasks (the stage's own, or those for the grade) with their catalog description or show steps. */
+const packTaskWords = (tool, stage, grade) => {
+  const ids = stage.tasks?.length ? stage.tasks : stage.task ? [stage.task] : [];
+  const tasks = (tool?.tasks || []).filter((t) => (ids.length ? ids.includes(t.id) : !grade || !t.grades || t.grades.includes(Number(grade))));
+  const parts = tasks.map((t) => `${t.label}${describeOf(t) ? ` (${describeOf(t)})` : ''}`);
+  const only = stage.only === 'tens' ? ' Only the tens column changes: both numbers are multiples of 10.' : '';
+  return `${parts.length ? `\n  Task${parts.length > 1 ? 's the child may get' : ' the child gets'}: ${parts.join('; ')}.` : ''}${only}`;
 };
 
 const decisionOf = (cat, step) => (step.why?.decision ? cat.decisions.find((x) => x.id === step.why.decision) || null : null);
@@ -179,19 +237,21 @@ const ruleProblem = (d, explanation) => {
 };
 
 /** The prompt asking for strict JSON. `exemplars` is an optional block of style examples (text). */
-export const buildStepContentPrompt = (step, { exemplars = '', avoid = null } = {}) => {
+export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, expectedNames = null } = {}) => {
   const cat = registry.catalog();
   const tools = step.stages.map((s, i) => `${i + 1}. ${toolLabel(cat, s)}`).join('\n');
   const word = hasWordStage(step);
+  const pairs = word ? expectedNames || expectedNamesFor(step) : [];
   const question = whyQuestion(cat, step);
   const decision = decisionOf(cat, step);
   const showIdx = showMeStageIndexes(step);
-  const showLines = showIdx.map((i) => `- stageIndex ${i}: ${stageWords(cat, step.stages[i])}\n  ${placeholderHint(step.stages[i])}`).join('\n');
+  const packHint = ' This is a tool on screen, so each line must be a concrete action the child can do, for example "Put your finger on the number 1." or "Move one square right." Never write vague lines like "count on by the pattern shown".';
+  const showLines = showIdx.map((i) => `- stageIndex ${i}: ${stageWords(cat, step.stages[i], step.grade)}\n  ${placeholderHint(step.stages[i])}${step.stages[i].kind === 'pack' ? packHint : ''}`).join('\n');
   const shape = [
     `"showMe": { "stages": [exactly ${showIdx.length} ${showIdx.length === 1 ? 'entry' : 'entries'}, one per stageIndex in ${JSON.stringify(showIdx)}, each { "stageIndex": number, "intro": string (at most ${LIMITS.intro} words, tells the child what to look at or do first), "lines": [${LIMITS.minLines} to ${LIMITS.maxLines} lines, each at most ${LIMITS.line} words and one idea only, telling the child what to look at or do, for example "Look at the {a} dots."; use only the placeholders given for that stage, exactly as described there, and no other numbers] }] }`
   ];
   if (word) {
-    shape.push(`"stories": [3 to 5 items, each { "setting": string, "names": [exactly 2 first names, taken from the name list below], "thing": string (a plural noun, an everyday Kenyan object), "sentence": string using {a} and {b} placeholders and no digits, one sentence in the present tense, at most ${LIMITS.sentence} words }]`);
+    shape.push(`"stories": [3 to 5 items, each { "setting": string, "names": [exactly 2 first names, the pair given for that story below], "thing": string (a plural noun, an everyday Kenyan object), "sentence": string using {a} and {b} placeholders and no digits, one sentence in the present tense, at most ${LIMITS.sentence} words }]`);
   }
   if (step.why) {
     shape.push(`"why": { "childPrompt": string (at most ${LIMITS.childPrompt} words), "explanation": string (at most ${LIMITS.explanation} words and at most ${LIMITS.explanationSentences} short sentences, said after the child has answered) }`);
@@ -208,21 +268,21 @@ export const buildStepContentPrompt = (step, { exemplars = '', avoid = null } = 
     decision?.rule
       ? `What the engine teaches for that question:${correctOption(decision) ? `\nCorrect answer: ${correctOption(decision).label}` : ''}\nRule: ${decision.rule}\nThe why explanation must say the same thing as this rule, in simple child words. Use the rule's key words. Do not say anything that disagrees with it.`
       : '',
-    word ? `Names: use only first names from this list: ${KENYAN_FIRST_NAMES.join(', ')}.` : '',
-    word && avoid?.names?.length ? `Do not reuse these names (other steps already use them): ${avoid.names.join(', ')}.` : '',
+    word ? `Use exactly these names, one pair per story, in this order: ${pairs.map((p, k) => `story ${k + 1}: ${p[0]} and ${p[1]}`).join(', ')}. If you write fewer stories, use the first pairs. Use no other names.` : '',
     word && avoid?.things?.length ? `Do not reuse these things (other steps already use them): ${avoid.things.join(', ')}.` : '',
     word && avoid?.settings?.length ? `Do not reuse these settings (other steps already use them): ${avoid.settings.join(', ')}.` : '',
     '',
     'Rules:',
     '- In each Show me stage, only describe that stage\'s way. Never mention another way or another stage.',
     '- Use Kenyan everyday contexts (market, shamba, matatu, school, home).',
-    word ? '- Each story in this step must use a different pair of names, a different thing and a different setting. Do not start with Amina, Juma and mangoes at the market.' : '',
+    '- In every Show me stage, line 1 tells the child what to look at and starts with "Look" or "See". The later lines say what to do.',
+    word ? '- Each story in this step must use a different thing and a different setting (the names are given above).' : '',
     '- Use each placeholder only for what the stage says it is. Never use a number of hops, jumps or times that is not given by a placeholder.',
     '- Use simple English for children aged 6 to 9. Use words a 6-year-old knows.',
     '- Assume the child knows nothing yet. Start from scratch, even in words.',
     '- The first time you use a maths word (add, count on, ten, ones), say what it means, for example "count on: say the next numbers".',
     '- Tell the child what to look at or do. Never summarise and never praise: no "Well done", "Great job", "Let us", "Today we will", and no exclamation marks.',
-    '- Write no digits anywhere. Numbers may only appear as the placeholders {a}, {b} and {answer}, and only where this brief allows them.',
+    '- Write no digits anywhere. Numbers may only appear as the placeholders each stage names, and only where this brief allows them.',
     '- Do not change the maths and do not invent facts or numbers.',
     exemplars ? `\n${exemplars}\n` : '',
     'Reply with strict JSON only, no code fences, no commentary, in exactly this shape:',
@@ -261,7 +321,8 @@ const textProblems = (label, value, { allowPlaceholders, maxWords, maxSentences 
   for (const b of BANNED_PHRASES) if (lower.includes(b)) out.push(`${label} uses the filler phrase "${b}"`);
   const found = [...s.matchAll(/\{([^{}]*)\}/g)].map((m) => m[1]);
   for (const p of found) {
-    if (!allowPlaceholders || !PLACEHOLDERS.includes(p)) out.push(`${label} has a placeholder {${p}} that is not allowed`);
+    const allowed = Array.isArray(allowPlaceholders) ? allowPlaceholders : allowPlaceholders ? BASE_PLACEHOLDERS : [];
+    if (!allowed.includes(p)) out.push(`${label} has a placeholder {${p}} that is not allowed`);
   }
   const bare = s.replace(/\{[^{}]*\}/g, ' ');
   if (/[{}]/.test(bare)) out.push(`${label} has a stray brace`);
@@ -270,7 +331,7 @@ const textProblems = (label, value, { allowPlaceholders, maxWords, maxSentences 
 };
 
 /** Checks the AI reply for a step. Returns { ok, content, problems }. Content holds only the fields we know, never extra keys. */
-export const validateStepContent = (step, raw) => {
+export const validateStepContent = (step, raw, { expectedNames = null } = {}) => {
   const problems = [];
   const data = parseJson(raw);
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -297,14 +358,21 @@ export const validateStepContent = (step, raw) => {
         else if (seen.has(e.stageIndex)) problems.push(`${at}.stageIndex ${e.stageIndex} is repeated`);
         seen.add(e.stageIndex);
         const stage = step.stages?.[e.stageIndex];
-        problems.push(...textProblems(`${at}.intro`, e.intro, { allowPlaceholders: true, maxWords: LIMITS.intro }));
+        const allowed = allowedPlaceholders(stage);
+        problems.push(...textProblems(`${at}.intro`, e.intro, { allowPlaceholders: allowed, maxWords: LIMITS.intro }));
         problems.push(...mathsWordingProblems(`${at}.intro`, e.intro, stage));
         if (!Array.isArray(e.lines) || e.lines.length < LIMITS.minLines || e.lines.length > LIMITS.maxLines) problems.push(`${at}.lines must have ${LIMITS.minLines} to ${LIMITS.maxLines} lines`);
         else {
           e.lines.forEach((l, i) => {
-            problems.push(...textProblems(`${at}.lines[${i}]`, l, { allowPlaceholders: true, maxWords: LIMITS.line }));
+            problems.push(...textProblems(`${at}.lines[${i}]`, l, { allowPlaceholders: allowed, maxWords: LIMITS.line }));
             problems.push(...mathsWordingProblems(`${at}.lines[${i}]`, l, stage));
           });
+          if (isText(e.lines[0]) && !/^\s*(?:look|see)\b/i.test(e.lines[0])) problems.push(`${at}.lines[0] must start with "Look" or "See" (line 1 tells the child what to look at)`);
+          const needs = stage?.kind === 'method' ? ROLE_HINTS[stage.tool]?.needs : null;
+          if (needs) {
+            const all = e.lines.filter(isText).join(' ');
+            for (const k of needs) if (!all.includes(`{${k}}`)) problems.push(`${at}.lines must use {${k}} so the child sees every number`);
+          }
         }
       });
       if (!legacy) for (const i of wanted) if (!seen.has(i)) problems.push(`showMe.stages has no entry for stageIndex ${i}`);
@@ -330,6 +398,11 @@ export const validateStepContent = (step, raw) => {
             problems.push(...textProblems(`${at}.names[${k}]`, n, { allowPlaceholders: false }));
             if (isText(n) && !NAME_SET.has(n.trim().toLowerCase())) problems.push(`${at}.names[${k}] "${n.trim()}" is not on the allowed Kenyan name list`);
           });
+          const want = expectedNames?.[i];
+          if (want) {
+            const got = s.names.filter(isText).map((n) => n.trim().toLowerCase()).sort().join('|');
+            if (got !== want.map((n) => n.toLowerCase()).sort().join('|')) problems.push(`${at}.names must be exactly ${want[0]} and ${want[1]}`);
+          }
         }
         problems.push(...textProblems(`${at}.sentence`, s.sentence, { allowPlaceholders: true, maxWords: LIMITS.sentence, maxSentences: LIMITS.storySentences }));
         if (isText(s.sentence)) {
@@ -378,10 +451,10 @@ export const validateStepContent = (step, raw) => {
   return problems.length ? { ok: false, content: null, problems } : { ok: true, content, problems: [] };
 };
 
-/** Fills {a}, {b}, {answer} from `values`. Returns null if any placeholder has no number. */
+/** Fills {a}, {b}, {answer}, {big}, {small}, {c}, {step} from `values`. Returns null if any placeholder has no number. */
 export const fillPlaceholders = (text, values) => {
   let missing = false;
-  const out = String(text).replace(/\{(a|b|answer)\}/g, (_, k) => {
+  const out = String(text).replace(/\{(a|b|answer|big|small|c|step)\}/g, (_, k) => {
     const v = values?.[k];
     if (!Number.isFinite(v)) { missing = true; return ''; }
     return String(v);

@@ -162,3 +162,13 @@ test('service: markWhy saves whyAsked', async () => {
   assert.equal(out.state.whyAsked, true);
   assert.equal(store.rows.get('kid')[id].whyAsked, true);
 });
+
+test('1A7 skip counting always jumps in tens', async () => {
+  const { buildActivity } = await import('../engine/rules/activity.js');
+  const skillMap = await import('../engine/skillMap/index.js');
+  const step = skillMap.getStep('1A7');
+  for (let seed = 1; seed <= 20; seed++) {
+    const act = buildActivity(step, null, { grade: 1, showMe: true, seed });
+    for (const item of act.items) assert.equal(item.numbers.b, 10);
+  }
+});

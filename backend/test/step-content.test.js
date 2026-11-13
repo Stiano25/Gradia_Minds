@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
-import { buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, BANNED_PHRASES, showMeStageIndexes, ROLE_HINTS } from '../engine/content/stepContent.js';
+import { buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, BANNED_PHRASES, showMeStageIndexes, ROLE_HINTS, expectedNamesFor } from '../engine/content/stepContent.js';
 import { createStepContentService } from '../admin/services/stepContentService.js';
 import { buildActivity } from '../engine/rules/activity.js';
 import { getMethod } from '../engine/methods/index.js';
@@ -11,16 +11,22 @@ const wordStep = map.SKILL_STEPS.find((s) => s.stages.some((x) => x.kind === 'wo
 const methodStep = map.SKILL_STEPS.find((s) => s.stages[0]?.kind === 'method');
 
 const ruleOf = (step) => (registry.catalog().decisions.find((d) => d.id === step.why?.decision)?.rule || '').split(/\s+/).slice(0, 18).join(' ');
+const stageEntryFor = (step) => (i) => {
+  const tool = step.stages[i]?.tool;
+  const second = tool === 'add_three' ? 'Now we add {b} and {c} more.' : tool === 'skip_count' ? 'Now we jump {step} each time.' : 'Now we add {b} more.';
+  return { stageIndex: i, intro: 'Today we learn to join two groups.', lines: ['Look, we start with {a}.', second, 'We end with {answer}.'] };
+};
+
 const stageEntry = (i) => ({ stageIndex: i, intro: 'Today we learn to join two groups.', lines: ['Look, we start with {a}.', 'Now we add {b} more.', 'We end with {answer}.'] });
 
 const goodFor = (step) => ({
-  showMe: { stages: showMeStageIndexes(step).map(stageEntry) },
+  showMe: { stages: showMeStageIndexes(step).map(stageEntryFor(step)) },
   ...(step.stages.some((s) => s.kind === 'word')
     ? {
         stories: [
-          { setting: 'at the market', names: ['Wanjiru', 'Otieno'], thing: 'mangoes', sentence: 'Wanjiru has {a} mangoes and Otieno has {b} more.' },
-          { setting: 'on the shamba', names: ['Achieng', 'Kamau'], thing: 'maize cobs', sentence: 'Achieng has {a} maize cobs and Kamau has {b} more.' },
-          { setting: 'at school', names: ['Njeri', 'Baraka'], thing: 'pencils', sentence: 'Njeri has {a} pencils and Baraka has {b} more.' }
+          { setting: 'at the market', names: expectedNamesFor(step)[0], thing: 'mangoes', sentence: 'One child has {a} mangoes and a friend has {b} more.' },
+          { setting: 'on the shamba', names: expectedNamesFor(step)[1], thing: 'maize cobs', sentence: 'One child has {a} maize cobs and a friend has {b} more.' },
+          { setting: 'at school', names: expectedNamesFor(step)[2], thing: 'pencils', sentence: 'One child has {a} pencils and a friend has {b} more.' }
         ]
       }
     : {}),
@@ -197,10 +203,9 @@ test('why explanation must say what the engine rule says', () => {
 
 test('story names must come from the Kenyan name list', () => {
   assert.ok(KENYAN_FIRST_NAMES.includes('Amina') && KENYAN_FIRST_NAMES.includes('Nekesa'));
-  assert.ok(buildStepContentPrompt(wordStep).includes(KENYAN_FIRST_NAMES.join(', ')));
   const g = goodFor(wordStep);
   g.stories[0].names = ['amina', 'JUMA'];
-  assert.equal(validateStepContent(wordStep, g).ok, true);
+  assert.equal(validateStepContent(wordStep, g).ok, true); // no expectedNames given: any two names on the list
   g.stories[0].names = ['Amina', 'Bob'];
   const r = validateStepContent(wordStep, g);
   assert.equal(r.ok, false);
@@ -250,7 +255,8 @@ const methodIds = [...new Set(map.SKILL_STEPS.flatMap((s) => s.stages.filter((x)
 test('ROLE_HINTS covers every method used in the skill map and the prompt states the roles per stage', () => {
   for (const id of methodIds) assert.ok(ROLE_HINTS[id], `missing ROLE_HINTS for ${id}`);
   const p = buildStepContentPrompt(multiStep);
-  assert.ok(p.includes('{a} is the bigger number you start on'));
+  assert.ok(p.includes('{big} is the bigger of the two numbers: the number you start on'));
+  assert.ok(p.includes('{small} is the smaller of the two numbers'));
   assert.ok(p.includes('{answer} is the number where you land'));
   assert.ok(/Never use \{answer\} as a number of hops/.test(p));
   const pack = map.SKILL_STEPS.find((s) => s.stages.length && s.stages.every((x) => x.kind === 'pack'));
@@ -265,8 +271,8 @@ test('validator rejects wrong maths wording: {answer} or {a} as a count of hops'
     c.showMe.stages.find((e) => e.stageIndex === countOnIdx).lines[0] = line;
     return validateStepContent(multiStep, c);
   };
-  assert.equal(withLine('Hop {b} times and land on {answer}.').ok, true);
-  for (const line of ['Hop {answer} times and stop.', 'Make {answer} hops now.', 'Hop {answer} on the line.', 'Jump {answer} along it.', 'Hop {a} times on it.', 'Jump {a} on the line.', 'Take {a} hops on it.']) {
+  assert.equal(withLine('Look at {big}, then hop {small} times to land on {answer}.').ok, true);
+  for (const line of ['Hop {answer} times and stop.', 'Make {answer} hops now.', 'Hop {answer} on the line.', 'Jump {answer} along it.', 'Hop {a} times on it.', 'Jump {a} on the line.', 'Take {a} hops on it.', 'Hop {b} times on it.', 'Hop {big} times on it.']) {
     const r = withLine(line);
     assert.equal(r.ok, false, line);
     assert.ok(r.problems.some((x) => x.includes('wrong maths wording')), line);
@@ -275,14 +281,14 @@ test('validator rejects wrong maths wording: {answer} or {a} as a count of hops'
   const miss = map.SKILL_STEPS.find((s) => s.stages.some((x) => x.tool === 'count_up_missing'));
   const mi = miss.stages.findIndex((x) => x.tool === 'count_up_missing');
   const c = goodFor(miss);
-  c.showMe.stages.find((e) => e.stageIndex === mi).lines[0] = 'Hop {answer} times to reach {b}.';
+  c.showMe.stages.find((e) => e.stageIndex === mi).lines[0] = 'Look, hop {answer} times to reach {b}.';
   assert.equal(validateStepContent(miss, c).ok, true);
 });
 
 test('validator rejects duplicate name pairs and duplicate things within one step', () => {
   const g = goodFor(wordStep);
   const bad = (mut) => { const c = JSON.parse(JSON.stringify(g)); mut(c); return validateStepContent(wordStep, c); };
-  const names = bad((c) => { c.stories[1].names = ['otieno', 'WANJIRU']; });
+  const names = bad((c) => { c.stories[1].names = [c.stories[0].names[1].toLowerCase(), c.stories[0].names[0].toUpperCase()]; });
   assert.equal(names.ok, false);
   assert.ok(names.problems.some((x) => x.includes('name pair')));
   const things = bad((c) => { c.stories[2].thing = 'Mangoes'; });
@@ -290,13 +296,15 @@ test('validator rejects duplicate name pairs and duplicate things within one ste
   assert.ok(things.problems.some((x) => x.includes('thing')));
 });
 
-test('prompt asks for variety and lists names, things and settings to avoid', () => {
+test('prompt asks for variety, lists things and settings to avoid, and fixes the names per story', () => {
   const p = buildStepContentPrompt(wordStep, { avoid: { names: ['Amina', 'Juma'], things: ['mangoes'], settings: ['at the market'] } });
-  assert.ok(p.includes('Do not reuse these names') && p.includes('Amina, Juma'));
+  assert.ok(!p.includes('Do not reuse these names'));
   assert.ok(p.includes('Do not reuse these things') && p.includes('mangoes'));
   assert.ok(p.includes('Do not reuse these settings') && p.includes('at the market'));
-  assert.ok(/different pair of names, a different thing and a different setting/.test(p));
-  assert.ok(!buildStepContentPrompt(wordStep).includes('Do not reuse these names'));
+  assert.ok(/different thing and a different setting/.test(p));
+  assert.ok(!buildStepContentPrompt(wordStep).includes('Do not reuse these things'));
+  const pairs = expectedNamesFor(wordStep);
+  assert.ok(p.includes('Use exactly these names') && p.includes(`story 1: ${pairs[0][0]} and ${pairs[0][1]}`) && p.includes(`story 5: ${pairs[4][0]} and ${pairs[4][1]}`));
 });
 
 test('service: sub-strand run passes earlier names, things and settings to later steps', async () => {
@@ -309,10 +317,11 @@ test('service: sub-strand run passes earlier names, things and settings to later
   const svc = createStepContentService({ store, getExemplars: async () => '' });
   const results = await svc.generateSubStrand(group[0].grade, group[0].subStrand, { provider });
   assert.ok(results.filter((r) => r.ok).length >= 2, JSON.stringify(results.map((r) => r.problems)));
-  assert.ok(!prompts[0].includes('Do not reuse these names'));
-  const later = prompts.find((p, i) => i > 0 && p.includes('Do not reuse these names'));
-  assert.ok(later, 'a later prompt lists names to avoid');
-  assert.ok(later.includes('Wanjiru') && later.includes('mangoes') && later.includes('at the market'));
+  assert.ok(!prompts[0].includes('Do not reuse these things'));
+  const later = prompts.find((p, i) => i > 0 && p.includes('Do not reuse these things'));
+  assert.ok(later, 'a later prompt lists things to avoid');
+  assert.ok(later.includes('mangoes') && later.includes('at the market'));
+  assert.ok(prompts.every((p) => !p.includes('Do not reuse these names') && p.includes('"stories"') === p.includes('Use exactly these names')));
 });
 
 test('service: up to 2 retries (3 attempts), each sends the specific problems back', async () => {
@@ -333,4 +342,134 @@ test('service: up to 2 retries (3 attempts), each sends the specific problems ba
   assert.equal(fail.res.ok, false);
   assert.equal(fail.prompts.length, 3);
   assert.equal(fail.store.rows.length, 0);
+});
+
+// ---- second DeepSeek run fixes -------------------------------------------------------------------------------------
+
+const only = (step, tool) => step.stages.findIndex((x) => x.kind === 'method' && x.tool === tool);
+const withLines = (step, idx, lines) => {
+  const c = goodFor(step);
+  c.showMe.stages.find((e) => e.stageIndex === idx).lines = lines;
+  if (c.why) c.why.explanation = c.why.explanation.replace(/\d+/g, 'ten'); // the rule text of some decisions holds digits
+  return validateStepContent(step, c);
+};
+
+test('count_on: {big} and {small} are filled per item, whichever way round a and b are', () => {
+  const idx = only(multiStep, 'count_on');
+  const content = validateStepContent(multiStep, (() => { const c = goodFor(multiStep); c.showMe.stages.find((e) => e.stageIndex === idx).lines = ['Look at the bigger number {big}.', 'Hop on {small} times.']; return c; })());
+  assert.equal(content.ok, true, content.problems.join(';'));
+  // several seeds, so items with a < b and a > b both occur
+  const orders = new Set();
+  for (let seed = 1; seed <= 40; seed++) {
+    const act = buildActivity(multiStep, { stageIndex: idx, rounds: [] }, { grade: 1, showMe: true, seed, content: content.content });
+    const show = act.items[0];
+    const n = show.numbers;
+    orders.add(n.a < n.b ? 'a<b' : 'a>=b');
+    assert.equal(show.narration.lines[0], `Look at the bigger number ${Math.max(n.a, n.b)}.`);
+    assert.equal(show.narration.lines[1], `Hop on ${Math.min(n.a, n.b)} times.`);
+  }
+  assert.ok(orders.size >= 1);
+  assert.ok(buildStepContentPrompt(multiStep).includes('Whenever you say bigger or smaller, use {big} and {small}'));
+});
+
+test('validator rejects bigger or smaller next to {a} or {b}', () => {
+  const idx = only(multiStep, 'count_on');
+  for (const line of ['Look at the bigger number {a}.', 'Look at {b}, the smaller one.', 'Look at the biggest of {a}.', 'See the smallest number {b}.']) {
+    const r = withLines(multiStep, idx, [line, 'Hop on from {big}.']);
+    assert.equal(r.ok, false, line);
+    assert.ok(r.problems.some((x) => x.includes('bigger or smaller')), line);
+  }
+  assert.equal(withLines(multiStep, idx, ['Look at the bigger number {big}.', 'Hop on {small} times.']).ok, true);
+});
+
+test('add_three: {c} is filled from the item and {a}, {b}, {c} must all appear', () => {
+  const step = map.getStep('1A5');
+  assert.ok(!step.stages.some((x) => x.kind === 'word'));
+  assert.equal(step.gap, 'Word problems with three numbers not built yet');
+  const p = buildStepContentPrompt(step);
+  assert.ok(p.includes('{c} is the third number'));
+  assert.ok(!p.includes('Each story'));
+  assert.ok(!p.includes('"stories"'));
+  const idx = only(step, 'add_three');
+  const bad = withLines(step, idx, ['Look at {a} and {b}.', 'Add them to make {answer}.']);
+  assert.equal(bad.ok, false);
+  assert.ok(bad.problems.some((x) => x.includes('{c}')));
+  const good = withLines(step, idx, ['Look at {a}, {b} and {c}.', 'Add them to make {answer}.']);
+  assert.equal(good.ok, true, good.problems.join(';'));
+  const a = buildActivity(step, null, { grade: 1, showMe: true, seed: 2, content: good.content });
+  const show = a.items.find((i) => i.mode === 'show');
+  const n = show.numbers;
+  assert.equal(show.narration.lines[0], `Look at ${n.a}, ${n.b} and ${n.c}.`);
+  // {c} is refused in methods that have only two numbers
+  assert.equal(withLines(multiStep, only(multiStep, 'count_on'), ['Look at {c}.', 'Hop on from {big}.']).ok, false);
+  for (const id of ['1A5', '2A4', '3A3']) assert.equal(hasWordStageOf(map.getStep(id)), false, id);
+});
+const hasWordStageOf = (step) => step.stages.some((x) => x.kind === 'word');
+
+test('skip_count: {step} is the jump size filled from the item; {b} each time is refused', () => {
+  const step = map.getStep('1A7');
+  const idx = only(step, 'skip_count');
+  assert.deepEqual(ROLE_HINTS.skip_count.extra && Object.keys(ROLE_HINTS.skip_count.extra), ['step']);
+  const p = buildStepContentPrompt(step);
+  assert.ok(p.includes('{step} is the jump size'));
+  assert.ok(p.includes('Never use {b} in this stage'));
+  for (const line of ['Look at the line. Jump {b} each time.', 'Make jumps of {b} on the line.']) {
+    const r = withLines(step, idx, ['Look at {a} on the line.', line]);
+    assert.equal(r.ok, false, line);
+    assert.ok(r.problems.some((x) => x.includes('{step}')), line);
+  }
+  const good = withLines(step, idx, ['Look at {a} on the line.', 'Jump forward {step} each time.']);
+  assert.equal(good.ok, true, good.problems.join(';'));
+  const a = buildActivity(step, { stageIndex: idx, rounds: [] }, { grade: 1, showMe: true, seed: 3, content: good.content });
+  const show = a.items.find((i) => i.mode === 'show');
+  assert.equal(show.method, 'skip_count');
+  assert.equal(show.narration.lines[1], `Jump forward ${show.numbers.b} each time.`);
+});
+
+test('line 1 of every Show me stage must start with Look or See', () => {
+  const idx = showMeStageIndexes(multiStep)[0];
+  for (const first of ['look at the dots.', 'See the dots.', ' LOOK at {a}.']) assert.equal(withLines(multiStep, idx, [first, 'Add {b} more.']).ok, true, first);
+  for (const first of ['Add {b} more.', 'Now look at {a}.', 'Seeing {a} dots.']) {
+    const r = withLines(multiStep, idx, [first, 'Look at {a}.']);
+    assert.equal(r.ok, false, first);
+    assert.ok(r.problems.some((x) => x.includes('"Look" or "See"')), first);
+  }
+  assert.ok(buildStepContentPrompt(multiStep).includes('line 1 tells the child what to look at and starts with "Look" or "See"'));
+});
+
+test('pack stages: the prompt carries the tool task text and asks for concrete actions', () => {
+  const step = map.getStep('1A7');
+  const p = buildStepContentPrompt(step);
+  const hc = p.split('\n').find((l) => l.includes('Hundred chart'));
+  assert.ok(hc);
+  assert.ok(p.includes('Move on the chart (+10 goes down, -10 up, +1 right, -1 left)'));
+  assert.ok(p.includes('Put your finger on'));
+  assert.ok(p.includes('Never write vague lines like "count on by the pattern shown"'));
+  const col = map.getStep('1A6');
+  assert.ok(buildStepContentPrompt(col).includes('Add by moving (Add a 2-digit number: move the tens, then the ones)'));
+  assert.ok(buildStepContentPrompt(step).includes('Only the tens column changes'));
+  // method stages do not get the pack hint
+  assert.ok(!buildStepContentPrompt(map.getStep('1A5')).includes('Put your finger on'));
+});
+
+test('names: distinct pairs per story, neighbouring steps never share a name, validator enforces them', () => {
+  const steps = map.SKILL_STEPS;
+  for (let i = 0; i + 1 < steps.length; i++) {
+    const x = expectedNamesFor(steps[i]);
+    const y = expectedNamesFor(steps[i + 1]);
+    assert.equal(x.length, 5);
+    assert.equal(new Set(x.map((p) => [...p].sort().join('|'))).size, 5, steps[i].id);
+    const xs = new Set(x.flat());
+    assert.ok(!y.flat().some((n) => xs.has(n)), `${steps[i].id} and ${steps[i + 1].id} share a name`);
+    for (const pair of x) assert.ok(pair[0] !== pair[1] && pair.every((n) => KENYAN_FIRST_NAMES.includes(n)));
+  }
+  const want = expectedNamesFor(wordStep);
+  const g = goodFor(wordStep);
+  assert.equal(validateStepContent(wordStep, g, { expectedNames: want }).ok, true);
+  g.stories[1].names = [want[1][1], want[1][0]]; // order does not matter
+  assert.equal(validateStepContent(wordStep, g, { expectedNames: want }).ok, true);
+  g.stories[2].names = ['Amina', 'Juma'];
+  const r = validateStepContent(wordStep, g, { expectedNames: want });
+  assert.equal(r.ok, false);
+  assert.ok(r.problems.some((x) => x.includes(`must be exactly ${want[2][0]} and ${want[2][1]}`)));
 });

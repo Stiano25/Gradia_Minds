@@ -1,7 +1,7 @@
 // Generates, stores and approves the words for skill-map steps. DeepSeek (via the shared provider) writes the words;
 // engine/content/stepContent.js validates them. Children only see approved rows (see learner/services/stepPathService.js).
 import * as skillMap from '../../engine/skillMap/index.js';
-import { buildStepContentPrompt, validateStepContent, storyUsage } from '../../engine/content/stepContent.js';
+import { buildStepContentPrompt, validateStepContent, storyUsage, expectedNamesFor } from '../../engine/content/stepContent.js';
 
 export class StepContentError extends Error {
   constructor(code, message, status = 400) {
@@ -85,13 +85,14 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
     const step = skillMap.getStep(stepId);
     if (!step || !step.stages?.length) throw new StepContentError('ENGINE_SCOPE', `Step ${stepId} is not in the skill map or has no stages`);
     const exemplars = await getExemplars(step);
-    const prompt = buildStepContentPrompt(step, { exemplars, avoid });
+    const expectedNames = expectedNamesFor(step);
+    const prompt = buildStepContentPrompt(step, { exemplars, avoid, expectedNames });
     let reply = await callProvider(provider, prompt);
-    let result = validateStepContent(step, reply.text);
+    let result = validateStepContent(step, reply.text, { expectedNames });
     for (let retries = 0; !result.ok && retries < MAX_RETRIES; retries++) {
       const retry = `${prompt}\n\nYour previous reply was rejected for these problems:\n${result.problems.map((p) => `- ${p}`).join('\n')}\nReply again with corrected strict JSON only.`;
       reply = await callProvider(provider, retry);
-      result = validateStepContent(step, reply.text);
+      result = validateStepContent(step, reply.text, { expectedNames });
     }
     if (!result.ok) return { stepId, ok: false, problems: result.problems };
     const existing = await store.list([stepId]);
