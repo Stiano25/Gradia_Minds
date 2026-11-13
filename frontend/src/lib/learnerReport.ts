@@ -47,6 +47,11 @@ export type LearnerReport = {
     attemptCount: number
     accuracyPercent: number | null
   }
+  stepProgress?: {
+    finished: number
+    total: number
+    sections: Array<{ key: string; title: string; done: number; total: number }>
+  }
   masteryCounts: Record<MasteryStatus, number>
   strengths: LearnerReportLesson[]
   weaknesses: LearnerReportLesson[]

@@ -21,3 +21,9 @@ test('stepProgress is safe with no states or no grade', () => {
   assert.equal(r.summary.stepsFinished, 0);
   assert.equal(summarizeSteps({}, '1').finished, 0);
 });
+
+test('summarizeSteps accepts "Grade 1" and numeric 1', () => {
+  const states = { [firstStep.id]: finishedState };
+  assert.equal(summarizeSteps(states, 'Grade 1').finished, 1);
+  assert.equal(summarizeSteps(states, 1).finished, 1);
+});
