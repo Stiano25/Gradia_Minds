@@ -34,6 +34,8 @@ export type LearnerReport = {
   learner: { id: string; name?: string | null; email?: string | null; grade?: string | null }
   generatedAt: string
   summary: {
+    stepsFinished?: number
+    stepsTotal?: number
     lessonsTracked: number
     completed: number
     fullyCompleted?: number

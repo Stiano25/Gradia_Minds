@@ -22,6 +22,8 @@ type ProgressReport = {
   learner: { name?: string | null; grade?: string | null; email?: string | null }
   generatedAt: string
   summary: {
+    stepsFinished?: number
+    stepsTotal?: number
     lessonsTracked: number
     completed: number
     inProgress: number
@@ -194,6 +196,11 @@ export const LearnerDashboard = () => {
                 </p>
               ) : report ? (
                 <div className="space-y-5">
+                  {(report.summary.stepsTotal ?? 0) > 0 && (
+                    <p className="text-sm font-bold text-ev-ink">
+                      Steps finished: {report.summary.stepsFinished ?? 0} of {report.summary.stepsTotal}
+                    </p>
+                  )}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="rounded-ev-sm bg-ev-blue-soft border border-indigo-100 p-3">
                       <div className="flex items-center gap-2 text-ev-blue-edge mb-1">

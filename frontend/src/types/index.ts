@@ -22,6 +22,8 @@ export interface ParentChild {
 export interface ParentChildProgress {
   child: ParentChild
   summary: {
+    stepsFinished?: number
+    stepsTotal?: number
     lessonsCompleted: number
     lessonsStarted: number
     averageScore: number | null
