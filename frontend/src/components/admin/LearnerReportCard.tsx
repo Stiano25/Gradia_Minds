@@ -93,6 +93,10 @@ export const LearnerReportCard = ({ report }: { report: LearnerReport }) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
         {[
+          {
+            label: 'Steps finished',
+            value: `${report.summary.stepsFinished ?? 0} of ${report.summary.stepsTotal ?? 0}`,
+          },
           { label: 'Strengths', value: String(report.summary.strengthsCount) },
           { label: 'Weaknesses', value: String(report.summary.weaknessesCount) },
           {
@@ -112,6 +116,22 @@ export const LearnerReportCard = ({ report }: { report: LearnerReport }) => {
           </div>
         ))}
       </div>
+
+      {report.stepProgress && report.stepProgress.total > 0 && (
+        <div className="mb-5">
+          <h3 className="text-sm font-semibold text-brand-ink mb-2">Learning path</h3>
+          <ul className="space-y-1.5">
+            {report.stepProgress.sections.map((section) => (
+              <li key={section.key} className="flex items-center justify-between text-sm">
+                <span className="text-brand-ink">{section.title}</span>
+                <span className="font-semibold text-brand-ink">
+                  {section.done} of {section.total}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {masteryEntries.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-5">

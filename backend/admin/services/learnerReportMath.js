@@ -306,7 +306,7 @@ export const classifyLessons = (lessons = []) => {
 /** Finished steps for a learner from learner_step_state rows ({ stepId: state }), counted like the journey map. Missing/odd grade gives zeros. */
 export const summarizeSteps = (stepStates = {}, grade = null, now = Date.now()) => {
   const empty = { finished: 0, total: 0, sections: [] };
-  const g = parseGradeNumber(grade);
+  const g = parseGradeNumber(typeof grade === 'string' ? grade.replace(/^\s*grade\s*/i, '') : grade);
   if (!Number.isFinite(g)) return empty;
   try {
     const map = buildMap(stepStates || {}, g, now);
