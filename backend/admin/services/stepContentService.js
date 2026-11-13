@@ -1,7 +1,7 @@
 // Generates, stores and approves the words for skill-map steps. DeepSeek (via the shared provider) writes the words;
 // engine/content/stepContent.js validates them. Children only see approved rows (see learner/services/stepPathService.js).
 import * as skillMap from '../../engine/skillMap/index.js';
-import { buildStepContentPrompt, validateStepContent } from '../../engine/content/stepContent.js';
+import { buildStepContentPrompt, validateStepContent, storyUsage } from '../../engine/content/stepContent.js';
 
 export class StepContentError extends Error {
   constructor(code, message, status = 400) {
@@ -67,6 +67,11 @@ const defaultProvider = async () => {
   return { name: mod.getGenerationProvider(), generateContent: mod.generateContent };
 };
 
+/** Retries after the first attempt (3 attempts in all), each sending back the specific problems. */
+const MAX_RETRIES = 2;
+/** The most names, things and settings sent as "do not reuse" (the most recent), so the name list never runs out. */
+const AVOID_CAP = { names: 12, things: 20, settings: 20 };
+
 const SYSTEM = 'You reply with one strict JSON object and nothing else.';
 
 export const createStepContentService = ({ store, getExemplars = defaultExemplars } = {}) => {
@@ -76,14 +81,14 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
     return { text: res?.text ?? '', name: p.name || 'deepseek' };
   };
 
-  const generateStepContent = async (stepId, { provider = null, createdBy = null } = {}) => {
+  const generateStepContent = async (stepId, { provider = null, createdBy = null, avoid = null } = {}) => {
     const step = skillMap.getStep(stepId);
     if (!step || !step.stages?.length) throw new StepContentError('ENGINE_SCOPE', `Step ${stepId} is not in the skill map or has no stages`);
     const exemplars = await getExemplars(step);
-    const prompt = buildStepContentPrompt(step, { exemplars });
+    const prompt = buildStepContentPrompt(step, { exemplars, avoid });
     let reply = await callProvider(provider, prompt);
     let result = validateStepContent(step, reply.text);
-    if (!result.ok) {
+    for (let retries = 0; !result.ok && retries < MAX_RETRIES; retries++) {
       const retry = `${prompt}\n\nYour previous reply was rejected for these problems:\n${result.problems.map((p) => `- ${p}`).join('\n')}\nReply again with corrected strict JSON only.`;
       reply = await callProvider(provider, retry);
       result = validateStepContent(step, reply.text);
@@ -101,7 +106,15 @@ export const createStepContentService = ({ store, getExemplars = defaultExemplar
     const results = [];
     for (const s of steps) {
       try {
-        results.push(await generateStepContent(s.id, opts));
+        // Names, things and settings already used by the other steps' latest drafts (this run's drafts are in the store too).
+        const rows = await store.list(steps.map((x) => x.id));
+        const contents = steps.filter((x) => x.id !== s.id).map((x) => {
+          const latest = rows.filter((r) => r.step_id === x.id && r.status !== 'rejected').reduce((b, r) => (!b || r.version > b.version ? r : b), null);
+          return latest?.content;
+        }).filter(Boolean);
+        const used = storyUsage(contents);
+        const avoid = { names: used.names.slice(-AVOID_CAP.names), things: used.things.slice(-AVOID_CAP.things), settings: used.settings.slice(-AVOID_CAP.settings) };
+        results.push(await generateStepContent(s.id, { ...opts, avoid }));
       } catch (err) {
         results.push({ stepId: s.id, ok: false, problems: [err.message || String(err)] });
       }

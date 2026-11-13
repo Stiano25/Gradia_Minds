@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
-import { buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, BANNED_PHRASES, showMeStageIndexes } from '../engine/content/stepContent.js';
+import { buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, BANNED_PHRASES, showMeStageIndexes, ROLE_HINTS } from '../engine/content/stepContent.js';
 import { createStepContentService } from '../admin/services/stepContentService.js';
 import { buildActivity } from '../engine/rules/activity.js';
 import { getMethod } from '../engine/methods/index.js';
@@ -17,7 +17,11 @@ const goodFor = (step) => ({
   showMe: { stages: showMeStageIndexes(step).map(stageEntry) },
   ...(step.stages.some((s) => s.kind === 'word')
     ? {
-        stories: [1, 2, 3].map((i) => ({ setting: 'at the market', names: ['Wanjiru', 'Otieno'], thing: 'mangoes', sentence: `Wanjiru has {a} mangoes and Otieno has {b} ${'more '.repeat(i).trim()}.` }))
+        stories: [
+          { setting: 'at the market', names: ['Wanjiru', 'Otieno'], thing: 'mangoes', sentence: 'Wanjiru has {a} mangoes and Otieno has {b} more.' },
+          { setting: 'on the shamba', names: ['Achieng', 'Kamau'], thing: 'maize cobs', sentence: 'Achieng has {a} maize cobs and Kamau has {b} more.' },
+          { setting: 'at school', names: ['Njeri', 'Baraka'], thing: 'pencils', sentence: 'Njeri has {a} pencils and Baraka has {b} more.' }
+        ]
       }
     : {}),
   ...(step.why ? { why: { childPrompt: 'Why did we choose that?', explanation: ruleOf(step) || 'Because it fits the rule we saw.' } } : {})
@@ -239,4 +243,94 @@ test('the real DeepSeek 1A4 reply fails validation', () => {
   assert.ok(r.problems.some((x) => x.includes('today we will')));
   assert.ok(r.problems.some((x) => x.includes('well done')));
   assert.ok(r.problems.some((x) => x.includes('words (maximum')));
+});
+
+const methodIds = [...new Set(map.SKILL_STEPS.flatMap((s) => s.stages.filter((x) => x.kind === 'method').map((x) => x.tool)))];
+
+test('ROLE_HINTS covers every method used in the skill map and the prompt states the roles per stage', () => {
+  for (const id of methodIds) assert.ok(ROLE_HINTS[id], `missing ROLE_HINTS for ${id}`);
+  const p = buildStepContentPrompt(multiStep);
+  assert.ok(p.includes('{a} is the bigger number you start on'));
+  assert.ok(p.includes('{answer} is the number where you land'));
+  assert.ok(/Never use \{answer\} as a number of hops/.test(p));
+  const pack = map.SKILL_STEPS.find((s) => s.stages.length && s.stages.every((x) => x.kind === 'pack'));
+  assert.ok(buildStepContentPrompt(pack).includes('Placeholders for this stage: none'));
+});
+
+test('validator rejects wrong maths wording: {answer} or {a} as a count of hops', () => {
+  const countOnIdx = multiStep.stages.findIndex((x) => x.kind === 'method' && x.tool === 'count_on');
+  assert.ok(countOnIdx >= 0);
+  const withLine = (line) => {
+    const c = goodFor(multiStep);
+    c.showMe.stages.find((e) => e.stageIndex === countOnIdx).lines[0] = line;
+    return validateStepContent(multiStep, c);
+  };
+  assert.equal(withLine('Hop {b} times and land on {answer}.').ok, true);
+  for (const line of ['Hop {answer} times and stop.', 'Make {answer} hops now.', 'Hop {answer} on the line.', 'Jump {answer} along it.', 'Hop {a} times on it.', 'Jump {a} on the line.', 'Take {a} hops on it.']) {
+    const r = withLine(line);
+    assert.equal(r.ok, false, line);
+    assert.ok(r.problems.some((x) => x.includes('wrong maths wording')), line);
+  }
+  // count_up_missing: {answer} really is the number of hops
+  const miss = map.SKILL_STEPS.find((s) => s.stages.some((x) => x.tool === 'count_up_missing'));
+  const mi = miss.stages.findIndex((x) => x.tool === 'count_up_missing');
+  const c = goodFor(miss);
+  c.showMe.stages.find((e) => e.stageIndex === mi).lines[0] = 'Hop {answer} times to reach {b}.';
+  assert.equal(validateStepContent(miss, c).ok, true);
+});
+
+test('validator rejects duplicate name pairs and duplicate things within one step', () => {
+  const g = goodFor(wordStep);
+  const bad = (mut) => { const c = JSON.parse(JSON.stringify(g)); mut(c); return validateStepContent(wordStep, c); };
+  const names = bad((c) => { c.stories[1].names = ['otieno', 'WANJIRU']; });
+  assert.equal(names.ok, false);
+  assert.ok(names.problems.some((x) => x.includes('name pair')));
+  const things = bad((c) => { c.stories[2].thing = 'Mangoes'; });
+  assert.equal(things.ok, false);
+  assert.ok(things.problems.some((x) => x.includes('thing')));
+});
+
+test('prompt asks for variety and lists names, things and settings to avoid', () => {
+  const p = buildStepContentPrompt(wordStep, { avoid: { names: ['Amina', 'Juma'], things: ['mangoes'], settings: ['at the market'] } });
+  assert.ok(p.includes('Do not reuse these names') && p.includes('Amina, Juma'));
+  assert.ok(p.includes('Do not reuse these things') && p.includes('mangoes'));
+  assert.ok(p.includes('Do not reuse these settings') && p.includes('at the market'));
+  assert.ok(/different pair of names, a different thing and a different setting/.test(p));
+  assert.ok(!buildStepContentPrompt(wordStep).includes('Do not reuse these names'));
+});
+
+test('service: sub-strand run passes earlier names, things and settings to later steps', async () => {
+  const steps = map.SKILL_STEPS.filter((s) => s.stages.some((x) => x.kind === 'word'));
+  const group = steps.filter((s) => s.grade === steps[0].grade && s.subStrand === steps[0].subStrand);
+  assert.ok(group.length >= 2);
+  const store = fakeStore();
+  const prompts = [];
+  const provider = { name: 'fake', generateContent: async ({ prompt }) => { prompts.push(prompt); const id = prompt.match(/Skill: (.*)/)[1]; return { text: JSON.stringify(goodFor(map.SKILL_STEPS.find((s) => s.title === id && s.grade === group[0].grade))) }; } };
+  const svc = createStepContentService({ store, getExemplars: async () => '' });
+  const results = await svc.generateSubStrand(group[0].grade, group[0].subStrand, { provider });
+  assert.ok(results.filter((r) => r.ok).length >= 2, JSON.stringify(results.map((r) => r.problems)));
+  assert.ok(!prompts[0].includes('Do not reuse these names'));
+  const later = prompts.find((p, i) => i > 0 && p.includes('Do not reuse these names'));
+  assert.ok(later, 'a later prompt lists names to avoid');
+  assert.ok(later.includes('Wanjiru') && later.includes('mangoes') && later.includes('at the market'));
+});
+
+test('service: up to 2 retries (3 attempts), each sends the specific problems back', async () => {
+  const run = async (replies) => {
+    const store = fakeStore();
+    const prompts = [];
+    const provider = { name: 'fake', generateContent: async ({ prompt }) => { prompts.push(prompt); return { text: replies.shift() ?? '{}' }; } };
+    const svc = createStepContentService({ store, getExemplars: async () => '' });
+    const res = await svc.generateStepContent(wordStep.id, { provider });
+    return { res, prompts, store };
+  };
+  const badReply = JSON.stringify({ showMe: { stages: [{ stageIndex: 0, intro: 'Has 5 digits', lines: ['a', 'b'] }] } });
+  const ok = await run([badReply, badReply, JSON.stringify(goodFor(wordStep))]);
+  assert.equal(ok.res.ok, true);
+  assert.equal(ok.prompts.length, 3);
+  assert.ok(ok.prompts[2].includes('rejected for these problems') && ok.prompts[2].includes('digit'));
+  const fail = await run([badReply, badReply, badReply, JSON.stringify(goodFor(wordStep))]);
+  assert.equal(fail.res.ok, false);
+  assert.equal(fail.prompts.length, 3);
+  assert.equal(fail.store.rows.length, 0);
 });
