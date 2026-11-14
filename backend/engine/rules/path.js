@@ -58,11 +58,13 @@ export const isFinished = (step, state) => {
   return lastTwo.length === CLEAN_ROUNDS_TO_FINISH && lastTwo.every(clean);
 };
 
-export const recordRound = (step, state, { correct, hinted }, now) => {
+export const recordRound = (step, state, { correct, hinted, ms, mistakes }, now) => {
   const base = state || blankState();
   if (base.status === 'finished' || !step.stages.length) return base;
   const stage = base.stageIndex;
   const round = { correct: !!correct, hinted: !!hinted, at: now, stageIndex: stage };
+  if (Number.isFinite(ms)) round.ms = ms;
+  if (Array.isArray(mistakes) && mistakes.length) round.mistakes = mistakes;
   const rounds = [...base.rounds, round];
   let stageIndex = stage;
   if (clean(round)) stageIndex = Math.min(stage + 1, lastStageIndex(step));

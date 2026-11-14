@@ -35,7 +35,28 @@ const withLearner = (handler) => async (req, res) => {
   }
 };
 
-const resultBody = (body) => ({ stepId: String(body.stepId || ''), correct: body.correct === true, hinted: body.hinted === true });
+const MAX_MS = 1800000;
+const cleanMs = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(Math.min(Math.max(v, 0), MAX_MS)) : undefined);
+const cleanMistakes = (v) => {
+  if (!Array.isArray(v)) return undefined;
+  const out = v.slice(0, 20)
+    .filter((m) => m && typeof m.kind === 'string' && m.kind)
+    .map((m) => {
+      const o = { kind: m.kind.slice(0, 40) };
+      if (typeof m.itemId === 'string' && m.itemId) o.itemId = m.itemId.slice(0, 80);
+      if (typeof m.value === 'number' && Number.isFinite(m.value)) o.value = m.value;
+      return o;
+    });
+  return out.length ? out : undefined;
+};
+
+const resultBody = (body) => ({
+  stepId: String(body.stepId || ''),
+  correct: body.correct === true,
+  hinted: body.hinted === true,
+  ms: cleanMs(body.ms),
+  mistakes: cleanMistakes(body.mistakes)
+});
 
 export const getPathNext = withLearner(({ userId, grade, now }) => getNext(userId, grade, now));
 export const getPathMap = withLearner(({ userId, grade, now }) => getMap(userId, grade, now));
