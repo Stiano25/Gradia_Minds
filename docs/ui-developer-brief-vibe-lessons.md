@@ -317,7 +317,7 @@ Not yet. Stiano has no Rive account. The code rig is the motion brief for a late
 
 ### 4.8 Reminder: build more Things, containers first, and restyle the old ones
 
-Stiano's request (14 Nov): the UI developer should build more engine Things, starting with containers (baskets, buckets, jugs), and redraw the existing Things in the style of the new ball.
+Stiano's request (14 Nov): the UI developer should build more engine Things (containers such as baskets, buckets and jugs are examples, not the whole list), and redraw the existing Things in the style of the new ball.
 
 **The ball's actual style** (`COLOURABLE_ART.ball` and `THING_COLOURS` in `frontend/src/engine/things/art.ts`, PR 16):
 - Drawn in a 100 x 100 box (`viewBox "0 0 100 100"`), not the old 48 x 48.
@@ -329,17 +329,19 @@ Stiano's request (14 Nov): the UI developer should build more engine Things, sta
 
 **The old Things** (`THING_ART`, 48 x 48) are placeholders: about 2 px outlines in assorted dark tones, a small highlight on some, no shared recipe. Redraw them in the ball's recipe: 100 x 100, flat base, one or two white detail strokes, one highlight, a darker-shade outline. Keep the bottom of each drawing near the ground line so squash and stretch still work, keep `feel` and tags unchanged, and keep "no words inside pictures" (money values excepted).
 
-**To build, in this order:**
-1. Containers, all recolourable with the same `{ fill, shade }` and drawn with a front rim so a thing can sit inside (see rule 2): basket (exists as `BasketArt` in `numberSense/art.tsx`, move it into the catalogue), bucket, jug (an old `jug` exists, 48 x 48, restyle it), bowl, cup (old `cup` exists), tin, box, tray, plate, purse. Add a `container` tag and a "what fits" note per container (ball in basket or box, fruit in basket or bowl, crayon in cup or tin, egg in tray, coin in purse; water things in jug or bucket).
-2. Restyle the 50 existing Things in the ball recipe, a category at a time (counters, school, food, animals, money, home).
-3. More Things for the groups in section 3: more toys (block, doll, car), school things (crayon, book), and a shape set for shape sorting (3.1).
-4. For each new Thing: add it to `catalog.ts` with tags, `feel` and English and Swahili names, and check the sorting pack (`sorting.ts`) and the lesson-generation lists still pick it up. Lessons name a Thing by id, so no lesson needs to change.
+**Which Things to build is NOT decided yet.** The list will come from research: Stiano will go through the items needed across all 95 Grade 1 to 3 Maths steps in the skill map and decide the final list from that. Do not build a fixed list from this brief. Containers (basket, bucket, jug, bowl, cup, tin, box, tray, plate, purse) are only examples of what is likely to be on it, along with more toys, school things and shapes.
 
-Done when: every Thing and container uses the same recipe, any container can be shown in all four colours, and the colour-sorting game still looks right with a basket, a bucket or a jug swapped in.
+**What to do now, before the list arrives:**
+1. Set up the recipe so new Things are cheap: a shared helper that draws the ball's recipe (flat base, stripes, highlight, shade outline) in a 100 x 100 box, and recolour support through `{ fill, shade }`.
+2. Make containers drawable with a front rim so a thing can sit inside (rule 2), and give each Thing a `container` tag and a "what fits" note.
+3. Restyle the existing Things in the recipe, a category at a time (counters, school, food, animals, money, home), once Stiano confirms the style.
+4. When the final list arrives: add each Thing to `catalog.ts` with tags, `feel` and English and Swahili names, and check the sorting pack (`sorting.ts`) and the lesson-generation lists pick it up. Lessons name a Thing by id, so no lesson needs to change.
+
+Done when: every Thing uses the same recipe, anything recolourable shows in all four colours, and the colour-sorting game still looks right with a different container swapped in.
 
 ## 5. Suggested order of work
 
-1. Container art and Things restyle (4.8), plus `dropGame` extraction (unlocks groups A, B, C, G, J).
+1. Things recipe and restyle (4.8), plus `dropGame` extraction (unlocks groups A, B, C, G, J).
 2. `carry`, `thumbsUp`, `think`, `count` states (used by most groups).
 3. Group A (shape and size sorts), then B, C, D (the Grade 1 number-concept steps).
 4. Review panel and phone touch targets (4.1, 4.2).
