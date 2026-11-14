@@ -344,3 +344,15 @@ test('park: needs help clears when the step is finished', () => {
   assert.equal(st.needsHelp, undefined);
   assert.equal(st.parkedUntil, undefined);
 });
+
+test('recordRound stores ms and mistakes when given, and leaves them off when not', () => {
+  const step = mk('M', 1, [], [{ tool: 'a', kind: 'method' }, { tool: 'b', kind: 'method' }]);
+  const mistakes = [{ kind: 'too_few', itemId: 'i1', value: 3 }];
+  let st = recordRound(step, undefined, { correct: false, hinted: false, ms: 4200, mistakes }, 100);
+  assert.equal(st.rounds[0].ms, 4200);
+  assert.deepEqual(st.rounds[0].mistakes, mistakes);
+  st = recordRound(step, st, ok, 200);
+  assert.equal('ms' in st.rounds[1], false);
+  assert.equal('mistakes' in st.rounds[1], false);
+  assert.equal(st.rounds.length, 2);
+});

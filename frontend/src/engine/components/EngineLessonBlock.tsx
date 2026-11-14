@@ -7,6 +7,10 @@ import { MODE_LABELS } from '../core/modes'
 import { SystemDrivenContext } from '../core/SystemDriven'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 
+/** A wrong pick: the kind, the item, and the tapped value when the tool reports one. */
+export type ItemMistake = { kind: string; itemId?: string; value?: number }
+export type ItemResult = { correct: boolean; hinted: boolean; ms?: number; mistakes?: ItemMistake[] }
+
 type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean }
 
 /**
@@ -30,7 +34,7 @@ export const EngineLessonBlock = ({
   /** The system chooses everything: hides the buttons that let the child switch mode (Show me, Let me try, On my own). */
   systemDriven?: boolean
   /** Called when the child finishes a turn (not a watched example): was it right, and was a hint used. */
-  onItemResult?: (item: EngineLessonItem, result: { correct: boolean; hinted: boolean }) => void
+  onItemResult?: (item: EngineLessonItem, result: ItemResult) => void
   /** Presentation only: render the full-width focus layout (top bar, stage, action bar). */
   focus?: { title?: string; young: boolean }
 }) => {
@@ -47,6 +51,7 @@ export const EngineLessonBlock = ({
   const [finished, setFinished] = useState(false)
   const results = useRef<StepResult[]>([])
   const mistakes = useRef(0)
+  const mistakeLog = useRef<ItemMistake[]>([])
   const sent = useRef<Set<string>>(new Set())
 
   const sendEvidence = (item: EngineLessonItem): boolean => {
@@ -54,8 +59,16 @@ export const EngineLessonBlock = ({
     const missed = mistakes.current
     results.current = []
     mistakes.current = 0
+    const log = mistakeLog.current
+    mistakeLog.current = []
+    for (const r of rs) if (r.outcome === 'wrong' && r.errorKind) log.push({ kind: r.errorKind, itemId: item.id })
     const correct = rs.length > 0 ? rs.every((r) => r.outcome === 'correct') : missed === 0
-    onItemResult?.(item, { correct, hinted: rs.some((r) => (r.hintsUsed || 0) > 0) })
+    onItemResult?.(item, {
+      correct,
+      hinted: rs.some((r) => (r.hintsUsed || 0) > 0),
+      ms: rs.reduce((n, r) => n + (r.ms || 0), 0),
+      mistakes: log,
+    })
     if (!lessonId || sent.current.has(item.id)) return correct
     sent.current.add(item.id)
     const last = rs[rs.length - 1]
@@ -102,7 +115,10 @@ export const EngineLessonBlock = ({
   const onToolEvent: ComponentProps<typeof EngineTool>['onEvent'] = (e) => {
     if (step.kind !== 'watch') {
       if (e.type === 'step_result') results.current.push(e.result)
-      else if (e.type === 'mistake') mistakes.current += 1
+      else if (e.type === 'mistake') {
+        mistakes.current += 1
+        mistakeLog.current.push({ kind: String(e.mistake).slice(0, 40), itemId: step.item.id, value: e.tapped })
+      }
       else if (e.type === 'finished') {
         const correct = sendEvidence(step.item)
         if (!correct && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)

@@ -644,9 +644,9 @@ class ApiClient {
     // System-driven lesson player (step path)
     getPathNext: () => this.request<any>('/learner/path/next'),
     getPathMap: () => this.request<PathMap>('/learner/path/map'),
-    postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
+    postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number }[] }) =>
       this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
-    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean }) =>
+    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number }[] }) =>
       this.request<any>('/learner/path/review', { method: 'POST', body: JSON.stringify(body) }),
     postPathWhy: (stepId: string) =>
       this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId }) }),

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan } from '@/engine'
+import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan, type ItemResult } from '@/engine'
 import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
@@ -124,7 +124,7 @@ export const LearnPath = () => {
   const [round, setRound] = useState(0)
   const [result, setResult] = useState<Result | null>(null)
   const [retrying, setRetrying] = useState(false)
-  const results = useRef<{ correct: boolean; hinted: boolean }[]>([])
+  const results = useRef<ItemResult[]>([])
   const lastMissed = useRef<string | null>(null)
   // the journey map as it was before the round, to spot a section that has just been finished
   const prevMap = useRef<PathMap | null>(null)
@@ -186,10 +186,12 @@ export const LearnPath = () => {
     const rs = results.current
     const correct = rs.length > 0 && rs.every((r) => r.correct)
     const hinted = rs.some((r) => r.hinted)
+    const ms = rs.reduce((n, r) => n + (r.ms || 0), 0)
+    const mistakes = rs.flatMap((r) => r.mistakes || [])
     setSaveFailed(false)
     try {
       if (activity.review) {
-        await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted })
+        await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted, ms, mistakes })
         invalidateEngine()
         setResult(
           correct
@@ -197,7 +199,7 @@ export const LearnPath = () => {
             : { headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
-        const res = await api.learner.postPathRound({ stepId: activity.stepId, correct, hinted })
+        const res = await api.learner.postPathRound({ stepId: activity.stepId, correct, hinted, ms, mistakes })
         invalidateEngine()
         lastMissed.current = correct && !hinted ? null : activity.stepId
         if (res?.steppedBackTo) {

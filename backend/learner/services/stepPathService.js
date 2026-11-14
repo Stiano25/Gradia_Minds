@@ -135,7 +135,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
-  const submitRound = async (learnerId, grade, { stepId, correct, hinted }, now) => {
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
@@ -144,7 +144,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
       return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
     const isClean = !!correct && !hinted;
-    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted }, now) };
+    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes }, now) };
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {
