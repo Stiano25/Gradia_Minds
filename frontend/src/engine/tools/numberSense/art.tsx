@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { thingArtSvg } from '../../things/catalog'
+import { thingArtSvg, type ThingColour } from '../../things/catalog'
 import { COLOUR_HEX, type NsPiece } from '../../packs/maths/numberSense/shared'
 
 /**
@@ -13,8 +13,8 @@ export const INK = '#1E1B2E'
 export const GROUP_COLOURS = ['#5B3FA8', '#F5A524', '#16A34A']
 
 /** A thing from the thing catalog, centred on x, y. */
-export const ThingAt = ({ id, x, y, size, opacity = 1 }: { id: string; x: number; y: number; size: number; opacity?: number }) => {
-  const art = thingArtSvg(id)
+export const ThingAt = ({ id, x, y, size, opacity = 1, colour }: { id: string; x: number; y: number; size: number; opacity?: number; colour?: ThingColour }) => {
+  const art = thingArtSvg(id, colour ? { colour } : undefined)
   return (
     <svg
       x={x - size / 2}
@@ -37,7 +37,7 @@ export const DiscAt = ({ colour, size, x, y, opacity = 1 }: { colour: keyof type
 
 /** A piece of a pattern or a sorting set: a thing or a disc. */
 export const PieceAt = ({ piece, x, y, size = 10, opacity = 1 }: { piece: NsPiece; x: number; y: number; size?: number; opacity?: number }) =>
-  piece.thing ? <ThingAt id={piece.thing} x={x} y={y} size={size * (piece.scale ?? 1)} opacity={opacity} /> : <DiscAt colour={piece.colour ?? 'red'} size={piece.size ?? 'big'} x={x} y={y} opacity={opacity} />
+  piece.thing ? <ThingAt id={piece.thing} x={x} y={y} size={size * (piece.scale ?? 1)} opacity={opacity} colour={piece.colour} /> : <DiscAt colour={piece.colour ?? 'red'} size={piece.size ?? 'big'} x={x} y={y} opacity={opacity} />
 
 /** A small piece drawn on its own (for answer buttons). */
 export const PieceChip = ({ piece, className = 'h-8 w-8' }: { piece: NsPiece; className?: string }) => (
@@ -109,3 +109,26 @@ export const FlagAt = ({ x, y, facing }: { x: number; y: number; facing: 'left' 
     </g>
   )
 }
+
+/**
+ * A basket for the ball game, in one colour, drawn in a 230 x 230 box with its origin at the top left (the rim is at y 62 to 90).
+ * Containers must make sense for what goes in them: balls and toys go in baskets or boxes, never jars. No words on it.
+ * Hooks for the game: data-bk="hov" (hover scale), "sq" (squash), "glow" (the hint).
+ */
+export const BasketArt = ({ fill, shade }: { fill: string; shade: string }) => (
+  <g data-bk="hov">
+    <g data-bk="sq">
+      <ellipse cx={115} cy={210} rx={92} ry={10} fill={INK} fillOpacity={0.12} />
+      <rect data-bk="glow" className="bs-glow" x={-20} y={44} width={270} height={180} rx={44} fill="rgba(245,165,36,.22)" stroke={SUN} strokeWidth={6} opacity={0} />
+      <path d="M50 70 C 50 4, 180 4, 180 70" fill="none" stroke={shade} strokeWidth={12} strokeLinecap="round" />
+      <ellipse cx={115} cy={74} rx={104} ry={16} fill={shade} />
+      <ellipse cx={115} cy={76} rx={96} ry={11} fill={INK} fillOpacity={0.3} />
+      <path d="M16 78 L214 78 L190 200 Q188 206 182 206 L48 206 Q42 206 40 200 Z" fill={fill} />
+      <path d="M26 116 L204 116 M33 150 L197 150 M39 182 L191 182" stroke={shade} strokeOpacity={0.45} strokeWidth={5} strokeLinecap="round" />
+      <path d="M72 82 L80 204 M115 82 L115 206 M158 82 L150 204" stroke={shade} strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round" />
+      <rect x={6} y={62} width={218} height={28} rx={14} fill={shade} />
+      <path d="M22 70 L208 70" stroke="#fff" strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round" />
+      <rect x={-10} y={-40} width={250} height={260} fill="transparent" />
+    </g>
+  </g>
+)
