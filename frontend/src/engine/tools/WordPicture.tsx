@@ -22,7 +22,7 @@ type GroupProps = {
 
 const Cross = () => (
   <svg viewBox="0 0 10 10" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-    <path d="M1 1l8 8M9 1l-8 8" stroke="#DC2626" strokeWidth="1.4" strokeLinecap="round" />
+    <path d="M1 1l8 8M9 1l-8 8" stroke="#B45309" strokeWidth="1.4" strokeLinecap="round" />
   </svg>
 )
 
@@ -344,7 +344,7 @@ export const ModelIcon = ({ model }: { model: string }) => {
           <circle key={x} cx={x} cy="20" r="6" fill={c} />
         ))}
         <circle cx="54" cy="20" r="6" fill="#CBD5E1" />
-        <path d="M49 15l10 10M59 15l-10 10" stroke="#DC2626" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M49 15l10 10M59 15l-10 10" stroke="#B45309" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
     )
   return (
@@ -368,7 +368,7 @@ export const CueIcon = ({ cue }: { cue: string }) => {
   if (cue === 'groups_merge') body = <>{dots([8, 20])}<path d="M30 20h8m-3-3l3 3-3 3" stroke={c} strokeWidth="2.5" fill="none" strokeLinecap="round" /><rect x="42" y="10" width="20" height="20" rx="6" fill="#FDECC8" stroke="#F5A524" strokeWidth="2" /></>
   else if (cue === 'group_grows') body = <>{dots([8, 22, 36])}<circle cx="52" cy="20" r="6" fill="#F5A524" /></>
   else if (cue === 'group_shrinks') body = <>{dots([8, 22, 36])}</>
-  else if (cue === 'cross_out') body = <>{dots([10, 24, 38])}<circle cx="54" cy="20" r="6" fill="#CBD5E1" /><path d="M49 15l10 10M59 15l-10 10" stroke="#DC2626" strokeWidth="2.5" strokeLinecap="round" /></>
+  else if (cue === 'cross_out') body = <>{dots([10, 24, 38])}<circle cx="54" cy="20" r="6" fill="#CBD5E1" /><path d="M49 15l10 10M59 15l-10 10" stroke="#B45309" strokeWidth="2.5" strokeLinecap="round" /></>
   else if (cue === 'equal_groups') body = <>{[4, 24, 44].map((x) => <g key={x}><rect x={x} y="8" width="16" height="24" rx="4" fill="#fff" stroke={c} strokeWidth="2" /><circle cx={x + 5} cy="16" r="2.5" fill={c} /><circle cx={x + 11} cy="16" r="2.5" fill={c} /><circle cx={x + 5} cy="24" r="2.5" fill={c} /><circle cx={x + 11} cy="24" r="2.5" fill={c} /></g>)}</>
   else if (cue === 'sharing') body = <>{[8, 24, 40].map((x) => <circle key={x} cx={x + 8} cy="8" r="3" fill={c} />)}{[4, 24, 44].map((x) => <g key={x}><ellipse cx={x + 8} cy="28" rx="9" ry="7" fill="#fff" stroke={c} strokeWidth="2" /><circle cx={x + 8} cy="28" r="2.5" fill="#F5A524" /></g>)}</>
   else if (cue === 'compare_gap') body = <><rect x="4" y="8" width="56" height="9" rx="3" fill={c} /><rect x="4" y="23" width="34" height="9" rx="3" fill="#CBD5E1" /></>

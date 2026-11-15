@@ -161,7 +161,7 @@ test('catalog: decisions, pattern steps and look-alike methods are listed', () =
     'fs_tap_quarter', 'group_count_each', 'group_equal', 'group_equal_now', 'group_how_many', 'group_in_each',
     'group_move_from', 'group_move_to', 'group_too_many', 'group_total', 'group_total_tap', 'grow_next', 'grow_step',
     'hop_size', 'line_which', 'make_ten_first', 'number_next', 'number_step', 'odd_which', 'odd_why', 'ordinal_position',
-    'ordinal_start', 'ordinal_who', 'pattern_missing', 'pattern_next', 'pattern_unit', 'sg_bags', 'sg_clue',
+    'ordinal_start', 'ordinal_who', 'pattern_missing', 'pattern_next', 'pattern_unit', 'rule_next', 'rule_which', 'sg_bags', 'sg_clue',
     'sg_each_gets', 'sg_which', 'share_bag_tap', 'share_each_has', 'share_fair', 'share_plate_tap', 'share_round_out',
     'skip_next', 'skip_times_fact', 'sort_rule', 'sort_where', 'story_type', 'subitise_how_many', 'tens_how_many',
     'tens_times', 'trade_down_when', 'trade_when', 'untie_when', 'untie_zero', 'word_numeral', 'word_tricky', 'word_word',

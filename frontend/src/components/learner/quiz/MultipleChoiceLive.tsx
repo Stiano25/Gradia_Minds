@@ -74,7 +74,7 @@ export const MultipleChoiceLive = ({
     </div>
 
     {flash && (
-      <p className={`text-xs font-semibold ${flash.correct ? 'text-emerald-800' : 'text-red-800'}`}>
+      <p className={`text-xs font-semibold ${flash.correct ? 'text-emerald-800' : 'text-amber-800'}`}>
         {flash.correct ? flashCopy.correct : flashCopy.incorrect}
       </p>
     )}

@@ -19,6 +19,7 @@ import { SortingTool } from '../tools/numberSense/SortingTool'
 import { PatternsTool } from '../tools/numberSense/PatternsTool'
 import { OrdinalsTool } from '../tools/numberSense/OrdinalsTool'
 import { NumberWordsTool } from '../tools/numberSense/NumberWordsTool'
+import { GuessRuleTool } from '../tools/numberSense/GuessRuleTool'
 import { NS_TOOL_IDS } from '../packs/maths/numberSense/items'
 import { EqualGroupsTool } from '../tools/groups/EqualGroupsTool'
 import { ArraysTool } from '../tools/groups/ArraysTool'
@@ -106,6 +107,7 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'sorting') return <SortingTool {...ns} />
     if (tool === 'patterns') return <PatternsTool {...ns} />
     if (tool === 'ordinals') return <OrdinalsTool {...ns} />
+    if (tool === 'guess_rule') return <GuessRuleTool {...ns} />
     return <NumberWordsTool {...ns} />
   }
   if (GP_TOOL_IDS.includes(tool as (typeof GP_TOOL_IDS)[number])) {

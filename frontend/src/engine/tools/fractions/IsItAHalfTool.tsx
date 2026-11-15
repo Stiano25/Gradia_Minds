@@ -64,7 +64,7 @@ export const IsItAHalfTool = ({ task = 'half_or_not', grade = 2, seed = 1, toolL
             <text x={x(scene.equalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#16A34A" className="font-brand">
               equal parts
             </text>
-            <text x={x(unequalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#DC2626" className="font-brand">
+            <text x={x(unequalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#B45309" className="font-brand">
               not the same size
             </text>
           </>

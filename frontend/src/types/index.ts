@@ -421,10 +421,21 @@ export interface TeachingWay {
   support: boolean
 }
 
+/** A stretch of the guided path (Grades 1-3) that ends in a badge. Optional on PathMap; for now one per sub-strand group. */
+export interface PathMapUnit {
+  id: string
+  title: string
+  done: number
+  total: number
+  badge: { earned: boolean }
+  steps: PathMapStep[]
+}
+
 export interface PathMap {
   grade: number
   currentStepId: string | null
   sections: PathMapSection[]
+  units?: PathMapUnit[]
 }
 
 export * from './api'

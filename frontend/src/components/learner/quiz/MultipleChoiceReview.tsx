@@ -15,7 +15,7 @@ export const MultipleChoiceReview = ({
 }: MultipleChoiceReviewProps) => (
   <div
     className={`p-5 rounded-ev-md border-2 ${
-      item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-ev-red bg-ev-red-soft/40'
+      item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#F5A524] bg-[#FDECC8]/40'
     }`}
   >
     <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -30,7 +30,7 @@ export const MultipleChoiceReview = ({
           <CheckCircle className="w-3.5 h-3.5" /> Correct
         </span>
       ) : (
-        <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-ev-red-edge">
+        <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#B45309]">
           <XCircle className="w-3.5 h-3.5" /> Incorrect
         </span>
       )}
@@ -77,14 +77,14 @@ export const MultipleChoiceReview = ({
               isCorrectOpt
                 ? 'bg-ev-green-soft border-ev-green-edge'
                 : isSelected
-                  ? 'bg-ev-red-soft border-ev-red-edge'
+                  ? 'bg-[#FDECC8] border-[#F5A524]'
                   : 'bg-white border-ev-line'
             }`}
           >
             <span className="font-semibold mr-2">{String.fromCharCode(65 + oi)}.</span>
             <OptionVisual option={opt} compact />
             {isSelected && !isCorrectOpt && (
-              <span className="ml-2 text-[10px] font-bold text-ev-red-edge">Your answer</span>
+              <span className="ml-2 text-[10px] font-bold text-[#B45309]">Your answer</span>
             )}
             {isCorrectOpt && (
               <span className="ml-2 text-[10px] font-bold text-ev-green-edge">Correct</span>
