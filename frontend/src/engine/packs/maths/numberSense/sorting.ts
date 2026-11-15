@@ -2,11 +2,12 @@
  * Sorting by a rule: things go into two boxes by colour, size or kind (the kind comes from a thing's tag: animal, fruit,
  * school). Then "What was my rule?" (the child guesses the rule from a sorted set) and the odd one out, and putting
  * things in order by size (smallest to biggest, then back). Colours and sizes use coloured discs (so only one thing
- * differs); kinds use things from the thing catalog. Pure logic.
+ * differs); kinds use things from the thing catalog. Grade 1 sorting by colour is the ball game: five recolourable balls
+ * (catalog thing 'ball' with a colour) go into two coloured baskets (see tools/numberSense/BallSort.tsx). Pure logic.
  * Mirrors backend/engine/packs/maths/numberSense/sorting.js (generated: npm run gen:engine).
  */
 import { pickInt } from '../../../core/random'
-import { choose, discPiece, fresh, gradeOf, NS_THINGS, nsThing, pickThing, shuffled, tapPoint, thingPiece, watch, COLOURS, type NsPiece, type NsSceneBase, type NsSceneOptions, type NsStep } from './shared'
+import { ballPiece, choose, discPiece, fresh, gradeOf, NS_THINGS, nsThing, pickThing, shuffled, tapPoint, thingPiece, watch, COLOURS, type NsColour, type NsPiece, type NsSceneBase, type NsSceneOptions, type NsStep } from './shared'
 
 export type SortTask = 'sort_rule' | 'sort_find_rule' | 'sort_odd' | 'order_size'
 export const SORT_TASKS: SortTask[] = ['sort_rule', 'sort_find_rule', 'sort_odd', 'order_size']
@@ -51,20 +52,46 @@ export type SortScene = NsSceneBase & {
   attr: SortAttr
   pieces: NsPiece[]
   /** The two boxes. */
-  boxes: { id: 'x' | 'y'; label: string }[]
+  boxes: { id: 'x' | 'y'; label: string; /** Ball game: the colour of the basket. */ colour?: NsColour }[]
   /** Which box each piece belongs in. */
   home: Record<string, 'x' | 'y'>
   /** The odd one out (sort_odd). */
   odd: string | null
   /** find_rule: the boxes are already full. */
   presorted: boolean
+  /** Grade 1 colour sorting: five balls into two coloured baskets (a demo, a guided turn, three alone). Pieces p0 to p4 are in play order. */
+  balls?: boolean
   /** order_size: how many things are in the line (the pieces are in a mixed-up order; piece p0 is the smallest). */
   order?: number
 }
 
+/** The ball game: Grade 1, sort_rule, ladder level 0 (always colour). */
+export const usesBallGame = (o: { task?: string; grade: unknown; level: number }) => (o.task ?? 'sort_rule') === 'sort_rule' && o.level === 0 && gradeOf(o.grade) === 1
+
+/** Ball game turns: p0 is the demo, p2 the guided turn, p1, p3 and p4 are done alone. */
+export const BALL_DEMO = 'p0'
+export const BALL_GUIDED = 'p2'
+export const BALL_ALONE = ['p1', 'p3', 'p4']
+
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 type Built = { pieces: NsPiece[]; boxes: SortScene['boxes']; home: Record<string, 'x' | 'y'> }
+
+/** Five balls in two colours (three of the first, two of the second), in play order: demo, then alternating. Both baskets are used from the start. */
+const buildBalls = (seed: number): Built => {
+  const rand = fresh(seed, 'sort-build|balls')
+  const [c1, second] = shuffled(rand, COLOURS).slice(0, 2)
+  // red and green are hard to tell apart for some children: never use them together
+  const c2 = (c1 === 'red' && second === 'green') || (c1 === 'green' && second === 'red') ? 'blue' : second
+  const order = [c1, c2, c1, c2, c1]
+  const pieces: NsPiece[] = []
+  const home: Record<string, 'x' | 'y'> = {}
+  order.forEach((c, i) => {
+    pieces.push(ballPiece(c, `p${i}`))
+    home[`p${i}`] = c === c1 ? 'x' : 'y'
+  })
+  return { pieces, boxes: [{ id: 'x', label: capital(c1), colour: c1 }, { id: 'y', label: capital(c2), colour: c2 }], home }
+}
 
 /** Two boxes of pieces that differ in `attr` only (the other things are mixed so they cannot be the rule). */
 const buildTwoBoxes = (attr: SortAttr, count: number, seed: number): Built => {
@@ -305,8 +332,9 @@ export const sortScene = (o: NsSceneOptions): SortScene => {
     return { tool: 'sorting', task, grade, level, seed: o.seed, attr, pieces: b.pieces, boxes: [], home: {}, odd: b.odd, presorted: false, steps }
   }
 
+  const balls = usesBallGame({ task, grade, level })
   const count = task === 'sort_rule' && level === 0 ? 4 : 6
-  const built = buildTwoBoxes(attr, count, o.seed)
+  const built = balls ? buildBalls(o.seed) : buildTwoBoxes(attr, count, o.seed)
   if (task === 'sort_find_rule') {
     const r = ruleOptions(attr, built)
     steps.push(
@@ -346,5 +374,5 @@ export const sortScene = (o: NsSceneOptions): SortScene => {
     )
   })
   steps.push(watch('sort_done', `Look. Each box has things that are the same. That is sorting by ${attrWord}.`, 3000))
-  return { tool: 'sorting', task, grade, level, seed: o.seed, attr, ...built, odd: null, presorted: false, steps }
+  return { tool: 'sorting', task, grade, level, seed: o.seed, attr, ...built, odd: null, presorted: false, ...(balls ? { balls: true } : {}), steps }
 }

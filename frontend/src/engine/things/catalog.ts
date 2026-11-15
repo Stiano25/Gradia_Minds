@@ -4,8 +4,17 @@
  *
  * Kiswahili names are a first draft and should be reviewed by a Kiswahili teacher.
  */
-import { THING_ART } from './art'
+import { COLOURABLE_ART, THING_ART, THING_COLOURS, type ThingColour } from './art'
 import { FLUENT_ART } from './fluentArt'
+
+export type { ThingColour }
+export const THING_COLOUR_IDS = Object.keys(THING_COLOURS) as ThingColour[]
+
+/** Things that can be drawn in any colour (the `colour` option of thingArtSvg). The ball is the default: sorting uses balls. */
+export const COLOURABLE = new Set(Object.keys(COLOURABLE_ART))
+export const isColourable = (id: string) => COLOURABLE.has(id)
+/** The default colour of a colourable thing when none is asked for. */
+export const DEFAULT_THING_COLOUR: ThingColour = 'red'
 
 export type ThingCategory = 'food' | 'animals' | 'school' | 'counters' | 'money' | 'home'
 
@@ -162,24 +171,27 @@ export type ThingArtSource = 'fluent' | 'eduvibe'
  * Drawing for a thing. Common things use Fluent Emoji (Microsoft, MIT); things the
  * emoji set doesn't have (KSh money, mandazi, pawpaw, bottle top…) use our own code drawings.
  */
-export const thingArtSvg = (id: string): { viewBox: string; inner: string; source: ThingArtSource } => {
+export const thingArtSvg = (id: string, opts?: { colour?: ThingColour }): { viewBox: string; inner: string; source: ThingArtSource } => {
+  // a colour is only honoured for colourable things (the ball); everything else keeps its own drawing
+  if (opts?.colour && isColourable(id)) return { viewBox: '0 0 100 100', inner: COLOURABLE_ART[id](THING_COLOURS[opts.colour] ?? THING_COLOURS[DEFAULT_THING_COLOUR]), source: 'eduvibe' }
   const fluent = FLUENT_ART[id]
   if (fluent) return { viewBox: fluent.viewBox, inner: fluent.inner, source: 'fluent' }
   return { viewBox: '0 0 48 48', inner: THING_ART[id] ?? THING_ART.bead, source: 'eduvibe' }
 }
 
 /** Inner SVG markup scaled into a 48 × 48 box, for embedding inside other SVGs. */
-export const thingArt = (id: string) => {
-  const art = thingArtSvg(id)
+export const thingArt = (id: string, opts?: { colour?: ThingColour }) => {
+  const art = thingArtSvg(id, opts)
   const w = Number(art.viewBox.split(/\s+/)[2]) || 48
   return w === 48 ? art.inner : `<g transform="scale(${48 / w})">${art.inner}</g>`
 }
 
-/** Dev check: every thing has art and every art entry has a thing. */
+/** Dev check: every thing has art, every art entry has a thing, and every colourable thing exists. */
 export const catalogProblems = () => {
   const problems: string[] = []
   for (const thing of THINGS) if (!THING_ART[thing.id]) problems.push(`No art for ${thing.id}`)
   for (const id of Object.keys(THING_ART)) if (!BY_ID.has(id)) problems.push(`Art without thing: ${id}`)
+  for (const id of COLOURABLE) if (!BY_ID.has(id)) problems.push(`Colourable thing not in catalog: ${id}`)
   if (new Set(THING_IDS).size !== THING_IDS.length) problems.push('Duplicate thing ids')
   return problems
 }

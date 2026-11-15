@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { ALL_MODES } from '../../core/modes'
 import { sortScene, type SortScene } from '../../packs/maths/numberSense/sorting'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
+import { BallSort } from './BallSort'
 import { Hit, INK, PURPLE, PieceAt, Stage } from './art'
 import { Glow, Ring, nextTarget, useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
@@ -74,8 +75,10 @@ export const SortingTool = ({ task = 'sort_rule', grade = 1, seed = 1, toolLevel
   const level = toolLevel ?? ladderLevelOf('sorting', task as never)
   const scene = useMemo(() => sortScene({ task, grade, level, seed: sd }), [task, grade, level, sd])
   const key = `sorting|${scene.task}|${grade}|${sd}|${scene.attr}`
-  const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'concrete', toolLevel: level, methodId: `sorting_${scene.task}`, modes, autoStart, onEvent })
+  const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'concrete', toolLevel: level, methodId: `sorting_${scene.task}`, modes, autoStart: autoStart && !scene.balls, onEvent })
   const target = nextTarget(run)
+  // Grade 1 colour sorting is the ball game: it plays itself (demo, guided turn, three alone, ending) and brings its own Vibe
+  if (scene.balls) return <BallSort scene={scene} itemKey={key} seed={sd} toolLevel={level} onEvent={onEvent} replay={allowNew && !autoStart} />
   if (scene.task === 'order_size') return <OrderBody scene={scene} run={run} modes={modes} allowNew={allowNew} onNew={next} target={target} />
   const odd = scene.task === 'sort_odd'
   const count = scene.pieces.length

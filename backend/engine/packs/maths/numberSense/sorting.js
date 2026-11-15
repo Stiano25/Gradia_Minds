@@ -3,11 +3,12 @@
  * Sorting by a rule: things go into two boxes by colour, size or kind (the kind comes from a thing's tag: animal, fruit,
  * school). Then "What was my rule?" (the child guesses the rule from a sorted set) and the odd one out, and putting
  * things in order by size (smallest to biggest, then back). Colours and sizes use coloured discs (so only one thing
- * differs); kinds use things from the thing catalog. Pure logic.
+ * differs); kinds use things from the thing catalog. Grade 1 sorting by colour is the ball game: five recolourable balls
+ * (catalog thing 'ball' with a colour) go into two coloured baskets (see tools/numberSense/BallSort.tsx). Pure logic.
  * Mirrors backend/engine/packs/maths/numberSense/sorting.js (generated: npm run gen:engine).
  */
 import { pickInt } from '../../../core/random.js';
-import { choose, discPiece, fresh, gradeOf, NS_THINGS, nsThing, pickThing, shuffled, tapPoint, thingPiece, watch, COLOURS } from './shared.js';
+import { ballPiece, choose, discPiece, fresh, gradeOf, NS_THINGS, nsThing, pickThing, shuffled, tapPoint, thingPiece, watch, COLOURS } from './shared.js';
 export const SORT_TASKS = ['sort_rule', 'sort_find_rule', 'sort_odd', 'order_size'];
 export const SORT_RULE = 'Things that are the same go together.';
 export const ODD_RULE = 'Find what is the same. The odd one is different.';
@@ -39,7 +40,28 @@ export const valueOf = (p, attr) => {
     const tag = (p.thing ? nsThing(p.thing).tag : undefined);
     return tag ? KIND_WORDS[tag].a : '';
 };
+/** The ball game: Grade 1, sort_rule, ladder level 0 (always colour). */
+export const usesBallGame = (o) => (o.task ?? 'sort_rule') === 'sort_rule' && o.level === 0 && gradeOf(o.grade) === 1;
+/** Ball game turns: p0 is the demo, p2 the guided turn, p1, p3 and p4 are done alone. */
+export const BALL_DEMO = 'p0';
+export const BALL_GUIDED = 'p2';
+export const BALL_ALONE = ['p1', 'p3', 'p4'];
 const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Five balls in two colours (three of the first, two of the second), in play order: demo, then alternating. Both baskets are used from the start. */
+const buildBalls = (seed) => {
+    const rand = fresh(seed, 'sort-build|balls');
+    const [c1, second] = shuffled(rand, COLOURS).slice(0, 2);
+    // red and green are hard to tell apart for some children: never use them together
+    const c2 = (c1 === 'red' && second === 'green') || (c1 === 'green' && second === 'red') ? 'blue' : second;
+    const order = [c1, c2, c1, c2, c1];
+    const pieces = [];
+    const home = {};
+    order.forEach((c, i) => {
+        pieces.push(ballPiece(c, `p${i}`));
+        home[`p${i}`] = c === c1 ? 'x' : 'y';
+    });
+    return { pieces, boxes: [{ id: 'x', label: capital(c1), colour: c1 }, { id: 'y', label: capital(c2), colour: c2 }], home };
+};
 /** Two boxes of pieces that differ in `attr` only (the other things are mixed so they cannot be the rule). */
 const buildTwoBoxes = (attr, count, seed) => {
     const rand = fresh(seed, `sort-build|${attr}|${count}`);
@@ -280,8 +302,9 @@ export const sortScene = (o) => {
         }));
         return { tool: 'sorting', task, grade, level, seed: o.seed, attr, pieces: b.pieces, boxes: [], home: {}, odd: b.odd, presorted: false, steps };
     }
+    const balls = usesBallGame({ task, grade, level });
     const count = task === 'sort_rule' && level === 0 ? 4 : 6;
-    const built = buildTwoBoxes(attr, count, o.seed);
+    const built = balls ? buildBalls(o.seed) : buildTwoBoxes(attr, count, o.seed);
     if (task === 'sort_find_rule') {
         const r = ruleOptions(attr, built);
         steps.push(choose({
@@ -317,5 +340,5 @@ export const sortScene = (o) => {
         }));
     });
     steps.push(watch('sort_done', `Look. Each box has things that are the same. That is sorting by ${attrWord}.`, 3000));
-    return { tool: 'sorting', task, grade, level, seed: o.seed, attr, ...built, odd: null, presorted: false, steps };
+    return { tool: 'sorting', task, grade, level, seed: o.seed, attr, ...built, odd: null, presorted: false, ...(balls ? { balls: true } : {}), steps };
 };

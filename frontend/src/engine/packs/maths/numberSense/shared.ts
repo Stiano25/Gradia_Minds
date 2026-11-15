@@ -63,6 +63,7 @@ export const NS_THINGS: NsThing[] = [
   { id: 'block', one: 'block', many: 'blocks' },
   { id: 'counter', one: 'counter', many: 'counters' },
   { id: 'star', one: 'star', many: 'stars' },
+  { id: 'ball', one: 'ball', many: 'balls' },
 ]
 
 export const nsThing = (id: string): NsThing => NS_THINGS.find((t) => t.id === id) ?? NS_THINGS[0]
@@ -87,6 +88,8 @@ export const COLOUR_HEX: Record<NsColour, string> = { red: '#DC2626', blue: '#25
 export const COLOURS: NsColour[] = ['red', 'blue', 'yellow', 'green']
 
 export const thingPiece = (id: string, key = id): NsPiece => ({ id: key, name: nsThing(id).one, thing: id })
+/** A recolourable ball (the catalog's `colour` option): the default piece for sorting by colour. */
+export const ballPiece = (colour: NsColour, key: string): NsPiece => ({ id: key, name: `${colour} ball`, thing: 'ball', colour })
 export const discPiece = (colour: NsColour, size: 'big' | 'small' = 'big', key?: string): NsPiece => ({
   id: key ?? `${colour}-${size}`,
   name: `${size === 'small' ? 'small ' : ''}${colour} disc`,

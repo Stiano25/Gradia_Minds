@@ -267,3 +267,24 @@ export const THING_ART: Record<string, string> = {
     `<ellipse cx="22" cy="11" rx="2.5" ry="4" fill="#F1F5F9" opacity=".9"/>` +
     `<rect x="22" y="21" width="4" height="22" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.6"/></g>`,
 }
+
+/**
+ * Colour option for things that can be recoloured (see COLOURABLE in catalog.ts). The same drawing in any colour:
+ * a flat base, two white stripes, a highlight and a darker outline. Drawn in a 100 x 100 box (viewBox "0 0 100 100").
+ */
+export type ThingColour = 'red' | 'blue' | 'yellow' | 'green'
+export const THING_COLOURS: Record<ThingColour, { fill: string; shade: string }> = {
+  red: { fill: '#E53935', shade: '#A8231C' },
+  blue: { fill: '#1E88E5', shade: '#0B5CAD' },
+  yellow: { fill: '#F9C80E', shade: '#B88A00' },
+  green: { fill: '#43A047', shade: '#237A2B' },
+}
+
+export const COLOURABLE_ART: Record<string, (c: { fill: string; shade: string }) => string> = {
+  ball: (c) =>
+    `<circle cx="50" cy="50" r="46" fill="${c.fill}"/>` +
+    `<path d="M7 42 C 30 28, 70 28, 93 42" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>` +
+    `<path d="M9 64 C 32 78, 68 78, 91 64" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>` +
+    `<ellipse cx="32" cy="24" rx="12" ry="6" fill="#fff" fill-opacity=".6" transform="rotate(-25 32 24)"/>` +
+    `<circle cx="50" cy="50" r="46" fill="none" stroke="${c.shade}" stroke-width="4"/>`,
+}
