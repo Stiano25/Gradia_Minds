@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
 import { buildActivity, buildReviewActivity } from '../engine/rules/activity.js';
-import { blankState, recordRound } from '../engine/rules/path.js';
+import { blankState, recordRound, nextTeachingWay } from '../engine/rules/path.js';
 import { createStepPathService } from '../learner/services/stepPathService.js';
 
 const DAY = 24 * 3600 * 1000;
@@ -260,4 +260,51 @@ test('ways: a step without ways finishes as before, even with no way given', () 
   let st = cleanR(step, undefined, undefined, 1);
   st = cleanR(step, st, undefined, 2);
   assert.equal(st.status, 'finished');
+});
+
+// Miss order for steps that declare ways
+const waysStep = (ways) => {
+  const base = find((s) => s.stages.length >= 2);
+  return { ...base, ...(ways ? { ways } : {}) };
+};
+const miss = (step, st, way, t) => recordRound(step, st, { correct: false, hinted: false, way }, t);
+
+test('ways miss order: first miss keeps the way with support', () => {
+  const step = waysStep(['A', 'B', 'C']);
+  const st = miss(step, learning(1, [{ correct: true, hinted: false, at: 1, stageIndex: 0 }]), 'B', 10);
+  assert.deepEqual(nextTeachingWay(step, st), { way: 'B', support: true });
+});
+
+test('ways miss order: second miss switches to a different declared way without support', () => {
+  const step = waysStep(['A', 'B', 'C']);
+  let st = miss(step, learning(1), 'B', 10);
+  st = miss(step, st, 'B', 20);
+  const w = nextTeachingWay(step, st);
+  assert.equal(st.stageIndex, 1);
+  assert.notEqual(w.way, 'B');
+  assert.ok(['A', 'C'].includes(w.way));
+  assert.equal(w.support, false);
+});
+
+test('ways miss order: third miss steps the stage down; non-ways steps down after two', () => {
+  const step = waysStep(['A', 'B', 'C']);
+  let st = miss(step, learning(1), 'A', 10);
+  st = miss(step, st, 'A', 20);
+  assert.equal(st.stageIndex, 1);
+  st = miss(step, st, 'B', 30);
+  assert.equal(st.stageIndex, 0);
+  const plain = waysStep(null);
+  let p = miss(plain, learning(1), null, 10);
+  p = miss(plain, p, null, 20);
+  assert.equal(p.stageIndex, 0);
+  assert.equal(nextTeachingWay(plain, p), null);
+});
+
+test('ways: default is the first way not yet clean; no rounds gives null; old state loads', () => {
+  const step = waysStep(['A', 'B', 'C']);
+  assert.equal(nextTeachingWay(step, blankState()), null);
+  const st = { ...learning(1, [{ correct: true, hinted: false, at: 1, stageIndex: 1 }]), waysClean: { A: 1, B: 0, C: 0 } };
+  assert.deepEqual(nextTeachingWay(step, st), { way: 'B', support: false });
+  const old = learning(1, [{ correct: true, hinted: false, at: 1, stageIndex: 1 }]);
+  assert.deepEqual(nextTeachingWay(step, old), { way: 'A', support: false });
 });

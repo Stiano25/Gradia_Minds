@@ -19,6 +19,7 @@ const CLEAN_REVIEW_EASE_STEP = 0.1;
 const HINTED_REVIEW_FACTOR = 1.2;
 const HINTED_REVIEW_EASE_STEP = 0.15;
 export const WRONG_IN_A_ROW_TO_STEP_DOWN = 2;
+export const WRONG_IN_A_ROW_TO_STEP_DOWN_WITH_WAYS = 3;
 export const WRONG_IN_A_ROW_TO_STEP_BACK = 3;
 export const CLEAN_ROUNDS_TO_FINISH = 2;
 /** A step steps back to its prerequisites at most this many times; after that the child stays on it with Show me (no endless loop). */
@@ -54,6 +55,31 @@ export const WAYS = ['A', 'B', 'C'];
 export const MIN_WAYS_TO_FINISH = 2;
 const waysWithClean = (state) => WAYS.filter((w) => Number(state.waysClean?.[w]) > 0).length;
 
+const hasWays = (step) => Array.isArray(step.ways) && step.ways.length > 0;
+
+/**
+ * Miss order for steps that declare `ways`: 1st miss on a stage -> same way with extra support (hint),
+ * 2nd miss in a row -> a different declared way, 3rd miss in a row -> step down (see recordRound).
+ * Returns { way, support } or null (no ways declared, or no rounds yet).
+ */
+export const nextTeachingWay = (step, state) => {
+  if (!hasWays(step) || !state || !Array.isArray(state.rounds) || !state.rounds.length) return null;
+  const declared = step.ways;
+  const first = declared.find((w) => !(Number(state.waysClean?.[w]) > 0)) || declared[0];
+  let wrong = 0;
+  for (let i = state.rounds.length - 1; i >= 0; i--) {
+    const r = state.rounds[i];
+    if (r.correct || r.stageIndex !== state.stageIndex) break;
+    wrong++;
+  }
+  if (wrong === 0) return { way: first, support: false };
+  const last = state.rounds[state.rounds.length - 1];
+  const current = declared.includes(last.way) ? last.way : declared[0];
+  if (wrong === 1) return { way: current, support: true };
+  const other = declared.find((w) => w !== current);
+  return { way: other || current, support: false };
+};
+
 export const isFinished = (step, state) => {
   if (!state || !step.stages.length) return false;
   const last = lastStageIndex(step);
@@ -79,8 +105,9 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes, way },
   let stageIndex = stage;
   if (clean(round)) stageIndex = Math.min(stage + 1, lastStageIndex(step));
   else if (!round.correct) {
-    const lastTwo = tail(rounds, WRONG_IN_A_ROW_TO_STEP_DOWN);
-    if (lastTwo.length === WRONG_IN_A_ROW_TO_STEP_DOWN && lastTwo.every((r) => !r.correct && r.stageIndex === stage)) {
+    const need = hasWays(step) ? WRONG_IN_A_ROW_TO_STEP_DOWN_WITH_WAYS : WRONG_IN_A_ROW_TO_STEP_DOWN;
+    const lastN = tail(rounds, need);
+    if (lastN.length === need && lastN.every((r) => !r.correct && r.stageIndex === stage)) {
       stageIndex = Math.max(stage - 1, 0);
     }
   }

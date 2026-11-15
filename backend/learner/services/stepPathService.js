@@ -3,7 +3,7 @@
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
   nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack,
-  isDuplicateRound, DUPLICATE_WINDOW_MS
+  isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay
 } from '../../engine/rules/path.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
 
@@ -96,7 +96,8 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   const lastTwo = (state?.rounds || []).slice(-2);
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
   if (next.type === 'review') return { ...next, title, childTitle, activity: buildReviewActivity(step, state, { grade, seed, content }) };
-  return { ...next, title, childTitle, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
+  const teachingWay = nextTeachingWay(step, state);
+  return { ...next, title, childTitle, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
 const SECTION_TITLES = {
