@@ -134,7 +134,11 @@ export const ParentDashboard = () => {
               <h2 className="text-sm font-black text-slate-900">Needs a little help</h2>
               <ul className="mt-2 space-y-1 text-sm text-slate-700">
                 {(children.find((child) => child.id === selectedId)?.needsHelp || []).map((note) => (
-                  <li key={note.stepId}>Needs a little help with: <b>{note.title}</b>. We moved on for now and will come back to it.</li>
+                  <li key={note.stepId}>
+                    {note.waitingForGrownUp
+                      ? <>Waiting for a grown-up: <b>{note.title}</b>. We tried twice and have stopped offering it. Please sit with your child on this one.</>
+                      : <>Needs a little help with: <b>{note.title}</b>. We moved on for now and will come back to it.</>}
+                  </li>
                 ))}
               </ul>
             </section>

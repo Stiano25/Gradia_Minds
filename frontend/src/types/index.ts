@@ -16,7 +16,7 @@ export interface ParentChild {
   email: string
   grade: string | null
   linkedAt?: string
-  needsHelp?: Array<{ stepId: string; title: string }>
+  needsHelp?: Array<{ stepId: string; title: string; waitingForGrownUp?: boolean }>
 }
 
 export interface ParentChildProgress {

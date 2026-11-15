@@ -29,7 +29,10 @@ export const PARK_MS = DAY;
 /** The same answer sent again within this many ms of the last round is a double submit, not a new round. */
 export const DUPLICATE_WINDOW_MS = 2000;
 
-const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound', 'factsStepBack'];
+/** A step parks at most this many times; the second park stops retrying and waits for a grown-up (waitingForParent). */
+export const MAX_PARKS = 2;
+
+const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound', 'factsStepBack', 'parkCount', 'waitingForParent'];
 const clearParkMarks = (state) => { for (const k of PARK_MARKS) delete state[k]; return state; };
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
@@ -179,7 +182,13 @@ export const noteStepBack = (state, viaFacts = false) => {
 };
 
 /** Step is parked: set aside until parkedUntil. */
-export const isParked = (state, now) => !!state && finite(state.parkedUntil) && state.parkedUntil > now;
+export const isParked = (state, now) => !!state && (state.waitingForParent === true || (finite(state.parkedUntil) && state.parkedUntil > now));
+
+/** Step has parked MAX_PARKS times and is waiting for a grown-up; it is never retried by itself. */
+export const isWaitingForParent = (state) => !!state && state.waitingForParent === true;
+
+/** Clears every park mark (what a parent resume does): the step is retried and counts parks from zero. */
+export const resumeStep = (state) => clearParkMarks({ ...state });
 
 /**
  * Park rule: no step-back target (none left, or nothing to step back to) and 3 wrong in a row, counted only among rounds
@@ -195,7 +204,12 @@ export const shouldPark = (map, step, states, now) => {
 };
 
 /** Sets the step aside for PARK_MS and flags that the child needs help. */
-export const park = (state, now) => ({ ...state, parkedUntil: now + PARK_MS, needsHelp: true, parkedAtRound: state.rounds.length });
+export const park = (state, now) => {
+  const parkCount = (state.parkCount || 0) + 1;
+  const next = { ...state, parkedUntil: now + PARK_MS, needsHelp: true, parkedAtRound: state.rounds.length, parkCount };
+  if (parkCount >= MAX_PARKS) next.waitingForParent = true;
+  return next;
+};
 
 /** Is this round the same as the one just recorded (a double tap or a repeated request)? */
 export const isDuplicateRound = (state, { correct, hinted }, now) => {
@@ -258,6 +272,7 @@ export const nextActivity = (map, states, grade, now) => {
   for (const step of map.SKILL_STEPS) {
     const st = states[step.id];
     if (st && st.status === 'learning' && step.stages.length) {
+      if (isWaitingForParent(st)) continue; // second park: never retried until a parent steps in
       if (isParked(st, now)) { parked = parked || step; continue; }
       return { type: 'step', stepId: step.id, showMe: needsShowMe(step, st) };
     }

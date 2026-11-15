@@ -26,7 +26,7 @@ const needsHelpNotes = async (childIds) => {
       const step = skillMap.getStep(row.step_id);
       if (!step) continue;
       const list = out.get(row.learner_id) || [];
-      list.push({ stepId: step.id, title: step.childTitle || step.title });
+      list.push({ stepId: step.id, title: step.childTitle || step.title, waitingForGrownUp: state.waitingForParent === true });
       out.set(row.learner_id, list);
     }
   } catch (error) {
