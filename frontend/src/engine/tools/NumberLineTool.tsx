@@ -1,3 +1,4 @@
+import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { gsap } from '@/lib/gsap'
@@ -318,7 +319,7 @@ const LinedNumberLine = ({
     const path = document.createElementNS(SVGNS, 'path')
     path.setAttribute('d', `M${x1} ${base} Q ${mid} ${base - arcH * 2} ${x2} ${base}`)
     path.setAttribute('fill', 'none')
-    path.setAttribute('stroke', wrong ? '#DC2626' : '#6D28D9')
+    path.setAttribute('stroke', wrong ? '#F5A524' : '#6D28D9')
     path.setAttribute('stroke-width', dx < 24 ? '2.5' : '3.5')
     path.setAttribute('stroke-linecap', 'round')
     const label = document.createElementNS(SVGNS, 'text')
@@ -329,7 +330,7 @@ const LinedNumberLine = ({
     label.setAttribute('text-anchor', 'middle')
     label.setAttribute('font-size', String(Math.max(10, Math.min(17, dx * 0.75))))
     label.setAttribute('font-weight', '800')
-    label.setAttribute('fill', wrong ? '#DC2626' : '#6D28D9')
+    label.setAttribute('fill', wrong ? '#F5A524' : '#6D28D9')
     label.textContent = `${v < from ? '−' : '+'}${Math.abs(from - v)}`
     g.appendChild(path)
     g.appendChild(label)
@@ -878,12 +879,7 @@ const LinedNumberLine = ({
         <span className="text-brand-purple">{solved ? m.answer(n) : '?'}</span>
         {title.after}
       </div>
-      <p
-        className={`${isChildTurn(mode) ? 'min-h-[6.5rem]' : 'min-h-8'} font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
-        aria-live="polite"
-      >
-        {sayNow.text}
-      </p>
+      <VibeBubble className={isChildTurn(mode) ? 'min-h-[6.5rem]' : ''} text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
       {decision.active && (
         <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />
       )}

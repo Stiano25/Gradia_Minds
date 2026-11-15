@@ -2,6 +2,7 @@ import { MODE_LABELS, type OfferedMode, type ToolMode } from '../../core/modes'
 import type { PlaceValueNumbers, PlaceValueTask } from '../../packs/maths/placeValue/items'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolSay } from '../events'
 import { ModeControls } from '../../core/SystemDriven'
+import { VibeBubble } from '@/components/learner/player/VibeBubble'
 
 /** What every place value tool takes. */
 export type PlaceValueToolProps = {
@@ -25,12 +26,7 @@ export const ToolTitle = ({ title, say }: { title: React.ReactNode; say: ToolSay
     <div className="font-brand text-3xl font-bold text-brand-ink sm:text-4xl" aria-live="polite">
       {title}
     </div>
-    <p
-      className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
-      aria-live="polite"
-    >
-      {say.text}
-    </p>
+    <VibeBubble text={say.text} tone={say.tone === 'good' ? 'praise' : say.tone === 'bad' ? 'soft' : 'ask'} />
   </>
 )
 

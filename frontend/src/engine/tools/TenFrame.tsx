@@ -1,3 +1,4 @@
+import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { ThingArt } from '../components/ThingArt'
@@ -465,12 +466,7 @@ export const TenFrame = ({
         <span className="text-brand-purple">{solved ? answer : '?'}</span>
         {title.after}
       </div>
-      <p
-        className={`min-h-8 font-brand-body text-xl sm:text-2xl font-bold ${sayNow.tone === 'good' ? 'text-emerald-600' : sayNow.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`}
-        aria-live="polite"
-      >
-        {sayNow.text}
-      </p>
+      <VibeBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
       <div
         ref={stageRef}
         className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100"

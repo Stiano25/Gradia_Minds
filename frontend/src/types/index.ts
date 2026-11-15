@@ -415,6 +415,12 @@ export interface PathMapSection {
   steps: PathMapStep[]
 }
 
+/** From /learner/path/next: which declared way to teach this step, and whether to give extra support (an earlier hint). */
+export interface TeachingWay {
+  way: string
+  support: boolean
+}
+
 export interface PathMap {
   grade: number
   currentStepId: string | null

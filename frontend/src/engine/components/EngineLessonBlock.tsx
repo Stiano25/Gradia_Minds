@@ -1,6 +1,7 @@
 import { useRef, useState, type ComponentProps } from 'react'
 import { FocusShell, ModePill, PlayShell, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
 import { EngineTool } from './EngineTool'
+import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { api } from '@/lib/api'
 import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
@@ -31,6 +32,7 @@ export const EngineLessonBlock = ({
   systemDriven = false,
   onItemResult,
   focus,
+  support = false,
 }: {
   plan: EngineLessonPlan
   onDone?: () => void
@@ -42,6 +44,8 @@ export const EngineLessonBlock = ({
   onItemResult?: (item: EngineLessonItem, result: ItemResult) => void
   /** Presentation only: render the full-width focus layout (top bar, stage, action bar). */
   focus?: { title?: string; young: boolean }
+  /** From the path's teachingWay: true = give the hint bubble early, before a miss. */
+  support?: boolean
 }) => {
   const [steps, setSteps] = useState<Step[]>(() => {
     const out: Step[] = []
@@ -152,7 +156,9 @@ export const EngineLessonBlock = ({
 
   if (focus) {
     const text = focusText(focus.young)
-    const hasSide = !!(step.rescue || story || (step.kind === 'watch' && step.item.narration))
+    // extra support: a turn gets Vibe's hint (the worked intro line) up front instead of waiting for a miss
+    const earlyHint = support && step.kind !== 'watch' ? step.item.narration?.intro : undefined
+    const hasSide = !!(step.rescue || story || earlyHint || (step.kind === 'watch' && step.item.narration))
     const label = systemDriven ? (step.kind === 'watch' ? 'Watch' : 'Your turn') : step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try
     return (
       <SystemDrivenContext.Provider value={systemDriven}>
@@ -177,6 +183,7 @@ export const EngineLessonBlock = ({
                     Let's look at an easier one together.
                   </p>
                 ) : null}
+                {earlyHint ? <VibeBubble text={earlyHint} tone="hint" /> : null}
                 {story ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
                 {step.kind === 'watch' && step.item.narration ? (
                   <div className="space-y-2 rounded-[24px] border-[1.5px] border-[#EFECF6] bg-white p-3 md:p-4 md:[@media(min-height:800px)]:p-6" data-engine-narration>

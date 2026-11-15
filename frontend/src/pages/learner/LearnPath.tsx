@@ -3,7 +3,8 @@ import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPl
 import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
-import type { PathMap, PathMapSection } from '@/types'
+import type { PathMap, PathMapSection, TeachingWay } from '@/types'
+import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { parseGradeNumber } from '@/lib/complexityBands'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
@@ -25,9 +26,9 @@ type Activity = {
   title?: string
   childTitle?: string
 }
-type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; showReason?: 'new' | 'struggle' | null; activity?: Activity | null }
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
 type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result'
-type Result = { headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
+type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
 
 const decisionFor = (id?: string) => {
   if (!id) return null
@@ -124,6 +125,7 @@ export const LearnPath = () => {
   const [round, setRound] = useState(0)
   const [result, setResult] = useState<Result | null>(null)
   const [retrying, setRetrying] = useState(false)
+  const [teachingWay, setTeachingWay] = useState<TeachingWay | null>(null)
   const results = useRef<ItemResult[]>([])
   const lastMissed = useRef<string | null>(null)
   // the journey map as it was before the round, to spot a section that has just been finished
@@ -152,6 +154,7 @@ export const LearnPath = () => {
       }
       setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle })
       setRetrying(next.showReason ? next.showReason === 'struggle' : !!next.activity.showMe && lastMissed.current === next.activity.stepId)
+      setTeachingWay(next.teachingWay ?? null)
       setRound((r) => r + 1)
       setPhase('playing')
     } catch (err) {
@@ -195,15 +198,15 @@ export const LearnPath = () => {
         invalidateEngine()
         setResult(
           correct
-            ? { headline: 'You remembered it!', detail: 'Well done.' }
-            : { headline: 'Good try!', detail: "We'll practise this again soon." }
+            ? { tone: 'praise', headline: 'You remembered it!', detail: 'Well done.' }
+            : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
         const res = await api.learner.postPathRound({ stepId: activity.stepId, correct, hinted, ms, mistakes })
         invalidateEngine()
         lastMissed.current = correct && !hinted ? null : activity.stepId
         if (res?.steppedBackTo) {
-          setResult({ headline: "Let's practise something that helps first", detail: 'Then we will come back to this.' })
+          setResult({ tone: 'soft', headline: "Let's practise something that helps first", detail: 'Then we will come back to this.' })
         } else if (res?.finished) {
           let section: PathMapSection | undefined
           try {
@@ -215,6 +218,7 @@ export const LearnPath = () => {
             // the map is only needed for the section celebration; the normal result still shows
           }
           setResult({
+            done: true,
             headline: 'You did it!',
             detail: 'You have learned this one. Well done!',
             title: activity.childTitle || activity.title,
@@ -222,9 +226,9 @@ export const LearnPath = () => {
             section,
           })
         } else if (correct && !hinted) {
-          setResult({ headline: 'Great job!', detail: 'You got them all right.' })
+          setResult({ tone: 'praise', headline: 'Great job!', detail: 'You got them all right.' })
         } else {
-          setResult({ headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
+          setResult({ tone: 'soft', headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
         }
       }
       setPhase(activity.why && !activity.review ? 'why' : 'result')
@@ -274,6 +278,7 @@ export const LearnPath = () => {
         plan={plan}
         systemDriven
         focus={{ title: header, young }}
+        support={!!teachingWay?.support}
         onItemResult={(_item, r) => results.current.push(r)}
         onDone={() => void finishItems()}
       />
@@ -308,11 +313,11 @@ export const LearnPath = () => {
           </div>
         ) : null}
 
-        {phase === 'result' && result?.section ? (
+        {phase === 'result' && result?.done && result.section ? (
           <SectionCelebrationCard section={result.section} onNext={() => void load()} />
         ) : null}
 
-        {phase === 'result' && result && !result.section ? (
+        {phase === 'result' && result?.done && !result.section ? (
           <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
             <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F7F5FB]" />
             <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
@@ -323,6 +328,15 @@ export const LearnPath = () => {
                 Next
               </SunButton>
             </div>
+          </div>
+        ) : null}
+
+        {phase === 'result' && result && !result.done ? (
+          <div className="flex w-full flex-col items-center gap-[calc(24_*_var(--ev-s))] text-center" role="status">
+            <VibeBubble className="w-full" tone={result.tone ?? 'soft'} text={`${result.headline} ${result.detail}`} />
+            <SunButton young={false} onClick={() => void load()}>
+              Next
+            </SunButton>
           </div>
         ) : null}
       </div>

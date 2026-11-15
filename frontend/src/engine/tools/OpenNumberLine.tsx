@@ -1,3 +1,4 @@
+import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { getThing, thingArt } from '../things/catalog'
@@ -580,8 +581,6 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
 
 /** The sentence under the title. */
 const ToolTitleSay = ({ say }: { say: { text: string; tone?: 'good' | 'bad' } }) => (
-  <p className={`min-h-8 font-brand-body text-xl font-bold sm:text-2xl ${say.tone === 'good' ? 'text-emerald-600' : say.tone === 'bad' ? 'rounded-xl bg-brand-sun-10 px-3 py-1 text-brand-ink' : 'text-brand-ink'}`} aria-live="polite">
-    {say.text}
-  </p>
+  <VibeBubble text={say.text} tone={say.tone === 'good' ? 'praise' : say.tone === 'bad' ? 'soft' : 'ask'} />
 )
 
