@@ -626,6 +626,7 @@ class ApiClient {
         correct: boolean
         hintsUsed: number
         errorKind: string | null
+        mistake?: string | null
         toolLevel: string | number | null
         methodId: string | null
         ms: number | null
@@ -644,9 +645,9 @@ class ApiClient {
     // System-driven lesson player (step path)
     getPathNext: () => this.request<any>('/learner/path/next'),
     getPathMap: () => this.request<PathMap>('/learner/path/map'),
-    postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number }[] }) =>
+    postPathRound: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number; mistake?: string }[] }) =>
       this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
-    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number }[] }) =>
+    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number; mistake?: string }[] }) =>
       this.request<any>('/learner/path/review', { method: 'POST', body: JSON.stringify(body) }),
     postPathWhy: (stepId: string) =>
       this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId }) }),

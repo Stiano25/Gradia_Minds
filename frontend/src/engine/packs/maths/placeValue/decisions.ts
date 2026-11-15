@@ -14,14 +14,15 @@ const plainOptions = (d: DecisionPoint) => d.options.map((o) => ({ id: o.id, lab
 
 // ---- Trading up: do we have ten? ---------------------------------------------------------------------------
 
-/** What is being traded up: loose sticks into a bundle, bundles into a big bundle, ones into a ten, tens into a hundred. */
-export type TradeUnit = 'sticks' | 'bundles' | 'ones' | 'tens'
+/** What is being traded up: loose sticks into a bundle, bundles into a big bundle, ones into a ten, tens into a hundred, hundreds into a thousand. */
+export type TradeUnit = 'sticks' | 'bundles' | 'ones' | 'tens' | 'hundreds'
 
 const UP: Record<TradeUnit, { prompt: string; thing: string; yes: string; made: string; rule: string }> = {
   sticks: { prompt: 'Do we have 10 loose sticks?', thing: 'loose sticks', yes: 'Yes. Tie a bundle.', made: 'a bundle', rule: 'Ten ones make one ten.' },
   bundles: { prompt: 'Do we have 10 bundles?', thing: 'bundles', yes: 'Yes. Tie a big bundle.', made: 'a big bundle of ten bundles', rule: 'Ten tens make one hundred.' },
   ones: { prompt: 'Do we have 10 ones?', thing: 'ones', yes: 'Yes. Trade them for a ten.', made: 'a ten', rule: 'Ten ones make one ten.' },
   tens: { prompt: 'Do we have 10 tens?', thing: 'tens', yes: 'Yes. Trade them for a hundred.', made: 'a hundred', rule: 'Ten tens make one hundred.' },
+  hundreds: { prompt: 'Do we have 10 hundreds?', thing: 'hundreds', yes: 'Yes. Trade them for a thousand.', made: 'a thousand', rule: 'Ten hundreds make one thousand.' },
 }
 
 /**
@@ -55,6 +56,7 @@ const DOWN: Record<TradeUnit, { break: string; thing: string; from: string; rule
   bundles: { break: 'Untie the big bundle', thing: 'bundles', from: 'A big bundle is 10 bundles', rule: 'One hundred is the same as ten tens.' },
   ones: { break: 'Trade a ten for ten ones', thing: 'ones', from: 'One ten is 10 ones', rule: 'One ten is the same as ten ones.' },
   tens: { break: 'Trade a hundred for ten tens', thing: 'tens', from: 'One hundred is 10 tens', rule: 'One hundred is the same as ten tens.' },
+  hundreds: { break: 'Trade a thousand for ten hundreds', thing: 'hundreds', from: 'One thousand is 10 hundreds', rule: 'One thousand is the same as ten hundreds.' },
 }
 
 /** We need `need` of something and only have `have`: break a bigger piece into ten smaller ones. */
@@ -113,8 +115,8 @@ export const columnDecision = (digit: number, place: PlaceId, columns: PlaceId[]
 // ---- Comparing ---------------------------------------------------------------------------------------------
 
 /** Which place do we look at first? Right answer: the biggest place of the two numbers. */
-export const comparePlaceDecision = (a: number, b: number): DecisionPoint => {
-  const places = comparePlaces(a, b)
+export const comparePlaceDecision = (a: number, b: number, k = false): DecisionPoint => {
+  const places = comparePlaces(a, b, k)
   const first = places[0]
   const reasons: Record<string, string> = {}
   for (const p of places) {
@@ -132,9 +134,9 @@ export const comparePlaceDecision = (a: number, b: number): DecisionPoint => {
 }
 
 /** Which number is more? Asked once the deciding place is found. Only for numbers that are not the same. */
-export const compareBiggerDecision = (a: number, b: number): DecisionPoint => {
-  const r = compareNumbers(a, b)
-  const steps = compareSteps(a, b)
+export const compareBiggerDecision = (a: number, b: number, k = false): DecisionPoint => {
+  const r = compareNumbers(a, b, k)
+  const steps = compareSteps(a, b, k)
   const last = steps[steps.length - 1]
   const w = PLACE_WORD[last.place].many
   const bigger = a > b ? a : b
@@ -157,8 +159,8 @@ export const compareBiggerDecision = (a: number, b: number): DecisionPoint => {
 }
 
 /** Which sign? Right answer from the numbers. The words always go with the sign. */
-export const compareSymbolDecision = (a: number, b: number): DecisionPoint => {
-  const r = compareNumbers(a, b)
+export const compareSymbolDecision = (a: number, b: number, k = false): DecisionPoint => {
+  const r = compareNumbers(a, b, k)
   const SIGNS: CompareSymbol[] = ['>', '<', '=']
   const reasons: Record<string, string> = {}
   for (const s of SIGNS) {

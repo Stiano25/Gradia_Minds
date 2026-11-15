@@ -27,7 +27,7 @@ const STORY_BY_OP = { add: 'joining', sub: 'taking_away', skip: 'equal_groups' }
 export const storyTypeForOp = (op) => STORY_BY_OP[op] || null;
 
 const GROUPS_EQUAL = ['equal_groups', 'arrays', 'skip_line', 'times_ten'];
-const GROUPS_SHARE = ['sharing_plates', 'share_or_group'];
+const GROUPS_SHARE = ['sharing_plates', 'share_or_group', 'divide_ways'];
 
 /** Story type that fits a topic item (tool and task), or null when none does. */
 export const storyTypeForTopic = (tool, task) => {

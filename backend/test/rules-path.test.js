@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as realMap from '../engine/skillMap/index.js';
 import {
-  MIN_INTERVAL, MAX_INTERVAL, START_EASE, MIN_EASE, BASE_FIRST, creditPrerequisites, isFinished, recordRound, needsShowMe, needsWhy, stepBackTarget, recordReview, isOpen, nextActivity, markWhyAsked, startLearning, noteStepBack, shouldPark, park, isParked, PARK_MS
+  MIN_INTERVAL, MAX_INTERVAL, START_EASE, MIN_EASE, BASE_FIRST, creditPrerequisites, isFinished, recordRound, needsShowMe, needsWhy, stepBackTarget, recordReview, isOpen, nextActivity, markWhyAsked, startLearning, noteStepBack, shouldPark, park, isParked, PARK_MS, isWaitingForParent, resumeStep
 } from '../engine/rules/path.js';
 
 const HOUR = 3600000;
@@ -254,7 +254,7 @@ test('real map: a Grade 2 child with no history starts at the first open Grade 2
   const next = nextActivity(realMap, {}, 2, 0);
   assert.equal(next.type, 'step');
   assert.equal(next.stepId, '2C1');
-  assert.equal(nextActivity(realMap, {}, 1, 0).stepId, '1C1');
+  assert.equal(nextActivity(realMap, {}, 1, 0).stepId, '1C0');
 });
 
 // Move on and tell the parent
@@ -343,6 +343,47 @@ test('park: needs help clears when the step is finished', () => {
   assert.equal(st.status, 'finished');
   assert.equal(st.needsHelp, undefined);
   assert.equal(st.parkedUntil, undefined);
+});
+
+test('park: first park retries after a day; second park waits for a parent and is never retried', () => {
+  const steps = [mk('A', 1), mk('B', 1)];
+  const map = mapOf(steps);
+  const first = park(roundsBad(steps[0], 3, undefined), 5000);
+  assert.equal(first.parkCount, 1);
+  assert.equal(isWaitingForParent(first), false);
+  assert.equal(nextActivity(map, { A: first }, 1, 5000 + PARK_MS).stepId, 'A');
+  const again = roundsBad(steps[0], 3, first, 5000 + PARK_MS + 1);
+  assert.equal(shouldPark(map, steps[0], { A: again }, 5000 + PARK_MS + 100000), true);
+  const second = park(again, 5000 + PARK_MS + 100000);
+  assert.equal(second.parkCount, 2);
+  assert.equal(isWaitingForParent(second), true);
+  assert.equal(second.needsHelp, true);
+  const farFuture = 5000 + 100 * PARK_MS;
+  assert.equal(isParked(second, farFuture), true);
+  assert.equal(shouldPark(map, steps[0], { A: second }, farFuture), false);
+  assert.equal(nextActivity(map, { A: second }, 1, farFuture).stepId, 'B'); // skipped for another step
+  assert.deepEqual(nextActivity(map, { A: second, B: park(park(roundsBad(steps[1], 3, undefined), 1), 2) }, 1, farFuture), { type: 'none' }); // no fallback to a waiting step
+});
+
+test('park: a parent resume clears the park count and the waiting mark', () => {
+  const steps = [mk('A', 1)];
+  const second = park(park(roundsBad(steps[0], 3, undefined), 5000), 6000);
+  assert.equal(isWaitingForParent(second), true);
+  const resumed = resumeStep(second);
+  assert.equal(resumed.parkCount, undefined);
+  assert.equal(resumed.waitingForParent, undefined);
+  assert.equal(resumed.needsHelp, undefined);
+  assert.equal(isParked(resumed, 7000), false);
+  assert.equal(nextActivity(mapOf(steps), { A: resumed }, 1, 7000).stepId, 'A');
+});
+
+test('park: finishing the step clears the park count', () => {
+  const step = mk('S', 1, [], [{ tool: 'a', kind: 'method' }]);
+  let st = park(park(roundsBad(step, 3, undefined), 5000), 6000);
+  st = play(step, [ok, ok], st, 9000);
+  assert.equal(st.status, 'finished');
+  assert.equal(st.parkCount, undefined);
+  assert.equal(st.waitingForParent, undefined);
 });
 
 test('recordRound stores ms and mistakes when given, and leaves them off when not', () => {

@@ -13,8 +13,8 @@
  */
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random.js';
 import { makeContrastSet } from '../../../core/contrast.js';
-import { compareBand, digitsOf, inBand, pieceBand } from './numbers.js';
-import { piecesOf, untidyPieces } from './logic.js';
+import { compareBand, digitsOf, inBand, pieceBand, thousandBand } from './numbers.js';
+import { applyTrade, piecesOf, untidyPieces } from './logic.js';
 import { chartBand, chartMoveStages, chartNumber, chartPair, chartSumFits } from './chart.js';
 import { COLUMN_CONTRAST_LIST, columnFits, columnLookAlikes, columnPair, columnPlan } from './column.js';
 export const PLACE_VALUE_TOOL_IDS = ['bundles', 'base_ten', 'place_value_chart', 'hundred_chart', 'column_board'];
@@ -28,6 +28,12 @@ export const TOOL_GRADES = {
 };
 /** Tasks that are for fewer grades than their tool (Grade 1 only adds in columns). */
 export const TASK_GRADES = { column_subtract: [2, 3] };
+/**
+ * The thousand piece and the thousands column: base-ten blocks and the place value chart, Grade 3. They build 1000 and up to
+ * 9999 for these tasks (comparing stops at 1000). Other tools show 1000 as 10 hundreds and do not build bigger numbers.
+ */
+export const THOUSAND_TOOLS = ['base_ten', 'place_value_chart'];
+export const THOUSAND_TASKS = ['build', 'trade_up', 'trade_down', 'read', 'expanded'];
 /** Tasks that take two numbers (a and b). */
 export const TWO_NUMBER_TASKS = ['compare', 'chart_add', 'chart_subtract', 'column_add', 'column_subtract'];
 export const isTwoNumberTask = (task) => TWO_NUMBER_TASKS.includes(task);
@@ -122,7 +128,7 @@ export const toolOffers = (tool, task, grade) => PLACE_VALUE_TOOL_IDS.includes(t
     TOOL_GRADES[tool].includes(grade) &&
     (TASK_GRADES[task] ?? [grade]).includes(grade);
 /** Do these numbers fit the task and grade? */
-export const placeValueNumbersFit = (task, n, grade) => {
+export const placeValueNumbersFit = (task, n, grade, tool) => {
     if (task === 'find' || task === 'missing')
         return !!n && inBand(n.a, chartBand(grade));
     if (task === 'move')
@@ -131,6 +137,9 @@ export const placeValueNumbersFit = (task, n, grade) => {
         return !!n && chartSumFits(task === 'chart_add' ? 'add' : 'subtract', n.a, n.b, grade);
     if (task === 'column_add' || task === 'column_subtract')
         return !!n && columnFits(task === 'column_add' ? 'add' : 'subtract', n.a, n.b, grade);
+    // above 1000 only a thousand piece can build the number (Grade 3, base-ten blocks and the place value chart)
+    if (n && inBand(n.a, thousandBand()) && n.a > 1000)
+        return grade === 3 && !!tool && THOUSAND_TOOLS.includes(tool) && THOUSAND_TASKS.includes(task);
     const band = bandFor(task, grade);
     if (!n || !inBand(n.a, band))
         return false;
@@ -152,7 +161,7 @@ export const isValidPlaceValueItem = (item) => {
         return false;
     if (it.seed !== undefined && !(Number.isInteger(it.seed) && it.seed >= 0))
         return false;
-    return placeValueNumbersFit(it.task, it.numbers, it.grade);
+    return placeValueNumbersFit(it.task, it.numbers, it.grade, it.tool);
 };
 const fresh = (seed, label) => mulberry32((Math.trunc(Number(seed)) >>> 0) ^ hashString(label));
 /** A number in the band; for the chart and reading tasks Grade 2 and 3 often include a zero (705, 50). */
@@ -186,6 +195,22 @@ export const placeValueNumber = (task, grade, seed) => {
     if (grade === 3 && task !== 'trade_up' && task !== 'trade_down' && task !== 'compare' && Math.trunc(Number(seed)) % 23 === 0)
         return 1000;
     return pickNumber(fresh(seed, `n|${task}|${grade}`), task, grade);
+};
+/**
+ * A number for a thousand piece or a thousands column: 1000 up to 4999, often with a zero in it (2050, 3005, 1400).
+ * Trade tasks have no zero. The same task and seed always give the same number.
+ */
+export const placeValueNumberK = (task, seed) => {
+    const rand = fresh(seed, `nk|${task}`);
+    const th = pickInt(rand, 1, 4);
+    const trade = task === 'trade_up' || task === 'trade_down';
+    if (!trade && rand() < 0.1)
+        return th * 1000;
+    const z = !trade && rand() < 0.4 ? pickInt(rand, 0, 2) : -1;
+    const h = z === 0 ? 0 : pickInt(rand, 1, 9);
+    const t = z === 1 ? 0 : pickInt(rand, 1, 9);
+    const o = z === 2 ? 0 : pickInt(rand, 1, 9);
+    return th * 1000 + h * 100 + t * 10 + o;
 };
 const WHY = 'The numbers look alike, but the places are not the same. Start with the biggest place.';
 /** Look-alike pairs: swapped digits, a zero in a different place, and a number just before a new ten or hundred. */
@@ -305,6 +330,8 @@ export const untidyStart = (tool, n, grade, seed) => {
  *   trade_up: start untidy, want tidy.   trade_down: start tidy, want one bigger piece broken into ten smaller ones.
  */
 export const pieceSetup = (tool, task, n, grade, seed) => {
+    if (tool === 'base_ten' && n >= 1000)
+        return pieceSetupK(task, n, seed);
     const tidy = piecesOf(n);
     if (task === 'trade_down') {
         return { start: tidy, want: grade >= 3 && seed % 2 === 0 ? untidyPieces(n, 0, true) : untidyPieces(n, 1) };
@@ -315,8 +342,36 @@ export const pieceSetup = (tool, task, n, grade, seed) => {
         return { start: untidyStart(tool, n, grade, seed), want: tidy };
     return { start: tidy, want: tidy };
 };
+/**
+ * Base-ten blocks with a thousand piece (1000 and up). build: start empty. trade_up: one thousand is broken into ten hundreds
+ * (and sometimes a ten into ten ones), trade back to the fewest pieces. trade_down: break the thousand into ten hundreds.
+ */
+export const pieceSetupK = (task, n, seed) => {
+    const tidy = piecesOf(n, true);
+    if (task === 'trade_down')
+        return { start: tidy, want: applyTrade(tidy, 'thousand_to_hundreds') };
+    if (task === 'build')
+        return { start: { hundreds: 0, tens: 0, ones: 0 }, want: tidy };
+    if (task === 'trade_up') {
+        let start = applyTrade(tidy, 'thousand_to_hundreds');
+        if (seed % 2 === 1 && start.tens >= 1)
+            start = applyTrade(start, 'ten_to_ones');
+        return { start, want: tidy };
+    }
+    return { start: tidy, want: tidy };
+};
 /** The numbers to pick from when a child reads a number: the right one and near misses (digits swapped, one ten off). In order. */
 export const readChoices = (n, grade) => {
+    if (n > 1000) {
+        const d = digitsOf(n, true);
+        const swap = (d.thousands ?? 0) * 1000 + d.tens * 100 + d.hundreds * 10 + d.ones;
+        const candidates = [...(n % 1000 === 0 ? [n / 10] : [swap]), n + 100, n - 100, n + 10, n - 10];
+        const out = new Set([n]);
+        for (const c of candidates)
+            if (out.size < 4 && c !== n && c >= 1)
+                out.add(c);
+        return [...out].sort((x, y) => x - y);
+    }
     const d = digitsOf(n);
     const swapTensOnes = d.hundreds * 100 + d.ones * 10 + d.tens;
     const swapHundredsTens = d.tens * 100 + d.hundreds * 10 + d.ones;

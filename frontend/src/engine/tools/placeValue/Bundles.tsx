@@ -51,7 +51,8 @@ export const bundleText = (p: Pieces) => {
   return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
 }
 
-const KIND_OF: Record<TradeId, Kind> = { ones_to_ten: 'loose', tens_to_hundred: 'bundles', ten_to_ones: 'bundles', hundred_to_tens: 'big' }
+// the thousand trades are never offered here: bundles show 1000 as 10 big bundles
+const KIND_OF: Record<TradeId, Kind> = { ones_to_ten: 'loose', tens_to_hundred: 'bundles', ten_to_ones: 'bundles', hundred_to_tens: 'big', hundreds_to_thousand: 'big', thousand_to_hundreds: 'big' }
 
 export const Bundles = ({
   task: taskProp,

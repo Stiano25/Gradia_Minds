@@ -7,35 +7,38 @@
  * Comparing: look at the biggest place first. If it is the same, go to the next place. The first place that
  * is different decides.
  */
-import { PLACES, PLACE_WORD, digitsOf, placesUsed, type PlaceId } from './numbers'
+import { PLACES, PLACE_WORD, digitAt, digitsOf, placesUsed, type PlaceId } from './numbers'
 
-export type Pieces = { hundreds: number; tens: number; ones: number }
+/** Pieces of a number. `thousands` is only there for the tools that have a thousand piece (`k = true`). */
+export type Pieces = { thousands?: number; hundreds: number; tens: number; ones: number }
 
-export const piecesOf = (n: number): Pieces => digitsOf(n)
-export const piecesValue = (p: Pieces) => p.hundreds * 100 + p.tens * 10 + p.ones
-export const samePieces = (a: Pieces, b: Pieces) => a.hundreds === b.hundreds && a.tens === b.tens && a.ones === b.ones
+export const piecesOf = (n: number, k = false): Pieces => digitsOf(n, k)
+export const piecesValue = (p: Pieces) => (p.thousands ?? 0) * 1000 + p.hundreds * 100 + p.tens * 10 + p.ones
+export const samePieces = (a: Pieces, b: Pieces) => (a.thousands ?? 0) === (b.thousands ?? 0) && a.hundreds === b.hundreds && a.tens === b.tens && a.ones === b.ones
 
-/** Tidy: fewer than ten ones and fewer than ten tens (the way a number is normally built). */
-export const isTidy = (p: Pieces) => p.ones < 10 && p.tens < 10
+/** Tidy: fewer than ten ones and fewer than ten tens (and, with a thousand piece, fewer than ten hundreds). */
+export const isTidy = (p: Pieces) => p.ones < 10 && p.tens < 10 && (p.thousands === undefined || p.hundreds < 10)
 
-export type TradeId = 'ones_to_ten' | 'tens_to_hundred' | 'ten_to_ones' | 'hundred_to_tens'
+export type TradeId = 'ones_to_ten' | 'tens_to_hundred' | 'hundreds_to_thousand' | 'ten_to_ones' | 'hundred_to_tens' | 'thousand_to_hundreds'
 
 type TradeDef = { from: PlaceId; to: PlaceId; takes: number; gives: number; say: string }
 
 export const TRADES: Record<TradeId, TradeDef> = {
   ones_to_ten: { from: 'ones', to: 'tens', takes: 10, gives: 1, say: 'Ten ones make one ten.' },
   tens_to_hundred: { from: 'tens', to: 'hundreds', takes: 10, gives: 1, say: 'Ten tens make one hundred.' },
+  hundreds_to_thousand: { from: 'hundreds', to: 'thousands', takes: 10, gives: 1, say: 'Ten hundreds make one thousand.' },
   ten_to_ones: { from: 'tens', to: 'ones', takes: 1, gives: 10, say: 'One ten is the same as ten ones.' },
   hundred_to_tens: { from: 'hundreds', to: 'tens', takes: 1, gives: 10, say: 'One hundred is the same as ten tens.' },
+  thousand_to_hundreds: { from: 'thousands', to: 'hundreds', takes: 1, gives: 10, say: 'One thousand is the same as ten hundreds.' },
 }
 
-export const canTrade = (p: Pieces, t: TradeId) => p[TRADES[t].from] >= TRADES[t].takes
+export const canTrade = (p: Pieces, t: TradeId) => digitAt(p, TRADES[t].from) >= TRADES[t].takes
 
 /** The pieces after a trade. The value never changes. A trade that cannot happen leaves the pieces alone. */
 export const applyTrade = (p: Pieces, t: TradeId): Pieces => {
   if (!canTrade(p, t)) return p
   const d = TRADES[t]
-  return { ...p, [d.from]: p[d.from] - d.takes, [d.to]: p[d.to] + d.gives }
+  return { ...p, [d.from]: digitAt(p, d.from) - d.takes, [d.to]: digitAt(p, d.to) + d.gives }
 }
 
 /**
@@ -44,6 +47,15 @@ export const applyTrade = (p: Pieces, t: TradeId): Pieces => {
  */
 export const nextTrade = (have: Pieces, want: Pieces): TradeId | null => {
   if (piecesValue(have) !== piecesValue(want) || samePieces(have, want)) return null
+  // the thousand piece (only when a thousands place is in play): thousands are settled first
+  const haveK = have.thousands ?? 0
+  const wantK = want.thousands ?? 0
+  if (haveK > wantK) return 'thousand_to_hundreds'
+  if (haveK < wantK) {
+    if (have.hundreds >= 10) return 'hundreds_to_thousand'
+    if (have.tens >= 10) return 'tens_to_hundred'
+    if (have.ones >= 10) return 'ones_to_ten'
+  }
   if (have.hundreds > want.hundreds) return 'hundred_to_tens'
   if (have.hundreds < want.hundreds) {
     if (have.tens >= 10) return 'tens_to_hundred'
@@ -80,7 +92,17 @@ export const tradeProgress = (have: Pieces, want: Pieces, t: TradeId): boolean =
 
 /** The trade that undoes this one. */
 export const reverseTrade = (t: TradeId): TradeId =>
-  t === 'ones_to_ten' ? 'ten_to_ones' : t === 'ten_to_ones' ? 'ones_to_ten' : t === 'tens_to_hundred' ? 'hundred_to_tens' : 'tens_to_hundred'
+  t === 'ones_to_ten'
+    ? 'ten_to_ones'
+    : t === 'ten_to_ones'
+      ? 'ones_to_ten'
+      : t === 'tens_to_hundred'
+        ? 'hundred_to_tens'
+        : t === 'hundred_to_tens'
+          ? 'tens_to_hundred'
+          : t === 'hundreds_to_thousand'
+            ? 'thousand_to_hundreds'
+            : 'hundreds_to_thousand'
 
 /**
  * The pieces of n with `k` tens traded down into ones (and, when asked and there is a hundred, a hundred traded
@@ -108,18 +130,18 @@ export const COMPARE_RULE = 'Start with the biggest place.'
 export type CompareStep = { place: PlaceId; a: number; b: number; same: boolean }
 
 /** The places to look at, biggest first: every place of the bigger number. */
-export const comparePlaces = (a: number, b: number): PlaceId[] => placesUsed(Math.max(a, b))
+export const comparePlaces = (a: number, b: number, k = false): PlaceId[] => placesUsed(Math.max(a, b), k)
 
 /** The biggest place of the two numbers: where we look first. */
-export const firstPlace = (a: number, b: number): PlaceId => comparePlaces(a, b)[0]
+export const firstPlace = (a: number, b: number, k = false): PlaceId => comparePlaces(a, b, k)[0]
 
 /** Place by place from the biggest, stopping at the first place that is different (or at the ones when all are the same). */
-export const compareSteps = (a: number, b: number): CompareStep[] => {
-  const da = digitsOf(a)
-  const db = digitsOf(b)
+export const compareSteps = (a: number, b: number, k = false): CompareStep[] => {
+  const da = digitsOf(a, k)
+  const db = digitsOf(b, k)
   const steps: CompareStep[] = []
-  for (const place of comparePlaces(a, b)) {
-    const step = { place, a: da[place], b: db[place], same: da[place] === db[place] }
+  for (const place of comparePlaces(a, b, k)) {
+    const step = { place, a: digitAt(da, place), b: digitAt(db, place), same: digitAt(da, place) === digitAt(db, place) }
     steps.push(step)
     if (!step.same) break
   }
@@ -135,8 +157,8 @@ export type CompareResult = {
 }
 
 /** What a comparison says: which is more, the sign, and the place that decides. */
-export const compareNumbers = (a: number, b: number): CompareResult => {
-  const steps = compareSteps(a, b)
+export const compareNumbers = (a: number, b: number, k = false): CompareResult => {
+  const steps = compareSteps(a, b, k)
   const last = steps[steps.length - 1]
   const relation: Relation = a === b ? 'same' : a > b ? 'more' : 'less'
   return { relation, symbol: SYMBOL_OF[relation], deciding: last && !last.same ? last.place : null, steps }

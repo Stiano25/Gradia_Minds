@@ -7,11 +7,12 @@ import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/
 import { mulberry32 } from '../../core/random'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
-import { PLACES, PLACE_WORD, columnValueText, digitInColumn, digitsOf, expandedChoices, expandedForm, expandedParts, numberToWords, placeSentence, zeroNote, type PlaceId } from '../../packs/maths/placeValue/numbers'
+import { PLACES, PLACES_K, PLACE_WORD, columnValueText, digitInColumn, digitsOf, expandedChoices, expandedForm, expandedParts, numberToWords, placeSentence, zeroNote, type PlaceId } from '../../packs/maths/placeValue/numbers'
 import { columnDecision } from '../../packs/maths/placeValue/decisions'
 import {
   TOOL_TASKS,
   placeValueNumber,
+  placeValueNumberK,
   placeValueNumbersFit,
   readChoices,
   taskForLevel,
@@ -24,7 +25,7 @@ import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } f
 import { usePvSession } from './session'
 
 /**
- * Place value chart (abstract, with words): columns H | T | O (Grade 3; Grades 1 and 2 use T | O). Digits slide into
+ * Place value chart (abstract, with words): columns H | T | O (Grade 3; Grades 1 and 2 use T | O; from 1000 up, Th | H | T | O). Digits slide into
  * columns and each column says what it is worth ("7 hundreds = 700"). Expanded form: 752 = 700 + 50 + 2, with the
  * number in words. A zero is taught as a placeholder: 705 has no tens, so we write 0.
  *
@@ -69,17 +70,20 @@ const ChartBoard = ({
 }: PlaceValueToolProps & { task: PlaceValueTask }) => {
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => ({ a: placeValueNumber(task, grade, seed) }))
-  const fits = placeValueNumbersFit(task, numbers ?? own, grade)
+  const fits = placeValueNumbersFit(task, numbers ?? own, grade, 'place_value_chart')
   const n = fits ? (numbers ?? own).a : placeValueNumber(task, grade, variant)
+  /** 1000 and up: the chart has a thousands column. */
+  const k = n >= 1000
   const setNumbers = (next: PlaceValueNumbers) => (onNumbersChange ? onNumbersChange(next) : setOwn(next))
   const key = `place_value_chart|${task}|${n}|${variant}`
   const isBuild = task === 'build'
   const isExpanded = task === 'expanded'
 
-  const columns: PlaceId[] = grade >= 3 || n >= 100 ? PLACES : ['tens', 'ones']
-  const digits = digitsOf(n)
-  const words = numberToWords(n)
-  const zero = zeroNote(n)
+  const columns: PlaceId[] = k ? PLACES_K : grade >= 3 || n >= 100 ? PLACES : ['tens', 'ones']
+  // every column on the chart has a digit (the thousands digit is there when the chart has a thousands column)
+  const digits = digitsOf(n, k) as Record<PlaceId, number>
+  const words = numberToWords(n, k)
+  const zero = zeroNote(n, k)
   const tiles = useMemo(() => shuffled(columns, variant * 7 + n), [columns.length, variant, n]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const S = usePvSession({ itemKey: key, seed: variant, representation: 'abstract', toolLevel, methodId: `place_value_chart_${task}`, onEvent })
@@ -127,7 +131,7 @@ const ChartBoard = ({
   const complete = (m: typeof mode, helped = false) => {
     setPhase('done')
     setActive(null)
-    S.setSay({ text: `${expandedForm(n)} = ${n}.`, tone: 'good' })
+    S.setSay({ text: `${expandedForm(n, k)} = ${n}.`, tone: 'good' })
     onEvent?.({ type: 'step_done', step: 0, helped })
     S.finish(m)
   }
@@ -223,17 +227,17 @@ const ChartBoard = ({
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) complete(S.modeRef.current, true)
-    else S.setSay({ text: `Not quite. ${PLACES.filter((p) => columns.includes(p)).map((p) => columnValueText(digits[p], p)).join(', ')}.${zero ? ` ${zero}` : ''}`, tone: 'bad' })
+    else S.setSay({ text: `Not quite. ${columns.map((p) => columnValueText(digits[p], p)).join(', ')}.${zero ? ` ${zero}` : ''}`, tone: 'bad' })
   }
 
   const expChoices = useMemo(() => {
-    const list = expandedChoices(n)
+    const list = expandedChoices(n, k)
     const shift = variant % list.length
     return [...list.slice(shift), ...list.slice(0, shift)]
-  }, [n, variant])
+  }, [n, k, variant])
 
   const onPickForm = (form: string) => {
-    const right = expandedForm(n)
+    const right = expandedForm(n, k)
     if (form === right) {
       S.emitStep({ step: 'check', outcome: wrong.length >= 2 ? 'helped' : 'correct', errorKind: null })
       complete(S.modeRef.current, wrong.length >= 2)
@@ -243,7 +247,7 @@ const ChartBoard = ({
     S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'calculation' })
     const next = [...wrong, form]
     setWrong(next)
-    const help = expandedParts(n).map((p) => columnValueText(p.digit, p.place)).join(', ')
+    const help = expandedParts(n, k).map((p) => columnValueText(p.digit, p.place)).join(', ')
     if (next.length >= 2) complete(S.modeRef.current, true)
     else S.setSay({ text: `Not quite. Each digit is worth its column: ${help}.`, tone: 'bad' })
   }
@@ -291,7 +295,7 @@ const ChartBoard = ({
       }
     }
     list.push({
-      say: `${expandedForm(n)} = ${n}. ${words}.${zero ? ` ${zero}` : ''}`,
+      say: `${expandedForm(n, k)} = ${n}. ${words}.${zero ? ` ${zero}` : ''}`,
       tone: 'good',
       run: (done) => {
         S.setSolved(true)
@@ -317,8 +321,10 @@ const ChartBoard = ({
   }, [autoStart, key])
 
   const onNew = () => {
-    let next = placeValueNumber(task, grade, variant + 1)
-    for (let k = 2; k < 12 && next === n; k++) next = placeValueNumber(task, grade, variant + k)
+    // a number from the thousands steps (above 1000) is followed by another one from them
+    const pick = (v: number) => (n > 1000 ? placeValueNumberK(task, v) : placeValueNumber(task, grade, v))
+    let next = pick(variant + 1)
+    for (let j = 2; j < 12 && next === n; j++) next = pick(variant + j)
     setVariant((v) => v + 1)
     setNumbers({ a: next })
   }
@@ -331,15 +337,15 @@ const ChartBoard = ({
 
   // ---- drawing ------------------------------------------------------------------------------------------------
 
-  const title = S.solved ? placeSentence(n) : isBuild ? `Build ${n}` : isExpanded ? `Write ${n} in expanded form` : 'What number is in the chart?'
+  const title = S.solved ? placeSentence(n, k) : isBuild ? `Build ${n}` : isExpanded ? `Write ${n} in expanded form` : 'What number is in the chart?'
   const slots = columns.map((pl) => {
     const d = placed[pl]
     const has = isBuild ? d !== undefined : shown(pl)
     const value = has ? columnValueText(digits[pl], pl) : ''
     return (
       <div key={pl} className="min-w-0 space-y-1 text-center">
-        <p className="rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-sm font-bold text-white sm:text-base">
-          {PLACE_WORD[pl].label} <span className="opacity-70">({PLACE_WORD[pl].letter})</span>
+        <p className="rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-xs font-bold text-white sm:text-base">
+          {PLACE_WORD[pl].label} <span className="hidden opacity-70 sm:inline">({PLACE_WORD[pl].letter})</span>
         </p>
         <button
           type="button"
@@ -373,7 +379,7 @@ const ChartBoard = ({
       <div className="space-y-3 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-2 sm:p-3">
         {isBuild && (
           <div className="flex flex-wrap items-center gap-3">
-            <MiniBlocks hundreds={digits.hundreds} tens={digits.tens} ones={digits.ones} />
+            <MiniBlocks thousands={k ? digits.thousands : 0} hundreds={digits.hundreds} tens={digits.tens} ones={digits.ones} />
             <p className="font-brand-body text-base font-bold text-brand-ink">In words: {words}</p>
           </div>
         )}
@@ -381,7 +387,7 @@ const ChartBoard = ({
         {phase === 'none' && mode !== 'show' ? (
           <p className="p-3 text-slate-600">Press Show me, Let me try or On my own to start.</p>
         ) : (
-          <div className={`grid gap-2 ${columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>{slots}</div>
+          <div className={`grid gap-2 ${columns.length === 4 ? 'grid-cols-4' : columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>{slots}</div>
         )}
         {isBuild && phase === 'work' && childTurn && !S.solved && (
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Digits to place">

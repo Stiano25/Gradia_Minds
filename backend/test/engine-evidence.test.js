@@ -64,3 +64,22 @@ test('ms and hintsUsed are clamped', () => {
 test('engine_step guess chance is 0.1', () => {
   assert.equal(guessForAttempt({ interactionType: 'engine_step' }), 0.1);
 });
+
+test('a wrong pick from a named mistake is recorded with its id and class', () => {
+  const r = buildEngineEvidence({ lesson, body: body({ correct: false, errorKind: 'calculation', mistake: 'forgot_carry' }) });
+  assert.equal(r.misconceptionKey, 'engine:calculation');
+  assert.equal(r.responseValue.errorKind, 'calculation');
+  assert.equal(r.responseValue.mistake, 'forgot_carry');
+  assert.equal(r.responseValue.mistakeClass, 'regroup');
+  const f = buildEngineEvidence({ lesson, body: body({ correct: false, errorKind: 'calculation', mistake: 'near_one_more' }) });
+  assert.equal(f.responseValue.mistakeClass, 'facts');
+});
+
+test('unlabelled, unknown or correct picks carry no mistake fields', () => {
+  const none = buildEngineEvidence({ lesson, body: body({ correct: false, errorKind: 'calculation' }) });
+  assert.equal('mistake' in none.responseValue, false);
+  const unknown = buildEngineEvidence({ lesson, body: body({ correct: false, errorKind: 'calculation', mistake: 'zzz' }) });
+  assert.equal('mistakeClass' in unknown.responseValue, false);
+  const ok = buildEngineEvidence({ lesson, body: body({ mistake: 'forgot_carry' }) });
+  assert.equal('mistake' in ok.responseValue, false);
+});

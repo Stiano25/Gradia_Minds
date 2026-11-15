@@ -81,6 +81,8 @@ export type StepResult = {
   routineStep: RoutineStepId | 'decision'
   outcome: StepOutcome
   errorKind: StepErrorKind | null
+  /** The named mistake behind a wrong pick (core/mistakes.ts MistakeKind), when the chip came from one. errorKind stays 'calculation'. */
+  mistake?: string
   /** Which decision was asked (always set when errorKind is 'decision'; see core/decision.ts). */
   decisionId?: string
   /** Tools with a ladder: the level the child was on (see core/toolLadder.ts). */

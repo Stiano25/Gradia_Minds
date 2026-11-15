@@ -1,6 +1,7 @@
 import { getNext, getMap, submitRound, submitReview, markWhy, StepPathError } from '../services/stepPathService.js';
 import { User } from '../../models/User.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
+import { mistakeClass } from '../../engine/core/mistakes.js';
 
 const getUserId = (req) => req.user?.id || null;
 
@@ -45,12 +46,19 @@ const cleanMistakes = (v) => {
       const o = { kind: m.kind.slice(0, 40) };
       if (typeof m.itemId === 'string' && m.itemId) o.itemId = m.itemId.slice(0, 80);
       if (typeof m.value === 'number' && Number.isFinite(m.value)) o.value = m.value;
+      if (typeof m.mistake === 'string' && mistakeClass(m.mistake)) {
+        o.mistake = m.mistake;
+        o.mistakeClass = mistakeClass(m.mistake);
+      }
       return o;
     });
   return out.length ? out : undefined;
 };
 
+const cleanWay = (v) => (v === 'A' || v === 'B' || v === 'C' ? v : undefined);
+
 const resultBody = (body) => ({
+  way: cleanWay(body.way),
   stepId: String(body.stepId || ''),
   correct: body.correct === true,
   hinted: body.hinted === true,

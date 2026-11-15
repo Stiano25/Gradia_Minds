@@ -3,7 +3,7 @@
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
   nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack,
-  isDuplicateRound, DUPLICATE_WINDOW_MS
+  isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay
 } from '../../engine/rules/path.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
 
@@ -56,6 +56,12 @@ const cleanState = (raw, step) => {
   const rv = s.review;
   if (!rv || typeof rv !== 'object' || !finite(rv.intervalMs) || !finite(rv.ease) || !finite(rv.count) || (rv.dueAt !== null && !finite(rv.dueAt))) return null;
   if (s.status === 'finished' && rv.dueAt === null) return null;
+  // waysClean is optional (old saved states have none); a malformed tally is dropped rather than failing the whole state.
+  if (s.waysClean !== undefined) {
+    const w = s.waysClean;
+    if (!w || typeof w !== 'object' || Array.isArray(w)) { s = { ...s }; delete s.waysClean; }
+    else s = { ...s, waysClean: Object.fromEntries(['A', 'B', 'C'].map((k) => [k, Number.isInteger(w[k]) && w[k] > 0 ? w[k] : 0])) };
+  }
   return s;
 };
 
@@ -90,7 +96,8 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   const lastTwo = (state?.rounds || []).slice(-2);
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
   if (next.type === 'review') return { ...next, title, childTitle, activity: buildReviewActivity(step, state, { grade, seed, content }) };
-  return { ...next, title, childTitle, showReason, activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
+  const teachingWay = nextTeachingWay(step, state);
+  return { ...next, title, childTitle, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
 const SECTION_TITLES = {
@@ -135,7 +142,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
-  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes }, now) => {
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
@@ -144,12 +151,12 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
       return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
     const isClean = !!correct && !hinted;
-    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes }, now) };
+    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes, way }, now) };
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {
       after[target.id] = startLearning(after[target.id]);
-      after[stepId] = noteStepBack(after[stepId]);
+      after[stepId] = noteStepBack(after[stepId], !(step.stepBackTo || []).includes(target.id));
     } else if (shouldPark(skillMap, step, after, now)) {
       after[stepId] = park(after[stepId], now);
     }

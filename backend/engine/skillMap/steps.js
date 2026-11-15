@@ -4,9 +4,29 @@
 // doc lists several for one stage), 'word' = a word problem story type with the levels to use.
 // why: {decision} = an engine decision id (alsoDecisions = more from the same row), {text, isNew} = a question not built yet.
 // A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c) / minOperand (the biggest of a, b, c is at least this), from its own title; see limits.js.
+// A step may declare ways: ['A','B','C'] (A move things, B drawing, C real life). Optional; no step declares it yet. A step with ways
+// finishes only when its normal finish rule is met AND it has clean (correct, no hint) rounds in at least two different ways (rules/path.js).
+// A step may carry summary: one plain line saying what the child learns. Separate from outcome (official curriculum text, or null); used where outcome is null.
+// A step may carry stepBackTo: [ids]. Where a child is sent after 3 wrong rounds, tried before buildsOn (rules/path.js stepBackTarget); each id must be earlier in the map, teachable and open. If none qualifies, buildsOn is used. Does not change buildsOn, prerequisites or unlocking.
 // A pack stage may carry only:"tens" (column board): the numbers are two multiples of 10, so only the tens column changes.
 
 export const SKILL_STEPS = [
+  {
+    id: "1C0",
+    grade: 1,
+    subStrand: "concept",
+    title: "Find the one that is the same",
+    childTitle: "Find the same",
+    kind: "added",
+    stages: [
+      {"tool":"compare_sets","kind":"pack","task":"compare_match"},
+    ],
+    buildsOn: [],
+    why: {"decision":"compare_how_check"},
+    gap: null,
+    outcome: null,
+    summary: "Find the one that is the same.",
+  },
   {
     id: "1C1",
     grade: 1,
@@ -17,7 +37,7 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"sorting","kind":"pack"},
     ],
-    buildsOn: [],
+    buildsOn: ["1C0"],
     why: {"decision":"sort_rule"},
     gap: null,
     outcome: "sort and group objects according to different attributes within the classroom",
@@ -32,7 +52,7 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"compare_sets","kind":"pack","task":"compare_match"},
     ],
-    buildsOn: [],
+    buildsOn: ["1C0"],
     why: {"decision":"compare_how_check"},
     gap: null,
     outcome: "pair and match objects in the environment",
@@ -77,10 +97,11 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"quick_looks","kind":"pack","task":"look_dice","tasks":["look_dice","look_frame","look_scatter"]},
     ],
-    buildsOn: [],
+    buildsOn: ["1C0"],
     why: {"decision":"subitise_how_many"},
     gap: null,
     outcome: null,
+    summary: "Tell how many from 1 to 6 at a glance, no counting.",
   },
   {
     id: "1C6",
@@ -96,6 +117,7 @@ export const SKILL_STEPS = [
     why: {"decision":"count_touch_once"},
     gap: null,
     outcome: null,
+    summary: "Count things one by one, touching each only once.",
   },
   {
     id: "1C7",
@@ -207,6 +229,7 @@ export const SKILL_STEPS = [
     why: {"decision":"build_teen"},
     gap: null,
     outcome: null,
+    summary: "Learn that 11 to 19 are ten and some more.",
   },
   {
     id: "1W5",
@@ -271,6 +294,7 @@ export const SKILL_STEPS = [
     why: {"decision":"compare_bigger"},
     gap: null,
     outcome: null,
+    summary: "Tell which of two numbers is more.",
   },
   {
     id: "1W9",
@@ -302,6 +326,7 @@ export const SKILL_STEPS = [
     why: {"decision":"bond_missing"},
     gap: null,
     outcome: null,
+    summary: "Learn pairs of numbers that make 5 and 10.",
   },
   {
     id: "1A2",
@@ -442,6 +467,7 @@ export const SKILL_STEPS = [
     why: {"decision":"make_ten_first"},
     gap: null,
     outcome: null,
+    summary: "Add by making a ten first, with answers 11 to 18.",
   },
   {
     id: "1S1",
@@ -541,6 +567,7 @@ export const SKILL_STEPS = [
     why: {"decision":"story_type"},
     gap: null,
     outcome: null,
+    summary: "Find how many more one group has than another.",
   },
   {
     id: "1S7",
@@ -650,10 +677,11 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"place_value_chart","kind":"pack","task":"expanded"},
     ],
-    buildsOn: ["2W2"],
+    buildsOn: ["2W2","1W4"],
     why: null,
     gap: null,
     outcome: null,
+    summary: "Break a number into hundreds, tens and ones.",
   },
   {
     id: "2W4",
@@ -670,6 +698,7 @@ export const SKILL_STEPS = [
     why: {"decision":"compare_place","alsoDecisions":["compare_symbol"]},
     gap: null,
     outcome: null,
+    summary: "Compare two numbers using < and >.",
   },
   {
     id: "2W5",
@@ -732,6 +761,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fr_which_equal"},
     gap: null,
     outcome: null,
+    summary: "Learn that equal shares are fair shares.",
   },
   {
     id: "2F2",
@@ -817,6 +847,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["2A1","2A2"],
+    stepBackTo: ["2W2","2W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add a 2-digit number to a 1-digit number without and with regrouping with sum not exceeding 100",
@@ -849,7 +880,7 @@ export const SKILL_STEPS = [
       {"tool":"column_board","kind":"pack","task":"column_add"},
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
-    buildsOn: ["2A2"],
+    buildsOn: ["2A2","1A6"],
     why: {"decision":"tens_with_tens"},
     gap: null,
     outcome: "add a 2-digit number to a 2-digit number without and with regrouping, with sum not exceeding 100",
@@ -868,6 +899,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["2A3","2A5"],
+    stepBackTo: ["2W2","2W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add a 2-digit number to a 2-digit number without and with regrouping, with sum not exceeding 100",
@@ -934,7 +966,7 @@ export const SKILL_STEPS = [
       {"tool":"count_up_missing","kind":"method"},
       {"kind":"word","storyType":"taking_away","levels":[0,1,2]},
     ],
-    buildsOn: ["2S2"],
+    buildsOn: ["2S2","1S5"],
     why: null,
     gap: null,
     outcome: "work out missing numbers in subtraction of up to 2-digit numbers",
@@ -968,10 +1000,12 @@ export const SKILL_STEPS = [
       {"tool":"column_board","kind":"pack","task":"column_subtract"},
       {"kind":"word","storyType":"taking_away","levels":[0,1,2]},
     ],
-    buildsOn: ["2S1"],
+    buildsOn: ["2S1","1S4"],
+    stepBackTo: ["2W2","2W3"],
     why: {"decision":"untie_when"},
     gap: null,
     outcome: null,
+    summary: "Take away when you must swap a ten for ones.",
   },
   {
     id: "2M1",
@@ -988,12 +1022,14 @@ export const SKILL_STEPS = [
     why: {"decision":"group_equal"},
     gap: null,
     outcome: null,
+    summary: "Learn what equal groups are and make some.",
   },
   {
     id: "2M2",
     grade: 2,
     subStrand: "multiplication",
     title: "Multiplication is repeated addition, numbers 1 to 5, up to 5 times",
+    maxAnswer: 25,
     childTitle: "Adding the same again",
     kind: "core",
     stages: [
@@ -1018,7 +1054,7 @@ export const SKILL_STEPS = [
       {"tool":"arrays","kind":"pack","task":"array_read"},
       {"kind":"word","storyType":"equal_groups","levels":[0,1,2]},
     ],
-    buildsOn: ["2M2"],
+    buildsOn: ["2M2","1A4"],
     why: {"decision":"story_type"},
     gap: null,
     outcome: "write repeated addition sentences as multiplication, using '×' sign",
@@ -1082,9 +1118,12 @@ export const SKILL_STEPS = [
     childTitle: "Write with divide",
     kind: "core",
     stages: [
+      {"tool":"divide_ways","kind":"pack","task":"divide_say"},
+      {"tool":"divide_ways","kind":"pack","task":"divide_tiles"},
+      {"tool":"divide_ways","kind":"pack","task":"divide_bar"},
       {"kind":"word","storyType":"sharing","levels":[0,1,2]},
     ],
-    buildsOn: ["2D2"],
+    buildsOn: ["2D2","1S2"],
     why: {"decision":"story_type"},
     gap: null,
     outcome: "use '÷' sign in writing division sentences",
@@ -1094,6 +1133,7 @@ export const SKILL_STEPS = [
     grade: 2,
     subStrand: "division",
     title: "Divide up to 25 by 2, 3, 4 and 5, no remainder",
+    maxOperand: 25,
     childTitle: "Share up to 25",
     kind: "core",
     stages: [
@@ -1146,12 +1186,12 @@ export const SKILL_STEPS = [
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack"},
-      {"tool":"base_ten","kind":"pack"},
-      {"tool":"place_value_chart","kind":"pack"},
+      {"tool":"base_ten","kind":"pack","thousands":true},
+      {"tool":"place_value_chart","kind":"pack","thousands":true},
     ],
     buildsOn: ["2W2"],
     why: {"decision":"trade_when"},
-    gap: "Tools reach 1,000 only as 10 hundreds with a note; no thousand piece or thousands column",
+    gap: "Bundles show 1,000 as 10 big bundles with a note; the thousand cube and the thousands column are in base ten and the place value chart",
     outcome: "identify place value up to thousands",
   },
   {
@@ -1168,6 +1208,7 @@ export const SKILL_STEPS = [
     why: {"decision":"zero_place"},
     gap: null,
     outcome: null,
+    summary: "Learn why a zero holds a place in a number.",
   },
   {
     id: "3W4",
@@ -1199,6 +1240,7 @@ export const SKILL_STEPS = [
     why: {"decision":"compare_place"},
     gap: null,
     outcome: null,
+    summary: "Tell which of two numbers up to 1,000 is bigger.",
   },
   {
     id: "3W6",
@@ -1277,6 +1319,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fg_groups"},
     gap: null,
     outcome: "identify 1/2, 1/4 and 1/8 as part of a group",
+    summary: "Find half of a group of things.",
   },
   {
     id: "3F3",
@@ -1292,6 +1335,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fg_groups"},
     gap: null,
     outcome: "identify 1/2, 1/4 and 1/8 as part of a group",
+    summary: "Find a quarter or an eighth of a group of things.",
   },
   {
     id: "3F4",
@@ -1307,6 +1351,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fc_tap_bigger"},
     gap: null,
     outcome: null,
+    summary: "Tell which of two fractions is bigger, like 1/2 and 1/4.",
   },
   {
     id: "3A1",
@@ -1342,6 +1387,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["3A1","2A6"],
+    stepBackTo: ["3W2","3W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add a 3-digit number to up to a 2-digit number with single regrouping with sum not exceeding 1000",
@@ -1390,6 +1436,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["3A2","3A4"],
+    stepBackTo: ["3W2","3W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add two 3-digit numbers with single regrouping with sum not exceeding 1000",
@@ -1399,6 +1446,8 @@ export const SKILL_STEPS = [
     grade: 3,
     subStrand: "addition",
     title: "Missing numbers in addition patterns to 1,000",
+    minOperand: 100,
+    maxAnswer: 1000,
     childTitle: "Missing add numbers to 1,000",
     kind: "core",
     stages: [
@@ -1458,15 +1507,19 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"taking_away","levels":[0,1,2]},
     ],
     buildsOn: ["3S1","2S5"],
+    stepBackTo: ["3W2","3W3"],
     why: {"decision":"untie_when","alsoDecisions":["untie_zero"]},
     gap: null,
     outcome: "subtract up to 3-digit numbers involving missing numbers with single regrouping",
+    summary: "Take away when you must swap a hundred or a ten.",
   },
   {
     id: "3S3",
     grade: 3,
     subStrand: "subtraction",
     title: "Missing numbers in subtraction",
+    minOperand: 100,
+    maxAnswer: 999,
     childTitle: "Find the missing part",
     kind: "core",
     stages: [
@@ -1477,12 +1530,15 @@ export const SKILL_STEPS = [
     why: {"decision":"add_finds_gap"},
     gap: null,
     outcome: "subtract up to 3-digit numbers involving missing numbers with single regrouping",
+    summary: "Find the missing number in a take-away.",
   },
   {
     id: "3S4",
     grade: 3,
     subStrand: "subtraction",
     title: "Missing numbers in subtraction patterns to 1,000",
+    minOperand: 100,
+    maxAnswer: 1000,
     childTitle: "Missing patterns to 1,000",
     kind: "core",
     stages: [
@@ -1512,6 +1568,7 @@ export const SKILL_STEPS = [
     why: {"decision":"array_turn_answer"},
     gap: null,
     outcome: "multiply single digit numbers by numbers 1-10 in different contexts",
+    summary: "Learn the times tables for 6 to 10.",
   },
   {
     id: "3M2",
@@ -1527,6 +1584,7 @@ export const SKILL_STEPS = [
     why: {"decision":"story_type"},
     gap: null,
     outcome: "multiply single digit numbers by numbers 1-10 in different contexts",
+    summary: "Use times tables to solve stories about equal groups.",
   },
   {
     id: "3D1",

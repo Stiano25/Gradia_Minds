@@ -8,25 +8,27 @@
  * Comparing: look at the biggest place first. If it is the same, go to the next place. The first place that
  * is different decides.
  */
-import { PLACES, PLACE_WORD, digitsOf, placesUsed } from './numbers.js';
-export const piecesOf = (n) => digitsOf(n);
-export const piecesValue = (p) => p.hundreds * 100 + p.tens * 10 + p.ones;
-export const samePieces = (a, b) => a.hundreds === b.hundreds && a.tens === b.tens && a.ones === b.ones;
-/** Tidy: fewer than ten ones and fewer than ten tens (the way a number is normally built). */
-export const isTidy = (p) => p.ones < 10 && p.tens < 10;
+import { PLACES, PLACE_WORD, digitAt, digitsOf, placesUsed } from './numbers.js';
+export const piecesOf = (n, k = false) => digitsOf(n, k);
+export const piecesValue = (p) => (p.thousands ?? 0) * 1000 + p.hundreds * 100 + p.tens * 10 + p.ones;
+export const samePieces = (a, b) => (a.thousands ?? 0) === (b.thousands ?? 0) && a.hundreds === b.hundreds && a.tens === b.tens && a.ones === b.ones;
+/** Tidy: fewer than ten ones and fewer than ten tens (and, with a thousand piece, fewer than ten hundreds). */
+export const isTidy = (p) => p.ones < 10 && p.tens < 10 && (p.thousands === undefined || p.hundreds < 10);
 export const TRADES = {
     ones_to_ten: { from: 'ones', to: 'tens', takes: 10, gives: 1, say: 'Ten ones make one ten.' },
     tens_to_hundred: { from: 'tens', to: 'hundreds', takes: 10, gives: 1, say: 'Ten tens make one hundred.' },
+    hundreds_to_thousand: { from: 'hundreds', to: 'thousands', takes: 10, gives: 1, say: 'Ten hundreds make one thousand.' },
     ten_to_ones: { from: 'tens', to: 'ones', takes: 1, gives: 10, say: 'One ten is the same as ten ones.' },
     hundred_to_tens: { from: 'hundreds', to: 'tens', takes: 1, gives: 10, say: 'One hundred is the same as ten tens.' },
+    thousand_to_hundreds: { from: 'thousands', to: 'hundreds', takes: 1, gives: 10, say: 'One thousand is the same as ten hundreds.' },
 };
-export const canTrade = (p, t) => p[TRADES[t].from] >= TRADES[t].takes;
+export const canTrade = (p, t) => digitAt(p, TRADES[t].from) >= TRADES[t].takes;
 /** The pieces after a trade. The value never changes. A trade that cannot happen leaves the pieces alone. */
 export const applyTrade = (p, t) => {
     if (!canTrade(p, t))
         return p;
     const d = TRADES[t];
-    return { ...p, [d.from]: p[d.from] - d.takes, [d.to]: p[d.to] + d.gives };
+    return { ...p, [d.from]: digitAt(p, d.from) - d.takes, [d.to]: digitAt(p, d.to) + d.gives };
 };
 /**
  * The next trade on the way from the pieces you have to the pieces you want (same value), or null when there
@@ -35,6 +37,19 @@ export const applyTrade = (p, t) => {
 export const nextTrade = (have, want) => {
     if (piecesValue(have) !== piecesValue(want) || samePieces(have, want))
         return null;
+    // the thousand piece (only when a thousands place is in play): thousands are settled first
+    const haveK = have.thousands ?? 0;
+    const wantK = want.thousands ?? 0;
+    if (haveK > wantK)
+        return 'thousand_to_hundreds';
+    if (haveK < wantK) {
+        if (have.hundreds >= 10)
+            return 'hundreds_to_thousand';
+        if (have.tens >= 10)
+            return 'tens_to_hundred';
+        if (have.ones >= 10)
+            return 'ones_to_ten';
+    }
     if (have.hundreds > want.hundreds)
         return 'hundred_to_tens';
     if (have.hundreds < want.hundreds) {
@@ -74,7 +89,17 @@ export const tradeProgress = (have, want, t) => {
     return left(applyTrade(have, t)) < left(have);
 };
 /** The trade that undoes this one. */
-export const reverseTrade = (t) => t === 'ones_to_ten' ? 'ten_to_ones' : t === 'ten_to_ones' ? 'ones_to_ten' : t === 'tens_to_hundred' ? 'hundred_to_tens' : 'tens_to_hundred';
+export const reverseTrade = (t) => t === 'ones_to_ten'
+    ? 'ten_to_ones'
+    : t === 'ten_to_ones'
+        ? 'ones_to_ten'
+        : t === 'tens_to_hundred'
+            ? 'hundred_to_tens'
+            : t === 'hundred_to_tens'
+                ? 'tens_to_hundred'
+                : t === 'hundreds_to_thousand'
+                    ? 'thousand_to_hundreds'
+                    : 'hundreds_to_thousand';
 /**
  * The pieces of n with `k` tens traded down into ones (and, when asked and there is a hundred, a hundred traded
  * down into tens first). Same value as n. Used for "trade up" starts.
@@ -94,16 +119,16 @@ export const RELATION_OF = { '>': 'more', '<': 'less', '=': 'same' };
 export const SYMBOL_WORDS = { '>': 'is more than', '<': 'is less than', '=': 'is the same as' };
 export const COMPARE_RULE = 'Start with the biggest place.';
 /** The places to look at, biggest first: every place of the bigger number. */
-export const comparePlaces = (a, b) => placesUsed(Math.max(a, b));
+export const comparePlaces = (a, b, k = false) => placesUsed(Math.max(a, b), k);
 /** The biggest place of the two numbers: where we look first. */
-export const firstPlace = (a, b) => comparePlaces(a, b)[0];
+export const firstPlace = (a, b, k = false) => comparePlaces(a, b, k)[0];
 /** Place by place from the biggest, stopping at the first place that is different (or at the ones when all are the same). */
-export const compareSteps = (a, b) => {
-    const da = digitsOf(a);
-    const db = digitsOf(b);
+export const compareSteps = (a, b, k = false) => {
+    const da = digitsOf(a, k);
+    const db = digitsOf(b, k);
     const steps = [];
-    for (const place of comparePlaces(a, b)) {
-        const step = { place, a: da[place], b: db[place], same: da[place] === db[place] };
+    for (const place of comparePlaces(a, b, k)) {
+        const step = { place, a: digitAt(da, place), b: digitAt(db, place), same: digitAt(da, place) === digitAt(db, place) };
         steps.push(step);
         if (!step.same)
             break;
@@ -111,8 +136,8 @@ export const compareSteps = (a, b) => {
     return steps;
 };
 /** What a comparison says: which is more, the sign, and the place that decides. */
-export const compareNumbers = (a, b) => {
-    const steps = compareSteps(a, b);
+export const compareNumbers = (a, b, k = false) => {
+    const steps = compareSteps(a, b, k);
     const last = steps[steps.length - 1];
     const relation = a === b ? 'same' : a > b ? 'more' : 'less';
     return { relation, symbol: SYMBOL_OF[relation], deciding: last && !last.same ? last.place : null, steps };

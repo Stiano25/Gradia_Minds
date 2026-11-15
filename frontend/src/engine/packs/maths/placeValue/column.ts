@@ -14,7 +14,8 @@ import type { DecisionPoint } from '../../../core/decision'
 import type { PackContrast, PackDecision } from '../../../core/registry'
 import { makeContrastSet, type ContrastGenerators, type ContrastSet } from '../../../core/contrast'
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random'
-import { PLACES, PLACE_VALUE, PLACE_WORD, digitsOf, inBand, placesUsed, type NumberBand, type PlaceId } from './numbers'
+import { columnRegroups, wrongColumnTotals, type ColumnSlip, type MistakeKind } from '../../../core/mistakes'
+import { PLACES, PLACE_VALUE, PLACE_WORD, digitAt, digitsOf, inBand, placesUsed, type NumberBand, type PlaceId } from './numbers'
 
 export type ColumnOp = 'add' | 'subtract'
 
@@ -103,7 +104,7 @@ const above = (p: PlaceId, places: PlaceId[]): PlaceId | null => {
   const i = places.indexOf(p)
   return i > 0 ? places[i - 1] : null
 }
-const ONE_OF_NEXT: Record<PlaceId, string> = { ones: 'ten', tens: 'hundred', hundreds: 'thousand' }
+const ONE_OF_NEXT: Record<PlaceId, string> = { ones: 'ten', tens: 'hundred', hundreds: 'thousand', thousands: 'ten thousand' }
 
 const manyOf = (p: PlaceId) => PLACE_WORD[p].many
 const oneOf = (p: PlaceId) => PLACE_WORD[p].one
@@ -210,7 +211,7 @@ export const columnPlan = (op: ColumnOp, a: number, b: number): ColumnPlan => {
   const da = digitsOf(a)
   const db = digitsOf(b)
   const answer = columnAnswer(op, a, b)
-  const start: ColumnFrame = { cells: Object.fromEntries(places.map((p) => [p, emptyCell(da[p], db[p])])), focus: null }
+  const start: ColumnFrame = { cells: Object.fromEntries(places.map((p) => [p, emptyCell(digitAt(da, p), digitAt(db, p))])), focus: null }
   const steps: ColumnStep[] = []
   let cur = copyFrame(start, 'ones')
   const order = places.slice().reverse()
@@ -360,14 +361,20 @@ export const columnWritten = (f: ColumnFrame): number => PLACES.reduce((s, p) =>
 export const columnStepAt = (plan: ColumnPlan, done: number): ColumnStep | null => plan.steps[done] ?? null
 
 /** Buttons for a column total or a difference: the right number and near misses (one off, ten off, the numbers the wrong way round). */
-export const columnChips = (right: number, top?: number, bottom?: number): number[] => {
+export const columnChips = (right: number, top?: number, bottom?: number, slip?: ColumnSlip): number[] =>
+  columnChipList(right, top, bottom, slip).map((c) => c.value)
+
+/** The same buttons with the named mistake behind each wrong one (kind is undefined for the right total and for plain near misses). */
+export const columnChipList = (right: number, top?: number, bottom?: number, slip?: ColumnSlip): { value: number; kind?: MistakeKind }[] => {
+  // A regrouping column: the wrong buttons come from named mistakes (see core/mistakes.ts), not from one off.
+  if (slip && columnRegroups(slip)) return [{ value: right }, ...wrongColumnTotals(slip, 3).map((c) => ({ value: c.value, kind: c.kind }))].sort((x, y) => x.value - y.value)
   const out = new Set<number>([right])
   const extra = top !== undefined && bottom !== undefined ? [Math.abs(top - bottom)] : []
   for (const c of [...extra, right + 1, right - 1, right >= 10 ? right - 10 : right + 10, right + 2]) {
     if (out.size >= 4) break
     if (c >= 0 && c <= 19 && !out.has(c)) out.add(c)
   }
-  return [...out].sort((x, y) => x - y)
+  return [...out].sort((x, y) => x - y).map((value) => ({ value }))
 }
 
 // ---- Look-alikes: the same shape of sum, a different decision ------------------------------------------------------

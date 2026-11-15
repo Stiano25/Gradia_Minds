@@ -22,6 +22,7 @@ import { SHARE_TASKS, shareScene } from './sharePlates'
 import { DECIDE_TASKS, shareGroupLookAlikes, shareOrGroupScene } from './shareOrGroup'
 import { BACK_TASKS, backScene } from './backHops'
 import { FAMILY_TASKS, familyScene } from './factFamily'
+import { DIVIDE_TASKS, divideScene } from './divideWays'
 
 export { GP_TOOL_IDS, GP_TOOL_TASKS, GP_TOOL_GRADES, GP_TASK_GRADES }
 export type { GpTool, GpTask }
@@ -35,6 +36,7 @@ export const GP_TOOL_LABELS: Record<GpTool, string> = {
   share_or_group: 'Sharing or grouping?',
   repeated_subtraction: 'Repeated subtraction',
   fact_family: 'Multiplication and division link',
+  divide_ways: 'Divide three ways',
 }
 
 export const GP_TASK_LABELS: Record<GpTask, { label: string; short: string }> = {
@@ -52,6 +54,9 @@ export const GP_TASK_LABELS: Record<GpTask, { label: string; short: string }> = 
   back_hops: { label: 'Hops back', short: '12 − 3 − 3 − 3 − 3 = 0: four hops, so 12 ÷ 3 = 4 (Grades 2 and 3)' },
   family_array: { label: 'Fact family from an array', short: '3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4 from one array' },
   family_groups: { label: 'Fact family from groups', short: '3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4 from equal groups' },
+  divide_say: { label: 'Say the division', short: '12 shared into 3 equal groups is 4 in each group: 12 ÷ 3 = 4 (Grades 2 and 3)' },
+  divide_tiles: { label: 'Write the division with tiles', short: 'Touch the number tiles in order to write 12 ÷ 3 = 4 (Grades 2 and 3)' },
+  divide_bar: { label: 'Bar model of the division', short: 'One bar for all 12, cut into 3 equal parts of 4: 12 ÷ 3 = 4 (Grades 2 and 3)' },
 }
 
 // ---- Tool ladders ------------------------------------------------------------------------------------------
@@ -99,6 +104,12 @@ export const FAMILY_LADDER: ToolLadder = [
   { level: 1, id: 'from_equal_groups', label: 'From equal groups', short: 'The same four facts from equal groups', status: 'live' },
 ]
 
+export const DIVIDE_LADDER: ToolLadder = [
+  { level: 0, id: 'say_it', label: 'Say it', short: '12 shared into 3 equal groups is 4 in each group: 12 ÷ 3 = 4', status: 'live' },
+  { level: 1, id: 'write_it', label: 'Write it with tiles', short: 'Touch the tiles in order to write the division sentence', status: 'live' },
+  { level: 2, id: 'bar_it', label: 'Bar model', short: 'One bar for the whole, cut into equal parts', status: 'live' },
+]
+
 export const GP_LADDERS: Record<GpTool, ToolLadder> = {
   equal_groups: EQUAL_LADDER,
   arrays: ARRAYS_LADDER,
@@ -108,6 +119,7 @@ export const GP_LADDERS: Record<GpTool, ToolLadder> = {
   share_or_group: DECIDE_LADDER,
   repeated_subtraction: BACK_LADDER,
   fact_family: FAMILY_LADDER,
+  divide_ways: DIVIDE_LADDER,
 }
 
 /** The task a tool plays at a ladder level when none is asked for. */
@@ -128,6 +140,8 @@ export const gpTaskForLevel = (tool: GpTool, level: number): GpTask => {
       return BACK_TASKS[0]
     case 'fact_family':
       return FAMILY_TASKS[Math.min(l, FAMILY_TASKS.length - 1)]
+    case 'divide_ways':
+      return DIVIDE_TASKS[Math.min(l, DIVIDE_TASKS.length - 1)]
     default:
       return TEN_TASKS[0]
   }
@@ -179,6 +193,8 @@ export const buildGpScene = (tool: GpTool, o: GpSceneOptions) => {
       return backScene(o)
     case 'fact_family':
       return familyScene(o)
+    case 'divide_ways':
+      return divideScene(o)
     default:
       return timesTenScene(o)
   }
@@ -282,6 +298,12 @@ const DECISION_SPECS: DecisionSpec[] = [
   { id: 'fam_share', tool: 'fact_family', task: 'family_array' },
   { id: 'fam_group', tool: 'fact_family', task: 'family_array' },
   { id: 'fam_odd', tool: 'fact_family', task: 'family_array' },
+  { id: 'div_sign', tool: 'divide_ways', task: 'divide_say' },
+  { id: 'div_each', tool: 'divide_ways', task: 'divide_say' },
+  { id: 'div_read', tool: 'divide_ways', task: 'divide_say' },
+  { id: 'div_tile', tool: 'divide_ways', task: 'divide_tiles' },
+  { id: 'div_part', tool: 'divide_ways', task: 'divide_bar' },
+  { id: 'div_bar_sentence', tool: 'divide_ways', task: 'divide_bar' },
 ]
 
 /** A real decision (or tap) from a scene, found by id: the first seed and grade that asks it. */
@@ -309,5 +331,6 @@ export const GP_PATTERNS: PackPattern[] = [
   { id: 'share_turns', tool: 'sharing_plates', note: 'Deal in turn: each plate gets one, then one more. Every plate always has the same, and putting more on at once gives the same answer.', grades: [2, 3] },
   { id: 'back_hop_next', tool: 'repeated_subtraction', note: 'Every hop takes away the same: take it away again to find the next landing (12, 9, 6, 3, 0). The number of hops is the answer to the division.', grades: [2, 3] },
   { id: 'fact_family_same', tool: 'fact_family', note: 'Three numbers make four facts: 3 × 4 = 12, 4 × 3 = 12, 12 ÷ 3 = 4 and 12 ÷ 4 = 3. Division undoes multiplication.', grades: [2, 3] },
+  { id: 'divide_three_ways', tool: 'divide_ways', note: 'The same sharing, three ways: say it (12 shared into 3 equal groups is 4 in each), write it with tiles (12 ÷ 3 = 4) and draw it as a bar cut into 3 equal parts of 4.', grades: [2, 3] },
   { id: 'times_ten_next', tool: 'times_ten', note: 'Each bundle adds one ten: 10, 20, 30. n tens is n × 10.', grades: [2, 3] },
 ]
