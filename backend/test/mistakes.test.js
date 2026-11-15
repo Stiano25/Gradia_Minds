@@ -82,3 +82,18 @@ test('column totals: named, unique, in 0 to 19, never the right total; matches t
 test('a column that does not regroup keeps the old chips', () => {
   assert.deepEqual(columnChips(7, 3, 4, { op: 'add', top: 3, bottom: 4, carryIn: 0 }), columnChips(7, 3, 4));
 });
+
+test('every wrong choice has a stable kind and a class', async () => {
+  const { mistakeClass } = await import('../engine/core/mistakes.js');
+  const w = wrongAnswers('add', 38, 5, 4);
+  assert.equal(find(w, 33).kind, 'forgot_carry');
+  assert.equal(mistakeClass('forgot_carry'), 'regroup');
+  assert.equal(mistakeClass('took_away_instead'), 'facts');
+  assert.equal(mistakeClass('near_one_more'), 'facts');
+  assert.equal(mistakeClass('nope'), null);
+  assert.equal(mistakeClass(undefined), null);
+  for (const op of ['add', 'subtract'])
+    for (const c of wrongAnswers(op, 83, 47, 5)) assert.ok(mistakeClass(c.kind), c.kind);
+  const slip = { op: 'add', top: 8, bottom: 5, carryIn: 1 };
+  for (const c of wrongColumnTotals(slip, 3)) assert.ok(mistakeClass(c.kind), c.kind);
+});

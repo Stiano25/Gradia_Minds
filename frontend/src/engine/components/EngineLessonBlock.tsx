@@ -8,7 +8,7 @@ import { SystemDrivenContext } from '../core/SystemDriven'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 
 /** A wrong pick: the kind, the item, and the tapped value when the tool reports one. */
-export type ItemMistake = { kind: string; itemId?: string; value?: number }
+export type ItemMistake = { kind: string; itemId?: string; value?: number; mistake?: string }
 export type ItemResult = { correct: boolean; hinted: boolean; ms?: number; mistakes?: ItemMistake[] }
 
 type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean }
@@ -61,7 +61,7 @@ export const EngineLessonBlock = ({
     mistakes.current = 0
     const log = mistakeLog.current
     mistakeLog.current = []
-    for (const r of rs) if (r.outcome === 'wrong' && r.errorKind) log.push({ kind: r.errorKind, itemId: item.id })
+    for (const r of rs) if (r.outcome === 'wrong' && r.errorKind) log.push({ kind: r.errorKind, itemId: item.id, ...(r.mistake ? { mistake: r.mistake } : {}) })
     const correct = rs.length > 0 ? rs.every((r) => r.outcome === 'correct') : missed === 0
     onItemResult?.(item, {
       correct,
@@ -78,6 +78,7 @@ export const EngineLessonBlock = ({
         correct,
         hintsUsed: rs.reduce((n, r) => n + (r.hintsUsed || 0), 0),
         errorKind: rs.find((r) => r.errorKind)?.errorKind ?? null,
+        mistake: rs.find((r) => r.errorKind && r.mistake)?.mistake ?? null,
         toolLevel: last?.toolLevel ?? null,
         methodId: last?.methodId ?? null,
         ms: rs.length > 0 ? rs.reduce((n, r) => n + (r.ms || 0), 0) : null,

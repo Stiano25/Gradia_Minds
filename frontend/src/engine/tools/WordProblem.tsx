@@ -201,7 +201,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     return `${equation}.`
   }
 
-  const emitResult = (step: RoutineStepId, outcome: StepOutcome, errorKind: StepErrorKind | null, decisionId?: string) => {
+  const emitResult = (step: RoutineStepId, outcome: StepOutcome, errorKind: StepErrorKind | null, decisionId?: string, mistake?: string) => {
     const m = modeRef.current
     if (m === 'idle' || m === 'show') return
     onEventRef.current?.({
@@ -217,6 +217,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
         outcome,
         errorKind,
         ...(decisionId ? { decisionId } : {}),
+        ...(mistake ? { mistake } : {}),
         hintsUsed: misses.current[step] ?? 0,
         ms: Date.now() - startAt.current,
       },
@@ -250,11 +251,11 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     finishStep(step, true)
   }
 
-  const miss = (kind: StepErrorKind, opts?: { say?: string; decisionId?: string }) => {
+  const miss = (kind: StepErrorKind, opts?: { say?: string; decisionId?: string; mistake?: string }) => {
     const step = steps[stepRef.current]
     misses.current[step] = (misses.current[step] ?? 0) + 1
     guide.miss()
-    emitResult(step, 'wrong', kind, opts?.decisionId)
+    emitResult(step, 'wrong', kind, opts?.decisionId, opts?.mistake)
     if (misses.current[step] >= 2) doItForChild(step)
     else setSay({ text: opts?.say ?? MISS_NOTES[kind], tone: 'bad' })
   }
@@ -338,13 +339,13 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     patch({ sign: true })
     afterBuild(p)
   }
-  const onAnswer = (v: number) => {
+  const onAnswer = (v: number, mistake?: string) => {
     if (v === story.answer) {
       patch({ answered: true })
       finishStep('check', false)
     } else {
       setWrong((w) => [...w, v])
-      miss('calculation')
+      miss('calculation', { mistake })
     }
   }
 

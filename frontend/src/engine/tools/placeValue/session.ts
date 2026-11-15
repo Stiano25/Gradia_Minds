@@ -84,7 +84,7 @@ export const usePvSession = ({
   }
 
   /** A step_result for something that is not a decision (a trade, a read number). */
-  const emitStep = (o: { step: 'build' | 'check'; outcome: StepOutcome; errorKind: StepErrorKind | null; hints?: number }) => {
+  const emitStep = (o: { step: 'build' | 'check'; outcome: StepOutcome; errorKind: StepErrorKind | null; hints?: number; mistake?: string }) => {
     const md = modeRef.current
     if (md !== 'try' && md !== 'alone') return
     onEventRef.current?.({
@@ -99,6 +99,7 @@ export const usePvSession = ({
         routineStep: o.step,
         outcome: o.outcome,
         errorKind: o.errorKind,
+        ...(o.mistake ? { mistake: o.mistake } : {}),
         toolLevel,
         methodId,
         hintsUsed: o.hints ?? 0,

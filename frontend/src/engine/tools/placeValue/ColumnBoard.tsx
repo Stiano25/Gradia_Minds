@@ -7,7 +7,7 @@ import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
 import { PLACE_VALUE, PLACE_WORD, type PlaceId } from '../../packs/maths/placeValue/numbers'
-import { columnChips, columnPlan, type ColumnCell, type ColumnFrame, type ColumnOp, type ColumnStep } from '../../packs/maths/placeValue/column'
+import { columnChipList, columnPlan, type ColumnCell, type ColumnFrame, type ColumnOp, type ColumnStep } from '../../packs/maths/placeValue/column'
 import { TOOL_TASKS, columnPairAtLevel, placeValueNumbersFit, type PlaceValueNumbers, type PlaceValueTask } from '../../packs/maths/placeValue/items'
 import { BigBundleArt, BundleArt, StickArt } from './art'
 import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } from './Shell'
@@ -274,7 +274,7 @@ const Board = ({
     ask(point, () => applyStep(0, () => { S.setSay({ text: sayOf(cur) }); later(() => runStep(1), 1200) }), p)
   }
 
-  const onChip = (c: number) => {
+  const onChip = (c: number, mistake?: string) => {
     if (!childTurn || phase !== 'work' || decision.active || busy || !cur || (cur.kind !== 'sum' && cur.kind !== 'take')) return
     const idx = done
     if (c === cur.total) {
@@ -284,7 +284,7 @@ const Board = ({
       return
     }
     guide.miss()
-    S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'calculation' })
+    S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'calculation', mistake })
     wrongRef.current = [...wrongRef.current, c]
     setWrong(wrongRef.current)
     if (wrongRef.current.length >= 2) {
@@ -387,7 +387,8 @@ const Board = ({
   // ---- guide: in we do the next control pulses; in you do only after a miss ---------------------------------------------------
 
   const controlsOn = phase === 'work' && childTurn && !S.solved && !decision.active && !busy && cur !== null
-  const chips = controlsOn && cur && (cur.kind === 'sum' || cur.kind === 'take') ? columnChips(cur.total ?? 0, cellOf(frame, cur.place).top, cellOf(frame, cur.place).bottom, { op, top: cellOf(frame, cur.place).top, bottom: cellOf(frame, cur.place).bottom, carryIn: cellOf(frame, cur.place).carryIn, was: cellOf(frame, cur.place).was }) : []
+  const chipList = controlsOn && cur && (cur.kind === 'sum' || cur.kind === 'take') ? columnChipList(cur.total ?? 0, cellOf(frame, cur.place).top, cellOf(frame, cur.place).bottom, { op, top: cellOf(frame, cur.place).top, bottom: cellOf(frame, cur.place).bottom, carryIn: cellOf(frame, cur.place).carryIn, was: cellOf(frame, cur.place).was }) : []
+  const chips = chipList.map((c) => c.value)
   const rightKey = !controlsOn || !cur ? null : cur.kind === 'start' ? 'head-ones' : cur.kind === 'sum' || cur.kind === 'take' ? `chip-${cur.total}` : cur.kind === 'carry' || cur.kind === 'need' ? `act-${cur.yes ? 'yes' : 'no'}` : null
   usePulse(() => (rightKey ? refs.current[rightKey] : null), guide.on && rightKey !== null, `${rightKey}-${done}`)
 
@@ -533,7 +534,7 @@ const Board = ({
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {chips.length > 0 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Pick the answer for this column">
-          {chips.map((c) => (
+          {chipList.map(({ value: c, kind }) => (
             <button
               key={c}
               type="button"
@@ -541,7 +542,7 @@ const Board = ({
                 refs.current[`chip-${c}`] = el
               }}
               disabled={wrong.includes(c)}
-              onClick={() => onChip(c)}
+              onClick={() => onChip(c, kind)}
               className={answerButtonClass}
             >
               {c}

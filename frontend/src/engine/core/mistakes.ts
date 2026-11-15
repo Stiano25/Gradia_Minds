@@ -4,7 +4,34 @@
  * Mirrors backend/engine/core/mistakes.js (generated: npm run gen:engine).
  */
 export type MistakeOp = 'add' | 'subtract'
-export type MistakeChoice = { value: number; mistake: string }
+/** Stable machine ids for the named mistakes. The label (`mistake`) is wording for people and may change; the kind may not. */
+export type MistakeKind =
+  | 'forgot_carry' | 'added_to_tens' | 'took_away_instead' | 'kept_ten_and_carried'
+  | 'smaller_from_larger' | 'untied_no_take' | 'added_instead' | 'zero_when_smaller' | 'took_from_tens'
+  | 'forgot_carried_bundle' | 'carried_bundle_twice' | 'left_out_ten' | 'unused_untied_ten' | 'forgot_take_one' | 'untied_ten_again'
+  | 'near_one_more' | 'near_one_less' | 'near_ten_more' | 'near_ten_less' | 'near_two_more' | 'near_two_less'
+/** 'regroup' = a carry or untie slip; 'facts' = a plain wrong number (near miss, wrong operation). */
+export type MistakeClass = 'regroup' | 'facts'
+export type MistakeChoice = { value: number; mistake: string; kind: MistakeKind }
+
+const FACTS_KINDS: ReadonlySet<string> = new Set<MistakeKind>([
+  'took_away_instead', 'added_instead',
+  'near_one_more', 'near_one_less', 'near_ten_more', 'near_ten_less', 'near_two_more', 'near_two_less',
+])
+
+const KNOWN_KINDS: ReadonlySet<string> = new Set<MistakeKind>([
+  'forgot_carry', 'added_to_tens', 'took_away_instead', 'kept_ten_and_carried',
+  'smaller_from_larger', 'untied_no_take', 'added_instead', 'zero_when_smaller', 'took_from_tens',
+  'forgot_carried_bundle', 'carried_bundle_twice', 'left_out_ten', 'unused_untied_ten', 'forgot_take_one', 'untied_ten_again',
+  'near_one_more', 'near_one_less', 'near_ten_more', 'near_ten_less', 'near_two_more', 'near_two_less',
+])
+
+/** Which kind of slip a mistake id is: a regroup slip or a facts slip. Unknown or missing ids give null. */
+export const mistakeClass = (kind: string | null | undefined): MistakeClass | null => {
+  if (!kind || typeof kind !== 'string') return null
+  if (FACTS_KINDS.has(kind)) return 'facts'
+  return KNOWN_KINDS.has(kind) ? 'regroup' : null
+}
 
 /** The digits of n, ones first. */
 const digitsLow = (n: number): number[] => {
@@ -56,32 +83,32 @@ const answerOf = (op: MistakeOp, a: number, b: number) => (op === 'add' ? a + b 
 const addCandidates = (a: number, b: number): MistakeChoice[] => {
   const out: MistakeChoice[] = []
   const carry = addRegroups(a, b)
-  if (carry) out.push({ value: byColumn(a, b, (x, y) => (x + y) % 10), mistake: 'forgot to carry' })
-  if (b < 10 && a >= 10) out.push({ value: a + b * 10, mistake: 'added to the tens digit' })
-  out.push({ value: Math.abs(a - b), mistake: 'took away instead of adding' })
-  if (carry) out.push({ value: a + b + 10, mistake: 'kept the ten and carried it too' })
+  if (carry) out.push({ value: byColumn(a, b, (x, y) => (x + y) % 10), mistake: 'forgot to carry', kind: 'forgot_carry' })
+  if (b < 10 && a >= 10) out.push({ value: a + b * 10, mistake: 'added to the tens digit', kind: 'added_to_tens' })
+  out.push({ value: Math.abs(a - b), mistake: 'took away instead of adding', kind: 'took_away_instead' })
+  if (carry) out.push({ value: a + b + 10, mistake: 'kept the ten and carried it too', kind: 'kept_ten_and_carried' })
   return out
 }
 
 const subtractCandidates = (a: number, b: number): MistakeChoice[] => {
   const out: MistakeChoice[] = []
   const untie = subtractRegroups(a, b)
-  out.push({ value: byColumn(a, b, (x, y) => Math.abs(x - y)), mistake: 'subtracted the smaller digit from the larger in each column' })
-  if (untie) out.push({ value: a - b + 10, mistake: 'untied a ten but did not take it from the next column' })
-  out.push({ value: a + b, mistake: 'added instead of subtracted' })
-  if (untie) out.push({ value: byColumn(a, b, (x, y) => (x >= y ? x - y : 0)), mistake: 'wrote 0 when the top digit was smaller' })
-  if (b < 10 && a >= 10) out.push({ value: a - b * 10, mistake: 'took it from the tens digit' })
+  out.push({ value: byColumn(a, b, (x, y) => Math.abs(x - y)), mistake: 'subtracted the smaller digit from the larger in each column', kind: 'smaller_from_larger' })
+  if (untie) out.push({ value: a - b + 10, mistake: 'untied a ten but did not take it from the next column', kind: 'untied_no_take' })
+  out.push({ value: a + b, mistake: 'added instead of subtracted', kind: 'added_instead' })
+  if (untie) out.push({ value: byColumn(a, b, (x, y) => (x >= y ? x - y : 0)), mistake: 'wrote 0 when the top digit was smaller', kind: 'zero_when_smaller' })
+  if (b < 10 && a >= 10) out.push({ value: a - b * 10, mistake: 'took it from the tens digit', kind: 'took_from_tens' })
   return out
 }
 
 /** Last resort when there are too few named mistakes: numbers close to the answer, still labelled. */
 const nearMisses = (right: number): MistakeChoice[] => [
-  { value: right + 1, mistake: 'counted one too many' },
-  { value: right - 1, mistake: 'counted one too few' },
-  { value: right + 10, mistake: 'one ten too many' },
-  { value: right - 10, mistake: 'one ten too few' },
-  { value: right + 2, mistake: 'counted two too many' },
-  { value: right - 2, mistake: 'counted two too few' },
+  { value: right + 1, mistake: 'counted one too many', kind: 'near_one_more' },
+  { value: right - 1, mistake: 'counted one too few', kind: 'near_one_less' },
+  { value: right + 10, mistake: 'one ten too many', kind: 'near_ten_more' },
+  { value: right - 10, mistake: 'one ten too few', kind: 'near_ten_less' },
+  { value: right + 2, mistake: 'counted two too many', kind: 'near_two_more' },
+  { value: right - 2, mistake: 'counted two too few', kind: 'near_two_less' },
 ]
 
 /** Keeps the whole numbers from 0 up to `max` that are not the right answer, first of each value. */
@@ -147,16 +174,16 @@ export const wrongColumnTotals = (s: ColumnSlip, count = 3): MistakeChoice[] => 
   const right = s.op === 'add' ? s.top + s.bottom + carryIn : s.top - s.bottom
   const list: MistakeChoice[] = []
   if (s.op === 'add') {
-    if (carryIn > 0) list.push({ value: s.top + s.bottom, mistake: 'forgot the carried bundle' })
-    list.push({ value: Math.abs(s.top - s.bottom), mistake: 'took away instead of adding' })
-    if (carryIn > 0) list.push({ value: right + 1, mistake: 'added the carried bundle twice' })
-    if (right >= 10) list.push({ value: right - 10, mistake: 'left out the bundle of ten' })
+    if (carryIn > 0) list.push({ value: s.top + s.bottom, mistake: 'forgot the carried bundle', kind: 'forgot_carried_bundle' })
+    list.push({ value: Math.abs(s.top - s.bottom), mistake: 'took away instead of adding', kind: 'took_away_instead' })
+    if (carryIn > 0) list.push({ value: right + 1, mistake: 'added the carried bundle twice', kind: 'carried_bundle_twice' })
+    if (right >= 10) list.push({ value: right - 10, mistake: 'left out the bundle of ten', kind: 'left_out_ten' })
   } else {
     const was = s.was ?? null
-    if (was !== null && s.top > was) list.push({ value: Math.abs(was - s.bottom), mistake: 'did not use the untied ten: subtracted the smaller from the larger' })
-    if (was !== null && s.top < was) list.push({ value: right + 1, mistake: 'forgot to take one off after untying' })
-    list.push({ value: s.top + s.bottom, mistake: 'added instead of subtracted' })
-    if (was !== null && s.top > was) list.push({ value: right - 10, mistake: 'took away the untied ten again' })
+    if (was !== null && s.top > was) list.push({ value: Math.abs(was - s.bottom), mistake: 'did not use the untied ten: subtracted the smaller from the larger', kind: 'unused_untied_ten' })
+    if (was !== null && s.top < was) list.push({ value: right + 1, mistake: 'forgot to take one off after untying', kind: 'forgot_take_one' })
+    list.push({ value: s.top + s.bottom, mistake: 'added instead of subtracted', kind: 'added_instead' })
+    if (was !== null && s.top > was) list.push({ value: right - 10, mistake: 'took away the untied ten again', kind: 'untied_ten_again' })
   }
   const named = tidy(list, right, 19)
   const picked = named.slice(0, count)

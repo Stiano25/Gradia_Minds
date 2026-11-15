@@ -4,6 +4,7 @@
  * Pure: no database. "Watch me" (show) items are never evidence.
  */
 import { outcomeKey } from '../utils/outcomeKey.js';
+import { mistakeClass } from './core/mistakes.js';
 
 const fail = (status, error) => ({ error, status });
 const clampInt = (n, lo, hi) => Math.min(hi, Math.max(lo, Math.round(n)));
@@ -20,6 +21,7 @@ export const buildEngineEvidence = ({ lesson, body }) => {
     return fail(400, 'hintsUsed must be a number >= 0');
   }
   if (!isOptionalString(b.errorKind)) return fail(400, 'errorKind must be a string or null');
+  if (!isOptionalString(b.mistake)) return fail(400, 'mistake must be a string or null');
   if (!isOptionalString(b.methodId)) return fail(400, 'methodId must be a string or null');
   if (b.toolLevel != null && typeof b.toolLevel !== 'string' && typeof b.toolLevel !== 'number') {
     return fail(400, 'toolLevel must be a string, number or null');
@@ -44,6 +46,8 @@ export const buildEngineEvidence = ({ lesson, body }) => {
   const hintsUsed = clampInt(Number(b.hintsUsed), 0, 50);
   const ms = b.ms == null ? null : clampInt(Number(b.ms), 0, 600000);
   const errorKind = b.errorKind || null;
+  // The named mistake behind a wrong pick (core/mistakes.js). Only known ids are kept; the class is worked out here.
+  const mistake = !b.correct && errorKind && mistakeClass(b.mistake) ? b.mistake : null;
 
   return {
     learningOutcomeKey: outcomeKey(outcomeText),
@@ -58,6 +62,7 @@ export const buildEngineEvidence = ({ lesson, body }) => {
       toolLevel: b.toolLevel ?? null,
       hintsUsed,
       errorKind,
+      ...(mistake ? { mistake, mistakeClass: mistakeClass(mistake) } : {}),
       mode: item.mode
     },
     responseTimeMs: ms

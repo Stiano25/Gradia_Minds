@@ -282,10 +282,12 @@ export const columnWritten = (f) => PLACES.reduce((s, p) => s + PLACE_VALUE[p] *
 /** The step the child is on after `done` steps (null at the end). */
 export const columnStepAt = (plan, done) => plan.steps[done] ?? null;
 /** Buttons for a column total or a difference: the right number and near misses (one off, ten off, the numbers the wrong way round). */
-export const columnChips = (right, top, bottom, slip) => {
+export const columnChips = (right, top, bottom, slip) => columnChipList(right, top, bottom, slip).map((c) => c.value);
+/** The same buttons with the named mistake behind each wrong one (kind is undefined for the right total and for plain near misses). */
+export const columnChipList = (right, top, bottom, slip) => {
     // A regrouping column: the wrong buttons come from named mistakes (see core/mistakes.ts), not from one off.
     if (slip && columnRegroups(slip))
-        return [right, ...wrongColumnTotals(slip, 3).map((c) => c.value)].sort((x, y) => x - y);
+        return [{ value: right }, ...wrongColumnTotals(slip, 3).map((c) => ({ value: c.value, kind: c.kind }))].sort((x, y) => x.value - y.value);
     const out = new Set([right]);
     const extra = top !== undefined && bottom !== undefined ? [Math.abs(top - bottom)] : [];
     for (const c of [...extra, right + 1, right - 1, right >= 10 ? right - 10 : right + 10, right + 2]) {
@@ -294,7 +296,7 @@ export const columnChips = (right, top, bottom, slip) => {
         if (c >= 0 && c <= 19 && !out.has(c))
             out.add(c);
     }
-    return [...out].sort((x, y) => x - y);
+    return [...out].sort((x, y) => x - y).map((value) => ({ value }));
 };
 const addSet = (seed, grade) => {
     const rand = fresh(seed, 'column_add');
