@@ -32,7 +32,7 @@ Grade 1 has 4 sub-strands and 36 steps, 7 of them added and 1 stretch. The engin
 | 1C0 (added) | Find the one the same (matching). First Grade 1 skill; also the step-back for 1C1, 1C2 and 1C5 | Compare sets: match (no real same/different task yet) | none | *none needed* |
 | 1C1 | Sort objects by one rule (colour, shape, size) | Sorting | none | What rule did you use? (sort\_rule) |
 | 1C2 | Pair and match objects one to one | Compare sets: match | none | How can you check which has more? (compare\_how\_check) |
-| 1C3 | Order objects smallest to biggest and back | Order objects (wired in steps.js; the column board is also used in 1A6 and 1A7) | 1C1 | Why does the order flip when you go back? *new* |
+| 1C3 | Order objects smallest to biggest and back | Sorting tool, order_size (wired in steps.js) | 1C1 | Why does the order flip when you go back? *new* |
 | 1C4 | Make and continue a pattern with objects | Patterns | 1C1 | What comes next, and how do you know? (pattern\_next) |
 | 1C5 (added) | See 1 to 6 without counting | Quick looks: dice, ten frame, scatter | none | How did you see it so fast? (subitise) |
 | 1C6 (added) | Count objects, touching each once | Counting: in a line, then scattered | 1C2 | Why touch each one only once? (count\_touch\_once) |
@@ -62,7 +62,7 @@ Grade 1 has 4 sub-strands and 36 steps, 7 of them added and 1 stretch. The engin
 | 1A2 | Adding is putting groups together | Count them all (counting tray) | 1C6 | *none needed* |
 | 1A3 | Use + and = in a sentence | Word problems, joining, levels 0 to 1 | 1A2 | Is this a joining story? (story\_type) |
 | 1A4 | Add two single digits, sum up to 10 | Count all → count on (number line) | 1A2, 1A1 | Why start from the bigger number? (count\_on\_start) · Which line do we use? (line\_which) |
-| 1A5 | Add three single digits, sum up to 10 | Make-10-first method (wired in steps.js) | 1A4, 1A1 | Which two make 10 first? *new* |
+| 1A5 | Add three single digits, sum up to 10 | add_three method (wired in steps.js) | 1A4, 1A1 | Which two make 10 first? *new* |
 | 1A6 | Add a 2-digit and a 1-digit number, no regrouping, sum up to 100 | Count on → hundred chart: add by moving. **Count on stops at 17 in Grade 1; column board starts at Grade 2** | 1A4, 1W5 | Why only the ones change? *new* |
 | 1A7 | Add multiples of 10 up to 100, vertically | Skip count by 10 → hundred chart. **Vertical form needs column board, Grade 2 only** | 1W5 | Why do only the tens change? *new* |
 | 1A8 | Missing numbers in addition patterns to 100 | Skip count → hundred chart: missing | 1A6 | *none needed* |
@@ -119,7 +119,7 @@ Grade 2 has 7 sub-strands and 32 steps, 4 added and 1 stretch. Every step builds
 | 2A1 | Make a ten to add, sum 11 to 18 | Ten frame: make a ten | 1A1, 1W4 | Why fill the ten first? (make\_ten\_first) |
 | 2A2 | Add a 2-digit and a 1-digit number, no regrouping | Count on → column board: no carry | 1A6, 2W2 | Which column do we start with? (column\_start) |
 | 2A3 | Add a 2-digit and a 1-digit number, with regrouping | Jump to the next ten → column board: carry once | 2A1, 2A2 | When do we carry? (carry\_when) |
-| 2A4 | Add three single digits, sum up to 20 | Make-10-first method (wired in steps.js) | 1A5, 2A1 | Which two make 10 first? *new* |
+| 2A4 | Add three single digits, sum up to 20 | add_three method (wired in steps.js) | 1A5, 2A1 | Which two make 10 first? *new* |
 | 2A5 | Add two 2-digit numbers, no regrouping | Add the tens, then the ones → column board | 2A2 | Why add tens with tens? *new* |
 | 2A6 | Add two 2-digit numbers, with regrouping, sum up to 100 | Add tens then ones → column board: carry once | 2A3, 2A5 | When do we carry? (carry\_when) |
 | 2A7 | Missing numbers in addition patterns to 100 | Count up to find the missing number → hundred chart | 2A5, 1A8 | *none needed* |
@@ -190,7 +190,7 @@ Grade 3 has 7 sub-strands and 28 steps, 2 added and 1 stretch. Gaps: bundles and
 | --- | --- | --- | --- | --- |
 | 3A1 | Add a 3-digit and up to a 2-digit number, no regrouping | Count on → add tens, then ones → column board | 2A5, 3W2 | Which column do we start with? (column\_start) |
 | 3A2 | The same, with one regrouping, sum up to 1,000 | Jump to the next ten → column board: carry once | 3A1, 2A6 | When do we carry? (carry\_when) |
-| 3A3 | Add three single digits, sum up to 27 | Make-10-first method (wired in steps.js) | 2A4 | Which two make 10 first? *new* |
+| 3A3 | Add three single digits, sum up to 27 | add_three method (wired in steps.js) | 2A4 | Which two make 10 first? *new* |
 | 3A4 | Add two 3-digit numbers, no regrouping | Column board. **The number line method only adds a 2-digit second number** | 3A1 | Why add hundreds with hundreds? *new* |
 | 3A5 | Add two 3-digit numbers, one regrouping, sum up to 1,000 | Column board: carry once | 3A2, 3A4 | When do we carry? (carry\_when) |
 | 3A6 | Missing numbers in addition patterns to 1,000 | Count up to find the missing number | 3A4, 2A7 | *none needed* |
