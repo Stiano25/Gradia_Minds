@@ -233,7 +233,7 @@ export const NumericEntryLive = ({
       </div>
 
       {flash && (
-        <p className={`text-base font-bold ${flash.correct ? 'text-emerald-800' : 'text-red-800'}`}>
+        <p className={`text-base font-bold ${flash.correct ? 'text-emerald-800' : 'text-amber-800'}`}>
           {flash.correct ? flashCopy.correct : flashCopy.incorrect}
           {!flash.correct && flash.expectedValue != null
             ? ` The answer is ${flash.expectedValue}.`

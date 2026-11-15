@@ -107,6 +107,17 @@ const SECTION_TITLES = {
 const sectionTitle = (key) => SECTION_TITLES[key] || String(key).split(/[_\s]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
 /**
+ * Units for the guided path (Grades 1-3): stretches of the path, each ending in a badge. For now a unit is one sub-strand group.
+ * This is the only place that decides the grouping, so a real curriculum unit grouping can replace it later.
+ * Takes the sections buildMap made and returns [{ id, title, done, total, badge: { earned }, steps }] in the same order.
+ */
+export const unitsFromSections = (sections) => sections.map((s) => ({
+  id: s.key, title: s.title, done: s.done, total: s.total,
+  badge: { earned: s.total > 0 && s.done === s.total },
+  steps: s.steps
+}));
+
+/**
  * The learner's whole map for a grade, in skill-map order, grouped by sub-strand. Read only.
  * done = saved status 'finished'; current = the step nextActivity picks (same call as getNext), unless it is already finished (a due review),
  * in which case it stays 'done' and currentStepId still names it; everything else is 'locked'. 'open' is not used: the engine only ever plays the current step.
@@ -130,7 +141,7 @@ export const buildMap = (states, grade, now) => {
     if (finished) section.done += 1;
     section.steps.push({ id: step.id, title: step.childTitle || step.title, state, stars: null });
   }
-  return { grade: Number(grade), currentStepId, sections };
+  return { grade: Number(grade), currentStepId, sections, units: unitsFromSections(sections) };
 };
 
 /** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */

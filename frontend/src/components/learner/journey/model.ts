@@ -8,6 +8,15 @@ export type Pt = { x: number; y: number }
 
 export const LEARN_PATH = '/learner/learn'
 
+/**
+ * Guided path (Grades 1-3 with unit data): the map with its units standing in as sections, so every board draws
+ * one stretch per unit and ends it with a badge. Older grades, or a map without units, come back unchanged.
+ */
+export const isGuided = (map: PathMap): boolean => map.grade >= 1 && map.grade <= 3 && !!map.units && map.units.length > 0
+
+export const guidedView = (map: PathMap): PathMap =>
+  isGuided(map) ? { ...map, sections: map.units!.map((u) => ({ key: u.id, title: u.title, done: u.done, total: u.total, steps: u.steps })) } : map
+
 /** The current stop is the one named by currentStepId, not just any step marked current. */
 export const statusOf = (step: PathMapStep, currentStepId: string | null): StopStatus => {
   if (currentStepId && step.id === currentStepId) return 'current'

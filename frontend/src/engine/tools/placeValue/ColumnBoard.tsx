@@ -407,7 +407,7 @@ const Board = ({
             className={`relative inline-flex ${gone ? 'opacity-30' : ''}`}
           >
             {UNIT_ART[place]}
-            {gone && <span className="absolute inset-0 flex items-center justify-center font-brand text-lg font-bold text-red-600">×</span>}
+            {gone && <span className="absolute inset-0 flex items-center justify-center font-brand text-lg font-bold text-[#B45309]">×</span>}
           </span>
         )
       })}

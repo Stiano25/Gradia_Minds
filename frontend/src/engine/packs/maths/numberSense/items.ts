@@ -22,12 +22,13 @@ import { BOND_ANY, BOND_TASKS, bondScene, type BondTask } from './bonds'
 import { SORT_TASKS, sortScene, type SortTask } from './sorting'
 import { GROW_STEPS, NUMBER_STEPS, PATTERN_TASKS, patternScene, type PatternTask } from './patterns'
 import { ORDINAL_TASKS, ordinalLookAlikes, ordinalMax, ordinalRange, ordinalScene, type OrdinalTask } from './ordinals'
+import { GUESS_RULE_TASKS, guessRuleScene, type GuessRuleTask } from './guessRule'
 import { WORDS_TASKS, buildFits, trickyFor, wordLookAlikes, wordsMatchRange, wordsScene, type WordsTask } from './words'
 
 export { NS_TOOL_IDS }
 export type { NsTool }
 
-export type NsTask = QuickTask | CountTask | CompareTask | BondTask | SortTask | PatternTask | OrdinalTask | WordsTask
+export type NsTask = QuickTask | CountTask | CompareTask | BondTask | SortTask | PatternTask | OrdinalTask | WordsTask | GuessRuleTask
 
 /** Grade 1 is the main grade; older children use the same tools for gaps (the numbers fit the grade). */
 export const NS_TOOL_GRADES: Record<NsTool, number[]> = {
@@ -39,6 +40,7 @@ export const NS_TOOL_GRADES: Record<NsTool, number[]> = {
   patterns: [1, 2, 3],
   ordinals: [1, 2, 3],
   number_words: [1, 2, 3],
+  guess_rule: [1, 2, 3],
 }
 
 /** What each tool can be asked to do (the first task is the safe fallback). */
@@ -51,6 +53,7 @@ export const NS_TOOL_TASKS: Record<NsTool, NsTask[]> = {
   patterns: PATTERN_TASKS,
   ordinals: ORDINAL_TASKS,
   number_words: WORDS_TASKS,
+  guess_rule: GUESS_RULE_TASKS,
 }
 
 export const NS_TOOL_LABELS: Record<NsTool, string> = {
@@ -62,6 +65,7 @@ export const NS_TOOL_LABELS: Record<NsTool, string> = {
   patterns: 'Patterns',
   ordinals: 'Ordinal positions',
   number_words: 'Number words',
+  guess_rule: 'Guess my rule',
 }
 
 export const NS_TASK_LABELS: Record<NsTask, { label: string; short: string }> = {
@@ -90,6 +94,7 @@ export const NS_TASK_LABELS: Record<NsTask, { label: string; short: string }> = 
   words_match: { label: 'Match word, numeral and set', short: 'The word, the numeral and the things say the same number' },
   words_build: { label: 'Build the word', short: 'fourteen = four + teen = 10 + 4' },
   words_tricky: { label: 'Tricky words', short: 'eleven, twelve, fifteen; thirteen against thirty' },
+  rule_guess: { label: 'Guess my rule', short: 'Vibe shows in and out pairs; the child picks the rule, then gives the next output' },
 }
 
 // ---- Tool ladders ------------------------------------------------------------------------------------------
@@ -148,6 +153,10 @@ export const WORDS_LADDER: ToolLadder = [
   { level: 3, id: 'bigger_numbers', label: 'Bigger numbers', short: 'To 100 in Grade 2 and to 1000 in Grade 3', status: 'live' },
 ]
 
+export const GUESS_RULE_LADDER: ToolLadder = [
+  { level: 0, id: 'guess_the_rule', label: 'Guess my rule', short: 'Add, take away, double and skip-count rules; pick the rule, then the next output', status: 'live' },
+]
+
 export const NS_LADDERS: Record<NsTool, ToolLadder> = {
   quick_looks: QUICK_LADDER,
   counting: COUNTING_LADDER,
@@ -157,6 +166,7 @@ export const NS_LADDERS: Record<NsTool, ToolLadder> = {
   patterns: PATTERNS_LADDER,
   ordinals: ORDINALS_LADDER,
   number_words: WORDS_LADDER,
+  guess_rule: GUESS_RULE_LADDER,
 }
 
 /** The task a tool plays at a ladder level when none is asked for. */
@@ -178,6 +188,8 @@ export const nsTaskForLevel = (tool: NsTool, level: number): NsTask => {
       return at<PatternTask>(['pattern_continue', 'pattern_continue', 'pattern_grow', 'pattern_number'])
     case 'ordinals':
       return l % 2 === 0 ? 'ordinal_who' : 'ordinal_position'
+    case 'guess_rule':
+      return 'rule_guess'
     default:
       return at<WordsTask>(['words_match', 'words_build', 'words_tricky', 'words_match'])
   }
@@ -224,6 +236,8 @@ export const buildNsScene = (tool: NsTool, o: NsSceneOptions) => {
       return patternScene(o)
     case 'ordinals':
       return ordinalScene(o)
+    case 'guess_rule':
+      return guessRuleScene(o)
     default:
       return wordsScene(o)
   }
@@ -273,6 +287,7 @@ export const nsNumbersFit = (task: NsTask, grade: number, n: unknown, b: unknown
   if (task === 'pattern_grow') return GROW_STEPS[g].includes(n as number)
   if (task === 'pattern_number') return NUMBER_STEPS[g].includes(n as number)
   if (isOrdinal) return inRange(n, ordinalRange(g)) && (b === undefined || inRange(b, { min: 1, max: n as number })) && (n as number) <= ordinalMax(g)
+  if (task === 'rule_guess') return false
   if (task === 'words_match') return inRange(n, wordsMatchRange(g))
   if (task === 'words_build') return buildFits(n as number, g)
   if (task === 'words_tricky') return trickyFor(g).includes(n as number)
@@ -377,6 +392,8 @@ const DECISION_SPECS: DecisionSpec[] = [
   { id: 'build_part', tool: 'number_words', task: 'words_build' },
   { id: 'build_total', tool: 'number_words', task: 'words_build' },
   { id: 'word_tricky', tool: 'number_words', task: 'words_tricky' },
+  { id: 'rule_which', tool: 'guess_rule', task: 'rule_guess' },
+  { id: 'rule_next', tool: 'guess_rule', task: 'rule_guess' },
 ]
 
 /** A real decision (or tap) from a scene, found by id: the first seed and grade that asks it. */

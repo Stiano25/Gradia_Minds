@@ -20,6 +20,7 @@ import { BOND_ANY, BOND_TASKS, bondScene } from './bonds.js';
 import { SORT_TASKS, sortScene } from './sorting.js';
 import { GROW_STEPS, NUMBER_STEPS, PATTERN_TASKS, patternScene } from './patterns.js';
 import { ORDINAL_TASKS, ordinalLookAlikes, ordinalMax, ordinalRange, ordinalScene } from './ordinals.js';
+import { GUESS_RULE_TASKS, guessRuleScene } from './guessRule.js';
 import { WORDS_TASKS, buildFits, trickyFor, wordLookAlikes, wordsMatchRange, wordsScene } from './words.js';
 export { NS_TOOL_IDS };
 /** Grade 1 is the main grade; older children use the same tools for gaps (the numbers fit the grade). */
@@ -32,6 +33,7 @@ export const NS_TOOL_GRADES = {
     patterns: [1, 2, 3],
     ordinals: [1, 2, 3],
     number_words: [1, 2, 3],
+    guess_rule: [1, 2, 3],
 };
 /** What each tool can be asked to do (the first task is the safe fallback). */
 export const NS_TOOL_TASKS = {
@@ -43,6 +45,7 @@ export const NS_TOOL_TASKS = {
     patterns: PATTERN_TASKS,
     ordinals: ORDINAL_TASKS,
     number_words: WORDS_TASKS,
+    guess_rule: GUESS_RULE_TASKS,
 };
 export const NS_TOOL_LABELS = {
     quick_looks: 'Quick looks',
@@ -53,6 +56,7 @@ export const NS_TOOL_LABELS = {
     patterns: 'Patterns',
     ordinals: 'Ordinal positions',
     number_words: 'Number words',
+    guess_rule: 'Guess my rule',
 };
 export const NS_TASK_LABELS = {
     look_dice: { label: 'Dice patterns', short: 'Flash a dice pattern; say how many without counting' },
@@ -80,6 +84,7 @@ export const NS_TASK_LABELS = {
     words_match: { label: 'Match word, numeral and set', short: 'The word, the numeral and the things say the same number' },
     words_build: { label: 'Build the word', short: 'fourteen = four + teen = 10 + 4' },
     words_tricky: { label: 'Tricky words', short: 'eleven, twelve, fifteen; thirteen against thirty' },
+    rule_guess: { label: 'Guess my rule', short: 'Vibe shows in and out pairs; the child picks the rule, then gives the next output' },
 };
 // ---- Tool ladders ------------------------------------------------------------------------------------------
 export const QUICK_LADDER = [
@@ -128,6 +133,9 @@ export const WORDS_LADDER = [
     { level: 2, id: 'tricky_words', label: 'Tricky words', short: 'eleven, twelve, fifteen; thirteen and thirty; twelve and twenty', status: 'live' },
     { level: 3, id: 'bigger_numbers', label: 'Bigger numbers', short: 'To 100 in Grade 2 and to 1000 in Grade 3', status: 'live' },
 ];
+export const GUESS_RULE_LADDER = [
+    { level: 0, id: 'guess_the_rule', label: 'Guess my rule', short: 'Add, take away, double and skip-count rules; pick the rule, then the next output', status: 'live' },
+];
 export const NS_LADDERS = {
     quick_looks: QUICK_LADDER,
     counting: COUNTING_LADDER,
@@ -137,6 +145,7 @@ export const NS_LADDERS = {
     patterns: PATTERNS_LADDER,
     ordinals: ORDINALS_LADDER,
     number_words: WORDS_LADDER,
+    guess_rule: GUESS_RULE_LADDER,
 };
 /** The task a tool plays at a ladder level when none is asked for. */
 export const nsTaskForLevel = (tool, level) => {
@@ -157,6 +166,8 @@ export const nsTaskForLevel = (tool, level) => {
             return at(['pattern_continue', 'pattern_continue', 'pattern_grow', 'pattern_number']);
         case 'ordinals':
             return l % 2 === 0 ? 'ordinal_who' : 'ordinal_position';
+        case 'guess_rule':
+            return 'rule_guess';
         default:
             return at(['words_match', 'words_build', 'words_tricky', 'words_match']);
     }
@@ -185,6 +196,8 @@ export const buildNsScene = (tool, o) => {
             return patternScene(o);
         case 'ordinals':
             return ordinalScene(o);
+        case 'guess_rule':
+            return guessRuleScene(o);
         default:
             return wordsScene(o);
     }
@@ -241,6 +254,8 @@ export const nsNumbersFit = (task, grade, n, b, flip) => {
         return NUMBER_STEPS[g].includes(n);
     if (isOrdinal)
         return inRange(n, ordinalRange(g)) && (b === undefined || inRange(b, { min: 1, max: n })) && n <= ordinalMax(g);
+    if (task === 'rule_guess')
+        return false;
     if (task === 'words_match')
         return inRange(n, wordsMatchRange(g));
     if (task === 'words_build')
@@ -339,6 +354,8 @@ const DECISION_SPECS = [
     { id: 'build_part', tool: 'number_words', task: 'words_build' },
     { id: 'build_total', tool: 'number_words', task: 'words_build' },
     { id: 'word_tricky', tool: 'number_words', task: 'words_tricky' },
+    { id: 'rule_which', tool: 'guess_rule', task: 'rule_guess' },
+    { id: 'rule_next', tool: 'guess_rule', task: 'rule_guess' },
 ];
 /** A real decision (or tap) from a scene, found by id: the first seed and grade that asks it. */
 export const sampleDecision = (spec) => {

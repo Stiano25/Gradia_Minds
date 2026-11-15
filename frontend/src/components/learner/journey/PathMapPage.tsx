@@ -12,6 +12,8 @@ import { BadgeSpot, JourneyStop, LabelPill, TEXT_FONT, TITLE_FONT } from './Stop
 import {
   LEARN_PATH,
   focusSectionIndex,
+  guidedView,
+  isGuided,
   progressIndex,
   roadFraction,
   solveLabels,
@@ -36,10 +38,12 @@ const SectionBlock = ({
   map,
   index,
   width,
+  guided = false,
 }: {
   map: PathMap
   index: number
   width: number
+  guided?: boolean
 }) => {
   const section = map.sections[index]
   const sc = useEvScale()
@@ -94,9 +98,11 @@ const SectionBlock = ({
         style={{ height: HEADER_H }}
       >
         <div className="min-w-0">
-          <p className="text-[max(15px,calc(15_*_var(--ev-s)))] text-[#DED9EE]" style={TEXT_FONT}>
-            Part {index + 1} of {map.sections.length}
-          </p>
+          {!guided && (
+            <p className="text-[max(15px,calc(15_*_var(--ev-s)))] text-[#DED9EE]" style={TEXT_FONT}>
+              Part {index + 1} of {map.sections.length}
+            </p>
+          )}
           <h3 className="truncate text-[max(15px,calc(26_*_var(--ev-s)))] font-semibold leading-tight text-white" style={TITLE_FONT}>
             {section.title}
           </h3>
@@ -154,11 +160,11 @@ const ContinueButton = () => (
   </Link>
 )
 
-const SideList = ({ map, section }: { map: PathMap; section: PathMapSection }) => (
+const SideList = ({ map, section, guided = false }: { map: PathMap; section: PathMapSection; guided?: boolean }) => (
   <aside className={`${CARD} xl:sticky xl:top-4 xl:self-start`}>
     <div className={CARD_HEAD}>
       <h2 className={CARD_TITLE} style={TITLE_FONT}>
-        In {section.title}
+        {guided ? section.title : `In ${section.title}`}
       </h2>
     </div>
     <ol className="max-h-[calc(420_*_var(--ev-s))] space-y-[calc(4_*_var(--ev-s))] overflow-y-auto p-[calc(12_*_var(--ev-s))]">
@@ -244,8 +250,10 @@ export const PathMapPage = () => {
   if (error || !data) return <JourneyError onRetry={refetch} />
   if (data.sections.length === 0) return null
 
-  const focus = focusSectionIndex(data)
-  const focusSection = data.sections[focus]
+  const guided = isGuided(data)
+  const view = guidedView(data)
+  const focus = focusSectionIndex(view)
+  const focusSection = view.sections[focus]
 
   const scrollToSection = (i: number) => {
     const box = scrollRef.current
@@ -260,8 +268,8 @@ export const PathMapPage = () => {
 
   return (
     <div className="space-y-3 sm:space-y-[calc(16_*_var(--ev-s))]">
-      <nav aria-label="Topics" className="-mx-3 flex snap-x gap-[calc(8_*_var(--ev-s))] overflow-x-auto px-3 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
-        {data.sections.map((s, i) => {
+      {!guided && <nav aria-label="Topics" className="-mx-3 flex snap-x gap-[calc(8_*_var(--ev-s))] overflow-x-auto px-3 pb-1 sm:-mx-6 sm:px-6 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
+        {view.sections.map((s, i) => {
           const isCurrent = i === focus
           const isDone = !isCurrent && s.total > 0 && s.done === s.total
           const cls = isCurrent
@@ -283,19 +291,19 @@ export const PathMapPage = () => {
             </button>
           )
         })}
-      </nav>
+      </nav>}
       <div className="grid grid-cols-1 gap-[calc(16_*_var(--ev-s))] xl:grid-cols-[minmax(0,1fr)_340px]">
         <div
           ref={scrollRef}
           className={`${CARD} relative h-[calc(640_*_var(--ev-s))] min-h-[calc(480_*_var(--ev-s))] overflow-y-auto`}
         >
           <div ref={innerRef}>
-            {data.sections.map((_, i) => (
-              <SectionBlock key={data.sections[i].key} map={data} index={i} width={width} />
+            {view.sections.map((_, i) => (
+              <SectionBlock key={view.sections[i].key} map={view} index={i} width={width} guided={guided} />
             ))}
           </div>
         </div>
-        <SideList map={data} section={focusSection} />
+        <SideList map={view} section={focusSection} guided={guided} />
       </div>
     </div>
   )

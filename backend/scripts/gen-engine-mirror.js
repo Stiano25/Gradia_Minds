@@ -19,7 +19,7 @@ export const MIRRORED = [
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine',
   'packs/maths/storyTypes', 'packs/maths/storyMaker',
   'packs/maths/placeValue/numbers', 'packs/maths/placeValue/logic', 'packs/maths/placeValue/decisions', 'packs/maths/placeValue/chart', 'packs/maths/placeValue/column', 'packs/maths/placeValue/items', 'packs/maths/openLine',
-  'packs/maths/numberSense/shared', 'packs/maths/numberSense/quickLooks', 'packs/maths/numberSense/counting', 'packs/maths/numberSense/compareSets', 'packs/maths/numberSense/bonds', 'packs/maths/numberSense/sorting', 'packs/maths/numberSense/patterns', 'packs/maths/numberSense/ordinals', 'packs/maths/numberSense/words', 'packs/maths/numberSense/items',
+  'packs/maths/numberSense/shared', 'packs/maths/numberSense/quickLooks', 'packs/maths/numberSense/counting', 'packs/maths/numberSense/compareSets', 'packs/maths/numberSense/bonds', 'packs/maths/numberSense/sorting', 'packs/maths/numberSense/patterns', 'packs/maths/numberSense/ordinals', 'packs/maths/numberSense/words', 'packs/maths/numberSense/guessRule', 'packs/maths/numberSense/items',
   'packs/maths/groups/shared', 'packs/maths/groups/equalGroups', 'packs/maths/groups/arrays', 'packs/maths/groups/skipLine', 'packs/maths/groups/timesTen', 'packs/maths/groups/sharePlates', 'packs/maths/groups/shareOrGroup', 'packs/maths/groups/backHops', 'packs/maths/groups/factFamily', 'packs/maths/groups/divideWays', 'packs/maths/groups/items',
   'packs/maths/fractions/shared', 'packs/maths/fractions/fairShares', 'packs/maths/fractions/isItAHalf', 'packs/maths/fractions/fractionOfGroup', 'packs/maths/fractions/strips', 'packs/maths/fractions/compare', 'packs/maths/fractions/items',
   'packs/maths/index', 'packs/index'

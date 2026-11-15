@@ -11,9 +11,9 @@
 import { hashString, mulberry32, pickInt } from '../../../core/random'
 import type { DecisionPoint } from '../../../core/decision'
 
-export type NsTool = 'quick_looks' | 'counting' | 'compare_sets' | 'number_bonds' | 'sorting' | 'patterns' | 'ordinals' | 'number_words'
+export type NsTool = 'quick_looks' | 'counting' | 'compare_sets' | 'number_bonds' | 'sorting' | 'patterns' | 'ordinals' | 'number_words' | 'guess_rule'
 
-export const NS_TOOL_IDS: NsTool[] = ['quick_looks', 'counting', 'compare_sets', 'number_bonds', 'sorting', 'patterns', 'ordinals', 'number_words']
+export const NS_TOOL_IDS: NsTool[] = ['quick_looks', 'counting', 'compare_sets', 'number_bonds', 'sorting', 'patterns', 'ordinals', 'number_words', 'guess_rule']
 
 /** Seeded random for one label: the same seed and label always give the same numbers, here and on the server. */
 export const fresh = (seed: number, label: string) => mulberry32((Math.trunc(Number(seed)) >>> 0) ^ hashString(label))

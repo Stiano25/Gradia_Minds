@@ -9,6 +9,8 @@ import { BadgeSpot, JourneyStop, LabelPill, TEXT_FONT, TITLE_FONT } from './Stop
 import { StopHint } from './StopHint'
 import {
   focusSectionIndex,
+  guidedView,
+  isGuided,
   estimateLabelWidth,
   roadFraction,
   solveLabels,
@@ -31,7 +33,9 @@ type Item =
   | { kind: 'badge'; id: string; title: string; earned: boolean; section: string }
 
 /** Home board: a window of steps flowing across sections on one winding road, left to right. */
-export const PathBoard = ({ map, younger }: { map: PathMap; younger: boolean }) => {
+export const PathBoard = ({ map: rawMap, younger }: { map: PathMap; younger: boolean }) => {
+  const guided = isGuided(rawMap)
+  const map = useMemo(() => guidedView(rawMap), [rawMap])
   const bodyRef = useRef<HTMLDivElement>(null)
   const sc = useEvScale()
   const width = useMeasuredWidth(bodyRef)
@@ -134,9 +138,15 @@ export const PathBoard = ({ map, younger }: { map: PathMap; younger: boolean }) 
         <h2 className={`${CARD_TITLE} shrink-0`} style={TITLE_FONT}>
           My path
         </h2>
-        <span className={`${CHIP} min-w-0 max-w-[45vw] bg-[#5B3FA8] text-white sm:max-w-none`} style={TEXT_FONT}>
-          <span className="truncate">{section.title}</span>
-        </span>
+        {guided ? (
+          <span className={`${CARD_META} min-w-0 max-w-[45vw] truncate sm:max-w-none`} style={TEXT_FONT}>
+            {section.title}
+          </span>
+        ) : (
+          <span className={`${CHIP} min-w-0 max-w-[45vw] bg-[#5B3FA8] text-white sm:max-w-none`} style={TEXT_FONT}>
+            <span className="truncate">{section.title}</span>
+          </span>
+        )}
         <span className={`${CARD_META} hidden min-[400px]:inline`} style={TEXT_FONT}>
           {section.done} of {section.total} done
         </span>

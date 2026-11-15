@@ -10,7 +10,7 @@
  *   On my own (you do): the same steps with no instructions until a miss.
  */
 import { hashString, mulberry32, pickInt } from '../../../core/random.js';
-export const NS_TOOL_IDS = ['quick_looks', 'counting', 'compare_sets', 'number_bonds', 'sorting', 'patterns', 'ordinals', 'number_words'];
+export const NS_TOOL_IDS = ['quick_looks', 'counting', 'compare_sets', 'number_bonds', 'sorting', 'patterns', 'ordinals', 'number_words', 'guess_rule'];
 /** Seeded random for one label: the same seed and label always give the same numbers, here and on the server. */
 export const fresh = (seed, label) => mulberry32((Math.trunc(Number(seed)) >>> 0) ^ hashString(label));
 /** A seeded shuffle (the list is not changed). */

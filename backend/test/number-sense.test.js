@@ -28,7 +28,7 @@ test('catalog lists every number sense tool with grade bands, tasks and decision
     assert.ok(t.ladder.length >= 1);
     assert.ok(cat.decisions.some((d) => d.tool === id), `${id} has a decision`);
   }
-  assert.equal(NS_TOOL_IDS.length, 8);
+  assert.equal(NS_TOOL_IDS.length, 9);
   assert.ok(NS_DECISIONS.length >= 30);
   for (const d of NS_DECISIONS) assert.ok(d.prompt && d.rule && d.options.length >= 2, d.id);
 });
@@ -137,7 +137,7 @@ test('planner fallback gives number sense items for a number-concept lesson, and
     }
     const again = validateEnginePlan({ items: [entry] }, { outcomes, gradeNumber: grade });
     assert.deepEqual(r.items, again.items);
-    assert.equal(numberSenseMenu(grade).tools.length, 8);
+    assert.equal(numberSenseMenu(grade).tools.length, 9);
     const prompt = buildEnginePlanPrompt({ gradeNumber: grade, grade: `${grade}`, strand: { name: 'Numbers' }, subStrand: { name: 'Number concept' } }, { title: 'T', outcomes });
     assert.match(prompt, /NUMBER CONCEPTS/);
     assert.match(prompt, /subitising/);
