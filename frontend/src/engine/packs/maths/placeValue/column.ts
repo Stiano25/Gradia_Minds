@@ -14,6 +14,7 @@ import type { DecisionPoint } from '../../../core/decision'
 import type { PackContrast, PackDecision } from '../../../core/registry'
 import { makeContrastSet, type ContrastGenerators, type ContrastSet } from '../../../core/contrast'
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random'
+import { columnRegroups, wrongColumnTotals, type ColumnSlip } from '../../../core/mistakes'
 import { PLACES, PLACE_VALUE, PLACE_WORD, digitsOf, inBand, placesUsed, type NumberBand, type PlaceId } from './numbers'
 
 export type ColumnOp = 'add' | 'subtract'
@@ -360,7 +361,9 @@ export const columnWritten = (f: ColumnFrame): number => PLACES.reduce((s, p) =>
 export const columnStepAt = (plan: ColumnPlan, done: number): ColumnStep | null => plan.steps[done] ?? null
 
 /** Buttons for a column total or a difference: the right number and near misses (one off, ten off, the numbers the wrong way round). */
-export const columnChips = (right: number, top?: number, bottom?: number): number[] => {
+export const columnChips = (right: number, top?: number, bottom?: number, slip?: ColumnSlip): number[] => {
+  // A regrouping column: the wrong buttons come from named mistakes (see core/mistakes.ts), not from one off.
+  if (slip && columnRegroups(slip)) return [right, ...wrongColumnTotals(slip, 3).map((c) => c.value)].sort((x, y) => x - y)
   const out = new Set<number>([right])
   const extra = top !== undefined && bottom !== undefined ? [Math.abs(top - bottom)] : []
   for (const c of [...extra, right + 1, right - 1, right >= 10 ? right - 10 : right + 10, right + 2]) {

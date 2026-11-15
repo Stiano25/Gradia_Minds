@@ -385,7 +385,7 @@ const Board = ({
   // ---- guide: in we do the next control pulses; in you do only after a miss ---------------------------------------------------
 
   const controlsOn = phase === 'work' && childTurn && !S.solved && !decision.active && !busy && cur !== null
-  const chips = controlsOn && cur && (cur.kind === 'sum' || cur.kind === 'take') ? columnChips(cur.total ?? 0, cellOf(frame, cur.place).top, cellOf(frame, cur.place).bottom) : []
+  const chips = controlsOn && cur && (cur.kind === 'sum' || cur.kind === 'take') ? columnChips(cur.total ?? 0, cellOf(frame, cur.place).top, cellOf(frame, cur.place).bottom, { op, top: cellOf(frame, cur.place).top, bottom: cellOf(frame, cur.place).bottom, carryIn: cellOf(frame, cur.place).carryIn, was: cellOf(frame, cur.place).was }) : []
   const rightKey = !controlsOn || !cur ? null : cur.kind === 'start' ? 'head-ones' : cur.kind === 'sum' || cur.kind === 'take' ? `chip-${cur.total}` : cur.kind === 'carry' || cur.kind === 'need' ? `act-${cur.yes ? 'yes' : 'no'}` : null
   usePulse(() => (rightKey ? refs.current[rightKey] : null), guide.on && rightKey !== null, `${rightKey}-${done}`)
 

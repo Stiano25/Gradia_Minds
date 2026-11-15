@@ -6,11 +6,11 @@ import { newDecisionState, pickDecision, showSentence, missSentence, type Decisi
 import { askedReason, storyDecision } from '../packs/maths/decisions'
 import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
 import type { LadderLevel, Representation, RoutineStepId, StepErrorKind, StepOutcome } from '../core/types'
-import { makeStory, type StoryToken } from '../packs/maths/storyMaker'
+import { makeStory, type Story, type StoryToken } from '../packs/maths/storyMaker'
 import { STORY_TYPE_BY_ID } from '../packs/maths/storyTypes'
 import { WORD_BANK_BY_ID, type WordBankEntry } from '../packs/maths/wordBank'
 import { thingName } from '../things/catalog'
-import { AnswerChoices } from './AnswerChoices'
+import { AnswerChoices, type AnswerSum } from './AnswerChoices'
 import { RoutineRow } from './RoutineIcons'
 import { CueIcon, ModelIcon, WordPicture } from './WordPicture'
 import { ShowSteps } from './ShowSteps'
@@ -27,6 +27,17 @@ import {
   type Hot,
 } from './wordProblemFlow'
 import { ModeControls } from '../core/SystemDriven'
+
+/** The add or take-away behind a story's answer (so a regrouping one gets wrong choices from named mistakes), or undefined. */
+const answerSum = (story: Story): AnswerSum | undefined => {
+  if (story.operation !== '+' && story.operation !== '-') return undefined
+  const known = Object.entries(story.numbers).filter(([k]) => k !== story.unknown).map(([, v]) => v)
+  if (known.length !== 2) return undefined
+  const [x, y] = known
+  if (x + y === story.answer) return { op: 'add', a: x, b: y }
+  if (Math.max(x, y) - Math.min(x, y) === story.answer) return { op: 'subtract', a: Math.max(x, y), b: Math.min(x, y) }
+  return undefined
+}
 
 export type WordProblemItem = {
   storyType: string
@@ -663,6 +674,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       {childStep === 'check' && (
         <AnswerChoices
           answer={story.answer}
+          sum={answerSum(story)}
           wrong={wrong}
           onPick={onAnswer}
           refFor={(v) => reg(`ans:${v}`)}

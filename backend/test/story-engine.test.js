@@ -21,7 +21,7 @@ const appRoot = join(here, '../../frontend/src/engine');
 // Compile the app's TypeScript (core + maths pack + methods) so the server copy can be compared with it.
 const APP_FILES = [
   'core/modes', 'core/random', 'core/types', 'core/ladder', 'core/registry',
-  'core/decision', 'core/toolLadder', 'core/contrast', 'core/pattern',
+  'core/decision', 'core/mistakes', 'core/toolLadder', 'core/contrast', 'core/pattern',
   'packs/maths/decisions', 'packs/maths/whyDecisions', 'packs/maths/toolLadders', 'packs/maths/contrast',
   'methods/jumpBackToTen', 'methods/index',
   'packs/maths/storyContent', 'packs/maths/wordBank', 'packs/maths/routine', 'packs/maths/storyTypes',
