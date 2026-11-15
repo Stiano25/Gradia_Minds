@@ -6,6 +6,7 @@
 // A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c) / minOperand (the biggest of a, b, c is at least this), from its own title; see limits.js.
 // A step may declare ways: ['A','B','C'] (A move things, B drawing, C real life). Optional; no step declares it yet. A step with ways
 // finishes only when its normal finish rule is met AND it has clean (correct, no hint) rounds in at least two different ways (rules/path.js).
+// A step may carry summary: one plain line saying what the child learns. Separate from outcome (official curriculum text, or null); used where outcome is null.
 // A pack stage may carry only:"tens" (column board): the numbers are two multiples of 10, so only the tens column changes.
 
 export const SKILL_STEPS = [
@@ -83,6 +84,7 @@ export const SKILL_STEPS = [
     why: {"decision":"subitise_how_many"},
     gap: null,
     outcome: null,
+    summary: "Tell how many from 1 to 6 at a glance, no counting.",
   },
   {
     id: "1C6",
@@ -98,6 +100,7 @@ export const SKILL_STEPS = [
     why: {"decision":"count_touch_once"},
     gap: null,
     outcome: null,
+    summary: "Count things one by one, touching each only once.",
   },
   {
     id: "1C7",
@@ -209,6 +212,7 @@ export const SKILL_STEPS = [
     why: {"decision":"build_teen"},
     gap: null,
     outcome: null,
+    summary: "Learn that 11 to 19 are ten and some more.",
   },
   {
     id: "1W5",
@@ -273,6 +277,7 @@ export const SKILL_STEPS = [
     why: {"decision":"compare_bigger"},
     gap: null,
     outcome: null,
+    summary: "Tell which of two numbers is more.",
   },
   {
     id: "1W9",
@@ -304,6 +309,7 @@ export const SKILL_STEPS = [
     why: {"decision":"bond_missing"},
     gap: null,
     outcome: null,
+    summary: "Learn pairs of numbers that make 5 and 10.",
   },
   {
     id: "1A2",
@@ -444,6 +450,7 @@ export const SKILL_STEPS = [
     why: {"decision":"make_ten_first"},
     gap: null,
     outcome: null,
+    summary: "Add by making a ten first, with answers 11 to 18.",
   },
   {
     id: "1S1",
@@ -543,6 +550,7 @@ export const SKILL_STEPS = [
     why: {"decision":"story_type"},
     gap: null,
     outcome: null,
+    summary: "Find how many more one group has than another.",
   },
   {
     id: "1S7",
@@ -656,6 +664,7 @@ export const SKILL_STEPS = [
     why: null,
     gap: null,
     outcome: null,
+    summary: "Break a number into hundreds, tens and ones.",
   },
   {
     id: "2W4",
@@ -672,6 +681,7 @@ export const SKILL_STEPS = [
     why: {"decision":"compare_place","alsoDecisions":["compare_symbol"]},
     gap: null,
     outcome: null,
+    summary: "Compare two numbers using < and >.",
   },
   {
     id: "2W5",
@@ -734,6 +744,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fr_which_equal"},
     gap: null,
     outcome: null,
+    summary: "Learn that equal shares are fair shares.",
   },
   {
     id: "2F2",
@@ -974,6 +985,7 @@ export const SKILL_STEPS = [
     why: {"decision":"untie_when"},
     gap: null,
     outcome: null,
+    summary: "Take away when you must swap a ten for ones.",
   },
   {
     id: "2M1",
@@ -990,6 +1002,7 @@ export const SKILL_STEPS = [
     why: {"decision":"group_equal"},
     gap: null,
     outcome: null,
+    summary: "Learn what equal groups are and make some.",
   },
   {
     id: "2M2",
@@ -1172,6 +1185,7 @@ export const SKILL_STEPS = [
     why: {"decision":"zero_place"},
     gap: null,
     outcome: null,
+    summary: "Learn why a zero holds a place in a number.",
   },
   {
     id: "3W4",
@@ -1203,6 +1217,7 @@ export const SKILL_STEPS = [
     why: {"decision":"compare_place"},
     gap: null,
     outcome: null,
+    summary: "Tell which of two numbers up to 1,000 is bigger.",
   },
   {
     id: "3W6",
@@ -1281,6 +1296,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fg_groups"},
     gap: null,
     outcome: "identify 1/2, 1/4 and 1/8 as part of a group",
+    summary: "Find half of a group of things.",
   },
   {
     id: "3F3",
@@ -1296,6 +1312,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fg_groups"},
     gap: null,
     outcome: "identify 1/2, 1/4 and 1/8 as part of a group",
+    summary: "Find a quarter or an eighth of a group of things.",
   },
   {
     id: "3F4",
@@ -1311,6 +1328,7 @@ export const SKILL_STEPS = [
     why: {"decision":"fc_tap_bigger"},
     gap: null,
     outcome: null,
+    summary: "Tell which of two fractions is bigger, like 1/2 and 1/4.",
   },
   {
     id: "3A1",
@@ -1467,6 +1485,7 @@ export const SKILL_STEPS = [
     why: {"decision":"untie_when","alsoDecisions":["untie_zero"]},
     gap: null,
     outcome: "subtract up to 3-digit numbers involving missing numbers with single regrouping",
+    summary: "Take away when you must swap a hundred or a ten.",
   },
   {
     id: "3S3",
@@ -1485,6 +1504,7 @@ export const SKILL_STEPS = [
     why: {"decision":"add_finds_gap"},
     gap: null,
     outcome: "subtract up to 3-digit numbers involving missing numbers with single regrouping",
+    summary: "Find the missing number in a take-away.",
   },
   {
     id: "3S4",
@@ -1522,6 +1542,7 @@ export const SKILL_STEPS = [
     why: {"decision":"array_turn_answer"},
     gap: null,
     outcome: "multiply single digit numbers by numbers 1-10 in different contexts",
+    summary: "Learn the times tables for 6 to 10.",
   },
   {
     id: "3M2",
@@ -1537,6 +1558,7 @@ export const SKILL_STEPS = [
     why: {"decision":"story_type"},
     gap: null,
     outcome: "multiply single digit numbers by numbers 1-10 in different contexts",
+    summary: "Use times tables to solve stories about equal groups.",
   },
   {
     id: "3D1",
