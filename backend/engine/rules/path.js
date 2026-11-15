@@ -151,6 +151,16 @@ export const stepBackTarget = (map, step, states, now) => {
   if ((state.stepBacks || 0) >= MAX_STEP_BACKS) return null;
   const lastThree = tail(state.rounds, WRONG_IN_A_ROW_TO_STEP_BACK);
   if (lastThree.length < WRONG_IN_A_ROW_TO_STEP_BACK || !lastThree.every((r) => !r.correct)) return null;
+  // stepBackTo (optional) is tried first: valid, teachable, earlier in the map, open, and not finished (or due a review).
+  const at = map.SKILL_STEPS.findIndex((x) => x.id === step.id);
+  for (const id of step.stepBackTo || []) {
+    const p = map.getStep(id);
+    if (!p || !p.stages.length) continue;
+    const pi = map.SKILL_STEPS.findIndex((x) => x.id === id);
+    if (pi < 0 || pi >= at || !isOpen(map, p, states, step.grade)) continue;
+    const ps = states[id];
+    if (!ps || ps.status !== 'finished' || (now != null && reviewDue(ps, now))) return p;
+  }
   for (const id of step.buildsOn) {
     const p = map.getStep(id);
     if (!p || !p.stages.length) continue; // a gap cannot be taught

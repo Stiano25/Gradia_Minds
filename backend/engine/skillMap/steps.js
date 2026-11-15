@@ -7,6 +7,7 @@
 // A step may declare ways: ['A','B','C'] (A move things, B drawing, C real life). Optional; no step declares it yet. A step with ways
 // finishes only when its normal finish rule is met AND it has clean (correct, no hint) rounds in at least two different ways (rules/path.js).
 // A step may carry summary: one plain line saying what the child learns. Separate from outcome (official curriculum text, or null); used where outcome is null.
+// A step may carry stepBackTo: [ids]. Where a child is sent after 3 wrong rounds, tried before buildsOn (rules/path.js stepBackTarget); each id must be earlier in the map, teachable and open. If none qualifies, buildsOn is used. Does not change buildsOn, prerequisites or unlocking.
 // A pack stage may carry only:"tens" (column board): the numbers are two multiples of 10, so only the tens column changes.
 
 export const SKILL_STEPS = [
@@ -846,6 +847,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["2A1","2A2"],
+    stepBackTo: ["2W2","2W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add a 2-digit number to a 1-digit number without and with regrouping with sum not exceeding 100",
@@ -897,6 +899,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["2A3","2A5"],
+    stepBackTo: ["2W2","2W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add a 2-digit number to a 2-digit number without and with regrouping, with sum not exceeding 100",
@@ -998,6 +1001,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"taking_away","levels":[0,1,2]},
     ],
     buildsOn: ["2S1","1S4"],
+    stepBackTo: ["2W2","2W3"],
     why: {"decision":"untie_when"},
     gap: null,
     outcome: null,
@@ -1383,6 +1387,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["3A1","2A6"],
+    stepBackTo: ["3W2","3W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add a 3-digit number to up to a 2-digit number with single regrouping with sum not exceeding 1000",
@@ -1431,6 +1436,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"joining","levels":[0,1,2]},
     ],
     buildsOn: ["3A2","3A4"],
+    stepBackTo: ["3W2","3W3"],
     why: {"decision":"carry_when"},
     gap: null,
     outcome: "add two 3-digit numbers with single regrouping with sum not exceeding 1000",
@@ -1501,6 +1507,7 @@ export const SKILL_STEPS = [
       {"kind":"word","storyType":"taking_away","levels":[0,1,2]},
     ],
     buildsOn: ["3S1","2S5"],
+    stepBackTo: ["3W2","3W3"],
     why: {"decision":"untie_when","alsoDecisions":["untie_zero"]},
     gap: null,
     outcome: "subtract up to 3-digit numbers involving missing numbers with single regrouping",
