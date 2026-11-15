@@ -60,11 +60,13 @@ Open product decisions:
 
 ## New lesson model (13 Nov 2026, branch claude/project-thread-8e8cy0, not merged to main: Stiano said wait)
 
-- Design doc: "EduVibe lesson model (new)". Skill map approved: docs/skill-map-g1-3-numbers.md (95 steps, G1-3 Numbers).
+- Design doc: "EduVibe lesson model (new)". Skill map approved: docs/skill-map-g1-3-numbers.md (96 steps, G1-3 Numbers).
 - Show me = the lesson; the system (not the child) decides when it plays: new step or struggling. No mode buttons in the new player.
 - Code: backend/engine/skillMap (steps), backend/engine/rules/path.js (rules engine, no AI: next activity, step back after 3 misses, adaptive review intervals 1h-60d set by the engine, using a skill in a later step counts as practice), rules/activity.js (builds engine items), learner/services/stepPathService.js, routes /api/learner/path/*. Player: frontend /learner/learn (LearnPath.tsx).
 - Generation: DeepSeek writes only words per step (Show me intro/lines, Kenyan story settings, why explanation); engine owns numbers and validates; admin approves at /admin/step-content. Tables: learner_step_state, step_content (created in the evmvru Supabase project; the new SQL has no FK to users).
 - Lesson generation refuses subjects outside the engine (Grade 1-3 maths Numbers).
 - 13 Nov: all 114 demo lessons, their progress/answers/signals, the question bank, its serve log and lesson pictures were deleted at Stiano's request (no backup; all demos).
 - 13 Nov (branch claude/project-thread-9gn7kp): move on and tell the parent. A step with no step-back left parks for 1 day (PARK_MS) after 3 fresh wrong rounds; the path picks another step (or stays if none), and the parent dashboard shows a "needs a little help" note until it is finished. Picture tap targets now at least 44px; wrong-answer messages use pale sun, not red.
-- Open: Grade 2/3 test children (waiting for "make them"); thousands piece/column for G3 place value (3W2); Learn rounds don't update BKT skill scores yet; old Lessons page still uses the old generator and refills the question bank; daily plan across subjects; characters parked.
+- Open: Grade 2/3 test children (waiting for "make them"); Learn rounds don't update BKT skill scores yet; old Lessons page still uses the old generator and refills the question bank; daily plan across subjects; characters parked.
+- 15 Nov done: step 1C0 "find the one the same" added as first Grade 1 skill (step-back for 1C1, 1C2, 1C5); steps have a one-line `summary` (separate from official `outcome`); `stepBackTo` routes regrouping steps (2A3 2A6 2S5 to 2W2, 2W3; 3A2 3A5 3S2 to 3W2, 3W3); wrong-answer distractors come from named mistakes (frontend/src/engine/core/mistakes.ts); thousand piece in base ten and place value chart (3W2, 1000-4999); divide_ways tool for 2D3. Decisions in decisions/DECISIONS.md.
+- Open (15 Nov): record the mistake label as the evidence error kind; bundles and the column board don't know the thousand yet (column board stops at 999); 1C0 reuses compare_match and needs a real same/different task; 1C7 needs a "needs audio" mark; the new visuals (thousand cube, divide tool) have not been seen in a browser.

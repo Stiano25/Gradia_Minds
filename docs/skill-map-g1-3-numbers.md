@@ -10,8 +10,12 @@ This is the engine's skill map for Grade 1 to 3 Numbers: every step a child clim
 - **Tools are listed in CPA order.** Concrete first, then pictorial, then abstract, then the word problem. A new step always starts at the first tool listed.
 - **Builds on** names the steps that must be finished first. When a child struggles, the rules engine steps back to these.
 - **Why question** is what the child is asked once they can do the step, in the engine's own words. Most come from the engine's existing decision points. Ones marked *new* don't exist yet.
-- **Rounds** stay as agreed: about 5, adaptive. A step is finished after the last 2 rounds are right with no hints. Reviews come back after 1 hour, 1 day, then 1 week.
+- **Rounds** stay as agreed: about 5, adaptive. A step is finished after the last 2 rounds are right with no hints. The first review is due about a day later (sooner if the step had wrong or hinted rounds). After that the engine sets the gap itself, growing with each clean review and shrinking after hinted ones, always between 1 hour and 60 days.
 - **Stretch** marks engine skills that go beyond the curriculum for that grade. I kept them because the curriculum is a starting map, not a limit.
+
+Each step also has a `summary`: a separate one-line description, used for the 15 steps whose curriculum `outcome` is empty. `outcome` stays the official curriculum text.
+
+When a child struggles, the engine follows `stepBackTo` where a step has it, instead of the plain "Builds on" list: 2A3, 2A6 and 2S5 go to 2W2 then 2W3; 3A2, 3A5 and 3S2 go to 3W2 then 3W3. Wrong-answer choices are built from named mistakes (`frontend/src/engine/core/mistakes.ts`), so a wrong pick says which mistake it was.
 
 Step ids read grade, sub-strand, number: **1A3** is Grade 1, Addition, step 3. Sub-strand letters: C Number Concept, W Whole Numbers, F Fractions, A Addition, S Subtraction, M Multiplication, D Division.
 
@@ -19,19 +23,20 @@ What to check: the order of steps, anything wrong or missing, and the questions 
 
 ## Grade 1 Numbers
 
-Grade 1 has 4 sub-strands and 35 steps, 6 of them added and 1 stretch. The engine covers most of it; the gaps are ordering objects, adding three numbers, and 2-digit sums up to 100.
+Grade 1 has 4 sub-strands and 36 steps, 7 of them added and 1 stretch. The engine covers most of it; the gaps are ordering objects, adding three numbers, and 2-digit sums up to 100.
 
 ### 1C Number Concept
 
 | Step | Child learns | Tools (C → P → A → word) | Builds on | Why question |
 | --- | --- | --- | --- | --- |
+| 1C0 (added) | Find the one the same (matching). First Grade 1 skill; also the step-back for 1C1, 1C2 and 1C5 | Compare sets: match (no real same/different task yet) | none | *none needed* |
 | 1C1 | Sort objects by one rule (colour, shape, size) | Sorting | none | What rule did you use? (sort\_rule) |
 | 1C2 | Pair and match objects one to one | Compare sets: match | none | How can you check which has more? (compare\_how\_check) |
-| 1C3 | Order objects smallest to biggest and back | **No tool yet** | 1C1 | Why does the order flip when you go back? *new* |
+| 1C3 | Order objects smallest to biggest and back | Order objects (wired in steps.js; the column board is also used in 1A6 and 1A7) | 1C1 | Why does the order flip when you go back? *new* |
 | 1C4 | Make and continue a pattern with objects | Patterns | 1C1 | What comes next, and how do you know? (pattern\_next) |
 | 1C5 (added) | See 1 to 6 without counting | Quick looks: dice, ten frame, scatter | none | How did you see it so fast? (subitise) |
 | 1C6 (added) | Count objects, touching each once | Counting: in a line, then scattered | 1C2 | Why touch each one only once? (count\_touch\_once) |
-| 1C7 | Say number names in order to 50 | Counting line → hundred chart: find | 1C6 | *none needed* |
+| 1C7 | Say number names in order to 50 (tap version: "tap the next number"; needs audio) | Counting line → hundred chart: find | 1C6 | *none needed* |
 | 1C8 | Show numbers 1 to 30 with objects | Counting → bundles: build | 1C6 | *none needed* |
 | 1C9 | A group has one count, however you move it | Counting: scattered, then moved | 1C6 | Did the number change when we spread them out? *new* |
 
@@ -57,7 +62,7 @@ Grade 1 has 4 sub-strands and 35 steps, 6 of them added and 1 stretch. The engin
 | 1A2 | Adding is putting groups together | Count them all (counting tray) | 1C6 | *none needed* |
 | 1A3 | Use + and = in a sentence | Word problems, joining, levels 0 to 1 | 1A2 | Is this a joining story? (story\_type) |
 | 1A4 | Add two single digits, sum up to 10 | Count all → count on (number line) | 1A2, 1A1 | Why start from the bigger number? (count\_on\_start) · Which line do we use? (line\_which) |
-| 1A5 | Add three single digits, sum up to 10 | **No method yet** | 1A4, 1A1 | Which two make 10 first? *new* |
+| 1A5 | Add three single digits, sum up to 10 | Make-10-first method (wired in steps.js) | 1A4, 1A1 | Which two make 10 first? *new* |
 | 1A6 | Add a 2-digit and a 1-digit number, no regrouping, sum up to 100 | Count on → hundred chart: add by moving. **Count on stops at 17 in Grade 1; column board starts at Grade 2** | 1A4, 1W5 | Why only the ones change? *new* |
 | 1A7 | Add multiples of 10 up to 100, vertically | Skip count by 10 → hundred chart. **Vertical form needs column board, Grade 2 only** | 1W5 | Why do only the tens change? *new* |
 | 1A8 | Missing numbers in addition patterns to 100 | Skip count → hundred chart: missing | 1A6 | *none needed* |
@@ -114,7 +119,7 @@ Grade 2 has 7 sub-strands and 32 steps, 4 added and 1 stretch. Every step builds
 | 2A1 | Make a ten to add, sum 11 to 18 | Ten frame: make a ten | 1A1, 1W4 | Why fill the ten first? (make\_ten\_first) |
 | 2A2 | Add a 2-digit and a 1-digit number, no regrouping | Count on → column board: no carry | 1A6, 2W2 | Which column do we start with? (column\_start) |
 | 2A3 | Add a 2-digit and a 1-digit number, with regrouping | Jump to the next ten → column board: carry once | 2A1, 2A2 | When do we carry? (carry\_when) |
-| 2A4 | Add three single digits, sum up to 20 | **No method yet** | 1A5, 2A1 | Which two make 10 first? *new* |
+| 2A4 | Add three single digits, sum up to 20 | Make-10-first method (wired in steps.js) | 1A5, 2A1 | Which two make 10 first? *new* |
 | 2A5 | Add two 2-digit numbers, no regrouping | Add the tens, then the ones → column board | 2A2 | Why add tens with tens? *new* |
 | 2A6 | Add two 2-digit numbers, with regrouping, sum up to 100 | Add tens then ones → column board: carry once | 2A3, 2A5 | When do we carry? (carry\_when) |
 | 2A7 | Missing numbers in addition patterns to 100 | Count up to find the missing number → hundred chart | 2A5, 1A8 | *none needed* |
@@ -144,12 +149,12 @@ Grade 2 has 7 sub-strands and 32 steps, 4 added and 1 stretch. Every step builds
 | --- | --- | --- | --- | --- |
 | 2D1 | Division is sharing equally | Sharing plates: one each | 2M1 | Is it fair? (share\_fair) |
 | 2D2 | Division is making equal groups | Sharing plates: groups → share or group? | 2D1, 2M2 | Are we sharing or grouping? (sg\_which) |
-| 2D3 | Write division with ÷ | Word problems, sharing | 2D2 | Is this a sharing story? (story\_type) |
+| 2D3 | Write division with ÷ | Word problems, sharing; divide\_ways tool | 2D2 | Is this a sharing story? (story\_type) |
 | 2D4 | Divide up to 25 by 2, 3, 4 and 5, no remainder | Sharing plates → fact family | 2D3, 2M4 | Which times fact helps? (fam\_times) |
 
 ## Grade 3 Numbers
 
-Grade 3 has 7 sub-strands and 28 steps, 2 added and 1 stretch. Gaps: adding three numbers, and checking the tools reach 1,000 for thousands place value.
+Grade 3 has 7 sub-strands and 28 steps, 2 added and 1 stretch. Gaps: bundles and the column board do not yet reach the thousand (the base ten and place value chart do).
 
 ### 3C Number Concept
 
@@ -162,7 +167,7 @@ Grade 3 has 7 sub-strands and 28 steps, 2 added and 1 stretch. Gaps: adding thre
 | Step | Child learns | Tools (C → P → A → word) | Builds on | Why question |
 | --- | --- | --- | --- | --- |
 | 3W1 | Count forward and back from 1 to 1,000 | Number line → hundred chart: pages | 2W1 | Which page is it on? (chart\_page) |
-| 3W2 | Place value up to thousands | Bundles → base ten → place value chart. **Check the tools reach 1,000** | 2W2 | When do we make a thousand? (trade\_when) |
+| 3W2 | Place value up to thousands | Bundles → base ten (with a thousand piece, 1000 to 4999) → place value chart. Bundles and the column board do not know the thousand yet; the column board stops at 999 | 2W2 | When do we make a thousand? (trade\_when) |
 | 3W3 (added) | Zero holds a place | Place value chart: build, read | 3W2 | Why do we need the zero in 305? (zero\_place) |
 | 3W4 | Read numbers 1 to 1,000 in figures | Place value chart: read, expanded | 3W3, 2W3 | *none needed* |
 | 3W5 (added) | Compare numbers up to 1,000 | Base ten: compare → place value chart: compare | 2W4, 3W2 | Which place do we look at first? (compare\_place) |
@@ -185,7 +190,7 @@ Grade 3 has 7 sub-strands and 28 steps, 2 added and 1 stretch. Gaps: adding thre
 | --- | --- | --- | --- | --- |
 | 3A1 | Add a 3-digit and up to a 2-digit number, no regrouping | Count on → add tens, then ones → column board | 2A5, 3W2 | Which column do we start with? (column\_start) |
 | 3A2 | The same, with one regrouping, sum up to 1,000 | Jump to the next ten → column board: carry once | 3A1, 2A6 | When do we carry? (carry\_when) |
-| 3A3 | Add three single digits, sum up to 27 | **No method yet** | 2A4 | Which two make 10 first? *new* |
+| 3A3 | Add three single digits, sum up to 27 | Make-10-first method (wired in steps.js) | 2A4 | Which two make 10 first? *new* |
 | 3A4 | Add two 3-digit numbers, no regrouping | Column board. **The number line method only adds a 2-digit second number** | 3A1 | Why add hundreds with hundreds? *new* |
 | 3A5 | Add two 3-digit numbers, one regrouping, sum up to 1,000 | Column board: carry once | 3A2, 3A4 | When do we carry? (carry\_when) |
 | 3A6 | Missing numbers in addition patterns to 1,000 | Count up to find the missing number | 3A4, 2A7 | *none needed* |
