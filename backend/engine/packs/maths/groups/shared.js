@@ -10,12 +10,13 @@
  *   Grade 2: repeated addition (group sizes 2 to 5, up to 5 groups), multiplying by 2, 3, 4, 5 and 10, arrays and times ten (within 100).
  *   Grade 3: single digit times 1 to 10, times ten up to 9 x 10 = 90.
  * Division (Grades 2 and 3 only, always exact, no remainders):
- *   Grade 2: share or group totals up to 25 by 2, 3, 4 and 5 (sharing plates, sharing or grouping, hops back, the fact family).
+ *   Grade 2: share or group totals up to 25 by 2, 3, 4 and 5 (sharing plates, sharing or grouping, hops back, the fact family,
+ *            and divide three ways: say it, write it with tiles, draw it as a bar).
  *   Grade 3: repeated subtraction (up to 5 hops) and the multiplication and division link within the 1 to 10 tables (up to 9 x 10 = 90).
  */
 import { pickInt } from '../../../core/random.js';
 import { fresh, gradeOf, inRange } from '../numberSense/shared.js';
-export const GP_TOOL_IDS = ['equal_groups', 'arrays', 'skip_line', 'times_ten', 'sharing_plates', 'share_or_group', 'repeated_subtraction', 'fact_family'];
+export const GP_TOOL_IDS = ['equal_groups', 'arrays', 'skip_line', 'times_ten', 'sharing_plates', 'share_or_group', 'repeated_subtraction', 'fact_family', 'divide_ways'];
 export const GP_TOOL_TASKS = {
     equal_groups: ['groups_equal', 'groups_make', 'groups_count'],
     arrays: ['array_read', 'array_turn'],
@@ -25,6 +26,7 @@ export const GP_TOOL_TASKS = {
     share_or_group: ['decide_model'],
     repeated_subtraction: ['back_hops'],
     fact_family: ['family_array', 'family_groups'],
+    divide_ways: ['divide_say', 'divide_tiles', 'divide_bar'],
 };
 /** The grades that see each job (Grade 1 has no multiplication). */
 export const GP_TASK_GRADES = {
@@ -42,11 +44,14 @@ export const GP_TASK_GRADES = {
     back_hops: [2, 3],
     family_array: [2, 3],
     family_groups: [2, 3],
+    divide_say: [2, 3],
+    divide_tiles: [2, 3],
+    divide_bar: [2, 3],
 };
 /** Jobs that show the times sign. None is offered in Grade 1. */
 export const GP_TIMES_TASKS = ['groups_count', 'array_read', 'array_turn', 'skip_times', 'ten_bundles', 'family_array', 'family_groups'];
 /** Jobs that show the division sign. None is offered in Grade 1. */
-export const GP_DIVIDE_TASKS = ['share_one', 'share_groups', 'decide_model', 'back_hops', 'family_array', 'family_groups'];
+export const GP_DIVIDE_TASKS = ['share_one', 'share_groups', 'decide_model', 'back_hops', 'family_array', 'family_groups', 'divide_say', 'divide_tiles', 'divide_bar'];
 export const GP_TOOL_GRADES = {
     equal_groups: [1, 2, 3],
     arrays: [2, 3],
@@ -56,6 +61,7 @@ export const GP_TOOL_GRADES = {
     share_or_group: [2, 3],
     repeated_subtraction: [2, 3],
     fact_family: [2, 3],
+    divide_ways: [2, 3],
 };
 /** Groups and how many in each group, for equal groups. */
 export const EQUAL_RANGE = {
@@ -159,7 +165,7 @@ export const gpNumbersFit = (task, grade, n, b) => {
     }
     const r = task === 'array_read' || task === 'array_turn' || task === 'family_array' || task === 'family_groups'
         ? arrayRange(g)
-        : task === 'share_one' || task === 'share_groups' || task === 'decide_model'
+        : task === 'share_one' || task === 'share_groups' || task === 'decide_model' || task === 'divide_say' || task === 'divide_tiles' || task === 'divide_bar'
             ? divRange(g)
             : equalRange(g);
     if (!inRange(n, r.n))

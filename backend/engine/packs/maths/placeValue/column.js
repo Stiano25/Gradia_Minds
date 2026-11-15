@@ -2,7 +2,7 @@
 import { makeContrastSet } from '../../../core/contrast.js';
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random.js';
 import { columnRegroups, wrongColumnTotals } from '../../../core/mistakes.js';
-import { PLACES, PLACE_VALUE, PLACE_WORD, digitsOf, inBand, placesUsed } from './numbers.js';
+import { PLACES, PLACE_VALUE, PLACE_WORD, digitAt, digitsOf, inBand, placesUsed } from './numbers.js';
 const fresh = (seed, label) => mulberry32((Math.trunc(Number(seed)) >>> 0) ^ hashString(label));
 /** The numbers a column sum may use (both numbers): Grade 1 1 to 99 (adding only, no regrouping), Grade 2 10 to 99, Grade 3 100 to 999. */
 export const columnBand = (grade) => {
@@ -39,7 +39,7 @@ const above = (p, places) => {
     const i = places.indexOf(p);
     return i > 0 ? places[i - 1] : null;
 };
-const ONE_OF_NEXT = { ones: 'ten', tens: 'hundred', hundreds: 'thousand' };
+const ONE_OF_NEXT = { ones: 'ten', tens: 'hundred', hundreds: 'thousand', thousands: 'ten thousand' };
 const manyOf = (p) => PLACE_WORD[p].many;
 const oneOf = (p) => PLACE_WORD[p].one;
 // ---- Decisions ---------------------------------------------------------------------------------------------------
@@ -138,7 +138,7 @@ export const columnPlan = (op, a, b) => {
     const da = digitsOf(a);
     const db = digitsOf(b);
     const answer = columnAnswer(op, a, b);
-    const start = { cells: Object.fromEntries(places.map((p) => [p, emptyCell(da[p], db[p])])), focus: null };
+    const start = { cells: Object.fromEntries(places.map((p) => [p, emptyCell(digitAt(da, p), digitAt(db, p))])), focus: null };
     const steps = [];
     let cur = copyFrame(start, 'ones');
     const order = places.slice().reverse();

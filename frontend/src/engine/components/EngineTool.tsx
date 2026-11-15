@@ -28,6 +28,7 @@ import { SharingPlatesTool } from '../tools/groups/SharingPlatesTool'
 import { ShareOrGroupTool } from '../tools/groups/ShareOrGroupTool'
 import { BackHopsTool } from '../tools/groups/BackHopsTool'
 import { FactFamilyTool } from '../tools/groups/FactFamilyTool'
+import { DivideWaysTool } from '../tools/groups/DivideWaysTool'
 import { GP_TOOL_IDS } from '../packs/maths/groups/items'
 import { FairSharesTool } from '../tools/fractions/FairSharesTool'
 import { IsItAHalfTool } from '../tools/fractions/IsItAHalfTool'
@@ -128,6 +129,7 @@ export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, on
     if (tool === 'share_or_group') return <ShareOrGroupTool {...gp} />
     if (tool === 'repeated_subtraction') return <BackHopsTool {...gp} />
     if (tool === 'fact_family') return <FactFamilyTool {...gp} />
+    if (tool === 'divide_ways') return <DivideWaysTool {...gp} />
     return <TimesTenTool {...gp} />
   }
   if (FR_TOOL_IDS.includes(tool as (typeof FR_TOOL_IDS)[number])) {

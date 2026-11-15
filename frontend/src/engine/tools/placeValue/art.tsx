@@ -1,6 +1,6 @@
 /**
  * Drawings for the place value tools, all in code (no emoji, no icon packs): sticks, a bundle, a big bundle,
- * and the base-ten pieces (cube, rod, flat). Each is a small SVG that fills the width it is given.
+ * and the base-ten pieces (cube, rod, flat, thousand cube). Each is a small SVG that fills the width it is given.
  */
 const WOOD = '#C58A3C'
 const WOOD_DARK = '#8A5A1E'
@@ -76,9 +76,44 @@ export const FlatArt = ({ className = '' }: { className?: string }) => (
   </svg>
 )
 
-/** Small drawing of a number's pieces (flats, rods, cubes), for pictures that sit next to words. */
-export const MiniBlocks = ({ hundreds, tens, ones, className = '' }: { hundreds: number; tens: number; ones: number; className?: string }) => (
-  <div className={`flex flex-wrap items-end gap-2 ${className}`} role="img" aria-label={`${hundreds} hundreds, ${tens} tens, ${ones} ones`}>
+/**
+ * A thousand cube: ten flats stacked, a big 10 by 10 by 10 block (a thousand). Same purple and squares as the flat, drawn as a
+ * cube so it looks bigger than a hundred: you can see the front, the top and the side.
+ */
+export const ThousandArt = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 120 120" className={className} aria-hidden>
+    {/* top */}
+    <polygon points="22,6 112,6 98,22 8,22" fill="#B6A2EA" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+    {Array.from({ length: 9 }, (_, i) => (
+      <line key={`t${i}`} x1={22 + (i + 1) * 9} y1="6" x2={8 + (i + 1) * 9} y2="22" stroke="#fff" strokeWidth="0.7" opacity="0.7" />
+    ))}
+    {/* side */}
+    <polygon points="98,22 112,6 112,96 98,112" fill="#3A2872" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+    {Array.from({ length: 9 }, (_, i) => (
+      <line key={`s${i}`} x1="98" y1={22 + (i + 1) * 9} x2="112" y2={6 + (i + 1) * 9} stroke="#8E73D6" strokeWidth="0.7" opacity="0.8" />
+    ))}
+    {/* front */}
+    <rect x="8" y="22" width="90" height="90" rx="2" fill={PURPLE_DEEP} />
+    {Array.from({ length: 10 }, (_, r) =>
+      Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={9 + c * 9} y={23 + r * 9} width="7.6" height="7.6" rx="1" fill="#8E73D6" />)
+    )}
+  </svg>
+)
+
+/** Small drawing of a number's pieces (thousand cubes, flats, rods, cubes), for pictures that sit next to words. */
+export const MiniBlocks = ({ thousands = 0, hundreds, tens, ones, className = '' }: { thousands?: number; hundreds: number; tens: number; ones: number; className?: string }) => (
+  <div
+    className={`flex flex-wrap items-end gap-2 ${className}`}
+    role="img"
+    aria-label={`${thousands > 0 ? `${thousands} thousands, ` : ''}${hundreds} hundreds, ${tens} tens, ${ones} ones`}
+  >
+    {thousands > 0 && (
+      <div className="flex items-end gap-1">
+        {Array.from({ length: thousands }, (_, i) => (
+          <ThousandArt key={i} className="h-12 w-12" />
+        ))}
+      </div>
+    )}
     {hundreds > 0 && (
       <div className="flex items-end gap-1">
         {Array.from({ length: hundreds }, (_, i) => (

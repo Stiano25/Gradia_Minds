@@ -154,7 +154,7 @@ test('catalog: decisions, pattern steps and look-alike methods are listed', () =
     'bond_next_way', 'bond_role', 'build_part', 'build_teen', 'build_total', 'build_ty', 'bundle_tap', 'carry_when',
     'chart_move', 'chart_page', 'chart_row', 'chart_tens_first', 'column_for_digit', 'column_start', 'compare_bigger',
     'compare_count_set', 'compare_how_check', 'compare_match_up', 'compare_place', 'compare_symbol', 'compare_which_more',
-    'compare_words', 'count_how_many', 'count_on_start', 'count_touch_once', 'fam_group', 'fam_odd', 'fam_share',
+    'compare_words', 'count_how_many', 'count_on_start', 'count_touch_once', 'div_bar_sentence', 'div_each', 'div_part', 'div_read', 'div_sign', 'div_tile', 'fam_group', 'fam_odd', 'fam_share',
     'fam_times', 'fam_turned', 'fc_more_parts', 'fc_tap_bigger', 'fc_which_more', 'fg_answer', 'fg_groups',
     'fr_bigger_tap', 'fr_how_many_parts', 'fr_is_fraction', 'fr_name', 'fr_shade_tap', 'fr_symbol', 'fr_which_equal',
     'fs_eighths_in_half', 'fs_eighths_in_quarter', 'fs_quarters_in_half', 'fs_tap_eighth', 'fs_tap_half',

@@ -30,11 +30,13 @@ import { toolButtonSide } from '../events'
 type Phase = 'none' | 'work' | 'done'
 
 const UNIT_ART: Record<PlaceId, ReactElement> = {
+  thousands: <BigBundleArt className="h-9 w-11" />, // never shown: the column board stops at 999
   ones: <StickArt className="h-8 w-2" />,
   tens: <BundleArt className="h-9 w-9" />,
   hundreds: <BigBundleArt className="h-9 w-11" />,
 }
 const UNIT_WORD: Record<PlaceId, { one: string; many: string }> = {
+  thousands: { one: 'big bundle', many: 'big bundles' },
   ones: { one: 'stick', many: 'sticks' },
   tens: { one: 'bundle', many: 'bundles' },
   hundreds: { one: 'big bundle', many: 'big bundles' },

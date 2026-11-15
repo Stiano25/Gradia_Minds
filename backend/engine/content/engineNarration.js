@@ -407,9 +407,17 @@ const PACK_NARRATION = {
       const hi = Math.max(a, b);
       return fin('Compare numbers using blocks.', [
         `Look at ${a} and ${b} built with blocks.`,
-        hi >= 100 ? 'Compare the hundreds first.' : 'Compare the tens first. A ten is a long block.',
+        hi >= 1000 ? 'Compare the thousands first. A thousand is a big cube.' : hi >= 100 ? 'Compare the hundreds first.' : 'Compare the tens first. A ten is a long block.',
         'The first place that is different decides.',
         `${hi} is bigger. ${Math.min(a, b)} is smaller.`
+      ]);
+    }
+    if (isNum(a) && a >= 1000) {
+      return fin('Make a number with blocks.', [
+        `Look at ${a}.`,
+        'A big cube is a thousand. A flat is a hundred.',
+        'Take the blocks for each place.',
+        'Count the thousands first, then the hundreds, tens and ones.'
       ]);
     }
     return fin('Make a number with blocks.', [
@@ -421,8 +429,35 @@ const PACK_NARRATION = {
   },
   place_value_chart: (item) => {
     const { a, b } = item.numbers || {};
-    // 1000 has no hundreds, tens or ones to read (the thousands column is not built yet): say the general words.
-    if (!isNum(a) || a >= 1000) return fin('Use the place value chart.', ['Look at the chart.', 'Each column tells what a digit is worth.']);
+    // Compare stops at 1000 (one thousand and nothing else): say the general words. Other tasks read a thousands column.
+    if (!isNum(a) || a > 9999 || (a >= 1000 && item.task === 'compare')) return fin('Use the place value chart.', ['Look at the chart.', 'Each column tells what a digit is worth.']);
+    if (a >= 1000) {
+      const th = Math.floor(a / 1000);
+      const [h, t, o] = digitsOf(a);
+      if (item.task === 'read') {
+        return fin('Read a number from the chart.', [
+          'Look at the chart. Read each column.',
+          `The thousands column has ${th}. The hundreds column has ${h}.`,
+          `The tens column has ${t}. The ones column has ${o}.`,
+          `So the number is ${a}.`
+        ]);
+      }
+      if (item.task === 'expanded') {
+        const parts = [th * 1000, h * 100, t * 10, o].filter((x) => x > 0);
+        return fin('Write a number in parts.', [
+          `Look at ${a}. Split it by its places.`,
+          `${a} = ${parts.join(' + ')}.`,
+          `The ${th} in the thousands place is ${th * 1000}.`,
+          'Add the parts back to get the number.'
+        ]);
+      }
+      return fin('Show a number in the chart.', [
+        'Look at the chart. It has a thousands column.',
+        `Put ${th} in the thousands column. Put ${h} in the hundreds column.`,
+        `Put ${t} in the tens column. Put ${o} in the ones column.`,
+        'A zero holds the place when a column has none.'
+      ]);
+    }
     const [h, t, o] = digitsOf(a);
     const big = a >= 100;
     if (item.task === 'read') {
@@ -641,6 +676,32 @@ const PACK_NARRATION = {
       'Start at the front. The front is 1st.',
       isNum(b) ? `Count along to ${ordinal(b)}: ${say(Array.from({ length: b }, (_, k) => ordinal(k + 1)))}.` : 'Count along to the place you want.',
       '1st, 2nd, 3rd: say each place in order.'
+    ]);
+  },
+  divide_ways: (item) => {
+    const { n, b } = item;
+    const known = isNum(n) && isNum(b);
+    if (item.task === 'divide_tiles') {
+      return fin('Division can be written with number tiles.', [
+        known ? `Look at the ${n * b} things in ${n} equal groups.` : 'Look at the things in equal groups.',
+        known ? `Touch the tiles in order: ${n * b}, ÷, ${n}, =, ${b}.` : 'Touch the tiles in order.',
+        '÷ means share into equal groups.',
+        known ? `${n * b} ÷ ${n} = ${b}.` : 'Read the sentence you made.'
+      ]);
+    }
+    if (item.task === 'divide_bar') {
+      return fin('A bar can show division.', [
+        known ? `Look at the bar. It is all ${n * b}.` : 'Look at the bar. It is all of them.',
+        known ? `Cut the bar into ${n} equal parts.` : 'Cut the bar into equal parts.',
+        known ? `Each part is ${b}.` : 'Every part is the same.',
+        known ? `${n * b} ÷ ${n} = ${b}.` : 'The whole, ÷, the parts, =, one part.'
+      ]);
+    }
+    return fin('Division means sharing into equal groups.', [
+      known ? `Look at the ${n * b} things in ${n} equal groups.` : 'Look at the things in equal groups.',
+      known ? `Each group has ${b}.` : 'Count one group.',
+      '÷ means share into equal groups.',
+      known ? `${n * b} ÷ ${n} = ${b}.` : 'We write the whole, ÷, the groups, =, and the answer.'
     ]);
   },
   repeated_subtraction: (item) => {

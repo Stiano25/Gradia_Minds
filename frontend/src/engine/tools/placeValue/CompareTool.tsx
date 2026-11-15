@@ -6,10 +6,10 @@ import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
 import { COMPARE_RULE, SYMBOL_WORDS, compareNumbers, compareSentence, compareStepSentence, compareSteps, comparePlaces, firstPlace, type CompareSymbol } from '../../packs/maths/placeValue/logic'
-import { PLACE_WORD, compareBand, digitsOf, inBand, numberToWords, placesUsed, type PlaceId } from '../../packs/maths/placeValue/numbers'
+import { PLACE_WORD, compareBand, digitAt, digitsOf, inBand, needsThousands, numberToWords, placesUsed, type PlaceId } from '../../packs/maths/placeValue/numbers'
 import { compareBiggerDecision, comparePlaceDecision, compareSymbolDecision } from '../../packs/maths/placeValue/decisions'
 import { comparePair, type PlaceValueNumbers, type PlaceValueTool } from '../../packs/maths/placeValue/items'
-import { CubeArt, FlatArt, RodArt } from './art'
+import { CubeArt, FlatArt, RodArt, ThousandArt } from './art'
 import { ModeButtons, ToolTitle, type PlaceValueToolProps } from './Shell'
 import { usePvSession } from './session'
 
@@ -54,13 +54,15 @@ export const CompareTool = ({
   const S = usePvSession({ itemKey: key, seed: variant, representation: view === 'blocks' ? 'pictorial' : 'abstract', toolLevel, methodId: `${tool}_compare`, onEvent })
   const { mode, guide, decision, walk, later } = S
 
-  const result = useMemo(() => compareNumbers(a, b), [a, b])
-  const steps = useMemo(() => compareSteps(a, b), [a, b])
-  const places = useMemo(() => comparePlaces(a, b), [a, b])
-  const first = firstPlace(a, b)
-  const placeD = useMemo(() => comparePlaceDecision(a, b), [a, b])
-  const biggerD = useMemo(() => (a === b ? null : compareBiggerDecision(a, b)), [a, b])
-  const symbolD = useMemo(() => compareSymbolDecision(a, b), [a, b])
+  /** 1000 is one thousand: a thousands place (the numbers here stop at 1000). */
+  const k = needsThousands(a, b)
+  const result = useMemo(() => compareNumbers(a, b, k), [a, b, k])
+  const steps = useMemo(() => compareSteps(a, b, k), [a, b, k])
+  const places = useMemo(() => comparePlaces(a, b, k), [a, b, k])
+  const first = firstPlace(a, b, k)
+  const placeD = useMemo(() => comparePlaceDecision(a, b, k), [a, b, k])
+  const biggerD = useMemo(() => (a === b ? null : compareBiggerDecision(a, b, k)), [a, b, k])
+  const symbolD = useMemo(() => compareSymbolDecision(a, b, k), [a, b, k])
 
   const [phase, setPhase] = useState<Phase>('none')
   const [cur, setCur] = useState(-1)
@@ -291,12 +293,12 @@ export const CompareTool = ({
 
   const lookedAt = cur >= 0 ? places[cur] : null
   const cell = (n: number, pl: PlaceId) => {
-    const d = digitsOf(n)[pl]
+    const d = digitAt(digitsOf(n, k), pl)
     if (view === 'chart') return <span className="font-brand text-3xl font-bold text-brand-ink">{d}</span>
     return (
       <span className="flex min-h-14 flex-wrap items-end justify-center gap-0.5">
         {Array.from({ length: d }, (_, i) =>
-          pl === 'hundreds' ? <FlatArt key={i} className="h-9 w-9" /> : pl === 'tens' ? <RodArt key={i} className="h-10 w-2.5" /> : <CubeArt key={i} className="h-3.5 w-3.5" />
+          pl === 'thousands' ? <ThousandArt key={i} className="h-10 w-10" /> : pl === 'hundreds' ? <FlatArt key={i} className="h-9 w-9" /> : pl === 'tens' ? <RodArt key={i} className="h-10 w-2.5" /> : <CubeArt key={i} className="h-3.5 w-3.5" />
         )}
         {d === 0 && <span className="text-sm text-slate-400">none</span>}
       </span>
@@ -330,7 +332,7 @@ export const CompareTool = ({
           ))}
           {(['a', 'b'] as const).map((which) => {
             const n = which === 'a' ? a : b
-            const used = placesUsed(n)
+            const used = placesUsed(n, k)
             return (
               <div key={which} className="contents">
                 <button
@@ -343,7 +345,7 @@ export const CompareTool = ({
                   className="flex flex-col items-center justify-center rounded-xl border-2 border-slate-300 bg-white p-1 font-brand text-2xl font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
                 >
                   {n}
-                  <span className="text-[11px] font-bold leading-tight text-slate-500">{numberToWords(n)}</span>
+                  <span className="text-[11px] font-bold leading-tight text-slate-500">{numberToWords(n, k)}</span>
                 </button>
                 {places.map((pl) => (
                   <div key={pl} className={`flex items-center justify-center rounded-xl border p-1 transition-colors ${ring(pl)} ${used.includes(pl) ? 'border-slate-200' : 'border-dashed border-slate-300'}`}>

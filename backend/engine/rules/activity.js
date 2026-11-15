@@ -8,6 +8,7 @@ import {
   PLACE_VALUE_TOOLS, NUMBER_SENSE_TOOLS, GROUPS_TOOLS, FRACTIONS_TOOLS
 } from '../planner.js';
 import { columnTensPair } from '../packs/maths/placeValue/column.js';
+import { placeValueNumberK, TOOL_TASKS } from '../packs/maths/placeValue/items.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
 import { withinStepLimits } from '../skillMap/limits.js';
@@ -66,7 +67,13 @@ const topicItem = (step, stage, task, grade, mode, seed) => {
   const req = { tool: stage.tool, ...(task ? { task } : {}), grade, seed, mode };
   let made = null;
   // A column board stage with only:'tens' adds two multiples of 10, so only the tens column changes.
-  if (section === 'place') made = planPlaceValueItem({ ...req, numbers: stage.only === 'tens' && task === 'column_add' ? columnTensPair(seed) : null }, grade);
+  // A stage with thousands:true builds numbers from 1,000 up with the thousand cube / thousands column (Grade 3, base ten and the chart).
+  const thousands = section === 'place' && stage.thousands === true;
+  const placeTask = thousands ? task || TOOL_TASKS[stage.tool][0] : task;
+  if (section === 'place') {
+    const numbers = thousands ? { a: placeValueNumberK(placeTask, seed) } : stage.only === 'tens' && task === 'column_add' ? columnTensPair(seed) : null;
+    made = planPlaceValueItem({ ...req, ...(placeTask ? { task: placeTask } : {}), numbers }, grade);
+  }
   else if (section === 'sense') made = planNumberSenseItem(req, grade);
   else if (section === 'groups') made = planGroupsItem(req, grade);
   else if (section === 'fractions') made = planFractionsItem(req, grade);

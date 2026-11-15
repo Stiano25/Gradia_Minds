@@ -1114,6 +1114,9 @@ export const SKILL_STEPS = [
     childTitle: "Write with divide",
     kind: "core",
     stages: [
+      {"tool":"divide_ways","kind":"pack","task":"divide_say"},
+      {"tool":"divide_ways","kind":"pack","task":"divide_tiles"},
+      {"tool":"divide_ways","kind":"pack","task":"divide_bar"},
       {"kind":"word","storyType":"sharing","levels":[0,1,2]},
     ],
     buildsOn: ["2D2","1S2"],
@@ -1179,12 +1182,12 @@ export const SKILL_STEPS = [
     kind: "core",
     stages: [
       {"tool":"bundles","kind":"pack"},
-      {"tool":"base_ten","kind":"pack"},
-      {"tool":"place_value_chart","kind":"pack"},
+      {"tool":"base_ten","kind":"pack","thousands":true},
+      {"tool":"place_value_chart","kind":"pack","thousands":true},
     ],
     buildsOn: ["2W2"],
     why: {"decision":"trade_when"},
-    gap: "Tools reach 1,000 only as 10 hundreds with a note; no thousand piece or thousands column",
+    gap: "Bundles show 1,000 as 10 big bundles with a note; the thousand cube and the thousands column are in base ten and the place value chart",
     outcome: "identify place value up to thousands",
   },
   {

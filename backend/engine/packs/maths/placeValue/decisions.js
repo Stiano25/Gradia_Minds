@@ -7,6 +7,7 @@ const UP = {
     bundles: { prompt: 'Do we have 10 bundles?', thing: 'bundles', yes: 'Yes. Tie a big bundle.', made: 'a big bundle of ten bundles', rule: 'Ten tens make one hundred.' },
     ones: { prompt: 'Do we have 10 ones?', thing: 'ones', yes: 'Yes. Trade them for a ten.', made: 'a ten', rule: 'Ten ones make one ten.' },
     tens: { prompt: 'Do we have 10 tens?', thing: 'tens', yes: 'Yes. Trade them for a hundred.', made: 'a hundred', rule: 'Ten tens make one hundred.' },
+    hundreds: { prompt: 'Do we have 10 hundreds?', thing: 'hundreds', yes: 'Yes. Trade them for a thousand.', made: 'a thousand', rule: 'Ten hundreds make one thousand.' },
 };
 /**
  * Do we have ten yet? `have` is how many loose pieces of this kind there are now. Right answer: yes at 10 or more.
@@ -37,6 +38,7 @@ const DOWN = {
     bundles: { break: 'Untie the big bundle', thing: 'bundles', from: 'A big bundle is 10 bundles', rule: 'One hundred is the same as ten tens.' },
     ones: { break: 'Trade a ten for ten ones', thing: 'ones', from: 'One ten is 10 ones', rule: 'One ten is the same as ten ones.' },
     tens: { break: 'Trade a hundred for ten tens', thing: 'tens', from: 'One hundred is 10 tens', rule: 'One hundred is the same as ten tens.' },
+    hundreds: { break: 'Trade a thousand for ten hundreds', thing: 'hundreds', from: 'One thousand is 10 hundreds', rule: 'One thousand is the same as ten hundreds.' },
 };
 /** We need `need` of something and only have `have`: break a bigger piece into ten smaller ones. */
 export const tradeDownDecision = (need, have, unit) => {
@@ -91,8 +93,8 @@ export const columnDecision = (digit, place, columns, n) => {
 };
 // ---- Comparing ---------------------------------------------------------------------------------------------
 /** Which place do we look at first? Right answer: the biggest place of the two numbers. */
-export const comparePlaceDecision = (a, b) => {
-    const places = comparePlaces(a, b);
+export const comparePlaceDecision = (a, b, k = false) => {
+    const places = comparePlaces(a, b, k);
     const first = places[0];
     const reasons = {};
     for (const p of places) {
@@ -111,9 +113,9 @@ export const comparePlaceDecision = (a, b) => {
     };
 };
 /** Which number is more? Asked once the deciding place is found. Only for numbers that are not the same. */
-export const compareBiggerDecision = (a, b) => {
-    const r = compareNumbers(a, b);
-    const steps = compareSteps(a, b);
+export const compareBiggerDecision = (a, b, k = false) => {
+    const r = compareNumbers(a, b, k);
+    const steps = compareSteps(a, b, k);
     const last = steps[steps.length - 1];
     const w = PLACE_WORD[last.place].many;
     const bigger = a > b ? a : b;
@@ -135,8 +137,8 @@ export const compareBiggerDecision = (a, b) => {
     };
 };
 /** Which sign? Right answer from the numbers. The words always go with the sign. */
-export const compareSymbolDecision = (a, b) => {
-    const r = compareNumbers(a, b);
+export const compareSymbolDecision = (a, b, k = false) => {
+    const r = compareNumbers(a, b, k);
     const SIGNS = ['>', '<', '='];
     const reasons = {};
     for (const s of SIGNS) {

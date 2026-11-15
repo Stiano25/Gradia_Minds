@@ -30,7 +30,7 @@ test('catalog lists every groups tool with grade bands, tasks and decisions', ()
     assert.ok(t.ladder.length >= 1);
     assert.ok(cat.decisions.some((d) => d.tool === id), `${id} has a decision`);
   }
-  assert.equal(GP_TOOL_IDS.length, 8);
+  assert.equal(GP_TOOL_IDS.length, 9);
   assert.ok(GP_DECISIONS.length >= 20);
   for (const d of GP_DECISIONS) assert.ok(d.prompt && d.rule && d.options.length >= 2, d.id);
   assert.ok(cat.contrastSets.some((c) => c.method === 'groups_of_or_in_each'));
@@ -271,7 +271,7 @@ test('planner fallback gives groups items for an equal-groups lesson, and the pr
       assert.ok(isValidGpItem(it));
     }
     assert.deepEqual(r.items, validateEnginePlan({ items: [entry] }, { outcomes, gradeNumber: grade }).items);
-    assert.equal(groupsMenu(grade).tools.length, 8);
+    assert.equal(groupsMenu(grade).tools.length, 9);
     const prompt = buildEnginePlanPrompt({ gradeNumber: grade, grade: `${grade}`, strand: { name: 'Numbers' }, subStrand: { name: 'Multiplication' } }, { title: 'T', outcomes });
     assert.match(prompt, /EQUAL GROUPS/);
     assert.match(prompt, /times_ten/);

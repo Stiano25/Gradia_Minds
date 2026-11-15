@@ -15,7 +15,7 @@ import type { PackContrast, PackDecision } from '../../../core/registry'
 import { makeContrastSet, type ContrastGenerators, type ContrastSet } from '../../../core/contrast'
 import { hashString, mulberry32, pickInt, pickOne } from '../../../core/random'
 import { columnRegroups, wrongColumnTotals, type ColumnSlip } from '../../../core/mistakes'
-import { PLACES, PLACE_VALUE, PLACE_WORD, digitsOf, inBand, placesUsed, type NumberBand, type PlaceId } from './numbers'
+import { PLACES, PLACE_VALUE, PLACE_WORD, digitAt, digitsOf, inBand, placesUsed, type NumberBand, type PlaceId } from './numbers'
 
 export type ColumnOp = 'add' | 'subtract'
 
@@ -104,7 +104,7 @@ const above = (p: PlaceId, places: PlaceId[]): PlaceId | null => {
   const i = places.indexOf(p)
   return i > 0 ? places[i - 1] : null
 }
-const ONE_OF_NEXT: Record<PlaceId, string> = { ones: 'ten', tens: 'hundred', hundreds: 'thousand' }
+const ONE_OF_NEXT: Record<PlaceId, string> = { ones: 'ten', tens: 'hundred', hundreds: 'thousand', thousands: 'ten thousand' }
 
 const manyOf = (p: PlaceId) => PLACE_WORD[p].many
 const oneOf = (p: PlaceId) => PLACE_WORD[p].one
@@ -211,7 +211,7 @@ export const columnPlan = (op: ColumnOp, a: number, b: number): ColumnPlan => {
   const da = digitsOf(a)
   const db = digitsOf(b)
   const answer = columnAnswer(op, a, b)
-  const start: ColumnFrame = { cells: Object.fromEntries(places.map((p) => [p, emptyCell(da[p], db[p])])), focus: null }
+  const start: ColumnFrame = { cells: Object.fromEntries(places.map((p) => [p, emptyCell(digitAt(da, p), digitAt(db, p))])), focus: null }
   const steps: ColumnStep[] = []
   let cur = copyFrame(start, 'ones')
   const order = places.slice().reverse()
