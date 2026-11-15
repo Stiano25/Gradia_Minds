@@ -50,7 +50,10 @@ const cleanMistakes = (v) => {
   return out.length ? out : undefined;
 };
 
+const cleanWay = (v) => (v === 'A' || v === 'B' || v === 'C' ? v : undefined);
+
 const resultBody = (body) => ({
+  way: cleanWay(body.way),
   stepId: String(body.stepId || ''),
   correct: body.correct === true,
   hinted: body.hinted === true,

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
 import { buildActivity, buildReviewActivity } from '../engine/rules/activity.js';
-import { blankState } from '../engine/rules/path.js';
+import { blankState, recordRound } from '../engine/rules/path.js';
 import { createStepPathService } from '../learner/services/stepPathService.js';
 
 const DAY = 24 * 3600 * 1000;
@@ -212,4 +212,52 @@ test('buildMap: sections cover the grade, current matches getNext', async () => 
     await svc.submitRound('kid', grade, { stepId: fresh.currentStepId, correct: true, hinted: false }, now);
     await check();
   }
+});
+
+// --- teaching ways ---
+const oneStage = (extra = {}) => ({ id: 'T1', stages: [{ kind: 'pack', tool: 'sorting' }], buildsOn: [], ...extra });
+const cleanR = (step, st, way, t) => recordRound(step, st, { correct: true, hinted: false, way }, t);
+
+test('ways: a clean round records its way; hinted, wrong and invalid ways are not counted', () => {
+  const step = oneStage();
+  let st = cleanR(step, undefined, 'A', 1);
+  assert.deepEqual(st.waysClean, { A: 1, B: 0, C: 0 });
+  assert.equal(st.rounds[0].way, 'A');
+  st = recordRound(step, st, { correct: true, hinted: true, way: 'B' }, 2);
+  st = recordRound(step, st, { correct: false, hinted: false, way: 'C' }, 3);
+  st = cleanR(step, st, 'Z', 4);
+  assert.deepEqual(st.waysClean, { A: 1, B: 0, C: 0 });
+});
+
+test('ways: the service saves the way and an old saved state without waysClean loads', async () => {
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const id = (await svc.getNext('kid', 1, 1000)).stepId;
+  await svc.submitRound('kid', 1, { stepId: id, correct: true, hinted: false, way: 'B' }, 2000);
+  assert.equal(store.rows.get('kid')[id].waysClean.B, 1);
+  const old = { ...store.rows.get('kid')[id] };
+  delete old.waysClean;
+  const store2 = fakeStore();
+  store2.rows.set('kid', { [id]: old });
+  const svc2 = createStepPathService(store2);
+  assert.equal((await svc2.loadStates('kid'))[id].status, 'learning');
+  const res = await svc2.submitRound('kid', 1, { stepId: id, correct: true, hinted: false, way: 'C' }, 9000);
+  assert.deepEqual(res.state.waysClean, { A: 0, B: 0, C: 1 });
+});
+
+test('ways: a step with ways does not finish on one way only, and finishes with two', () => {
+  const step = oneStage({ ways: ['A', 'B', 'C'] });
+  let st = cleanR(step, undefined, 'A', 1);
+  st = cleanR(step, st, 'A', 2);
+  st = cleanR(step, st, 'A', 3);
+  assert.notEqual(st.status, 'finished');
+  st = cleanR(step, st, 'B', 4);
+  assert.equal(st.status, 'finished');
+});
+
+test('ways: a step without ways finishes as before, even with no way given', () => {
+  const step = oneStage();
+  let st = cleanR(step, undefined, undefined, 1);
+  st = cleanR(step, st, undefined, 2);
+  assert.equal(st.status, 'finished');
 });

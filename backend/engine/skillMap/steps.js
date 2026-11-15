@@ -4,6 +4,8 @@
 // doc lists several for one stage), 'word' = a word problem story type with the levels to use.
 // why: {decision} = an engine decision id (alsoDecisions = more from the same row), {text, isNew} = a question not built yet.
 // A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c) / minOperand (the biggest of a, b, c is at least this), from its own title; see limits.js.
+// A step may declare ways: ['A','B','C'] (A move things, B drawing, C real life). Optional; no step declares it yet. A step with ways
+// finishes only when its normal finish rule is met AND it has clean (correct, no hint) rounds in at least two different ways (rules/path.js).
 // A pack stage may carry only:"tens" (column board): the numbers are two multiples of 10, so only the tens column changes.
 
 export const SKILL_STEPS = [

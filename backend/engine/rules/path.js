@@ -1,7 +1,7 @@
 // Rules for what a child does next. Pure functions: no clock, no database, no LLM. `now` is always passed in (ms).
 //
 // Step state: { status:'open'|'learning'|'finished', stageIndex, rounds:[{correct, hinted, at, stageIndex}],
-//               whyAsked, review:{intervalMs, ease, dueAt, count} }. A missing state means the step is not started.
+//               whyAsked, review:{intervalMs, ease, dueAt, count}, waysClean?:{A,B,C} (clean rounds per teaching way) }. A missing state means the step is not started.
 // `map` is the skill map module: { SKILL_STEPS, getStep }.
 
 const HOUR = 60 * 60 * 1000;
@@ -49,22 +49,32 @@ const lastStageIndex = (step) => step.stages.length - 1;
 const clean = (r) => r.correct && !r.hinted;
 const tail = (arr, n) => arr.slice(Math.max(0, arr.length - n));
 
+/** Teaching ways: A move things, B drawing, C real life. */
+export const WAYS = ['A', 'B', 'C'];
+export const MIN_WAYS_TO_FINISH = 2;
+const waysWithClean = (state) => WAYS.filter((w) => Number(state.waysClean?.[w]) > 0).length;
+
 export const isFinished = (step, state) => {
   if (!state || !step.stages.length) return false;
   const last = lastStageIndex(step);
   if (state.stageIndex !== last) return false;
   const atLast = state.rounds.filter((r) => r.stageIndex === last);
   const lastTwo = tail(atLast, CLEAN_ROUNDS_TO_FINISH);
-  return lastTwo.length === CLEAN_ROUNDS_TO_FINISH && lastTwo.every(clean);
+  if (!(lastTwo.length === CLEAN_ROUNDS_TO_FINISH && lastTwo.every(clean))) return false;
+  // A step that declares `ways` also needs clean successes in at least two different ways.
+  if (Array.isArray(step.ways) && step.ways.length && waysWithClean(state) < MIN_WAYS_TO_FINISH) return false;
+  return true;
 };
 
-export const recordRound = (step, state, { correct, hinted, ms, mistakes }, now) => {
+export const recordRound = (step, state, { correct, hinted, ms, mistakes, way }, now) => {
   const base = state || blankState();
   if (base.status === 'finished' || !step.stages.length) return base;
   const stage = base.stageIndex;
   const round = { correct: !!correct, hinted: !!hinted, at: now, stageIndex: stage };
   if (Number.isFinite(ms)) round.ms = ms;
   if (Array.isArray(mistakes) && mistakes.length) round.mistakes = mistakes;
+  const validWay = WAYS.includes(way) ? way : null;
+  if (validWay) round.way = validWay;
   const rounds = [...base.rounds, round];
   let stageIndex = stage;
   if (clean(round)) stageIndex = Math.min(stage + 1, lastStageIndex(step));
@@ -75,6 +85,7 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes }, now)
     }
   }
   const next = { ...base, status: 'learning', stageIndex, rounds, review: { ...base.review } };
+  if (validWay && clean(round)) next.waysClean = { A: 0, B: 0, C: 0, ...base.waysClean, [validWay]: (Number(base.waysClean?.[validWay]) || 0) + 1 };
   if (isFinished(step, next)) {
     next.status = 'finished';
     clearParkMarks(next);

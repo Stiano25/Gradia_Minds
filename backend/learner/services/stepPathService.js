@@ -56,6 +56,12 @@ const cleanState = (raw, step) => {
   const rv = s.review;
   if (!rv || typeof rv !== 'object' || !finite(rv.intervalMs) || !finite(rv.ease) || !finite(rv.count) || (rv.dueAt !== null && !finite(rv.dueAt))) return null;
   if (s.status === 'finished' && rv.dueAt === null) return null;
+  // waysClean is optional (old saved states have none); a malformed tally is dropped rather than failing the whole state.
+  if (s.waysClean !== undefined) {
+    const w = s.waysClean;
+    if (!w || typeof w !== 'object' || Array.isArray(w)) { s = { ...s }; delete s.waysClean; }
+    else s = { ...s, waysClean: Object.fromEntries(['A', 'B', 'C'].map((k) => [k, Number.isInteger(w[k]) && w[k] > 0 ? w[k] : 0])) };
+  }
   return s;
 };
 
@@ -135,7 +141,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
-  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes }, now) => {
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
@@ -144,7 +150,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
       return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
     const isClean = !!correct && !hinted;
-    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes }, now) };
+    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes, way }, now) };
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {
