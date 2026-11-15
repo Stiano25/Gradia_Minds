@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as realMap from '../engine/skillMap/index.js';
-import { recordRound, stepBackTarget, START_EASE } from '../engine/rules/path.js';
+import { recordRound, stepBackTarget, noteStepBack, shouldPark, START_EASE } from '../engine/rules/path.js';
 
 const DAY = 24 * 3600000;
 const bad = { correct: false, hinted: false };
@@ -26,11 +26,18 @@ for (const [id, [first, second]] of Object.entries(ROUTES)) {
     assert.equal(stepBackTarget(realMap, step, states, 5000).id, second);
   });
 
-  test(`${id}: falls back to buildsOn when place value steps are finished`, () => {
+  test(`${id}: place value finished -> facts once, then park`, () => {
     const step = realMap.getStep(id);
     const states = { [id]: wrong3(step), [first]: fin(), [second]: fin() };
     const t = stepBackTarget(realMap, step, states, 5000);
     assert.ok(t && step.buildsOn.includes(t.id));
+    assert.equal(shouldPark(realMap, step, states, 5000), false);
+    // the facts step-back happens, then 3 fresh wrong rounds
+    let st = noteStepBack(states[id], true);
+    st = [bad, bad, bad].reduce((s2, r, i) => recordRound(step, s2, r, 2000 + i), st);
+    const after = { ...states, [id]: st };
+    assert.equal(stepBackTarget(realMap, step, after, 5000), null);
+    assert.equal(shouldPark(realMap, step, after, 5000), true);
   });
 }
 

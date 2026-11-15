@@ -156,7 +156,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {
       after[target.id] = startLearning(after[target.id]);
-      after[stepId] = noteStepBack(after[stepId]);
+      after[stepId] = noteStepBack(after[stepId], !(step.stepBackTo || []).includes(target.id));
     } else if (shouldPark(skillMap, step, after, now)) {
       after[stepId] = park(after[stepId], now);
     }

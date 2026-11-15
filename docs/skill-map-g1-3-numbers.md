@@ -15,7 +15,7 @@ This is the engine's skill map for Grade 1 to 3 Numbers: every step a child clim
 
 Each step also has a `summary`: a separate one-line description, used for the 15 steps whose curriculum `outcome` is empty. `outcome` stays the official curriculum text.
 
-When a child struggles, the engine follows `stepBackTo` where a step has it, instead of the plain "Builds on" list: 2A3, 2A6 and 2S5 go to 2W2 then 2W3; 3A2, 3A5 and 3S2 go to 3W2 then 3W3. Wrong-answer choices are built from named mistakes (`frontend/src/engine/core/mistakes.ts`), so a wrong pick says which mistake it was.
+When a child struggles, the engine follows `stepBackTo` where a step has it, instead of the plain "Builds on" list: 2A3, 2A6 and 2S5 go to 2W2 then 2W3; 3A2, 3A5 and 3S2 go to 3W2 then 3W3. Wrong-answer choices are built from named mistakes (`frontend/src/engine/core/mistakes.ts`), so a wrong pick says which mistake it was. If the place value steps are already finished (and not due), the step goes back to the number facts ("Builds on") once per stuck episode; if the child is still wrong after that, the step is parked and shows on the parent screen as needing help, instead of looping through easy steps again.
 
 Step ids read grade, sub-strand, number: **1A3** is Grade 1, Addition, step 3. Sub-strand letters: C Number Concept, W Whole Numbers, F Fractions, A Addition, S Subtraction, M Multiplication, D Division.
 

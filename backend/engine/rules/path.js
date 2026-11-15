@@ -29,7 +29,7 @@ export const PARK_MS = DAY;
 /** The same answer sent again within this many ms of the last round is a double submit, not a new round. */
 export const DUPLICATE_WINDOW_MS = 2000;
 
-const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound'];
+const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound', 'factsStepBack'];
 const clearParkMarks = (state) => { for (const k of PARK_MARKS) delete state[k]; return state; };
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
@@ -161,6 +161,8 @@ export const stepBackTarget = (map, step, states, now) => {
     const ps = states[id];
     if (!ps || ps.status !== 'finished' || (now != null && reviewDue(ps, now))) return p;
   }
+  // A step with stepBackTo steps back to the facts (buildsOn) only once per stuck episode; after that it is parked (shouldPark).
+  if ((step.stepBackTo || []).length && state.factsStepBack) return null;
   for (const id of step.buildsOn) {
     const p = map.getStep(id);
     if (!p || !p.stages.length) continue; // a gap cannot be taught
@@ -170,10 +172,10 @@ export const stepBackTarget = (map, step, states, now) => {
   return null;
 };
 
-/** Counts one step-back on the step that struggled (stepBackTarget stops offering one after MAX_STEP_BACKS). */
-export const noteStepBack = (state) => {
+/** Counts one step-back on the step that struggled (stepBackTarget stops offering one after MAX_STEP_BACKS). viaFacts marks a buildsOn step-back. */
+export const noteStepBack = (state, viaFacts = false) => {
   const s = state || blankState();
-  return { ...s, stepBacks: (s.stepBacks || 0) + 1, stepBackAtRound: s.rounds.length };
+  return { ...s, stepBacks: (s.stepBacks || 0) + 1, stepBackAtRound: s.rounds.length, ...(viaFacts ? { factsStepBack: true } : {}) };
 };
 
 /** Step is parked: set aside until parkedUntil. */
