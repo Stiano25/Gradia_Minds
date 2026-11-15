@@ -75,6 +75,23 @@ export const PurpleButton = ({ children, onClick, disabled }: { children: ReactN
   </button>
 )
 
+/**
+ * Full-screen play mode for the Grade 1 games: no app chrome (no top bar, pill, dots or Next button), only a big close button.
+ * The game fills the screen, shows its own progress stars and moves on by itself when it ends.
+ */
+export const PlayShell = ({ children }: { children: ReactNode }) => (
+  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#F3F0FA] font-lexend text-[#1E1B2E]">
+    <Link
+      to="/learner"
+      aria-label="Close lesson"
+      className="absolute left-3 top-3 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#1E1B2E] shadow-[0_3px_0_#E1DBF1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5A524]/60 md:left-6 md:top-6"
+    >
+      <X className="h-6 w-6" aria-hidden />
+    </Link>
+    {children}
+  </div>
+)
+
 /** Full-height column: top bar, scrolling content, optional bottom action bar. */
 export const FocusShell = ({
   title,

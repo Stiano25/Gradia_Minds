@@ -1,17 +1,22 @@
 import { useRef, useState, type ComponentProps } from 'react'
-import { FocusShell, ModePill, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
+import { FocusShell, ModePill, PlayShell, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
 import { EngineTool } from './EngineTool'
 import { api } from '@/lib/api'
 import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
 import { SystemDrivenContext } from '../core/SystemDriven'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
+import { usesBallGame } from '../packs/maths/numberSense/sorting'
+import { ladderLevelOf } from '../packs/maths/numberSense/items'
 
 /** A wrong pick: the kind, the item, and the tapped value when the tool reports one. */
 export type ItemMistake = { kind: string; itemId?: string; value?: number }
 export type ItemResult = { correct: boolean; hinted: boolean; ms?: number; mistakes?: ItemMistake[] }
 
-type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean }
+type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean; /** Grade 1 colour sorting: one self-playing game (its own demo, guided turn, three alone, ending). */ ball?: boolean }
+
+/** Is this item the Grade 1 colour-sorting ball game? (the same test the sorting tool uses) */
+const isBallGame = (item: EngineLessonItem, grade?: number) => item.tool === 'sorting' && usesBallGame({ task: item.task, grade: item.grade ?? grade ?? 1, level: ladderLevelOf('sorting', (item.task ?? 'sort_rule') as never) })
 
 /**
  * Plays a lesson's engine items in order: for each outcome, watch the worked
@@ -41,6 +46,12 @@ export const EngineLessonBlock = ({
   const [steps, setSteps] = useState<Step[]>(() => {
     const out: Step[] = []
     for (const g of groupEngineItems(plan)) {
+      // the ball game has the demo and the guided turn built in, so the show and try items collapse into one game
+      const first = g.show ?? g.tries[0]
+      if (first && isBallGame(first, grade)) {
+        out.push({ item: first, kind: 'turn', ball: true })
+        continue
+      }
       if (g.show) out.push({ item: g.show, kind: 'watch' })
       g.tries.forEach((t) => out.push({ item: t, kind: t.mode === 'alone' ? 'solo' : 'turn' }))
     }
@@ -121,10 +132,22 @@ export const EngineLessonBlock = ({
       }
       else if (e.type === 'finished') {
         const correct = sendEvidence(step.item)
-        if (!correct && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)
+        if (!correct && !step.ball && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)
       }
     }
     if (e.type === 'finished') setFinished(true)
+    // the ball game ends with its own wipe: no Next button, the page moves on by itself
+    if (e.type === 'finished' && step.ball) next()
+  }
+
+  if (focus && step.ball) {
+    return (
+      <SystemDrivenContext.Provider value={systemDriven}>
+        <PlayShell>
+          <EngineTool key={step.item.id} item={step.item} modes={['try']} autoStart grade={grade} onEvent={onToolEvent} />
+        </PlayShell>
+      </SystemDrivenContext.Provider>
+    )
   }
 
   if (focus) {

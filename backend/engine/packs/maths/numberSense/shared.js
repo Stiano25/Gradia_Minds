@@ -52,6 +52,7 @@ export const NS_THINGS = [
     { id: 'block', one: 'block', many: 'blocks' },
     { id: 'counter', one: 'counter', many: 'counters' },
     { id: 'star', one: 'star', many: 'stars' },
+    { id: 'ball', one: 'ball', many: 'balls' },
 ];
 export const nsThing = (id) => NS_THINGS.find((t) => t.id === id) ?? NS_THINGS[0];
 /** Things that are easy to see and count in a set. */
@@ -66,6 +67,8 @@ export const otherThing = (seed, label, other, ids = COUNT_THING_IDS) => {
 export const COLOUR_HEX = { red: '#DC2626', blue: '#2563EB', yellow: '#EAB308', green: '#16A34A' };
 export const COLOURS = ['red', 'blue', 'yellow', 'green'];
 export const thingPiece = (id, key = id) => ({ id: key, name: nsThing(id).one, thing: id });
+/** A recolourable ball (the catalog's `colour` option): the default piece for sorting by colour. */
+export const ballPiece = (colour, key) => ({ id: key, name: `${colour} ball`, thing: 'ball', colour });
 export const discPiece = (colour, size = 'big', key) => ({
     id: key ?? `${colour}-${size}`,
     name: `${size === 'small' ? 'small ' : ''}${colour} disc`,
