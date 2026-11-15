@@ -5,6 +5,7 @@ import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { api } from '@/lib/api'
 import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
+import { pickLine } from '../core/shortLine'
 import { SystemDrivenContext } from '../core/SystemDriven'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 import { usesBallGame } from '../packs/maths/numberSense/sorting'
@@ -158,20 +159,27 @@ export const EngineLessonBlock = ({
   if (focus) {
     const text = focusText(focus.young)
     // extra support: a turn gets Vibe's hint (the worked intro line) up front instead of waiting for a miss
-    const earlyHint = support && step.kind !== 'watch' ? step.item.narration?.intro : undefined
-    const hasSide = !!(step.rescue || story || earlyHint || (step.kind === 'watch' && step.item.narration))
-    const label = systemDriven ? (step.kind === 'watch' ? 'Watch' : 'Your turn') : step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try
+    // a 'watch' step is a "do it together" turn here: the tool runs in try mode (target pointed out), Vibe says one short line
+    const together = step.kind === 'watch'
+    const nar = step.item.narration
+    const bubbleText = together
+      ? pickLine([nar?.intro, ...(nar?.lines ?? [])], grade, story)
+      : support
+        ? pickLine([nar?.intro], grade, story)
+        : ''
+    const hasSide = !!(step.rescue || story || bubbleText)
+    const label = together ? '' : systemDriven ? 'Your turn' : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try
     return (
       <SystemDrivenContext.Provider value={systemDriven}>
         <FocusShell
           title={focus.title}
           center={<ProgressDots index={index} total={steps.length} />}
-          right={<ModePill label={label} tone={step.kind === 'watch' ? 'purple' : 'sun'} />}
+          right={label ? <ModePill label={label} tone="sun" /> : <span />}
           footer={
             <>
               <span />
               <SunButton young={focus.young} onClick={next} disabled={!finished}>
-                {isLast ? 'Done' : step.kind === 'watch' ? 'Now you try' : 'Next one'}
+                {isLast ? 'Done' : 'Next'}
               </SunButton>
             </>
           }
@@ -184,30 +192,16 @@ export const EngineLessonBlock = ({
                     Let's look at an easier one together.
                   </p>
                 ) : null}
-                {earlyHint ? <VibeBubble text={earlyHint} tone="hint" /> : null}
+                {bubbleText ? <VibeBubble text={bubbleText} tone="hint" /> : null}
                 {story ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
-                {step.kind === 'watch' && step.item.narration ? (
-                  <div className="space-y-2 rounded-[24px] border-[1.5px] border-[#EFECF6] bg-white p-3 md:p-4 md:[@media(min-height:800px)]:p-6" data-engine-narration>
-                    {step.item.narration.intro ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{step.item.narration.intro}</p> : null}
-                    {step.item.narration.lines.length > 0 ? (
-                      <ul className="space-y-2">
-                        {step.item.narration.lines.map((line, i) => (
-                          <li key={i} className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>
-                            {line}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                ) : null}
               </div>
             ) : null}
             <div className="flex min-w-0 flex-1 flex-col max-md:order-1 max-md:min-h-[max(100%,300px)] max-md:shrink-0 md:min-h-0">
-              <Stage key={step.item.id} watchOnly={step.kind === 'watch'}>
+              <Stage key={step.item.id}>
                 <EngineTool
                   key={step.item.id}
                   item={step.item}
-                  modes={step.kind === 'watch' ? ['show'] : step.kind === 'solo' ? ['alone'] : ['try']}
+                  modes={step.kind === 'solo' ? ['alone'] : ['try']}
                   autoStart
                   grade={grade}
                   onEvent={onToolEvent}

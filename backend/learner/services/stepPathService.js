@@ -95,9 +95,9 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   const childTitle = step.childTitle || step.title;
   const lastTwo = (state?.rounds || []).slice(-2);
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
-  if (next.type === 'review') return { ...next, title, childTitle, activity: buildReviewActivity(step, state, { grade, seed, content }) };
+  if (next.type === 'review') return { ...next, title, childTitle, summary: step.summary, activity: buildReviewActivity(step, state, { grade, seed, content }) };
   const teachingWay = nextTeachingWay(step, state);
-  return { ...next, title, childTitle, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
+  return { ...next, title, childTitle, summary: step.summary, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
 const SECTION_TITLES = {

@@ -25,8 +25,9 @@ type Activity = {
   why?: Why
   title?: string
   childTitle?: string
+  summary?: string
 }
-type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; summary?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
 type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result'
 type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
 
@@ -152,7 +153,7 @@ export const LearnPath = () => {
           })
           .catch(() => {})
       }
-      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle })
+      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle, summary: next.summary ?? next.activity.summary })
       setRetrying(next.showReason ? next.showReason === 'struggle' : !!next.activity.showMe && lastMissed.current === next.activity.stepId)
       setTeachingWay(next.teachingWay ?? null)
       setRound((r) => r + 1)
@@ -256,20 +257,13 @@ export const LearnPath = () => {
     if (phase === 'result' && result?.section) markSectionCelebrated(userId, result.section.key)
   }, [phase, result, userId])
 
-  const headTitle = activity?.childTitle || activity?.title
   const header = !activity
     ? ''
     : activity.review
       ? 'Quick check'
-      : activity.showMe
-        ? retrying
-          ? "Let's try again together"
-          : headTitle
-            ? `Let's learn: ${headTitle}`
-            : "Let's learn something new"
-        : headTitle
-          ? `Let's practise: ${headTitle}`
-          : "Let's practise"
+      : activity.showMe && retrying
+        ? "Let's try again together"
+        : activity.summary || "Let's play"
 
   if (phase === 'playing' && activity && plan) {
     return (

@@ -127,11 +127,9 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes, way },
   return next;
 };
 
-/** Show me is never a choice: new step, a stage not yet seen, or two wrong in a row. */
+/** Show me is never a choice: only a new step (no rounds yet) or two wrong in a row. A clean success moving to the next stage never replays it. */
 export const needsShowMe = (step, state) => {
   if (!state || !state.rounds.length) return true;
-  const last = state.rounds[state.rounds.length - 1];
-  if (last.stageIndex !== state.stageIndex && !state.rounds.some((r) => r.stageIndex === state.stageIndex)) return true;
   const lastTwo = tail(state.rounds, 2);
   return lastTwo.length === 2 && lastTwo.every((r) => !r.correct);
 };

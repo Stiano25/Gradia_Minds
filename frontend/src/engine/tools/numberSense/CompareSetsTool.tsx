@@ -183,19 +183,6 @@ export const CompareSetsTool = ({
                   strokeDasharray="2.4 1.6"
                 />
               ))}
-          {allMatched && relation !== "same" && (
-            <text
-              x={96}
-              y={bigRow === "a" ? nameA : nameB}
-              textAnchor="end"
-              fontSize={4.2}
-              fontWeight={700}
-              fill={INK}
-              className="font-brand"
-            >
-              left over
-            </text>
-          )}
           {tIdx >= 0 && posA[tIdx] && (
             <Ring x={posA[tIdx].x} y={posA[tIdx].y} r={size * 0.72} />
           )}
