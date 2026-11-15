@@ -20,6 +20,9 @@ type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: 
 /** Is this item the Grade 1 colour-sorting ball game? (the same test the sorting tool uses) */
 const isBallGame = (item: EngineLessonItem, grade?: number) => item.tool === 'sorting' && usesBallGame({ task: item.task, grade: item.grade ?? grade ?? 1, level: ladderLevelOf('sorting', (item.task ?? 'sort_rule') as never) })
 
+/** Is this item "Compare the sets" by matching? It plays as one game on the exercise shell (demo, together, three alone), like the ball game. */
+const isShellGame = (item: EngineLessonItem) => item.tool === 'compare_sets' && (item.task ?? 'compare_match') === 'compare_match'
+
 /**
  * Plays a lesson's engine items in order: for each outcome, watch the worked
  * example (Show me), take turns with help (Let me try), then do the items saved with mode "alone" on their own
@@ -53,7 +56,7 @@ export const EngineLessonBlock = ({
     for (const g of groupEngineItems(plan)) {
       // the ball game has the demo and the guided turn built in, so the show and try items collapse into one game
       const first = g.show ?? g.tries[0]
-      if (first && isBallGame(first, grade)) {
+      if (first && (isBallGame(first, grade) || isShellGame(first))) {
         out.push({ item: first, kind: 'turn', ball: true })
         continue
       }

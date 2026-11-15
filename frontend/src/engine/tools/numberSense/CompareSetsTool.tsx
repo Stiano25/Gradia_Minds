@@ -1,9 +1,16 @@
-import { useMemo } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ALL_MODES } from "../../core/modes";
+import { newDecisionState, pickDecision, decisionResult, type DecisionState } from "../../core/decision";
 import {
+  MATCH_RULE,
   RELATION_WORDS,
   compareScene,
+  type CompareScene,
 } from "../../packs/maths/numberSense/compareSets";
+import { tapPoint } from "../../packs/maths/numberSense/shared";
+import { DragTemplate, type DragRound } from "../../templates/DragTemplate";
+import { ExerciseShell, type TurnCtx } from "../../templates/ExerciseShell";
+import type { ToolEvent } from "../events";
 import { ladderLevelOf } from "../../packs/maths/numberSense/items";
 import { numberToWords } from "../../packs/maths/placeValue/numbers";
 import { GROUP_COLOURS, Hit, INK, PURPLE, SUN, Stage, ThingAt } from "./art";
@@ -38,6 +45,123 @@ export const CompareSetsTool = ({
     [task, grade, level, sd, n, b],
   );
   const key = `compare_sets|${scene.task}|${grade}|${sd}|${scene.a}|${scene.b}`;
+  if (scene.mode === "match")
+    return <MatchGame scene={scene} task={task} grade={grade} level={level} sd={sd} itemKey={key} onEvent={onEvent} />;
+  return <CompareRows scene={scene} sd={sd} level={level} itemKey={key} modes={modes} allowNew={allowNew} autoStart={autoStart} next={next} onEvent={onEvent} />;
+};
+
+const ALONE_TURNS = 3;
+const METHOD = "compare_sets_compare_match";
+const ART = (id: string) => (size: number) => <ThingAt id={id} x={0} y={0} size={size} />;
+
+/** The pick at the end of an alone turn: which has more (the same decision the tap version asked). */
+const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: CompareScene; ctx: TurnCtx; report: (e: ToolEvent) => void; itemKey: string; seed: number; level: number; }) => {
+  const step = scene.steps.find((s) => s.id === "compare_which_more");
+  const d = step?.decision;
+  const [state, setState] = useState<DecisionState>(newDecisionState);
+  const t0 = useRef(Date.now());
+  if (!d) return null;
+  const pick = (id: string) => {
+    const r = pickDecision(d, state, id);
+    setState(r.state);
+    report({ type: "step_result", result: decisionResult(d, { itemId: itemKey, seed, mode: "alone", representation: "concrete", outcome: r.outcome, hintsUsed: r.state.wrong.length, ms: Date.now() - t0.current, toolLevel: level, methodId: METHOD }) });
+    ctx.say(r.say, r.outcome === "wrong" ? "soft" : "praise");
+    if (r.state.resolved) ctx.finishTurn();
+  };
+  const thing = (o: string) => (o === "a" ? scene.thingA.id : o === "b" ? scene.thingB.id : "");
+  return (
+    <div className="flex flex-wrap items-stretch justify-center gap-3 px-2">
+      {d.options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          disabled={state.wrong.includes(o.id) || state.resolved}
+          onClick={() => pick(o.id)}
+          className={`flex min-h-16 min-w-32 items-center justify-center gap-2 rounded-2xl border-2 bg-white px-4 font-brand text-lg font-bold disabled:opacity-50 ${state.resolved && o.id === d.correct ? "border-[#F5A524]" : "border-[#DED9EE]"}`}
+        >
+          {thing(o.id) ? (
+            <svg viewBox="-6 -6 12 12" className="h-10 w-10" aria-hidden>
+              <ThingAt id={thing(o.id)} x={0} y={0} size={11} />
+            </svg>
+          ) : null}
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+};
+
+/**
+ * Compare by matching on the exercise shell: Vibe matches one set to the other (demo), the child and Vibe do one, then the child
+ * does three alone, dragging each thing to a partner. What is left over glows, and in the alone turns the child says which has more.
+ * Reports the same step_result events as before (the match drop, then the "which has more" decision).
+ */
+const MatchGame = ({ scene, task, grade, level, sd, itemKey, onEvent }: { scene: CompareScene; task: string; grade: number; level: number; sd: number; itemKey: string; onEvent?: (e: ToolEvent) => void; }) => {
+  const scenes = useMemo(
+    () => Array.from({ length: ALONE_TURNS + 2 }, (_, t) => (t === 0 ? scene : compareScene({ task, grade, level, seed: sd + t * 7919 }))),
+    [scene, task, grade, level, sd],
+  );
+  const sceneOf = useRef(new WeakMap<DragRound, CompareScene>());
+  const point = useMemo(() => tapPoint("compare_match_up", "Match them up.", MATCH_RULE), []);
+  const round = (t: number): DragRound => {
+    const s = scenes[Math.min(t, scenes.length - 1)];
+    const r: DragRound = {
+      items: Array.from({ length: s.a }, (_, i) => ({ id: `a${i}`, art: ART(s.thingA.id), label: `${s.thingA.one} ${i + 1}` })),
+      targets: Array.from({ length: s.b }, (_, i) => ({ id: `b${i}`, art: ART(s.thingB.id), label: `${s.thingB.one} ${i + 1}` })),
+    };
+    sceneOf.current.set(r, s);
+    return r;
+  };
+  const emit = (e: ToolEvent) => onEvent?.(e);
+  return (
+    <DragTemplate
+      title="Compare the sets"
+      mode="match"
+      turns={ALONE_TURNS}
+      bubbles={{ demo: "Watch me match them up.", together: "Your turn with me. Drag one to a partner.", alone: "Match them all.", done: "Well done!" }}
+      question={(ctx) => `Which has more: ${scenes[ctx.turn].thingA.many} or ${scenes[ctx.turn].thingB.many}?`}
+      round={round}
+      onEvent={onEvent}
+      onPlace={(e) => {
+        if (e.phase === "demo") return;
+        emit({ type: "step_result", result: decisionResult(point, { itemId: itemKey, seed: sd, mode: e.phase === "alone" ? "alone" : "try", representation: "concrete", outcome: e.ok ? "correct" : "wrong", hintsUsed: 0, ms: e.ms, toolLevel: level, methodId: METHOD }) });
+      }}
+      doneSay={(r) => {
+        const s = sceneOf.current.get(r);
+        if (!s) return "";
+        const diff = Math.abs(s.a - s.b);
+        const big = s.a > s.b ? s.thingA : s.thingB;
+        return s.relation === "same" ? "Every one has a partner. It is the same!" : `${diff} ${big.many} ${diff === 1 ? "has" : "have"} no partner. ${capital(big.many)} have more!`;
+      }}
+      answer={({ round: r, ctx }) => {
+        const s = sceneOf.current.get(r);
+        return s ? <MorePick key={ctx.turn} scene={s} ctx={ctx} report={emit} itemKey={itemKey} seed={sd} level={level} /> : null;
+      }}
+    />
+  );
+};
+
+const CompareRows = ({
+  scene,
+  sd,
+  level,
+  itemKey: key,
+  modes,
+  allowNew,
+  autoStart,
+  next,
+  onEvent,
+}: {
+  scene: CompareScene;
+  sd: number;
+  level: number;
+  itemKey: string;
+  modes: NsToolProps["modes"] & object;
+  allowNew: boolean;
+  autoStart: boolean;
+  next: () => void;
+  onEvent?: (e: ToolEvent) => void;
+}) => {
   const run = useNsRun({
     steps: scene.steps,
     itemKey: key,
@@ -50,13 +174,17 @@ export const CompareSetsTool = ({
     onEvent,
   });
   const target = nextTarget(run);
-  const { a, b: bb, w, size, relation } = scene;
+  const { a, b: bb, w, relation } = scene;
+  // counting runs on the exercise shell: bigger things (as big as the spacing allows) in a slightly shorter picture
+  const counting = scene.mode === "count";
+  const gap = scene.posA.length > 1 ? scene.posA[1].x - scene.posA[0].x : 10;
+  const size = counting ? Math.min(10, gap * 0.95) : scene.size;
   // one compact block: the two rows are close, so the matching lines are short
-  const h = 48;
-  const yA = 15;
+  const h = counting ? 44 : 48;
+  const yA = counting ? 17 : 15;
   const yB = 33;
   const nameA = 6;
-  const nameB = 44;
+  const nameB = counting ? 43 : 44;
   const posA = scene.posA.map((p) => ({ x: p.x, y: yA }));
   const posB = scene.posB.map((p) => ({ x: p.x, y: yB }));
   const m = Math.min(a, bb);
@@ -77,17 +205,8 @@ export const CompareSetsTool = ({
       : `${numberToWords(a)} is ${RELATION_WORDS[relation]} ${numberToWords(bb)}`;
   const tIdx = target && target.startsWith("a-") ? Number(target.slice(2)) : -1;
 
-  return (
-    <div className="space-y-3">
-      <ToolTitle
-        title={finished ? sentence : "Compare the sets"}
-        say={run.S.sayNow}
-      />
-      {finished && (
-        <p className="font-brand-body text-lg font-bold text-brand-purple">
-          {capital(words)}.
-        </p>
-      )}
+  const picture = (
+    <>
       <div className="mx-auto w-full max-w-xl">
         <Stage
           w={w}
@@ -206,7 +325,39 @@ export const CompareSetsTool = ({
           )}
         </div>
       )}
+    </>
+  );
+  const content = (
+    <div className="space-y-3">
+      <ToolTitle
+        title={finished ? sentence : "Compare the sets"}
+        say={run.S.sayNow}
+      />
+      {finished && (
+        <p className="font-brand-body text-lg font-bold text-brand-purple">
+          {capital(words)}.
+        </p>
+      )}
+      {picture}
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} />
     </div>
+  );
+  if (!counting) return content;
+  const say = run.S.sayNow;
+  return (
+    <ExerciseShell
+      title="Compare the sets"
+      phase={run.mode === "show" ? "demo" : run.mode === "alone" ? "alone" : "together"}
+      bubbles={{ demo: "Watch me count.", together: "Count each row.", alone: "Count each row." }}
+      bubbleText={say.text || undefined}
+      bubbleTone={say.tone === "bad" ? "soft" : say.tone === "good" ? "praise" : undefined}
+      stage={() => (
+        <div className="flex h-full flex-col justify-center gap-2 overflow-y-auto">
+          {picture}
+        </div>
+      )}
+      footer={<NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} />}
+      onEvent={onEvent}
+    />
   );
 };
