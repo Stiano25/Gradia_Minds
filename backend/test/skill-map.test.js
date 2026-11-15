@@ -9,17 +9,17 @@ const outcomes = new Set(
   curriculum.grades.flatMap((g) => g.strands.filter((s) => /Numbers/.test(s.strand)).flatMap((s) => s.subStrands.flatMap((ss) => ss.specificLearningOutcomes)))
 );
 
-test('the map has 95 steps with unique ids', () => {
-  assert.equal(SKILL_STEPS.length, 95);
-  assert.equal(new Set(SKILL_STEPS.map((s) => s.id)).size, 95);
+test('the map has 96 steps with unique ids', () => {
+  assert.equal(SKILL_STEPS.length, 96);
+  assert.equal(new Set(SKILL_STEPS.map((s) => s.id)).size, 96);
 });
 
 test('validateSkillMap finds no problems', () => {
   assert.deepEqual(validateSkillMap(), []);
 });
 
-test('steps per grade are 35, 32 and 28', () => {
-  assert.deepEqual([1, 2, 3].map((g) => stepsForGrade(g).length), [35, 32, 28]);
+test('steps per grade are 36, 32 and 28', () => {
+  assert.deepEqual([1, 2, 3].map((g) => stepsForGrade(g).length), [36, 32, 28]);
 });
 
 test('every core step has an outcome that exists in the curriculum; others have none', () => {
@@ -47,7 +47,7 @@ test('allPrerequisitesOf is transitive and has no repeats', () => {
   assert.deepEqual(ids.slice(0, 2), ['1A2', '1C6']);
   for (const x of ['1A1', '1C5', '1C2']) assert.ok(ids.includes(x), x);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(allPrerequisitesOf('1C1'), []);
+  assert.deepEqual(allPrerequisitesOf('1C1').map((s) => s.id), ['1C0']);
 });
 
 test('every step has stages (no tool gaps left), and concept, whole number and fraction steps have no word stage', () => {

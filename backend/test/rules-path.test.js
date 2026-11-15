@@ -254,7 +254,7 @@ test('real map: a Grade 2 child with no history starts at the first open Grade 2
   const next = nextActivity(realMap, {}, 2, 0);
   assert.equal(next.type, 'step');
   assert.equal(next.stepId, '2C1');
-  assert.equal(nextActivity(realMap, {}, 1, 0).stepId, '1C1');
+  assert.equal(nextActivity(realMap, {}, 1, 0).stepId, '1C0');
 });
 
 // Move on and tell the parent

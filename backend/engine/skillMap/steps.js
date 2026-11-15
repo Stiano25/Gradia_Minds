@@ -11,6 +11,22 @@
 
 export const SKILL_STEPS = [
   {
+    id: "1C0",
+    grade: 1,
+    subStrand: "concept",
+    title: "Find the one that is the same",
+    childTitle: "Find the same",
+    kind: "added",
+    stages: [
+      {"tool":"compare_sets","kind":"pack","task":"compare_match"},
+    ],
+    buildsOn: [],
+    why: {"decision":"compare_how_check"},
+    gap: null,
+    outcome: null,
+    summary: "Find the one that is the same.",
+  },
+  {
     id: "1C1",
     grade: 1,
     subStrand: "concept",
@@ -20,7 +36,7 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"sorting","kind":"pack"},
     ],
-    buildsOn: [],
+    buildsOn: ["1C0"],
     why: {"decision":"sort_rule"},
     gap: null,
     outcome: "sort and group objects according to different attributes within the classroom",
@@ -35,7 +51,7 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"compare_sets","kind":"pack","task":"compare_match"},
     ],
-    buildsOn: [],
+    buildsOn: ["1C0"],
     why: {"decision":"compare_how_check"},
     gap: null,
     outcome: "pair and match objects in the environment",
@@ -80,7 +96,7 @@ export const SKILL_STEPS = [
     stages: [
       {"tool":"quick_looks","kind":"pack","task":"look_dice","tasks":["look_dice","look_frame","look_scatter"]},
     ],
-    buildsOn: [],
+    buildsOn: ["1C0"],
     why: {"decision":"subitise_how_many"},
     gap: null,
     outcome: null,
