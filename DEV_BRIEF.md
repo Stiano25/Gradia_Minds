@@ -1,6 +1,6 @@
 # DEV_BRIEF.md: instructions for the developer's Claude
 
-You are Claude, working in this repo for the front-end developer (she). Stiano, the founder, wrote this. Load this file first. It tells you what to build, why, in what order, and what not to do. Where this file disagrees with older docs, **this file wins**. Where it disagrees with Stiano's latest message to the developer, ask.
+You are Claude, working in this repo for the front-end developer. Stiano, the founder, wrote this. Load this file first. It tells you what to build, why, in what order, and what not to do. Where this file disagrees with older docs, **this file wins**. Where it disagrees with Stiano's latest message to the developer, ask.
 
 **Rule zero: read the sources in section 2 before touching code. If something you want to do goes against them, stop and ask the developer to ask Stiano. Do not decide it yourself.**
 
