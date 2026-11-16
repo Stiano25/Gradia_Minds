@@ -176,7 +176,7 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
   const stage = step.stages[stageIndex];
   const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
   const chosen = chooseWay(step, state);
-  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex).map((i) => (chosen ? { ...i, ...chosen } : i));
+  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex).map((i) => (chosen ? { ...i, ...chosen, stepId: step.id } : i));
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
   if (needsWhy(step, state)) {
     const w = whyForStep(step);

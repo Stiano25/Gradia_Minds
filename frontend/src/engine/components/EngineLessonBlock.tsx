@@ -11,6 +11,7 @@ import { BrainBreak } from '../templates/BrainBreak'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 import { usesBallGame } from '../packs/maths/numberSense/sorting'
 import { ladderLevelOf } from '../packs/maths/numberSense/items'
+import { hasWaysSpec } from '../ways/WaysTool'
 
 /** A wrong pick: the kind, the item, and the tapped value when the tool reports one. */
 export type ItemMistake = { kind: string; itemId?: string; value?: number; mistake?: string }
@@ -22,7 +23,7 @@ type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: 
 const isBallGame = (item: EngineLessonItem, grade?: number) => item.tool === 'sorting' && usesBallGame({ task: item.task, grade: item.grade ?? grade ?? 1, level: ladderLevelOf('sorting', (item.task ?? 'sort_rule') as never) })
 
 /** Is this item "Compare the sets" by matching? It plays as one game on the exercise shell (demo, together, three alone), like the ball game. */
-const isShellGame = (item: EngineLessonItem) => item.tool === 'compare_sets' && (item.task ?? 'compare_match') === 'compare_match'
+const isShellGame = (item: EngineLessonItem) => hasWaysSpec(item) || (item.tool === 'compare_sets' && (item.task ?? 'compare_match') === 'compare_match')
 
 /**
  * Plays a lesson's engine items in order: for each outcome, watch the worked
