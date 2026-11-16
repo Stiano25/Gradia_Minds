@@ -1,19 +1,25 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { ExerciseShell, type ExerciseShellProps, type TurnCtx, type TurnPhase } from './ExerciseShell'
+import { ExerciseShell, type TurnCtx, type TurnPhase } from './ExerciseShell'
+import { Finger, type FingerAt, type RoundExtras, type TemplateBase } from './shared'
 
 /** match: one item to one target. sort: items go to the target of their group. group: all items go into one area. */
 export type DragMode = 'match' | 'sort' | 'group'
 
-export type DragItem = { id: string; /** Which group it belongs to (sort). */ group?: string; /** Draws it centred on 0, 0, `size` across. */ art: (size: number) => ReactNode; label?: string }
-export type DragTarget = { id: string; group?: string; art: (size: number) => ReactNode; label?: string; /** Width and height as a multiple of the item size (default 1; a basket is bigger). */ scale?: number }
-export type DragRound = { items: DragItem[]; targets: DragTarget[] }
+export type DragItem = { id: string; /** Which group it belongs to (sort). */ group?: string; /** Draws it centred on 0, 0, `size` across. */ art: (size: number) => ReactNode; label?: string; /** A fixed place on the 1000 x 600 board (story scenes). */ at?: { x: number; y: number } }
+export type DragTarget = { id: string; group?: string; art: (size: number) => ReactNode; label?: string; /** Width and height as a multiple of the item size (default 1; a basket is bigger). */ scale?: number; /** A fixed place and size on the 1000 x 600 board (story scenes: the fridge door, a drawer). */ box?: { x: number; y: number; w: number; h: number } }
+export type DragRound = RoundExtras & { items: DragItem[]; targets: DragTarget[] }
 
 export type PlaceEvent = { phase: TurnPhase; turn: number; item: DragItem; target: DragTarget; ok: boolean; ms: number }
 
-export type DragTemplateProps = Omit<ExerciseShellProps, 'stage' | 'footer' | 'phase'> & {
+export type DragTemplateProps = TemplateBase & {
+  template?: 'drag' | 'story'
   mode: DragMode
   /** The items and targets of a turn (0 is the demo, 1 the turn together, then the alone turns). */
-  round: (turn: number) => DragRound
+  round?: (turn: number) => DragRound
+  /** Same as `round` (the name the other templates use). */
+  rounds?: (turn: number) => DragRound
+  /** Story scenes: drawn behind everything on the 1000 x 600 board. */
+  scene?: (o: { ctx: TurnCtx; round: DragRound }) => ReactNode
   /** Is this drop right? Default: match = the target is free, sort = same group, group = always. */
   validate?: (item: DragItem, target: DragTarget, placed: Readonly<Record<string, string>>) => boolean
   /** Match: what is left over (items with no target, or targets with no item) glows when everything else is matched. Default on for match. */
@@ -46,7 +52,7 @@ const rowCentres = (count: number, size: number, y0: number, gap: number): Pos[]
 }
 
 const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; props: DragTemplateProps }) => {
-  const { mode, validate, glowLeftover = mode === 'match', onPlace, doneSay, wrongSay = 'Not there. Try another spot.', answer } = props
+  const { mode, validate, glowLeftover = mode === 'match', onPlace, doneSay, wrongSay = 'Try another spot.', answer } = props
   const { items, targets } = round
   const svgRef = useRef<SVGSVGElement>(null)
   const started = useRef(Date.now())
@@ -78,8 +84,8 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
         return b
       })
     }
-    return { size, homes, boxes }
-  }, [items.length, targets, mode])
+    return { size, homes: homes.map((h, i) => items[i]?.at ?? h), boxes: boxes.map((b, i) => targets[i]?.box ?? b) }
+  }, [items, targets, mode])
 
   const { size, homes, boxes } = layout
   const occupied = (tid: string) => Object.values(placed).includes(tid)
@@ -107,7 +113,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     if (ok) {
       setPlaced((p) => ({ ...p, [it.id]: t.id }))
       ctxRef.current.say('')
-    } else ctxRef.current.say(wrongSay, 'soft')
+    } else ctxRef.current.react('wrong', wrongSay)
     started.current = Date.now()
   }
 
@@ -175,20 +181,39 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     drop(it, t)
   }
 
-  // Vibe's demo: every item goes to its place, one after another
+  // Vibe's demo: the finger takes the first two items to their places, the rest follow quickly
+  const [finger, setFinger] = useState<FingerAt | null>(null)
   useEffect(() => {
     if (phase !== 'demo') return
     const timers: number[] = []
+    const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms))
     const taken = new Set<string>()
     let n = 0
+    let t = 800
     for (const it of items) {
-      const t = targets.find((x) => !(mode === 'match' && taken.has(x.id)) && (mode === 'match' || (mode === 'sort' ? it.group === x.group : true)))
-      if (!t || n >= need) continue
-      taken.add(t.id)
-      timers.push(window.setTimeout(() => setPlaced((p) => ({ ...p, [it.id]: t.id })), 900 + n * 750))
+      const ti = targets.findIndex((x) => !(mode === 'match' && taken.has(x.id)) && (mode === 'match' || (mode === 'sort' ? it.group === x.group : true)))
+      if (ti < 0 || n >= need) continue
+      const tg = targets[ti]
+      taken.add(tg.id)
+      if (n < 2) {
+        const a = homes[items.indexOf(it)]
+        const b = boxes[ti]
+        later(t, () => setFinger({ x: a.x + 6, y: a.y + 8, ms: 650 }))
+        later(t + 700, () => setFinger({ x: a.x + 6, y: a.y + 8, press: true, ms: 120 }))
+        later(t + 850, () => setFinger({ x: b.x + 6, y: b.y + 8, press: true, ms: 800 }))
+        later(t + 1700, () => {
+          setFinger({ x: b.x + 6, y: b.y + 8, ms: 120 })
+          setPlaced((p) => ({ ...p, [it.id]: tg.id }))
+        })
+        t += 2200
+      } else {
+        later(t, () => setPlaced((p) => ({ ...p, [it.id]: tg.id })))
+        t += 600
+      }
       n += 1
     }
-    return () => timers.forEach((t) => window.clearTimeout(t))
+    later(t, () => setFinger(null))
+    return () => timers.forEach((x) => window.clearTimeout(x))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -196,8 +221,12 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
   const waits = phase === 'alone' && !!answer
   useEffect(() => {
     if (!complete || need === 0 || waits) return
-    if (doneSay) ctxRef.current.say(doneSay(round), 'praise')
-    const t = window.setTimeout(() => ctxRef.current.finishTurn(), 1800)
+    if (round.summary) {
+      ctxRef.current.react('right')
+      ctxRef.current.summary(round.summary)
+    } else if (doneSay) ctxRef.current.react('right', doneSay(round))
+    else if (ctxRef.current.phase !== 'demo') ctxRef.current.react('right')
+    const t = window.setTimeout(() => ctxRef.current.finishTurn(), 2200)
     return () => window.clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [complete])
@@ -211,6 +240,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
   return (
     <div className="flex h-full min-h-0 flex-col">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="min-h-0 w-full flex-1 select-none" style={{ touchAction: 'none' }} role="application" aria-label="Drag each one to its place">
+        {props.scene ? props.scene({ ctx, round }) : null}
         {targets.map((t, i) => {
           const b = boxes[i]
           return (
@@ -247,6 +277,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
             </g>
           )
         })}
+        <Finger at={finger} />
       </svg>
       {waits && complete ? <div className="shrink-0 pb-1">{answer?.({ round, ctx })}</div> : null}
     </div>
@@ -260,15 +291,16 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
  * Items are 64 to 130 units on a 1000 wide board that scales to fit the stage.
  */
 export const DragTemplate = (props: DragTemplateProps) => {
-  const { mode: _m, round, validate: _v, glowLeftover: _g, onPlace: _p, doneSay: _d, wrongSay: _w, answer: _a, ...shell } = props
-  const rounds = useRef(new Map<number, DragRound>())
+  const { template: _t, mode: _m, round: round1, rounds, scene: _s, validate: _v, glowLeftover: _g, onPlace: _p, doneSay: _d, wrongSay: _w, answer: _a, ...shell } = props
+  const round = (rounds ?? round1)!
+  const cache = useRef(new Map<number, DragRound>())
   const get = (t: number) => {
-    let r = rounds.current.get(t)
+    let r = cache.current.get(t)
     if (!r) {
       r = round(t)
-      rounds.current.set(t, r)
+      cache.current.set(t, r)
     }
     return r
   }
-  return <ExerciseShell {...shell} stage={(ctx) => <DragBoard key={ctx.turn} round={get(ctx.turn)} ctx={ctx} props={props} />} />
+  return <ExerciseShell {...shell} harder={(t) => !!get(t).harder} stage={(ctx) => <DragBoard key={ctx.turn} round={get(ctx.turn)} ctx={ctx} props={props} />} />
 }
