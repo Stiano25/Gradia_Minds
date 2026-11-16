@@ -7,9 +7,9 @@ You are Claude, working in this repo for the front-end developer. Stiano, the fo
 ## 1. Minimum context
 
 - Users are children aged 6 to 8 (Grades 1 to 3 maths first). Most Grade 1 children cannot read. Everything you build must work for a child who reads nothing.
-- Stiano is a developer too, but on this project he is the product manager. The developer decides how to build; Stiano decides what the child sees and learns. If it is a teaching or design choice, it is his.
+- Stiano is a developer too, but on this project Stiano is the product manager. The developer decides how to build; Stiano decides what the child sees and learns. If it is a teaching or design choice, it is Stiano's.
 - The product name may change from **EduVibe to Gradia**. Do not hard-code it (section 3).
-- The mascot is Vibe. Stiano is building Vibe himself in Rive. **You do not draw, animate or restyle Vibe.** You build the stage he plugs into (section 8).
+- The mascot is Vibe. Stiano is building Vibe in Rive personally. **You do not draw, animate or restyle Vibe.** You build the stage Stiano plugs the Rive file into (section 8).
 - The engine (backend rules, skill map, ways, BKT) decides what is taught, how hard it is and whether a step is done. The front end plays what it is given and reports results. It never decides what to teach.
 
 ## 2. Source of truth (read in this order, before coding)
@@ -103,7 +103,7 @@ Done when, per converted lesson (the checklist):
 
 Stiano wants realistic, interactive scenes: sort food into a fridge or a drawer, share a chapati among people for fractions. **Before drawing anything:**
 1. Make an inventory table: for each of the 96 steps, the objects, containers and scenes its three ways need. Stiano reviews it. The Things list is decided from it.
-2. `PRODUCT_DECISIONS.md` says Stiano designs the objects himself, and his 16 Nov message gives scenes and objects to the developer. **Ask which parts he draws and which you build** before drawing.
+2. `PRODUCT_DECISIONS.md` says Stiano designs the objects personally, and Stiano's 16 Nov message gives scenes and objects to the developer. **Ask which parts Stiano draws and which you build** before drawing.
 
 Style when you do build: the ball's recipe in `frontend/src/engine/things/art.ts` (100 x 100 box, flat base, two white stripes, one highlight, darker outline). Containers recolourable via `{ fill, shade }`, with a front rim so things sit inside. People for sharing: simple faces in the same style, different skin tones. Not photos or video (light lessons first).
 
@@ -149,10 +149,10 @@ Keep every duration as a named constant in one tokens file. The existing colour-
 Build `VibeStage` (suggested `frontend/src/engine/vibe/VibeStage.tsx`) with `@rive-app/react-canvas`, a 300 x 300 unit canvas. Until the `.riv` exists, render the existing SVG rig (`frontend/src/engine/vibe/`) behind the same props so nothing blocks.
 
 - Props: `state`, `outfit`, `anchor`, `result` (`right | close | wrong`), `attempt`, `lookAt`, `onStateDone`. Handle: `moveTo(anchor, ms)`, `pointAt({x, y})`.
-- Anchors (CSS transforms on the canvas, not Rive animation): `home` (bottom-left), `centre` (the question slot), `side`, `hide`. Moves take 600 ms ease-in-out. Vibe never covers a target. Minimum 120 px on a 360 px phone, 160 px when he is the main focus, always larger than any text.
+- Anchors (CSS transforms on the canvas, not Rive animation): `home` (bottom-left), `centre` (the question slot), `side`, `hide`. Moves take 600 ms ease-in-out. Vibe never covers a target. Minimum 120 px on a 360 px phone, 160 px when Vibe is the main focus, always larger than any text.
 - A named bone `hand` is exposed so `Finger` can start at Vibe's hand.
 
-**States the app will request** (Stiano's Rive state machine is named `Vibe` and must match; he may rename, then you follow his file): `idle`, `greeting`, `pointing`, `watching`, `thinking`, `anticipation`, `headShake`, `cheering`, `proud`, `break`.
+**States the app will request** (Stiano's Rive state machine is named `Vibe` and must match; Stiano may rename them, then you follow the file): `idle`, `greeting`, `pointing`, `watching`, `thinking`, `anticipation`, `headShake`, `cheering`, `proud`, `break`.
 Mapping: right gives `cheering` (`proud` after a hard one or a finished step), close gives `anticipation` then `watching`, wrong gives `headShake` then `watching`. Never a smile on wrong. "Close" is the engine's near-miss flag (one off); if the engine sends none, treat as wrong.
 
 **Rive inputs the app sets**: `state` (number 0 to 9 in the order above), `outfit` (number), `lookX` and `lookY` (-1 to 1), `intensity` (0 to 1). Rive fires an event `stateDone` when a one-shot state ends.
