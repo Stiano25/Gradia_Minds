@@ -118,7 +118,7 @@ const MatchGame = ({ scene, task, grade, level, sd, itemKey, onEvent }: { scene:
       title="Compare the sets"
       mode="match"
       turns={ALONE_TURNS}
-      bubbles={{ demo: "Watch me match them up.", together: "Your turn with me. Drag one to a partner.", alone: "Match them all.", done: "Well done!" }}
+      bubbles={{ demo: "Watch me match them up.", together: "Your turn with me. Drag one to a partner.", alone: "Match them all.", done: "All matched up." }}
       question={(ctx) => `Which has more: ${scenes[ctx.turn].thingA.many} or ${scenes[ctx.turn].thingB.many}?`}
       round={round}
       onEvent={onEvent}
@@ -131,7 +131,7 @@ const MatchGame = ({ scene, task, grade, level, sd, itemKey, onEvent }: { scene:
         if (!s) return "";
         const diff = Math.abs(s.a - s.b);
         const big = s.a > s.b ? s.thingA : s.thingB;
-        return s.relation === "same" ? "Every one has a partner. It is the same!" : `${diff} ${big.many} ${diff === 1 ? "has" : "have"} no partner. ${capital(big.many)} have more!`;
+        return s.relation === "same" ? "Every one has a partner. It is the same!" : `${diff} ${diff === 1 ? big.one : big.many} ${diff === 1 ? "has" : "have"} no partner. ${capital(big.many)} have more!`;
       }}
       answer={({ round: r, ctx }) => {
         const s = sceneOf.current.get(r);

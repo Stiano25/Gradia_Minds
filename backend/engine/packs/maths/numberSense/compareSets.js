@@ -56,6 +56,8 @@ export const compareScene = (o) => {
     const posB = rowPositions(b, 62, spread === 'a' ? tight : even);
     const diff = Math.abs(a - b);
     const big = a > b ? thingA : thingB;
+    // one thing left over reads "1 pineapple has", not "1 pineapples has"
+    const bigN = diff === 1 ? big.one : big.many;
     const A = thingA.many;
     const B = thingB.many;
     const steps = [];
@@ -129,7 +131,7 @@ export const compareScene = (o) => {
                 after: i === m - 1
                     ? relation === 'same'
                         ? 'Every one has a partner. Nothing is left over.'
-                        : `${diff} ${big.many} ${diff === 1 ? 'has' : 'have'} no partner.`
+                        : `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner.`
                     : undefined,
                 point: tapPoint('compare_match_up', 'Match them up.', MATCH_RULE),
                 target: (hist) => `a-${hist.length}`,
@@ -157,7 +159,7 @@ export const compareScene = (o) => {
                 reasons[id] = 'Every one has a partner. Nothing is left over, so it is the same.';
             }
             else if (id === 'same') {
-                reasons[id] = `${diff} ${big.many} have no partner. They are not the same.`;
+                reasons[id] = `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner. They are not the same.`;
             }
             else {
                 const lessMany = id === 'a' ? A : B;

@@ -1,10 +1,22 @@
 import { LessonReward } from '../../models/LessonReward.js';
 import { computeStars, weekStartIso, WEEKLY_GOAL } from '../../utils/rewards.js';
 
+/** Effort stars earned on the guided step path; they are kept in each step's saved state (stepPathService), not in lesson_rewards. */
+const stepPathStars = async (userId) => {
+  try {
+    const { supabaseStore } = await import('./stepPathService.js');
+    const states = await supabaseStore.load(userId);
+    return Object.values(states || {}).reduce((n, st) => n + (Number(st?.stars) || 0), 0);
+  } catch (err) {
+    console.warn('Step path stars unavailable:', err.message || err);
+    return 0;
+  }
+};
+
 const summarise = async (userId) => {
   const weekStart = weekStartIso();
   const { totalStars, weekLessons } = await LessonReward.summary(userId, weekStart);
-  return { totalStars, weekLessons, weeklyGoal: WEEKLY_GOAL, weekStart };
+  return { totalStars: totalStars + (await stepPathStars(userId)), weekLessons, weeklyGoal: WEEKLY_GOAL, weekStart };
 };
 
 /** Totals for the header and the weekly goal. Falls back to zeros if the table is not there yet. */
@@ -13,7 +25,7 @@ export const getRewardsSummary = async (userId) => {
     return await summarise(userId);
   } catch (err) {
     console.warn('Rewards summary unavailable (run migration_lesson_rewards.sql):', err.message || err);
-    return { totalStars: 0, weekLessons: 0, weeklyGoal: WEEKLY_GOAL, weekStart: weekStartIso() };
+    return { totalStars: await stepPathStars(userId), weekLessons: 0, weeklyGoal: WEEKLY_GOAL, weekStart: weekStartIso() };
   }
 };
 

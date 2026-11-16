@@ -178,7 +178,7 @@ test('a wrong review reopens the step from the start', () => {
   assert.equal(st.stageIndex, 0);
   assert.deepEqual(st.rounds, []);
   assert.deepEqual(st.review, { intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
-  assert.equal(needsShowMe(one, st), true);
+  assert.equal(needsShowMe(one, st), false, 'a review reset never replays Show me');
 });
 
 test('using a skill successfully pushes back the reviews of its direct prerequisites', () => {

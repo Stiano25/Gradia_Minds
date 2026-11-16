@@ -11,11 +11,26 @@ import { columnTensPair } from '../packs/maths/placeValue/column.js';
 import { placeValueNumberK, TOOL_TASKS } from '../packs/maths/placeValue/items.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
+import { WHY_DECISION_POINTS } from '../packs/maths/whyDecisions.js';
 import { withinStepLimits } from '../skillMap/limits.js';
 import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
 const ITEMS_PER_ACTIVITY = 3;
+
+// Why questions whose right answer never depends on the round's numbers: the player can check the pick and answer a wrong one gently.
+// { correct: option id, reasons: what to say for each option }. Other why questions are not checked (their answer depends on the round).
+const WHY_ANSWERS = {
+  compare_how_check: {
+    correct: 'match',
+    reasons: {
+      match: 'Yes. Put one thing with one thing. What is left over has more.',
+      look: 'A row that is spread out can look big and still have fewer. Do not judge by size.',
+      guess: 'A guess can be wrong. We can check by matching.'
+    }
+  },
+  ...Object.fromEntries(WHY_DECISION_POINTS.map((p) => [p.id, { correct: p.correct, reasons: p.reasons }]))
+};
 
 const SECTION_OF = new Map([
   ...PLACE_VALUE_TOOLS.map((t) => [t, 'place']),
@@ -149,7 +164,8 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
   if (needsWhy(step, state)) {
     const w = whyForStep(step);
     // The player already shows the decision's rule after the answer, so an explanation that only repeats it is left out.
-    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }) } : step.why;
+    const answers = WHY_ANSWERS[step.why?.decision];
+    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }), ...(answers || {}) } : step.why;
   }
   return activity;
 };
