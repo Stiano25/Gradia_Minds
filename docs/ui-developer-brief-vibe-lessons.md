@@ -1,3 +1,5 @@
+> **Note (16 Nov):** `DEV_BRIEF.md` at the repo root is now the brief for the developer. This longer document is reference only; where they differ, `DEV_BRIEF.md` wins.
+
 # UI developer brief: apply the Grade 1 colour-sorting pattern to the rest of the lessons
 
 For: the UI developer (works with Claude). Written 14 Nov 2026, scope updated 16 Nov (section A).
