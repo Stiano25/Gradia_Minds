@@ -30,7 +30,7 @@ You are Claude, working in this repo for the front-end developer. Stiano, the fo
 
 Note: `decisions/DECISIONS.md` (already in the repo) is a short engineering log of 15 Nov decisions; read it too, it is a different file from `PRODUCT_DECISIONS.md`.
 
-**Open PRs are not merged.** PR 20, 21, 22 and 23 are open; the templates branch is stacked on PR 20 and PR 23 on the templates branch. **First action: ask the developer to confirm with Stiano which branch to start from and the merge order.** Default if she cannot get an answer: branch from `claude/project-thread-9fkxyy`, never from `main`, so you do not rebuild what exists. Do not merge or rebase other people's branches.
+**Branches.** PR 20, 21, 22 and 23 are open and unmerged; the templates branch is stacked on PR 20 and PR 23 on the templates branch. Stiano will merge all of them personally when finished with them, so do not merge them and do not wait for it. Start from `claude/project-thread-9fkxyy` (never from `main`, so you do not rebuild what exists) and open your PRs against it. Do not rebase or merge other people's branches. Once Stiano has merged them, rebase your work onto `main`.
 
 ## 3. Brand name: one config place
 
