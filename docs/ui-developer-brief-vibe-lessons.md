@@ -87,7 +87,7 @@ Specific fixes from the play-test:
 
 Build scenes and objects from what the steps need, in the style of the new ball (section 4.8: flat colour, white stripe detail, one highlight, darker outline).
 
-- Step 1 (before any art): make an inventory table for all the steps in the skill map (95 approved; the thread says 96 with the "Guess my rule" step; use the current `docs/skill-map-g1-3-numbers.md` and `backend/engine/skillMap/steps.js`): per step, the objects, containers and scenes the activity needs. Stiano reviews it, and the Things list (section 4.8) is decided from it.
+- Step 1 (before any art): make an inventory table for all the steps in the skill map (95 approved, 96 now that PR 18 added step 1C0, the matching step; use the current `docs/skill-map-g1-3-numbers.md` and `backend/engine/skillMap/steps.js`): per step, the objects, containers and scenes the activity needs. Stiano reviews it, and the Things list (section 4.8) is decided from it.
 - Scenes (examples, to be fixed by the inventory): market stall (mangoes, tomatoes, a scale), kitchen with a fridge (shelves and a door; sort food by kind or colour), a drawer (spoons and cups), a classroom shelf, the shamba, a table for sharing food (chapati, mandazi) among people.
 - Real containers that fit the object (fridge shelf, drawer, basket, bucket, jug, plate, school bag). Sharing and fractions use **people**: the child shares a chapati among 2 or 4 people (mama, baba, children, simple faces in the same style, different skin tones and clothes), instead of dividing a shape.
 - Each scene is layered (background, furniture and containers, objects, foreground) in both stages (landscape and portrait). Objects are catalogue Things, so lessons name them by id.
