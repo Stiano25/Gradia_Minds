@@ -54,7 +54,13 @@ const ALONE_TURNS = 3;
 const METHOD = "compare_sets_compare_match";
 const ART = (id: string) => (size: number) => <ThingAt id={id} x={0} y={0} size={size} />;
 
-/** The pick at the end of an alone turn: which has more (the same decision the tap version asked). */
+/** One very short sentence for a wrong tap (never the long reason). */
+const wrongLine = (picked: string, s: CompareScene) => (picked === "same" ? "Some have no partner." : s.relation === "same" ? "Every one has a partner." : "That one has fewer.");
+
+/**
+ * The pick at the end of an alone turn: the child taps the set that has more (the sets themselves, no answer buttons), or the one
+ * "same" sign when the two sets can be equal (a matching game can always give two equal sets). Vibe reacts in the centre.
+ */
 const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: CompareScene; ctx: TurnCtx; report: (e: ToolEvent) => void; itemKey: string; seed: number; level: number; }) => {
   const step = scene.steps.find((s) => s.id === "compare_which_more");
   const d = step?.decision;
@@ -62,31 +68,37 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
   const t0 = useRef(Date.now());
   if (!d) return null;
   const pick = (id: string) => {
+    if (state.resolved || state.wrong.includes(id)) return;
     const r = pickDecision(d, state, id);
     setState(r.state);
     report({ type: "step_result", result: decisionResult(d, { itemId: itemKey, seed, mode: "alone", representation: "concrete", outcome: r.outcome, hintsUsed: r.state.wrong.length, ms: Date.now() - t0.current, toolLevel: level, methodId: METHOD }) });
-    ctx.react(r.outcome === "wrong" ? "wrong" : "right", r.say);
+    if (r.outcome === "wrong") ctx.react(Math.abs(scene.a - scene.b) === 1 && id !== "same" ? "close" : "wrong", wrongLine(id, scene));
+    else if (r.state.helped) ctx.react("close", "This one has more.");
+    else ctx.react("right");
     if (r.state.resolved) ctx.finishTurn();
   };
-  const thing = (o: string) => (o === "a" ? scene.thingA.id : o === "b" ? scene.thingB.id : "");
+  const cls = (id: string) =>
+    `flex min-h-16 flex-1 items-center justify-center rounded-2xl border-2 p-2 ${state.resolved && id === d.correct ? "border-[#F5A524] bg-[#FFF4DC]" : state.wrong.includes(id) ? "border-[#F5A524]/40 bg-[#FFF9EC] opacity-60" : "border-[#DED9EE] bg-white"}`;
+  const set = (id: "a" | "b") => {
+    const count = id === "a" ? scene.a : scene.b;
+    const thing = id === "a" ? scene.thingA : scene.thingB;
+    return (
+      <button key={id} type="button" aria-label={`${count} ${thing.many}`} disabled={state.resolved || state.wrong.includes(id)} onClick={() => pick(id)} className={`${cls(id)} min-w-[40%] flex-wrap gap-1`}>
+        {Array.from({ length: count }, (_, i) => (
+          <svg key={i} viewBox="-6 -6 12 12" className="h-8 w-8" aria-hidden>
+            <ThingAt id={thing.id} x={0} y={0} size={11} />
+          </svg>
+        ))}
+      </button>
+    );
+  };
   return (
     <div className="flex flex-wrap items-stretch justify-center gap-3 px-2">
-      {d.options.map((o) => (
-        <button
-          key={o.id}
-          type="button"
-          disabled={state.wrong.includes(o.id) || state.resolved}
-          onClick={() => pick(o.id)}
-          className={`flex min-h-16 min-w-32 items-center justify-center gap-2 rounded-2xl border-2 bg-white px-4 font-brand text-lg font-bold disabled:opacity-50 ${state.resolved && o.id === d.correct ? "border-[#F5A524]" : "border-[#DED9EE]"}`}
-        >
-          {thing(o.id) ? (
-            <svg viewBox="-6 -6 12 12" className="h-10 w-10" aria-hidden>
-              <ThingAt id={thing(o.id)} x={0} y={0} size={11} />
-            </svg>
-          ) : null}
-          {o.label}
-        </button>
-      ))}
+      {set("a")}
+      {set("b")}
+      <button type="button" aria-label="The same" disabled={state.resolved || state.wrong.includes("same")} onClick={() => pick("same")} className={`${cls("same")} min-w-16 flex-none font-brand text-3xl font-bold text-[#5B3FA8]`}>
+        =
+      </button>
     </div>
   );
 };

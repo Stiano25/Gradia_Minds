@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { ExerciseShell, type TurnCtx, type TurnPhase } from './ExerciseShell'
-import { Finger, Ring, fitGrid, onKey, useLater, useRounds, type FingerAt, type Pt, type RoundExtras, type TemplateBase } from './shared'
+import { Finger, Ring, fitGrid, onKey, useBoxSize, useLater, useRounds, type FingerAt, type Pt, type RoundExtras, type TemplateBase } from './shared'
 
 /** ring: draw a loop round the right objects. line: draw a line from each object to its partner. */
 export type DrawMode = 'ring' | 'line'
@@ -29,7 +29,7 @@ export type DrawTemplateProps = TemplateBase & {
 }
 
 const W = 1000
-const H = 600
+const H0 = 600
 const INK = '#5B3FA8'
 
 const inside = (p: Pt, poly: Pt[]) => {
@@ -62,17 +62,24 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
   const [finger, setFinger] = useState<FingerAt | null>(null)
   const drawing = useRef(false)
 
+  // 1000 units wide drawn at `scale` px per unit: 64 px is 64 / scale units. Objects never go below that; when they do not fit
+  // the board grows taller (the stage scrolls) instead of shrinking them.
+  const box = useBoxSize()
+  const scale = box.w > 0 ? Math.min(box.w / W, box.h > 0 ? box.h / H0 : Infinity) : 1
+  const floor = Math.max(64, Math.ceil(64 / scale))
+
   const layout = useMemo(() => {
     if (mode === 'ring') {
-      const g = fitGrid(items.length, 920, 440, { y0: 80, max: 110 })
-      return { size: g.size, ipts: g.pts.map((p) => ({ x: p.x + 40, y: p.y })), tpts: [] as Pt[] }
+      const g = fitGrid(items.length, 920, 440, { y0: 80, max: Math.max(110, floor), min: floor })
+      return { size: g.size, H: Math.max(H0, g.height + 40), ipts: g.pts.map((p) => ({ x: p.x + 40, y: p.y })), tpts: [] as Pt[] }
     }
     const n = Math.max(items.length, targets.length, 1)
-    const size = Math.max(64, Math.min(120, (H - 60) / n - 14))
+    const size = Math.max(floor, Math.min(120, (H0 - 60) / n - 14))
+    const H = Math.max(H0, n * (size + 14) + 80)
     const ys = (k: number, i: number) => 40 + size / 2 + ((H - 80 - size) / Math.max(1, k - 1)) * (k === 1 ? 0.5 : i)
-    return { size, ipts: items.map((_, i) => ({ x: 230, y: ys(items.length, i) })), tpts: targets.map((_, i) => ({ x: 770, y: ys(targets.length, i) })) }
-  }, [mode, items, targets])
-  const { size, ipts, tpts } = layout
+    return { size, H, ipts: items.map((_, i) => ({ x: 230, y: ys(items.length, i) })), tpts: targets.map((_, i) => ({ x: 770, y: ys(targets.length, i) })) }
+  }, [mode, items, targets, floor])
+  const { size, ipts, tpts, H } = layout
 
   const expectedRing = useMemo(() => (Array.isArray(round.answer) ? round.answer : items.filter((i) => i.correct).map((i) => i.id)), [round.answer, items])
   const partner = (it: DrawItem, i: number): string | undefined => {
@@ -269,11 +276,13 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
 
   const hintItem = phase === 'together' && open && mode === 'line' ? items.findIndex((it) => !matched[it.id]) : -1
   return (
+    <div ref={box.ref} className="h-full min-h-0 w-full overflow-x-hidden overflow-y-auto">
+    {box.w > 0 ? (
     <svg
       ref={svgRef}
       viewBox={`0 0 ${W} ${H}`}
-      className="h-full w-full select-none"
-      style={{ touchAction: 'none' }}
+      className="mx-auto block select-none"
+      style={{ touchAction: 'none', width: W * scale, height: H * scale }}
       role="application"
       aria-label={mode === 'ring' ? 'Draw a ring round the right ones' : 'Draw a line to the partner'}
       onPointerDown={down}
@@ -315,6 +324,8 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
       {stroke.length > 1 ? <path d={line(stroke)} fill="none" stroke={INK} strokeWidth={mode === 'ring' ? 10 : 9} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} pointerEvents="none" /> : null}
       <Finger at={finger} />
     </svg>
+    ) : null}
+    </div>
   )
 }
 

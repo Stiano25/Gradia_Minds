@@ -28,6 +28,10 @@ export type EngineLessonItem = {
   narration?: { intro: string; lines: string[] }
   /** Approved words for a word item (step path): the sentence still holds {a} and {b}. */
   storyContext?: { setting: string; names: string[]; thing: string; sentence: string }
+  /** Step path: the teaching way chosen for this activity, with the template and its mode (the item's own `mode` stays show/try/alone). */
+  way?: 'A' | 'B' | 'C'
+  template?: 'drag' | 'tap' | 'draw' | 'story'
+  wayMode?: string
 }
 
 export type EngineLessonPlan = {

@@ -61,14 +61,16 @@ export const useBoxSize = () => {
 
 /**
  * Lay `count` objects out in rows that wrap, as big as fits (up to `max`) inside the w x h box starting at y0.
- * Objects are 64 or more when there is room; with very many, they shrink instead of scrolling.
+ * Objects are never smaller than `min` (default 64 px): with very many, they wrap onto more rows and `height` grows past h,
+ * so the caller scrolls instead of shrinking them. `height` is the space the rows use, from y0.
  */
-export const fitGrid = (count: number, w: number, h: number, o: { y0?: number; max?: number; gap?: number } = {}) => {
-  const { y0 = 0, max = 120, gap = 10 } = o
+export const fitGrid = (count: number, w: number, h: number, o: { y0?: number; max?: number; gap?: number; min?: number } = {}) => {
+  const { y0 = 0, max = 120, gap = 10, min = 64 } = o
   const n = Math.max(1, count)
-  let size = 24
-  let per = n
-  for (let s = max; s >= 24; s -= 2) {
+  const low = Math.min(min, max)
+  let size = low
+  let per = Math.max(1, Math.floor((w + gap) / (low + gap)))
+  for (let s = max; s >= low; s -= 2) {
     const p = Math.max(1, Math.floor((w + gap) / (s + gap)))
     const rows = Math.ceil(n / p)
     if (rows * (s + gap) - gap <= h) {
@@ -77,7 +79,6 @@ export const fitGrid = (count: number, w: number, h: number, o: { y0?: number; m
       break
     }
   }
-  if (size === 24) per = Math.max(1, Math.floor((w + gap) / (size + gap)))
   const rows = Math.ceil(n / per)
   const used = rows * (size + gap) - gap
   const top = y0 + Math.max(0, (h - used) / 2)
@@ -86,7 +87,7 @@ export const fitGrid = (count: number, w: number, h: number, o: { y0?: number; m
     const inRow = r === rows - 1 ? n - r * per : per
     return { x: w / 2 + ((i % per) - (inRow - 1) / 2) * (size + gap), y: top + r * (size + gap) + size / 2 }
   })
-  return { size, pts }
+  return { size, pts, height: y0 + Math.max(h, used) }
 }
 
 /** The finger from the colour sorting demo, as an svg group. (x, y) is the fingertip. */

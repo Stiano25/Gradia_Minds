@@ -73,8 +73,13 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
         return { id: `p${i}`, art: d.art, label: d.label }
       })
     : items
-  const grid = useMemo(() => fitGrid(shown.length || 1, W - 16, areaH - 8, { y0: 4, max: disp ? 100 : 130 }), [shown.length, W, areaH, disp])
+  // Story scenes draw on a 1000 x 600 board scaled to the stage: 64 px is then more units. Other boards are 1 unit = 1 px.
+  const px = fixed && box.w > 0 ? Math.min(box.w / 1000, box.h > 0 ? box.h / 600 : Infinity) : 1
+  const minSize = Math.ceil(64 / px)
+  const grid = useMemo(() => fitGrid(shown.length || 1, W - 16, areaH - 8, { y0: 4, max: Math.max(minSize, disp ? 100 : 130), min: minSize }), [shown.length, W, areaH, disp, minSize])
   const size = grid.size
+  // many objects: the board grows taller than the stage and scrolls, the objects keep their size
+  const Hs = fixed ? H : Math.max(H, grid.height + dh + 8)
 
   const record = (id: string, ok: boolean, t: number) => {
     onTap?.({ phase: ctxRef.current.phase, turn: ctxRef.current.turn, id, ok, ms: Date.now() - started.current, total: t }, ctxRef.current)
@@ -133,7 +138,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
   const nextDisp = (rem: number) => disp?.filter((d) => d.value <= rem).sort((a, b) => b.value - a.value)[0]
   const dispPos = (id: string): Pt => {
     const k = disp!.findIndex((d) => d.id === id)
-    return { x: W / 2 + (k - (disp!.length - 1) / 2) * Math.min(W / disp!.length, 190), y: H - dh / 2 }
+    return { x: W / 2 + (k - (disp!.length - 1) / 2) * Math.min(W / disp!.length, 190), y: Hs - dh / 2 }
   }
   const itemPos = (i: number): Pt => items[i].at ?? grid.pts[i]
   const hintId = (() => {
@@ -228,14 +233,14 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
     )
   }
 
-  const view = fixed ? `0 0 ${W} ${H}` : `0 0 ${Math.max(W, 1)} ${Math.max(H, 1)}`
+  const view = fixed ? `0 0 ${W} ${H}` : `0 0 ${Math.max(W, 1)} ${Math.max(Hs, 1)}`
   return (
-    <div ref={box.ref} className="h-full min-h-0 w-full overflow-hidden">
+    <div ref={box.ref} className="h-full min-h-0 w-full overflow-x-hidden overflow-y-auto">
       {W > 0 ? (
-        <svg viewBox={view} width={fixed ? '100%' : W} height={fixed ? '100%' : H} className="block select-none" role="application" aria-label="Tap the objects" style={{ touchAction: 'manipulation' }}>
+        <svg viewBox={view} width={fixed ? '100%' : W} height={fixed ? '100%' : Hs} className="block select-none" role="application" aria-label="Tap the objects" style={{ touchAction: 'manipulation' }}>
           {scene ? scene({ ctx, round }) : null}
           {round.targets?.map((t, i) => (
-            <g key={t.id} transform={`translate(${W / 2 + (i - (round.targets!.length - 1) / 2) * (size + 12)} ${H - dh - size * 0.4})`} aria-label={t.label}>
+            <g key={t.id} transform={`translate(${W / 2 + (i - (round.targets!.length - 1) / 2) * (size + 12)} ${Hs - dh - size * 0.4})`} aria-label={t.label}>
               {t.art(size)}
             </g>
           ))}

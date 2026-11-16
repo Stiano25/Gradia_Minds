@@ -4,6 +4,7 @@ import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText 
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMap, PathMapSection, TeachingWay } from '@/types'
+import { BrainBreak } from '@/engine/templates/BrainBreak'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { parseGradeNumber } from '@/lib/complexityBands'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -28,7 +29,7 @@ type Activity = {
   summary?: string
 }
 type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; summary?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
-type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result'
+type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result' | 'break'
 type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
 
 const decisionFor = (id?: string) => {
@@ -129,6 +130,8 @@ export const LearnPath = () => {
   const [teachingWay, setTeachingWay] = useState<TeachingWay | null>(null)
   const results = useRef<ItemResult[]>([])
   const lastMissed = useRef<string | null>(null)
+  // activities done since the last brain break: after 2 in a row the next one waits for a break
+  const sitting = useRef(0)
   // the journey map as it was before the round, to spot a section that has just been finished
   const prevMap = useRef<PathMap | null>(null)
   const userId = useAuthStore((s) => s.user?.id)
@@ -192,6 +195,7 @@ export const LearnPath = () => {
     const hinted = rs.some((r) => r.hinted)
     const ms = rs.reduce((n, r) => n + (r.ms || 0), 0)
     const mistakes = rs.flatMap((r) => r.mistakes || [])
+    const way = activity.items.find((i) => i.way)?.way
     setSaveFailed(false)
     try {
       if (activity.review) {
@@ -203,7 +207,7 @@ export const LearnPath = () => {
             : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
-        const res = await api.learner.postPathRound({ stepId: activity.stepId, correct, hinted, ms, mistakes })
+        const res = await api.learner.postPathRound({ stepId: activity.stepId, ...(way ? { way } : {}), correct, hinted, ms, mistakes })
         invalidateEngine()
         lastMissed.current = correct && !hinted ? null : activity.stepId
         if (res?.steppedBackTo) {
@@ -232,6 +236,7 @@ export const LearnPath = () => {
           setResult({ tone: 'soft', headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
         }
       }
+      sitting.current += 1
       setPhase(activity.why && !activity.review ? 'why' : 'result')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your answers.')
@@ -250,6 +255,14 @@ export const LearnPath = () => {
       console.warn('Could not save the why question:', err)
     }
     setPhase('result')
+  }
+
+  // Next: after 2 activities in one sitting a short brain break comes first
+  const goNext = () => {
+    if (sitting.current >= 2) {
+      sitting.current = 0
+      setPhase('break')
+    } else void load()
   }
 
   // a finished section is celebrated once, wherever it is seen first
@@ -273,6 +286,7 @@ export const LearnPath = () => {
         systemDriven
         focus={{ title: header, young }}
         support={!!teachingWay?.support}
+        breakAtEnd={false}
         onItemResult={(_item, r) => results.current.push(r)}
         onDone={() => void finishItems()}
       />
@@ -281,6 +295,14 @@ export const LearnPath = () => {
 
   if (phase === 'why' && activity?.why) {
     return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} header={header} total={activity.items.length} />
+  }
+
+  if (phase === 'break') {
+    return (
+      <div className="fixed inset-0 z-50">
+        <BrainBreak onDone={() => void load()} />
+      </div>
+    )
   }
 
   return (
@@ -308,7 +330,7 @@ export const LearnPath = () => {
         ) : null}
 
         {phase === 'result' && result?.done && result.section ? (
-          <SectionCelebrationCard section={result.section} onNext={() => void load()} />
+          <SectionCelebrationCard section={result.section} onNext={goNext} />
         ) : null}
 
         {phase === 'result' && result?.done && !result.section ? (
@@ -318,7 +340,7 @@ export const LearnPath = () => {
             <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{result.title || result.detail}</p>
             {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {result.nextUp}</p> : null}
             <div className="relative pt-[calc(16_*_var(--ev-s))]">
-              <SunButton young={false} onClick={() => void load()}>
+              <SunButton young={false} onClick={goNext}>
                 Next
               </SunButton>
             </div>
@@ -328,7 +350,7 @@ export const LearnPath = () => {
         {phase === 'result' && result && !result.done ? (
           <div className="flex w-full flex-col items-center gap-[calc(24_*_var(--ev-s))] text-center" role="status">
             <VibeBubble className="w-full" tone={result.tone ?? 'soft'} text={`${result.headline} ${result.detail}`} />
-            <SunButton young={false} onClick={() => void load()}>
+            <SunButton young={false} onClick={goNext}>
               Next
             </SunButton>
           </div>

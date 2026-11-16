@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { ExerciseShell, type TurnCtx, type TurnPhase } from './ExerciseShell'
-import { Finger, type FingerAt, type RoundExtras, type TemplateBase } from './shared'
+import { Finger, useBoxSize, type FingerAt, type RoundExtras, type TemplateBase } from './shared'
 
 /** match: one item to one target. sort: items go to the target of their group. group: all items go into one area. */
 export type DragMode = 'match' | 'sort' | 'group'
@@ -35,19 +35,19 @@ export type DragTemplateProps = TemplateBase & {
 }
 
 const W = 1000
-const H = 600
+const H0 = 600
 const REACH = 0.3
 
 type Pos = { x: number; y: number }
 type Box = Pos & { w: number; h: number }
 
-const rowCentres = (count: number, size: number, y0: number, gap: number): Pos[] => {
-  const rows = count > 8 ? 2 : 1
-  const per = Math.ceil(count / rows)
+/** Rows of `count` objects, wrapped at `perRow`, centred on the board; the first row's centre is at y0 + size / 2. */
+const rowCentres = (count: number, size: number, y0: number, gap: number, perRow: number): Pos[] => {
+  const rows = Math.ceil(count / perRow)
   return Array.from({ length: count }, (_, i) => {
-    const r = Math.floor(i / per)
-    const inRow = r === rows - 1 ? count - r * per : per
-    return { x: W / 2 + ((i % per) - (inRow - 1) / 2) * (size + gap), y: y0 + r * (size + gap) }
+    const r = Math.floor(i / perRow)
+    const inRow = r === rows - 1 ? count - r * perRow : perRow
+    return { x: W / 2 + ((i % perRow) - (inRow - 1) / 2) * (size + gap), y: y0 + size / 2 + r * (size + gap) }
   })
 }
 
@@ -64,30 +64,69 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
   ctxRef.current = ctx
   const phase = ctx.phase
 
+  // The board is 1000 units wide and drawn at `scale` pixels per unit, so 64 px is 64 / scale units. Objects never go below that:
+  // when they do not fit in a row they wrap onto more rows and the board grows taller (it scrolls) instead of shrinking them.
+  const box = useBoxSize()
+  const scale = box.w > 0 ? Math.min(box.w / W, box.h > 0 ? box.h / H0 : Infinity) : 1
+  const floor = Math.max(64, Math.ceil(64 / scale))
+
   const layout = useMemo(() => {
+    const gap = 10
     const per = (n: number) => Math.ceil(n / (n > 8 ? 2 : 1))
     const widest = Math.max(1, per(items.length), mode === 'match' ? per(targets.length) : 1)
-    const size = Math.max(64, Math.min(130, 940 / widest))
-    const homes = rowCentres(items.length, size, 40 + size / 2, 10)
+    const size = Math.max(floor, Math.min(130, 940 / widest))
+    const fit = Math.max(1, Math.floor((940 + gap) / (size + gap)))
+    const perRow = (n: number) => Math.max(1, Math.min(fit, per(n)))
+    const rowsOf = (n: number) => Math.ceil(n / perRow(n))
+    const itemsBottom = 40 + rowsOf(items.length) * (size + gap) - gap
     let boxes: Box[]
+    let top = 0
+    let H = H0
     if (mode === 'match') {
-      const c = rowCentres(targets.length, size, H - 70 - size / 2 - (targets.length > 8 ? size + 10 : 0), 10)
+      const tr = rowsOf(targets.length)
+      const th = targets.length ? tr * (size + gap) - gap : 0
+      H = Math.max(H0, itemsBottom + 80 + th + 70)
+      top = H - 70 - th
+      const c = rowCentres(targets.length, size, top, gap, perRow(targets.length))
       boxes = c.map((p) => ({ ...p, w: size, h: size }))
     } else {
-      const total = targets.reduce((n, t) => n + (t.scale ?? 1) * size + 30, -30)
-      const k = Math.min(1, 940 / Math.max(1, total))
-      let x = W / 2 - (total * k) / 2
-      boxes = targets.map((t) => {
-        const w = (t.scale ?? 1) * size * k
-        const b = { x: x + w / 2, y: H - 40 - ((t.scale ?? 1) * size) / 2, w, h: (t.scale ?? 1) * size }
-        x += w + 30 * k
-        return b
+      // targets wrap into rows too, each at least as big as an item (a basket is `scale` times bigger, up to the board width)
+      const widths = targets.map((t) => Math.min(940, (t.scale ?? 1) * size))
+      const heights = targets.map((t) => (t.scale ?? 1) * size)
+      const rows: number[][] = []
+      let cur: number[] = []
+      let used = 0
+      widths.forEach((w, i) => {
+        if (cur.length && used + 30 + w > 940) {
+          rows.push(cur)
+          cur = []
+          used = 0
+        }
+        used += (cur.length ? 30 : 0) + w
+        cur.push(i)
       })
+      if (cur.length) rows.push(cur)
+      const rowH = rows.map((r) => Math.max(...r.map((i) => heights[i])))
+      const th = rowH.reduce((n, h) => n + h, 0) + Math.max(0, rows.length - 1) * 30
+      H = Math.max(H0, itemsBottom + 80 + th + 40)
+      let y = H - 40 - th
+      const out: Box[] = new Array(targets.length)
+      rows.forEach((r, ri) => {
+        const total = r.reduce((n, i) => n + widths[i], 0) + (r.length - 1) * 30
+        let x = W / 2 - total / 2
+        r.forEach((i) => {
+          out[i] = { x: x + widths[i] / 2, y: y + rowH[ri] / 2, w: widths[i], h: heights[i] }
+          x += widths[i] + 30
+        })
+        y += rowH[ri] + 30
+      })
+      boxes = out
     }
-    return { size, homes: homes.map((h, i) => items[i]?.at ?? h), boxes: boxes.map((b, i) => targets[i]?.box ?? b) }
-  }, [items, targets, mode])
+    const homes = rowCentres(items.length, size, 40, gap, perRow(items.length))
+    return { size, H, homes: homes.map((h, i) => items[i]?.at ?? h), boxes: boxes.map((b, i) => targets[i]?.box ?? b) }
+  }, [items, targets, mode, floor])
 
-  const { size, homes, boxes } = layout
+  const { size, homes, boxes, H } = layout
   const occupied = (tid: string) => Object.values(placed).includes(tid)
   const isOk = (it: DragItem, t: DragTarget) => (validate ? validate(it, t, placed) : mode === 'match' ? !occupied(t.id) : mode === 'sort' ? it.group === t.group : true)
   const need = mode === 'match' ? Math.min(items.length, targets.length) : items.length
@@ -239,7 +278,9 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="min-h-0 w-full flex-1 select-none" style={{ touchAction: 'none' }} role="application" aria-label="Drag each one to its place">
+      <div ref={box.ref} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+        {box.w > 0 ? (
+          <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="mx-auto block select-none" style={{ touchAction: 'none', width: W * scale, height: H * scale }} role="application" aria-label="Drag each one to its place">
         {props.scene ? props.scene({ ctx, round }) : null}
         {targets.map((t, i) => {
           const b = boxes[i]
@@ -278,7 +319,9 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
           )
         })}
         <Finger at={finger} />
-      </svg>
+          </svg>
+        ) : null}
+      </div>
       {waits && complete ? <div className="shrink-0 pb-1">{answer?.({ round, ctx })}</div> : null}
     </div>
   )

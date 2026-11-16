@@ -7,6 +7,7 @@ import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
 import { pickLine } from '../core/shortLine'
 import { SystemDrivenContext } from '../core/SystemDriven'
+import { BrainBreak } from '../templates/BrainBreak'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 import { usesBallGame } from '../packs/maths/numberSense/sorting'
 import { ladderLevelOf } from '../packs/maths/numberSense/items'
@@ -37,6 +38,7 @@ export const EngineLessonBlock = ({
   onItemResult,
   focus,
   support = false,
+  breakAtEnd = true,
 }: {
   plan: EngineLessonPlan
   onDone?: () => void
@@ -50,6 +52,8 @@ export const EngineLessonBlock = ({
   focus?: { title?: string; young: boolean }
   /** From the path's teachingWay: true = give the hint bubble early, before a miss. */
   support?: boolean
+  /** Show a short brain break after the last activity, before onDone. The step path turns it off and counts its own sittings. */
+  breakAtEnd?: boolean
 }) => {
   const [steps, setSteps] = useState<Step[]>(() => {
     const out: Step[] = []
@@ -68,6 +72,7 @@ export const EngineLessonBlock = ({
   const rescued = useRef<Set<number>>(new Set())
   const [index, setIndex] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [breaking, setBreaking] = useState(false)
   const results = useRef<StepResult[]>([])
   const mistakes = useRef(0)
   const mistakeLog = useRef<ItemMistake[]>([])
@@ -122,14 +127,23 @@ export const EngineLessonBlock = ({
   }
 
   if (steps.length === 0) return null
+  if (breaking) {
+    return (
+      <div className="fixed inset-0 z-50">
+        <BrainBreak onDone={() => onDone?.()} />
+      </div>
+    )
+  }
   const step = steps[Math.min(index, steps.length - 1)]
   const isLast = index >= steps.length - 1
   const story = step.item.story || steps.find((s) => s.item.outcomeIndex === step.item.outcomeIndex && s.item.story)?.item.story
 
   const next = () => {
     setFinished(false)
-    if (isLast) onDone?.()
-    else setIndex((i) => i + 1)
+    if (isLast) {
+      if (breakAtEnd) setBreaking(true)
+      else onDone?.()
+    } else setIndex((i) => i + 1)
   }
 
   const onToolEvent: ComponentProps<typeof EngineTool>['onEvent'] = (e) => {
