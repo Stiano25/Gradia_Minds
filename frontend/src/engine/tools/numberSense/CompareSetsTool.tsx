@@ -65,7 +65,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
     const r = pickDecision(d, state, id);
     setState(r.state);
     report({ type: "step_result", result: decisionResult(d, { itemId: itemKey, seed, mode: "alone", representation: "concrete", outcome: r.outcome, hintsUsed: r.state.wrong.length, ms: Date.now() - t0.current, toolLevel: level, methodId: METHOD }) });
-    ctx.say(r.say, r.outcome === "wrong" ? "soft" : "praise");
+    ctx.react(r.outcome === "wrong" ? "wrong" : "right", r.say);
     if (r.state.resolved) ctx.finishTurn();
   };
   const thing = (o: string) => (o === "a" ? scene.thingA.id : o === "b" ? scene.thingB.id : "");
@@ -118,8 +118,8 @@ const MatchGame = ({ scene, task, grade, level, sd, itemKey, onEvent }: { scene:
       title="Compare the sets"
       mode="match"
       turns={ALONE_TURNS}
-      bubbles={{ demo: "Watch me match them up.", together: "Your turn with me. Drag one to a partner.", alone: "Match them all.", done: "Well done!" }}
-      question={(ctx) => `Which has more: ${scenes[ctx.turn].thingA.many} or ${scenes[ctx.turn].thingB.many}?`}
+      bubbles={{ demo: "Watch me match them up.", together: "Drag one to a partner.", alone: "Match them all.", done: "Well done!" }}
+      question="Which has *more*?"
       round={round}
       onEvent={onEvent}
       onPlace={(e) => {
