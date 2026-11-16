@@ -6,6 +6,10 @@ import { mulberry32 } from '../core/random.js';
 import { LIMIT_KEYS, hasLimits, withinStepLimits } from './limits.js';
 
 export { SKILL_STEPS };
+import { WAYS_GRADE_1 } from './waysGrade1.js';
+import { WAYS_GRADE_2 } from './waysGrade2.js';
+import { WAYS_GRADE_3 } from './waysGrade3.js';
+export const waysForStep = (id) => WAYS_GRADE_1[id] || WAYS_GRADE_2[id] || WAYS_GRADE_3[id] || null;
 
 const BY_ID = new Map(SKILL_STEPS.map((s) => [s.id, s]));
 
