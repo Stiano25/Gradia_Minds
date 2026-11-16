@@ -32,6 +32,6 @@ test('step-back targets exist and come earlier', () => {
   }
 });
 
-test('no step declares ways yet (the lesson UI does not report a way)', () => {
-  assert.equal(SKILL_STEPS.filter((s) => s.ways).length, 0);
+test('only Grade 1 steps declare ways (the lesson UI reports a way only for those)', () => {
+  assert.ok(SKILL_STEPS.filter((s) => s.ways).every((s) => s.grade === 1));
 });

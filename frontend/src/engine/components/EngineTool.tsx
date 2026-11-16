@@ -14,6 +14,7 @@ import { PLACE_VALUE_TOOL_IDS, TASK_LABELS, isTwoNumberTask, type PlaceValueTask
 import { QuickLooksTool } from '../tools/numberSense/QuickLooksTool'
 import { CountingTool } from '../tools/numberSense/CountingTool'
 import { CompareSetsTool } from '../tools/numberSense/CompareSetsTool'
+import { WaysTool, hasWaysSpec } from '../ways/WaysTool'
 import { BondsTool } from '../tools/numberSense/BondsTool'
 import { SortingTool } from '../tools/numberSense/SortingTool'
 import { PatternsTool } from '../tools/numberSense/PatternsTool'
@@ -40,7 +41,7 @@ import { FR_TOOL_IDS } from '../packs/maths/fractions/items'
 import type { ToolEvent } from '../tools/events'
 import type { OfferedMode } from '../core/modes'
 
-type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | 'seed' | 'grade' | 'representation' | 'task'>> & {
+type WordFields = Partial<Pick<EngineLessonItem, 'storyType' | 'ladderLevel' | 'seed' | 'grade' | 'representation' | 'task' | 'mode' | 'stepId' | 'way' | 'template' | 'wayMode'>> & {
   /** Number concept and groups items from the planner carry their numbers here (numbers.a and numbers.b also work). */
   n?: number
   b?: number
@@ -65,6 +66,7 @@ type EngineToolProps = {
 
 /** Picks the tool a lesson item asks for (number_line, counting_tray, ten_frame, word_problem, bundles, base_ten, place_value_chart, hundred_chart or column_board) and plays it. */
 export const EngineTool = ({ item, modes, allowNew = false, autoStart, grade, onNumbersChange, onNewStory, onEvent, toolLevel }: EngineToolProps) => {
+  if (hasWaysSpec(item)) return <WaysTool item={item} onEvent={onEvent} />
   const tool = item.tool || getMethod(item.method).tool
   if (PLACE_VALUE_TOOL_IDS.includes(tool as (typeof PLACE_VALUE_TOOL_IDS)[number])) {
     const task = item.task as PlaceValueTask | undefined

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { DragTemplate, type DragItem, type DragMode, type DragRound, type DragTarget, type PlaceEvent } from './DragTemplate'
+import { DragTemplate, type DragItem, type DragMode, type DragRound, type DragTarget, type DragTemplateProps, type PlaceEvent } from './DragTemplate'
 import { TapTemplate, type TapEvent, type TapMode, type TapRound } from './TapTemplate'
 import type { RoundExtras, TemplateBase } from './shared'
 import type { TurnCtx } from './ExerciseShell'
@@ -25,6 +25,8 @@ export type StoryTemplateProps = TemplateBase & {
   /** Drag: how things go to places (default sort: by group). Tap: count, pick or build (default pick). */
   dragMode?: DragMode
   tapMode?: TapMode
+  /** Drag: is this drop right? (same as the DragTemplate's) */
+  validate?: DragTemplateProps['validate']
   onPlace?: (e: PlaceEvent, ctx: TurnCtx) => void
   onTap?: (e: TapEvent, ctx: TurnCtx) => void
   doneSay?: (round: StoryRound) => string
@@ -38,7 +40,7 @@ export type StoryTemplateProps = TemplateBase & {
  * centre question and Vibe's reactions.
  */
 export const StoryTemplate = (props: StoryTemplateProps) => {
-  const { template: _t, mode, rounds, scene, dragMode = 'sort', tapMode = 'pick', onPlace, onTap, doneSay, wrongSay, ...shell } = props
+  const { template: _t, mode, rounds, scene, dragMode = 'sort', tapMode = 'pick', validate, onPlace, onTap, doneSay, wrongSay, ...shell } = props
   if (mode === 'drag') {
     return (
       <DragTemplate
@@ -50,6 +52,7 @@ export const StoryTemplate = (props: StoryTemplateProps) => {
           return { ...r, targets: r.targets ?? [] }
         }}
         scene={({ ctx, round }) => scene({ ctx, round })}
+        validate={validate}
         onPlace={onPlace}
         doneSay={doneSay ? (r) => doneSay(r) : undefined}
         wrongSay={wrongSay}

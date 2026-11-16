@@ -130,7 +130,9 @@ test('always right instantly through the whole map: every teachable step can be 
       const next = await svc.getNext('all', grade, now);
       if (next.type === 'none') break;
       assert.equal(next.type, 'step', 'no review should be due this soon');
-      const res = await svc.submitRound('all', grade, { stepId: next.stepId, ...R }, now);
+      // like the app: a step with ways reports the way of its activity
+      const way = next.activity?.items?.find((i) => i.way)?.way;
+      const res = await svc.submitRound('all', grade, { stepId: next.stepId, ...R, ...(way ? { way } : {}) }, now);
       if (res.finished) done.add(next.stepId);
       now += GAP;
     }

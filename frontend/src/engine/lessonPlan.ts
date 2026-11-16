@@ -29,6 +29,8 @@ export type EngineLessonItem = {
   /** Approved words for a word item (step path): the sentence still holds {a} and {b}. */
   storyContext?: { setting: string; names: string[]; thing: string; sentence: string }
   /** Step path: the teaching way chosen for this activity, with the template and its mode (the item's own `mode` stays show/try/alone). */
+  /** Step path: the skill-map step this item belongs to (set with `way`). */
+  stepId?: string
   way?: 'A' | 'B' | 'C'
   template?: 'drag' | 'tap' | 'draw' | 'story'
   wayMode?: string
