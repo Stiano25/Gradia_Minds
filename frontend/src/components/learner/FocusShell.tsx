@@ -16,9 +16,9 @@ export const ProgressDots = ({ index, total }: { index: number; total: number })
   <div className="flex items-center gap-[calc(8_*_var(--ev-s))]" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={index + 1} aria-label={`Step ${index + 1} of ${total}`}>
     {Array.from({ length: total }).map((_, i) =>
       i === index ? (
-        <span key={i} className="h-[calc(16_*_var(--ev-s))] w-[calc(46_*_var(--ev-s))] rounded-full bg-[#5B3FA8] ring-[5px] ring-[#EFECF6]" />
+        <span key={i} aria-hidden="true" className="h-[calc(16_*_var(--ev-s))] w-[calc(46_*_var(--ev-s))] rounded-full bg-[#5B3FA8] ring-[5px] ring-[#EFECF6]" />
       ) : (
-        <span key={i} className={`h-[calc(16_*_var(--ev-s))] w-[calc(16_*_var(--ev-s))] rounded-full ${i < index ? 'bg-[#5B3FA8]' : 'bg-[#DED9EE]'}`} />
+        <span key={i} aria-hidden="true" className={`h-[calc(16_*_var(--ev-s))] w-[calc(16_*_var(--ev-s))] rounded-full ${i < index ? 'bg-[#5B3FA8]' : 'bg-[#DED9EE]'}`} />
       )
     )}
   </div>
@@ -116,7 +116,7 @@ export const FocusShell = ({
         >
           <X className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
         </Link>
-        {title ? <h1 className="min-w-0 truncate font-lexend text-[max(15px,calc(18_*_var(--ev-s)))] font-semibold text-[#5F5C6E]">{title}</h1> : null}
+        {title ? <h1 className="min-w-0 break-words font-lexend text-[max(15px,calc(18_*_var(--ev-s)))] font-semibold text-[#5F5C6E]">{title}</h1> : null}
       </div>
       <div className="order-last flex h-6 w-full items-center justify-center md:order-none md:h-auto md:w-auto">{center}</div>
       <div className="flex flex-1 justify-end">{right}</div>

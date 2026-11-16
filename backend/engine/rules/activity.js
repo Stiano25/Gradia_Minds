@@ -1,3 +1,4 @@
+// (wayMode is the template mode of the chosen way; item.mode stays try/alone/show.)
 // Builds the items of one activity (one round) for a skill-map step. Pure: no clock, no database, no LLM.
 // Reuses the engine's own builders (methods, planner's item planners, word problems); it adds no number rules of its own.
 import { getMethod } from '../methods/index.js';
@@ -11,11 +12,27 @@ import { columnTensPair } from '../packs/maths/placeValue/column.js';
 import { placeValueNumberK, TOOL_TASKS } from '../packs/maths/placeValue/items.js';
 import { toolRepresentation } from '../cpaSequence.js';
 import { needsWhy } from './path.js';
+import { WHY_DECISION_POINTS } from '../packs/maths/whyDecisions.js';
 import { withinStepLimits } from '../skillMap/limits.js';
+import { waysForStep } from '../skillMap/index.js';
 import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
 const ITEMS_PER_ACTIVITY = 3;
+
+// Why questions whose right answer never depends on the round's numbers: the player can check the pick and answer a wrong one gently.
+// { correct: option id, reasons: what to say for each option }. Other why questions are not checked (their answer depends on the round).
+const WHY_ANSWERS = {
+  compare_how_check: {
+    correct: 'match',
+    reasons: {
+      match: 'Yes. Put one thing with one thing. What is left over has more.',
+      look: 'A row that is spread out can look big and still have fewer. Do not judge by size.',
+      guess: 'A guess can be wrong. We can check by matching.'
+    }
+  },
+  ...Object.fromEntries(WHY_DECISION_POINTS.map((p) => [p.id, { correct: p.correct, reasons: p.reasons }]))
+};
 
 const SECTION_OF = new Map([
   ...PLACE_VALUE_TOOLS.map((t) => [t, 'place']),
@@ -133,6 +150,20 @@ const attachContent = (step, items, content, stageIndex) => items.map((item) => 
   return out;
 });
 
+/**
+ * The teaching way for this activity: A first, then the first way the child has not yet done cleanly, else the one done least
+ * (A on a tie). Returns { way, template, wayMode } from the ways data, or null when the step has no ways data.
+ */
+export const chooseWay = (step, state) => {
+  const data = waysForStep(step?.id)?.ways;
+  if (!data) return null;
+  const keys = ['A', 'B', 'C'].filter((k) => data[k]);
+  if (!keys.length) return null;
+  const clean = (k) => Number(state?.waysClean?.[k]) || 0;
+  const way = keys.find((k) => clean(k) === 0) || keys.reduce((best, k) => (clean(k) < clean(best) ? k : best), keys[0]);
+  return { way, template: data[way].template, wayMode: data[way].mode };
+};
+
 const gradeOf = (step, grade) => Number(step.grade) || Number(grade);
 
 /**
@@ -144,12 +175,14 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
   const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
-  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex);
+  const chosen = chooseWay(step, state);
+  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex).map((i) => (chosen ? { ...i, ...chosen, stepId: step.id } : i));
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
   if (needsWhy(step, state)) {
     const w = whyForStep(step);
     // The player already shows the decision's rule after the answer, so an explanation that only repeats it is left out.
-    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }) } : step.why;
+    const answers = WHY_ANSWERS[step.why?.decision];
+    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }), ...(answers || {}) } : step.why;
   }
   return activity;
 };

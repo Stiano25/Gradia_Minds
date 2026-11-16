@@ -4,9 +4,11 @@ import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText 
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMap, PathMapSection, TeachingWay } from '@/types'
+import { BrainBreak } from '@/engine/templates/BrainBreak'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { parseGradeNumber } from '@/lib/complexityBands'
 import { useAuthStore } from '@/store/useAuthStore'
+import { useRewardsStore } from '@/store/useRewardsStore'
 import { api } from '@/lib/api'
 import { getPathNextCached, getPathMapCached, invalidateEngine } from '@/lib/learnerEngineCache'
 
@@ -15,7 +17,7 @@ import { getPathNextCached, getPathMapCached, invalidateEngine } from '@/lib/lea
  * plays it, reports how it went and moves on. The child never picks a mode.
  */
 
-type Why = { decision?: string; text?: string; childPrompt?: string; explanation?: string }
+type Why = { decision?: string; text?: string; childPrompt?: string; explanation?: string; correct?: string; reasons?: Record<string, string> }
 type Activity = {
   stepId: string
   stageIndex: number
@@ -25,9 +27,10 @@ type Activity = {
   why?: Why
   title?: string
   childTitle?: string
+  summary?: string
 }
-type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
-type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result'
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; summary?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
+type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result' | 'break'
 type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
 
 const decisionFor = (id?: string) => {
@@ -54,8 +57,26 @@ const WhyQuestion = ({
   const decision = useMemo(() => decisionFor(why.decision), [why.decision])
   const [picked, setPicked] = useState<string | null>(null)
   const [thought, setThought] = useState(false)
+  // a wrong pick gets one gentle try again; after a second wrong pick the right answer is shown and the child moves on
+  const [attempts, setAttempts] = useState(0)
+  const [feedback, setFeedback] = useState('')
   const answered = decision ? picked !== null : thought
   const text = focusText(young)
+  const onContinue = () => {
+    if (decision && why.correct && picked !== null && picked !== why.correct) {
+      const tries = attempts + 1
+      setAttempts(tries)
+      if (tries < 2) {
+        setFeedback(why.reasons?.[picked] || 'Not quite. Have another think.')
+        setPicked(null)
+      } else {
+        setPicked(why.correct)
+        setFeedback(`Here is the answer. ${why.reasons?.[why.correct] || decision.rule}`)
+      }
+      return
+    }
+    onDone()
+  }
   // Engine "tap the picture" decisions carry placeholder options (ids right/other) that mean nothing as cards.
   // Detected only so it can be reported; the cards are shown exactly as the engine sent them.
   const placeholderOptions = !!decision && decision.options.length === 2 && decision.options[0].id === 'right' && decision.options[1].id === 'other'
@@ -67,7 +88,7 @@ const WhyQuestion = ({
       footer={
         <>
           <span />
-          <SunButton young={young} onClick={onDone} disabled={busy || !answered}>
+          <SunButton young={young} onClick={onContinue} disabled={busy || !answered}>
             Continue
           </SunButton>
         </>
@@ -94,6 +115,7 @@ const WhyQuestion = ({
                 </button>
               ))}
             </div>
+            {feedback ? <VibeBubble className="w-full" tone="soft" text={feedback} /> : null}
             {answered && !why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{decision.rule}</p> : null}
           </>
         ) : !thought ? (
@@ -128,6 +150,8 @@ export const LearnPath = () => {
   const [teachingWay, setTeachingWay] = useState<TeachingWay | null>(null)
   const results = useRef<ItemResult[]>([])
   const lastMissed = useRef<string | null>(null)
+  // activities done since the last brain break: after 2 in a row the next one waits for a break
+  const sitting = useRef(0)
   // the journey map as it was before the round, to spot a section that has just been finished
   const prevMap = useRef<PathMap | null>(null)
   const userId = useAuthStore((s) => s.user?.id)
@@ -152,7 +176,7 @@ export const LearnPath = () => {
           })
           .catch(() => {})
       }
-      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle })
+      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle, summary: next.summary ?? next.activity.summary })
       setRetrying(next.showReason ? next.showReason === 'struggle' : !!next.activity.showMe && lastMissed.current === next.activity.stepId)
       setTeachingWay(next.teachingWay ?? null)
       setRound((r) => r + 1)
@@ -188,9 +212,12 @@ export const LearnPath = () => {
     setPhase('saving')
     const rs = results.current
     const correct = rs.length > 0 && rs.every((r) => r.correct)
+    // "Nice trying" only when most of the round was wrong; one slip in an otherwise good round is still "Well done"
+    const mostlyRight = rs.length > 0 && rs.filter((r) => r.correct).length / rs.length >= 0.6
     const hinted = rs.some((r) => r.hinted)
     const ms = rs.reduce((n, r) => n + (r.ms || 0), 0)
     const mistakes = rs.flatMap((r) => r.mistakes || [])
+    const way = activity.items.find((i) => i.way)?.way
     setSaveFailed(false)
     try {
       if (activity.review) {
@@ -199,11 +226,14 @@ export const LearnPath = () => {
         setResult(
           correct
             ? { tone: 'praise', headline: 'You remembered it!', detail: 'Well done.' }
-            : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
+            : mostlyRight
+              ? { tone: 'praise', headline: 'Well done!', detail: "We'll practise the tricky part again soon." }
+              : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
-        const res = await api.learner.postPathRound({ stepId: activity.stepId, correct, hinted, ms, mistakes })
+        const res = await api.learner.postPathRound({ stepId: activity.stepId, ...(way ? { way } : {}), correct, hinted, ms, mistakes })
         invalidateEngine()
+        void useRewardsStore.getState().load()
         lastMissed.current = correct && !hinted ? null : activity.stepId
         if (res?.steppedBackTo) {
           setResult({ tone: 'soft', headline: "Let's practise something that helps first", detail: 'Then we will come back to this.' })
@@ -227,10 +257,13 @@ export const LearnPath = () => {
           })
         } else if (correct && !hinted) {
           setResult({ tone: 'praise', headline: 'Great job!', detail: 'You got them all right.' })
+        } else if (mostlyRight) {
+          setResult({ tone: 'praise', headline: 'Well done!', detail: "Nearly all right. Let's keep going." })
         } else {
           setResult({ tone: 'soft', headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
         }
       }
+      sitting.current += 1
       setPhase(activity.why && !activity.review ? 'why' : 'result')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your answers.')
@@ -251,25 +284,26 @@ export const LearnPath = () => {
     setPhase('result')
   }
 
+  // Next: after 2 activities in one sitting a short brain break comes first
+  const goNext = () => {
+    if (sitting.current >= 2) {
+      sitting.current = 0
+      setPhase('break')
+    } else void load()
+  }
+
   // a finished section is celebrated once, wherever it is seen first
   useEffect(() => {
     if (phase === 'result' && result?.section) markSectionCelebrated(userId, result.section.key)
   }, [phase, result, userId])
 
-  const headTitle = activity?.childTitle || activity?.title
   const header = !activity
     ? ''
     : activity.review
       ? 'Quick check'
-      : activity.showMe
-        ? retrying
-          ? "Let's try again together"
-          : headTitle
-            ? `Let's learn: ${headTitle}`
-            : "Let's learn something new"
-        : headTitle
-          ? `Let's practise: ${headTitle}`
-          : "Let's practise"
+      : activity.showMe && retrying
+        ? "Let's try again together"
+        : activity.summary || "Let's play"
 
   if (phase === 'playing' && activity && plan) {
     return (
@@ -279,6 +313,7 @@ export const LearnPath = () => {
         systemDriven
         focus={{ title: header, young }}
         support={!!teachingWay?.support}
+        breakAtEnd={false}
         onItemResult={(_item, r) => results.current.push(r)}
         onDone={() => void finishItems()}
       />
@@ -287,6 +322,14 @@ export const LearnPath = () => {
 
   if (phase === 'why' && activity?.why) {
     return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} header={header} total={activity.items.length} />
+  }
+
+  if (phase === 'break') {
+    return (
+      <div className="fixed inset-0 z-50">
+        <BrainBreak onDone={() => void load()} />
+      </div>
+    )
   }
 
   return (
@@ -314,7 +357,7 @@ export const LearnPath = () => {
         ) : null}
 
         {phase === 'result' && result?.done && result.section ? (
-          <SectionCelebrationCard section={result.section} onNext={() => void load()} />
+          <SectionCelebrationCard section={result.section} onNext={goNext} />
         ) : null}
 
         {phase === 'result' && result?.done && !result.section ? (
@@ -324,7 +367,7 @@ export const LearnPath = () => {
             <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{result.title || result.detail}</p>
             {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {result.nextUp}</p> : null}
             <div className="relative pt-[calc(16_*_var(--ev-s))]">
-              <SunButton young={false} onClick={() => void load()}>
+              <SunButton young={false} onClick={goNext}>
                 Next
               </SunButton>
             </div>
@@ -334,7 +377,7 @@ export const LearnPath = () => {
         {phase === 'result' && result && !result.done ? (
           <div className="flex w-full flex-col items-center gap-[calc(24_*_var(--ev-s))] text-center" role="status">
             <VibeBubble className="w-full" tone={result.tone ?? 'soft'} text={`${result.headline} ${result.detail}`} />
-            <SunButton young={false} onClick={() => void load()}>
+            <SunButton young={false} onClick={goNext}>
               Next
             </SunButton>
           </div>

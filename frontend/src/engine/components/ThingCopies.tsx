@@ -57,11 +57,10 @@ export const groupLayout = (width: number, n: number, g: number, s: number): Lay
 export const copiesSummary = (id: string, n: number, layout: CopiesLayout, g: number, lang: EngineLang = 'en') => {
   if (layout !== 'groups') return countPhrase(id, n, lang)
   const full = Math.floor(n / g)
-  const rest = n % g
   if (lang === 'sw') {
-    return `${countPhrase(id, n, lang)} = makundi ${full} ya ${g}${rest ? `, ${rest} yamebaki` : ''}`
+    return `${countPhrase(id, n, lang)} = makundi ${full} ya ${g}`
   }
-  return `${countPhrase(id, n, lang)} = ${full} group${full === 1 ? '' : 's'} of ${g}${rest ? `, ${rest} left over` : ''}`
+  return `${countPhrase(id, n, lang)} = ${full} group${full === 1 ? '' : 's'} of ${g}`
 }
 
 type ThingCopiesProps = {

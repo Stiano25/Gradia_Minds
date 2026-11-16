@@ -3,8 +3,9 @@
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
   nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack,
-  isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay
+  isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay, markShowMe
 } from '../../engine/rules/path.js';
+import { computeStars } from '../../utils/rewards.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
 
 export class StepPathError extends Error {
@@ -33,6 +34,18 @@ export const supabaseStore = {
     const { error } = await getDbClient().from(TABLE).upsert(rows, { onConflict: 'learner_id,step_id' });
     if (error) throw error;
   }
+};
+
+const ITEMS_PER_ROUND = 3;
+
+/**
+ * Effort stars for one finished round (decision of 9 and 15 Nov: stars reward effort, not score), using the shared rule in utils/rewards.js:
+ * finished honestly (not tapped through), kept trying (used a hint and carried on), first-try success. Kept in the step state as `stars`.
+ */
+export const starsForRound = ({ correct, hinted, ms }) => {
+  const each = Number.isFinite(ms) ? ms / ITEMS_PER_ROUND : Infinity;
+  const answered = Array.from({ length: ITEMS_PER_ROUND }, (_, i) => ({ phase: 'main', responseTimeMs: each, hintUsed: !!hinted && i === 0 }));
+  return computeStars({ answered, firstTryPct: correct && !hinted ? 100 : 0, previousPct: null, alreadyDone: false }).stars;
 };
 
 const seedFor = (state, now) => (((state?.rounds?.length || 0) * 31 + Math.floor(Number(now) / 1000)) >>> 0) % 1000003;
@@ -95,9 +108,9 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   const childTitle = step.childTitle || step.title;
   const lastTwo = (state?.rounds || []).slice(-2);
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
-  if (next.type === 'review') return { ...next, title, childTitle, activity: buildReviewActivity(step, state, { grade, seed, content }) };
+  if (next.type === 'review') return { ...next, title, childTitle, summary: step.summary, activity: buildReviewActivity(step, state, { grade, seed, content }) };
   const teachingWay = nextTeachingWay(step, state);
-  return { ...next, title, childTitle, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
+  return { ...next, title, childTitle, summary: step.summary, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
 };
 
 const SECTION_TITLES = {
@@ -149,7 +162,16 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
   const loadStates = async (learnerId) => cleanStates(await store.load(learnerId));
   const saveStates = (learnerId, changed) => store.save(learnerId, changed);
 
-  const getNext = async (learnerId, grade, now) => describeNext(await loadStates(learnerId), grade, now, loadContent);
+  // Show me is remembered the moment it is served, so leaving halfway and coming back resumes on this step without replaying it.
+  const getNext = async (learnerId, grade, now) => {
+    const states = await loadStates(learnerId);
+    const out = await describeNext(states, grade, now, loadContent);
+    if (out.type === 'step' && out.showMe && out.stepId) {
+      const marked = markShowMe(startLearning(states[out.stepId]));
+      await saveStates(learnerId, { [out.stepId]: marked });
+    }
+    return out;
+  };
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
@@ -162,7 +184,9 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
       return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
     const isClean = !!correct && !hinted;
-    let after = { ...before, [stepId]: recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes, way }, now) };
+    const recorded = recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes, way }, now);
+    const stars = recorded === (before[stepId] || null) ? 0 : starsForRound({ correct, hinted, ms });
+    let after = { ...before, [stepId]: stars ? { ...recorded, stars: (Number(recorded.stars) || 0) + stars } : recorded };
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {
@@ -173,7 +197,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
     }
     await saveStates(learnerId, changedOnly(before, after));
     const state = after[stepId];
-    return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, next: await describeNext(after, grade, now, loadContent) };
+    return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, stars, next: await describeNext(after, grade, now, loadContent) };
   };
 
   const submitReview = async (learnerId, grade, { stepId, correct, hinted }, now) => {

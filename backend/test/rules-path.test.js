@@ -71,11 +71,12 @@ test('two wrong in a row at a stage steps back one stage, never below 0', () => 
   assert.equal(st.stageIndex, 0);
 });
 
-test('show me: new step, unseen stage, two wrong; not after one wrong', () => {
+test('show me: new step or two wrong only; not after a clean success, not after one wrong', () => {
   const step = mk('A', 1);
   assert.equal(needsShowMe(step, undefined), true);
   let st = recordRound(step, undefined, ok, 1);
-  assert.equal(needsShowMe(step, st), true); // stage 1 not yet seen
+  assert.equal(st.stageIndex, 1);
+  assert.equal(needsShowMe(step, st), false); // a clean success that advanced the stage does not replay show me
   st = recordRound(step, st, hint, 2);
   assert.equal(needsShowMe(step, st), false);
   st = recordRound(step, st, bad, 3);
@@ -177,7 +178,7 @@ test('a wrong review reopens the step from the start', () => {
   assert.equal(st.stageIndex, 0);
   assert.deepEqual(st.rounds, []);
   assert.deepEqual(st.review, { intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
-  assert.equal(needsShowMe(one, st), true);
+  assert.equal(needsShowMe(one, st), false, 'a review reset never replays Show me');
 });
 
 test('using a skill successfully pushes back the reviews of its direct prerequisites', () => {
@@ -234,7 +235,7 @@ test('nextActivity: learning step continues, then the first open not-started ste
   const map = mapOf(steps);
   assert.deepEqual(nextActivity(map, {}, 1, 0), { type: 'step', stepId: 'A', showMe: true });
   const midA = play(steps[0], [ok], undefined);
-  assert.deepEqual(nextActivity(map, { A: midA }, 1, 0), { type: 'step', stepId: 'A', showMe: true });
+  assert.deepEqual(nextActivity(map, { A: midA }, 1, 0), { type: 'step', stepId: 'A', showMe: false });
   const states = { A: fin() };
   assert.deepEqual(nextActivity(map, states, 1, 0), { type: 'step', stepId: 'B', showMe: true });
   assert.deepEqual(nextActivity(map, { A: fin(), B: fin(), C: fin() }, 1, 0), { type: 'none' });

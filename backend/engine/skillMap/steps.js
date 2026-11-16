@@ -4,7 +4,7 @@
 // doc lists several for one stage), 'word' = a word problem story type with the levels to use.
 // why: {decision} = an engine decision id (alsoDecisions = more from the same row), {text, isNew} = a question not built yet.
 // A step may carry maxAnswer / minAnswer (bounds on a method's answer) and maxOperand (bound on each of a, b, c) / minOperand (the biggest of a, b, c is at least this), from its own title; see limits.js.
-// A step may declare ways: ['A','B','C'] (A move things, B drawing, C real life). Optional; no step declares it yet. A step with ways
+// A step may declare ways: ['A','B','C'] (A move things, B drawing, C real life). Optional. Grade 1 steps whose three ways are built on the exercise templates declare it (frontend/src/engine/ways/stepContent.ts has one spec per such step; test/ways-content.test.js keeps the two lists equal). A step with ways
 // finishes only when its normal finish rule is met AND it has clean (correct, no hint) rounds in at least two different ways (rules/path.js).
 // A step may carry summary: one plain line saying what the child learns. Separate from outcome (official curriculum text, or null); used where outcome is null.
 // A step may carry stepBackTo: [ids]. Where a child is sent after 3 wrong rounds, tried before buildsOn (rules/path.js stepBackTarget); each id must be earlier in the map, teachable and open. If none qualifies, buildsOn is used. Does not change buildsOn, prerequisites or unlocking.
@@ -30,6 +30,7 @@ export const SKILL_STEPS = [
   {
     id: "1C1",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "concept",
     title: "Sort objects by one rule (colour, shape, size)",
     childTitle: "Sort by one rule",
@@ -45,6 +46,7 @@ export const SKILL_STEPS = [
   {
     id: "1C2",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "concept",
     title: "Pair and match objects one to one",
     childTitle: "Match one to one",
@@ -106,6 +108,7 @@ export const SKILL_STEPS = [
   {
     id: "1C6",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "concept",
     title: "Count objects, touching each once",
     childTitle: "Count each once",
@@ -122,6 +125,7 @@ export const SKILL_STEPS = [
   {
     id: "1C7",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "concept",
     title: "Say number names in order to 50",
     childTitle: "Say numbers in order",
@@ -138,6 +142,7 @@ export const SKILL_STEPS = [
   {
     id: "1C8",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "concept",
     title: "Show numbers 1 to 30 with objects",
     childTitle: "Show numbers with things",
@@ -169,6 +174,7 @@ export const SKILL_STEPS = [
   {
     id: "1W1",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "whole_numbers",
     title: "Count forward to 100",
     childTitle: "Count to 100",
@@ -185,6 +191,7 @@ export const SKILL_STEPS = [
   {
     id: "1W2",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "whole_numbers",
     title: "Count backward from 100",
     childTitle: "Count back from 100",
@@ -282,6 +289,7 @@ export const SKILL_STEPS = [
   {
     id: "1W8",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "whole_numbers",
     title: "Compare two numbers",
     childTitle: "Which is more?",
@@ -299,6 +307,7 @@ export const SKILL_STEPS = [
   {
     id: "1W9",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "whole_numbers",
     title: "Missing numbers in patterns to 20",
     childTitle: "Find the missing number",
@@ -315,6 +324,7 @@ export const SKILL_STEPS = [
   {
     id: "1A1",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "addition",
     title: "Number bonds to 5, then to 10",
     childTitle: "Number bonds",
@@ -331,6 +341,7 @@ export const SKILL_STEPS = [
   {
     id: "1A2",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "addition",
     title: "Adding is putting groups together",
     maxAnswer: 10,
@@ -363,6 +374,7 @@ export const SKILL_STEPS = [
   {
     id: "1A4",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "addition",
     title: "Add two single digits, sum up to 10",
     maxAnswer: 10,
@@ -381,6 +393,7 @@ export const SKILL_STEPS = [
   {
     id: "1A5",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "addition",
     title: "Add three single digits, sum up to 10",
     maxAnswer: 10,
@@ -436,6 +449,7 @@ export const SKILL_STEPS = [
   {
     id: "1A8",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "addition",
     title: "Missing numbers in addition patterns to 100",
     childTitle: "Missing add numbers",
@@ -472,6 +486,7 @@ export const SKILL_STEPS = [
   {
     id: "1S1",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "subtraction",
     title: "Subtracting is taking away",
     childTitle: "Take away",
@@ -503,6 +518,7 @@ export const SKILL_STEPS = [
   {
     id: "1S3",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "subtraction",
     title: "Subtract single digits",
     maxOperand: 9,
@@ -589,6 +605,7 @@ export const SKILL_STEPS = [
   {
     id: "1S8",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "subtraction",
     title: "Missing numbers in subtraction patterns to 100",
     childTitle: "Missing take-away numbers",

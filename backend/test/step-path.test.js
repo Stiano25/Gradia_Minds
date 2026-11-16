@@ -265,7 +265,7 @@ test('ways: a step without ways finishes as before, even with no way given', () 
 // Miss order for steps that declare ways
 const waysStep = (ways) => {
   const base = find((s) => s.stages.length >= 2);
-  return { ...base, ...(ways ? { ways } : {}) };
+  return { ...base, ways: ways || undefined };
 };
 const miss = (step, st, way, t) => recordRound(step, st, { correct: false, hinted: false, way }, t);
 

@@ -1,7 +1,7 @@
 // Rules for what a child does next. Pure functions: no clock, no database, no LLM. `now` is always passed in (ms).
 //
 // Step state: { status:'open'|'learning'|'finished', stageIndex, rounds:[{correct, hinted, at, stageIndex}],
-//               whyAsked, review:{intervalMs, ease, dueAt, count}, waysClean?:{A,B,C} (clean rounds per teaching way) }. A missing state means the step is not started.
+//               whyAsked, showMeDone (Show me has played once), showMeAtRound (rounds count when it last played), review:{intervalMs, ease, dueAt, count}, waysClean?:{A,B,C} (clean rounds per teaching way) }. A missing state means the step is not started.
 // `map` is the skill map module: { SKILL_STEPS, getStep }.
 
 const HOUR = 60 * 60 * 1000;
@@ -115,6 +115,8 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes, way },
     }
   }
   const next = { ...base, status: 'learning', stageIndex, rounds, review: { ...base.review } };
+  // Show me has now been seen (markShowMe notes it when it is served; this covers rounds recorded without it).
+  next.showMeDone = true;
   if (validWay && clean(round)) next.waysClean = { A: 0, B: 0, C: 0, ...base.waysClean, [validWay]: (Number(base.waysClean?.[validWay]) || 0) + 1 };
   if (isFinished(step, next)) {
     next.status = 'finished';
@@ -127,13 +129,23 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes, way },
   return next;
 };
 
-/** Show me is never a choice: new step, a stage not yet seen, or two wrong in a row. */
+/**
+ * Show me is never a choice. It plays only the first time a step is ever started (showMeDone not set), or when the last two rounds were wrong and at least one
+ * round has been played since it last played (showMeAtRound). Mastery, clean earlier rounds, a clean success moving to the next stage and a review
+ * reset (which keeps showMeDone) never replay it.
+ */
 export const needsShowMe = (step, state) => {
-  if (!state || !state.rounds.length) return true;
-  const last = state.rounds[state.rounds.length - 1];
-  if (last.stageIndex !== state.stageIndex && !state.rounds.some((r) => r.stageIndex === state.stageIndex)) return true;
+  if (!state) return true;
+  if (!state.rounds.length) return !state.showMeDone;
+  if (state.rounds.length - (state.showMeAtRound || 0) < 1) return false; // nothing new since it last played (e.g. the child left and came back)
   const lastTwo = tail(state.rounds, 2);
   return lastTwo.length === 2 && lastTwo.every((r) => !r.correct);
+};
+
+/** Notes that Show me has been played for this state (at this many rounds). Call when a Show me activity is served. */
+export const markShowMe = (state) => {
+  const s = state || blankState();
+  return { ...s, showMeDone: true, showMeAtRound: s.rounds.length, };
 };
 
 export const needsWhy = (step, state) => {
@@ -219,7 +231,12 @@ export const isDuplicateRound = (state, { correct, hinted }, now) => {
 };
 
 export const recordReview = (state, { correct, hinted = false }, now) => {
-  if (!correct) return clearParkMarks({ ...state, status: 'learning', stageIndex: 0, rounds: [], review: blankReview() });
+  if (!correct) {
+    // The child restarts the step, but has already seen Show me: keep showMeDone so it does not replay because of the review.
+    const reset = clearParkMarks({ ...state, status: 'learning', stageIndex: 0, rounds: [], showMeDone: true, review: blankReview() });
+    delete reset.showMeAtRound;
+    return reset;
+  }
   const { intervalMs, ease, count } = state.review;
   const next = hinted
     ? { intervalMs: intervalMs * HINTED_REVIEW_FACTOR, ease: Math.max(MIN_EASE, ease - HINTED_REVIEW_EASE_STEP) }
@@ -282,6 +299,6 @@ export const nextActivity = (map, states, grade, now) => {
     if (step.grade !== Number(grade) || !step.stages.length || !notStarted(states[step.id])) continue;
     if (isOpen(map, step, states, Number(grade))) return { type: 'step', stepId: step.id, showMe: needsShowMe(step, states[step.id]) };
   }
-  if (parked) return { type: 'step', stepId: parked.id, showMe: true };
+  if (parked) return { type: 'step', stepId: parked.id, showMe: needsShowMe(parked, states[parked.id]) };
   return { type: 'none' };
 };

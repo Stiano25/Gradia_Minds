@@ -87,6 +87,8 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
   const posB = rowPositions(b, 62, spread === 'a' ? tight : even)
   const diff = Math.abs(a - b)
   const big = a > b ? thingA : thingB
+  // one thing left over reads "1 pineapple has", not "1 pineapples has"
+  const bigN = diff === 1 ? big.one : big.many
   const A = thingA.many
   const B = thingB.many
   const steps: NsStep[] = []
@@ -166,7 +168,7 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
           i === m - 1
             ? relation === 'same'
               ? 'Every one has a partner. Nothing is left over.'
-              : `${diff} ${big.many} ${diff === 1 ? 'has' : 'have'} no partner.`
+              : `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner.`
             : undefined,
         point: tapPoint('compare_match_up', 'Match them up.', MATCH_RULE),
         target: (hist) => `a-${hist.length}`,
@@ -190,7 +192,7 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
       } else if (relation === 'same') {
         reasons[id] = 'Every one has a partner. Nothing is left over, so it is the same.'
       } else if (id === 'same') {
-        reasons[id] = `${diff} ${big.many} have no partner. They are not the same.`
+        reasons[id] = `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner. They are not the same.`
       } else {
         const lessMany = id === 'a' ? A : B
         reasons[id] = `${capital(big.many)} have ${diff} left over. ${capital(lessMany)} do not have more.${spread === 'a' && id === 'a' ? ' Spread out does not mean more.' : ''}`
