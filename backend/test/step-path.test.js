@@ -308,3 +308,45 @@ test('ways: default is the first way not yet clean; no rounds gives null; old st
   const old = learning(1, [{ correct: true, hinted: false, at: 1, stageIndex: 1 }]);
   assert.deepEqual(nextTeachingWay(step, old), { way: 'A', support: false });
 });
+
+test('submitRound with items saves one attempt per item with phase and evidence fields, demo skipped', async () => {
+  const step = find((s) => s.grade === 1);
+  const created = [];
+  const mastery = [];
+  const attemptStore = { create: async (r) => { created.push(r); return r; }, applyMastery: async (a) => { mastery.push(a); } };
+  const svc = createStepPathService(fakeStore(), { attemptStore });
+  const items = [
+    { mode: 'demo', way: 'A', correct: true },
+    { mode: 'weDo', way: 'A', correct: true, hinted: true, options: 3, interactionType: 'drag', ms: 4000 },
+    { mode: 'youDo', way: 'A', correct: false, hinted: false, options: 4, interactionType: 'choice', ms: 2500 },
+    { mode: 'correction', way: 'A', correct: true, hinted: false, ms: 1500 },
+    { mode: 'why', correct: true, hinted: false }
+  ];
+  const res = await svc.submitRound('kid', 1, { stepId: step.id, correct: true, hinted: false, items }, Date.UTC(2026, 0, 1, 22, 0));
+  assert.ok(res.state);
+  assert.equal(created.length, 5);
+  assert.deepEqual(created.map((r) => r.phase), ['guided', 'main', 'retry', 'main', 'main']);
+  assert.deepEqual(created.map((r) => r.learningOutcomeKey), [`step:${step.id}`, `step:${step.id}`, `step:${step.id}`, `step:${step.id}:why`, `step:${step.id}:why`]);
+  assert.deepEqual(created.map((r) => r.independent), [false, true, false, true, true]);
+  assert.deepEqual(created.map((r) => r.hintUsed), [true, false, false, false, false]);
+  assert.equal(created[1].interactionType, 'choice');
+  assert.equal(created[1].optionCount, 4);
+  assert.equal(created[1].responseTimeMs, 2500);
+  assert.equal(created[1].correct, false);
+  assert.equal(created[0].evidenceDay, '2026-01-02'); // 22:00 UTC is already the next day in Nairobi
+  assert.equal(mastery.length, 5);
+  const wrongWhy = [];
+  await createStepPathService(fakeStore(), { attemptStore: { create: async (r) => wrongWhy.push(r), applyMastery: async () => {} } })
+    .submitRound('kid2', 1, { stepId: step.id, correct: true, hinted: false, items: [{ mode: 'why', correct: false }] }, 1000);
+  assert.equal(wrongWhy.length, 0);
+});
+
+test('submitRound without items, or when saving fails, still works', async () => {
+  const step = find((s) => s.grade === 1);
+  const attemptStore = { create: async () => { throw new Error('column missing'); }, applyMastery: async () => {} };
+  const svc = createStepPathService(fakeStore(), { attemptStore });
+  const res = await svc.submitRound('kid', 1, { stepId: step.id, correct: true, hinted: false, items: [{ mode: 'youDo', correct: true }] }, 1000);
+  assert.ok(res.state);
+  const plain = await createStepPathService(fakeStore(), { attemptStore }).submitRound('kid', 1, { stepId: step.id, correct: true, hinted: false }, 1000);
+  assert.deepEqual(Object.keys(plain).sort(), Object.keys(res).sort());
+});

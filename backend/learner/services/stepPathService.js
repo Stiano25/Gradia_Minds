@@ -6,6 +6,7 @@ import {
   isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay, markShowMe
 } from '../../engine/rules/path.js';
 import { computeStars } from '../../utils/rewards.js';
+import { recordStepItems, supabaseAttemptStore } from './stepAttemptService.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
 
 export class StepPathError extends Error {
@@ -158,7 +159,7 @@ export const buildMap = (states, grade, now) => {
 };
 
 /** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */
-export const createStepPathService = (store, { loadContent = null } = {}) => {
+export const createStepPathService = (store, { loadContent = null, attemptStore = supabaseAttemptStore } = {}) => {
   const loadStates = async (learnerId) => cleanStates(await store.load(learnerId));
   const saveStates = (learnerId, changed) => store.save(learnerId, changed);
 
@@ -175,7 +176,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
-  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way }, now) => {
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way, items }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
@@ -196,6 +197,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
       after[stepId] = park(after[stepId], now);
     }
     await saveStates(learnerId, changedOnly(before, after));
+    await recordStepItems(attemptStore, { learnerId, step, grade, items, now });
     const state = after[stepId];
     return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, stars, next: await describeNext(after, grade, now, loadContent) };
   };
