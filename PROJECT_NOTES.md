@@ -73,3 +73,6 @@ Open product decisions:
 
 ## Teaching ways data (Grade 1)
 `backend/engine/skillMap/waysGrade1.js` holds the three ways, hard ladder, step-back list and wrong-answer meanings for the 35 Grade 1 steps (1C0 has none: not in the doc). Not wired into `ways` on steps yet: the lesson UI must report a `way` per round first, or steps could never finish. Grades 2 and 3 loaded the same way in `waysGrade2.js` (32 steps) and `waysGrade3.js` (28 steps); `waysForStep` in the skill map index looks across all three. Template and mode per way were picked by keyword from the doc text, so skim them when the templates thread lands. `ways` is still off on steps.
+
+## 19 Nov build (slices 6-7, branch claude/project-thread-jnrrer)
+Slice 6: answer-choice words, picture why (sorting), celebrations, shared object style + shadows, idle nudge, Lottie removed, scenes built (not wired). Slice 7: parent before/after view (phases A/B/C by system events) and assisted marker. Migrations migration_step_attempt_evidence.sql and migration_assisted_marker.sql not run. Not browser-tested. See handover/build-thread-5-handoff-2026-11-19.md.
