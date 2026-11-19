@@ -59,6 +59,23 @@ const stepOrThrow = (stepId) => {
   return step;
 };
 
+// B9: activities in a row this sitting. Kept as { count, lastAt } on the step state last played (no extra table); the newest lastAt across the learner's steps wins.
+export const SITTING_GAP_MS = 30 * 60 * 1000;
+const sittingOf = (states, now) => {
+  let best = null;
+  for (const st of Object.values(states || {})) {
+    const s = st?.sitting;
+    if (s && Number.isInteger(s.count) && s.count > 0 && finite(s.lastAt) && (!best || s.lastAt > best.lastAt)) best = s;
+  }
+  if (!best || !finite(now) || now < best.lastAt || now - best.lastAt > SITTING_GAP_MS) return { count: 0, lastAt: best ? best.lastAt : null };
+  return { count: best.count, lastAt: best.lastAt };
+};
+// After the second activity the client shows a brain break, so the next one starts a fresh count of 1.
+const bumpSitting = (states, now) => {
+  const cur = sittingOf(states, now);
+  return { count: cur.count >= 2 ? 1 : cur.count + 1, lastAt: now };
+};
+
 const STATUSES = ['open', 'learning', 'finished'];
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 
@@ -168,7 +185,7 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
   // Show me is remembered the moment it is served, so leaving halfway and coming back resumes on this step without replaying it.
   const getNext = async (learnerId, grade, now) => {
     const states = await loadStates(learnerId);
-    const out = await describeNext(states, grade, now, loadContent);
+    const out = { ...(await describeNext(states, grade, now, loadContent)), sitting: sittingOf(states, now) };
     if (out.type === 'step' && out.showMe && out.stepId) {
       const marked = markShowMe(startLearning(states[out.stepId]));
       await saveStates(learnerId, { [out.stepId]: marked });
@@ -184,7 +201,7 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
       // The same answer arrived again within the window: nothing is recorded or saved a second time.
       const state = before[stepId];
-      return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
+      return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, sitting: sittingOf(before, now), next: await describeNext(before, grade, now, loadContent) };
     }
     const isClean = !!correct && !hinted;
     // Evidence first, so the BKT state (not the old clean-rounds rule) can decide whether the step is finished.
@@ -208,9 +225,11 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     } else if (shouldPark(skillMap, step, after, now)) {
       after[stepId] = park(after[stepId], now);
     }
+    const sitting = bumpSitting(before, now);
+    after[stepId] = { ...after[stepId], sitting };
     await saveStates(learnerId, changedOnly(before, after));
     const state = after[stepId];
-    return { state, finished: state.status === 'finished', bkt: bkt.available ? bkt : null, steppedBackTo: target ? target.id : null, stars, next: await describeNext(after, grade, now, loadContent) };
+    return { state, finished: state.status === 'finished', bkt: bkt.available ? bkt : null, steppedBackTo: target ? target.id : null, stars, sitting, next: await describeNext(after, grade, now, loadContent) };
   };
 
   const submitReview = async (learnerId, grade, { stepId, correct, hinted }, now) => {
@@ -221,9 +240,10 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     if (finite(last) && now >= last && now - last < DUPLICATE_WINDOW_MS) {
       return { state: before[stepId], duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
-    const after = { ...before, [stepId]: { ...recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now), lastReviewAt: now } };
+    const sitting = bumpSitting(before, now);
+    const after = { ...before, [stepId]: { ...recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now), lastReviewAt: now, sitting } };
     await saveStates(learnerId, changedOnly(before, after));
-    return { state: after[stepId], next: await describeNext(after, grade, now, loadContent) };
+    return { state: after[stepId], sitting, next: await describeNext(after, grade, now, loadContent) };
   };
 
   const markWhy = async (learnerId, { stepId }) => {

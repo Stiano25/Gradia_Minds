@@ -5,6 +5,7 @@ import { SectionCelebrationCard } from '@/components/learner/journey/SectionCele
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMap, PathMapSection, TeachingWay } from '@/types'
 import { BrainBreak } from '@/engine/templates/BrainBreak'
+import { Corrections, type CorrectionResult } from '@/engine/templates/Corrections'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { parseGradeNumber } from '@/lib/complexityBands'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -29,8 +30,8 @@ type Activity = {
   childTitle?: string
   summary?: string
 }
-type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; summary?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
-type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result' | 'break'
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; summary?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null; sitting?: { count: number; lastAt: number | null } }
+type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'corrections' | 'result' | 'break'
 type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
 
 const decisionFor = (id?: string) => {
@@ -151,6 +152,9 @@ export const LearnPath = () => {
   const results = useRef<ItemResult[]>([])
   const itemMeta = useRef<{ mode?: string; way?: 'A' | 'B' | 'C'; tool?: string }[]>([])
   const lastMissed = useRef<string | null>(null)
+  // B7: the questions missed in this round (full item payload, once each) and how the corrections went; sent with the round, never scored
+  const wrongItems = useRef<EngineLessonItem[]>([])
+  const corrections = useRef<CorrectionResult[]>([])
   // activities done since the last brain break: after 2 in a row the next one waits for a break
   const sitting = useRef(0)
   // the journey map as it was before the round, to spot a section that has just been finished
@@ -171,6 +175,10 @@ export const LearnPath = () => {
       }
       results.current = []
       itemMeta.current = []
+      wrongItems.current = []
+      corrections.current = []
+      const saved = next.sitting?.count
+      if (typeof saved === 'number' && Number.isInteger(saved) && saved >= 0) sitting.current = saved
       if (!prevMap.current) {
         getPathMapCached()
           .then((m) => {
@@ -224,9 +232,11 @@ export const LearnPath = () => {
     const mistakes = rs.flatMap((r) => r.mistakes || [])
     const way = activity.items.find((i) => i.way)?.way
     setSaveFailed(false)
+    let served: unknown
     try {
       if (activity.review) {
-        await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted, ms, mistakes })
+        const rev = await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted, ms, mistakes })
+        served = rev?.sitting?.count
         invalidateEngine()
         setResult(
           correct
@@ -236,7 +246,7 @@ export const LearnPath = () => {
               : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
-        const items = rs.map((r, i) => {
+        const roundItems = rs.map((r, i) => {
           const it = itemMeta.current[i]
           return {
             mode: (it?.mode === 'alone' ? 'youDo' : 'weDo') as 'youDo' | 'weDo',
@@ -247,7 +257,17 @@ export const LearnPath = () => {
             ...(r.ms !== undefined ? { ms: r.ms } : {}),
           }
         })
+        const correctionItems = corrections.current.map(({ item, result: c }) => ({
+          mode: 'correction' as const,
+          ...(item.way ? { way: item.way } : {}),
+          correct: c.correct,
+          hinted: c.hinted,
+          ...(item.tool ? { interactionType: item.tool } : {}),
+          ...(c.ms !== undefined ? { ms: c.ms } : {}),
+        }))
+        const items = [...roundItems, ...correctionItems]
         const res = await api.learner.postPathRound({ stepId: activity.stepId, ...(way ? { way } : {}), correct, hinted, ms, mistakes, items })
+        served = res?.sitting?.count
         invalidateEngine()
         void useRewardsStore.getState().load()
         lastMissed.current = correct && !hinted ? null : activity.stepId
@@ -279,7 +299,8 @@ export const LearnPath = () => {
           setResult({ tone: 'soft', headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
         }
       }
-      sitting.current += 1
+      // the server keeps the count so a reload does not lose it; the old local counter is the fallback
+      sitting.current = typeof served === 'number' && Number.isInteger(served) ? served : sitting.current + 1
       setPhase(activity.why && !activity.review ? 'why' : 'result')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your answers.')
@@ -333,8 +354,26 @@ export const LearnPath = () => {
         onItemResult={(item, r) => {
           itemMeta.current.push({ mode: item.mode, way: item.way, tool: item.tool })
           results.current.push(r)
+          // keep the missed question as it was asked (once, even when a game reports it more than once); the game wrapper is dropped
+          if (!r.correct && !activity.review && item.mode !== 'show' && !wrongItems.current.some((w) => w.id === item.id)) {
+            const { game: _game, ...asked } = item
+            wrongItems.current.push(asked)
+          }
         }}
-        onDone={() => void finishItems()}
+        onDone={() => (wrongItems.current.length ? setPhase('corrections') : void finishItems())}
+      />
+    )
+  }
+
+  if (phase === 'corrections' && wrongItems.current.length) {
+    return (
+      <Corrections
+        items={wrongItems.current}
+        young={young}
+        onDone={(done) => {
+          corrections.current = done
+          void finishItems()
+        }}
       />
     )
   }

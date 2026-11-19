@@ -75,7 +75,8 @@ export const recordStepItems = async (attemptStore, { learnerId, step, grade, it
         hintUsed: !!item.hinted,
         evidenceDay: nairobiDay(now)
       });
-      await attemptStore.applyMastery({ userId: learnerId, learningOutcomeKey, skillFocus, gradeLevel: String(grade), correct, modalityShown: 'mixed' });
+      // A correction is evidence of what the child saw, never of what they know: saved as a retry, but mastery (BKT, status) is not touched.
+      if (phase !== 'retry') await attemptStore.applyMastery({ userId: learnerId, learningOutcomeKey, skillFocus, gradeLevel: String(grade), correct, modalityShown: 'mixed' });
       saved += 1;
     } catch (error) {
       console.warn('[step-attempts] item not saved:', error?.message || error);

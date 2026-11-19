@@ -347,7 +347,7 @@ test('submitRound with items saves one attempt per item with phase and evidence 
   assert.equal(created[1].responseTimeMs, 2500);
   assert.equal(created[1].correct, false);
   assert.equal(created[0].evidenceDay, '2026-01-02'); // 22:00 UTC is already the next day in Nairobi
-  assert.equal(mastery.length, 5);
+  assert.equal(mastery.length, 4); // the correction (retry) never updates mastery
   const wrongWhy = [];
   await createStepPathService(fakeStore(), { attemptStore: { create: async (r) => wrongWhy.push(r), applyMastery: async () => {} } })
     .submitRound('kid2', 1, { stepId: step.id, correct: true, hinted: false, items: [{ mode: 'why', correct: false }] }, 1000);
@@ -362,4 +362,48 @@ test('submitRound without items, or when saving fails, still works', async () =>
   assert.ok(res.state);
   const plain = await createStepPathService(fakeStore(), { attemptStore }).submitRound('kid', 1, { stepId: step.id, correct: true, hinted: false }, 1000);
   assert.deepEqual(Object.keys(plain).sort(), Object.keys(res).sort());
+});
+
+test('corrections are saved as retry evidence, never independent, never update mastery, and do not change the round', async () => {
+  const step = find((s) => s.grade === 1);
+  const created = [];
+  const mastery = [];
+  const attemptStore = { create: async (r) => { created.push(r); return r; }, applyMastery: async (a) => { mastery.push(a); } };
+  const items = [
+    { mode: 'youDo', way: 'A', correct: false, hinted: false },
+    { mode: 'correction', way: 'A', correct: false, hinted: false, ms: 900 },
+    { mode: 'correction', way: 'A', correct: true, hinted: false, ms: 900 }
+  ];
+  const withCorr = await createStepPathService(fakeStore(), { attemptStore }).submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false, items }, 1000);
+  const plain = await createStepPathService(fakeStore(), { attemptStore: { create: async () => {}, applyMastery: async () => {} } }).submitRound('kid', 1, { stepId: step.id, correct: false, hinted: false, items: items.slice(0, 1) }, 1000);
+  assert.deepEqual(created.map((r) => r.phase), ['main', 'retry', 'retry']);
+  assert.deepEqual(created.map((r) => r.independent), [true, false, false]);
+  assert.equal(mastery.length, 1);
+  assert.equal(withCorr.state.stageIndex, plain.state.stageIndex);
+  assert.equal(withCorr.state.rounds.length, plain.state.rounds.length);
+  assert.equal(withCorr.finished, plain.finished);
+});
+
+test('sitting: counts activities in a row, survives reload, resets after 30 minutes, cycles after the break', async () => {
+  const step = find((s) => s.grade === 1);
+  const store = fakeStore();
+  const svc = createStepPathService(store);
+  const R = { stepId: step.id, correct: false, hinted: false };
+  const MIN = 60 * 1000;
+  const r1 = await svc.submitRound('kid', 1, R, 10 * MIN);
+  assert.deepEqual(r1.sitting, { count: 1, lastAt: 10 * MIN });
+  const r2 = await svc.submitRound('kid', 1, { ...R, correct: true }, 20 * MIN);
+  assert.equal(r2.sitting.count, 2);
+  // a fresh service on the same saved data (a reload) still knows
+  const reload = createStepPathService(store);
+  assert.equal((await reload.getNext('kid', 1, 25 * MIN)).sitting.count, 2);
+  assert.equal((await reload.getNext('kid', 1, 20 * MIN + 31 * MIN)).sitting.count, 0);
+  // after the break was due, the next activity starts a new count
+  const r3 = await reload.submitRound('kid', 1, { ...R, correct: true }, 30 * MIN);
+  assert.equal(r3.sitting.count, 1);
+  // older than 30 minutes: starts again at 1
+  const r4 = await reload.submitRound('kid', 1, { ...R, correct: true }, 30 * MIN + 31 * MIN);
+  assert.equal(r4.sitting.count, 1);
+  // no sitting saved: behaves as 0
+  assert.equal((await createStepPathService(fakeStore()).getNext('new', 1, 5)).sitting.count, 0);
 });
