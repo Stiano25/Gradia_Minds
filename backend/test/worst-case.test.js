@@ -202,7 +202,8 @@ test('a review of a step whose prerequisites were reopened still works', async (
   assert.deepEqual([next.type, next.stepId], ['review', step.id]);
   assert.equal(next.activity.items.length, 3);
   const res = await svc.submitReview('kid', 1, { stepId: step.id, ...W }, now);
-  assert.equal(res.state.status, 'learning');
+  assert.equal(res.state.status, 'finished');
+  assert.equal(res.state.review.dueAt, now + DAY, 'a wrong review goes back to the 1-day checkpoint');
   assert.ok(res.next.stepId, 'something comes next');
 });
 

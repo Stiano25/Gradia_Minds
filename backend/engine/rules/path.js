@@ -7,17 +7,11 @@
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
-// Review timing is worked out per child per step: the gap grows after each good review and shrinks when it goes badly.
-export const MIN_INTERVAL = HOUR;
-export const MAX_INTERVAL = 60 * DAY;
+// Review checkpoints are fixed: 1, 7 and 30 days after the step is finished. A right review moves to the next checkpoint (right at 30 days = review done);
+// a wrong one sends the step back to the 1-day checkpoint (it stays finished). `ease` is kept in the saved state for old rows but no longer used.
+export const CHECKPOINT_DAYS = [1, 7, 30];
 export const START_EASE = 2.5;
-export const MIN_EASE = 1.3;
 export const BASE_FIRST = DAY;
-const WRONG_ROUND_FACTOR = 0.7; // first interval, per wrong round while learning
-const HINTED_ROUND_FACTOR = 0.85; // first interval, per hinted (but correct) round while learning
-const CLEAN_REVIEW_EASE_STEP = 0.1;
-const HINTED_REVIEW_FACTOR = 1.2;
-const HINTED_REVIEW_EASE_STEP = 0.15;
 export const WRONG_IN_A_ROW_TO_STEP_DOWN = 2;
 export const WRONG_IN_A_ROW_TO_STEP_DOWN_WITH_WAYS = 3;
 export const WRONG_IN_A_ROW_TO_STEP_BACK = 3;
@@ -36,7 +30,17 @@ const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRoun
 const clearParkMarks = (state) => { for (const k of PARK_MARKS) delete state[k]; return state; };
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
-const clampInterval = (ms) => Math.min(MAX_INTERVAL, Math.max(MIN_INTERVAL, ms));
+/** Index of the checkpoint a finished step is waiting for (0 = 1 day, 1 = 7 days, 2 = 30 days). Old saved states have no `checkpoint`: their review count stands in. */
+const checkpointOf = (review) => {
+  const c = Number.isInteger(review?.checkpoint) ? review.checkpoint : Number(review?.count) || 0;
+  return Math.min(CHECKPOINT_DAYS.length - 1, Math.max(0, c));
+};
+const reviewAt = (checkpoint, anchor, now, count) => {
+  const intervalMs = CHECKPOINT_DAYS[checkpoint] * DAY;
+  // Fixed gap after the finish; a late review never makes the next one due sooner than a day away.
+  const dueAt = Math.max(anchor + intervalMs, now + (checkpoint === 0 ? intervalMs : DAY));
+  return { intervalMs, ease: START_EASE, dueAt, count, checkpoint, finishedAt: anchor };
+};
 
 export const blankState = () => ({ status: 'open', stageIndex: 0, rounds: [], whyAsked: false, review: blankReview() });
 
@@ -128,10 +132,7 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes, way },
   if (done) {
     next.status = 'finished';
     clearParkMarks(next);
-    const wrong = rounds.filter((r) => !r.correct).length;
-    const hinted = rounds.filter((r) => r.correct && r.hinted).length;
-    const intervalMs = clampInterval(BASE_FIRST * WRONG_ROUND_FACTOR ** wrong * HINTED_ROUND_FACTOR ** hinted);
-    next.review = { intervalMs, ease: START_EASE, dueAt: now + intervalMs, count: 0 };
+    next.review = reviewAt(0, now, now, 0);
   }
   return next;
 };
@@ -237,19 +238,23 @@ export const isDuplicateRound = (state, { correct, hinted }, now) => {
   return last.correct === !!correct && last.hinted === !!hinted && now >= last.at && now - last.at < DUPLICATE_WINDOW_MS;
 };
 
-export const recordReview = (state, { correct, hinted = false }, now) => {
-  if (!correct) {
-    // The child restarts the step, but has already seen Show me: keep showMeDone so it does not replay because of the review.
-    const reset = clearParkMarks({ ...state, status: 'learning', stageIndex: 0, rounds: [], showMeDone: true, review: blankReview() });
-    delete reset.showMeAtRound;
-    return reset;
+/** A review (the Quick check). Wrong: back to the 1-day checkpoint, the step stays finished. Right (hinted or not): next checkpoint; right at 30 days: review done (dueAt null). */
+export const recordReview = (state, { correct }, now) => {
+  const count = (Number(state.review?.count) || 0) + 1;
+  if (!correct) return { ...state, review: reviewAt(0, now, now, count) };
+  const at = checkpointOf(state.review);
+  if (at >= CHECKPOINT_DAYS.length - 1) {
+    return { ...state, review: { intervalMs: CHECKPOINT_DAYS[at] * DAY, ease: START_EASE, dueAt: null, count, checkpoint: at, done: true, finishedAt: Number(state.review?.finishedAt) || now } };
   }
-  const { intervalMs, ease, count } = state.review;
-  const next = hinted
-    ? { intervalMs: intervalMs * HINTED_REVIEW_FACTOR, ease: Math.max(MIN_EASE, ease - HINTED_REVIEW_EASE_STEP) }
-    : { intervalMs: intervalMs * ease, ease: ease + CLEAN_REVIEW_EASE_STEP };
-  const clamped = clampInterval(next.intervalMs);
-  return { ...state, review: { intervalMs: clamped, ease: next.ease, dueAt: now + clamped, count: count + 1 } };
+  return { ...state, review: reviewAt(at + 1, Number.isFinite(state.review?.finishedAt) ? state.review.finishedAt : now, now, count) };
+};
+
+/** A finished step the child got wrong in a probe: back to the 1-day checkpoint, due a day from now (or sooner if it was already due sooner). Other states are left alone. */
+export const markForReview = (state, now) => {
+  if (!state || state.status !== 'finished') return state;
+  const fresh = reviewAt(0, now, now, Number(state.review?.count) || 0);
+  const sooner = finite(state.review?.dueAt) && state.review.dueAt < fresh.dueAt && !state.review.done;
+  return { ...state, review: sooner ? { ...fresh, dueAt: state.review.dueAt } : fresh };
 };
 
 /**

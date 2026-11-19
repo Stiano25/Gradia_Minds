@@ -2,7 +2,7 @@
 // Database access is kept in the small store at the bottom, so tests can pass a fake one.
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
-  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack,
+  nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack, markForReview,
   isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay, markShowMe, isParked
 } from '../../engine/rules/path.js';
 import { isFinishedState } from '../../engine/rules/bktState.js';
@@ -88,7 +88,7 @@ const cleanState = (raw, step) => {
   if (!Array.isArray(s.rounds) || !s.rounds.every((r) => r && typeof r === 'object' && Number.isInteger(r.stageIndex) && finite(r.at))) return null;
   const rv = s.review;
   if (!rv || typeof rv !== 'object' || !finite(rv.intervalMs) || !finite(rv.ease) || !finite(rv.count) || (rv.dueAt !== null && !finite(rv.dueAt))) return null;
-  if (s.status === 'finished' && rv.dueAt === null) return null;
+  if (s.status === 'finished' && rv.dueAt === null && rv.done !== true) return null; // done = all three checkpoints passed
   // waysClean is optional (old saved states have none); a malformed tally is dropped rather than failing the whole state.
   if (s.waysClean !== undefined) {
     const w = s.waysClean;
@@ -114,6 +114,32 @@ const changedOnly = (before, after) => {
   return out;
 };
 
+/** The steps a later activity may probe: finished earlier steps this one lists in `needs` (else `buildsOn`), 2 at most, due ones first. Only from the second activity of a step. */
+const probeCandidates = (step, states, state, seed) => {
+  if (!state?.rounds?.length) return [];
+  const ids = (step.needs?.length ? step.needs : step.buildsOn) || [];
+  const found = ids.map((id) => skillMap.getStep(id)).filter((p) => p && p.stages?.length && states[p.id]?.status === 'finished');
+  const dueFirst = (p) => (states[p.id].review?.dueAt != null ? 0 : 1);
+  const sorted = found.sort((a, b) => dueFirst(a) - dueFirst(b));
+  const start = sorted.length ? seed % sorted.length : 0;
+  return [...sorted.slice(start), ...sorted.slice(0, start)].slice(0, 2);
+};
+
+/** Items a round carries for earlier steps (probes): { fromStep, mode:'review', ... }. Only finished steps this step lists as needs/buildsOn count. */
+const splitProbeItems = (step, items, states) => {
+  const own = [];
+  const byStep = new Map();
+  const allowed = new Set((step.needs?.length ? step.needs : step.buildsOn) || []);
+  for (const it of Array.isArray(items) ? items : []) {
+    if (it && it.probe === true && typeof it.fromStep === 'string') {
+      if (allowed.has(it.fromStep) && states[it.fromStep]?.status === 'finished' && skillMap.getStep(it.fromStep)?.stages?.length) {
+        byStep.set(it.fromStep, [...(byStep.get(it.fromStep) || []), { ...it, mode: 'review' }]);
+      }
+    } else own.push(it);
+  }
+  return { own: Array.isArray(items) ? own : items, byStep };
+};
+
 const describeNext = async (states, grade, now, loadContent = null) => {
   const next = nextActivity(skillMap, states, grade, now);
   if (next.type === 'none') return { ...next, activity: null };
@@ -130,7 +156,8 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   const showReason = next.showMe ? (lastTwo.length === 2 && lastTwo.every((r) => !r.correct) ? 'struggle' : 'new') : null;
   if (next.type === 'review') return { ...next, title, childTitle, summary: step.summary, activity: buildReviewActivity(step, state, { grade, seed, content }) };
   const teachingWay = nextTeachingWay(step, state);
-  return { ...next, title, childTitle, summary: step.summary, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content }) };
+  const probeSteps = probeCandidates(step, states, state, seed);
+  return { ...next, title, childTitle, summary: step.summary, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content, probeSteps }) };
 };
 
 const SECTION_TITLES = {
@@ -195,9 +222,11 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
-  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way, items }, now) => {
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way, items: sentItems }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
+    // Probes (questions from earlier steps) are evidence for those steps only: they never count in this round.
+    const { own: items, byStep: probeItems } = splitProbeItems(step, sentItems, before);
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
       // The same answer arrived again within the window: nothing is recorded or saved a second time.
       const state = before[stepId];
@@ -215,6 +244,10 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     // Per kind: difficulty rung, demo seen, activity count and setting (rules/kinds.js). Unchanged when the round carries no items.
     after[stepId] = applyKindAnswers(step, after[stepId], items);
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
+    for (const [fromId, list] of probeItems) {
+      await recordStepItems(attemptStore, { learnerId, step: skillMap.getStep(fromId), grade, items: list, now });
+      if (list.some((i) => i.correct !== true)) after[fromId] = markForReview(after[fromId], now);
+    }
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {
       after[target.id] = startLearning(after[target.id]);
@@ -232,7 +265,7 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     return { state, finished: state.status === 'finished', bkt: bkt.available ? bkt : null, steppedBackTo: target ? target.id : null, stars, sitting, next: await describeNext(after, grade, now, loadContent) };
   };
 
-  const submitReview = async (learnerId, grade, { stepId, correct, hinted }, now) => {
+  const submitReview = async (learnerId, grade, { stepId, correct, hinted, items }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (!before[stepId] || before[stepId].status !== 'finished') throw new StepPathError('NOT_FINISHED', `Step ${stepId} is not finished`);
@@ -240,6 +273,8 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     if (finite(last) && now >= last && now - last < DUPLICATE_WINDOW_MS) {
       return { state: before[stepId], duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
+    // Review answers are saved as evidence (mode review, main phase): on a later day they count as independent evidence.
+    await recordStepItems(attemptStore, { learnerId, step, grade, items: Array.isArray(items) ? items.map((i) => ({ ...i, mode: 'review' })) : items, now });
     const sitting = bumpSitting(before, now);
     const after = { ...before, [stepId]: { ...recordReview(before[stepId], { correct: !!correct, hinted: !!hinted }, now), lastReviewAt: now, sitting } };
     await saveStates(learnerId, changedOnly(before, after));

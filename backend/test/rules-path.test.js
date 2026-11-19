@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as realMap from '../engine/skillMap/index.js';
 import {
-  MIN_INTERVAL, MAX_INTERVAL, START_EASE, MIN_EASE, BASE_FIRST, creditPrerequisites, isFinished, recordRound, needsShowMe, needsWhy, stepBackTarget, recordReview, isOpen, nextActivity, markWhyAsked, startLearning, noteStepBack, shouldPark, park, isParked, PARK_MS, isWaitingForParent, resumeStep
+  START_EASE, BASE_FIRST, markForReview, creditPrerequisites, isFinished, recordRound, needsShowMe, needsWhy, stepBackTarget, recordReview, isOpen, nextActivity, markWhyAsked, startLearning, noteStepBack, shouldPark, park, isParked, PARK_MS, isWaitingForParent, resumeStep
 } from '../engine/rules/path.js';
 
 const HOUR = 3600000;
@@ -36,7 +36,7 @@ test('happy path: about 5 rounds to finished, then a review in an hour', () => {
   assert.equal(isFinished(step, st), true);
   assert.equal(st.status, 'finished');
   assert.equal(st.rounds.length, 5);
-  assert.deepEqual(st.review, { intervalMs: BASE_FIRST, ease: START_EASE, dueAt: 9000 + BASE_FIRST, count: 0 });
+  assert.deepEqual(st.review, { intervalMs: BASE_FIRST, ease: START_EASE, dueAt: 9000 + BASE_FIRST, count: 0, checkpoint: 0, finishedAt: 9000 });
 });
 
 test('recordRound never mutates', () => {
@@ -126,59 +126,59 @@ test('a right answer in between resets the three-misses count', () => {
 const one = mk('R', 1, [], [{ tool: 'a', kind: 'method' }]);
 const finishedClean = (t0 = 0) => play(one, [ok, ok], undefined, t0);
 
-test('first review: a clean finish is due in about a day, a messy one sooner', () => {
+test('first review is fixed at 1 day, however messy the learning was', () => {
   const clean = finishedClean();
   assert.equal(clean.review.intervalMs, BASE_FIRST);
   assert.equal(clean.review.dueAt, 1 + BASE_FIRST);
   const messy = play(one, [bad, hint, ok, ok, ok], undefined, 0);
   assert.equal(messy.status, 'finished');
-  assert.ok(Math.abs(messy.review.intervalMs - BASE_FIRST * 0.7 * 0.85) < 1e-6);
-  assert.ok(messy.review.intervalMs < clean.review.intervalMs);
+  assert.equal(messy.review.dueAt, 3 + BASE_FIRST);
+  assert.equal(messy.review.intervalMs, BASE_FIRST);
 });
 
-test('first review is clamped to at least the minimum interval', () => {
-  const rounds = [...Array(12).fill(bad), ok, ok, ok];
-  const st = play(one, rounds, undefined, 0);
+test('checkpoints are 1, 7 and 30 days after the finish; right at 30 days = review done', () => {
+  let st = finishedClean(); // finished at t=1
+  assert.equal(st.review.dueAt, 1 + DAY);
+  st = recordReview(st, ok, 1 + DAY);
+  assert.equal(st.review.dueAt, 1 + 7 * DAY);
+  assert.equal(st.review.checkpoint, 1);
+  st = recordReview(st, hint, 1 + 7 * DAY);
+  assert.equal(st.review.dueAt, 1 + 30 * DAY);
+  assert.equal(st.review.checkpoint, 2);
+  st = recordReview(st, ok, 1 + 30 * DAY);
+  assert.equal(st.review.done, true);
+  assert.equal(st.review.dueAt, null);
   assert.equal(st.status, 'finished');
-  assert.equal(st.review.intervalMs, MIN_INTERVAL);
+  assert.equal(nextActivity(mapOf([one]), { R: st }, 1, 100 * DAY).type, 'none', 'a finished review is never due again');
 });
 
-test('clean reviews grow the interval by the ease, and the ease rises', () => {
+test('old saved reviews (no checkpoint) use their review count', () => {
+  const old = { ...finishedClean(), review: { intervalMs: DAY, ease: START_EASE, dueAt: 50, count: 1 } };
+  const st = recordReview(old, ok, 100);
+  assert.equal(st.review.checkpoint, 2);
+  assert.equal(st.review.dueAt, 100 + 30 * DAY);
+});
+
+test('a wrong review goes back to the 1-day checkpoint and the step stays finished', () => {
   let st = finishedClean();
-  st = recordReview(st, ok, 1000);
-  assert.equal(st.review.intervalMs, BASE_FIRST * START_EASE);
-  assert.equal(st.review.dueAt, 1000 + BASE_FIRST * START_EASE);
-  assert.ok(Math.abs(st.review.ease - 2.6) < 1e-9);
-  assert.equal(st.review.count, 1);
-  const again = recordReview(st, ok, 5000);
-  assert.ok(Math.abs(again.review.intervalMs - BASE_FIRST * START_EASE * 2.6) < 1e-6);
-  assert.equal(again.review.count, 2);
-  assert.equal(again.status, 'finished');
+  st = recordReview(st, ok, 1 + DAY);
+  st = recordReview(st, ok, 1 + 7 * DAY);
+  st = recordReview(st, bad, 2 * DAY + 7 * DAY);
+  assert.equal(st.status, 'finished');
+  assert.equal(st.review.checkpoint, 0);
+  assert.equal(st.review.dueAt, 9 * DAY + DAY);
+  assert.equal(needsShowMe(one, st), false);
+  assert.equal(st.rounds.length, 2, 'the rounds are kept');
 });
 
-test('hinted reviews grow slowly and lower the ease, never below the minimum', () => {
-  let st = finishedClean();
-  st = recordReview(st, hint, 1000);
-  assert.ok(Math.abs(st.review.intervalMs - BASE_FIRST * 1.2) < 1e-6);
-  assert.ok(Math.abs(st.review.ease - 2.35) < 1e-9);
-  for (let i = 0; i < 20; i++) st = recordReview(st, hint, 1000 + i);
-  assert.equal(st.review.ease, MIN_EASE);
-});
-
-test('the interval never passes the maximum', () => {
-  let st = finishedClean();
-  for (let i = 0; i < 30; i++) st = recordReview(st, ok, i);
-  assert.equal(st.review.intervalMs, MAX_INTERVAL);
-  assert.equal(st.review.dueAt, 29 + MAX_INTERVAL);
-});
-
-test('a wrong review reopens the step from the start', () => {
-  const st = recordReview(finishedClean(), bad, HOUR * 2);
-  assert.equal(st.status, 'learning');
-  assert.equal(st.stageIndex, 0);
-  assert.deepEqual(st.rounds, []);
-  assert.deepEqual(st.review, { intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
-  assert.equal(needsShowMe(one, st), false, 'a review reset never replays Show me');
+test('markForReview sends a finished step to the 1-day checkpoint but keeps an earlier due date', () => {
+  const st = finishedClean();
+  const later = markForReview({ ...st, review: { ...st.review, dueAt: 50 * DAY, checkpoint: 2 } }, 5000);
+  assert.equal(later.review.checkpoint, 0);
+  assert.equal(later.review.dueAt, 5000 + DAY);
+  const sooner = markForReview({ ...st, review: { ...st.review, dueAt: 6000 } }, 5000);
+  assert.equal(sooner.review.dueAt, 6000);
+  assert.equal(markForReview(undefined, 1), undefined);
 });
 
 test('using a skill successfully pushes back the reviews of its direct prerequisites', () => {

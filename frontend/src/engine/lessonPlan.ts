@@ -31,6 +31,9 @@ export type EngineLessonItem = {
   /** Step path: the teaching way chosen for this activity, with the template and its mode (the item's own `mode` stays show/try/alone). */
   /** Step path: the skill-map step this item belongs to (set with `way`). */
   stepId?: string
+  /** Step path probe: a memory question from an earlier finished step (`fromStep`). Saved as evidence for that step, never counted in this round. */
+  probe?: boolean
+  fromStep?: string
   way?: 'A' | 'B' | 'C'
   template?: 'drag' | 'tap' | 'draw' | 'story'
   wayMode?: string

@@ -20,6 +20,8 @@ import { narrationForStage, whyForStep, explanationRepeatsRule } from '../conten
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
 const ITEMS_PER_ACTIVITY = 3; // a review
+/** At most this many of an activity's counted questions are probes (memory questions from earlier steps) or reviews. */
+export const MAX_PROBES_PER_ACTIVITY = 3;
 /** One activity = 10 counted questions in 3 sections (a demo before a kind is not counted). */
 export const SECTION_SIZES = [4, 4, 2];
 export const QUESTIONS_PER_ACTIVITY = SECTION_SIZES.reduce((a, b) => a + b, 0);
@@ -203,7 +205,7 @@ export const chooseWays = (step, state) => {
  * Modes: the first counted question is 'try' (we do), the rest 'alone' (you do); at the step's first stage section 1 is all 'try'.
  * Number rules use the step's own grade (a method may not exist for an older child's grade).
  */
-export const buildActivity = (step, state, { grade, showMe = false, seed = 1, content = null, lastSetting, activityCount } = {}) => {
+export const buildActivity = (step, state, { grade, showMe = false, seed = 1, content = null, lastSetting, activityCount, probeSteps = [] } = {}) => {
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
   const kinds = chooseWays(step, state);
@@ -230,11 +232,26 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
     const retry = buildStageItems(step, stage, stageIndex, state, g, (seed + 7919 * (attempt + 1)) >>> 0, plan.map((p) => p.mode), true, rungs);
     full.forEach((f, k) => { if (!f.item && retry[k]) f.item = { ...retry[k], id: `${retry[k].id}-r${attempt}` }; });
   }
-  const placed = full.filter((f) => f.item).map((f) => {
+  // Probes (B8): 1 or 2 memory questions from earlier finished steps replace counted 'alone' slots in sections 2 and 3 (never section 1 or a demo).
+  const probes = [];
+  const probeSlots = [];
+  const lastOf = (section) => { for (let k = full.length - 1; k >= 0; k--) if (full[k].section === section && full[k].mode === 'alone' && full[k].item) return k; return -1; };
+  const s3 = full.map((f, k) => (f.section === 3 && f.mode === 'alone' && f.item ? k : -1)).filter((k) => k >= 0);
+  for (const k of [lastOf(3), lastOf(2), s3[0] ?? -1]) if (k >= 0 && !probeSlots.includes(k)) probeSlots.push(k);
+  const wanted = Math.min(Math.max(0, MAX_PROBES_PER_ACTIVITY), 2, probeSteps.length, probeSlots.length);
+  for (let i = 0; i < wanted; i++) {
+    const ps = probeSteps[i];
+    const at = ps.stages.length - 1;
+    const [made] = buildStageItems(ps, ps.stages[at], at, null, gradeOf(ps, grade), (seed + 104729 * (i + 1)) >>> 0, ['alone']);
+    if (made) probes.push({ slot: probeSlots[probes.length], item: { ...made, id: `probe-${ps.id}-${i + 1}`, probe: true, fromStep: ps.id } });
+  }
+  const probeAt = new Map(probes.map((p) => [p.slot, p.item]));
+  const placed = full.map((f, k) => ({ f, k })).filter(({ f }) => f.item).map(({ f, k }) => {
+    if (probeAt.has(k)) return { ...probeAt.get(k), section: f.section, setting };
     const kind = kindOf(f.section);
     return { ...f.item, section: f.section, setting, ...(kind ? { ...kind, stepId: step.id } : {}) };
   });
-  const items = attachContent(step, placed, content, stageIndex);
+  const items = attachContent(step, placed, content, stageIndex).map((it, k) => (placed[k].probe ? placed[k] : it));
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, sections: SECTION_SIZES, questions: QUESTIONS_PER_ACTIVITY, items };
   if (needsWhy(step, state)) {
     const w = whyForStep(step);

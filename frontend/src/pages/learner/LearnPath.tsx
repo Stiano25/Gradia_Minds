@@ -150,7 +150,7 @@ export const LearnPath = () => {
   const [retrying, setRetrying] = useState(false)
   const [teachingWay, setTeachingWay] = useState<TeachingWay | null>(null)
   const results = useRef<ItemResult[]>([])
-  const itemMeta = useRef<{ mode?: string; way?: 'A' | 'B' | 'C'; tool?: string }[]>([])
+  const itemMeta = useRef<{ mode?: string; way?: 'A' | 'B' | 'C'; tool?: string; probe?: boolean; fromStep?: string }[]>([])
   const lastMissed = useRef<string | null>(null)
   // B7: the questions missed in this round (full item payload, once each) and how the corrections went; sent with the round, never scored
   const wrongItems = useRef<EngineLessonItem[]>([])
@@ -220,14 +220,16 @@ export const LearnPath = () => {
   const finishItems = async () => {
     if (!activity) return
     setPhase('saving')
-    const rs = results.current
+    const all = results.current
+    // Probes (questions from earlier steps) are saved for their own step and never count in this round's result.
+    const rs = all.filter((_, i) => !itemMeta.current[i]?.probe)
     // Whether the step is finished is decided by the server (BKT state, res.finished). This only marks the round clean for stage
     // progress: a 10-question activity is clean with at most 1 miss and fewer than 3 hinted questions; a short activity (a review) needs every question right.
     const missed = rs.filter((r) => !r.correct).length
-    const correct = rs.length > 0 && (rs.length >= 8 && !activity.review ? missed <= 1 : missed === 0)
+    const correct = rs.length > 0 && (all.length >= 8 && !activity.review ? missed <= 1 : missed === 0)
     // "Nice trying" only when most of the round was wrong; one slip in an otherwise good round is still "Well done"
     const mostlyRight = rs.length > 0 && rs.filter((r) => r.correct).length / rs.length >= 0.6
-    const hinted = rs.length >= 8 && !activity.review ? rs.filter((r) => r.hinted).length >= 3 : rs.some((r) => r.hinted)
+    const hinted = all.length >= 8 && !activity.review ? rs.filter((r) => r.hinted).length >= 3 : rs.some((r) => r.hinted)
     const ms = rs.reduce((n, r) => n + (r.ms || 0), 0)
     const mistakes = rs.flatMap((r) => r.mistakes || [])
     const way = activity.items.find((i) => i.way)?.way
@@ -235,7 +237,17 @@ export const LearnPath = () => {
     let served: unknown
     try {
       if (activity.review) {
-        const rev = await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted, ms, mistakes })
+        const reviewItems = rs.map((r, i) => {
+          const it = itemMeta.current[i]
+          return {
+            mode: 'review' as const,
+            correct: r.correct,
+            hinted: r.hinted,
+            ...(it?.tool ? { interactionType: it.tool } : {}),
+            ...(r.ms !== undefined ? { ms: r.ms } : {}),
+          }
+        })
+        const rev = await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted, ms, mistakes, items: reviewItems })
         served = rev?.sitting?.count
         invalidateEngine()
         setResult(
@@ -246,8 +258,19 @@ export const LearnPath = () => {
               : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
-        const roundItems = rs.map((r, i) => {
+        const roundItems = all.map((r, i) => {
           const it = itemMeta.current[i]
+          if (it?.probe && it.fromStep) {
+            return {
+              mode: 'review' as const,
+              probe: true,
+              fromStep: it.fromStep,
+              correct: r.correct,
+              hinted: r.hinted,
+              ...(it.tool ? { interactionType: it.tool } : {}),
+              ...(r.ms !== undefined ? { ms: r.ms } : {}),
+            }
+          }
           return {
             mode: (it?.mode === 'alone' ? 'youDo' : 'weDo') as 'youDo' | 'weDo',
             ...(it?.way ? { way: it.way } : {}),
@@ -352,10 +375,10 @@ export const LearnPath = () => {
         support={!!teachingWay?.support}
         breakAtEnd={false}
         onItemResult={(item, r) => {
-          itemMeta.current.push({ mode: item.mode, way: item.way, tool: item.tool })
+          itemMeta.current.push({ mode: item.mode, way: item.way, tool: item.tool, probe: item.probe, fromStep: item.fromStep })
           results.current.push(r)
           // keep the missed question as it was asked (once, even when a game reports it more than once); the game wrapper is dropped
-          if (!r.correct && !activity.review && item.mode !== 'show' && !wrongItems.current.some((w) => w.id === item.id)) {
+          if (!r.correct && !activity.review && !item.probe && item.mode !== 'show' && !wrongItems.current.some((w) => w.id === item.id)) {
             const { game: _game, ...asked } = item
             wrongItems.current.push(asked)
           }

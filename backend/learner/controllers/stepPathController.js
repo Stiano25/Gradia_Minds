@@ -69,7 +69,8 @@ const cleanItems = (v) => {
       hinted: i.hinted === true,
       options: Number.isInteger(i.options) && i.options >= 0 && i.options <= 12 ? i.options : undefined,
       interactionType: typeof i.interactionType === 'string' && i.interactionType ? i.interactionType.slice(0, 40) : undefined,
-      ms: cleanMs(i.ms)
+      ms: cleanMs(i.ms),
+      ...(i.probe === true && typeof i.fromStep === 'string' && i.fromStep ? { probe: true, fromStep: i.fromStep.slice(0, 40) } : {})
     }));
 };
 
@@ -85,5 +86,5 @@ const resultBody = (body) => ({
 export const getPathNext = withLearner(({ userId, grade, now }) => getNext(userId, grade, now));
 export const getPathMap = withLearner(({ userId, grade, now }) => getMap(userId, grade, now));
 export const postPathRound = withLearner(({ userId, grade, body, now }) => submitRound(userId, grade, { ...resultBody(body), items: cleanItems(body.items) }, now));
-export const postPathReview = withLearner(({ userId, grade, body, now }) => submitReview(userId, grade, resultBody(body), now));
+export const postPathReview = withLearner(({ userId, grade, body, now }) => submitReview(userId, grade, { ...resultBody(body), items: cleanItems(body.items) }, now));
 export const postPathWhy = withLearner(({ userId, body }) => markWhy(userId, { stepId: String(body.stepId || '') }));

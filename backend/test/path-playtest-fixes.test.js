@@ -32,12 +32,13 @@ test('Show me comes back after two wrong rounds, not after one', () => {
   assert.equal(needsShowMe(step, st), true);
 });
 
-test('a missed review resets the rounds but does not replay Show me', () => {
+test('a missed review goes back to the 1-day checkpoint and does not replay Show me', () => {
   let st = recordRound(step, recordRound(step, undefined, ok, 1000), ok, 2000);
   st = recordReview(st, bad, 10 ** 9);
-  assert.deepEqual(st.rounds, []);
+  assert.equal(st.status, 'finished');
+  assert.equal(st.review.dueAt, 10 ** 9 + 86400000);
   assert.equal(needsShowMe(step, st), false);
-  assert.equal(nextActivity(map, { '1C0': st }, 1, 10 ** 9 + 1).showMe, false);
+  assert.equal(nextActivity(map, { '1C0': st }, 1, 10 ** 9 + 86400000 + 1).type, 'review');
 });
 
 test('service: Show me is remembered when served, so leaving halfway resumes on the same step without replaying it', async () => {
