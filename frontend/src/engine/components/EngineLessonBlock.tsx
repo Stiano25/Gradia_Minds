@@ -2,7 +2,6 @@ import { useRef, useState, type ComponentProps } from 'react'
 import { FocusShell, ModePill, PlayShell, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
 import { EngineTool } from './EngineTool'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
-import { api } from '@/lib/api'
 import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
 import { pickLine } from '../core/shortLine'
@@ -34,7 +33,6 @@ export const EngineLessonBlock = ({
   plan,
   onDone,
   grade,
-  lessonId,
   systemDriven = false,
   onItemResult,
   focus,
@@ -44,7 +42,6 @@ export const EngineLessonBlock = ({
   plan: EngineLessonPlan
   onDone?: () => void
   grade?: number
-  lessonId?: string
   /** The system chooses everything: hides the buttons that let the child switch mode (Show me, Let me try, On my own). */
   systemDriven?: boolean
   /** Called when the child finishes a turn (not a watched example): was it right, and was a hint used. */
@@ -77,7 +74,6 @@ export const EngineLessonBlock = ({
   const results = useRef<StepResult[]>([])
   const mistakes = useRef(0)
   const mistakeLog = useRef<ItemMistake[]>([])
-  const sent = useRef<Set<string>>(new Set())
 
   const sendEvidence = (item: EngineLessonItem): boolean => {
     const rs = results.current
@@ -94,21 +90,6 @@ export const EngineLessonBlock = ({
       ms: rs.reduce((n, r) => n + (r.ms || 0), 0),
       mistakes: log,
     })
-    if (!lessonId || sent.current.has(item.id)) return correct
-    sent.current.add(item.id)
-    const last = rs[rs.length - 1]
-    api.learner
-      .submitEngineEvidence(lessonId, {
-        itemId: item.id,
-        correct,
-        hintsUsed: rs.reduce((n, r) => n + (r.hintsUsed || 0), 0),
-        errorKind: rs.find((r) => r.errorKind)?.errorKind ?? null,
-        mistake: rs.find((r) => r.errorKind && r.mistake)?.mistake ?? null,
-        toolLevel: last?.toolLevel ?? null,
-        methodId: last?.methodId ?? null,
-        ms: rs.length > 0 ? rs.reduce((n, r) => n + (r.ms || 0), 0) : null,
-      })
-      .catch((err) => console.warn('Could not save engine step result:', err))
     return correct
   }
 

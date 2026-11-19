@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { KnowledgeBankPanel } from '@/components/admin/KnowledgeBankPanel'
-import { QuestionBankQueue } from '@/components/admin/QuestionBankQueue'
 import { PrerequisiteEdgeQueue } from '@/components/admin/PrerequisiteEdgeQueue'
 import { useSubjectStore } from '@/store/useSubjectStore'
 import { Books, ArrowRight, BookOpen } from '@phosphor-icons/react'
@@ -46,7 +45,6 @@ export const AdminKnowledgeBank = () => {
               </div>
 
               <KnowledgeBankPanel subjects={subjects} />
-              <QuestionBankQueue />
               <PrerequisiteEdgeQueue />
             </div>
           </>
