@@ -57,8 +57,8 @@ export const Badge = ({ x, y, text, tone = 'purple' }: { x: number; y: number; t
 )
 
 /** The picture with a stage look. Tappable things (Hit) go in `hits`. */
-export const Stage = ({ w, h, children, hits, label }: { w: number; h: number; children: ReactNode; hits?: ReactNode; label: string }) => (
-  <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100" style={{ aspectRatio: `${w} / ${h}` }}>
+export const Stage = ({ w, h, children, hits, label, bare = false }: { w: number; h: number; children: ReactNode; hits?: ReactNode; label: string; bare?: boolean }) => (
+  <div className={`relative w-full overflow-hidden ${bare ? '' : 'rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100'}`} style={{ aspectRatio: `${w} / ${h}` }}>
     <svg viewBox={`0 0 ${w} ${h}`} className="absolute inset-0 h-full w-full" role="img" aria-label={label}>
       {children}
     </svg>

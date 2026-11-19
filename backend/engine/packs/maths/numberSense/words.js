@@ -8,7 +8,7 @@
 import { pickInt } from '../../../core/random.js';
 import { numberToWords } from '../placeValue/numbers.js';
 import { numberWord } from '../storyMaker.js';
-import { choose, fresh, gradeOf, numberOptions, pickThing, shuffled, watch } from './shared.js';
+import { choose, fresh, gradeOf, numberOptions, pickThing, shuffled, tapPoint, watch } from './shared.js';
 export const WORDS_TASKS = ['words_match', 'words_build', 'words_tricky'];
 export const WORDS_RULE = 'The word, the numeral and the things say the same number.';
 /** What a tricky word is mixed up with: teen against ty, and the special words. */
@@ -55,6 +55,27 @@ const wordOptions = (n, conf) => {
     const near = n > 20 ? [n + 10, n - 10, n + 1] : [n + 1, n - 1];
     return numberOptions(n, conf !== null ? [conf, ...near] : near, 1);
 };
+/** Touch each thing once, in order, to count it (the same way as the counting tool). */
+const countSteps = (n, thing) => {
+    const ids = Array.from({ length: n }, (_, i) => `t${i}`);
+    return ids.map((_, i) => ({
+        id: `touch-${i}`,
+        kind: 'tap',
+        say: i === 0 ? `Touch each ${thing.one} once. Say a number as you touch.` : 'Touch the next one.',
+        showSay: i === 0 ? `Touch each one once. ${capital(numberWord(i + 1) ?? String(i + 1))}.` : `${capital(numberWord(i + 1) ?? String(i + 1))}.`,
+        after: i === n - 1 ? `The last number is ${n}.` : undefined,
+        point: tapPoint('count_touch_once', 'Touch each one once.', 'Touch each one once. The last number tells how many.'),
+        target: (hist) => ids[hist.length],
+        check: (id, hist) => {
+            if (hist.includes(id))
+                return 'You touched this one already. Touch each one once.';
+            if (id !== ids[hist.length])
+                return 'Start at the first one and go along. This one is not next.';
+            return null;
+        },
+        label: (_id, hist) => String(hist.length + 1),
+    }));
+};
 const matchSteps = (n, word, from, thing, useBlocks) => {
     const conf = lookAlikeNumber(n);
     const note = endingNote(n);
@@ -82,8 +103,10 @@ const matchSteps = (n, word, from, thing, useBlocks) => {
     };
     const setLine = useBlocks ? 'tens and ones' : thing.many;
     const done = watch('words_done', `${capital(word)} is ${n}. Count the ${setLine}: ${n}.`, 3200);
-    if (from === 'set')
-        return [numeralStep(`How many ${useBlocks ? 'are there' : thing.many + '?'} Count them.`, `We count ${n}.`), wordStep(`Which word says ${n}?`), done];
+    if (from === 'set') {
+        const touch = useBlocks ? [] : countSteps(n, thing);
+        return [...touch, numeralStep(useBlocks ? 'How many are there?' : `How many ${thing.many}? Tap the number.`, `We count ${n}.`), wordStep(`Which word says ${n}? Tap it.`), done];
+    }
     if (from === 'numeral')
         return [wordStep(`Which word says ${n}?`), watch('words_set', `Now count the ${setLine}.`, 1800), done];
     return [numeralStep(`Which number is "${word}"?`, `"${word}" is ${n}.`), watch('words_set', `Now count the ${setLine}.`, 1800), done];
@@ -213,14 +236,14 @@ export const wordsScene = (o) => {
             n = grade === 3 ? n + 1 : 14;
         const word = numberToWords(n);
         const b = buildSteps(n, word);
-        return { ...base, mode: 'build', n, word, from: 'word', thing, useBlocks: false, parts: b.parts, sentence: b.sentence, other: null, reveal: { numeral: 3, word: 0, set: 99 }, steps: b.steps };
+        return { ...base, mode: 'build', n, word, from: 'word', thing, useBlocks: false, ids: [], parts: b.parts, sentence: b.sentence, other: null, reveal: { numeral: 3, word: 0, set: 99 }, steps: b.steps };
     }
     if (task === 'words_tricky') {
         const pool = trickyFor(grade);
         const n = Number.isInteger(o.n) && pool.includes(o.n) ? o.n : pool[pickInt(rand, 0, pool.length - 1)];
         const word = numberToWords(n);
         const t = trickySteps(n, word, o.seed);
-        return { ...base, mode: 'tricky', n, word, from: 'word', thing, useBlocks: false, parts: [], sentence: '', other: t.other, reveal: { numeral: 1, word: 0, set: 99 }, steps: t.steps };
+        return { ...base, mode: 'tricky', n, word, from: 'word', thing, ids: [], useBlocks: false, parts: [], sentence: '', other: t.other, reveal: { numeral: 1, word: 0, set: 99 }, steps: t.steps };
     }
     const max = wordsMax(grade);
     const lo = level >= 3 ? (grade === 1 ? 11 : grade === 2 ? 21 : 101) : 1;
@@ -230,8 +253,10 @@ export const wordsScene = (o) => {
     const from = ['set', 'numeral', 'word'][pickInt(fresh(o.seed, 'words-from'), 0, 2)];
     const useBlocks = n > 20;
     const steps = matchSteps(n, word, from, thing, useBlocks);
-    const reveal = from === 'set' ? { set: 0, numeral: 1, word: 2 } : from === 'numeral' ? { numeral: 0, word: 1, set: 1 } : { word: 0, numeral: 1, set: 1 };
-    return { ...base, mode: 'match', n, word, from, thing, useBlocks, parts: [], sentence: '', other: null, reveal, steps };
+    const taps = from === 'set' && !useBlocks ? n : 0;
+    const ids = Array.from({ length: taps }, (_, i) => `t${i}`);
+    const reveal = from === 'set' ? { set: 0, numeral: taps + 1, word: taps + 2 } : from === 'numeral' ? { numeral: 0, word: 1, set: 1 } : { word: 0, numeral: 1, set: 1 };
+    return { ...base, mode: 'match', n, word, from, thing, ids, useBlocks, parts: [], sentence: '', other: null, reveal, steps };
 };
 /** Look-alike words: a teen and the ty that sounds like it. */
 export const wordLookAlikes = (seed, grade) => {

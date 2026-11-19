@@ -39,11 +39,21 @@ export const Tally = ({ filled, colour = PURPLE, label }: { filled: number; colo
   </div>
 )
 
-/** A set of things in rows (five to a row up to 10, ten to a row after). Returns the picture size too. */
+/** A set of things in rows (five to a row up to 10; after that ten to a row, split into two fives). Returns the picture size too. */
 export const gridSize = (n: number) => {
   const perRow = n <= 10 ? 5 : 10
   const sp = perRow === 5 ? 16 : 9.4
-  return { perRow, sp, size: perRow === 5 ? 13 : 8.6, rows: Math.ceil(n / perRow), w: 100, h: Math.ceil(n / perRow) * sp + 6 }
+  return { perRow, sp, size: perRow === 5 ? 13 : 8.8, gap: perRow === 10 ? 3 : 0, rows: Math.ceil(n / perRow), w: 100, h: Math.ceil(n / perRow) * sp + 6 }
+}
+
+/** Where thing i sits in the grid (centre, in picture units). */
+export const gridPos = (n: number, i: number) => {
+  const g = gridSize(n)
+  const inRow = Math.min(g.perRow, n - Math.floor(i / g.perRow) * g.perRow)
+  const col = i % g.perRow
+  const rowW = inRow * g.sp + (inRow > 5 ? g.gap : 0)
+  const x0 = (100 - rowW) / 2 + g.sp / 2
+  return { x: x0 + col * g.sp + (col >= 5 ? g.gap : 0), y: g.sp / 2 + 3 + Math.floor(i / g.perRow) * g.sp }
 }
 
 export const ThingsGrid = ({ id, n }: { id: string; n: number }) => {
@@ -51,9 +61,8 @@ export const ThingsGrid = ({ id, n }: { id: string; n: number }) => {
   return (
     <>
       {Array.from({ length: n }, (_, i) => {
-        const inRow = Math.min(g.perRow, n - Math.floor(i / g.perRow) * g.perRow)
-        const x0 = (100 - inRow * g.sp) / 2 + g.sp / 2
-        return <ThingAt key={i} id={id} x={x0 + (i % g.perRow) * g.sp} y={g.sp / 2 + 3 + Math.floor(i / g.perRow) * g.sp} size={g.size} />
+        const { x, y } = gridPos(n, i)
+        return <ThingAt key={i} id={id} x={x} y={y} size={g.size} />
       })}
     </>
   )

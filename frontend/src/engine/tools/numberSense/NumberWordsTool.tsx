@@ -4,15 +4,15 @@ import { ALL_MODES } from '../../core/modes'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
 import { wordsScene } from '../../packs/maths/numberSense/words'
 import { numberToWords } from '../../packs/maths/placeValue/numbers'
-import { Stage } from './art'
-import { NumberBlocks, ThingsGrid, gridSize, useSeed } from './parts'
+import { Badge, Hit, Stage, ThingAt } from './art'
+import { Glow, NumberBlocks, Ring, ThingsGrid, gridPos, gridSize, nextTarget, useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
 
-const Card = ({ label, shown, children }: { label: string; shown: boolean; children: ReactNode }) => (
-  <div className={`flex min-h-32 flex-col justify-between gap-2 rounded-2xl border-2 p-3 ${shown ? 'border-brand-purple bg-white' : 'border-dashed border-slate-300 bg-slate-50'}`}>
-    <p className="font-brand text-sm font-bold uppercase tracking-wide text-slate-500">{label}</p>
-    <div className="flex flex-1 items-center justify-center text-center">{shown ? children : <span className="font-brand text-4xl font-bold text-brand-purple">?</span>}</div>
+const Card = ({ label, children }: { label: string; children: ReactNode }) => (
+  <div className="flex min-h-24 flex-col justify-between gap-1 rounded-2xl border-2 border-brand-purple bg-white p-3">
+    <p className="font-brand text-sm font-bold tracking-wide text-slate-500">{label}</p>
+    <div className="flex flex-1 items-center justify-center text-center">{children}</div>
   </div>
 )
 
@@ -31,31 +31,63 @@ export const NumberWordsTool = ({ task = 'words_match', n, grade = 1, seed = 1, 
   const { reveal } = scene
   const showNumeral = run.done >= reveal.numeral
   const showWord = run.done >= reveal.word
-  const showSet = run.done >= reveal.set
   const lastIdx = scene.steps.length - 1
   const sentenceOn = run.idx >= lastIdx || run.done >= scene.steps.length
   const otherOn = scene.other !== null && run.done >= 2
   const g = gridSize(scene.n)
-  const title = showNumeral && showWord ? `${scene.n} · ${scene.word}` : showNumeral ? String(scene.n) : showWord ? scene.word : 'Number words'
+  const target = nextTarget(run)
+  const said = run.hist.length
+  const counting = scene.ids.length > 0
+  const title = showNumeral && showWord ? `${scene.n} · ${scene.word}` : showNumeral ? String(scene.n) : showWord ? scene.word : scene.ids.length ? (said === 0 ? 'Count them' : `${said} · ${numberToWords(said)}`) : 'Numbers and words'
 
   return (
     <div className="space-y-3">
       <ToolTitle title={title} say={run.S.sayNow} />
-      <div className={`grid gap-3 ${reveal.set < 99 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-        {reveal.set < 99 && (
-        <Card label={scene.useBlocks ? 'Tens and ones' : 'Things'} shown={showSet}>
-          <Stage w={100} h={scene.useBlocks ? 44 : g.h} label={`${scene.n} ${scene.useBlocks ? 'as hundreds, tens and ones' : scene.thing.many}`}>
-            {scene.useBlocks ? <NumberBlocks n={scene.n} /> : <ThingsGrid id={scene.thing.id} n={scene.n} />}
-          </Stage>
-        </Card>
-        )}
-        <Card label="Numeral" shown={showNumeral}>
-          <span className="font-brand text-6xl font-bold text-brand-purple">{scene.n}</span>
-        </Card>
-        <Card label="Word" shown={showWord}>
-          <span className="font-brand text-3xl font-bold text-brand-ink">{scene.word}</span>
-        </Card>
-      </div>
+      {reveal.set < 99 && (
+        <Stage
+          bare
+          w={g.w}
+          h={scene.useBlocks ? 44 : g.h}
+          label={`${scene.n} ${scene.useBlocks ? 'as hundreds, tens and ones' : scene.thing.many}`}
+          hits={counting ? scene.ids.map((id, i) => {
+            const { x, y } = gridPos(scene.n, i)
+            return <Hit key={id} w={g.w} h={g.h} x={x} y={y} size={g.size * 1.2} label={`${scene.thing.one} ${i + 1}`} onClick={() => run.onTap(id)} refCb={run.refFor(id)} disabled={!run.tapping} />
+          }) : undefined}
+        >
+          {scene.useBlocks ? (
+            <NumberBlocks n={scene.n} />
+          ) : counting ? (
+            scene.ids.map((id, i) => {
+              const { x, y } = gridPos(scene.n, i)
+              const lit = run.hist.includes(id)
+              return (
+                <g key={id}>
+                  {lit && <Glow x={x} y={y} r={g.size * 0.66} />}
+                  <ThingAt id={scene.thing.id} x={x} y={y} size={g.size} />
+                  {lit && run.labels[id] && <Badge x={x + g.size * 0.46} y={y - g.size * 0.46} text={run.labels[id]} tone={said >= scene.n && i === scene.n - 1 ? 'sun' : 'purple'} />}
+                  {target === id && <Ring x={x} y={y} r={g.size * 0.72} />}
+                </g>
+              )
+            })
+          ) : (
+            <ThingsGrid id={scene.thing.id} n={scene.n} />
+          )}
+        </Stage>
+      )}
+      {(showNumeral || showWord) && (
+        <div className="grid grid-cols-2 gap-3">
+          {showNumeral && (
+            <Card label="Number">
+              <span className="font-brand text-5xl font-bold text-brand-purple">{scene.n}</span>
+            </Card>
+          )}
+          {showWord && (
+            <Card label="Word">
+              <span className="font-brand text-3xl font-bold text-brand-ink">{scene.word}</span>
+            </Card>
+          )}
+        </div>
+      )}
       {scene.mode === 'build' && (
         <div className="flex flex-wrap items-center gap-2" aria-label="The parts of the word">
           {scene.parts.map((p, i) => (

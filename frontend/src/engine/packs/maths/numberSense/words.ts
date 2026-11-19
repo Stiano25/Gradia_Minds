@@ -7,7 +7,7 @@
 import { pickInt } from '../../../core/random'
 import { numberToWords } from '../placeValue/numbers'
 import { numberWord } from '../storyMaker'
-import { choose, fresh, gradeOf, numberOptions, pickThing, shuffled, watch, type NsRange, type NsSceneBase, type NsSceneOptions, type NsStep, type NsThing } from './shared'
+import { choose, fresh, gradeOf, numberOptions, pickThing, shuffled, tapPoint, watch, type NsRange, type NsSceneBase, type NsSceneOptions, type NsStep, type NsThing } from './shared'
 
 export type WordsTask = 'words_match' | 'words_build' | 'words_tricky'
 export const WORDS_TASKS: WordsTask[] = ['words_match', 'words_build', 'words_tricky']
@@ -66,6 +66,8 @@ export type WordsScene = NsSceneBase & {
   /** What the child sees first (match). */
   from: 'set' | 'numeral' | 'word'
   thing: NsThing
+  /** Thing ids to touch and count one by one (set first, up to 20); empty when nothing is counted by touch. */
+  ids: string[]
   /** Over 20 the set is drawn as tens and ones. */
   useBlocks: boolean
   /** Build: the pieces of the word; `value` shows once `at` steps are done. */
@@ -86,6 +88,26 @@ const numeralOptions = (n: number, conf: number | null): number[] => {
 const wordOptions = (n: number, conf: number | null): number[] => {
   const near = n > 20 ? [n + 10, n - 10, n + 1] : [n + 1, n - 1]
   return numberOptions(n, conf !== null ? [conf, ...near] : near, 1)
+}
+
+/** Touch each thing once, in order, to count it (the same way as the counting tool). */
+const countSteps = (n: number, thing: NsThing): NsStep[] => {
+  const ids = Array.from({ length: n }, (_, i) => `t${i}`)
+  return ids.map((_, i) => ({
+    id: `touch-${i}`,
+    kind: 'tap' as const,
+    say: i === 0 ? `Touch each ${thing.one} once. Say a number as you touch.` : 'Touch the next one.',
+    showSay: i === 0 ? `Touch each one once. ${capital(numberWord(i + 1) ?? String(i + 1))}.` : `${capital(numberWord(i + 1) ?? String(i + 1))}.`,
+    after: i === n - 1 ? `The last number is ${n}.` : undefined,
+    point: tapPoint('count_touch_once', 'Touch each one once.', 'Touch each one once. The last number tells how many.'),
+    target: (hist: string[]) => ids[hist.length],
+    check: (id: string, hist: string[]) => {
+      if (hist.includes(id)) return 'You touched this one already. Touch each one once.'
+      if (id !== ids[hist.length]) return 'Start at the first one and go along. This one is not next.'
+      return null
+    },
+    label: (_id: string, hist: string[]) => String(hist.length + 1),
+  }))
 }
 
 const matchSteps = (n: number, word: string, from: WordsScene['from'], thing: NsThing, useBlocks: boolean): NsStep[] => {
@@ -113,7 +135,10 @@ const matchSteps = (n: number, word: string, from: WordsScene['from'], thing: Ns
   }
   const setLine = useBlocks ? 'tens and ones' : thing.many
   const done = watch('words_done', `${capital(word)} is ${n}. Count the ${setLine}: ${n}.`, 3200)
-  if (from === 'set') return [numeralStep(`How many ${useBlocks ? 'are there' : thing.many + '?'} Count them.`, `We count ${n}.`), wordStep(`Which word says ${n}?`), done]
+  if (from === 'set') {
+    const touch = useBlocks ? [] : countSteps(n, thing)
+    return [...touch, numeralStep(useBlocks ? 'How many are there?' : `How many ${thing.many}? Tap the number.`, `We count ${n}.`), wordStep(`Which word says ${n}? Tap it.`), done]
+  }
   if (from === 'numeral') return [wordStep(`Which word says ${n}?`), watch('words_set', `Now count the ${setLine}.`, 1800), done]
   return [numeralStep(`Which number is "${word}"?`, `"${word}" is ${n}.`), watch('words_set', `Now count the ${setLine}.`, 1800), done]
 }
@@ -268,14 +293,14 @@ export const wordsScene = (o: NsSceneOptions): WordsScene => {
     if (!buildFits(n, grade)) n = grade === 3 ? n + 1 : 14
     const word = numberToWords(n)
     const b = buildSteps(n, word)
-    return { ...base, mode: 'build', n, word, from: 'word', thing, useBlocks: false, parts: b.parts, sentence: b.sentence, other: null, reveal: { numeral: 3, word: 0, set: 99 }, steps: b.steps }
+    return { ...base, mode: 'build', n, word, from: 'word', thing, useBlocks: false, ids: [], parts: b.parts, sentence: b.sentence, other: null, reveal: { numeral: 3, word: 0, set: 99 }, steps: b.steps }
   }
   if (task === 'words_tricky') {
     const pool = trickyFor(grade)
     const n = Number.isInteger(o.n) && pool.includes(o.n as number) ? (o.n as number) : pool[pickInt(rand, 0, pool.length - 1)]
     const word = numberToWords(n)
     const t = trickySteps(n, word, o.seed)
-    return { ...base, mode: 'tricky', n, word, from: 'word', thing, useBlocks: false, parts: [], sentence: '', other: t.other, reveal: { numeral: 1, word: 0, set: 99 }, steps: t.steps }
+    return { ...base, mode: 'tricky', n, word, from: 'word', thing, ids: [], useBlocks: false, parts: [], sentence: '', other: t.other, reveal: { numeral: 1, word: 0, set: 99 }, steps: t.steps }
   }
   const max = wordsMax(grade)
   const lo = level >= 3 ? (grade === 1 ? 11 : grade === 2 ? 21 : 101) : 1
@@ -285,8 +310,10 @@ export const wordsScene = (o: NsSceneOptions): WordsScene => {
   const from = (['set', 'numeral', 'word'] as const)[pickInt(fresh(o.seed, 'words-from'), 0, 2)]
   const useBlocks = n > 20
   const steps = matchSteps(n, word, from, thing, useBlocks)
-  const reveal = from === 'set' ? { set: 0, numeral: 1, word: 2 } : from === 'numeral' ? { numeral: 0, word: 1, set: 1 } : { word: 0, numeral: 1, set: 1 }
-  return { ...base, mode: 'match', n, word, from, thing, useBlocks, parts: [], sentence: '', other: null, reveal, steps }
+  const taps = from === 'set' && !useBlocks ? n : 0
+  const ids = Array.from({ length: taps }, (_, i) => `t${i}`)
+  const reveal = from === 'set' ? { set: 0, numeral: taps + 1, word: taps + 2 } : from === 'numeral' ? { numeral: 0, word: 1, set: 1 } : { word: 0, numeral: 1, set: 1 }
+  return { ...base, mode: 'match', n, word, from, thing, ids, useBlocks, parts: [], sentence: '', other: null, reveal, steps }
 }
 
 /** Look-alike words: a teen and the ty that sounds like it. */
