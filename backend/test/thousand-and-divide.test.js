@@ -144,7 +144,7 @@ test('3W2 builds numbers with the thousand piece in its base-ten and chart stage
   for (let seed = 1; seed <= 20; seed++) {
     for (const stageIndex of [1, 2]) {
       const a = buildActivity(step, state(stageIndex), { grade: 3, seed, showMe: true });
-      assert.ok(a.items.length === 3);
+      assert.equal(a.items.filter((i) => i.mode !== 'show').length, 10);
       for (const item of a.items) {
         assert.ok(item.numbers.a >= 1000, `${item.tool} ${JSON.stringify(item.numbers)}`);
         assert.ok(isValidPlaceValueItem(item));
@@ -237,7 +237,7 @@ test('2D3 uses the tool three ways, then the word story; the words are short; no
   for (let seed = 1; seed <= 15; seed++) {
     step.stages.forEach((stage, stageIndex) => {
       const a = buildActivity(step, state(stageIndex), { grade: 2, seed, showMe: true });
-      assert.equal(a.items.length, 3);
+      assert.equal(a.items.filter((i) => i.mode !== 'show').length, 10);
       if (stage.kind === 'pack') {
         for (const item of a.items) {
           assert.equal(item.tool, 'divide_ways');

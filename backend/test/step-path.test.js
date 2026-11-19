@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
-import { buildActivity, buildReviewActivity } from '../engine/rules/activity.js';
+import { buildActivity, buildReviewActivity, chooseWays } from '../engine/rules/activity.js';
 import { blankState, recordRound, nextTeachingWay } from '../engine/rules/path.js';
 import { createStepPathService } from '../learner/services/stepPathService.js';
 
@@ -9,6 +9,14 @@ const DAY = 24 * 3600 * 1000;
 const learning = (stageIndex, rounds = []) => ({ ...blankState(), status: 'learning', stageIndex, rounds });
 const find = (pred) => map.SKILL_STEPS.find((s) => s.stages.length && pred(s));
 const stageIdx = (step, pred) => step.stages.findIndex(pred);
+
+/** Expected modes of the counted items, per section (4/4/2): the first counted 'try', the rest 'alone'; stage 0 section 1 all 'try';
+ *  section 2 starts with 'try' only for a step with ways data (it uses 2 kinds there). */
+const expectedCounted = (step, stageIndex) => {
+  const ways = chooseWays(step, null).length > 1;
+  const sec = (size, firstTry, allTry) => Array.from({ length: size }, (_, c) => (allTry || (firstTry && c === 0) ? 'try' : 'alone'));
+  return [...sec(4, true, stageIndex === 0), ...sec(4, ways, false), ...sec(2, false, false)];
+};
 
 const fakeStore = () => {
   const rows = new Map();
@@ -19,22 +27,27 @@ const fakeStore = () => {
   };
 };
 
-test('buildActivity: method stage, show me gives show + 2 try', () => {
+test('buildActivity: method stage, show me leads with an uncounted show, then 10 counted items', () => {
   const step = find((s) => s.stages[0].kind === 'method');
   const a = buildActivity(step, null, { grade: step.grade, showMe: true, seed: 3 });
   assert.equal(a.stepId, step.id);
   assert.equal(a.stageIndex, 0);
-  assert.deepEqual(a.items.map((i) => i.mode), ['show', 'try', 'try']);
-  assert.ok(a.items.every((i) => i.method === step.stages[0].tool && i.numbers && i.tool && i.id));
+  assert.equal(a.items[0].mode, 'show');
+  assert.equal(a.items.filter((i) => i.mode === 'show').length, chooseWays(step, null).length > 1 ? 2 : 1);
+  assert.deepEqual(a.items.filter((i) => i.mode !== 'show').map((i) => i.mode), expectedCounted(step, 0));
+  assert.deepEqual(a.items.filter((i) => i.mode !== 'show').map((i) => i.section), [1,1,1,1,2,2,2,2,3,3]);
+  assert.ok(a.items.filter((i) => i.mode !== 'show').every((i) => i.method === step.stages[0].tool && i.numbers && i.tool && i.id));
   assert.equal(a.why, undefined);
 });
 
-test('buildActivity: not show me gives 3 try at first stage, 3 alone at later stages', () => {
+test('buildActivity: not show me gives 4 try in section 1 at the first stage, then first-try-rest-alone at later stages', () => {
   const step = find((s) => s.stages.length >= 2 && s.stages[0].kind === 'method');
-  assert.deepEqual(buildActivity(step, learning(0, [{ correct: true, hinted: true, at: 1, stageIndex: 0 }]), { grade: step.grade }).items.map((i) => i.mode), ['try', 'try', 'try']);
+  const first = buildActivity(step, learning(0, [{ correct: true, hinted: true, at: 1, stageIndex: 0 }]), { grade: step.grade }).items;
+  assert.deepEqual(first.filter((i) => i.mode !== 'show').map((i) => i.mode), expectedCounted(step, 0));
+  assert.ok(first.filter((i) => i.section === 1).every((i) => i.mode === 'try'));
   const later = buildActivity(step, learning(1, [{ correct: true, hinted: false, at: 1, stageIndex: 0 }, { correct: true, hinted: true, at: 2, stageIndex: 1 }]), { grade: step.grade });
   assert.equal(later.stageIndex, 1);
-  assert.deepEqual(later.items.map((i) => i.mode), ['alone', 'alone', 'alone']);
+  assert.deepEqual(later.items.filter((i) => i.mode !== 'show').map((i) => i.mode), expectedCounted(step, 1));
 });
 
 test('buildActivity: pack stage with tasks rotates through them', () => {
@@ -50,15 +63,15 @@ test('buildActivity: pack stage with tasks rotates through them', () => {
 test('buildActivity: pack stage builds a topic item with its task', () => {
   const step = find((s) => s.stages[0].kind === 'pack' && s.stages[0].tool === 'bundles' && s.stages[0].task);
   const a = buildActivity(step, null, { grade: step.grade, showMe: true, seed: 9 });
-  assert.equal(a.items.length, 3);
+  assert.equal(a.items.filter((it) => it.mode !== 'show').length, 10);
   assert.ok(a.items.every((it) => it.tool === 'bundles' && it.task === step.stages[0].task));
 });
 
-test('buildActivity: every teachable stage of every step builds 3 items', () => {
+test('buildActivity: every teachable stage of every step builds 10 counted items', () => {
   for (const step of map.SKILL_STEPS.filter((s) => s.stages.length)) {
     step.stages.forEach((_, i) => {
       const a = buildActivity(step, learning(i), { grade: step.grade, showMe: true, seed: 2 });
-      assert.equal(a.items.length, 3, `${step.id} stage ${i}`);
+      assert.equal(a.items.filter((it) => it.mode !== 'show').length, 10, `${step.id} stage ${i}`);
     });
   }
 });

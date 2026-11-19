@@ -213,10 +213,13 @@ export const LearnPath = () => {
     if (!activity) return
     setPhase('saving')
     const rs = results.current
-    const correct = rs.length > 0 && rs.every((r) => r.correct)
+    // A 10-question activity counts as clean with at most 1 miss and fewer than 3 hinted questions (until the BKT finish rule
+    // replaces the old "2 perfect rounds" rule); a short activity (a review) still needs every question right.
+    const missed = rs.filter((r) => !r.correct).length
+    const correct = rs.length > 0 && (rs.length >= 8 && !activity.review ? missed <= 1 : missed === 0)
     // "Nice trying" only when most of the round was wrong; one slip in an otherwise good round is still "Well done"
     const mostlyRight = rs.length > 0 && rs.filter((r) => r.correct).length / rs.length >= 0.6
-    const hinted = rs.some((r) => r.hinted)
+    const hinted = rs.length >= 8 && !activity.review ? rs.filter((r) => r.hinted).length >= 3 : rs.some((r) => r.hinted)
     const ms = rs.reduce((n, r) => n + (r.ms || 0), 0)
     const mistakes = rs.flatMap((r) => r.mistakes || [])
     const way = activity.items.find((i) => i.way)?.way
