@@ -9,6 +9,8 @@
  *   without changing motions, tools or lessons.
  */
 
+import { groundShadowSvg, highlightSvg } from './style'
+
 const OUT = 'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"'
 
 const leaf = (x: number, y: number, flip = false) =>
@@ -26,7 +28,7 @@ const note = (fill: string, stroke: string, label: string) =>
   `<circle cx="14" cy="26" r="5" fill="none" stroke="${stroke}" stroke-width="1.4"/>` +
   `<text x="31" y="31" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="${label.length > 2 ? 12 : 14}" fill="#1F2937">${label}</text>`
 
-export const THING_ART: Record<string, string> = {
+const RAW_ART: Record<string, string> = {
   // ---------------- Food ----------------
   mango:
     `<ellipse cx="24" cy="28" rx="14" ry="16" fill="#F59E0B" stroke="#B45309" ${OUT}/>` +
@@ -267,6 +269,23 @@ export const THING_ART: Record<string, string> = {
     `<ellipse cx="22" cy="11" rx="2.5" ry="4" fill="#F1F5F9" opacity=".9"/>` +
     `<rect x="22" y="21" width="4" height="22" rx="2" fill="#94A3B8" stroke="#475569" stroke-width="1.6"/></g>`,
 }
+
+/** Where a drawing's ground shadow sits (the default is just under y = 44) and how wide it is, for drawings that sit higher or are wider. */
+const SHADOW_AT: Record<string, { cy: number; rx?: number }> = {
+  ruler: { cy: 33, rx: 19 }, note_50: { cy: 39.5, rx: 19 }, note_100: { cy: 39.5, rx: 19 }, chapati: { cy: 43.5, rx: 18 },
+  coin_1: { cy: 40.5 }, coin_5: { cy: 41.5 }, coin_10: { cy: 42.5 }, coin_20: { cy: 43.5 },
+  ball: { cy: 43.5 }, bottle_top: { cy: 43.5 }, bead: { cy: 42.5 }, counter: { cy: 41.5 }, star: { cy: 42 },
+}
+/** Round objects that had no highlight yet (the coins): the standard white glint, top left. */
+const GLINT = new Set(['coin_1', 'coin_5', 'coin_10', 'coin_20'])
+
+/** Every drawing in the shared object style: the original art, a soft ground shadow under it, and a glint on the coins. */
+export const THING_ART: Record<string, string> = Object.fromEntries(
+  Object.entries(RAW_ART).map(([id, art]) => {
+    const at = SHADOW_AT[id] ?? { cy: 44.6 }
+    return [id, groundShadowSvg(24, at.cy, at.rx ?? 14, 2.2) + art + (GLINT.has(id) ? highlightSvg(18, 20, 4, 2.4) : '')]
+  }),
+)
 
 /**
  * Colour option for things that can be recoloured (see COLOURABLE in catalog.ts). The same drawing in any colour:
