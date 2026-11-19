@@ -90,7 +90,8 @@ export const Highlight = ({ text }: { text: string }) => (
 type Beat = { text: string; state: VibeState; tone: VibeBubbleTone; ask?: boolean; corner?: boolean }
 
 const CENTRE = { left: '50%', top: '40%', width: 'min(220px, 34vh)' }
-const CORNER = { left: 64, top: 88, width: 104 }
+// top right, inside the strip under the header: clear of the close button (top left) and of the stage
+const CORNER = { left: 'calc(100% - 64px)', top: 96, width: 104 }
 
 /**
  * The exercise shell the number sense games share. A slim header (small title, progress dots), a stage that takes the height
@@ -196,7 +197,7 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
       showBeat({ text: harderSay, state: 'encourage', tone: 'hint' }, 1800)
       at = 1900
     }
-    if (ask) ts.push(window.setTimeout(() => showBeat({ text: ask, state: 'point', tone: 'ask', ask: true }, 2400), at))
+    if (ask) ts.push(window.setTimeout(() => showBeat({ text: ask, state: 'point', tone: 'ask', ask: true }, 1800), at))
     return () => ts.forEach((t) => window.clearTimeout(t))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, turn, current, ended])
@@ -225,7 +226,7 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
           />
         )}
       </header>
-      <div className="flex h-24 shrink-0 items-center justify-center pl-32 pr-3 md:pr-6" aria-live="polite">
+      <div className="flex h-28 shrink-0 items-center justify-center pl-3 pr-32 md:pl-6" aria-live="polite">
         {!started || (beat && !beat.corner) || dupe ? null : stripQuestion ? (
           <p className="text-center font-brand text-xl font-bold">
             <Highlight text={stripQuestion} />
@@ -241,7 +242,7 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
         onPointerUpCapture={(e) => {
           lastPoint.current = { x: e.clientX, y: e.clientY }
         }}
-        className={`relative min-h-0 flex-1 px-3 pb-2 transition-opacity duration-500 md:px-6 ${centre ? 'opacity-40' : ''}`}
+        className={`relative min-h-0 flex-1 px-3 pb-2 transition-opacity duration-500 md:px-6 ${centre ? 'pointer-events-none opacity-0' : ''}`}
       >{started && !ended ? stage(ctx) : null}</div>
       {footer && started ? <div className="shrink-0 px-3 pb-3 md:px-6">{footer}</div> : null}
 

@@ -46,8 +46,12 @@ export const loadStepBktState = async (attemptStore, { learnerId, stepId }) => {
  * Returns the number of attempts saved.
  */
 export const recordStepItems = async (attemptStore, { learnerId, step, grade, items, now }) => {
-  let saved = 0;
-  if (!attemptStore || !Array.isArray(items)) return saved;
+  if (!attemptStore || !Array.isArray(items)) return 0;
+  // Save all attempts at once (they were saved one by one: ~6 database calls per answer, 8-10 s a round),
+  // then update mastery once per key. BKT replays the whole history, so one update after all rows are in
+  // gives the same p(Know); the status comes from the last evidence answer of that key.
+  const jobs = [];
+  const lastEvidence = new Map();
   for (const [index, item] of items.entries()) {
     const phase = PHASES[item?.mode];
     if (!phase) continue;
@@ -59,31 +63,56 @@ export const recordStepItems = async (attemptStore, { learnerId, step, grade, it
     // Why rule: a wrong why answer is not saved; a right one counts as two main attempts.
     if (item.mode === 'why' && !correct) continue;
     const copies = item.mode === 'why' ? 2 : 1;
-    for (let copy = 0; copy < copies; copy += 1) try {
-      await attemptStore.create({
-        userId: learnerId,
-        lessonId: null,
-        questionId: `${learningOutcomeKey}:${now}:${index}${copy ? `:${copy}` : ''}`,
-        learningOutcomeKey,
+    for (let copy = 0; copy < copies; copy += 1) {
+      jobs.push({
+        // A correction is evidence of what the child saw, never of what they know: saved as a retry, but mastery (BKT, status) is not touched. Same for assisted answers.
+        evidence: phase !== 'retry' && !assisted,
+        key: learningOutcomeKey,
         skillFocus,
-        gradeLevel: String(grade),
         correct,
-        modalityShown: 'mixed',
-        responseTimeMs: Number.isFinite(item.ms) ? item.ms : null,
-        phase,
-        interactionType: item.interactionType || null,
-        optionCount: Number.isInteger(item.options) ? item.options : null,
-        independent: phase === 'main' && !item.hinted && !assisted,
-        ...(assisted ? { assisted: true } : {}),
-        hintUsed: !!item.hinted,
-        evidenceDay: nairobiDay(now)
+        row: {
+          userId: learnerId,
+          lessonId: null,
+          questionId: `${learningOutcomeKey}:${now}:${index}${copy ? `:${copy}` : ''}`,
+          learningOutcomeKey,
+          skillFocus,
+          gradeLevel: String(grade),
+          correct,
+          modalityShown: 'mixed',
+          responseTimeMs: Number.isFinite(item.ms) ? item.ms : null,
+          phase,
+          interactionType: item.interactionType || null,
+          optionCount: Number.isInteger(item.options) ? item.options : null,
+          independent: phase === 'main' && !item.hinted && !assisted,
+          ...(assisted ? { assisted: true } : {}),
+          hintUsed: !!item.hinted,
+          evidenceDay: nairobiDay(now)
+        }
       });
-      // A correction is evidence of what the child saw, never of what they know: saved as a retry, but mastery (BKT, status) is not touched. Same for assisted answers.
-      if (phase !== 'retry' && !assisted) await attemptStore.applyMastery({ userId: learnerId, learningOutcomeKey, skillFocus, gradeLevel: String(grade), correct, modalityShown: 'mixed' });
-      saved += 1;
-    } catch (error) {
-      console.warn('[step-attempts] item not saved:', error?.message || error);
     }
   }
+  // Parallel inserts: give each row its own created_at (one ms apart) so replay order stays the answer order.
+  const results = await Promise.all(jobs.map(async (job, i) => {
+    try {
+      await attemptStore.create({ ...job.row, createdAt: new Date(Number(now) + i).toISOString() });
+      return true;
+    } catch (error) {
+      console.warn('[step-attempts] item not saved:', error?.message || error);
+      return false;
+    }
+  }));
+  let saved = 0;
+  jobs.forEach((job, i) => {
+    if (!results[i]) return;
+    saved += 1;
+    if (job.evidence) lastEvidence.set(job.key, job);
+  });
+  await Promise.all([...lastEvidence.values()].map(async (job) => {
+    try {
+      await attemptStore.applyMastery({ userId: learnerId, learningOutcomeKey: job.key, skillFocus: job.skillFocus, gradeLevel: String(grade), correct: job.correct, modalityShown: 'mixed' });
+    } catch (error) {
+      console.warn('[step-attempts] mastery not updated:', error?.message || error);
+    }
+  }));
   return saved;
 };

@@ -37,7 +37,7 @@ const baseAttemptRow = (row) => ({
   misconception_key: row.misconceptionKey || null,
   modality_shown: row.modalityShown || 'mixed',
   attempt_in_skill_streak: row.attemptInSkillStreak || 1,
-  created_at: new Date().toISOString()
+  created_at: row.createdAt || new Date().toISOString()
 });
 
 /** Needs migration_attempt_evidence.sql. Lets BKT skip retries and set guess by format. */
@@ -231,7 +231,7 @@ export class SkillAttempt {
   static async listByUserOutcomeAll(userId, learningOutcomeKey, { limit = 500, lean = false } = {}) {
     const db = getDbClient();
     const leanSelect =
-      'id, correct, created_at, grade_level, twin_role, twin_pair_id, twin_trigger_reason, modality_shown, phase, interaction_type, option_count';
+      'id, correct, created_at, grade_level, twin_role, twin_pair_id, twin_trigger_reason, modality_shown, phase, interaction_type, option_count, assisted';
     // Newest `limit` rows, returned oldest first (was: oldest `limit`, which
     // silently dropped the newest attempts once a learner passed the cap).
     const run = (select) =>
@@ -244,7 +244,7 @@ export class SkillAttempt {
         .limit(limit);
 
     let { data, error } = await run(lean ? leanSelect : '*');
-    if (error && lean && (isMissingEvidenceColumn(error) || isMissingTwinColumn(error))) {
+    if (error && lean && (isMissingEvidenceColumn(error) || isMissingTwinColumn(error) || isMissingAssistedColumn(error))) {
       ({ data, error } = await run('*'));
     }
     if (error) throw error;
@@ -254,29 +254,33 @@ export class SkillAttempt {
   static async listByUserIds(userIds, { limitPerUser = 200 } = {}) {
     const ids = [...new Set((userIds || []).filter(Boolean))];
     if (!ids.length) return [];
-    const cap = Math.min(8000, Math.max(ids.length, ids.length * Math.max(1, limitPerUser)));
+    const cap = Math.min(50000, Math.max(ids.length, ids.length * Math.max(1, limitPerUser)));
+    const PAGE = 1000; // PostgREST returns at most 1000 rows per request: page through
     const db = getDbClient();
+    const build = (slice, withTwinFilter) => {
+      let q = db.from(this.tableName).select('*').in('user_id', slice);
+      if (withTwinFilter) q = q.or('twin_role.is.null,twin_role.neq.twist');
+      return q.order('created_at', { ascending: false }).order('id', { ascending: false });
+    };
     let data = [];
     for (let i = 0; i < ids.length; i += 80) {
       const slice = ids.slice(i, i + 80);
-      let { data: chunk, error } = await db
-        .from(this.tableName)
-        .select('*')
-        .in('user_id', slice)
-        .or('twin_role.is.null,twin_role.neq.twist')
-        .order('created_at', { ascending: false })
-        .limit(cap);
-
-      if (error && isMissingTwinColumn(error)) {
-        ({ data: chunk, error } = await db
-          .from(this.tableName)
-          .select('*')
-          .in('user_id', slice)
-          .order('created_at', { ascending: false })
-          .limit(cap));
+      let withTwin = true;
+      let from = 0;
+      let got = 0;
+      while (got < cap) {
+        const to = Math.min(from + PAGE, cap) - 1;
+        let { data: chunk, error } = await build(slice, withTwin).range(from, to);
+        if (error && withTwin && isMissingTwinColumn(error)) {
+          withTwin = false;
+          ({ data: chunk, error } = await build(slice, false).range(from, to));
+        }
+        if (error) throw error;
+        data = data.concat(chunk || []);
+        got += (chunk || []).length;
+        if (!chunk || chunk.length < to - from + 1) break;
+        from = to + 1;
       }
-      if (error) throw error;
-      data = data.concat(chunk || []);
     }
     return data.map((row) => this.mapToModel(row));
   }

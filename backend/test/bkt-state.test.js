@@ -35,7 +35,7 @@ test('Stuck: 12 answers, 2 days, low and flat', () => {
   const flat = [...att(6, { day: 'd1', correct: false }), ...att(6, { day: 'd2', correct: false })];
   assert.equal(computeStepState({ pKnow: 0.3, attempts: flat }).state, 'Stuck');
   assert.equal(computeStepState({ pKnow: 0.3, attempts }).state, 'Stuck'); // last 6 all wrong
-  assert.equal(computeStepState({ pKnow: 0.3, attempts: [...att(6, { day: 'd1', correct: false }), ...att(6, { day: 'd1', correct: false })] }).state, 'Building'); // one day only
+  assert.equal(computeStepState({ pKnow: 0.3, attempts: [...att(6, { day: 'd1', correct: false }), ...att(6, { day: 'd1', correct: false })] }).state, 'Struggling'); // one day only: provisional
   assert.equal(computeStepState({ pKnow: 0.3, attempts: [...att(6, { day: 'd1', correct: false }), ...att(6, { day: 'd2' })] }).state, 'Building'); // improving
   assert.equal(computeStepState({ pKnow: 0.6, attempts: flat }).state, 'Building');
   assert.equal(BKT_STATE_RULES.STUCK_ANSWERS, 12);
@@ -97,4 +97,10 @@ test('submitRound: BKT state finishes a step, Stuck parks it, missing BKT falls 
   const broken = createStepPathService(mem(), { attemptStore: { create: async () => {}, applyMastery: async () => {}, loadEvidence: async () => { throw new Error('column missing'); } } });
   const r4 = await broken.submitRound('kid', 1, { stepId: step.id, correct: true, hinted: false, items }, 1000);
   assert.equal(r4.bkt, null);
+});
+
+test('accuracy gates: high p(Know) at chance-level accuracy is never Almost or Mastered', () => {
+  const mixed = (n, rightEvery) => Array.from({ length: n }, (_, i) => ({ correct: i % rightEvery === 0, independent: true, evidenceDay: i < n / 2 ? 'd1' : 'd2', interactionType: i % 2 ? 'drag_to_target' : 'engine_step' }));
+  assert.equal(computeStepState({ pKnow: 0.99, attempts: mixed(84, 3) }).state, 'Building'); // ~33% right
+  assert.equal(computeStepState({ pKnow: 1, attempts: mixed(40, 2) }).state, 'Building'); // 50% right
 });

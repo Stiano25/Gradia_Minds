@@ -1,83 +1,98 @@
-import { Lesson } from '../../models/Lesson.js';
+// Admin analytics, built on skill-map steps (not the old lessons table): step content, learner progress and BKT evidence.
+import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
-import { Note } from '../../models/Note.js';
-import { Quiz } from '../../models/Quiz.js';
+import { SkillAttempt, SkillMastery } from '../../models/SkillAttempt.js';
+import { SKILL_STEPS } from '../../engine/skillMap/index.js';
+import { computeStepState, STEP_STATES } from '../../engine/rules/bktState.js';
+
+const STEP_KEY = /^step:([^:]+)$/;
+
+const emptyStates = () => Object.fromEntries(STEP_STATES.map((s) => [s, 0]));
 
 export const getAnalytics = async () => {
-  try {
-    // Fetch all data
-    const [lessons, users, notes, quizzes] = await Promise.all([
-      Lesson.findAll(),
-      User.findAll(),
-      Note.findAll(),
-      Quiz.findAll()
-    ]);
+  const db = getDbClient();
+  const users = await User.findAll();
+  const learners = users.filter((u) => u.role === 'learner');
+  const learnerIds = learners.map((u) => u.id);
 
-    // Calculate various analytics
-    const totalUsers = users.length;
-    const totalLearners = users.filter(u => u.role === 'learner').length;
-    const totalAdmins = users.filter(u => u.role === 'admin').length;
+  const [contentRes, stepStateRes, masteryRows, attempts] = await Promise.all([
+    db.from('step_content').select('step_id, status'),
+    db.from('learner_step_state').select('learner_id, step_id, state'),
+    SkillMastery.findByUserIds(learnerIds),
+    SkillAttempt.listByUserIds(learnerIds, { limitPerUser: 5000 })
+  ]);
+  if (contentRes.error) throw contentRes.error;
+  if (stepStateRes.error) throw stepStateRes.error;
 
-    const totalLessons = lessons.length;
-    const approvedLessons = lessons.filter(l => l.status === 'approved').length;
-    const pendingLessons = lessons.filter(l => l.status === 'pending').length;
-    const rejectedLessons = lessons.filter(l => l.status === 'rejected').length;
-
-    // Group by grade
-    const lessonsByGrade = {};
-    lessons.forEach(lesson => {
-      lessonsByGrade[lesson.grade] = (lessonsByGrade[lesson.grade] || 0) + 1;
-    });
-
-    // Group by difficulty
-    const lessonsByDifficulty = {};
-    lessons.forEach(lesson => {
-      lessonsByDifficulty[lesson.difficulty] = (lessonsByDifficulty[lesson.difficulty] || 0) + 1;
-    });
-
-    // Group by content type
-    const lessonsByContentType = {};
-    lessons.forEach(lesson => {
-      lessonsByContentType[lesson.contentType] = (lessonsByContentType[lesson.contentType] || 0) + 1;
-    });
-
-    // AI generated vs manual
-    const aiGeneratedLessons = lessons.filter(l => l.isAIGenerated).length;
-    const manualLessons = lessons.filter(l => !l.isAIGenerated).length;
-
-    return {
-      users: {
-        total: totalUsers,
-        learners: totalLearners,
-        admins: totalAdmins
-      },
-      lessons: {
-        total: totalLessons,
-        approved: approvedLessons,
-        pending: pendingLessons,
-        rejected: rejectedLessons,
-        aiGenerated: aiGeneratedLessons,
-        manual: manualLessons,
-        byGrade: lessonsByGrade,
-        byDifficulty: lessonsByDifficulty,
-        byContentType: lessonsByContentType
-      },
-      notes: {
-        total: notes.length
-      },
-      quizzes: {
-        total: quizzes.length
-      }
-    };
-  } catch (error) {
-    console.error('Error calculating analytics:', error);
-    throw error;
+  const gradeOf = new Map(SKILL_STEPS.map((s) => [s.id, s.grade]));
+  const byGrade = {};
+  for (const s of SKILL_STEPS) {
+    byGrade[s.grade] ??= { steps: 0, approved: 0 };
+    byGrade[s.grade].steps += 1;
   }
+
+  const content = { approved: 0, draft: 0, rejected: 0 };
+  const approvedSteps = new Set();
+  for (const row of contentRes.data || []) {
+    if (row.status in content) content[row.status] += 1;
+    if (row.status === 'approved' && !approvedSteps.has(row.step_id)) {
+      approvedSteps.add(row.step_id);
+      const g = gradeOf.get(row.step_id);
+      if (g !== undefined) byGrade[g].approved += 1;
+    }
+  }
+
+  // Learner progress from the stored step states.
+  const progress = { stepsStarted: 0, stepsFinished: 0, stepsParked: 0, needsHelp: 0 };
+  for (const row of stepStateRes.data || []) {
+    let st = row.state;
+    if (typeof st === 'string') { try { st = JSON.parse(st); } catch { continue; } }
+    if (!st || typeof st !== 'object') continue;
+    progress.stepsStarted += 1;
+    if (st.status === 'finished') progress.stepsFinished += 1;
+    if (st.needsHelp) progress.needsHelp += 1;
+    if (Number(st.parkedUntil) > Date.now()) progress.stepsParked += 1;
+  }
+
+  // BKT per learner and step: same rules the path uses.
+  const pKnowByKey = new Map(masteryRows.map((m) => [`${m.userId}|${m.learningOutcomeKey}`, m.bktPKnow]));
+  const attemptsByKey = new Map();
+  for (const a of attempts) {
+    if (!STEP_KEY.test(a.learningOutcomeKey || '')) continue;
+    const k = `${a.userId}|${a.learningOutcomeKey}`;
+    if (!attemptsByKey.has(k)) attemptsByKey.set(k, []);
+    attemptsByKey.get(k).push(a);
+  }
+  const byState = emptyStates();
+  let pSum = 0;
+  let pCount = 0;
+  let answers = 0;
+  const learnersWithEvidence = new Set();
+  for (const [key, list] of attemptsByKey) {
+    list.sort((x, y) => String(x.createdAt).localeCompare(String(y.createdAt)));
+    const pKnow = pKnowByKey.get(key);
+    answers += list.filter((a) => a.independent === true).length;
+    learnersWithEvidence.add(key.split('|')[0]);
+    const res = computeStepState({ pKnow, attempts: list });
+    if (res.available && res.state) byState[res.state] += 1;
+    if (Number.isFinite(pKnow)) { pSum += pKnow; pCount += 1; }
+  }
+
+  return {
+    users: { total: users.length, learners: learners.length, admins: users.filter((u) => u.role === 'admin').length },
+    steps: {
+      total: SKILL_STEPS.length,
+      withApprovedContent: approvedSteps.size,
+      byGrade
+    },
+    content,
+    learning: {
+      learnersWithEvidence: learnersWithEvidence.size,
+      stepsTracked: attemptsByKey.size,
+      independentAnswers: answers,
+      averagePKnow: pCount ? Number((pSum / pCount).toFixed(2)) : null,
+      byState,
+      ...progress
+    }
+  };
 };
-
-
-
-
-
-
-

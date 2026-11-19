@@ -15,10 +15,17 @@ export const BKT_STATE_RULES = {
   STUCK_DAYS: 2,
   STUCK_P_KNOW_BELOW: 0.5,
   STUCK_RECENT: 6,
-  STUCK_RECENT_ACCURACY: 0.5
+  STUCK_RECENT_ACCURACY: 0.5,
+  /** Accuracy gates: p(Know) alone drifts up with volume, so Almost and Mastered also need real accuracy (pattern, not number). */
+  ALMOST_RECENT_ACCURACY: 0.7,
+  ALMOST_OVERALL_ACCURACY: 0.65,
+  MASTERED_RECENT_ACCURACY: 0.85,
+  MASTERED_OVERALL_ACCURACY: 0.75,
+  /** Struggling (provisional Stuck): same evidence as Stuck but only one evidence day so far. Clear signal for parent/teacher; no parking. */
+  STRUGGLING_ANSWERS: 12
 };
 
-export const STEP_STATES = ['Building', 'Almost', 'Mastered', 'Secure', 'Stuck'];
+export const STEP_STATES = ['Building', 'Struggling', 'Almost', 'Mastered', 'Secure', 'Stuck'];
 
 /** States in which a step counts as finished (Almost or better). */
 export const FINISHED_STATES = ['Almost', 'Mastered', 'Secure'];
@@ -44,15 +51,24 @@ export const computeStepState = (input, rules = BKT_STATE_RULES) => {
   const formats = new Set(independent.map((a) => a.interactionType).filter(Boolean)).size;
   const recent = independent.slice(-rules.STUCK_RECENT);
   const recentAccuracy = recent.length ? recent.filter((a) => a.correct === true).length / recent.length : null;
-  const facts = { available: true, pKnow, answers, days, formats, recentAccuracy };
+  const overallAccuracy = answers ? independent.filter((a) => a.correct === true).length / answers : null;
+  const facts = { available: true, pKnow, answers, days, formats, recentAccuracy, overallAccuracy };
+  const accurate = (recentMin, overallMin) => recentAccuracy !== null && recentAccuracy >= recentMin && overallAccuracy >= overallMin;
 
-  if (pKnow >= rules.MASTERED_P_KNOW && answers >= rules.MASTERED_ANSWERS) {
+  if (pKnow >= rules.MASTERED_P_KNOW && answers >= rules.MASTERED_ANSWERS
+    && accurate(rules.MASTERED_RECENT_ACCURACY, rules.MASTERED_OVERALL_ACCURACY)) {
     return { ...facts, state: days >= rules.SECURE_DAYS && formats >= rules.SECURE_FORMATS ? 'Secure' : 'Mastered' };
   }
-  if (pKnow >= rules.ALMOST_P_KNOW && answers >= rules.ALMOST_ANSWERS) return { ...facts, state: 'Almost' };
+  if (pKnow >= rules.ALMOST_P_KNOW && answers >= rules.ALMOST_ANSWERS
+    && accurate(rules.ALMOST_RECENT_ACCURACY, rules.ALMOST_OVERALL_ACCURACY)) return { ...facts, state: 'Almost' };
   if (answers >= rules.STUCK_ANSWERS && days >= rules.STUCK_DAYS && pKnow < rules.STUCK_P_KNOW_BELOW
     && recentAccuracy !== null && recentAccuracy <= rules.STUCK_RECENT_ACCURACY) {
     return { ...facts, state: 'Stuck' };
+  }
+  // Low and flat on one evidence day only: a clear provisional signal (Stuck itself needs two days).
+  if (answers >= rules.STRUGGLING_ANSWERS && pKnow < rules.STUCK_P_KNOW_BELOW
+    && recentAccuracy !== null && recentAccuracy <= rules.STUCK_RECENT_ACCURACY) {
+    return { ...facts, state: 'Struggling' };
   }
   return { ...facts, state: 'Building' };
 };

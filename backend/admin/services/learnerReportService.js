@@ -104,7 +104,7 @@ export const generateLearnerReports = async (userIds = []) => {
   const [masteryRows, progressRows, attempts, stepStatesByLearner] = await Promise.all([
     SkillMastery.findByUserIds(learnerIds),
     fetchProgressByUserIds(learnerIds),
-    SkillAttempt.listByUserIds(learnerIds, { limitPerUser: 200 }),
+    SkillAttempt.listByUserIds(learnerIds, { limitPerUser: 5000 }),
     fetchStepStatesByLearnerIds(learnerIds)
   ]);
 

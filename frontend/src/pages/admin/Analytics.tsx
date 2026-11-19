@@ -1,24 +1,24 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { api } from '@/lib/api'
 import { Books, CheckCircle, Exam, UsersThree } from '@phosphor-icons/react'
 import { Notice, PageHeader, Panel, SectionTitle, Skel, StatCard } from '@/components/admin/ui'
 
 type AnalyticsPayload = {
   users: { total: number; learners: number; admins: number }
-  lessons: {
-    total: number
-    approved: number
-    pending: number
-    rejected: number
-    aiGenerated: number
-    manual: number
-    byGrade: Record<string, number>
-    byDifficulty: Record<string, number>
-    byContentType: Record<string, number>
+  steps: { total: number; withApprovedContent: number; byGrade: Record<string, { steps: number; approved: number }> }
+  content: { approved: number; draft: number; rejected: number }
+  learning: {
+    learnersWithEvidence: number
+    stepsTracked: number
+    independentAnswers: number
+    averagePKnow: number | null
+    byState: Record<string, number>
+    stepsStarted: number
+    stepsFinished: number
+    stepsParked: number
+    needsHelp: number
   }
-  notes: { total: number }
-  quizzes: { total: number }
 }
 
 /** Brand palette for charts: purple leads, sun warms, accents follow. */
@@ -53,31 +53,25 @@ export const AdminAnalytics = () => {
 
   const byGrade = useMemo(
     () =>
-      Object.entries(data?.lessons.byGrade ?? {})
-        .sort(([a], [b]) => (a === 'K' ? -1 : b === 'K' ? 1 : Number(a) - Number(b)))
-        .map(([g, count]) => ({ grade: g === 'K' ? 'K' : `G${g}`, count })),
+      Object.entries(data?.steps.byGrade ?? {})
+        .sort(([a], [b]) => Number(a) - Number(b))
+        .map(([g, v]) => ({ grade: `G${g}`, steps: v.steps, approved: v.approved })),
     [data]
   )
-  const mix = useMemo(
-    () =>
-      Object.entries(data?.lessons.byContentType ?? {}).map(([name, value]) => ({
-        name: name.charAt(0).toUpperCase() + name.slice(1),
-        value,
-      })),
-    [data]
-  )
-  const total = data?.lessons.total ?? 0
-  const status = data
-    ? [
-        { name: 'Approved', n: data.lessons.approved, bar: 'bg-brand-mint' },
-        { name: 'Needs review', n: data.lessons.pending, bar: 'bg-brand-sun' },
-        { name: 'Rejected', n: data.lessons.rejected, bar: 'bg-brand-berry' },
-      ]
-    : []
+  const STATE_BAR: Record<string, string> = {
+    Building: 'bg-brand-sun',
+    Struggling: 'bg-brand-berry',
+    Almost: 'bg-brand-mint',
+    Mastered: 'bg-brand-mint',
+    Secure: 'bg-brand-mint',
+    Stuck: 'bg-brand-berry',
+  }
+  const states = Object.entries(data?.learning.byState ?? {})
+  const tracked = data?.learning.stepsTracked ?? 0
 
   return (
     <div className="adm-rise">
-      <PageHeader title="Analytics" description="Live counts from your curriculum and users." />
+      <PageHeader title="Analytics" description="Live counts from the skill-map steps, their content and how learners are doing." />
 
       {error && !data && <Notice tone="danger">{error}</Notice>}
 
@@ -86,10 +80,10 @@ export const AdminAnalytics = () => {
           Array.from({ length: 4 }).map((_, i) => <Skel key={i} className="h-[94px] rounded-[18px]" />)
         ) : (
           <>
-            <StatCard label="Learners" value={data.users.learners} note={`${data.users.total} users in total`} icon={UsersThree} tint="#E3EFFB" deep="#2B6CB0" />
-            <StatCard label="Lessons" value={data.lessons.total} note={`${data.lessons.aiGenerated} made by AI, ${data.lessons.manual} by hand`} icon={Books} tint="#EFECF6" deep="#5B3FA8" />
-            <StatCard label="Approved lessons" value={data.lessons.approved} note={`of ${data.lessons.total}`} icon={CheckCircle} tint="#DDF3F0" deep="#0F6B5E" />
-            <StatCard label="Quizzes" value={data.quizzes.total} note={`${data.notes.total} notes`} icon={Exam} tint="#FEF1D9" deep="#8A5208" />
+            <StatCard label="Learners" value={data.users.learners} note={`${data.learning.learnersWithEvidence} have answers saved`} icon={UsersThree} tint="#E3EFFB" deep="#2B6CB0" />
+            <StatCard label="Steps" value={data.steps.total} note={`${data.steps.withApprovedContent} with approved content`} icon={Books} tint="#EFECF6" deep="#5B3FA8" />
+            <StatCard label="Steps finished" value={data.learning.stepsFinished} note={`of ${data.learning.stepsStarted} started`} icon={CheckCircle} tint="#DDF3F0" deep="#0F6B5E" />
+            <StatCard label="Average p(Know)" value={data.learning.averagePKnow === null ? '-' : data.learning.averagePKnow.toFixed(2)} note={`${data.learning.independentAnswers} independent answers`} icon={Exam} tint="#FEF1D9" deep="#8A5208" />
           </>
         )}
       </div>
@@ -98,81 +92,48 @@ export const AdminAnalytics = () => {
         <>
           <div className="mt-[18px] grid gap-[18px] lg:grid-cols-5">
             <Panel className="lg:col-span-3">
-              <SectionTitle>Lessons by grade</SectionTitle>
+              <SectionTitle>Steps by grade (approved content in colour)</SectionTitle>
               <div className="h-[300px] w-full">
-                {byGrade.length === 0 ? (
-                  <p className="flex h-full items-center justify-center text-[14px] text-adm-muted">No lessons yet.</p>
-                ) : (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={byGrade} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                      <CartesianGrid vertical={false} stroke="#F0EEF5" />
-                      <XAxis dataKey="grade" axisLine={false} tickLine={false} tick={AXIS} dy={8} />
-                      <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={AXIS} />
-                      <Tooltip cursor={{ fill: '#F4F1FB' }} contentStyle={tooltipStyle} />
-                      <Bar dataKey="count" name="Lessons" radius={[8, 8, 0, 0]} maxBarSize={40}>
-                        {byGrade.map((_, i) => (
-                          <Cell key={i} fill={CHART[i % CHART.length]} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                )}
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={byGrade} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                    <CartesianGrid vertical={false} stroke="#F0EEF5" />
+                    <XAxis dataKey="grade" axisLine={false} tickLine={false} tick={AXIS} dy={8} />
+                    <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={AXIS} />
+                    <Tooltip cursor={{ fill: '#F4F1FB' }} contentStyle={tooltipStyle} />
+                    <Bar dataKey="steps" name="Steps" fill="#E3DEF1" radius={[8, 8, 0, 0]} maxBarSize={40} />
+                    <Bar dataKey="approved" name="Approved content" fill={CHART[0]} radius={[8, 8, 0, 0]} maxBarSize={40} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
             </Panel>
 
             <Panel className="lg:col-span-2">
-              <SectionTitle>Lesson types</SectionTitle>
-              {mix.length === 0 ? (
-                <p className="py-16 text-center text-[14px] text-adm-muted">No lessons yet.</p>
-              ) : (
-                <>
-                  <div className="relative mx-auto h-[190px] w-[190px]">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie data={mix} innerRadius={62} outerRadius={90} paddingAngle={2} dataKey="value" stroke="none">
-                          {mix.map((_, i) => (
-                            <Cell key={i} fill={CHART[i % CHART.length]} />
-                          ))}
-                        </Pie>
-                        <Tooltip contentStyle={tooltipStyle} />
-                      </PieChart>
-                    </ResponsiveContainer>
-                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                      <p className="tnum font-display text-[28px] font-semibold leading-none">{total}</p>
-                      <p className="mt-1 text-[12px] text-adm-muted">lessons</p>
-                    </div>
-                  </div>
-                  <ul className="mt-5 space-y-2.5">
-                    {mix.map((m, i) => (
-                      <li key={m.name} className="flex items-center gap-3 text-[14px]">
-                        <span className="h-2.5 w-2.5 rounded-full" style={{ background: CHART[i % CHART.length] }} />
-                        <span>{m.name}</span>
-                        <span className="tnum ml-auto text-adm-muted">
-                          {total ? Math.round((m.value / total) * 100) : 0}%
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
+              <SectionTitle>Step content</SectionTitle>
+              <ul className="space-y-2.5 text-[14px]">
+                <li className="flex justify-between"><span>Approved</span><span className="tnum text-adm-muted">{data.content.approved}</span></li>
+                <li className="flex justify-between"><span>Needs review (draft)</span><span className="tnum text-adm-muted">{data.content.draft}</span></li>
+                <li className="flex justify-between"><span>Rejected</span><span className="tnum text-adm-muted">{data.content.rejected}</span></li>
+                <li className="flex justify-between"><span>Parked steps</span><span className="tnum text-adm-muted">{data.learning.stepsParked}</span></li>
+                <li className="flex justify-between"><span>Steps flagged for a parent</span><span className="tnum text-adm-muted">{data.learning.needsHelp}</span></li>
+              </ul>
             </Panel>
           </div>
 
           <Panel className="mt-[18px]">
-            <SectionTitle>Lesson status</SectionTitle>
+            <SectionTitle>Step states (learner and step pairs with answers)</SectionTitle>
             <ul className="space-y-4">
-              {status.map((s) => (
-                <li key={s.name}>
+              {states.map(([name, n]) => (
+                <li key={name}>
                   <div className="mb-1.5 flex items-baseline justify-between text-[14px]">
-                    <span>{s.name}</span>
+                    <span>{name}</span>
                     <span className="tnum text-adm-muted">
-                      {s.n} <span className="text-[12px]">of {total}</span>
+                      {n} <span className="text-[12px]">of {tracked}</span>
                     </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-brand-purple-10">
                     <div
-                      className={`h-full rounded-full ${s.bar} transition-[width] duration-500 ease-out`}
-                      style={{ width: `${total ? (s.n / total) * 100 : 0}%` }}
+                      className={`h-full rounded-full ${STATE_BAR[name] ?? 'bg-brand-sun'} transition-[width] duration-500 ease-out`}
+                      style={{ width: `${tracked ? (n / tracked) * 100 : 0}%` }}
                     />
                   </div>
                 </li>

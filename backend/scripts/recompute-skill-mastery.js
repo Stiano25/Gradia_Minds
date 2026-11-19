@@ -17,6 +17,8 @@ import { SkillAttempt, SkillMastery, BktSkillParams } from '../models/SkillAttem
 import { BKT_DEFAULTS, replayBkt, statusFromBkt } from '../utils/bkt.js';
 
 const APPLY = process.argv.includes('--apply');
+// --emails=a@x.com,b@x.com limits the recompute to those accounts.
+const EMAILS = (process.argv.find((a) => a.startsWith('--emails=')) || '').slice(9).split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
 
 /**
  * Final status after replaying the full history: BKT p(Know) (retries skipped,
@@ -107,11 +109,20 @@ async function recomputeAll() {
     keySet.add(`${row.user_id}::${row.learning_outcome_key}`);
   }
 
+  let allowed = null;
+  if (EMAILS.length) {
+    const { data: us, error: uErr } = await db.from('users').select('id, email');
+    if (uErr) throw uErr;
+    allowed = new Set((us || []).filter((u) => EMAILS.includes(String(u.email).toLowerCase())).map((u) => u.id));
+    console.log(`Limited to ${allowed.size} account(s) by --emails`);
+  }
+
   let changed = 0;
   let unchanged = 0;
 
   for (const compound of keySet) {
     const [userId, learningOutcomeKey] = compound.split('::');
+    if (allowed && !allowed.has(userId)) continue;
     const oldestFirst = await SkillAttempt.listByUserOutcomeAll(userId, learningOutcomeKey, {
       limit: 500
     });

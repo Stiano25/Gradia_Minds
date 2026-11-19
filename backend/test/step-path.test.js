@@ -347,7 +347,7 @@ test('submitRound with items saves one attempt per item with phase and evidence 
   assert.equal(created[1].responseTimeMs, 2500);
   assert.equal(created[1].correct, false);
   assert.equal(created[0].evidenceDay, '2026-01-02'); // 22:00 UTC is already the next day in Nairobi
-  assert.equal(mastery.length, 4); // the correction (retry) never updates mastery
+  assert.equal(mastery.length, 2); // one update per key (step and why); the correction (retry) never updates mastery
   const wrongWhy = [];
   await createStepPathService(fakeStore(), { attemptStore: { create: async (r) => wrongWhy.push(r), applyMastery: async () => {} } })
     .submitRound('kid2', 1, { stepId: step.id, correct: true, hinted: false, items: [{ mode: 'why', correct: false }] }, 1000);

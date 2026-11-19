@@ -60,6 +60,13 @@ export const guessForAttempt = (a, fallbackG = BKT_DEFAULTS.pG) => {
 export const slipForAttempt = (a, fallbackS = BKT_DEFAULTS.pS) =>
   a?.interactionType === 'numeric_entry' ? Math.max(fallbackS, 0.15) : fallbackS;
 
+/**
+ * Evidence ceiling. With a learning chance per answer, p(Know) drifts toward 1 with volume even at
+ * chance-level accuracy (play-test: 32% right reached 0.99 after 84 answers). Once there are enough
+ * observations, p(Know) cannot sit far above the recent hit rate.
+ */
+export const BKT_CEILING = Object.freeze({ window: 10, minObservations: 8, margin: 0.15 });
+
 export const isBktMastered = (pKnow, observations) =>
   Number(pKnow) >= BKT_MASTERY.pKnow && Number(observations) >= BKT_MASTERY.minObservations;
 
@@ -155,6 +162,7 @@ export const replayBkt = (attemptsOldestFirst, params = BKT_DEFAULTS) => {
   const consumed = new Set();
   let pL = pL0;
   let n = 0;
+  const outcomes = []; // 1 right, 0 wrong, 0.5 split twin pair, per observation
 
   for (const a of list) {
     if (consumed.has(a.id || a)) continue;
@@ -175,6 +183,7 @@ export const replayBkt = (attemptsOldestFirst, params = BKT_DEFAULTS) => {
         pG: guessForAttempt(orig, pG)
       });
       n += 1;
+      outcomes.push(originalCorrect && twistCorrect ? 1 : !originalCorrect && !twistCorrect ? 0 : 0.5);
       continue;
     }
     consumed.add(a.id || a);
@@ -184,6 +193,13 @@ export const replayBkt = (attemptsOldestFirst, params = BKT_DEFAULTS) => {
       pG: guessForAttempt(a, pG)
     });
     n += 1;
+    outcomes.push(a.correct ? 1 : 0);
+  }
+
+  if (outcomes.length >= BKT_CEILING.minObservations) {
+    const recent = outcomes.slice(-BKT_CEILING.window);
+    const rate = recent.reduce((x, y) => x + y, 0) / recent.length;
+    pL = Math.min(pL, clamp01(rate + BKT_CEILING.margin));
   }
 
   return { pKnow: pL, observations: n, params: { pL0, pT, pS, pG } };

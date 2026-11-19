@@ -124,3 +124,14 @@ test('twin after a fast correct answer is still one joint observation', () => {
   ]);
   assert.equal(r.observations, 1);
 });
+
+test('evidence ceiling: chance-level accuracy never reads as known, however many answers', () => {
+  const run = (acc, n) => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    return replayBkt(Array.from({ length: n }, (_, i) => ({ id: i, correct: rnd() < acc, interactionType: 'engine_step', phase: 'main' }))).pKnow;
+  };
+  assert.ok(run(0.32, 84) < 0.5);
+  assert.ok(run(0.65, 84) < 0.8);
+  assert.ok(run(0.04, 84) < 0.25);
+});

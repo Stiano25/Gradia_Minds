@@ -91,7 +91,7 @@ test('submitReview saves its answers as review evidence and a wrong review goes 
   const res = await svc.submitReview('kid', 1, { stepId: '1C0', correct: false, hinted: false, items }, 6 * DAY);
   assert.equal(rec.created.length, 2);
   assert.ok(rec.created.every((r) => r.learningOutcomeKey === 'step:1C0' && r.phase === 'main' && r.independent === true && r.evidenceDay));
-  assert.equal(rec.mastery.length, 2);
+  assert.equal(rec.mastery.length, 1);
   assert.equal(res.state.status, 'finished');
   assert.equal(res.state.review.dueAt, 7 * DAY);
 });

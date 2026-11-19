@@ -97,7 +97,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
       {set("a")}
       {set("b")}
       <button type="button" aria-label="The same" disabled={state.resolved || state.wrong.includes("same")} onClick={() => pick("same")} className={`${cls("same")} min-w-16 flex-none font-brand text-3xl font-bold text-[#5B3FA8]`}>
-        =
+        = <span className="text-base">the same</span>
       </button>
     </div>
   );
