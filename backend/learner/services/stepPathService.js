@@ -9,6 +9,7 @@ import { isFinishedState } from '../../engine/rules/bktState.js';
 import { computeStars } from '../../utils/rewards.js';
 import { recordStepItems, loadStepBktState, supabaseAttemptStore } from './stepAttemptService.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
+import { applyKindAnswers } from '../../engine/rules/kinds.js';
 
 export class StepPathError extends Error {
   constructor(code, message) {
@@ -194,6 +195,8 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
       bkt.available ? { bktFinished: isFinishedState(bkt.state) } : {});
     const stars = recorded === (before[stepId] || null) ? 0 : starsForRound({ correct, hinted, ms });
     let after = { ...before, [stepId]: stars ? { ...recorded, stars: (Number(recorded.stars) || 0) + stars } : recorded };
+    // Per kind: difficulty rung, demo seen, activity count and setting (rules/kinds.js). Unchanged when the round carries no items.
+    after[stepId] = applyKindAnswers(step, after[stepId], items);
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
     const target = stepBackTarget(skillMap, step, after, now);
     if (target) {

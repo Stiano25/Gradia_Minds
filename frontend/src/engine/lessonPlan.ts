@@ -36,6 +36,8 @@ export type EngineLessonItem = {
   wayMode?: string
   /** Step path: which of the activity's 3 sections (4, 4 and 2 questions) the item is in. */
   section?: number
+  /** Step path: the page this activity is set on ('blank' first, then baskets, drawer, shelf). Data only: no renderer reads it yet. */
+  setting?: string
   /** Set by the lesson block when a section plays as one exercise game: its alone turns, the turn it starts at (2 = no demo), whether it opens with the Start screen, and how long Vibe celebrates at its end (ms). */
   game?: { turns: number; startTurn: number; intro: boolean; celebrateMs: number }
 }

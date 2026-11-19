@@ -13,6 +13,7 @@ import { ladderLevelOf } from '../packs/maths/numberSense/items'
 import { hasWaysSpec } from '../ways/WaysTool'
 import { ActivityBar, ActivityProgressContext } from '../core/ActivityProgress'
 import { SectionCelebration } from './SectionCelebration'
+import { needsDemoForKind, type FlowAnswer } from '../core/activityFlow'
 
 /** A 10-question activity: 3 sections of 4, 4 and 2 questions; Vibe celebrates after question 4 and 8. */
 const CELEBRATE_MARKS = [4, 8]
@@ -101,6 +102,8 @@ export const EngineLessonBlock = ({
     return out
   })
   const rescued = useRef<Set<number>>(new Set())
+  // what has been played in this activity, for the per-kind demo rule (B4)
+  const answerLog = useRef<FlowAnswer[]>([])
   const [index, setIndex] = useState(0)
   const [finished, setFinished] = useState(false)
   const [breaking, setBreaking] = useState(false)
@@ -108,6 +111,7 @@ export const EngineLessonBlock = ({
   const results = useRef<StepResult[]>([])
   const mistakes = useRef(0)
   const mistakeLog = useRef<ItemMistake[]>([])
+  const lastCorrect = useRef(true)
 
   const sendEvidence = (item: EngineLessonItem, game = false): boolean => {
     const rs = results.current
@@ -149,6 +153,28 @@ export const EngineLessonBlock = ({
     })
   }
 
+  /**
+   * B4: after a turn, if the child got 2 "you do" answers of this kind wrong in a row, the kind's next question restarts with a demo
+   * and "we do". The demo is the kind's earlier demo (or the question itself played as a demo); the next question becomes "we do".
+   * Other kinds are not touched. Games (ball / exercise shell) run their own demo, so they are left alone.
+   */
+  const insertKindDemo = (done: Step) => {
+    const kind = done.item.way
+    answerLog.current.push({ kind, mode: done.kind === 'solo' ? 'alone' : 'try', correct: lastCorrect.current })
+    if (done.ball || done.kind !== 'solo' || !needsDemoForKind(answerLog.current, kind)) return
+    setSteps((list) => {
+      const at = list.findIndex((s) => s.item.id === done.item.id)
+      const to = list.findIndex((s, i) => i > at && s.kind !== 'watch' && !s.ball && s.item.way === kind)
+      if (at < 0 || to < 0) return list
+      const target = list[to]
+      const earlier = list.find((s) => s.kind === 'watch' && s.item.way === kind)
+      const demo: Step = { item: { ...(earlier?.item ?? target.item), id: `${target.item.id}-demo`, mode: 'show' }, kind: 'watch', rescue: true, section: target.section, before: target.before }
+      const we: Step = { ...target, item: { ...target.item, mode: 'try' }, kind: 'turn' }
+      answerLog.current.push({ kind, mode: 'show' })
+      return [...list.slice(0, to), demo, we, ...list.slice(to + 1)]
+    })
+  }
+
   if (steps.length === 0) return null
   if (breaking) {
     return (
@@ -186,6 +212,8 @@ export const EngineLessonBlock = ({
       }
       else if (e.type === 'finished') {
         const correct = sendEvidence(step.item, !!step.ball)
+        lastCorrect.current = correct
+        insertKindDemo(step)
         if (!correct && !step.ball && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)
       }
     }

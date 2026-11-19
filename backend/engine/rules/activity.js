@@ -15,6 +15,7 @@ import { needsWhy } from './path.js';
 import { WHY_DECISION_POINTS } from '../packs/maths/whyDecisions.js';
 import { withinStepLimits } from '../skillMap/limits.js';
 import { waysForStep } from '../skillMap/index.js';
+import { rungOf, demoSeenFor, settingFor } from './kinds.js';
 import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
@@ -53,16 +54,28 @@ const roundsAt = (state, stageIndex) => (state?.rounds || []).filter((r) => r.st
 
 const baseOf = (step) => ({ outcomeIndex: 0, outcome: step.outcome || step.title });
 
-const methodItem = (step, methodId, grade, mode, seed, seen, toolLevel, jump) => {
+// Difficulty rung (B5) to what this builder already parameterises. A rung is per step and kind (kinds.js); only these knobs move:
+//  - method items: the sums get bigger. With rung r, up to r+1 fitting number sets are drawn and the one with the biggest a+b is used.
+//  - stages with `levels` (word ladder, number line / ten frame tool level): the level index is max(clean rounds, rung).
+//  - topic / pack items without those knobs: the rung is only recorded (the item is built as before).
+// Rung 0 changes nothing, so a state with no rungs builds exactly what it did before.
+const magnitude = (n) => Math.abs(Number(n.a) || 0) + Math.abs(Number(n.b) || 0);
+
+const methodItem = (step, methodId, grade, mode, seed, seen, toolLevel, jump, rung = 0) => {
   const method = getMethod(methodId);
   if (!method) return null;
   const rand = mulberry32(seed);
   const fits = (n) => withinStepLimits(step, method, n) && method.isValid(n, grade);
   let numbers = null;
+  let drawn = 0;
   for (let tries = 0; tries < 50; tries++) {
     const n = method.random(grade, rand);
     if (jump && n.b !== jump) continue; // a stage may fix the jump size (e.g. tens only for 1A7)
-    if (fits(n) && !seen.has(numbersKey(n))) { numbers = n; break; }
+    if (fits(n) && !seen.has(numbersKey(n))) {
+      if (!numbers || magnitude(n) > magnitude(numbers)) numbers = n;
+      drawn += 1;
+      if (drawn > rung) break; // rung 0: the first fit, as before
+    }
   }
   // Every number set already used (or the draws above all missed the step's limits): accept a repeat, but never break a limit.
   for (let tries = 0; !numbers && tries < 200; tries++) {
@@ -109,7 +122,7 @@ const wordItem = (step, stage, level, grade, mode, seed) => {
 };
 
 /** Items for one stage: `modes` is one mode per item. `state` decides the word level and which task a pack stage uses. */
-const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes, keepHoles = false) => {
+const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes, keepHoles = false, rungs = []) => {
   const seen = new Set();
   const visits = roundsAt(state, stageIndex);
   const tasks = stage.tasks?.length ? stage.tasks : stage.task ? [stage.task] : [];
@@ -118,18 +131,20 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes, kee
   const out = [];
   modes.forEach((mode, k) => {
     const itemSeed = (seed + stageIndex * 101 + k * 7) >>> 0;
+    const rung = rungs[k] || 0;
+    const ahead = Math.max(cleanCount, rung);
     let item = null;
-    if (stage.kind === 'method') item = methodItem(step, stage.tool, grade, mode, itemSeed, seen, undefined, stage.jump);
+    if (stage.kind === 'method') item = methodItem(step, stage.tool, grade, mode, itemSeed, seen, undefined, stage.jump, rung);
     else if (stage.kind === 'word') {
-      item = wordItem(step, stage, levels ? levels[Math.min(cleanCount, levels.length - 1)] : 1, grade, mode, itemSeed);
+      item = wordItem(step, stage, levels ? levels[Math.min(ahead, levels.length - 1)] : 1, grade, mode, itemSeed);
     } else if (stage.kind === 'pack') {
       if (SECTION_OF.has(stage.tool)) {
         const task = tasks.length ? tasks[(visits.length + k) % tasks.length] : undefined;
         item = topicItem(step, stage, task, grade, mode, itemSeed);
       } else if (METHOD_FOR_PACK_TOOL[stage.tool]) {
         const id = stage.tool === 'number_line' && /\bback/i.test(step.title || '') ? 'count_back' : METHOD_FOR_PACK_TOOL[stage.tool];
-        const level = levels ? levels[Math.min(cleanCount, levels.length - 1)] : undefined;
-        item = methodItem(step, id, grade, mode, itemSeed, seen, level);
+        const level = levels ? levels[Math.min(ahead, levels.length - 1)] : undefined;
+        item = methodItem(step, id, grade, mode, itemSeed, seen, level, undefined, rung);
       }
     }
     if (item) out.push({ ...item, id: `step-${step.id}-s${stageIndex}-${mode}-${k + 1}`, mode });
@@ -188,7 +203,7 @@ export const chooseWays = (step, state) => {
  * Modes: the first counted question is 'try' (we do), the rest 'alone' (you do); at the step's first stage section 1 is all 'try'.
  * Number rules use the step's own grade (a method may not exist for an older child's grade).
  */
-export const buildActivity = (step, state, { grade, showMe = false, seed = 1, content = null } = {}) => {
+export const buildActivity = (step, state, { grade, showMe = false, seed = 1, content = null, lastSetting, activityCount } = {}) => {
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
   const kinds = chooseWays(step, state);
@@ -196,23 +211,28 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
   const plan = []; // { mode, section }
   SECTION_SIZES.forEach((size, i) => {
     const section = i + 1;
-    if ((section === 1 && showMe) || (section === 2 && kinds.length > 1)) plan.push({ mode: 'show', section });
+    // A kind's demo plays once: a kind the child already did alone and right (state.kinds) goes straight to "we do" (B4).
+    const seenAlready = section === 2 && kinds.length > 1 && demoSeenFor(state, kinds[1].way);
+    if ((section === 1 && showMe) || (section === 2 && kinds.length > 1 && !seenAlready)) plan.push({ mode: 'show', section });
     for (let c = 0; c < size; c++) {
       const first = section === 1 ? c === 0 : section === 2 && kinds.length > 1 && c === 0;
       plan.push({ mode: first || (section === 1 && stageIndex === 0) ? 'try' : 'alone', section });
     }
   });
+  // B6: one setting per activity (data only): 'blank' for the step's first activity, then baskets, drawer, shelf; never the last one again.
+  const setting = settingFor(state, { activityCount, lastSetting });
   const g = gradeOf(step, grade);
-  let built = buildStageItems(step, stage, stageIndex, state, g, seed, plan.map((p) => p.mode), true);
+  const rungs = plan.map((p) => rungOf(state, kindOf(p.section)?.way));
+  let built = buildStageItems(step, stage, stageIndex, state, g, seed, plan.map((p) => p.mode), true, rungs);
   // A builder that missed leaves a hole: refill from new seeds so the activity still has 10 counted questions.
   const full = plan.map((p, k) => ({ ...p, item: built[k] }));
   for (let attempt = 0; attempt < 20 && full.some((f) => !f.item); attempt++) {
-    const retry = buildStageItems(step, stage, stageIndex, state, g, (seed + 7919 * (attempt + 1)) >>> 0, plan.map((p) => p.mode), true);
+    const retry = buildStageItems(step, stage, stageIndex, state, g, (seed + 7919 * (attempt + 1)) >>> 0, plan.map((p) => p.mode), true, rungs);
     full.forEach((f, k) => { if (!f.item && retry[k]) f.item = { ...retry[k], id: `${retry[k].id}-r${attempt}` }; });
   }
   const placed = full.filter((f) => f.item).map((f) => {
     const kind = kindOf(f.section);
-    return { ...f.item, section: f.section, ...(kind ? { ...kind, stepId: step.id } : {}) };
+    return { ...f.item, section: f.section, setting, ...(kind ? { ...kind, stepId: step.id } : {}) };
   });
   const items = attachContent(step, placed, content, stageIndex);
   const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, sections: SECTION_SIZES, questions: QUESTIONS_PER_ACTIVITY, items };
