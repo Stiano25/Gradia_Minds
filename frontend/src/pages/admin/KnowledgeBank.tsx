@@ -26,7 +26,7 @@ export const AdminKnowledgeBank = () => {
                 iconClassName="from-teal-500 to-brand-purple"
                 actions={
                   <Link
-                    to="/admin/lessons"
+                    to="/admin/step-content"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold hover:bg-brand-purple"
                   >
                     <BookOpen className="w-4 h-4" />

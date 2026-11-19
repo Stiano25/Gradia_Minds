@@ -208,7 +208,7 @@ export const AdminDashboard = () => {
                 Approve before learners see them. {data.lessons.aiGenerated} made by AI.
               </p>
             </div>
-            <LinkButton to="/admin/review" variant="sun" className="relative self-start !h-12 !px-6 !text-[15px] sm:self-center">
+            <LinkButton to="/admin/step-content" variant="sun" className="relative self-start !h-12 !px-6 !text-[15px] sm:self-center">
               Start reviewing
             </LinkButton>
           </div>
