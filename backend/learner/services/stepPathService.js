@@ -281,10 +281,15 @@ export const createStepPathService = (store, { loadContent = null, attemptStore 
     return { state: after[stepId], sitting, next: await describeNext(after, grade, now, loadContent) };
   };
 
-  const markWhy = async (learnerId, { stepId }) => {
-    stepOrThrow(stepId);
+  // A picture "why" answer: never a failure. Right = two right answers saved under step:<id>:why and the round's stars again; wrong = nothing saved.
+  const markWhy = async (learnerId, { stepId, correct, ms }, grade, now = Date.now()) => {
+    const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
-    const state = markWhyAsked(before[stepId]);
+    let state = markWhyAsked(before[stepId]);
+    if (correct === true) {
+      await recordStepItems(attemptStore, { learnerId, step, grade, items: [{ mode: 'why', correct: true, ms }], now });
+      state = { ...state, stars: (Number(state.stars) || 0) + starsForRound({ correct: true, hinted: false, ms }) };
+    }
     await saveStates(learnerId, { [stepId]: state });
     return { state };
   };

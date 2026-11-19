@@ -27,6 +27,8 @@ import { usePvSession } from './session'
 
 type Phase = 'none' | 'place' | 'look' | 'bigger' | 'symbol' | 'done'
 const SIGNS: CompareSymbol[] = ['>', '<', '=']
+/** The short word that sits on each sign button, so no button is a bare symbol. */
+const SIGN_SHORT: Record<CompareSymbol, string> = { '>': 'more', '<': 'less', '=': 'the same' }
 
 export const CompareTool = ({
   tool,
@@ -212,16 +214,15 @@ export const CompareTool = ({
     S.emitDecision(symbolD, 'wrong', 0, 0)
     const next = [...wrongSigns, s]
     setWrongSigns(next)
-    if (next.length >= 2) {
-      S.setSay({ text: `${symbolD.reasons[result.symbol]}`, tone: 'good' })
-      complete(S.modeRef.current, true)
-    } else S.setSay({ text: `${symbolD.reasons[s]} ${symbolD.rule}`, tone: 'bad' })
+    // after a second wrong try the right sign glows softly; the child taps it (counted as helped)
+    if (next.length >= 2) S.setSay({ text: `${symbolD.reasons[result.symbol]}`, tone: 'good' })
+    else S.setSay({ text: `${symbolD.reasons[s]} ${symbolD.rule}`, tone: 'bad' })
   }
 
   // ---- Show me -----------------------------------------------------------------------------------------------
 
   const presentStep = (point: DecisionPoint): WalkStep => ({
-    say: showSentence(point),
+    say: point.id === 'compare_symbol' ? `We can pick > more, < less or = the same. ${showSentence(point)}` : showSentence(point),
     run: (done) => {
       decision.present(point)
       later(() => {
@@ -371,9 +372,11 @@ export const CompareTool = ({
               }}
               disabled={wrongSigns.includes(s)}
               onClick={() => onSign(s)}
-              className="min-h-12 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300"
+              className={`min-h-12 min-w-11 rounded-full border-2 px-4 font-brand text-xl font-bold text-brand-purple focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300 ${
+                wrongSigns.length >= 2 && s === result.symbol ? 'border-brand-sun bg-brand-sun-soft shadow-[0_0_18px_4px_rgba(245,165,36,0.55)] motion-safe:animate-pulse' : 'border-brand-purple bg-white hover:bg-brand-purple-soft'
+              }`}
             >
-              {s} <span className="text-base">{SYMBOL_WORDS[s]}</span>
+              {s} <span className="text-base">{SIGN_SHORT[s]}</span>
             </button>
           ))}
         </div>

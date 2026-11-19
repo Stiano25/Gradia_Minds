@@ -16,6 +16,7 @@ import { WHY_DECISION_POINTS } from '../packs/maths/whyDecisions.js';
 import { withinStepLimits } from '../skillMap/limits.js';
 import { waysForStep } from '../skillMap/index.js';
 import { rungOf, demoSeenFor, settingFor } from './kinds.js';
+import { whyPicturesFor } from '../content/whyPictures.js';
 import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
@@ -257,7 +258,7 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
     const w = whyForStep(step);
     // The player already shows the decision's rule after the answer, so an explanation that only repeats it is left out.
     const answers = WHY_ANSWERS[step.why?.decision];
-    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }), ...(answers || {}) } : step.why;
+    activity.why = w ? { ...step.why, childPrompt: w.childPrompt, ...(explanationRepeatsRule(step, w.explanation) ? {} : { explanation: w.explanation }), ...(answers || {}), ...(whyPicturesFor(step) || {}) } : step.why;
   }
   return activity;
 };

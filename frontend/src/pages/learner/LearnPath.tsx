@@ -18,7 +18,8 @@ import { getPathNextCached, getPathMapCached, invalidateEngine } from '@/lib/lea
  * plays it, reports how it went and moves on. The child never picks a mode.
  */
 
-type Why = { decision?: string; text?: string; childPrompt?: string; explanation?: string; correct?: string; reasons?: Record<string, string> }
+type WhyPicture = { id: string; label: string; picture: string }
+type Why = { pictures?: WhyPicture[]; decision?: string; text?: string; childPrompt?: string; explanation?: string; correct?: string; reasons?: Record<string, string> }
 type Activity = {
   stepId: string
   stageIndex: number
@@ -133,6 +134,99 @@ const WhyQuestion = ({
           <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>Great thinking!</p>
         )}
         {answered && why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{why.explanation}</p> : null}
+      </div>
+    </FocusShell>
+  )
+}
+
+/** Small inline drawings for the picture "why" choices. */
+const WhyArt = ({ kind }: { kind: string }) => (
+  <svg viewBox="0 0 96 64" className="h-16 w-24" aria-hidden="true" focusable="false">
+    {kind === 'colour' ? (
+      <>
+        <circle cx="26" cy="32" r="18" fill="#2F6FDB" />
+        <circle cx="70" cy="32" r="18" fill="#2F6FDB" />
+      </>
+    ) : kind === 'size' ? (
+      <>
+        <circle cx="30" cy="34" r="26" fill="#5B3FA8" />
+        <circle cx="76" cy="46" r="11" fill="#5B3FA8" />
+      </>
+    ) : (
+      <>
+        <circle cx="24" cy="32" r="18" fill="#3E8E5A" />
+        <rect x="52" y="14" width="36" height="36" rx="4" fill="#3E8E5A" />
+      </>
+    )}
+  </svg>
+)
+
+/**
+ * The picture "why" card: 3 pictures with very short labels. Never a failure: a wrong pick is not marked, the right picture
+ * glows softly (pale sun, no red) and play moves on. The answer is saved with the Continue tap.
+ */
+const PictureWhy = ({
+  why,
+  onDone,
+  busy,
+  young,
+  header,
+  total,
+}: {
+  why: Why
+  onDone: (correct: boolean, ms: number) => void
+  busy: boolean
+  young: boolean
+  header: string
+  total: number
+}) => {
+  const [picked, setPicked] = useState<string | null>(null)
+  const shown = useRef(Date.now())
+  const ms = useRef(0)
+  const pictures = why.pictures ?? []
+  const right = picked !== null && picked === why.correct
+  const pick = (id: string) => {
+    if (picked !== null) return
+    ms.current = Date.now() - shown.current
+    setPicked(id)
+  }
+  return (
+    <FocusShell
+      title={header}
+      center={<ProgressDots index={Math.max(1, total)} total={Math.max(1, total)} />}
+      right={<ModePill label="Think why" tone="purple" />}
+      footer={
+        <>
+          <span />
+          <SunButton young={young} onClick={() => onDone(right, ms.current)} disabled={busy || picked === null}>
+            Continue
+          </SunButton>
+        </>
+      }
+    >
+      <div className="flex w-full flex-1 flex-col justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto">
+        <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]">{why.childPrompt || 'Why did they go together?'}</p>
+        <div className="grid grid-cols-3 gap-[calc(16_*_var(--ev-s))]" role="group" aria-label="Pick a picture">
+          {pictures.map((o) => {
+            const glow = picked !== null && o.id === why.correct
+            return (
+              <button
+                key={o.id}
+                type="button"
+                onClick={() => pick(o.id)}
+                aria-pressed={picked === o.id}
+                disabled={picked !== null && picked !== o.id && !glow}
+                className={`flex min-h-[max(44px,calc(150_*_var(--ev-s)))] min-w-[44px] flex-col items-center justify-center gap-2 rounded-[calc(24_*_var(--ev-s))] p-2 text-center font-lexend text-[max(14px,calc(22_*_var(--ev-s)))] font-semibold text-[#1E1B2E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${
+                  glow ? 'border-[3px] border-[#F5A524] bg-[#FFF4DC] shadow-[0_0_24px_6px_rgba(245,165,36,0.55)] motion-safe:animate-pulse' : picked === o.id ? 'border-[3px] border-[#5B3FA8] bg-[#F7F5FB]' : 'border-2 border-[#DED9EE] bg-white shadow-[0_5px_0_#DED9EE]'
+                }`}
+              >
+                <WhyArt kind={o.picture} />
+                {o.label}
+              </button>
+            )
+          })}
+        </div>
+        {picked !== null ? <VibeBubble className="w-full" tone={right ? 'praise' : 'soft'} text={why.reasons?.[picked] || (right ? 'Yes!' : 'Look at the glowing picture.')} /> : null}
       </div>
     </FocusShell>
   )
@@ -332,11 +426,11 @@ export const LearnPath = () => {
     }
   }
 
-  const finishWhy = async () => {
+  const finishWhy = async (answer?: { correct: boolean; ms: number }) => {
     if (!activity) return
     setPhase('saving')
     try {
-      await api.learner.postPathWhy(activity.stepId)
+      await api.learner.postPathWhy(activity.stepId, answer)
       invalidateEngine()
     } catch (err) {
       console.warn('Could not save the why question:', err)
@@ -401,6 +495,9 @@ export const LearnPath = () => {
     )
   }
 
+  if (phase === 'why' && activity?.why?.pictures?.length) {
+    return <PictureWhy why={activity.why} onDone={(correct, ms) => void finishWhy({ correct, ms })} busy={false} young={young} header={header} total={activity.items.length} />
+  }
   if (phase === 'why' && activity?.why) {
     return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} header={header} total={activity.items.length} />
   }

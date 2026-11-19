@@ -87,4 +87,4 @@ export const getPathNext = withLearner(({ userId, grade, now }) => getNext(userI
 export const getPathMap = withLearner(({ userId, grade, now }) => getMap(userId, grade, now));
 export const postPathRound = withLearner(({ userId, grade, body, now }) => submitRound(userId, grade, { ...resultBody(body), items: cleanItems(body.items) }, now));
 export const postPathReview = withLearner(({ userId, grade, body, now }) => submitReview(userId, grade, { ...resultBody(body), items: cleanItems(body.items) }, now));
-export const postPathWhy = withLearner(({ userId, body }) => markWhy(userId, { stepId: String(body.stepId || '') }));
+export const postPathWhy = withLearner(({ userId, grade, body, now }) => markWhy(userId, { stepId: String(body.stepId || ''), correct: typeof body.correct === 'boolean' ? body.correct : undefined, ms: cleanMs(body.ms) }, grade, now));
