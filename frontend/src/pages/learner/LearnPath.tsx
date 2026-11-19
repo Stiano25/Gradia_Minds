@@ -213,8 +213,8 @@ export const LearnPath = () => {
     if (!activity) return
     setPhase('saving')
     const rs = results.current
-    // A 10-question activity counts as clean with at most 1 miss and fewer than 3 hinted questions (until the BKT finish rule
-    // replaces the old "2 perfect rounds" rule); a short activity (a review) still needs every question right.
+    // Whether the step is finished is decided by the server (BKT state, res.finished). This only marks the round clean for stage
+    // progress: a 10-question activity is clean with at most 1 miss and fewer than 3 hinted questions; a short activity (a review) needs every question right.
     const missed = rs.filter((r) => !r.correct).length
     const correct = rs.length > 0 && (rs.length >= 8 && !activity.review ? missed <= 1 : missed === 0)
     // "Nice trying" only when most of the round was wrong; one slip in an otherwise good round is still "Well done"

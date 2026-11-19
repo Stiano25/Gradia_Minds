@@ -1,6 +1,8 @@
 // Saves each Learn path answer as a skill attempt and updates mastery (BKT), key `step:<stepId>` (`step:<stepId>:why` for why questions).
 // Shadow mode: this only records evidence. Nothing here changes learner_step_state or any path decision.
 
+import { computeStepState } from '../../engine/rules/bktState.js';
+
 const PHASES = { youDo: 'main', review: 'main', why: 'main', weDo: 'guided', correction: 'retry' };
 const NAIROBI_OFFSET_MS = 3 * 3600 * 1000;
 
@@ -17,6 +19,24 @@ export const supabaseAttemptStore = {
     const { SkillAttempt, SkillMastery } = await import('../../models/SkillAttempt.js');
     const consecutiveFails = correct ? 0 : await SkillAttempt.countRecentFails(userId, learningOutcomeKey, gradeLevel);
     return SkillMastery.upsertFromAttempt({ userId, learningOutcomeKey, skillFocus, gradeLevel, correct, consecutiveFails, modalityShown });
+  },
+  /** BKT read-back for one key: { pKnow, attempts (oldest first) }. pKnow is null when the mastery row or BKT columns are missing. */
+  async loadEvidence({ userId, learningOutcomeKey }) {
+    const { SkillAttempt, SkillMastery } = await import('../../models/SkillAttempt.js');
+    const mastery = await SkillMastery.findByUserAndOutcome(userId, learningOutcomeKey);
+    const attempts = await SkillAttempt.listByUserOutcomeAll(userId, learningOutcomeKey, { limit: 200 });
+    return { pKnow: mastery?.bktPKnow ?? null, attempts };
+  }
+};
+
+/** BKT state of one step, or { available:false } when it cannot be read (no store method, migration missing, any failure). Never throws. */
+export const loadStepBktState = async (attemptStore, { learnerId, stepId }) => {
+  if (typeof attemptStore?.loadEvidence !== 'function') return { available: false, state: null };
+  try {
+    return computeStepState(await attemptStore.loadEvidence({ userId: learnerId, learningOutcomeKey: `step:${stepId}` }));
+  } catch (error) {
+    console.warn('[step-attempts] BKT state not read:', error?.message || error);
+    return { available: false, state: null };
   }
 };
 
