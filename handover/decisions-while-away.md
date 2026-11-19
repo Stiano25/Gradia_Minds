@@ -1,0 +1,3 @@
+# Decisions while away (additions on branch claude/project-thread-gfzp7j)
+
+48. Scenes wired into lesson activities (WaysTool story template only). Mapping from step spec.scene: school -> desk, yard -> clothesline, home -> kitchen, market -> kitchen. Scene.tsx now exports SceneArt (the fragment); drawn at scale 2.5 on the 1000x600 board with a 40% white wash on top so items and targets (which already have white panels) stay readable. The old coloured backdrop stays underneath as a fallback. item.setting semantics unchanged; the older baskets/drawer/shelf setting mapping in item 43 is still not wired. Not browser-checked.

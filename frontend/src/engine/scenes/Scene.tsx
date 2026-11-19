@@ -146,6 +146,12 @@ const Desk = () => (
 
 const SCENES: Record<SceneName, () => ReactElement> = { blank: Blank, kitchen: Kitchen, clothesline: Clothesline, desk: Desk }
 
+/** The scene's svg fragment (400 by 240 units), for drawing inside another svg. */
+export const SceneArt = ({ name }: { name: SceneName }) => {
+  const Art = SCENES[name]
+  return <Art />
+}
+
 const SCENE_LABEL: Record<SceneName, string> = {
   blank: 'A blank page',
   kitchen: 'A kitchen with a table and a shelf',
