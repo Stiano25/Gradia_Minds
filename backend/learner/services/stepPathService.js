@@ -160,11 +160,11 @@ const describeNext = async (states, grade, now, loadContent = null) => {
   return { ...next, title, childTitle, summary: step.summary, showReason, ...(teachingWay ? { teachingWay } : {}), activity: buildActivity(step, state, { grade, showMe: next.showMe, seed, content, probeSteps }) };
 };
 
-const SECTION_TITLES = {
+export const SECTION_TITLES = {
   concept: 'First steps', whole_numbers: 'Big numbers', fractions: 'Fractions', addition: 'Adding',
   subtraction: 'Taking away', multiplication: 'Times', division: 'Sharing'
 };
-const sectionTitle = (key) => SECTION_TITLES[key] || String(key).split(/[_\s]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+export const sectionTitle = (key) => SECTION_TITLES[key] || String(key).split(/[_\s]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 
 /**
  * Units for the guided path (Grades 1-3): stretches of the path, each ending in a badge. For now a unit is one sub-strand group.

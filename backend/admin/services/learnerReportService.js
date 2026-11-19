@@ -1,6 +1,5 @@
 import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
-import { Lesson } from '../../models/Lesson.js';
 import { SkillAttempt, SkillMastery } from '../../models/SkillAttempt.js';
 import {
   MAX_REPORT_LEARNERS,
@@ -8,24 +7,7 @@ import {
   buildClassInsights
 } from './learnerReportMath.js';
 
-export {
-  MAX_REPORT_LEARNERS,
-  STRENGTH_STATUSES,
-  WEAKNESS_STATUSES,
-  LESSON_STRENGTH_MIN,
-  LESSON_WEAKNESS_MAX,
-  emptyMasteryCounts,
-  emptyBloomBreakdown,
-  mapSkill,
-  classifyMastery,
-  summarizeAttempts,
-  mapLessonProgress,
-  classifyLessonBand,
-  classifyLessons,
-  bestModalityFromBreakdown,
-  buildReportPayload,
-  buildClassInsights
-} from './learnerReportMath.js';
+export { MAX_REPORT_LEARNERS, buildReportPayload, buildClassInsights } from './learnerReportMath.js';
 
 const chunk = (arr, size = 80) => {
   const out = [];
@@ -39,21 +21,6 @@ const publicLearner = (user) => ({
   email: user.email || null,
   grade: user.grade || null
 });
-
-const fetchProgressByUserIds = async (userIds) => {
-  const db = getDbClient();
-  const rows = [];
-  for (const ids of chunk(userIds)) {
-    const { data, error } = await db
-      .from('lesson_progress')
-      .select('*')
-      .in('user_id', ids)
-      .order('updated_at', { ascending: false });
-    if (error) throw error;
-    rows.push(...(data || []));
-  }
-  return rows;
-};
 
 const fetchStepStatesByLearnerIds = async (learnerIds) => {
   const db = getDbClient();
@@ -101,19 +68,13 @@ export const generateLearnerReports = async (userIds = []) => {
   }
 
   const learnerIds = learners.map((user) => user.id);
-  const [masteryRows, progressRows, attempts, stepStatesByLearner] = await Promise.all([
+  const [masteryRows, attempts, stepStatesByLearner] = await Promise.all([
     SkillMastery.findByUserIds(learnerIds),
-    fetchProgressByUserIds(learnerIds),
     SkillAttempt.listByUserIds(learnerIds, { limitPerUser: 5000 }),
     fetchStepStatesByLearnerIds(learnerIds)
   ]);
 
-  const titleById = await Lesson.findTitlesByIds(
-    progressRows.map((row) => row.lesson_id).filter(Boolean)
-  );
-
   const masteryByUser = groupByUserId(masteryRows, 'userId');
-  const progressByUser = groupByUserId(progressRows, 'user_id');
   const attemptsByUser = groupByUserId(attempts, 'userId');
   const generatedAt = new Date().toISOString();
 
@@ -121,10 +82,8 @@ export const generateLearnerReports = async (userIds = []) => {
     buildReportPayload({
       learner: publicLearner(learner),
       masteryRows: masteryByUser.get(learner.id) || [],
-      progressRows: progressByUser.get(learner.id) || [],
       attempts: attemptsByUser.get(learner.id) || [],
       stepStates: stepStatesByLearner.get(learner.id) || {},
-      titleById,
       generatedAt
     })
   );

@@ -1,93 +1,77 @@
-export type MasteryStatus = 'unknown' | 'struggling' | 'scaffolding' | 'developing' | 'mastered'
+export type StepState = 'Building' | 'Struggling' | 'Almost' | 'Mastered' | 'Secure' | 'Stuck'
 
-export type LessonBand = 'strength' | 'weakness' | 'steady'
-
-export type LearnerReportSkill = {
-  skillFocus: string
-  learningOutcomeKey: string
-  status: MasteryStatus
-  bktPKnow: number | null
-  bktNObservations?: number | null
-  preferredModality: string | null
-  consecutiveFailsAtLevel: number
-  updatedAt?: string | null
+export type LearnerReportStep = {
+  stepId: string
+  name: string
+  strandKey: string
+  strand: string
+  state: StepState | null
+  accuracyPercent: number | null
+  answers: number
+  correct: number
+  lastSeen: string | null
+  note: string | null
 }
 
-export type LearnerReportLesson = {
-  lessonId: string
+export type LearnerReportStrand = {
+  key: string
   title: string
-  skillFocus: string
-  learningOutcomeKey: string
-  band: LessonBand
-  firstTryPercent: number
-  retryCount: number
-  practiceScorePercent: number | null
-  misconception: string | null
-  bktPKnow: number | null
-  bktNObservations: number | null
-  bktSkillFocus: string | null
+  stepsFinished: number
+  stepsTotal: number
+  stepsStarted: number
+  correct: number
+  answers: number
+  accuracyPercent: number | null
+  states: Partial<Record<StepState, number>>
+  whyRight: number
 }
 
-export type CountPair = { correct: number; total: number }
+export type PhaseTally = { answers: number; correct: number; percentRight: number | null; enough: boolean }
+
+export type LearnerReportParentHelp = {
+  stepId: string
+  label: string
+  strand: string
+  flaggedAt: number
+  openedAt: number | null
+  phases: {
+    A: PhaseTally
+    B: PhaseTally
+    C: PhaseTally & { retests: PhaseTally }
+  }
+}
 
 export type LearnerReport = {
   learner: { id: string; name?: string | null; email?: string | null; grade?: string | null }
   generatedAt: string
   summary: {
-    stepsFinished?: number
-    stepsTotal?: number
-    lessonsTracked: number
-    completed: number
-    fullyCompleted?: number
-    inProgress: number
-    averageScore: number | null
-    skillsTracked: number
+    stepsFinished: number
+    stepsTotal: number
+    stepsStarted: number
     strengthsCount: number
     weaknessesCount: number
     attemptCount: number
     accuracyPercent: number | null
   }
-  stepProgress?: {
-    finished: number
-    total: number
-    sections: Array<{ key: string; title: string; done: number; total: number }>
+  strengths: LearnerReportStep[]
+  weaknesses: LearnerReportStep[]
+  steady: LearnerReportStep[]
+  strandBreakdown: LearnerReportStrand[]
+  recentActivities: Array<{ stepId: string; name: string; strand: string; at: string; correct: number; total: number }>
+  knowsWhy: {
+    rightCount: number
+    stepsAsked: number
+    steps: Array<{ stepId: string; name: string; strand: string; rightCount: number }>
   }
-  masteryCounts: Record<MasteryStatus, number>
-  strengths: LearnerReportLesson[]
-  weaknesses: LearnerReportLesson[]
-  steady?: LearnerReportLesson[]
-  skillsNeedingPractice?: LearnerReportSkill[]
-  bloomBreakdown: Record<string, CountPair>
-  modalityBreakdown: Record<string, CountPair>
-  bestModality?: string | null
-  misconceptions: Array<{ key: string; count: number }>
-  recentLessons: Array<{
-    lessonId: string
-    title: string
-    progress: number
-    completed: boolean
-    fullyCompleted?: boolean
-    scorePercentage: number | null
-    retryCount?: number
-    practiceScorePercent?: number | null
-    lastAccessed?: string | null
-  }>
+  parentHelp: LearnerReportParentHelp[]
 }
+
+type TallyRow = { stepId: string; name: string; strand: string; learnerCount: number; learnerNames: string[] }
 
 export type ClassInsights = {
   learnerCount: number
-  commonWeaknesses: Array<{
-    skillFocus: string
-    learningOutcomeKey: string
-    learnerCount: number
-    learnerNames: string[]
-  }>
-  commonStrengths: Array<{
-    skillFocus: string
-    learningOutcomeKey: string
-    learnerCount: number
-    learnerNames: string[]
-  }>
+  commonWeaknesses: TallyRow[]
+  commonStrengths: TallyRow[]
   needsAttention: Array<{
     id: string
     name: string
@@ -98,52 +82,20 @@ export type ClassInsights = {
   }>
 }
 
-export const STATUS_LABEL: Record<MasteryStatus, string> = {
-  mastered: 'Mastered',
-  developing: 'Developing',
-  struggling: 'Struggling',
-  scaffolding: 'Needs scaffolding',
-  unknown: 'Not enough data',
+export const STATE_LABEL: Record<StepState, string> = {
+  Secure: 'Secure',
+  Mastered: 'Mastered',
+  Almost: 'Almost there',
+  Building: 'Still learning',
+  Struggling: 'Finding it hard',
+  Stuck: 'Stuck',
 }
 
-export const STATUS_CLASS: Record<MasteryStatus, string> = {
-  mastered: 'bg-emerald-100 text-emerald-800',
-  developing: 'bg-sky-100 text-sky-800',
-  struggling: 'bg-amber-100 text-amber-800',
-  scaffolding: 'bg-rose-100 text-rose-800',
-  unknown: 'bg-slate-100 text-slate-700',
-}
-
-export const MODALITY_LABEL: Record<string, string> = {
-  visual: 'Pictures',
-  text_steps: 'Step by step',
-  practice: 'Practice',
-  mixed: 'Mixed',
-}
-
-export const BLOOM_LABEL: Record<string, string> = {
-  recall: 'Recall',
-  understand: 'Understand',
-  apply: 'Apply',
-  reason: 'Reason',
-}
-
-export const rateLabel = (pair?: CountPair | null) => {
-  if (!pair || !pair.total) return '—'
-  return `${Math.round((pair.correct / pair.total) * 100)}%`
-}
-
-export const retryPhrase = (count: number) => {
-  if (!count) return 'no retries'
-  return `needed ${count} ${count === 1 ? 'retry' : 'retries'}`
-}
-
-export const lessonProgressLabel = (lesson: {
-  fullyCompleted?: boolean
-  completed: boolean
-  progress: number
-}) => {
-  if (lesson.fullyCompleted) return 'Completed'
-  if (lesson.progress > 0) return `In progress (${lesson.progress}%)`
-  return 'Not started'
+export const STATE_CLASS: Record<StepState, string> = {
+  Secure: 'bg-emerald-100 text-emerald-800',
+  Mastered: 'bg-emerald-100 text-emerald-800',
+  Almost: 'bg-sky-100 text-sky-800',
+  Building: 'bg-slate-100 text-slate-700',
+  Struggling: 'bg-amber-100 text-amber-800',
+  Stuck: 'bg-rose-100 text-rose-800',
 }

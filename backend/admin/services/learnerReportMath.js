@@ -1,45 +1,19 @@
-import { lessonIsDone, lessonIsFullyCompleted } from '../../utils/lessonUnlock.js';
-import { computePracticeScore } from '../../utils/practiceScore.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
-import { buildMap } from '../../learner/services/stepPathService.js';
-import { getStep } from '../../engine/skillMap/index.js';
+import { buildMap, sectionTitle } from '../../learner/services/stepPathService.js';
+import { getStep, stepsForSubStrand } from '../../engine/skillMap/index.js';
+import { computeStepState } from '../../engine/rules/bktState.js';
+import { beforeAfterForStep } from '../../parent/services/beforeAfter.js';
 
 export const MAX_REPORT_LEARNERS = 50;
 
-export const STRENGTH_STATUSES = ['mastered', 'developing'];
-export const WEAKNESS_STATUSES = ['struggling', 'scaffolding'];
+/** A step still in Building counts as a weakness once it has this many independent answers and accuracy at or below the percent. */
+export const BUILDING_WEAK_MIN_ANSWERS = 3;
+export const BUILDING_WEAK_MAX_PERCENT = 50;
+/** Answers saved within this many ms of each other, for the same step, belong to one activity. */
+export const ACTIVITY_GAP_MS = 10 * 1000;
+export const RECENT_ACTIVITY_LIMIT = 10;
 
-/** First-try ≥ this is a lesson strength. */
-export const LESSON_STRENGTH_MIN = 75;
-/** First-try ≤ this is a lesson weakness (includes the 60% pass floor). */
-export const LESSON_WEAKNESS_MAX = 60;
-
-const BLOOM_LEVELS = ['recall', 'understand', 'apply', 'reason'];
-
-const isTwist = (attempt) => attempt?.twinRole === 'twist';
-
-const attemptedOutcomeKeys = (attempts = []) => {
-  const keys = new Set();
-  for (const attempt of attempts) {
-    if (isTwist(attempt)) continue;
-    if (attempt?.learningOutcomeKey) keys.add(attempt.learningOutcomeKey);
-  }
-  return keys;
-};
-
-export const emptyMasteryCounts = () => ({
-  unknown: 0,
-  struggling: 0,
-  scaffolding: 0,
-  developing: 0,
-  mastered: 0
-});
-
-export const emptyBloomBreakdown = () =>
-  BLOOM_LEVELS.reduce((acc, level) => {
-    acc[level] = { correct: 0, total: 0 };
-    return acc;
-  }, {});
+const STRONG_STATES = ['Mastered', 'Secure'];
 
 /** Readable name for a skill key: `step:<id>` shows the step summary (or outcome), `step:<id>:why` shows "Knows why: ...". Other keys keep the fallback. */
 export const skillDisplayName = (key, fallback) => {
@@ -61,258 +35,6 @@ export const mapSkill = (row) => ({
   updatedAt: row.updatedAt || null
 });
 
-const statusRank = (status, order) => {
-  const i = order.indexOf(status);
-  return i < 0 ? order.length : i;
-};
-
-/**
- * Heuristic mastery lists. A skill_mastery row with no matching non-twist
- * skill_attempt is omitted from counts, strengths, and weaknesses.
- */
-export const classifyMastery = (rows = [], attempts = []) => {
-  const masteryCounts = emptyMasteryCounts();
-  const strengths = [];
-  const weaknesses = [];
-  const attempted = attemptedOutcomeKeys(attempts);
-
-  for (const row of rows) {
-    const status = row.status || 'unknown';
-    if (!attempted.has(row.learningOutcomeKey)) continue;
-
-    if (masteryCounts[status] !== undefined) masteryCounts[status] += 1;
-    else masteryCounts.unknown += 1;
-
-    const mapped = mapSkill(row);
-    if (STRENGTH_STATUSES.includes(status)) strengths.push(mapped);
-    else if (WEAKNESS_STATUSES.includes(status)) weaknesses.push(mapped);
-  }
-
-  strengths.sort((a, b) => {
-    const rank =
-      statusRank(a.status, ['mastered', 'developing']) - statusRank(b.status, ['mastered', 'developing']);
-    if (rank !== 0) return rank;
-    return (b.bktPKnow ?? 0) - (a.bktPKnow ?? 0);
-  });
-  weaknesses.sort((a, b) => {
-    const rank =
-      statusRank(a.status, ['scaffolding', 'struggling']) -
-      statusRank(b.status, ['scaffolding', 'struggling']);
-    if (rank !== 0) return rank;
-    return (b.consecutiveFailsAtLevel || 0) - (a.consecutiveFailsAtLevel || 0);
-  });
-
-  return { masteryCounts, strengths, weaknesses };
-};
-
-export const summarizeAttempts = (attempts = []) => {
-  const bloomBreakdown = emptyBloomBreakdown();
-  const modalityBreakdown = {};
-  const misconceptionCounts = {};
-  let correct = 0;
-  let total = 0;
-
-  for (const attempt of attempts) {
-    if (isTwist(attempt)) continue;
-    total += 1;
-    if (attempt.correct) correct += 1;
-
-    const bloom = attempt.bloomLevel;
-    if (bloomBreakdown[bloom]) {
-      bloomBreakdown[bloom].total += 1;
-      if (attempt.correct) bloomBreakdown[bloom].correct += 1;
-    }
-
-    const modality = attempt.modalityShown;
-    if (modality && modality !== 'mixed') {
-      if (!modalityBreakdown[modality]) {
-        modalityBreakdown[modality] = { correct: 0, total: 0 };
-      }
-      modalityBreakdown[modality].total += 1;
-      if (attempt.correct) modalityBreakdown[modality].correct += 1;
-    }
-
-    if (!attempt.correct && attempt.misconceptionKey) {
-      const key = String(attempt.misconceptionKey);
-      misconceptionCounts[key] = (misconceptionCounts[key] || 0) + 1;
-    }
-  }
-
-  const misconceptions = Object.entries(misconceptionCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8)
-    .map(([key, count]) => ({ key, count }));
-
-  return {
-    attemptCount: total,
-    accuracyPercent: total > 0 ? Math.round((correct / total) * 100) : null,
-    bloomBreakdown,
-    modalityBreakdown,
-    misconceptions,
-    bestModality: bestModalityFromBreakdown(modalityBreakdown)
-  };
-};
-
-/** Highest first-try accuracy among modalities with attempts. Null unless ≥2 modalities. */
-export const bestModalityFromBreakdown = (modalityBreakdown = {}) => {
-  const usable = Object.entries(modalityBreakdown).filter(
-    ([key, pair]) => key !== 'mixed' && pair && pair.total > 0
-  );
-  if (usable.length < 2) return null;
-
-  usable.sort((a, b) => {
-    const rateA = a[1].correct / a[1].total;
-    const rateB = b[1].correct / b[1].total;
-    if (rateB !== rateA) return rateB - rateA;
-    return b[1].total - a[1].total;
-  });
-  return usable[0][0];
-};
-
-export const classifyLessonBand = (firstTryPercent) => {
-  if (firstTryPercent == null || Number.isNaN(Number(firstTryPercent))) return null;
-  const pct = Number(firstTryPercent);
-  if (pct >= LESSON_STRENGTH_MIN) return 'strength';
-  if (pct <= LESSON_WEAKNESS_MAX) return 'weakness';
-  return 'steady';
-};
-
-const retryCountFromReview = (review = {}) => {
-  if (review.score?.retryCount != null) return Number(review.score.retryCount) || 0;
-  const answered = review.answered || [];
-  return answered.filter((a) => a?.phase === 'retry').length;
-};
-
-export const practiceScoreFromReview = (review = {}) => {
-  if (review.practiceScore?.percentage != null) {
-    return Number(review.practiceScore.percentage);
-  }
-  const answered = review.answered;
-  if (!Array.isArray(answered) || answered.length === 0) return null;
-  const computed = computePracticeScore({ answered }, {});
-  if (computed.total === 0) return null;
-
-  const retries = answered.filter((a) => a.phase === 'retry');
-  const retriesLinked = retries.some((a) => a.retryFor);
-  if (retries.length && !retriesLinked) {
-    const missed = computed.items.filter((item) => item.tier === 'miss');
-    let creditSum = computed.creditSum;
-    for (let i = 0; i < missed.length; i += 1) {
-      const retry = retries[i];
-      if (!retry) break;
-      if (retry.correct) creditSum += 0.5;
-    }
-    return Math.round((creditSum / computed.total) * 100);
-  }
-  return computed.percentage;
-};
-
-const topMisconceptionForLesson = (attempts = [], lessonId) => {
-  const counts = {};
-  for (const attempt of attempts) {
-    if (isTwist(attempt)) continue;
-    if (attempt.correct) continue;
-    if ((attempt.lessonId || attempt.lesson_id) !== lessonId) continue;
-    if (!attempt.misconceptionKey) continue;
-    const key = String(attempt.misconceptionKey);
-    counts[key] = (counts[key] || 0) + 1;
-  }
-  const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  return ranked[0] ? ranked[0][0] : null;
-};
-
-const bktForLesson = (attempts = [], lessonId, masteryByKey) => {
-  const byOutcome = new Map();
-  for (const attempt of attempts) {
-    if (isTwist(attempt)) continue;
-    if ((attempt.lessonId || attempt.lesson_id) !== lessonId) continue;
-    const key = attempt.learningOutcomeKey;
-    if (!key) continue;
-    byOutcome.set(key, (byOutcome.get(key) || 0) + 1);
-  }
-  let best = null;
-  for (const [key, n] of byOutcome) {
-    const row = masteryByKey.get(key);
-    if (!row || row.bktPKnow == null) continue;
-    if (!best || n > best.n || (n === best.n && row.bktPKnow < best.bktPKnow)) {
-      best = {
-        n,
-        bktPKnow: Number(row.bktPKnow),
-        bktNObservations: row.bktNObservations == null ? null : Number(row.bktNObservations),
-        skillFocus: row.skillFocus || key,
-        learningOutcomeKey: key
-      };
-    }
-  }
-  return best;
-};
-
-export const mapLessonProgress = (rows = [], titleById = new Map(), attempts = [], masteryRows = []) => {
-  const masteryByKey = new Map();
-  for (const row of masteryRows) {
-    if (row?.learningOutcomeKey) masteryByKey.set(row.learningOutcomeKey, mapSkill(row));
-  }
-
-  return (rows || []).map((row) => {
-    const lessonId = row.lesson_id || row.lessonId;
-    const review = row.session_review || row.sessionReview || {};
-    const firstTry = review.score?.percentage ?? row.session_review?.score?.percentage ?? null;
-    const retryCount = retryCountFromReview(review);
-    const practiceScorePercent = practiceScoreFromReview(review);
-    const scorePercentage = firstTry == null ? null : Number(firstTry);
-
-    return {
-      lessonId,
-      title: titleById.get(lessonId) || 'Lesson',
-      progress: row.progress ?? 0,
-      completed: lessonIsDone(row),
-      fullyCompleted: lessonIsFullyCompleted(row),
-      completedAt: row.completed_at || row.completedAt || null,
-      lastAccessed: row.last_accessed || row.lastAccessed || row.updated_at || row.updatedAt,
-      scorePercentage,
-      scoreCorrect: review.score?.correct ?? null,
-      scoreTotal: review.score?.total ?? null,
-      retryCount,
-      practiceScorePercent,
-      misconception: topMisconceptionForLesson(attempts, lessonId),
-      bkt: bktForLesson(attempts, lessonId, masteryByKey)
-    };
-  });
-};
-
-export const classifyLessons = (lessons = []) => {
-  const strengths = [];
-  const weaknesses = [];
-  const steady = [];
-
-  for (const lesson of lessons) {
-    if (lesson.scorePercentage == null) continue;
-    const band = classifyLessonBand(lesson.scorePercentage);
-    const entry = {
-      lessonId: lesson.lessonId,
-      title: lesson.title,
-      skillFocus: lesson.title,
-      learningOutcomeKey: lesson.lessonId,
-      band,
-      firstTryPercent: lesson.scorePercentage,
-      retryCount: lesson.retryCount ?? 0,
-      practiceScorePercent: lesson.practiceScorePercent,
-      misconception: lesson.misconception || null,
-      bktPKnow: lesson.bkt?.bktPKnow ?? null,
-      bktNObservations: lesson.bkt?.bktNObservations ?? null,
-      bktSkillFocus: lesson.bkt?.skillFocus ?? null
-    };
-    if (band === 'strength') strengths.push(entry);
-    else if (band === 'weakness') weaknesses.push(entry);
-    else if (band === 'steady') steady.push(entry);
-  }
-
-  strengths.sort((a, b) => b.firstTryPercent - a.firstTryPercent);
-  weaknesses.sort((a, b) => a.firstTryPercent - b.firstTryPercent);
-  steady.sort((a, b) => a.firstTryPercent - b.firstTryPercent);
-  return { strengths, weaknesses, steady };
-};
-
 /** Finished steps for a learner from learner_step_state rows ({ stepId: state }), counted like the journey map. Missing/odd grade gives zeros. */
 export const summarizeSteps = (stepStates = {}, grade = null, now = Date.now()) => {
   const empty = { finished: 0, total: 0, sections: [] };
@@ -331,24 +53,153 @@ export const summarizeSteps = (stepStates = {}, grade = null, now = Date.now()) 
   }
 };
 
+const pct = (correct, total) => (total > 0 ? Math.round((correct / total) * 100) : null);
+const ms = (row) => Date.parse(row.createdAt) || 0;
+const stepName = (step) => step.childTitle || step.title || step.summary || step.id;
+
+const noteFor = (state, correct, answers) => {
+  if (state === 'Secure') return 'Gets this right, on different days and in different ways.';
+  if (state === 'Mastered') return 'Gets this right nearly every time.';
+  if (state === 'Almost') return 'Nearly there. A little more practice will lock it in.';
+  if (state === 'Struggling') return 'Gets most answers wrong, even after several tries.';
+  if (state === 'Stuck') return 'Still finding this hard after trying on more than one day.';
+  return `Still learning this: ${correct} of ${answers} right so far.`;
+};
+
+/**
+ * Per-step view of one learner from skill_attempts (keys `step:<id>`) and skill_mastery (the BKT p(Know)).
+ * State labels and accuracy are not stored: they are computed here with the same computeStepState the Learn path uses.
+ */
+const analyseSteps = (attempts, masteryRows) => {
+  const pKnowByKey = new Map();
+  for (const row of masteryRows || []) pKnowByKey.set(row.learningOutcomeKey, row.bktPKnow);
+  const byStep = new Map();
+  const whyByStep = new Map();
+  for (const a of attempts || []) {
+    const m = /^step:(.+?)(:why)?$/.exec(String(a.learningOutcomeKey || ''));
+    if (!m || !getStep(m[1])) continue;
+    const bucket = m[2] ? whyByStep : byStep;
+    if (!bucket.has(m[1])) bucket.set(m[1], []);
+    bucket.get(m[1]).push(a);
+  }
+  const items = [];
+  for (const [stepId, rows] of byStep) {
+    rows.sort((a, b) => ms(a) - ms(b));
+    const step = getStep(stepId);
+    const result = computeStepState({
+      pKnow: pKnowByKey.get(`step:${stepId}`),
+      attempts: rows.map((r) => ({ correct: r.correct === true, independent: r.independent, evidenceDay: r.evidenceDay, interactionType: r.interactionType }))
+    });
+    const independent = rows.filter((r) => r.independent === true);
+    const correct = independent.filter((r) => r.correct === true).length;
+    const state = result.available ? result.state : null;
+    items.push({
+      stepId,
+      name: stepName(step),
+      strandKey: step.subStrand,
+      strand: sectionTitle(step.subStrand),
+      state,
+      accuracyPercent: pct(correct, independent.length),
+      answers: independent.length,
+      correct,
+      lastSeen: rows[rows.length - 1].createdAt || null,
+      note: state ? noteFor(state, correct, independent.length) : null
+    });
+  }
+  return { items, whyByStep, byStep };
+};
+
+const isWeak = (item) =>
+  item.state === 'Struggling' || item.state === 'Stuck' ||
+  (item.state === 'Building' && item.answers >= BUILDING_WEAK_MIN_ANSWERS && item.accuracyPercent <= BUILDING_WEAK_MAX_PERCENT);
+
+const weakRank = { Stuck: 0, Struggling: 1, Building: 2 };
+
+/** One activity = one step's answers saved close together (a round saves all its items at once). */
+const recentActivities = (byStep) => {
+  const sessions = [];
+  for (const [stepId, rows] of byStep) {
+    const step = getStep(stepId);
+    let current = null;
+    for (const r of rows) {
+      if (current && current.total < 10 && ms(r) - current.lastMs <= ACTIVITY_GAP_MS) {
+        current.total += 1; if (r.correct === true) current.correct += 1; current.lastMs = ms(r); current.at = r.createdAt;
+      } else {
+        current = { stepId, name: stepName(step), strand: sectionTitle(step.subStrand), at: r.createdAt, lastMs: ms(r), correct: r.correct === true ? 1 : 0, total: 1 };
+        sessions.push(current);
+      }
+    }
+  }
+  return sessions.sort((a, b) => b.lastMs - a.lastMs).slice(0, RECENT_ACTIVITY_LIMIT).map(({ lastMs, ...rest }) => rest);
+};
+
 export const buildReportPayload = ({
   learner,
   masteryRows = [],
-  progressRows = [],
   attempts = [],
   stepStates = {},
-  titleById = new Map(),
   generatedAt = new Date().toISOString()
 }) => {
-  const { masteryCounts, strengths: skillStrengths, weaknesses: skillWeaknesses } = classifyMastery(
-    masteryRows,
-    attempts
-  );
-  const attemptStats = summarizeAttempts(attempts);
-  const recentLessons = mapLessonProgress(progressRows, titleById, attempts, masteryRows);
-  const { strengths, weaknesses, steady } = classifyLessons(recentLessons);
-  const scored = recentLessons.filter((row) => row.scorePercentage != null);
   const stepProgress = summarizeSteps(stepStates, learner?.grade);
+  const { items, whyByStep, byStep } = analyseSteps(attempts, masteryRows);
+
+  const strengths = items.filter((i) => STRONG_STATES.includes(i.state))
+    .sort((a, b) => (a.state === b.state ? (b.accuracyPercent ?? 0) - (a.accuracyPercent ?? 0) : a.state === 'Secure' ? -1 : 1));
+  const weaknesses = items.filter(isWeak)
+    .sort((a, b) => (weakRank[a.state] - weakRank[b.state]) || ((a.accuracyPercent ?? 0) - (b.accuracyPercent ?? 0)));
+  const steady = items.filter((i) => i.state && !STRONG_STATES.includes(i.state) && !isWeak(i));
+
+  // Strand breakdown: the learner's grade sections first (so untouched strands show 0), then strands only reached through other grades' steps.
+  const strands = new Map();
+  for (const s of stepProgress.sections) strands.set(s.key, { key: s.key, title: s.title, stepsFinished: s.done, stepsTotal: s.total, stepsStarted: 0, correct: 0, answers: 0, states: {}, whyRight: 0 });
+  const strandFor = (step) => {
+    if (!strands.has(step.subStrand)) {
+      strands.set(step.subStrand, { key: step.subStrand, title: sectionTitle(step.subStrand), stepsFinished: 0, stepsTotal: stepsForSubStrand(step.grade, step.subStrand).length, stepsStarted: 0, correct: 0, answers: 0, states: {}, whyRight: 0 });
+    }
+    return strands.get(step.subStrand);
+  };
+  const startedIds = new Set([...Object.keys(stepStates || {}).filter((id) => getStep(id)), ...byStep.keys()]);
+  const inGrade = new Set(stepProgress.sections.map((s) => s.key));
+  for (const id of startedIds) {
+    const step = getStep(id);
+    const strand = strandFor(step);
+    strand.stepsStarted += 1;
+    if (!inGrade.has(step.subStrand) && stepStates[id]?.status === 'finished') strand.stepsFinished += 1;
+  }
+  for (const item of items) {
+    const strand = strandFor(getStep(item.stepId));
+    strand.answers += item.answers;
+    strand.correct += item.correct;
+    if (item.state) strand.states[item.state] = (strand.states[item.state] || 0) + 1;
+  }
+
+  // "Knows why": the picture why-card saves only right answers (two rows each), so this is a count of right answers, not an accuracy.
+  const whySteps = [];
+  let whyRightTotal = 0;
+  for (const [stepId, rows] of whyByStep) {
+    const ids = new Set(rows.map((r) => String(r.questionId || '').replace(/:1$/, '')).filter(Boolean));
+    const rightCount = ids.size || Math.ceil(rows.length / 2);
+    const step = getStep(stepId);
+    whyRightTotal += rightCount;
+    strandFor(step).whyRight += rightCount;
+    whySteps.push({ stepId, name: stepName(step), strand: sectionTitle(step.subStrand), rightCount });
+  }
+  whySteps.sort((a, b) => b.rightCount - a.rightCount);
+  const whyAskedIds = new Set([...Object.entries(stepStates || {}).filter(([id, st]) => getStep(id) && st?.whyAsked).map(([id]) => id), ...whyByStep.keys()]);
+
+  const attemptsByStep = new Map();
+  for (const [stepId, rows] of byStep) attemptsByStep.set(stepId, rows.map((r) => ({ at: ms(r), correct: r.correct === true, independent: r.independent === true })));
+  const parentHelp = Object.entries(stepStates || {})
+    .filter(([id, st]) => getStep(id) && st?.needsHelp === true && Number.isFinite(st.flaggedAt))
+    .map(([id, st]) => {
+      const step = getStep(id);
+      const result = beforeAfterForStep({ stepId: id, label: stepName(step), state: st, attempts: attemptsByStep.get(id) || [] });
+      return result ? { ...result, strand: sectionTitle(step.subStrand) } : null;
+    })
+    .filter(Boolean);
+
+  const independentAll = items.reduce((n, i) => n + i.answers, 0);
+  const correctAll = items.reduce((n, i) => n + i.correct, 0);
 
   return {
     learner,
@@ -356,52 +207,30 @@ export const buildReportPayload = ({
     summary: {
       stepsFinished: stepProgress.finished,
       stepsTotal: stepProgress.total,
-      lessonsTracked: recentLessons.length,
-      completed: recentLessons.filter((row) => row.completed).length,
-      fullyCompleted: recentLessons.filter((row) => row.fullyCompleted).length,
-      inProgress: recentLessons.filter((row) => !row.completed && (row.progress || 0) > 0).length,
-      averageScore:
-        scored.length > 0
-          ? Math.round(scored.reduce((sum, row) => sum + Number(row.scorePercentage), 0) / scored.length)
-          : null,
-      skillsTracked: masteryRows.length,
+      stepsStarted: startedIds.size,
       strengthsCount: strengths.length,
       weaknessesCount: weaknesses.length,
-      attemptCount: attemptStats.attemptCount,
-      accuracyPercent: attemptStats.accuracyPercent
+      attemptCount: independentAll,
+      accuracyPercent: pct(correctAll, independentAll)
     },
     stepProgress,
-    masteryCounts,
     strengths,
     weaknesses,
     steady,
-    skillsNeedingPractice: skillWeaknesses.slice(0, 12),
-    skillStrengths,
-    bloomBreakdown: attemptStats.bloomBreakdown,
-    modalityBreakdown: attemptStats.modalityBreakdown,
-    bestModality: attemptStats.bestModality,
-    misconceptions: attemptStats.misconceptions,
-    recentLessons: recentLessons.slice(0, 40)
+    strandBreakdown: [...strands.values()].map((s) => ({ ...s, accuracyPercent: pct(s.correct, s.answers) })),
+    recentActivities: recentActivities(byStep),
+    knowsWhy: { rightCount: whyRightTotal, stepsAsked: whyAskedIds.size, steps: whySteps.slice(0, 10) },
+    parentHelp
   };
 };
 
-const skillTallyKey = (item) => item.learningOutcomeKey || item.lessonId || item.skillFocus || 'skill';
-
-const tallySkills = (reports, side) => {
+const tallySteps = (reports, side) => {
   const map = new Map();
   for (const report of reports) {
     const name = report.learner?.name || 'Learner';
-    for (const skill of report[side] || []) {
-      const key = skillTallyKey(skill);
-      if (!map.has(key)) {
-        map.set(key, {
-          skillFocus: skill.skillFocus || skill.title,
-          learningOutcomeKey: skill.learningOutcomeKey || skill.lessonId,
-          learnerCount: 0,
-          learnerNames: []
-        });
-      }
-      const row = map.get(key);
+    for (const item of report[side] || []) {
+      if (!map.has(item.stepId)) map.set(item.stepId, { stepId: item.stepId, name: item.name, strand: item.strand, learnerCount: 0, learnerNames: [] });
+      const row = map.get(item.stepId);
       row.learnerCount += 1;
       if (row.learnerNames.length < 8) row.learnerNames.push(name);
     }
@@ -428,8 +257,8 @@ export const buildClassInsights = (reports = []) => {
 
   return {
     learnerCount: reports.length,
-    commonWeaknesses: tallySkills(reports, 'weaknesses'),
-    commonStrengths: tallySkills(reports, 'strengths'),
+    commonWeaknesses: tallySteps(reports, 'weaknesses'),
+    commonStrengths: tallySteps(reports, 'strengths'),
     needsAttention
   };
 };

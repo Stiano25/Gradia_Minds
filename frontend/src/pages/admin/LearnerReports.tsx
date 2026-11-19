@@ -253,12 +253,12 @@ export const AdminLearnerReports = () => {
                         <div>
                           <h3 className="text-sm font-semibold text-brand-ink mb-2">Shared weaknesses</h3>
                           {insights.commonWeaknesses.length === 0 ? (
-                            <p className="text-sm text-adm-muted">No overlapping weak lessons.</p>
+                            <p className="text-sm text-adm-muted">No shared weak skills.</p>
                           ) : (
                             <ul className="space-y-1.5">
                               {insights.commonWeaknesses.map((item) => (
-                                <li key={item.learningOutcomeKey} className="text-sm text-brand-ink">
-                                  <span className="font-semibold">{item.skillFocus}</span>
+                                <li key={item.stepId} className="text-sm text-brand-ink">
+                                  <span className="font-semibold">{item.name}</span>
                                   <span className="text-adm-muted">
                                     {' '}
                                     · {item.learnerCount} learner{item.learnerCount === 1 ? '' : 's'}
@@ -271,12 +271,12 @@ export const AdminLearnerReports = () => {
                         <div>
                           <h3 className="text-sm font-semibold text-emerald-800 mb-2">Shared strengths</h3>
                           {insights.commonStrengths.length === 0 ? (
-                            <p className="text-sm text-adm-muted">No overlapping strong lessons yet.</p>
+                            <p className="text-sm text-adm-muted">No shared strong skills yet.</p>
                           ) : (
                             <ul className="space-y-1.5">
                               {insights.commonStrengths.map((item) => (
-                                <li key={item.learningOutcomeKey} className="text-sm text-brand-ink">
-                                  <span className="font-semibold">{item.skillFocus}</span>
+                                <li key={item.stepId} className="text-sm text-brand-ink">
+                                  <span className="font-semibold">{item.name}</span>
                                   <span className="text-adm-muted">
                                     {' '}
                                     · {item.learnerCount} learner{item.learnerCount === 1 ? '' : 's'}
@@ -296,8 +296,8 @@ export const AdminLearnerReports = () => {
                                 key={item.id}
                                 className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-100 text-xs font-semibold text-amber-900"
                               >
-                                {item.name} · {item.weaknessesCount} weak lesson
-                                {item.weaknessesCount === 1 ? '' : 's'}
+                                {item.name} · {item.weaknessesCount} skill
+                                {item.weaknessesCount === 1 ? '' : 's'} needing help
                               </li>
                             ))}
                           </ul>

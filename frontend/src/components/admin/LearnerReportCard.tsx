@@ -1,66 +1,51 @@
 import {
-  BLOOM_LABEL,
-  MODALITY_LABEL,
-  STATUS_CLASS,
-  STATUS_LABEL,
-  lessonProgressLabel,
-  rateLabel,
-  retryPhrase,
+  STATE_CLASS,
+  STATE_LABEL,
   type LearnerReport,
-  type LearnerReportLesson,
-  type MasteryStatus,
+  type LearnerReportStep,
+  type PhaseTally,
 } from '@/lib/learnerReport'
 
-const LessonList = ({
+const shortDate = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString() : '—')
+const phaseText = (p: PhaseTally) =>
+  p.enough && p.percentRight != null ? `${p.percentRight}% (${p.correct} of ${p.answers})` : p.answers ? `${p.answers} answers, too few to judge` : 'No answers'
+
+const StepList = ({
   title,
   empty,
-  lessons,
+  steps,
   tone,
 }: {
   title: string
   empty: string
-  lessons: LearnerReportLesson[]
-  tone: 'strength' | 'weakness' | 'steady'
+  steps: LearnerReportStep[]
+  tone: 'strength' | 'weakness'
 }) => (
   <div
     className={`rounded-xl border p-4 ${
-      tone === 'strength'
-        ? 'border-emerald-100 bg-emerald-50/60'
-        : tone === 'weakness'
-          ? 'border-brand-purple-10 bg-brand-purple-10/60'
-          : 'border-adm-line bg-slate-50/60'
+      tone === 'strength' ? 'border-emerald-100 bg-emerald-50/60' : 'border-brand-purple-10 bg-brand-purple-10/60'
     }`}
   >
-    <h3 className="text-sm font-semibold text-brand-ink mb-2">
-      {title}
-    </h3>
-    {lessons.length === 0 ? (
+    <h3 className="text-sm font-semibold text-brand-ink mb-2">{title}</h3>
+    {steps.length === 0 ? (
       <p className="text-sm text-adm-muted">{empty}</p>
     ) : (
       <ul className="space-y-3">
-        {lessons.map((lesson) => (
-          <li key={lesson.lessonId} className="bg-white rounded-xl px-3 py-2.5 border border-white">
-            <p className="text-sm font-semibold text-brand-ink">
-              {tone === 'weakness' ? 'Weakness: ' : tone === 'strength' ? 'Strength: ' : ''}
-              {lesson.title}
-            </p>
+        {steps.map((step) => (
+          <li key={step.stepId} className="bg-white rounded-xl px-3 py-2.5 border border-white">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-semibold text-brand-ink">{step.name}</p>
+              {step.state && (
+                <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold ${STATE_CLASS[step.state]}`}>
+                  {STATE_LABEL[step.state]}
+                </span>
+              )}
+            </div>
             <p className="text-[12px] text-adm-muted mt-0.5">
-              {lesson.firstTryPercent}% first-try, {retryPhrase(lesson.retryCount)}
+              {step.strand} · {step.accuracyPercent != null ? `${step.accuracyPercent}% right` : 'no score'} · {step.answers}{' '}
+              {step.answers === 1 ? 'answer' : 'answers'} · last seen {shortDate(step.lastSeen)}
             </p>
-            {lesson.practiceScorePercent != null &&
-            lesson.practiceScorePercent !== lesson.firstTryPercent ? (
-              <p className="text-[12px] text-adm-muted">{lesson.practiceScorePercent}% with practice credit</p>
-            ) : null}
-            {lesson.misconception ? (
-              <p className="text-[12px] text-amber-900 italic mt-1">Mainly missing: {lesson.misconception}</p>
-            ) : null}
-            {lesson.bktPKnow != null ? (
-              <p className="text-[12px] text-adm-muted mt-1">
-                BKT {Math.round(lesson.bktPKnow * 100)}%
-                {lesson.bktNObservations != null ? ` · ${lesson.bktNObservations} obs` : ''}
-                {lesson.bktSkillFocus ? ` · ${lesson.bktSkillFocus}` : ''}
-              </p>
-            ) : null}
+            {step.note && <p className="text-[12px] text-brand-ink/80 mt-1">{step.note}</p>}
           </li>
         ))}
       </ul>
@@ -69,21 +54,17 @@ const LessonList = ({
 )
 
 export const LearnerReportCard = ({ report }: { report: LearnerReport }) => {
-  const bloomEntries = Object.entries(report.bloomBreakdown || {}).filter(([, pair]) => pair.total > 0)
-  const modalityEntries = Object.entries(report.modalityBreakdown || {}).filter(([, pair]) => pair.total > 0)
-  const masteryEntries = (Object.entries(report.masteryCounts || {}) as Array<[MasteryStatus, number]>).filter(
-    ([, count]) => count > 0
-  )
-  const bestModality = report.bestModality
+  const s = report.summary
+  const strands = (report.strandBreakdown || []).filter((x) => x.stepsTotal > 0 || x.stepsStarted > 0)
   const steady = report.steady || []
+  const why = report.knowsWhy
+  const parentHelp = report.parentHelp || []
 
   return (
     <article className="learner-report-card bg-white border border-adm-line rounded-xl p-5 sm:p-6 print:border print:rounded-none print:shadow-none print:break-after-page">
       <header className="mb-4 pb-4 border-b border-adm-line">
         <p className="text-[12px] font-semibold uppercase tracking-wide text-adm-muted">Learner report</p>
-        <h2 className="text-xl font-semibold text-brand-ink">
-          {report.learner.name || 'Learner'}
-        </h2>
+        <h2 className="text-xl font-semibold text-brand-ink">{report.learner.name || 'Learner'}</h2>
         <p className="text-sm text-adm-muted">
           {report.learner.grade ? `Grade ${report.learner.grade}` : 'No grade set'}
           {report.learner.email ? ` · ${report.learner.email}` : ''}
@@ -93,135 +74,106 @@ export const LearnerReportCard = ({ report }: { report: LearnerReport }) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
         {[
-          {
-            label: 'Steps finished',
-            value: `${report.summary.stepsFinished ?? 0} of ${report.summary.stepsTotal ?? 0}`,
-          },
-          { label: 'Strengths', value: String(report.summary.strengthsCount) },
-          { label: 'Weaknesses', value: String(report.summary.weaknessesCount) },
-          {
-            label: 'Quiz accuracy (all attempts)',
-            value: report.summary.accuracyPercent != null ? `${report.summary.accuracyPercent}%` : '—',
-          },
-          {
-            label: 'Avg lesson score (first try)',
-            value: report.summary.averageScore != null ? `${report.summary.averageScore}%` : '—',
-          },
+          { label: 'Steps finished', value: `${s.stepsFinished} of ${s.stepsTotal}` },
+          { label: 'Strengths', value: String(s.strengthsCount) },
+          { label: 'Needs help', value: String(s.weaknessesCount) },
+          { label: 'Accuracy', value: s.accuracyPercent != null ? `${s.accuracyPercent}%` : '—' },
         ].map((stat) => (
           <div key={stat.label} className="rounded-xl bg-adm-surface border border-adm-line p-3">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-adm-muted leading-tight">
-              {stat.label}
-            </p>
+            <p className="text-[12px] font-semibold uppercase tracking-wide text-adm-muted leading-tight">{stat.label}</p>
             <p className="text-2xl font-semibold text-brand-ink mt-1">{stat.value}</p>
           </div>
         ))}
       </div>
 
-      {report.stepProgress && report.stepProgress.total > 0 && (
+      {s.attemptCount === 0 && <p className="text-sm text-adm-muted mb-5">No answers yet.</p>}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <StepList title="Strengths" empty="No strong skills yet." steps={report.strengths} tone="strength" />
+        <StepList title="Needs help" empty="Nothing needs help right now." steps={report.weaknesses} tone="weakness" />
+      </div>
+
+      {steady.length > 0 && (
         <div className="mb-5">
-          <h3 className="text-sm font-semibold text-brand-ink mb-2">Learning path</h3>
-          <ul className="space-y-1.5">
-            {report.stepProgress.sections.map((section) => (
-              <li key={section.key} className="flex items-center justify-between text-sm">
-                <span className="text-brand-ink">{section.title}</span>
-                <span className="font-semibold text-brand-ink">
-                  {section.done} of {section.total}
-                </span>
+          <h3 className="text-sm font-semibold text-brand-ink mb-2">Getting there</h3>
+          <ul className="flex flex-wrap gap-2">
+            {steady.map((step) => (
+              <li key={step.stepId} className="px-2.5 py-1 rounded-full bg-slate-50 border border-adm-line text-xs text-brand-ink">
+                {step.name}
+                {step.accuracyPercent != null ? ` · ${step.accuracyPercent}%` : ''}
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      {masteryEntries.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-5">
-          {masteryEntries.map(([status, count]) => (
-            <span
-              key={status}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold ${STATUS_CLASS[status]}`}
-            >
-              {STATUS_LABEL[status]} · {count}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-        <LessonList
-          title="Strengths"
-          empty="No lessons at 75% first-try or above yet."
-          lessons={report.strengths}
-          tone="strength"
-        />
-        <LessonList
-          title="Weaknesses"
-          empty="No lessons at 60% first-try or below."
-          lessons={report.weaknesses}
-          tone="weakness"
-        />
+      <div className="mb-5">
+        <h3 className="text-sm font-semibold text-brand-ink mb-2">By topic</h3>
+        {strands.length === 0 ? (
+          <p className="text-sm text-adm-muted">No answers yet.</p>
+        ) : (
+          <ul className="space-y-3">
+            {strands.map((strand) => {
+              const donePct = strand.stepsTotal ? Math.round((strand.stepsFinished / strand.stepsTotal) * 100) : 0
+              const counts = Object.entries(strand.states).filter(([, n]) => (n || 0) > 0)
+              return (
+                <li key={strand.key}>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="font-semibold text-brand-ink">{strand.title}</span>
+                    <span className="text-adm-muted">
+                      {strand.stepsFinished} of {strand.stepsTotal} finished
+                      {strand.accuracyPercent != null ? ` · ${strand.accuracyPercent}% right` : ''}
+                    </span>
+                  </div>
+                  <div className="h-2 rounded-full bg-slate-100 mt-1 overflow-hidden">
+                    <div className="h-full bg-brand-purple" style={{ width: `${donePct}%` }} />
+                  </div>
+                  {counts.length > 0 && (
+                    <p className="text-[12px] text-adm-muted mt-1">
+                      {counts.map(([state, n]) => `${n} ${STATE_LABEL[state as keyof typeof STATE_LABEL].toLowerCase()}`).join(' · ')}
+                    </p>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        )}
       </div>
 
-      {steady.length > 0 && (
-        <div className="mb-5">
-          <LessonList
-            title="Steady"
-            empty=""
-            lessons={steady}
-            tone="steady"
-          />
-        </div>
-      )}
-
-      {(bloomEntries.length > 0 || modalityEntries.length > 0) && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-          {bloomEntries.length > 0 && (
-            <div className="rounded-xl border border-adm-line p-4">
-              <h3 className="text-sm font-semibold text-brand-ink mb-2">Thinking level</h3>
-              <ul className="space-y-1.5">
-                {bloomEntries.map(([level, pair]) => (
-                  <li key={level} className="flex items-center justify-between text-sm">
-                    <span className="text-brand-ink">{BLOOM_LABEL[level] || level}</span>
-                    <span className="font-semibold text-brand-ink">
-                      {rateLabel(pair)} <span className="text-adm-muted font-normal">({pair.correct}/{pair.total})</span>
-                    </span>
+      <div className="mb-5">
+        <h3 className="text-sm font-semibold text-brand-ink mb-2">Knows why</h3>
+        {why.rightCount === 0 && why.stepsAsked === 0 ? (
+          <p className="text-sm text-adm-muted">No “why” questions answered yet.</p>
+        ) : (
+          <>
+            <p className="text-sm text-brand-ink">
+              Answered {why.rightCount} “why” {why.rightCount === 1 ? 'question' : 'questions'} right, across {why.stepsAsked}{' '}
+              {why.stepsAsked === 1 ? 'skill' : 'skills'}.
+            </p>
+            {why.steps.length > 0 && (
+              <ul className="mt-2 space-y-1">
+                {why.steps.map((step) => (
+                  <li key={step.stepId} className="flex items-center justify-between text-sm">
+                    <span className="text-brand-ink">{step.name}</span>
+                    <span className="text-adm-muted">{step.rightCount} right</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
-          {modalityEntries.length > 0 && (
-            <div className="rounded-xl border border-adm-line p-4">
-              <h3 className="text-sm font-semibold text-brand-ink mb-2">How they learn best</h3>
-              {bestModality ? (
-                <p className="text-xs text-adm-muted mb-2">
-                  Works best with {MODALITY_LABEL[bestModality] || bestModality}
-                </p>
-              ) : null}
-              <ul className="space-y-1.5">
-                {modalityEntries.map(([modality, pair]) => (
-                  <li key={modality} className="flex items-center justify-between text-sm">
-                    <span className="text-brand-ink">{MODALITY_LABEL[modality] || modality}</span>
-                    <span className="font-semibold text-brand-ink">
-                      {rateLabel(pair)} <span className="text-adm-muted font-normal">({pair.correct}/{pair.total})</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
+            )}
+          </>
+        )}
+      </div>
 
-      {report.misconceptions.length > 0 && (
+      {parentHelp.length > 0 && (
         <div className="mb-5">
-          <h3 className="text-sm font-semibold text-brand-ink mb-2">Common mistakes</h3>
-          <ul className="flex flex-wrap gap-2">
-            {report.misconceptions.map((item) => (
-              <li
-                key={item.key}
-                className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-100 text-xs font-semibold text-amber-900"
-              >
-                {item.key} · {item.count}
+          <h3 className="text-sm font-semibold text-brand-ink mb-2">Parent help (before and after)</h3>
+          <ul className="space-y-2">
+            {parentHelp.map((item) => (
+              <li key={item.stepId} className="rounded-xl border border-amber-100 bg-amber-50/60 px-3 py-2">
+                <p className="text-sm font-semibold text-brand-ink">{item.label}</p>
+                <p className="text-[12px] text-adm-muted">Before it was flagged: {phaseText(item.phases.A)}</p>
+                <p className="text-[12px] text-adm-muted">Flagged, parent not yet opened: {phaseText(item.phases.B)}</p>
+                <p className="text-[12px] text-adm-muted">After the parent opened it: {phaseText(item.phases.C)}</p>
               </li>
             ))}
           </ul>
@@ -229,22 +181,19 @@ export const LearnerReportCard = ({ report }: { report: LearnerReport }) => {
       )}
 
       <div>
-        <h3 className="text-sm font-semibold text-brand-ink mb-2">Recent lessons</h3>
-        {report.recentLessons.length === 0 ? (
-          <p className="text-sm text-adm-muted">No lesson progress yet.</p>
+        <h3 className="text-sm font-semibold text-brand-ink mb-2">Recent activities</h3>
+        {report.recentActivities.length === 0 ? (
+          <p className="text-sm text-adm-muted">No answers yet.</p>
         ) : (
           <ul className="space-y-2">
-            {report.recentLessons.slice(0, 12).map((lesson) => (
-              <li
-                key={lesson.lessonId}
-                className="flex items-center justify-between gap-3 rounded-xl border border-adm-line px-3 py-2"
-              >
+            {report.recentActivities.map((a, i) => (
+              <li key={`${a.stepId}-${a.at}-${i}`} className="flex items-center justify-between gap-3 rounded-xl border border-adm-line px-3 py-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-brand-ink truncate">{lesson.title}</p>
-                  <p className="text-[12px] text-adm-muted">{lessonProgressLabel(lesson)}</p>
+                  <p className="text-sm font-semibold text-brand-ink truncate">{a.name}</p>
+                  <p className="text-[12px] text-adm-muted">{shortDate(a.at)}</p>
                 </div>
                 <span className="text-sm font-semibold text-brand-purple shrink-0">
-                  {lesson.scorePercentage != null ? `${lesson.scorePercentage}%` : '—'}
+                  {a.correct} of {a.total}
                 </span>
               </li>
             ))}
