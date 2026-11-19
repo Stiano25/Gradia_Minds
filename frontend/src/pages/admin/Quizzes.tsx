@@ -1,21 +1,19 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useQuizStore } from '@/store/useQuizStore'
-import { Link } from 'react-router-dom'
-import { ArrowLeft, Plus, PencilSimple, Trash, Question, MagnifyingGlass } from '@phosphor-icons/react'
+import { Plus, PencilSimple, Trash, Question } from '@phosphor-icons/react'
 import { DeleteModal } from '@/components/modals/DeleteModal'
 import { QuizFormModal } from '@/components/modals/QuizFormModal'
+import { Button } from '@/components/admin/ui/Button'
+import { PageHeader } from '@/components/admin/ui/PageHeader'
+import { ItemCard, IconAction, CardGridSkeleton, cardGridCls } from '@/components/admin/ui/ItemCard'
+import { EmptyState, Notice, SelectInput, StatusPill, Toolbar } from '@/components/admin/ui/primitives'
+import { toast } from '@/store/useToastStore'
 import { Quiz } from '@/types'
 
+const errText = (e: unknown, fallback: string) => (e instanceof Error && e.message ? e.message : fallback)
+
 export const AdminQuizzes = () => {
-  const {
-    quizzes,
-    isLoading,
-    error,
-    fetchQuizzes,
-    deleteQuiz,
-    addQuiz,
-    updateQuiz,
-  } = useQuizStore()
+  const { quizzes, isLoading, error, fetchQuizzes, deleteQuiz, addQuiz, updateQuiz } = useQuizStore()
   const [searchQuery, setSearchQuery] = useState('')
   const [filterGrade, setFilterGrade] = useState<string>('all')
   const [filterDifficulty, setFilterDifficulty] = useState<string>('all')
@@ -35,9 +33,9 @@ export const AdminQuizzes = () => {
   }, [fetchQuizzes])
 
   const filteredQuizzes = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
     return quizzes.filter((quiz) => {
-      if (searchQuery && !quiz.title.toLowerCase().includes(searchQuery.toLowerCase()) &&
-          !quiz.description?.toLowerCase().includes(searchQuery.toLowerCase())) {
+      if (q && !quiz.title.toLowerCase().includes(q) && !quiz.description?.toLowerCase().includes(q)) {
         return false
       }
       if (filterGrade !== 'all' && quiz.grade !== filterGrade) return false
@@ -46,8 +44,11 @@ export const AdminQuizzes = () => {
     })
   }, [quizzes, searchQuery, filterGrade, filterDifficulty])
 
-  const handleDeleteClick = (quiz: Quiz) => {
-    setDeleteModal({ isOpen: true, quiz })
+  const filtering = searchQuery.trim() !== '' || filterGrade !== 'all' || filterDifficulty !== 'all'
+  const clearFilters = () => {
+    setSearchQuery('')
+    setFilterGrade('all')
+    setFilterDifficulty('all')
   }
 
   const handleDeleteConfirm = async () => {
@@ -55,18 +56,13 @@ export const AdminQuizzes = () => {
     setIsDeleting(true)
     try {
       await deleteQuiz(deleteModal.quiz.id)
+      toast.success('The quiz was deleted.', 'Quiz deleted')
+      setDeleteModal({ isOpen: false, quiz: null })
+    } catch (err) {
+      toast.error(errText(err, 'Could not delete the quiz.'), 'Delete failed')
     } finally {
       setIsDeleting(false)
-      setDeleteModal({ isOpen: false, quiz: null })
     }
-  }
-
-  const handleAddClick = () => {
-    setFormModal({ isOpen: true, quiz: null })
-  }
-
-  const handleEditClick = (quiz: Quiz) => {
-    setFormModal({ isOpen: true, quiz })
   }
 
   const handleSave = async (quizData: Omit<Quiz, 'id' | 'createdAt' | 'updatedAt'>) => {
@@ -74,186 +70,140 @@ export const AdminQuizzes = () => {
     try {
       if (formModal.quiz?.id) {
         await updateQuiz(formModal.quiz.id, quizData)
+        toast.success('Your changes are saved.', 'Quiz updated')
       } else {
         await addQuiz(quizData)
+        toast.success('The quiz was added.', 'Quiz created')
       }
       setFormModal({ isOpen: false, quiz: null })
+    } catch (err) {
+      toast.error(errText(err, 'Could not save the quiz.'), 'Save failed')
     } finally {
       setIsSaving(false)
     }
   }
 
+  const showSkeleton = isLoading && quizzes.length === 0
+
   return (
     <div className="adm-rise">
-      <div>
-        <div>
+      <PageHeader
+        title="Quizzes"
+        description="Quizzes that check what a learner has understood. Search by title, or narrow by grade and difficulty."
+        actions={
+          <Button icon={Plus} onClick={() => setFormModal({ isOpen: true, quiz: null })}>
+            Add quiz
+          </Button>
+        }
+      />
+
+      <Toolbar
+        search={searchQuery}
+        onSearch={setSearchQuery}
+        placeholder="Search quizzes"
+        count={`${filteredQuizzes.length} of ${quizzes.length} ${quizzes.length === 1 ? 'quiz' : 'quizzes'}`}
+        filters={
           <>
-            <div className="space-y-4">
-              {/* Header */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <Link
-                    to="/admin"
-                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
-                  >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
-                  </Link>
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
-                      <Question className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                    </div>
-                    <div>
-                      <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
-                        Manage Quizzes
-                      </h1>
-                      <p className="text-xs text-adm-muted hidden sm:block">
-                        Create, edit, and organize assessment quizzes
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <button
-                  onClick={handleAddClick}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-brand-purple text-white font-semibold hover:bg-[#4E3593] transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
-                >
-                  <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  <span className="hidden sm:inline">Add Quiz</span>
-                  <span className="sm:hidden">Add</span>
-                </button>
-              </div>
-
-              {/* Search & Filters */}
-              <div>
-                <div className="space-y-3">
-                  <div className="relative">
-                    <MagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-adm-muted" />
-                    <input
-                      type="text"
-                      placeholder="Search quizzes..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    <select
-                      value={filterGrade}
-                      onChange={(e) => setFilterGrade(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                    >
-                      <option value="all">All Grades</option>
-                      <option value="K">Kindergarten</option>
-                      <option value="1">Grade 1</option>
-                      <option value="2">Grade 2</option>
-                      <option value="3">Grade 3</option>
-                      <option value="4">Grade 4</option>
-                      <option value="5">Grade 5</option>
-                      <option value="6">Grade 6</option>
-                      <option value="11">Grade 11</option>
-                    </select>
-                    <select
-                      value={filterDifficulty}
-                      onChange={(e) => setFilterDifficulty(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                    >
-                      <option value="all">All Difficulties</option>
-                      <option value="beginner">Beginner</option>
-                      <option value="intermediate">Intermediate</option>
-                      <option value="advanced">Advanced</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              {/* Quizzes Grid */}
-              {isLoading && filteredQuizzes.length === 0 ? (
-                <div className="bg-white rounded-xl border border-adm-line p-12 text-center">
-                  <p className="text-lg font-semibold text-brand-ink">
-                    Loading quizzes...
-                  </p>
-                </div>
-              ) : error && quizzes.length === 0 ? (
-                <div className="bg-red-50 rounded-xl border border-red-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-red-700 mb-2">
-                    Failed to load quizzes
-                  </p>
-                  <p className="text-sm text-red-600">
-                    {error}
-                  </p>
-                </div>
-              ) : filteredQuizzes.length > 0 ? (
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-                  {filteredQuizzes.map((quiz) => (
-                    <div
-                      key={quiz.id}
-                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-brand-purple-40 transition-all"
-                    >
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
-                          <Question className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-                        </div>
-                        <div className="flex gap-1.5">
-                          <button
-                            onClick={() => handleEditClick(quiz)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-purple-10 hover:bg-brand-purple-20 flex items-center justify-center transition-all"
-                          >
-                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-purple" />
-                          </button>
-                          <button
-                            onClick={() => handleDeleteClick(quiz)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
-                          >
-                            <Trash className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
-                          </button>
-                        </div>
-                      </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-1.5 line-clamp-2">
-                        {quiz.title}
-                      </h3>
-                      <p className="text-xs text-adm-muted mb-3 line-clamp-2 hidden sm:block">
-                        {quiz.description || 'No description'}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 mb-2">
-                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-brand-purple text-brand-purple rounded-full">
-                          G{quiz.grade}
-                        </span>
-                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-brand-purple text-emerald-700 rounded-full capitalize">
-                          {quiz.difficulty?.slice(0, 3) || 'n/a'}
-                        </span>
-                      </div>
-                      <div className="text-xs text-adm-muted">
-                        {quiz.questions?.length || 0} question{(quiz.questions?.length || 0) !== 1 ? 's' : ''}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : !isLoading ? (
-                <div className="bg-white rounded-xl border border-adm-line p-12 text-center">
-                  <p className="text-lg font-semibold text-brand-ink mb-2">
-                    No quizzes found
-                  </p>
-                  <p className="text-sm text-adm-muted">
-                    Create your first quiz or adjust your search filters
-                  </p>
-                </div>
-              ) : null}
-            </div>
+            <SelectInput aria-label="Filter by grade" value={filterGrade} onChange={(e) => setFilterGrade(e.target.value)} className="w-44">
+              <option value="all">All grades</option>
+              <option value="K">Kindergarten</option>
+              {['1', '2', '3', '4', '5', '6', '11'].map((g) => (
+                <option key={g} value={g}>
+                  Grade {g}
+                </option>
+              ))}
+            </SelectInput>
+            <SelectInput
+              aria-label="Filter by difficulty"
+              value={filterDifficulty}
+              onChange={(e) => setFilterDifficulty(e.target.value)}
+              className="w-44"
+            >
+              <option value="all">All difficulties</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </SelectInput>
           </>
-        </div>
-      </div>
+        }
+      />
 
-      {/* Delete Modal */}
+      {error && (
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <Notice tone="danger">{error}</Notice>
+          </div>
+          <Button variant="secondary" onClick={() => fetchQuizzes()}>
+            Try again
+          </Button>
+        </div>
+      )}
+
+      {showSkeleton ? (
+        <CardGridSkeleton />
+      ) : filteredQuizzes.length > 0 ? (
+        <div className={cardGridCls}>
+          {filteredQuizzes.map((quiz, i) => {
+            const n = quiz.questions?.length || 0
+            return (
+              <ItemCard
+                key={quiz.id}
+                index={i}
+                icon={Question}
+                title={quiz.title}
+                description={quiz.description || 'No description'}
+                pills={
+                  <>
+                    <StatusPill tone="info">{quiz.grade === 'K' ? 'Kindergarten' : `Grade ${quiz.grade}`}</StatusPill>
+                    {quiz.difficulty && (
+                      <StatusPill tone={quiz.difficulty === 'advanced' ? 'warning' : quiz.difficulty === 'intermediate' ? 'neutral' : 'success'}>
+                        <span className="capitalize">{quiz.difficulty}</span>
+                      </StatusPill>
+                    )}
+                  </>
+                }
+                meta={`${n} ${n === 1 ? 'question' : 'questions'}`}
+                actions={
+                  <>
+                    <IconAction icon={PencilSimple} label={`Edit ${quiz.title}`} onClick={() => setFormModal({ isOpen: true, quiz })} />
+                    <IconAction icon={Trash} label={`Delete ${quiz.title}`} danger onClick={() => setDeleteModal({ isOpen: true, quiz })} />
+                  </>
+                }
+              />
+            )
+          })}
+        </div>
+      ) : (
+        <div className="rounded-[18px] bg-white shadow-adm-card">
+          <EmptyState
+            icon={Question}
+            title={filtering ? 'No quizzes match' : 'No quizzes yet'}
+            body={filtering ? 'Try a different word, or clear the filters.' : 'Add your first quiz to get started.'}
+            action={
+              filtering ? (
+                <Button variant="secondary" onClick={clearFilters}>
+                  Clear search and filters
+                </Button>
+              ) : (
+                <Button icon={Plus} onClick={() => setFormModal({ isOpen: true, quiz: null })}>
+                  Add quiz
+                </Button>
+              )
+            }
+          />
+        </div>
+      )}
+
       <DeleteModal
         isOpen={deleteModal.isOpen}
         onClose={() => setDeleteModal({ isOpen: false, quiz: null })}
         onConfirm={handleDeleteConfirm}
-        title="Delete Quiz"
-        description="This will permanently delete this quiz. This action cannot be undone."
+        title="Delete this quiz?"
+        description="This permanently deletes the quiz. It cannot be undone."
         itemName={deleteModal.quiz?.title}
         isLoading={isDeleting}
       />
 
-      {/* Form Modal */}
       <QuizFormModal
         isOpen={formModal.isOpen}
         onClose={() => setFormModal({ isOpen: false, quiz: null })}
@@ -264,10 +214,3 @@ export const AdminQuizzes = () => {
     </div>
   )
 }
-
-
-
-
-
-
-

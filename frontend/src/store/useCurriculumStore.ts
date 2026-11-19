@@ -8,9 +8,6 @@ interface CurriculumState {
   error: string | null
   fetchCurriculumDesigns: () => Promise<void>
   fetchCurriculumDesignsByGrade: (grade: Grade) => Promise<void>
-  addCurriculumDesign: (design: Omit<CurriculumDesign, 'id' | 'createdAt' | 'updatedAt'>) => Promise<void>
-  updateCurriculumDesign: (id: string, design: Partial<CurriculumDesign>) => Promise<void>
-  deleteCurriculumDesign: (id: string) => Promise<void>
   getCurriculumDesignById: (id: string) => CurriculumDesign | undefined
   getCurriculumDesignsByGrade: (grade: Grade) => CurriculumDesign[]
   getGrades: () => Grade[]
@@ -40,50 +37,6 @@ export const useCurriculumStore = create<CurriculumState>((set, get) => ({
     } catch (error) {
       console.error('Error fetching curriculum designs by grade:', error)
       set({ error: error instanceof Error ? error.message : 'Failed to fetch curriculum designs', isLoading: false })
-    }
-  },
-  
-  addCurriculumDesign: async (designData) => {
-    set({ isLoading: true, error: null })
-    try {
-      const newDesign = await api.admin.createCurriculumDesign(designData)
-      set((state) => ({ curriculumDesigns: [...state.curriculumDesigns, newDesign], isLoading: false }))
-    } catch (error) {
-      console.error('Error creating curriculum design:', error)
-      set({ error: error instanceof Error ? error.message : 'Failed to create curriculum design', isLoading: false })
-      throw error
-    }
-  },
-  
-  updateCurriculumDesign: async (id, updates) => {
-    set({ isLoading: true, error: null })
-    try {
-      const updatedDesign = await api.admin.updateCurriculumDesign(id, updates)
-      set((state) => ({
-        curriculumDesigns: state.curriculumDesigns.map((design) =>
-          design.id === id ? updatedDesign : design
-        ),
-        isLoading: false
-      }))
-    } catch (error) {
-      console.error('Error updating curriculum design:', error)
-      set({ error: error instanceof Error ? error.message : 'Failed to update curriculum design', isLoading: false })
-      throw error
-    }
-  },
-  
-  deleteCurriculumDesign: async (id) => {
-    set({ isLoading: true, error: null })
-    try {
-      await api.admin.deleteCurriculumDesign(id)
-      set((state) => ({
-        curriculumDesigns: state.curriculumDesigns.filter((design) => design.id !== id),
-        isLoading: false
-      }))
-    } catch (error) {
-      console.error('Error deleting curriculum design:', error)
-      set({ error: error instanceof Error ? error.message : 'Failed to delete curriculum design', isLoading: false })
-      throw error
     }
   },
   

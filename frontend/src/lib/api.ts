@@ -6,13 +6,10 @@ import type {
   Strand,
   SubStrand,
   Unit,
-  Lesson,
   Note,
   Quiz,
   LearnerProfile,
   AdminDashboardMetrics,
-  CreateCurriculumDesignInput,
-  UpdateCurriculumDesignInput,
   CreateSubjectInput,
   UpdateSubjectInput,
   CreateStrandInput,
@@ -146,12 +143,6 @@ class ApiClient {
     getCurriculumDesign: (id: string) => this.request<CurriculumDesign>(`/admin/curriculum/${id}`),
     getCurriculumDesignsByGrade: (grade: string) => 
       this.request<CurriculumDesign[]>(`/admin/curriculum/grade/${grade}`),
-    createCurriculumDesign: (data: CreateCurriculumDesignInput | Record<string, unknown>) => 
-      this.request<CurriculumDesign>('/admin/curriculum', { method: 'POST', body: JSON.stringify(data) }),
-    updateCurriculumDesign: (id: string, data: UpdateCurriculumDesignInput | Record<string, unknown>) => 
-      this.request<CurriculumDesign>(`/admin/curriculum/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-    deleteCurriculumDesign: (id: string) => 
-      this.request<{ message: string }>(`/admin/curriculum/${id}`, { method: 'DELETE' }),
 
     // Subjects
     getSubjects: () => this.request<Subject[]>('/admin/subjects'),
@@ -279,9 +270,6 @@ class ApiClient {
       this.request<SubStrand>(`/admin/sub-strands/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
     deleteSubStrand: (id: string) => 
       this.request<{ message: string }>(`/admin/sub-strands/${id}`, { method: 'DELETE' }),
-
-    // Lessons
-    getLessons: () => this.request<Lesson[]>('/admin/lessons'),
 
     // Notes
     getNotes: () => this.request<Note[]>('/admin/notes'),

@@ -409,8 +409,18 @@ export const Toolbar = ({
         onChange={(e) => onSearch(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className={`${controlCls} !bg-white pl-10`}
+        className={`${controlCls} !bg-white pl-10 ${search ? 'pr-10' : ''} [&::-webkit-search-cancel-button]:hidden`}
       />
+      {search && (
+        <button
+          type="button"
+          onClick={() => onSearch('')}
+          aria-label="Clear search"
+          className="press absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+        >
+          <X size={14} weight="bold" aria-hidden />
+        </button>
+      )}
     </div>
     {filters && <div className="flex flex-wrap items-center gap-3 [&_button]:!bg-white">{filters}</div>}
     {count && <p className="tnum text-[13px] text-adm-muted sm:ml-auto">{count}</p>}

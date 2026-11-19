@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react'
 import { Modal } from './Modal'
 import { Quiz, QuizQuestion, Grade, Difficulty } from '@/types'
-import { FloppyDisk, X, Plus, Trash, Question } from '@phosphor-icons/react'
+import { FloppyDisk, Plus, Trash, Question } from '@phosphor-icons/react'
 import { toast } from '@/store/useToastStore'
+import { Button } from '@/components/admin/ui/Button'
+import { Field, TextInput, TextArea, SelectInput } from '@/components/admin/ui/primitives'
+
+const FORM_ID = 'quiz-form'
 
 interface QuizFormModalProps {
   isOpen: boolean
@@ -169,280 +173,191 @@ export const QuizFormModal = ({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={quiz ? 'Edit Quiz' : 'Create New Quiz'} size="lg">
-      <form onSubmit={handleSubmit} className="space-y-6 max-h-[80vh] overflow-y-auto pr-2">
-        {/* Basic Information */}
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={quiz ? 'Edit quiz' : 'New quiz'}
+      size="lg"
+      preventClose={isLoading}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose} disabled={isLoading}>
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            form={FORM_ID}
+            icon={FloppyDisk}
+            loading={isLoading}
+            disabled={!formData.title.trim() || questions.length === 0}
+          >
+            {quiz ? 'Save changes' : 'Create quiz'}
+          </Button>
+        </>
+      }
+    >
+      <form id={FORM_ID} onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-            Basic Information
-          </h3>
-
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Quiz Title *
-            </label>
-            <input
-              type="text"
-              value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Description
-            </label>
-            <textarea
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              rows={2}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Grade *
-              </label>
-              <select
-                value={formData.grade}
-                onChange={(e) => setFormData({ ...formData, grade: e.target.value as Grade })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                required
-              >
+          <Field label="Quiz title" required>
+            <TextInput value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} required />
+          </Field>
+          <Field label="Description">
+            <TextArea value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} rows={2} />
+          </Field>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field label="Grade" required>
+              <SelectInput value={formData.grade} onChange={(e) => setFormData({ ...formData, grade: e.target.value as Grade })}>
                 {grades.map((g) => (
                   <option key={g} value={g}>
                     {g === 'K' ? 'Kindergarten' : `Grade ${g}`}
                   </option>
                 ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Difficulty *
-              </label>
-              <select
-                value={formData.difficulty}
-                onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as Difficulty })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                required
-              >
+              </SelectInput>
+            </Field>
+            <Field label="Difficulty" required>
+              <SelectInput value={formData.difficulty} onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as Difficulty })}>
                 {difficulties.map((d) => (
                   <option key={d} value={d}>
                     {d.charAt(0).toUpperCase() + d.slice(1)}
                   </option>
                 ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Passing Score (%) *
-              </label>
-              <input
+              </SelectInput>
+            </Field>
+            <Field label="Passing score (%)" required>
+              <TextInput
                 type="number"
-                value={formData.passingScore}
-                onChange={(e) => setFormData({ ...formData, passingScore: parseInt(e.target.value) || 70 })}
                 min="0"
                 max="100"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                value={formData.passingScore}
+                onChange={(e) => setFormData({ ...formData, passingScore: parseInt(e.target.value) || 70 })}
                 required
               />
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Time Limit (min)
-              </label>
-              <input
+            </Field>
+            <Field label="Time limit (minutes)">
+              <TextInput
                 type="number"
+                min="0"
                 value={formData.timeLimit}
                 onChange={(e) => setFormData({ ...formData, timeLimit: e.target.value })}
-                min="0"
                 placeholder="No limit"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
               />
-            </div>
+            </Field>
           </div>
         </div>
 
-        {/* Questions */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Question className="w-5 h-5 text-brand-purple" />
-              <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-                Questions ({questions.length})
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={addQuestion}
-              className="px-3 py-1.5 rounded-lg bg-brand-purple text-white text-xs font-semibold hover:bg-brand-purple transition-all flex items-center gap-1.5"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Add Question
-            </button>
+        <section className="space-y-4 border-t border-adm-line pt-6">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="flex items-center gap-2 font-display text-[16px] font-semibold">
+              <Question size={18} className="text-brand-purple" aria-hidden />
+              Questions ({questions.length})
+            </h3>
+            <Button variant="secondary" size="sm" icon={Plus} onClick={addQuestion}>
+              Add question
+            </Button>
           </div>
 
           {questions.length === 0 ? (
-            <div className="p-6 bg-adm-surface rounded-xl border border-adm-line text-center">
-              <p className="text-sm text-adm-muted">
-                No questions added yet. Click "Add Question" to get started.
-              </p>
+            <div className="rounded-2xl bg-adm-surface p-6 text-center text-[14px] text-adm-muted">
+              No questions yet. Choose "Add question" to start.
             </div>
           ) : (
             <div className="space-y-4">
               {questions.map((question, qIndex) => (
-                <div key={question.id} className="p-4 bg-white rounded-[12px] border border-adm-line space-y-3">
-                  <div className="flex items-start justify-between">
-                    <span className="text-xs font-semibold text-brand-purple">
-                      Question {qIndex + 1}
-                    </span>
+                <div key={question.id} className="adm-rise space-y-4 rounded-2xl bg-adm-surface p-4 sm:p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[13px] font-semibold text-brand-purple">Question {qIndex + 1}</span>
                     <button
                       type="button"
                       onClick={() => removeQuestion(question.id)}
-                      className="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
+                      aria-label={`Remove question ${qIndex + 1}`}
+                      className="press flex h-9 w-9 items-center justify-center rounded-lg text-deep-coral hover:bg-tint-coral"
                     >
-                      <Trash className="w-3 h-3 text-red-600" />
+                      <Trash size={16} aria-hidden />
                     </button>
                   </div>
 
-                  {/* Question Text */}
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-ink mb-1.5">
-                      Question Text *
-                    </label>
-                    <textarea
+                  <Field label="Question text" required>
+                    <TextArea
                       value={question.question}
                       onChange={(e) => updateQuestion(question.id, { question: e.target.value })}
                       rows={2}
-                      className="w-full px-3 py-2 rounded-[10px] bg-adm-surface border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+                      className="!bg-white"
                       required
                     />
-                  </div>
+                  </Field>
 
-                  {/* Options */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="block text-xs font-semibold text-brand-ink">
-                        Options * (Select correct answer)
-                      </label>
+                      <span className="text-[13px] font-medium">
+                        Options <span className="text-brand-berry">*</span>
+                        <span className="ml-1 font-normal text-adm-muted">(select the correct one)</span>
+                      </span>
                       {question.options && question.options.length < 6 && (
                         <button
                           type="button"
                           onClick={() => addOption(question.id)}
-                          className="text-xs text-brand-purple hover:text-brand-purple font-semibold"
+                          className="press rounded-lg px-2 py-1 text-[13px] font-medium text-brand-purple hover:bg-brand-purple-10"
                         >
-                          + Add Option
+                          + Add option
                         </button>
                       )}
                     </div>
                     {question.options?.map((option, optIndex) => (
-                      <div key={optIndex} className="flex items-center gap-2">
+                      <div key={optIndex} className="flex items-center gap-3">
                         <input
                           type="radio"
                           name={`correct-${question.id}`}
                           checked={question.correctAnswerIndex === optIndex}
                           onChange={() => updateQuestion(question.id, { correctAnswerIndex: optIndex })}
-                          className="w-4 h-4 text-brand-purple border border-adm-line-strong focus:ring-2 focus:ring-brand-purple-10"
+                          aria-label={`Option ${optIndex + 1} is correct`}
+                          className="h-5 w-5 shrink-0 accent-brand-purple"
                         />
-                        <input
-                          type="text"
-                          value={typeof option === 'string' ? option : (option?.text || '')}
+                        <TextInput
+                          value={typeof option === 'string' ? option : option?.text || ''}
                           onChange={(e) => updateOption(question.id, optIndex, e.target.value)}
                           placeholder={`Option ${optIndex + 1}`}
-                          className="flex-1 px-3 py-1.5 rounded-[8px] bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                          className="flex-1 !bg-white"
                           required
                         />
                         {question.options && question.options.length > 2 && (
                           <button
                             type="button"
                             onClick={() => removeOption(question.id, optIndex)}
-                            className="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
+                            aria-label={`Remove option ${optIndex + 1}`}
+                            className="press flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-deep-coral hover:bg-tint-coral"
                           >
-                            <Trash className="w-3 h-3 text-red-600" />
+                            <Trash size={16} aria-hidden />
                           </button>
                         )}
                       </div>
                     ))}
                   </div>
 
-                  {/* Explanation */}
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-ink mb-1.5">
-                      Explanation * (Why this answer is correct)
-                    </label>
-                    <textarea
+                  <Field label="Explanation" hint="Why this answer is correct" required>
+                    <TextArea
                       value={question.explanation}
                       onChange={(e) => updateQuestion(question.id, { explanation: e.target.value })}
                       rows={2}
-                      placeholder="Explain why this answer is correct..."
-                      className="w-full px-3 py-2 rounded-[10px] bg-adm-surface border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+                      className="!bg-white"
                       required
                     />
-                  </div>
+                  </Field>
 
-                  {/* Points */}
-                  <div>
-                    <label className="block text-xs font-semibold text-brand-ink mb-1.5">
-                      Points
-                    </label>
-                    <input
+                  <Field label="Points">
+                    <TextInput
                       type="number"
+                      min="1"
                       value={question.points}
                       onChange={(e) => updateQuestion(question.id, { points: parseInt(e.target.value) || 1 })}
-                      min="1"
-                      className="w-full px-3 py-1.5 rounded-[8px] bg-adm-surface border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                      className="!bg-white sm:w-32"
                     />
-                  </div>
+                  </Field>
                 </div>
               ))}
             </div>
           )}
-        </div>
-
-        {/* Actions */}
-        <div className="flex items-center gap-3 pt-4 border-t-2 border-adm-line">
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={isLoading}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-white border border-adm-line hover:bg-adm-surface transition-all text-sm font-semibold text-brand-ink disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <X className="w-4 h-4 inline mr-2" />
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isLoading || !formData.title.trim() || questions.length === 0}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
-          >
-            {isLoading ? (
-              <>
-                <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2" />
-                Saving...
-              </>
-            ) : (
-              <>
-                <FloppyDisk className="w-4 h-4 inline mr-2" />
-                {quiz ? 'Update' : 'Create'} Quiz
-              </>
-            )}
-          </button>
-        </div>
+        </section>
       </form>
     </Modal>
   )
 }
-
-
-
-
-
-
-

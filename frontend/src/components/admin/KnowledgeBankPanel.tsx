@@ -1,8 +1,22 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Subject, Grade } from '@/types'
 import { api } from '@/lib/api'
-import { UploadSimple, Trash, CircleNotch, Books } from '@phosphor-icons/react'
+import { UploadSimple, Trash, FilePdf, Books } from '@phosphor-icons/react'
 import { toast } from '@/store/useToastStore'
+import { Button } from '@/components/admin/ui/Button'
+import {
+  ConfirmDialog,
+  EmptyState,
+  Field,
+  Notice,
+  Panel,
+  SectionTitle,
+  SelectInput,
+  Skel,
+  StatusPill,
+  TextInput,
+  Toolbar,
+} from '@/components/admin/ui/primitives'
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
@@ -24,23 +38,33 @@ type Props = {
   compact?: boolean
 }
 
+const sourceLabel = (s?: string) => (s === 'past_paper' ? 'Past paper' : s === 'notes' ? 'Notes' : 'Exam')
+const statusTone = (s: string) => (s === 'ready' ? 'success' : s === 'failed' ? 'danger' : 'warning')
+
 export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
   const [docs, setDocs] = useState<KnowledgeDoc[]>([])
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
   const [title, setTitle] = useState('')
   const [grade, setGrade] = useState<Grade | ''>('')
   const [subjectId, setSubjectId] = useState('')
   const [sourceType, setSourceType] = useState<'exam' | 'past_paper' | 'notes'>('exam')
   const [file, setFile] = useState<File | null>(null)
+  const [search, setSearch] = useState('')
+  const [toDelete, setToDelete] = useState<KnowledgeDoc | null>(null)
+  const [deleting, setDeleting] = useState(false)
+  const fileInput = useRef<HTMLInputElement>(null)
 
   const loadDocs = async () => {
     setLoading(true)
+    setLoadError(null)
     try {
       const list = (await api.admin.listKnowledge()) as KnowledgeDoc[]
       setDocs(Array.isArray(list) ? list : [])
     } catch (err) {
       console.error('Failed to load knowledge bank:', err)
+      setLoadError(err instanceof Error ? err.message : 'Could not load the exam bank.')
     } finally {
       setLoading(false)
     }
@@ -49,6 +73,16 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
   useEffect(() => {
     loadDocs()
   }, [])
+
+  const visible = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    if (!q) return docs
+    return docs.filter((d) =>
+      [d.title, d.subject_name, d.source_type, d.grade ? `grade ${d.grade}` : '', d.status].some((v) =>
+        (v || '').toLowerCase().includes(q)
+      )
+    )
+  }, [docs, search])
 
   const handleUpload = async () => {
     if (!file) {
@@ -67,11 +101,9 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
       })
       setFile(null)
       setTitle('')
+      if (fileInput.current) fileInput.current.value = ''
       await loadDocs()
-      toast.success(
-        'Document ingested. New lesson generation will use it for quiz style grounding.',
-        'Knowledge Ingested'
-      )
+      toast.success('Document added. New step content can now use it for question style.', 'Paper added')
     } catch (err) {
       console.error(err)
       await loadDocs()
@@ -81,168 +113,179 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
     }
   }
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Remove this document and its chunks from the knowledge bank?')) return
+  const confirmDelete = async () => {
+    if (!toDelete) return
+    setDeleting(true)
     try {
-      await api.admin.deleteKnowledge(id)
-      setDocs((prev) => prev.filter((d) => d.id !== id))
-      toast.success('Document removed from knowledge bank.', 'Document Removed')
+      await api.admin.deleteKnowledge(toDelete.id)
+      setDocs((prev) => prev.filter((d) => d.id !== toDelete.id))
+      toast.success('Document removed from the exam bank.', 'Document Removed')
+      setToDelete(null)
     } catch (err) {
       toast.error('Delete failed: ' + (err instanceof Error ? err.message : 'Unknown error'), 'Delete Failed')
+    } finally {
+      setDeleting(false)
     }
   }
 
   return (
-    <div
-      className={`bg-white rounded-xl border border-adm-line ${
-        compact ? 'p-4' : 'p-4 sm:p-6'
-      } space-y-4`}
-    >
-      {!compact && (
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-brand-purple flex items-center justify-center shrink-0">
-            <Books className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h2
-              className="text-base sm:text-lg font-semibold text-brand-ink"
+    <div className="space-y-6">
+      <Panel>
+        {!compact && (
+          <SectionTitle>
+            <span className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint-sky text-deep-sky">
+                <Books size={20} weight="fill" aria-hidden />
+              </span>
+              Upload a paper
+            </span>
+          </SectionTitle>
+        )}
+        <p className="mb-5 max-w-[65ch] text-[14px] leading-relaxed text-adm-muted">
+          Tag by grade and subject so the AI can match real exam difficulty. It paraphrases, and never copies questions word for word.
+        </p>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Field label="Title" hint="Optional. The file name is used if empty.">
+            <TextInput value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Grade 3 Maths term 2" />
+          </Field>
+          <Field label="Grade">
+            <SelectInput value={grade} onChange={(e) => setGrade(e.target.value as Grade | '')}>
+              <option value="">Any grade</option>
+              {grades.map((g) => (
+                <option key={g} value={g}>
+                  {g === 'K' ? 'Kindergarten' : `Grade ${g}`}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="Subject">
+            <SelectInput value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
+              <option value="">Not linked</option>
+              {subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name} (G{s.grade})
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="Kind of paper">
+            <SelectInput value={sourceType} onChange={(e) => setSourceType(e.target.value as 'exam' | 'past_paper' | 'notes')}>
+              <option value="exam">Exam</option>
+              <option value="past_paper">Past paper</option>
+              <option value="notes">Notes</option>
+            </SelectInput>
+          </Field>
+          <div className="sm:col-span-1 lg:col-span-2">
+            <span className="mb-1.5 block text-[13px] font-medium">PDF file</span>
+            <input
+              ref={fileInput}
+              id="kb-file"
+              type="file"
+              accept="application/pdf"
+              onChange={(e) => setFile(e.target.files?.[0] || null)}
+              className="sr-only"
+            />
+            <label
+              htmlFor="kb-file"
+              className="press flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-brand-purple-60 bg-brand-purple-10/50 px-4 py-2.5 text-[14px] hover:bg-brand-purple-10"
             >
-              Upload past papers
-            </h2>
-            <p className="text-xs text-adm-muted">
-              Tag by grade and subject so lesson generation can match real exam difficulty. We
-              paraphrase — we never copy questions verbatim.
-            </p>
+              <FilePdf size={20} className="shrink-0 text-brand-purple" aria-hidden />
+              <span className={`min-w-0 truncate ${file ? '' : 'text-adm-muted'}`}>{file ? file.name : 'Choose a PDF'}</span>
+            </label>
           </div>
         </div>
-      )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <input
-          type="text"
-          placeholder="Title (optional)"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
-        />
-        <select
-          value={grade}
-          onChange={(e) => setGrade(e.target.value as Grade | '')}
-          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
-        >
-          <option value="">Grade (optional)</option>
-          {grades.map((g) => (
-            <option key={g} value={g}>
-              {g === 'K' ? 'Kindergarten' : `Grade ${g}`}
-            </option>
-          ))}
-        </select>
-        <select
-          value={subjectId}
-          onChange={(e) => setSubjectId(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
-        >
-          <option value="">Link subject (optional)</option>
-          {subjects.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name} (G{s.grade})
-            </option>
-          ))}
-        </select>
-        <select
-          value={sourceType}
-          onChange={(e) => setSourceType(e.target.value as 'exam' | 'past_paper' | 'notes')}
-          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
-        >
-          <option value="exam">Exam</option>
-          <option value="past_paper">Past paper</option>
-          <option value="notes">Notes</option>
-        </select>
-        <input
-          type="file"
-          accept="application/pdf"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
-          className="text-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-teal-100 file:text-teal-800"
-        />
-        <button
-          type="button"
-          onClick={handleUpload}
-          disabled={uploading || !file}
-          className="px-4 py-2 rounded-full bg-brand-purple text-white font-semibold text-sm disabled:opacity-50 flex items-center justify-center gap-2"
-        >
-          {uploading ? (
-            <>
-              <CircleNotch className="w-4 h-4 animate-spin" />
-              Ingesting…
-            </>
-          ) : (
-            <>
-              <UploadSimple className="w-4 h-4" />
-              Upload &amp; embed
-            </>
-          )}
-        </button>
-      </div>
+        <div className="mt-5 flex justify-end">
+          <Button icon={UploadSimple} onClick={handleUpload} disabled={!file} loading={uploading}>
+            {uploading ? 'Reading the paper' : 'Upload and read'}
+          </Button>
+        </div>
+      </Panel>
 
       <div>
-        <h3
-          className="text-xs font-semibold uppercase tracking-wide text-adm-muted mb-2"
-        >
-          In bank ({docs.length})
-        </h3>
-        {loading ? (
-          <p className="text-sm text-adm-muted">
-            Loading…
-          </p>
-        ) : docs.length === 0 ? (
-          <p className="text-sm text-adm-muted">
-            No documents yet. Upload a PDF to improve quiz style and difficulty.
-          </p>
-        ) : (
-          <ul className="space-y-2 max-h-72 overflow-y-auto">
-            {docs.map((d) => (
-              <li
-                key={d.id}
-                className="flex items-center justify-between gap-3 px-3 py-2 rounded-[14px] bg-adm-surface border border-adm-line"
-              >
-                <div className="min-w-0">
-                  <p
-                    className="text-sm font-semibold text-brand-ink truncate"
-                  >
-                    {d.title}
-                  </p>
-                  <p className="text-[12px] text-adm-muted">
-                    {d.source_type || 'exam'}
-                    {d.grade ? ` · G${d.grade}` : ''}
-                    {d.subject_name ? ` · ${d.subject_name}` : ''}
-                    {' · '}
-                    <span
-                      className={
-                        d.status === 'ready'
-                          ? 'text-teal-700 font-semibold'
-                          : d.status === 'failed'
-                            ? 'text-red-600 font-semibold'
-                            : 'text-amber-600 font-semibold'
-                      }
-                    >
-                      {d.status}
-                    </span>
-                    {d.error_message ? ` — ${d.error_message}` : ''}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(d.id)}
-                  className="w-8 h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center shrink-0"
-                  aria-label="Delete knowledge document"
-                >
-                  <Trash className="w-4 h-4 text-red-600" />
-                </button>
-              </li>
-            ))}
-          </ul>
+        <h2 className="mb-3 text-[18px] font-semibold">In the bank</h2>
+        <Toolbar
+          search={search}
+          onSearch={setSearch}
+          placeholder="Search papers"
+          count={`${visible.length} of ${docs.length} ${docs.length === 1 ? 'paper' : 'papers'}`}
+        />
+        {loadError && (
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <Notice tone="danger">{loadError}</Notice>
+            </div>
+            <Button variant="secondary" onClick={loadDocs}>
+              Try again
+            </Button>
+          </div>
         )}
+        <Panel padded={false}>
+          {loading && docs.length === 0 ? (
+            <ul className="divide-y divide-adm-line" aria-busy="true" aria-label="Loading">
+              {[0, 1, 2].map((i) => (
+                <li key={i} className="flex items-center gap-4 px-5 py-4">
+                  <Skel className="h-10 w-10 !rounded-xl" />
+                  <div className="flex-1 space-y-2">
+                    <Skel className="h-4 w-1/2" />
+                    <Skel className="h-3.5 w-1/3" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : visible.length === 0 ? (
+            <EmptyState
+              icon={FilePdf}
+              title={search ? 'No papers match' : 'No papers yet'}
+              body={search ? 'Try a different word.' : 'Upload a PDF above to help the AI match real exam style.'}
+            />
+          ) : (
+            <ul className="max-h-[28rem] divide-y divide-adm-line overflow-y-auto">
+              {visible.map((d) => (
+                <li key={d.id} className="adm-rise flex items-center gap-4 px-5 py-4 transition-colors hover:bg-[#FAF9FC]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-sky text-deep-sky">
+                    <FilePdf size={20} weight="fill" aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-semibold">{d.title}</p>
+                    <p className="mt-0.5 text-[13px] text-adm-muted">
+                      {sourceLabel(d.source_type)}
+                      {d.grade ? ` · Grade ${d.grade}` : ''}
+                      {d.subject_name ? ` · ${d.subject_name}` : ''}
+                      {d.error_message ? ` · ${d.error_message}` : ''}
+                    </p>
+                  </div>
+                  <StatusPill tone={statusTone(d.status)}>{d.status}</StatusPill>
+                  <button
+                    type="button"
+                    onClick={() => setToDelete(d)}
+                    aria-label={`Remove ${d.title}`}
+                    title="Remove"
+                    className="press flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-deep-coral hover:bg-tint-coral"
+                  >
+                    <Trash size={18} aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
       </div>
+
+      <ConfirmDialog
+        open={!!toDelete}
+        onClose={() => setToDelete(null)}
+        onConfirm={confirmDelete}
+        title="Remove this paper?"
+        body={
+          <>
+            <strong className="text-brand-ink">{toDelete?.title}</strong> and its chunks leave the exam bank. This cannot be undone.
+          </>
+        }
+        confirmLabel="Remove"
+        loading={deleting}
+      />
     </div>
   )
 }

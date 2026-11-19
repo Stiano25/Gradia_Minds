@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { KnowledgeBankPanel } from '@/components/admin/KnowledgeBankPanel'
 import { PrerequisiteEdgeQueue } from '@/components/admin/PrerequisiteEdgeQueue'
+import { LinkButton } from '@/components/admin/ui/Button'
+import { Notice } from '@/components/admin/ui/primitives'
 import { useSubjectStore } from '@/store/useSubjectStore'
-import { Books, ArrowRight, BookOpen } from '@phosphor-icons/react'
+import { BookOpen } from '@phosphor-icons/react'
 
 export const AdminKnowledgeBank = () => {
   const { subjects, fetchSubjects } = useSubjectStore()
@@ -15,40 +16,26 @@ export const AdminKnowledgeBank = () => {
 
   return (
     <div className="adm-rise">
-      <div>
-        <div>
-          <>
-            <div className="space-y-5">
-              <AdminPageHeader
-                title="Exam / knowledge bank"
-                subtitle="Past papers ground AI quizzes — cheaper and more accurate than fine-tuning"
-                icon={Books}
-                iconClassName="from-teal-500 to-brand-purple"
-                actions={
-                  <Link
-                    to="/admin/step-content"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold hover:bg-brand-purple"
-                  >
-                    <BookOpen className="w-4 h-4" />
-                    Generate lessons
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                }
-              />
+      <AdminPageHeader
+        title="Exam bank"
+        subtitle="Upload past papers so the AI can match real exam difficulty and wrong-answer style."
+        actions={
+          <LinkButton to="/admin/step-content" variant="secondary" icon={BookOpen}>
+            Open step content
+          </LinkButton>
+        }
+      />
 
-              <div className="rounded-xl border border-teal-100 bg-teal-50/80 px-4 py-3 text-sm text-teal-900">
-                <p>
-                  <strong>When to use:</strong> After you have subjects set up, upload grade-tagged
-                  exams here. Then generate lessons — the AI matches difficulty and distractor style
-                  without copying wording.
-                </p>
-              </div>
+      <div className="mb-6">
+        <Notice>
+          <strong>When to use:</strong> once subjects are set up, upload grade-tagged exams here. When you then
+          write step content, the AI matches difficulty and wrong-answer style without copying wording.
+        </Notice>
+      </div>
 
-              <KnowledgeBankPanel subjects={subjects} />
-              <PrerequisiteEdgeQueue />
-            </div>
-          </>
-        </div>
+      <div className="space-y-6">
+        <KnowledgeBankPanel subjects={subjects} />
+        <PrerequisiteEdgeQueue />
       </div>
     </div>
   )

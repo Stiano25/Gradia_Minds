@@ -442,7 +442,7 @@ const SubjectFormModal = ({ isOpen, onClose, onSave, subject, isLoading = false 
           <input type="file" accept=".pdf" onChange={handlePdfUpload} className="sr-only" id="pdf-upload" />
           <label
             htmlFor="pdf-upload"
-            className="press flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-brand-purple-60 bg-brand-purple-10/50 px-4 py-4 hover:bg-brand-purple-10"
+            className="press flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-brand-purple-60 bg-brand-purple-10/50 px-4 py-4 hover:bg-brand-purple-10"
           >
             {pdfFileName ? <FilePdf size={24} className="text-brand-purple" /> : <FileArrowUp size={24} className="text-brand-purple" />}
             <span className="min-w-0 text-[14px]">

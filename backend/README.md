@@ -100,18 +100,13 @@ npm run dev
 - `PUT /api/admin/strands/:id` - Update strand
 - `DELETE /api/admin/strands/:id` - Delete strand
 
-#### Lessons
-- `POST /api/admin/lessons` - Create lesson
-- `POST /api/admin/lessons/ai-generate` - Generate lessons using AI
-- `GET /api/admin/lessons` - Get all lessons
-- `GET /api/admin/lessons/strand/:strandId` - Get lessons by strand
-- `GET /api/admin/lessons/subject/:subjectId` - Get lessons by subject
-- `GET /api/admin/lessons/status/:status` - Get lessons by status
-- `GET /api/admin/lessons/:id` - Get lesson by ID
-- `PUT /api/admin/lessons/:id` - Update lesson
-- `PATCH /api/admin/lessons/:id/approve` - Approve lesson
-- `PATCH /api/admin/lessons/:id/reject` - Reject lesson
-- `DELETE /api/admin/lessons/:id` - Delete lesson
+#### Step content (replaces the old Lessons routes)
+- `GET /api/admin/step-content` - List step content
+- `POST /api/admin/step-content/generate` - Generate step content words with AI
+- `PUT /api/admin/step-content/:id` - Update step content
+- `POST /api/admin/step-content/:id/approve` - Approve step content
+- `POST /api/admin/step-content/:id/reject` - Reject step content
+
 
 #### Notes
 - `POST /api/admin/notes` - Create note

@@ -1,6 +1,23 @@
-import { useEffect, useState } from 'react'
-import { Check, CircleNotch, PencilSimple, X } from '@phosphor-icons/react'
+import { useEffect, useMemo, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Check, PencilSimple, X, GitBranch } from '@phosphor-icons/react'
 import { api } from '@/lib/api'
+import { toast } from '@/store/useToastStore'
+import { Button } from '@/components/admin/ui/Button'
+import {
+  Dialog,
+  EmptyState,
+  Field,
+  Notice,
+  Panel,
+  SectionTitle,
+  Skel,
+  StatusPill,
+  TextArea,
+  TextInput,
+  Toolbar,
+  motionTokens,
+} from '@/components/admin/ui/primitives'
 
 type EdgeStatus = 'pending_review' | 'active' | 'rejected'
 
@@ -26,29 +43,35 @@ type Layer2Edge = {
   prerequisite?: OutcomeRef | null
 }
 
-const statusChip = (status: EdgeStatus) => {
-  if (status === 'active') return 'bg-emerald-100 text-emerald-800'
-  if (status === 'rejected') return 'bg-red-100 text-red-800'
-  return 'bg-amber-100 text-amber-800'
-}
+const statusTone = (status: EdgeStatus) => (status === 'active' ? 'success' : status === 'rejected' ? 'muted' : 'warning')
+const statusText = (status: EdgeStatus) => (status === 'pending_review' ? 'Waiting for review' : status === 'active' ? 'Approved' : 'Rejected')
 
 const outcomeLabel = (row?: OutcomeRef | null) => {
   if (!row) return 'Unknown outcome'
-  const where = [row.grade ? `Grade ${row.grade}` : null, row.subjectName, row.strandName]
-    .filter(Boolean)
-    .join(' · ')
+  const where = [row.grade ? `Grade ${row.grade}` : null, row.subjectName, row.strandName].filter(Boolean).join(' · ')
   return `${where ? `${where}: ` : ''}${row.outcomeText || row.id}`
 }
 
+const tabs = [
+  { key: 'pending_review', label: 'Waiting' },
+  { key: 'active', label: 'Approved' },
+  { key: 'rejected', label: 'Rejected' },
+  { key: 'all', label: 'All' },
+] as const
+
 export const PrerequisiteEdgeQueue = () => {
+  const reduce = useReducedMotion()
   const [status, setStatus] = useState<EdgeStatus | 'all'>('pending_review')
   const [edges, setEdges] = useState<Layer2Edge[]>([])
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [busyId, setBusyId] = useState<string | null>(null)
-  const [editingId, setEditingId] = useState<string | null>(null)
+  const [editing, setEditing] = useState<Layer2Edge | null>(null)
   const [editReason, setEditReason] = useState('')
   const [editConfidence, setEditConfidence] = useState('0.7')
+  const [rejecting, setRejecting] = useState<Layer2Edge | null>(null)
+  const [rejectReason, setRejectReason] = useState('not a genuine prerequisite')
   const [error, setError] = useState<string | null>(null)
+  const [search, setSearch] = useState('')
 
   const loadEdges = async () => {
     setLoading(true)
@@ -71,24 +94,30 @@ export const PrerequisiteEdgeQueue = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status])
 
+  const visible = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    if (!q) return edges
+    return edges.filter((e) =>
+      [outcomeLabel(e.outcome), outcomeLabel(e.prerequisite), e.reason].some((v) => (v || '').toLowerCase().includes(q))
+    )
+  }, [edges, search])
+
   const startEdit = (edge: Layer2Edge) => {
-    setEditingId(edge.id)
+    setEditing(edge)
     setEditReason(edge.reason || '')
     setEditConfidence(String(edge.confidence ?? 0.7))
   }
 
-  const saveEdit = async (edge: Layer2Edge) => {
-    setBusyId(edge.id)
-    setError(null)
+  const saveEdit = async () => {
+    if (!editing) return
+    setBusyId(editing.id)
     try {
-      await api.admin.editPrerequisiteEdge(edge.id, {
-        reason: editReason,
-        confidence: Number(editConfidence),
-      })
-      setEditingId(null)
+      await api.admin.editPrerequisiteEdge(editing.id, { reason: editReason, confidence: Number(editConfidence) })
+      toast.success('Your changes are saved.', 'Link updated')
+      setEditing(null)
       await loadEdges()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Edit failed')
+      toast.error(err instanceof Error ? err.message : 'Edit failed', 'Save failed')
     } finally {
       setBusyId(null)
     }
@@ -96,175 +125,205 @@ export const PrerequisiteEdgeQueue = () => {
 
   const handleApprove = async (id: string) => {
     setBusyId(id)
-    setError(null)
     try {
       await api.admin.approvePrerequisiteEdge(id)
+      toast.success('This link can now be used to route learners.', 'Link approved')
       await loadEdges()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Approve failed')
+      toast.error(err instanceof Error ? err.message : 'Approve failed', 'Approve failed')
     } finally {
       setBusyId(null)
     }
   }
 
-  const handleReject = async (id: string) => {
-    const reason = window.prompt('Reject reason (optional)', 'not a genuine prerequisite') || undefined
-    setBusyId(id)
-    setError(null)
+  const confirmReject = async () => {
+    if (!rejecting) return
+    setBusyId(rejecting.id)
     try {
-      await api.admin.rejectPrerequisiteEdge(id, reason)
+      await api.admin.rejectPrerequisiteEdge(rejecting.id, rejectReason.trim() || undefined)
+      toast.success('The link will not be used.', 'Link rejected')
+      setRejecting(null)
       await loadEdges()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Reject failed')
+      toast.error(err instanceof Error ? err.message : 'Reject failed', 'Reject failed')
     } finally {
       setBusyId(null)
     }
   }
 
   return (
-    <div className="rounded-xl border border-brand-purple-10 bg-white p-4 space-y-4">
-      <div>
-        <h2 className="text-base font-semibold text-brand-ink">
-          Cross-strand prerequisites
-        </h2>
-        <p className="mt-1 text-sm text-adm-muted">
-          Proposed when a learner gets stuck and Layer 1 has no cross-strand link. Approve before
-          they can be used for remediation routing. Grade 1 proposals are paused until question
-          format is trustworthy; any leftover Grade 1 edges are marked <strong>re-read</strong>.
-        </p>
+    <Panel>
+      <SectionTitle>
+        <span className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tint-mint text-deep-mint">
+            <GitBranch size={20} weight="fill" aria-hidden />
+          </span>
+          Links between strands
+        </span>
+      </SectionTitle>
+      <p className="mb-5 max-w-[65ch] text-[14px] leading-relaxed text-adm-muted">
+        Suggested when a learner gets stuck and no link to another strand exists yet. Approve a link before it can be used to
+        send a learner back to an earlier skill. Grade 1 suggestions are paused until question format is trustworthy, and any
+        left over are marked <strong className="text-brand-ink">re-read</strong>.
+      </p>
+
+      <div role="tablist" aria-label="Filter links by status" className="mb-5 inline-flex flex-wrap gap-1 rounded-2xl bg-adm-surface p-1">
+        {tabs.map((t) => {
+          const on = status === t.key
+          return (
+            <button
+              key={t.key}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setStatus(t.key)}
+              className={`press relative h-10 rounded-xl px-4 text-[14px] font-medium ${on ? 'text-brand-purple' : 'text-adm-muted hover:text-brand-ink'}`}
+            >
+              {on && (
+                <motion.span
+                  layoutId="edge-tab"
+                  className="absolute inset-0 rounded-xl bg-white shadow-adm-card"
+                  transition={reduce ? { duration: 0 } : motionTokens.spring}
+                />
+              )}
+              <span className="relative">{t.label}</span>
+            </button>
+          )
+        })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {(['pending_review', 'active', 'rejected', 'all'] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setStatus(key)}
-            className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-              status === key
-                ? 'bg-brand-purple text-white border-brand-purple'
-                : 'bg-white text-brand-ink border-adm-line'
-            }`}
-          >
-            {key === 'pending_review' ? 'pending' : key}
-          </button>
-        ))}
-      </div>
+      <Toolbar
+        search={search}
+        onSearch={setSearch}
+        placeholder="Search links"
+        count={`${visible.length} of ${edges.length} ${edges.length === 1 ? 'link' : 'links'}`}
+      />
 
       {error && (
-        <p className="text-sm text-red-700">
-          {error}
-        </p>
-      )}
-
-      {loading ? (
-        <p className="text-sm text-adm-muted">
-          Loading queue…
-        </p>
-      ) : edges.length === 0 ? (
-        <p className="text-sm text-adm-muted">
-          No Layer 2 edges in this filter. They appear after a fail-streak on an outcome with no
-          cross-strand link yet.
-        </p>
-      ) : (
-        <div className="space-y-3">
-          {edges.map((edge) => {
-            const isEditing = editingId === edge.id
-            return (
-              <div key={edge.id} className="rounded-[12px] border border-adm-line bg-white p-3 space-y-2">
-                <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                  <span className={`px-2 py-0.5 rounded-full font-semibold ${statusChip(edge.status)}`}>
-                    {edge.status}
-                  </span>
-                  {edge.flaggedForReread && (
-                    <span className="px-2 py-0.5 rounded-full font-semibold bg-amber-200 text-amber-950">
-                      re-read
-                    </span>
-                  )}
-                  <span className="text-adm-muted">confidence {Number(edge.confidence).toFixed(2)}</span>
-                </div>
-                {edge.flaggedForReread && edge.flagReason && (
-                  <p className="text-[12px] text-amber-900 bg-amber-50 border border-amber-200 rounded-[10px] p-2">
-                    <strong>Flagged for re-review:</strong> {edge.flagReason}
-                  </p>
-                )}
-                <p className="text-sm text-brand-ink">
-                  <strong>Stuck on:</strong> {outcomeLabel(edge.outcome)}
-                </p>
-                <p className="text-sm text-brand-ink">
-                  <strong>Needs:</strong> {outcomeLabel(edge.prerequisite)}
-                </p>
-                {isEditing ? (
-                  <div className="space-y-2">
-                    <textarea
-                      value={editReason}
-                      onChange={(e) => setEditReason(e.target.value)}
-                      className="w-full px-3 py-2 rounded-[10px] border border-adm-line text-sm"
-                      rows={2}
-                    />
-                    <input
-                      type="number"
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      value={editConfidence}
-                      onChange={(e) => setEditConfidence(e.target.value)}
-                      className="w-28 px-3 py-1.5 rounded-[10px] border border-adm-line text-sm"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => saveEdit(edge)}
-                      disabled={busyId === edge.id}
-                      className="px-3 py-1 rounded-full bg-brand-purple text-white text-xs font-semibold"
-                    >
-                      {busyId === edge.id ? <CircleNotch className="w-3 h-3 animate-spin" /> : 'Save edit'}
-                    </button>
-                  </div>
-                ) : (
-                  <p className="text-[12px] text-adm-muted">
-                    {edge.reason}
-                  </p>
-                )}
-                {edge.rejectReason && (
-                  <p className="text-[12px] text-red-700">Rejected: {edge.rejectReason}</p>
-                )}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {edge.status !== 'active' && edge.status !== 'rejected' && (
-                    <button
-                      type="button"
-                      onClick={() => handleApprove(edge.id)}
-                      disabled={busyId === edge.id}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold"
-                    >
-                      <Check className="w-3 h-3" />
-                      Approve
-                    </button>
-                  )}
-                  {edge.status !== 'rejected' && (
-                    <button
-                      type="button"
-                      onClick={() => handleReject(edge.id)}
-                      disabled={busyId === edge.id}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-600 text-white text-xs font-semibold"
-                    >
-                      <X className="w-3 h-3" />
-                      Reject
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => (isEditing ? setEditingId(null) : startEdit(edge))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-adm-line text-xs font-semibold"
-                  >
-                    <PencilSimple className="w-3 h-3" />
-                    {isEditing ? 'Cancel' : 'Edit'}
-                  </button>
-                </div>
-              </div>
-            )
-          })}
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <Notice tone="danger">{error}</Notice>
+          </div>
+          <Button variant="secondary" onClick={loadEdges}>
+            Try again
+          </Button>
         </div>
       )}
-    </div>
+
+      {loading && edges.length === 0 ? (
+        <div className="space-y-3" aria-busy="true" aria-label="Loading">
+          {[0, 1].map((i) => (
+            <div key={i} className="space-y-3 rounded-2xl bg-adm-surface p-5">
+              <Skel className="h-5 w-24" />
+              <Skel className="h-4 w-full" />
+              <Skel className="h-4 w-4/5" />
+            </div>
+          ))}
+        </div>
+      ) : visible.length === 0 ? (
+        <EmptyState
+          icon={GitBranch}
+          title={search ? 'No links match' : 'Nothing here'}
+          body={search ? 'Try a different word.' : 'Links appear after a learner keeps missing a skill that has no cross-strand link yet.'}
+        />
+      ) : (
+        <div className="space-y-3">
+          {visible.map((edge, i) => (
+            <motion.div
+              key={edge.id}
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: motionTokens.duration.event, ease: motionTokens.ease.enter, delay: Math.min(i, 10) * 0.03 }}
+              className="space-y-3 rounded-2xl bg-adm-surface p-4 sm:p-5"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusPill tone={statusTone(edge.status)}>{statusText(edge.status)}</StatusPill>
+                {edge.flaggedForReread && <StatusPill tone="warning">Re-read</StatusPill>}
+                <span className="tnum text-[13px] text-adm-muted">Confidence {Number(edge.confidence).toFixed(2)}</span>
+              </div>
+              {edge.flaggedForReread && edge.flagReason && (
+                <p className="rounded-xl bg-tint-sun px-3 py-2 text-[13px] text-deep-sun">
+                  <strong>Flagged for another look:</strong> {edge.flagReason}
+                </p>
+              )}
+              <p className="text-[15px] leading-relaxed">
+                <strong>Stuck on:</strong> {outcomeLabel(edge.outcome)}
+              </p>
+              <p className="text-[15px] leading-relaxed">
+                <strong>Needs first:</strong> {outcomeLabel(edge.prerequisite)}
+              </p>
+              {edge.reason && <p className="text-[14px] leading-relaxed text-adm-muted">{edge.reason}</p>}
+              {edge.rejectReason && <p className="text-[14px] text-adm-muted">Rejected because: {edge.rejectReason}</p>}
+              <div className="flex flex-wrap gap-2 pt-1">
+                {edge.status !== 'active' && edge.status !== 'rejected' && (
+                  <Button size="sm" icon={Check} onClick={() => handleApprove(edge.id)} loading={busyId === edge.id}>
+                    Approve
+                  </Button>
+                )}
+                {edge.status !== 'rejected' && (
+                  <Button size="sm" variant="secondary" icon={X} onClick={() => { setRejecting(edge); setRejectReason('not a genuine prerequisite') }} disabled={busyId === edge.id}>
+                    Reject
+                  </Button>
+                )}
+                <Button size="sm" variant="ghost" icon={PencilSimple} onClick={() => startEdit(edge)} disabled={busyId === edge.id}>
+                  Edit
+                </Button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      <Dialog
+        open={!!editing}
+        onClose={() => setEditing(null)}
+        title="Edit link"
+        description="Change the reason or how sure the system should be."
+        width="sm"
+        locked={busyId === editing?.id}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setEditing(null)} disabled={busyId === editing?.id}>
+              Cancel
+            </Button>
+            <Button onClick={saveEdit} loading={busyId === editing?.id}>
+              Save changes
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <Field label="Reason">
+            <TextArea value={editReason} onChange={(e) => setEditReason(e.target.value)} rows={3} />
+          </Field>
+          <Field label="Confidence" hint="A number from 0 to 1">
+            <TextInput type="number" min={0} max={1} step={0.05} value={editConfidence} onChange={(e) => setEditConfidence(e.target.value)} className="sm:w-32" />
+          </Field>
+        </div>
+      </Dialog>
+
+      <Dialog
+        open={!!rejecting}
+        onClose={() => setRejecting(null)}
+        title="Reject this link?"
+        description="It will not be used to route learners."
+        width="sm"
+        locked={busyId === rejecting?.id}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setRejecting(null)} disabled={busyId === rejecting?.id}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={confirmReject} loading={busyId === rejecting?.id}>
+              Reject
+            </Button>
+          </>
+        }
+      >
+        <Field label="Reason" hint="Optional">
+          <TextInput value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} />
+        </Field>
+      </Dialog>
+    </Panel>
   )
 }

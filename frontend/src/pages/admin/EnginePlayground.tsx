@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Shapes } from 'lucide-react'
-import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { PageHeader } from '@/components/admin/ui/PageHeader'
+import { Panel as SharedPanel, Notice } from '@/components/admin/ui/primitives'
 import {
   AnimatedThing,
   MOTION_STATES,
@@ -69,25 +69,25 @@ import {
 } from '@/engine'
 
 const chipBase =
-  'inline-flex items-center gap-2 rounded-full border-2 px-3 min-h-10 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300'
-const chipOn = 'border-violet-600 bg-violet-50 text-violet-800'
-const chipOff = 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+  'inline-flex items-center gap-2 rounded-full border-2 px-3 min-h-10 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/30'
+const chipOn = 'border-brand-purple bg-brand-purple-10 text-brand-purple'
+const chipOff = 'border-adm-line bg-white text-brand-ink hover:border-adm-line-strong'
 
 const Request = ({ value }: { value: unknown }) => (
   <div className="space-y-1">
-    <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">What a lesson asks the engine for</p>
-    <pre className="overflow-x-auto rounded-xl bg-violet-50 px-3 py-2 text-xs text-slate-800">{JSON.stringify(value)}</pre>
+    <p className="text-[11px] font-extrabold uppercase tracking-wider text-adm-muted">What a lesson asks the engine for</p>
+    <pre className="overflow-x-auto rounded-xl bg-brand-purple-10 px-3 py-2 text-xs text-brand-ink">{JSON.stringify(value)}</pre>
   </div>
 )
 
 const Panel = ({ title, hint, children }: { title: string; hint: string; children: React.ReactNode }) => (
-  <section className="space-y-4 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
-    <div className="space-y-1">
-      <h2 className="text-lg sm:text-xl font-bold text-slate-900">{title}</h2>
-      <p className="text-sm text-slate-600 max-w-2xl">{hint}</p>
+  <SharedPanel className="adm-rise space-y-5">
+    <div className="space-y-1.5">
+      <h2 className="font-display text-[20px] font-semibold">{title}</h2>
+      <p className="max-w-[70ch] text-[14px] leading-relaxed text-adm-muted">{hint}</p>
     </div>
     {children}
-  </section>
+  </SharedPanel>
 )
 
 export const AdminEnginePlayground = () => {
@@ -286,38 +286,33 @@ export const AdminEnginePlayground = () => {
   }
 
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] border-white/40 p-4 sm:p-6 max-w-6xl mx-auto space-y-5">
-          <AdminPageHeader
-            title="Teaching engine"
-            subtitle="Things, motions, methods and tools, each stored once. Lessons use them through the planning step."
-            icon={Shapes}
-            iconClassName="from-amber-500 to-violet-600"
-            showWorkflow={false}
-            actions={
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Language">
-                {(['en', 'sw'] as const).map((l) => (
-                  <button
-                    key={l}
-                    type="button"
-                    aria-pressed={lang === l}
-                    onClick={() => setLang(l)}
-                    className={`px-4 min-h-10 text-sm font-bold ${lang === l ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
-                  >
-                    {l === 'en' ? 'English' : 'Kiswahili'}
-                  </button>
-                ))}
-              </div>
-            }
-          />
-
+    <div className="adm-rise">
+      <PageHeader
+        title="Teaching engine"
+        description="Things, motions, methods and tools, each stored once. Lessons use them through the planning step."
+        actions={
+          <div className="inline-flex overflow-hidden rounded-xl bg-white shadow-adm-card" role="group" aria-label="Language">
+            {(['en', 'sw'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                aria-pressed={lang === l}
+                onClick={() => setLang(l)}
+                className={`press px-4 min-h-10 text-[14px] font-medium ${lang === l ? 'bg-brand-purple text-white' : 'text-brand-ink hover:bg-brand-purple-10'}`}
+              >
+                {l === 'en' ? 'English' : 'Kiswahili'}
+              </button>
+            ))}
+          </div>
+        }
+      />
+      <div className="space-y-6">
           {problems.length > 0 && (
-            <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <Notice tone="danger">
               {problems.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-            </div>
+            </Notice>
           )}
 
           <Panel title={`Things (${THINGS.length})`} hint="Each thing is one drawing with its names, tags and feel. Common things use Fluent Emoji by Microsoft (MIT licence); the rest are EduVibe drawings. Pick one to use it in the demos below.">
@@ -344,7 +339,7 @@ export const AdminEnginePlayground = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search (English or Kiswahili)"
-                className="min-h-10 flex-1 min-w-[180px] rounded-full border-2 border-slate-200 bg-white px-4 text-sm"
+                className="min-h-10 flex-1 min-w-[180px] rounded-full border-2 border-adm-line bg-white px-4 text-sm"
               />
             </div>
             <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 gap-2">
@@ -354,43 +349,43 @@ export const AdminEnginePlayground = () => {
                   type="button"
                   onClick={() => pickThing(t.id)}
                   aria-pressed={thingId === t.id}
-                  className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${
-                    thingId === t.id ? 'border-violet-600 bg-violet-50' : 'border-slate-200 bg-white hover:border-slate-300'
+                  className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-purple/30 ${
+                    thingId === t.id ? 'border-brand-purple bg-brand-purple-10' : 'border-adm-line bg-white hover:border-adm-line-strong'
                   }`}
                 >
                   <ThingArt id={t.id} lang={lang} className="h-12 w-12" />
-                  <span className="text-xs font-bold leading-tight text-slate-800">{thingName(t.id, 1, lang)}</span>
+                  <span className="text-xs font-bold leading-tight text-brand-ink">{thingName(t.id, 1, lang)}</span>
                 </button>
               ))}
-              {visible.length === 0 && <p className="col-span-full text-sm text-slate-500">No thing matches “{query}”.</p>}
+              {visible.length === 0 && <p className="col-span-full text-sm text-adm-muted">No thing matches “{query}”.</p>}
             </div>
           </Panel>
 
           <Panel title="One thing, many states" hint="The same recipe runs on every thing, tuned by its feel. Try mango, ball and stone to feel the difference.">
             <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-              <div className="flex min-h-[260px] items-end justify-center rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 pb-6 pt-24">
+              <div className="flex min-h-[260px] items-end justify-center rounded-2xl border border-adm-line bg-gradient-to-b from-white to-adm-surface pb-6 pt-24">
                 <AnimatedThing id={thingId} state={motion} playKey={playKey} size={120} />
               </div>
               <div className="space-y-3 min-w-0">
                 <div>
-                  <p className="text-xl font-bold text-slate-900">
-                    {thing.names.en[0]} <span className="text-slate-400">·</span> {thing.names.sw[0]}
+                  <p className="text-xl font-bold text-brand-ink">
+                    {thing.names.en[0]} <span className="text-adm-muted">·</span> {thing.names.sw[0]}
                   </p>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-adm-muted">
                     Plural: {thing.names.en[1]} · {thing.names.sw[1]}
                     {thing.value ? ` · Value KSh ${thing.value}` : ''}
                   </p>
                 </div>
-                <p className="text-sm text-slate-700">
+                <p className="text-sm text-brand-ink">
                   Drawing:{' '}
                   <b>{thingArtSvg(thingId).source === 'fluent' ? 'Fluent Emoji (Microsoft, MIT licence)' : 'EduVibe code drawing'}</b>
                 </p>
-                <p className="text-sm text-slate-700">
+                <p className="text-sm text-brand-ink">
                   Feel: <b>{thing.feel.say}</b> (mass {thing.feel.mass}, spring {thing.feel.spring}, squash {thing.feel.soft})
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {thing.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
+                    <span key={tag} className="rounded-full bg-adm-surface px-2.5 py-1 text-xs font-bold text-brand-ink">
                       {tag}
                     </span>
                   ))}
@@ -416,8 +411,8 @@ export const AdminEnginePlayground = () => {
 
           <Panel title="One drawing, shown many times" hint="Only one drawing is stored. The engine shows it as many times as the question needs, then moves the copies to show the maths.">
             <div className="flex flex-wrap items-center gap-4">
-              <label htmlFor="engine-count" className="text-sm font-bold text-slate-700">
-                How many: <span className="text-violet-700">{count}</span>
+              <label htmlFor="engine-count" className="text-sm font-bold text-brand-ink">
+                How many: <span className="text-brand-purple">{count}</span>
               </label>
               <input
                 id="engine-count"
@@ -429,17 +424,17 @@ export const AdminEnginePlayground = () => {
                   setCount(Number(e.target.value))
                   setLayout('all')
                 }}
-                className="w-48 accent-violet-700"
+                className="w-48 accent-brand-purple"
               />
-              <span className="text-sm font-bold text-slate-700">Groups of</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Group size">
+              <span className="text-sm font-bold text-brand-ink">Groups of</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Group size">
                 {[2, 3, 4, 5].map((g) => (
                   <button
                     key={g}
                     type="button"
                     aria-pressed={groupSize === g}
                     onClick={() => setGroupSize(g)}
-                    className={`px-4 min-h-10 text-sm font-bold ${groupSize === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${groupSize === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}
                   >
                     {g}
                   </button>
@@ -454,14 +449,14 @@ export const AdminEnginePlayground = () => {
                   setLayout('all')
                   setDropKey((k) => k + 1)
                 }}
-                className="min-h-11 rounded-full bg-violet-700 px-5 font-bold text-white hover:bg-violet-800"
+                className="min-h-11 rounded-full bg-brand-purple px-5 font-bold text-white hover:bg-[#4E3593]"
               >
                 Show them
               </button>
-              <button type="button" onClick={() => setLayout('groups')} className="min-h-11 rounded-full border-2 border-violet-700 bg-white px-5 font-bold text-violet-700 hover:bg-violet-50">
+              <button type="button" onClick={() => setLayout('groups')} className="min-h-11 rounded-full border-2 border-brand-purple bg-white px-5 font-bold text-brand-purple hover:bg-brand-purple-10">
                 Put into groups
               </button>
-              <button type="button" onClick={() => setCountKey((k) => k + 1)} className="min-h-11 rounded-full border-2 border-violet-700 bg-white px-5 font-bold text-violet-700 hover:bg-violet-50">
+              <button type="button" onClick={() => setCountKey((k) => k + 1)} className="min-h-11 rounded-full border-2 border-brand-purple bg-white px-5 font-bold text-brand-purple hover:bg-brand-purple-10">
                 Count them
               </button>
             </div>
@@ -470,15 +465,15 @@ export const AdminEnginePlayground = () => {
 
           <Panel title="Methods and tools" hint="Pick any method and numbers. “Show me” plays the method (I do). “Let me try” lets the child do it with the next move pointed out (we do). “On my own” gives no help until a miss (you do).">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Grade">
+              <span className="text-sm font-bold text-brand-ink">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Grade">
                 {[1, 2, 3].map((g) => (
                   <button
                     key={g}
                     type="button"
                     aria-pressed={grade === g}
                     onClick={() => pickGrade(g)}
-                    className={`px-4 min-h-10 text-sm font-bold ${grade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${grade === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}
                   >
                     Grade {g}
                   </button>
@@ -500,14 +495,14 @@ export const AdminEnginePlayground = () => {
             </div>
             <div className="flex flex-wrap items-end gap-3">
               {(['a', 'b', ...(methodId === 'add_three' ? (['c'] as const) : []), ...(methodId === 'skip_count' ? (['count'] as const) : [])] as const).map((key) => (
-                <label key={key} className="text-sm font-bold text-slate-700">
+                <label key={key} className="text-sm font-bold text-brand-ink">
                   {key === 'a' ? (methodId === 'skip_count' ? 'Start' : 'First') : key === 'b' ? (methodId === 'skip_count' ? 'Jump size' : methodId === 'count_up_missing' ? 'Total' : 'Second') : key === 'c' ? 'Third' : 'Jumps'}
                   <input
                     type="number"
                     inputMode="numeric"
                     value={Number.isNaN(numbers[key]) ? '' : (numbers[key] ?? '')}
                     onChange={(e) => setNumber(key, e.target.value)}
-                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-adm-line bg-white px-3 text-base"
                   />
                 </label>
               ))}
@@ -515,7 +510,7 @@ export const AdminEnginePlayground = () => {
             <div className="flex flex-wrap items-center gap-3">
               {method.tool === 'number_line' && (
                 <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Number line level">
-                  <span className="text-sm font-bold text-slate-700">Level</span>
+                  <span className="text-sm font-bold text-brand-ink">Level</span>
                   {NUMBER_LINE_LADDER.map((l) => (
                     <button
                       key={l.level}
@@ -538,7 +533,7 @@ export const AdminEnginePlayground = () => {
               )}
             </div>
             {hasLook && lookSet && lookIdx >= 0 && (
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <p className="rounded-xl bg-tint-sun px-3 py-2 text-sm text-deep-sun">
                 Look-alike {lookIdx + 1} of {lookSet.items.length}: {lookSet.items[lookIdx].note} {lookSet.why}
               </p>
             )}
@@ -552,7 +547,7 @@ export const AdminEnginePlayground = () => {
                 onNumbersChange={setNumbers}
               />
             ) : (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="rounded-2xl bg-tint-sun p-3 text-sm text-deep-sun">
                 These numbers don't fit “{method.label}” for Grade {grade}.{' '}
                 <button type="button" className="font-bold underline" onClick={() => setNumbers(method.random(grade))}>
                   Use numbers that fit
@@ -567,15 +562,15 @@ export const AdminEnginePlayground = () => {
             hint="Bundles of sticks, base-ten blocks, the place value chart, the hundred chart and the column board. Show me plays it (I do). Let me try asks the questions and points out the next move (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job and a ladder level."
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Place value grade">
+              <span className="text-sm font-bold text-brand-ink">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Place value grade">
                 {[1, 2, 3].map((g) => (
                   <button
                     key={g}
                     type="button"
                     aria-pressed={pvGrade === g}
                     onClick={() => pvPickGrade(g)}
-                    className={`px-4 min-h-10 text-sm font-bold ${pvGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${pvGrade === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}
                   >
                     Grade {g}
                   </button>
@@ -597,7 +592,7 @@ export const AdminEnginePlayground = () => {
               ))}
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Place value ladder level">
-              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              <span className="self-center text-sm font-bold text-brand-ink">Level</span>
               {PLACE_VALUE_LADDERS[pvTool].map((l) => (
                 <button key={l.level} type="button" title={l.short} aria-pressed={pvLevel === l.level} onClick={() => setPvLevel(l.level)} className={`${chipBase} ${pvLevel === l.level ? chipOn : chipOff}`}>
                   {l.level}: {l.label}
@@ -606,14 +601,14 @@ export const AdminEnginePlayground = () => {
             </div>
             <div className="flex flex-wrap items-end gap-3">
               {(['a', ...(isTwoNumberTask(pvTask) ? (['b'] as const) : [])] as const).map((k) => (
-                <label key={k} className="text-sm font-bold text-slate-700">
+                <label key={k} className="text-sm font-bold text-brand-ink">
                   {isTwoNumberTask(pvTask) ? (k === 'a' ? 'First' : 'Second') : pvTask === 'find' || pvTask === 'move' || pvTask === 'missing' ? 'Start at' : 'Number'}
                   <input
                     type="number"
                     inputMode="numeric"
                     value={Number.isNaN(pvNumbers[k]) ? '' : (pvNumbers[k] ?? '')}
                     onChange={(e) => setPvNumbers((n) => ({ ...n, [k]: e.target.value === '' ? Number.NaN : Number(e.target.value) }))}
-                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-slate-200 bg-white px-3 text-base"
+                    className="mt-1 block min-h-10 w-24 rounded-xl border-2 border-adm-line bg-white px-3 text-base"
                   />
                 </label>
               ))}
@@ -624,7 +619,7 @@ export const AdminEnginePlayground = () => {
               )}
             </div>
             {pvLook && pvLookIdx >= 0 && (pvTask === 'compare' || pvTask === 'column_add' || pvTask === 'column_subtract') && (
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              <p className="rounded-xl bg-tint-sun px-3 py-2 text-sm text-deep-sun">
                 Look-alike {pvLookIdx + 1} of {pvLook.items.length}: {pvLook.items[pvLookIdx].note} {pvLook.why}
               </p>
             )}
@@ -638,7 +633,7 @@ export const AdminEnginePlayground = () => {
                 onNumbersChange={(n) => setPvNumbers(isTwoNumberTask(pvTask) ? n : { a: n.a })}
               />
             ) : (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="rounded-2xl bg-tint-sun p-3 text-sm text-deep-sun">
                 {TOOL_GRADES[pvTool].includes(pvGrade) ? `These numbers don't fit this job for Grade ${pvGrade}.` : `This tool starts in Grade ${TOOL_GRADES[pvTool][0]}.`}{' '}
                 <button type="button" className="font-bold underline" onClick={() => pvNew(pvTool, pvTask, pvGrade, pvSeed)}>
                   Use numbers that fit
@@ -653,18 +648,18 @@ export const AdminEnginePlayground = () => {
             hint="Quick looks, counting, comparing sets, number bonds, sorting, patterns, ordinal positions and number words. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do). Pick a grade, a tool, a job, a ladder level and a mode."
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Number concept grade">
+              <span className="text-sm font-bold text-brand-ink">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Number concept grade">
                 {[1, 2, 3].map((g) => (
-                  <button key={g} type="button" aria-pressed={nsGrade === g} onClick={() => setNsGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${nsGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={g} type="button" aria-pressed={nsGrade === g} onClick={() => setNsGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${nsGrade === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}>
                     Grade {g}
                   </button>
                 ))}
               </div>
-              <span className="text-sm font-bold text-slate-700">Mode</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Number concept mode">
+              <span className="text-sm font-bold text-brand-ink">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Number concept mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={nsMode === m} onClick={() => setNsMode(m)} className={`px-3 min-h-10 text-sm font-bold ${nsMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={m} type="button" aria-pressed={nsMode === m} onClick={() => setNsMode(m)} className={`px-3 min-h-10 text-sm font-bold ${nsMode === m ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
                   </button>
                 ))}
@@ -685,7 +680,7 @@ export const AdminEnginePlayground = () => {
               ))}
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Number concept ladder level">
-              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              <span className="self-center text-sm font-bold text-brand-ink">Level</span>
               {NS_LADDERS[nsTool].map((l) => (
                 <button key={l.level} type="button" title={l.short} aria-pressed={nsLevel === l.level} onClick={() => setNsLevel(l.level)} className={`${chipBase} ${nsLevel === l.level ? chipOn : chipOff}`}>
                   {l.level}: {l.label}
@@ -703,7 +698,7 @@ export const AdminEnginePlayground = () => {
                 toolLevel={nsLevel}
               />
             ) : (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">This tool starts in Grade {NS_TOOL_GRADES[nsTool][0]}.</div>
+              <div className="rounded-2xl bg-tint-sun p-3 text-sm text-deep-sun">This tool starts in Grade {NS_TOOL_GRADES[nsTool][0]}.</div>
             )}
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => setNsSeed((v) => v + 1)} className={`${chipBase} ${chipOff}`}>
@@ -718,18 +713,18 @@ export const AdminEnginePlayground = () => {
             hint="Equal groups, early multiplication and early division: are the groups equal, making groups equal, groups of, arrays (turn them: 3 × 5 = 5 × 3), skip counting and repeated addition on a line, times ten with bundles, sharing plates (12 ÷ 3 = 4), sharing or grouping, hops back (12 − 3 − 3 − 3 − 3 = 0) and the fact family. Grade 1 has no multiplication or division. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing grade">
+              <span className="text-sm font-bold text-brand-ink">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Equal groups and sharing grade">
                 {[1, 2, 3].map((g) => (
-                  <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}>
                     Grade {g}
                   </button>
                 ))}
               </div>
-              <span className="text-sm font-bold text-slate-700">Mode</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing mode">
+              <span className="text-sm font-bold text-brand-ink">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Equal groups and sharing mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
                   </button>
                 ))}
@@ -758,7 +753,7 @@ export const AdminEnginePlayground = () => {
               ))}
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Equal groups and sharing ladder level">
-              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              <span className="self-center text-sm font-bold text-brand-ink">Level</span>
               {GP_LADDERS[gpTool].map((l) => (
                 <button key={l.level} type="button" title={l.short} aria-pressed={gpLevel === l.level} onClick={() => setGpLevel(l.level)} className={`${chipBase} ${gpLevel === l.level ? chipOn : chipOff}`}>
                   {l.level}: {l.label}
@@ -776,7 +771,7 @@ export const AdminEnginePlayground = () => {
                 toolLevel={gpLevel}
               />
             ) : (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="rounded-2xl bg-tint-sun p-3 text-sm text-deep-sun">
                 {GP_TOOL_GRADES[gpTool].includes(gpGrade) ? 'This job starts in Grade 2 (Grade 1 has no multiplication or division).' : `This tool starts in Grade ${GP_TOOL_GRADES[gpTool][0]} (Grade 1 has no multiplication or division).`}
               </div>
             )}
@@ -793,18 +788,18 @@ export const AdminEnginePlayground = () => {
             hint="Halves, quarters and eighths. Cut a chapati, an orange or a bar into equal parts and shade one, decide if a cut is really a half (the parts must be the same size), find a fraction of a group (half of 8 is 4), line up fraction strips (2 quarters = 1 half) and compare unit fractions (Grade 3). Grade 1 has no fractions in the seed. Show me plays it (I do). Let me try asks the questions and points out the next touch (we do). On my own gives no help until a miss (you do)."
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Fractions grade">
+              <span className="text-sm font-bold text-brand-ink">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Fractions grade">
                 {[1, 2, 3].map((g) => (
-                  <button key={g} type="button" aria-pressed={frGrade === g} onClick={() => frPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${frGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={g} type="button" aria-pressed={frGrade === g} onClick={() => frPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${frGrade === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}>
                     Grade {g}
                   </button>
                 ))}
               </div>
-              <span className="text-sm font-bold text-slate-700">Mode</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Fractions mode">
+              <span className="text-sm font-bold text-brand-ink">Mode</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Fractions mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={frMode === m} onClick={() => setFrMode(m)} className={`px-3 min-h-10 text-sm font-bold ${frMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={m} type="button" aria-pressed={frMode === m} onClick={() => setFrMode(m)} className={`px-3 min-h-10 text-sm font-bold ${frMode === m ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
                   </button>
                 ))}
@@ -833,7 +828,7 @@ export const AdminEnginePlayground = () => {
               ))}
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Fractions ladder level">
-              <span className="self-center text-sm font-bold text-slate-700">Level</span>
+              <span className="self-center text-sm font-bold text-brand-ink">Level</span>
               {FR_LADDERS[frTool].map((l) => (
                 <button key={l.level} type="button" title={l.short} aria-pressed={frLevel === l.level} onClick={() => setFrLevel(l.level)} className={`${chipBase} ${frLevel === l.level ? chipOn : chipOff}`}>
                   {l.level}: {l.label}
@@ -851,7 +846,7 @@ export const AdminEnginePlayground = () => {
                 toolLevel={frLevel}
               />
             ) : (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+              <div className="rounded-2xl bg-tint-sun p-3 text-sm text-deep-sun">
                 {frGrade === 1 ? 'Grade 1 has no fractions in the seed, so the engine offers none.' : FR_TOOL_GRADES[frTool].includes(frGrade) ? `This job starts in Grade ${FR_TASK_GRADES[frTask][0]}.` : `This tool starts in Grade ${FR_TOOL_GRADES[frTool][0]}.`}
               </div>
             )}
@@ -868,8 +863,8 @@ export const AdminEnginePlayground = () => {
             hint="Word problems the engine writes itself, the same every time for the same seed. Words stay on screen with the picture and the sum. Pick a story type, a ladder level (0 symbols only, up to 6 where the child builds a story) and a way of showing it."
           >
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold text-slate-700">Grade</span>
-              <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Word problem grade">
+              <span className="text-sm font-bold text-brand-ink">Grade</span>
+              <div className="inline-flex overflow-hidden rounded-full border-2 border-adm-line bg-white" role="group" aria-label="Word problem grade">
                 {[1, 2, 3].map((g) => (
                   <button
                     key={g}
@@ -879,7 +874,7 @@ export const AdminEnginePlayground = () => {
                       setWordGrade(g)
                       if (g === 1 && wordLevel === 6) setWordLevel(5)
                     }}
-                    className={`px-4 min-h-10 text-sm font-bold ${wordGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${wordGrade === g ? 'bg-brand-purple text-white' : 'text-brand-ink'}`}
                   >
                     Grade {g}
                   </button>
@@ -916,7 +911,6 @@ export const AdminEnginePlayground = () => {
             />
             <Request value={{ tool: 'word_problem', storyType: wordType, ladderLevel: wordLevel, grade: wordGrade, seed: wordSeed, mode: 'show | try | alone', representation: wordRep }} />
           </Panel>
-        </div>
       </div>
     </div>
   )

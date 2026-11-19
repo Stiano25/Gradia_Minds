@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
   secondary:
     'bg-white text-brand-ink shadow-adm-card hover:bg-brand-purple-10 disabled:text-adm-muted',
   ghost: 'text-brand-ink hover:bg-brand-purple-10 disabled:text-adm-muted',
-  danger: 'bg-[#B4233C] text-white shadow-[var(--adm-shadow-btn)] hover:bg-[#9B1D33] disabled:opacity-50 disabled:shadow-none',
+  danger: 'bg-[#A52C66] text-white shadow-[var(--adm-shadow-btn)] hover:bg-[#8A2355] disabled:opacity-50 disabled:shadow-none',
 }
 const sizes: Record<Size, string> = {
   sm: 'h-8 px-3 text-[13px] gap-1.5',

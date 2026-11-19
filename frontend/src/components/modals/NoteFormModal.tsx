@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { Modal } from './Modal'
 import { Note, Grade, Difficulty } from '@/types'
-import { FloppyDisk, X, UploadSimple, Image, VideoCamera, FileText, Plus, Trash } from '@phosphor-icons/react'
+import { FloppyDisk, UploadSimple, VideoCamera, Image, FileText, Plus, Trash } from '@phosphor-icons/react'
+import { Button } from '@/components/admin/ui/Button'
+import { Field, TextInput, TextArea, SelectInput } from '@/components/admin/ui/primitives'
 
 interface NoteFormModalProps {
   isOpen: boolean
@@ -13,31 +15,39 @@ interface NoteFormModalProps {
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 const difficulties: Difficulty[] = ['beginner', 'intermediate', 'advanced']
+const FORM_ID = 'note-form'
 
-export const NoteFormModal = ({
-  isOpen,
-  onClose,
-  onSave,
-  note,
-  isLoading = false,
-}: NoteFormModalProps) => {
-  const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    grade: 'K' as Grade,
-    difficulty: 'beginner' as Difficulty,
-    content: '',
-    tags: '',
-    duration: '',
-    subStrandId: '',
-    learningObjectives: '',
-    keyConcepts: '',
-    examples: '',
-    summary: '',
-  })
+const emptyForm = {
+  title: '',
+  description: '',
+  grade: 'K' as Grade,
+  difficulty: 'beginner' as Difficulty,
+  content: '',
+  tags: '',
+  duration: '',
+  subStrandId: '',
+  learningObjectives: '',
+  keyConcepts: '',
+  examples: '',
+  summary: '',
+}
 
+const Section = ({ icon: I, title, children }: { icon?: typeof FileText; title: string; children: React.ReactNode }) => (
+  <section className="space-y-4 border-t border-adm-line pt-6">
+    <h3 className="flex items-center gap-2 font-display text-[16px] font-semibold">
+      {I && <I size={18} className="text-brand-purple" aria-hidden />}
+      {title}
+    </h3>
+    {children}
+  </section>
+)
+
+export const NoteFormModal = ({ isOpen, onClose, onSave, note, isLoading = false }: NoteFormModalProps) => {
+  const [formData, setFormData] = useState(emptyForm)
   const [images, setImages] = useState<string[]>([])
   const [videos, setVideos] = useState<{ type: 'upload' | 'youtube' | 'vimeo'; url: string }[]>([])
+  const [videoType, setVideoType] = useState<'upload' | 'youtube' | 'vimeo'>('youtube')
+  const [videoUrl, setVideoUrl] = useState('')
 
   useEffect(() => {
     if (note) {
@@ -58,23 +68,11 @@ export const NoteFormModal = ({
       setImages(note.images || [])
       setVideos(note.videos || [])
     } else {
-      setFormData({
-        title: '',
-        description: '',
-        grade: 'K',
-        difficulty: 'beginner',
-        content: '',
-        tags: '',
-        duration: '',
-        subStrandId: '',
-        learningObjectives: '',
-        keyConcepts: '',
-        examples: '',
-        summary: '',
-      })
+      setFormData(emptyForm)
       setImages([])
       setVideos([])
     }
+    setVideoUrl('')
   }, [note, isOpen])
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -91,18 +89,11 @@ export const NoteFormModal = ({
     }
   }
 
-  const handleVideoAdd = (type: 'upload' | 'youtube' | 'vimeo', url: string) => {
-    if (url.trim()) {
-      setVideos((prev) => [...prev, { type, url: url.trim() }])
+  const handleVideoAdd = () => {
+    if (videoUrl.trim()) {
+      setVideos((prev) => [...prev, { type: videoType, url: videoUrl.trim() }])
+      setVideoUrl('')
     }
-  }
-
-  const removeImage = (index: number) => {
-    setImages((prev) => prev.filter((_, i) => i !== index))
-  }
-
-  const removeVideo = (index: number) => {
-    setVideos((prev) => prev.filter((_, i) => i !== index))
   }
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -120,348 +111,176 @@ export const NoteFormModal = ({
       subStrandId: formData.subStrandId || undefined,
       images: images.length > 0 ? images : undefined,
       videos: videos.length > 0 ? videos : undefined,
-      learningObjectives: formData.learningObjectives
-        ? formData.learningObjectives.split('\n').filter(Boolean)
-        : undefined,
-      keyConcepts: formData.keyConcepts
-        ? formData.keyConcepts.split('\n').filter(Boolean)
-        : undefined,
-      examples: formData.examples
-        ? formData.examples.split('\n').filter(Boolean)
-        : undefined,
+      learningObjectives: formData.learningObjectives ? formData.learningObjectives.split('\n').filter(Boolean) : undefined,
+      keyConcepts: formData.keyConcepts ? formData.keyConcepts.split('\n').filter(Boolean) : undefined,
+      examples: formData.examples ? formData.examples.split('\n').filter(Boolean) : undefined,
       summary: formData.summary || undefined,
     }
 
     onSave(noteData)
   }
 
+  const set = <K extends keyof typeof emptyForm>(k: K, v: (typeof emptyForm)[K]) => setFormData((f) => ({ ...f, [k]: v }))
+
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={note ? 'Edit Note' : 'Create New Note'} size="lg">
-      <form onSubmit={handleSubmit} className="space-y-6 max-h-[80vh] overflow-y-auto pr-2">
-        {/* Basic Information */}
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={note ? 'Edit note' : 'New note'}
+      size="lg"
+      preventClose={isLoading}
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose} disabled={isLoading}>
+            Cancel
+          </Button>
+          <Button type="submit" form={FORM_ID} icon={FloppyDisk} loading={isLoading} disabled={!formData.title.trim()}>
+            {note ? 'Save changes' : 'Create note'}
+          </Button>
+        </>
+      }
+    >
+      <form id={FORM_ID} onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-            Basic Information
-          </h3>
-
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Title *
-            </label>
-            <input
-              type="text"
-              value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Description *
-            </label>
-            <textarea
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              rows={3}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
-              required
-            />
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Grade *
-              </label>
-              <select
-                value={formData.grade}
-                onChange={(e) => setFormData({ ...formData, grade: e.target.value as Grade })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                required
-              >
+          <Field label="Title" required>
+            <TextInput value={formData.title} onChange={(e) => set('title', e.target.value)} required />
+          </Field>
+          <Field label="Description" required>
+            <TextArea value={formData.description} onChange={(e) => set('description', e.target.value)} rows={3} required />
+          </Field>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Field label="Grade" required>
+              <SelectInput value={formData.grade} onChange={(e) => set('grade', e.target.value as Grade)}>
                 {grades.map((g) => (
                   <option key={g} value={g}>
                     {g === 'K' ? 'Kindergarten' : `Grade ${g}`}
                   </option>
                 ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Difficulty *
-              </label>
-              <select
-                value={formData.difficulty}
-                onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as Difficulty })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                required
-              >
+              </SelectInput>
+            </Field>
+            <Field label="Difficulty" required>
+              <SelectInput value={formData.difficulty} onChange={(e) => set('difficulty', e.target.value as Difficulty)}>
                 {difficulties.map((d) => (
                   <option key={d} value={d}>
                     {d.charAt(0).toUpperCase() + d.slice(1)}
                   </option>
                 ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Duration (min) *
-              </label>
-              <input
-                type="number"
-                value={formData.duration}
-                onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                min="1"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                required
-              />
-            </div>
+              </SelectInput>
+            </Field>
+            <Field label="Minutes" required>
+              <TextInput type="number" min="1" value={formData.duration} onChange={(e) => set('duration', e.target.value)} required />
+            </Field>
           </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Tags (comma-separated)
-            </label>
-            <input
-              type="text"
-              value={formData.tags}
-              onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
-              placeholder="math, numbers, counting"
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-            />
-          </div>
+          <Field label="Tags" hint="Separate with commas">
+            <TextInput value={formData.tags} onChange={(e) => set('tags', e.target.value)} placeholder="math, numbers, counting" />
+          </Field>
         </div>
 
-        {/* Content */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-brand-purple" />
-            <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-              Content
-            </h3>
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Lesson Content *
-            </label>
-            <textarea
+        <Section icon={FileText} title="Content">
+          <Field label="Lesson content" required>
+            <TextArea
               value={formData.content}
-              onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+              onChange={(e) => set('content', e.target.value)}
               rows={10}
               placeholder="Plain text with {{term:word}} and {{example:word}} for emphasis..."
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm font-mono resize-none"
+              className="font-mono"
               required
             />
-          </div>
-        </div>
+          </Field>
+        </Section>
 
-        {/* Images */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <div className="flex items-center gap-2">
-            <Image className="w-5 h-5 text-brand-purple" />
-            <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-              Images
-            </h3>
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-brand-ink mb-2">
-              Upload Images
-            </label>
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              onChange={handleImageUpload}
-              className="hidden"
-              id="image-upload"
-            />
-            <label
-              htmlFor="image-upload"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-purple-10 border border-brand-purple-20 hover:bg-brand-purple-10 cursor-pointer transition-all text-sm font-semibold text-brand-purple"
-            >
-              <UploadSimple className="w-4 h-4" />
-              Choose Images
-            </label>
-          </div>
+        <Section icon={Image} title="Images">
+          <input type="file" accept="image/*" multiple onChange={handleImageUpload} className="hidden" id="image-upload" />
+          <label
+            htmlFor="image-upload"
+            className="press inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-brand-purple-10 px-4 text-[14px] font-medium text-brand-purple hover:bg-brand-purple-20"
+          >
+            <UploadSimple size={18} aria-hidden />
+            Choose images
+          </label>
           {images.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {images.map((img, index) => (
-                <div key={index} className="relative group">
-                  <img src={img} alt={`Upload ${index + 1}`} className="w-full h-24 object-cover rounded-[12px] border border-adm-line" />
+                <div key={index} className="group relative">
+                  <img src={img} alt={`Upload ${index + 1}`} className="h-24 w-full rounded-xl object-cover" />
                   <button
                     type="button"
-                    onClick={() => removeImage(index)}
-                    className="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    onClick={() => setImages((prev) => prev.filter((_, i) => i !== index))}
+                    aria-label={`Remove image ${index + 1}`}
+                    className="press absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white text-deep-coral opacity-0 shadow-adm-card focus-visible:opacity-100 group-hover:opacity-100"
                   >
-                    <Trash className="w-3 h-3" />
+                    <Trash size={16} aria-hidden />
                   </button>
                 </div>
               ))}
             </div>
           )}
-        </div>
+        </Section>
 
-        {/* Videos */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <div className="flex items-center gap-2">
-            <VideoCamera className="w-5 h-5 text-brand-purple" />
-            <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-              Videos
-            </h3>
+        <Section icon={VideoCamera} title="Videos">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <SelectInput aria-label="Video type" value={videoType} onChange={(e) => setVideoType(e.target.value as 'upload' | 'youtube' | 'vimeo')} className="sm:w-40">
+              <option value="youtube">YouTube</option>
+              <option value="vimeo">Vimeo</option>
+              <option value="upload">Upload URL</option>
+            </SelectInput>
+            <TextInput
+              aria-label="Video link"
+              value={videoUrl}
+              onChange={(e) => setVideoUrl(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  handleVideoAdd()
+                }
+              }}
+              placeholder="https://..."
+              className="flex-1"
+            />
+            <Button variant="secondary" icon={Plus} onClick={handleVideoAdd} disabled={!videoUrl.trim()}>
+              Add
+            </Button>
           </div>
-          <div className="space-y-3">
-            <div>
-              <label className="block text-sm font-semibold text-brand-ink mb-2">
-                Add Video URL (YouTube, Vimeo, or Upload)
-              </label>
-              <div className="flex gap-2">
-                <select
-                  id="video-type"
-                  className="px-3 py-2.5 rounded-[12px] bg-white border border-adm-line-strong focus:border-brand-purple-60 outline-none text-sm"
-                >
-                  <option value="youtube">YouTube</option>
-                  <option value="vimeo">Vimeo</option>
-                  <option value="upload">Upload URL</option>
-                </select>
-                <input
-                  type="text"
-                  id="video-url"
-                  placeholder="https://..."
-                  className="flex-1 px-4 py-2.5 rounded-[12px] bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    const type = (document.getElementById('video-type') as HTMLSelectElement).value as 'upload' | 'youtube' | 'vimeo'
-                    const url = (document.getElementById('video-url') as HTMLInputElement).value
-                    handleVideoAdd(type, url)
-                    ;(document.getElementById('video-url') as HTMLInputElement).value = ''
-                  }}
-                  className="px-4 py-2.5 rounded-[12px] bg-brand-purple text-white font-semibold hover:bg-brand-purple transition-all text-sm flex items-center gap-1.5"
-                >
-                  <Plus className="w-4 h-4" />
-                  Add
-                </button>
-              </div>
-            </div>
-            {videos.length > 0 && (
-              <div className="space-y-2">
-                {videos.map((video, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-adm-surface rounded-[12px] border border-adm-line">
-                    <span className="text-sm text-brand-ink truncate flex-1">
-                      {video.type}: {video.url}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => removeVideo(index)}
-                      className="w-6 h-6 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
-                    >
-                      <Trash className="w-3 h-3 text-red-600" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
+          {videos.length > 0 && (
+            <ul className="space-y-2">
+              {videos.map((video, index) => (
+                <li key={index} className="flex items-center justify-between gap-3 rounded-xl bg-adm-surface px-4 py-2.5">
+                  <span className="min-w-0 flex-1 truncate text-[14px]">
+                    {video.type}: {video.url}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setVideos((prev) => prev.filter((_, i) => i !== index))}
+                    aria-label={`Remove video ${index + 1}`}
+                    className="press flex h-9 w-9 items-center justify-center rounded-lg text-deep-coral hover:bg-tint-coral"
+                  >
+                    <Trash size={16} aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
 
-        {/* Learning Objectives */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-            Learning Objectives (one per line)
-          </h3>
-          <textarea
-            value={formData.learningObjectives}
-            onChange={(e) => setFormData({ ...formData, learningObjectives: e.target.value })}
-            rows={3}
-            placeholder="Students will be able to..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
-          />
-        </div>
-
-        {/* Key Concepts */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-            Key Concepts (one per line)
-          </h3>
-          <textarea
-            value={formData.keyConcepts}
-            onChange={(e) => setFormData({ ...formData, keyConcepts: e.target.value })}
-            rows={3}
-            placeholder="Important terms and concepts..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
-          />
-        </div>
-
-        {/* Examples */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-            Examples (one per line)
-          </h3>
-          <textarea
-            value={formData.examples}
-            onChange={(e) => setFormData({ ...formData, examples: e.target.value })}
-            rows={3}
-            placeholder="Real-world examples..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
-          />
-        </div>
-
-        {/* Summary */}
-        <div className="space-y-4 pt-4 border-t-2 border-adm-line">
-          <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
-            Summary
-          </h3>
-          <textarea
-            value={formData.summary}
-            onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
-            rows={3}
-            placeholder="Brief summary of the lesson..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
-          />
-        </div>
-
-        {/* Actions */}
-        <div className="flex items-center gap-3 pt-4 border-t-2 border-adm-line">
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={isLoading}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-white border border-adm-line hover:bg-adm-surface transition-all text-sm font-semibold text-brand-ink disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <X className="w-4 h-4 inline mr-2" />
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={isLoading || !formData.title.trim()}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
-          >
-            {isLoading ? (
-              <>
-                <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2" />
-                Saving...
-              </>
-            ) : (
-              <>
-                <FloppyDisk className="w-4 h-4 inline mr-2" />
-                {note ? 'Update' : 'Create'} Note
-              </>
-            )}
-          </button>
-        </div>
+        <Section title="Learning objectives">
+          <Field label="One per line">
+            <TextArea value={formData.learningObjectives} onChange={(e) => set('learningObjectives', e.target.value)} rows={3} placeholder="Students will be able to..." />
+          </Field>
+        </Section>
+        <Section title="Key concepts">
+          <Field label="One per line">
+            <TextArea value={formData.keyConcepts} onChange={(e) => set('keyConcepts', e.target.value)} rows={3} placeholder="Important terms and concepts..." />
+          </Field>
+        </Section>
+        <Section title="Examples">
+          <Field label="One per line">
+            <TextArea value={formData.examples} onChange={(e) => set('examples', e.target.value)} rows={3} placeholder="Real-world examples..." />
+          </Field>
+        </Section>
+        <Section title="Summary">
+          <TextArea aria-label="Summary" value={formData.summary} onChange={(e) => set('summary', e.target.value)} rows={3} placeholder="Brief summary of the lesson..." />
+        </Section>
       </form>
     </Modal>
   )
 }
-
-
-
-
-
-
-
