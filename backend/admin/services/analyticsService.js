@@ -96,3 +96,25 @@ export const getAnalytics = async () => {
     }
   };
 };
+
+import { buildInsights, buildDemoInputs } from './analyticsInsights.js';
+
+/** Rich analytics. demo=true swaps in generated, clearly-labelled sample data (nothing is written to the database). */
+export const getInsights = async ({ grade, days, demo } = {}) => {
+  const steps = SKILL_STEPS.map((s) => ({ id: s.id, grade: s.grade, subStrand: s.subStrand, title: s.title, childTitle: s.childTitle }));
+  let input;
+  if (demo) {
+    input = buildDemoInputs({ steps });
+  } else {
+    const users = await User.findAll();
+    const learners = users.filter((u) => u.role === 'learner').map((u) => ({ id: u.id, grade: u.grade }));
+    const ids = learners.map((l) => l.id);
+    const [mastery, attempts] = await Promise.all([
+      SkillMastery.findByUserIds(ids),
+      SkillAttempt.listByUserIds(ids, { limitPerUser: 5000 })
+    ]);
+    input = { learners, attempts, mastery };
+  }
+  const out = buildInsights({ ...input, steps, filters: { grade, days } });
+  return { ...out, demo: Boolean(demo) };
+};

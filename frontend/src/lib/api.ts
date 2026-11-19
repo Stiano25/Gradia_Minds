@@ -315,6 +315,13 @@ class ApiClient {
 
     // Analytics
     getAnalytics: () => this.request<Record<string, unknown>>('/admin/analytics'),
+    getAnalyticsInsights: (q: { grade?: string; days?: string; demo?: boolean }) => {
+      const p = new URLSearchParams()
+      if (q.grade) p.set('grade', q.grade)
+      if (q.days) p.set('days', q.days)
+      if (q.demo) p.set('demo', '1')
+      return this.request<Record<string, unknown>>(`/admin/analytics/insights?${p.toString()}`)
+    },
   };
 
   // Learner API methods
