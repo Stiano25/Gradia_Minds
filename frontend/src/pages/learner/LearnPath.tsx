@@ -149,6 +149,7 @@ export const LearnPath = () => {
   const [retrying, setRetrying] = useState(false)
   const [teachingWay, setTeachingWay] = useState<TeachingWay | null>(null)
   const results = useRef<ItemResult[]>([])
+  const itemMeta = useRef<{ mode?: string; way?: 'A' | 'B' | 'C'; tool?: string }[]>([])
   const lastMissed = useRef<string | null>(null)
   // activities done since the last brain break: after 2 in a row the next one waits for a break
   const sitting = useRef(0)
@@ -169,6 +170,7 @@ export const LearnPath = () => {
         return
       }
       results.current = []
+      itemMeta.current = []
       if (!prevMap.current) {
         getPathMapCached()
           .then((m) => {
@@ -231,7 +233,18 @@ export const LearnPath = () => {
               : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
-        const res = await api.learner.postPathRound({ stepId: activity.stepId, ...(way ? { way } : {}), correct, hinted, ms, mistakes })
+        const items = rs.map((r, i) => {
+          const it = itemMeta.current[i]
+          return {
+            mode: (it?.mode === 'alone' ? 'youDo' : 'weDo') as 'youDo' | 'weDo',
+            ...(it?.way ? { way: it.way } : {}),
+            correct: r.correct,
+            hinted: r.hinted,
+            ...(it?.tool ? { interactionType: it.tool } : {}),
+            ...(r.ms !== undefined ? { ms: r.ms } : {}),
+          }
+        })
+        const res = await api.learner.postPathRound({ stepId: activity.stepId, ...(way ? { way } : {}), correct, hinted, ms, mistakes, items })
         invalidateEngine()
         void useRewardsStore.getState().load()
         lastMissed.current = correct && !hinted ? null : activity.stepId
@@ -314,7 +327,10 @@ export const LearnPath = () => {
         focus={{ title: header, young }}
         support={!!teachingWay?.support}
         breakAtEnd={false}
-        onItemResult={(_item, r) => results.current.push(r)}
+        onItemResult={(item, r) => {
+          itemMeta.current.push({ mode: item.mode, way: item.way, tool: item.tool })
+          results.current.push(r)
+        }}
         onDone={() => void finishItems()}
       />
     )
