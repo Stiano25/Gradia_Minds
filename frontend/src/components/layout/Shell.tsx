@@ -1,7 +1,7 @@
 import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, BookOpen, Lightbulb, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart, Play } from '@phosphor-icons/react'
+import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, Lightbulb, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart, Play } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
@@ -24,7 +24,6 @@ const parentNavItems = [
 const learnerNavItems = [
   { label: 'Dashboard', path: '/learner', icon: LayoutDashboard, exact: true },
   { label: 'Learn', path: '/learner/learn', icon: Play, exact: true },
-  { label: 'Lessons', path: '/learner/lessons', icon: BookOpen, exact: false },
   { label: 'Analytics', path: '/learner/progress', icon: TrendingUp, exact: true },
   { label: 'Badges', path: '/learner/badges', icon: Award, exact: true },
   { label: 'Recommendations', path: '/learner/recommendations', icon: Lightbulb, exact: false },
@@ -62,7 +61,7 @@ const StaffShell = ({ children }: ShellProps) => {
   const visibleLearnerNav = questNav
     ? learnerNavItems.filter(
         (item) =>
-          item.path === '/learner' || item.path === '/learner/learn' || item.path === '/learner/lessons' || item.path === '/learner/badges'
+          item.path === '/learner' || item.path === '/learner/learn' || item.path === '/learner/badges'
       )
     : learnerNavItems
 

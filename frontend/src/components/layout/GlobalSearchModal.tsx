@@ -26,15 +26,6 @@ const SEARCH_ITEMS: SearchItem[] = [
     role: 'learner',
   },
   {
-    id: 'l-lessons',
-    title: 'Lessons',
-    subtitle: 'Interactive competency-based lessons and activities',
-    path: '/learner/lessons',
-    category: 'Curriculum',
-    icon: BookOpen,
-    role: 'learner',
-  },
-  {
     id: 'l-progress',
     title: 'Learning Analytics & Progress',
     subtitle: 'Track mastery, stars and performance trajectory',

@@ -64,12 +64,6 @@ const AdminStepContent = lazy(() =>
 const LearnerDashboard = lazy(() =>
   import('@/pages/learner/Dashboard').then((m) => ({ default: m.LearnerDashboard }))
 )
-const LearnerLessons = lazy(() =>
-  import('@/pages/learner/Lessons').then((m) => ({ default: m.LearnerLessons }))
-)
-const LessonView = lazy(() =>
-  import('@/pages/learner/LessonView').then((m) => ({ default: m.LessonView }))
-)
 const LearnerRecommendations = lazy(() =>
   import('@/pages/learner/Recommendations').then((m) => ({
     default: m.LearnerRecommendations,
@@ -293,7 +287,7 @@ function App() {
           path="/learner/lessons"
           element={
             <ProtectedRoute requiredRole="learner">
-              <LearnerLessons />
+              <Navigate to="/learner/learn" replace />
             </ProtectedRoute>
           }
         />
@@ -301,7 +295,7 @@ function App() {
           path="/learner/lessons/:id"
           element={
             <ProtectedRoute requiredRole="learner">
-              <LessonView />
+              <Navigate to="/learner/learn" replace />
             </ProtectedRoute>
           }
         />

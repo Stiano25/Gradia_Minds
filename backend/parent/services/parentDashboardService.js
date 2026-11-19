@@ -2,6 +2,7 @@ import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
 import { summarizeSteps } from '../../admin/services/learnerReportMath.js';
 import * as skillMap from '../../engine/skillMap/index.js';
+import { skillDisplayName } from '../../admin/services/learnerReportMath.js';
 
 const LINKS = 'parent_child_links';
 
@@ -171,7 +172,7 @@ export const getChildProgress = async (parentId, childId) => {
     row.learning_outcome_key,
     {
       learningOutcomeKey: row.learning_outcome_key,
-      skillFocus: row.skill_focus || row.learning_outcome_key,
+      skillFocus: skillDisplayName(row.learning_outcome_key, row.skill_focus || row.learning_outcome_key),
       status: statusFor(row.status),
       bktPKnow: row.bkt_p_know == null ? null : Number(row.bkt_p_know),
       updatedAt: row.updated_at
