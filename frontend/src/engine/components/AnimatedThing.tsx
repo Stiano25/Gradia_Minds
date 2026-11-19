@@ -16,6 +16,8 @@ type AnimatedThingProps = {
   returnToRest?: boolean
   onDone?: () => void
   className?: string
+  /** After this many ms at rest with no tap, key press or pointer move on the page, give a small nudge. Default 6000; 0 turns it off. */
+  nudgeAfterMs?: number
 }
 
 /** One thing that plays a motion state. Same id + state always looks the same. */
@@ -28,6 +30,7 @@ export const AnimatedThing = ({
   returnToRest = true,
   onDone,
   className,
+  nudgeAfterMs = 6000,
 }: AnimatedThingProps) => {
   const bodyRef = useRef<HTMLDivElement>(null)
   const shadowRef = useRef<HTMLDivElement>(null)
@@ -47,26 +50,44 @@ export const AnimatedThing = ({
       const k = Math.max(0.35, Math.min(1, 1 + y / (size * 2.2)))
       gsap.set(sh, { scaleX: k, x, opacity: 0.1 + 0.2 * k })
     }
+    let nudgeTimer: number | undefined
+    const armNudge = () => {
+      window.clearTimeout(nudgeTimer)
+      if (nudgeAfterMs > 0) nudgeTimer = window.setTimeout(() => run('nudge', true), nudgeAfterMs)
+    }
+    const onInput = () => {
+      if (tlRef.current && nudging) return
+      armNudge()
+    }
+    let nudging = false
     const run = (s: MotionState, isFollowUp: boolean) => {
       tlRef.current?.kill()
-      gsap.set(body, { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
+      nudging = s === 'nudge'
+      window.clearTimeout(nudgeTimer)
+      gsap.set(body, { x: 0, y: 0, opacity: 1, rotation: 0, scaleX: 1, scaleY: 1, transformOrigin: '50% 100%' })
       const tl = gsap.timeline({
         onUpdate: syncShadow,
         onComplete: () => {
           if (!isFollowUp) onDoneRef.current?.()
-          if (s !== 'rest' && returnToRest) run('rest', true)
+          if (s === 'nudge' || (s !== 'rest' && returnToRest)) run('rest', true)
         },
       })
       tlRef.current = tl
       addMotion(tl, s, body, scaleFeel(feel, size))
       syncShadow()
+      if (s === 'rest') armNudge()
     }
     run(state, false)
+    window.addEventListener('pointerdown', onInput)
+    window.addEventListener('keydown', onInput)
     return () => {
+      window.clearTimeout(nudgeTimer)
+      window.removeEventListener('pointerdown', onInput)
+      window.removeEventListener('keydown', onInput)
       tlRef.current?.kill()
       tlRef.current = null
     }
-  }, [id, state, playKey, size, returnToRest])
+  }, [id, state, playKey, size, returnToRest, nudgeAfterMs])
 
   return (
     <div

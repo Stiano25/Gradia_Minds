@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan, type ItemResult } from '@/engine'
 import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
+import { VibeCelebration } from '@/engine/vibe/Celebration'
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMap, PathMapSection, TeachingWay } from '@/types'
@@ -541,6 +542,9 @@ export const LearnPath = () => {
         {phase === 'result' && result?.done && !result.section ? (
           <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
             <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F7F5FB]" />
+            <div className="relative aspect-square" style={{ width: 'min(200px, 28vh)' }}>
+              <VibeCelebration big />
+            </div>
             <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
             <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{result.title || result.detail}</p>
             {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {result.nextUp}</p> : null}

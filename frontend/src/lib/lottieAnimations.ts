@@ -1,4 +1,4 @@
-/** Dynamic loaders for Lottie JSON — keeps ~1.4MB out of the initial JS bundle. */
+/** Names for the small code-drawn characters (see components/ui/LazyLottie.tsx), and which one a subject gets. */
 
 export type AnimationKey =
   | 'loading'
@@ -11,31 +11,6 @@ export type AnimationKey =
   | 'cuteTiger'
   | 'fire'
   | 'emojiAngryFace'
-
-const loaders: Record<AnimationKey, () => Promise<unknown>> = {
-  loading: () => import('@/animations/loading.json'),
-  student: () => import('@/animations/STUDENT.json'),
-  teacher: () => import('@/animations/Teacher in Classroom.json'),
-  wingedTeacher: () => import('@/animations/Winged Teacher.json'),
-  happyBoy: () => import('@/animations/Happy boy.json'),
-  yogaDog: () => import('@/animations/Yoga Dog.json'),
-  flirtingDog: () => import('@/animations/Flirting Dog.json'),
-  cuteTiger: () => import('@/animations/Cute Tiger.json'),
-  fire: () => import('@/animations/Fire.json'),
-  emojiAngryFace: () => import('@/animations/Emoji Angry Face.json'),
-}
-
-const cache = new Map<AnimationKey, object>()
-
-export async function loadAnimation(key: AnimationKey): Promise<object> {
-  const cached = cache.get(key)
-  if (cached) return cached
-
-  const mod = (await loaders[key]()) as { default?: object } | object
-  const data = (mod as { default?: object }).default ?? (mod as object)
-  cache.set(key, data)
-  return data
-}
 
 /** Stable subject → animation mapping (same algorithm as before). */
 const SUBJECT_KEYS: AnimationKey[] = [
