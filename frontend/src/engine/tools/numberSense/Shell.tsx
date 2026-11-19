@@ -63,6 +63,7 @@ export const NsFooter = ({
   allowNew,
   onNew,
   renderPicture,
+  bigOptions = false,
   children,
 }: {
   run: NsRun
@@ -70,12 +71,13 @@ export const NsFooter = ({
   allowNew: boolean
   onNew: () => void
   renderPicture?: (picture: string) => ReactNode
+  bigOptions?: boolean
   children?: ReactNode
 }) => (
   <>
     {children}
     {run.S.decision.active && (
-      <DecisionCard active={run.S.decision.active} onPick={run.S.decision.pick} renderPicture={renderPicture} showRule={run.mode !== 'alone' || run.S.guide.missed} />
+      <DecisionCard active={run.S.decision.active} onPick={run.S.decision.pick} renderPicture={renderPicture} big={bigOptions} showRule={run.mode !== 'alone' || run.S.guide.missed} />
     )}
     {run.mode === 'show' && <ShowSteps walk={run.S.walk} onReplay={run.startShow} />}
     <NsModeButtons run={run} modes={modes} allowNew={allowNew} onNew={onNew} />

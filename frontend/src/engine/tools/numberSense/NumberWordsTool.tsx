@@ -104,7 +104,7 @@ export const NumberWordsTool = ({ task = 'words_match', n, grade = 1, seed = 1, 
           {scene.other} · {numberToWords(scene.other)}
         </p>
       )}
-      <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} />
+      <NsFooter bigOptions run={run} modes={modes} allowNew={allowNew} onNew={next} />
     </div>
   )
 }

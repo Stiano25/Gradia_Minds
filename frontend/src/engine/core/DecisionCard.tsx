@@ -85,6 +85,7 @@ export const DecisionCard = ({
   refFor,
   renderPicture,
   showRule = true,
+  big = false,
 }: {
   active: ActiveDecision
   onPick: (id: string) => void
@@ -94,6 +95,8 @@ export const DecisionCard = ({
   renderPicture?: (picture: string) => ReactNode
   /** The rule shows in show and try always; in alone only after a miss. */
   showRule?: boolean
+  /** Big tiles for young children: at least 64 px, 24 px corners, a thick outline. */
+  big?: boolean
 }) => {
   const { point, state, highlight, interactive } = active
   // System driven: the line above the picture already asks the question, so ask it once. After a miss that line
@@ -103,7 +106,7 @@ export const DecisionCard = ({
   return (
     <div className="space-y-2 rounded-2xl border-2 border-brand-purple bg-white p-3" role="group" aria-label={point.prompt}>
       {askHere && <p className="font-brand text-xl font-bold text-brand-ink sm:text-2xl">{point.prompt}</p>}
-      <div className="flex flex-wrap gap-2">
+      <div className={`flex flex-wrap ${big ? 'justify-center gap-3' : 'gap-2'}`}>
         {point.options.map((o) => {
           const lit = highlight === o.id
           const out = state.wrong.includes(o.id)
@@ -115,13 +118,13 @@ export const DecisionCard = ({
               aria-disabled={!interactive || out}
               disabled={out}
               onClick={() => onPick(o.id)}
-              className={`flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-brand text-lg font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
+              className={`flex items-center justify-center gap-2 border-2 font-brand font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
                 lit
                   ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-4 ring-brand-sun/60'
                   : out
                     ? 'border-slate-200 bg-white text-slate-300'
                     : 'border-brand-purple bg-white text-brand-purple hover:bg-brand-purple-soft'
-              }`}
+              } ${big ? 'min-h-16 min-w-16 rounded-3xl border-[3px] px-5 text-3xl' : 'min-h-12 rounded-full px-4 text-lg'}`}
             >
               {o.picture && renderPicture ? renderPicture(o.picture) : null}
               {o.label}
