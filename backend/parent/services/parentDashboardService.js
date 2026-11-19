@@ -3,6 +3,7 @@ import { User } from '../../models/User.js';
 import { summarizeSteps } from '../../admin/services/learnerReportMath.js';
 import * as skillMap from '../../engine/skillMap/index.js';
 import { skillDisplayName } from '../../admin/services/learnerReportMath.js';
+import { beforeAfterForStep } from './beforeAfter.js';
 
 const LINKS = 'parent_child_links';
 
@@ -84,6 +85,56 @@ export const linkChild = async (parentId, { childEmail, childCode } = {}) => {
   return { ...publicChild(child), linkedAt: data.linked_at };
 };
 
+/** The learner link check shared by the parent endpoints. */
+const assertLinked = async (parentId, childId) => {
+  const { data: link, error } = await getDbClient().from(LINKS).select('child_id').eq('parent_id', parentId).eq('child_id', childId).maybeSingle();
+  if (error) throw error;
+  if (!link) throw Object.assign(new Error('Child is not linked to this parent'), { status: 404 });
+};
+
+/**
+ * The parent opened the flag on a step: records flagOpenedAt in the step state (first open only, so calling again changes nothing).
+ * Starts phase C. Returns { opened, openedAt }.
+ */
+export const openFlag = async (parentId, childId, stepId, now = Date.now()) => {
+  await assertLinked(parentId, childId);
+  const db = getDbClient();
+  const { data: row, error } = await db.from('learner_step_state').select('state').eq('learner_id', childId).eq('step_id', stepId).maybeSingle();
+  if (error) throw error;
+  let state = row?.state;
+  if (typeof state === 'string') { try { state = JSON.parse(state); } catch { state = null; } }
+  if (!state || typeof state !== 'object' || state.needsHelp !== true) throw Object.assign(new Error('That step is not flagged'), { status: 404 });
+  if (Number.isFinite(state.flagOpenedAt)) return { opened: false, openedAt: state.flagOpenedAt };
+  const next = { ...state, flagOpenedAt: now };
+  const { error: saveError } = await db.from('learner_step_state').update({ state: next, updated_at: new Date(now).toISOString() }).eq('learner_id', childId).eq('step_id', stepId);
+  if (saveError) throw saveError;
+  return { opened: true, openedAt: now };
+};
+
+/** Phase counts for every flagged step. Any failure (for example the shadow columns missing) means an empty list. */
+const loadBeforeAfter = async (childId, stepStates) => {
+  try {
+    const flagged = Object.entries(stepStates).filter(([id, st]) => st?.needsHelp === true && Number.isFinite(st.flaggedAt) && skillMap.getStep(id));
+    if (!flagged.length) return [];
+    const { data, error } = await getDbClient()
+      .from('skill_attempts')
+      .select('learning_outcome_key, correct, independent, created_at')
+      .eq('user_id', childId)
+      .in('learning_outcome_key', flagged.map(([id]) => `step:${id}`))
+      .order('created_at', { ascending: true })
+      .limit(2000);
+    if (error) throw error;
+    return flagged.map(([id, state]) => {
+      const step = skillMap.getStep(id);
+      const attempts = (data || []).filter((r) => r.learning_outcome_key === `step:${id}`).map((r) => ({ at: Date.parse(r.created_at), correct: r.correct === true, independent: r.independent === true }));
+      return beforeAfterForStep({ stepId: id, label: step.childTitle || step.title, state, attempts });
+    }).filter(Boolean);
+  } catch (error) {
+    console.error('Error loading before/after:', error);
+    return [];
+  }
+};
+
 const percent = (correct, total) => (total > 0 ? Math.round((correct / total) * 100) : null);
 
 const statusFor = (status) => status || 'unknown';
@@ -116,6 +167,7 @@ export const getChildProgress = async (parentId, childId) => {
     console.error('Error loading step progress:', error);
   }
   const steps = summarizeSteps(stepStates, child.grade);
+  const beforeAfter = await loadBeforeAfter(childId, stepStates);
 
   const db = getDbClient();
   const [progressRes, masteryRes, attemptsRes] = await Promise.all([
@@ -227,6 +279,7 @@ export const getChildProgress = async (parentId, childId) => {
 
   return {
     child: publicChild(child),
+    beforeAfter,
     summary: {
       stepsFinished: steps.finished,
       stepsTotal: steps.total,

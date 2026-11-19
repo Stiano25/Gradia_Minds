@@ -65,6 +65,12 @@ const shadowAttemptFields = (row) =>
         evidence_day: row.evidenceDay || null
       };
 
+/** Needs migration_assisted_marker.sql. Only sent when true, so rows without help never touch the new column. */
+const assistedAttemptFields = (row) => (row.assisted === true ? { assisted: true } : {});
+
+const isMissingAssistedColumn = (error) =>
+  error && (error.code === '42703' || error.code === 'PGRST204') && /assisted/i.test(error.message || '');
+
 const diagnosticAttemptFields = (row) => ({
   response_time_ms: row.responseTimeMs ?? null,
   twin_pair_id: row.twinPairId || null,
@@ -87,9 +93,14 @@ export class SkillAttempt {
     const shadow = shadowAttemptFields(row);
     let { data, error } = await db
       .from(this.tableName)
-      .insert({ ...payload, ...shadow })
+      .insert({ ...payload, ...shadow, ...assistedAttemptFields(row) })
       .select()
       .single();
+
+    if (error && row.assisted === true && isMissingAssistedColumn(error)) {
+      console.warn('[assisted-marker] migration missing; assisted not stored');
+      ({ data, error } = await db.from(this.tableName).insert({ ...payload, ...shadow }).select().single());
+    }
 
     if (error && Object.keys(shadow).length && isMissingShadowColumn(error)) {
       console.warn('[step-attempt-evidence] migration missing; independent/hint/day not stored');
@@ -423,6 +434,7 @@ export class SkillAttempt {
       independent: data.independent ?? null,
       hintUsed: data.hint_used ?? null,
       evidenceDay: data.evidence_day ?? null,
+      assisted: data.assisted ?? null,
       createdAt: data.created_at
     };
   }

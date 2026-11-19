@@ -1,6 +1,7 @@
 import {
   getChildProgress,
   linkChild,
+  openFlag,
   listLinkedChildren
 } from '../services/parentDashboardService.js';
 
@@ -31,5 +32,14 @@ export const getParentChildProgress = async (req, res) => {
   } catch (error) {
     console.error('Error loading parent child progress:', error);
     res.status(error.status || 500).json({ error: error.message || 'Failed to load child progress' });
+  }
+};
+
+export const openParentChildFlag = async (req, res) => {
+  try {
+    res.json(await openFlag(parentId(req), req.params.id, req.params.stepId));
+  } catch (error) {
+    console.error('Error opening flag:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to open flag' });
   }
 };

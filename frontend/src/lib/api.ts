@@ -400,6 +400,8 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+    openFlag: (childId: string, stepId: string) =>
+      this.request<{ opened: boolean; openedAt: number }>(`/parent/child/${childId}/flag/${stepId}/open`, { method: 'POST' }),
   };
 }
 

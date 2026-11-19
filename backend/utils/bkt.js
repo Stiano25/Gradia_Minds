@@ -29,7 +29,8 @@ export const BKT_DEVELOPING = 0.6;
  */
 export const NON_EVIDENCE_PHASES = Object.freeze(['retry', 'guided']);
 
-export const isEvidenceAttempt = (a) => !NON_EVIDENCE_PHASES.includes(a?.phase);
+// Answers given with a grown-up helping (assisted) are not evidence either.
+export const isEvidenceAttempt = (a) => !NON_EVIDENCE_PHASES.includes(a?.phase) && a?.assisted !== true;
 
 /**
  * Chance of a correct answer without knowing the skill, by item format.

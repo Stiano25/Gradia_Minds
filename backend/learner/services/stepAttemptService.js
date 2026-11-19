@@ -54,6 +54,8 @@ export const recordStepItems = async (attemptStore, { learnerId, step, grade, it
     const learningOutcomeKey = item.mode === 'why' ? `step:${step.id}:why` : `step:${step.id}`;
     const skillFocus = step.summary || step.title || learningOutcomeKey;
     const correct = item.correct === true;
+    // A grown-up helped: saved, but never evidence (not independent, mastery untouched).
+    const assisted = item.assisted === true;
     // Why rule: a wrong why answer is not saved; a right one counts as two main attempts.
     if (item.mode === 'why' && !correct) continue;
     const copies = item.mode === 'why' ? 2 : 1;
@@ -71,12 +73,13 @@ export const recordStepItems = async (attemptStore, { learnerId, step, grade, it
         phase,
         interactionType: item.interactionType || null,
         optionCount: Number.isInteger(item.options) ? item.options : null,
-        independent: phase === 'main' && !item.hinted,
+        independent: phase === 'main' && !item.hinted && !assisted,
+        ...(assisted ? { assisted: true } : {}),
         hintUsed: !!item.hinted,
         evidenceDay: nairobiDay(now)
       });
-      // A correction is evidence of what the child saw, never of what they know: saved as a retry, but mastery (BKT, status) is not touched.
-      if (phase !== 'retry') await attemptStore.applyMastery({ userId: learnerId, learningOutcomeKey, skillFocus, gradeLevel: String(grade), correct, modalityShown: 'mixed' });
+      // A correction is evidence of what the child saw, never of what they know: saved as a retry, but mastery (BKT, status) is not touched. Same for assisted answers.
+      if (phase !== 'retry' && !assisted) await attemptStore.applyMastery({ userId: learnerId, learningOutcomeKey, skillFocus, gradeLevel: String(grade), correct, modalityShown: 'mixed' });
       saved += 1;
     } catch (error) {
       console.warn('[step-attempts] item not saved:', error?.message || error);
