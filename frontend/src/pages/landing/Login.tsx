@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { motion } from 'framer-motion'
-import { GraduationCap, ArrowLeft, Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 
 export const Login = () => {
   const [email, setEmail] = useState('')
@@ -63,152 +62,128 @@ export const Login = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F0F7FF] text-text-primary flex flex-col">
-      {/* Navbar - Logo and Back Button */}
-      <header className="w-full sticky top-0 z-20 bg-white/70 backdrop-blur-md border-b border-slate-100">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-3xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center shadow-lg border-b-4 border-indigo-700">
-              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
-            </div>
-            <p className="text-sm font-bold tracking-tight text-gradient">EduVibe</p>
-          </div>
-          
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => navigate('/')}
-            className="flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Home
-          </motion.button>
+    <div className="font-lexend min-h-screen bg-white text-[#14111F] flex flex-col md:flex-row">
+      {/* Brand panel */}
+      <aside className="relative overflow-hidden bg-[#05BE55] text-white px-6 py-6 md:w-[45.4545%] md:shrink-0 md:px-12 md:py-11 md:min-h-screen">
+        <Link to="/" aria-label="Gradia home" className="inline-block">
+          <img src="/brand/gradia-horizontal-white.svg" alt="Gradia" className="h-8 md:h-[34px]" />
+        </Link>
+        <div className="hidden md:block" aria-hidden="true">
+          <div className="absolute w-[210px] h-[210px] rounded-[28px] bg-[#038A43] -right-[50px] bottom-[60px] -rotate-[14deg]" />
+          <div className="absolute w-16 h-16 rounded-full bg-[#FFC81E] right-24 bottom-[300px]" />
         </div>
-      </header>
+        <div className="hidden md:block mt-36 relative">
+          <h2 className="font-encode font-semibold text-[46px] leading-[1.02] tracking-[-0.025em] max-w-[340px]">
+            Climb one step at a time.
+          </h2>
+          <p className="text-lg leading-relaxed mt-4 max-w-[330px]">
+            Sign in to see today’s lessons and progress.
+          </p>
+        </div>
+      </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
-        <div className="w-full max-w-[480px] relative">
-          {/* Central Bento Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="bg-white rounded-4xl border-2 border-slate-200 p-8 sm:p-10 shadow-lg relative"
-          >
-            {/* Header */}
-            <div className="text-center mb-8">
-              <h1 className="text-3xl font-black text-indigo-600 mb-2" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                Welcome back!
-              </h1>
-              <p className="text-sm text-text-secondary">
-                Sign in to access your dashboard
-              </p>
+      {/* Form panel */}
+      <main className="flex-1 flex items-center justify-center px-6 py-10 md:px-16">
+        <div className="w-full max-w-[440px]">
+          <h1 className="font-encode font-semibold text-[40px] leading-[1.05] tracking-[-0.025em]">
+            Welcome back
+          </h1>
+          <p className="text-lg text-[#4b4658] mt-2.5 mb-6">
+            Sign in to your Gradia account.
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="email" className="block text-[15px] font-semibold mb-1.5">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="your@email.com"
+                className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors"
+                required
+              />
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Email Input */}
-              <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-text-primary mb-2">
-                  Email
-                </label>
+            <div>
+              <label htmlFor="password" className="block text-[15px] font-semibold mb-1.5">
+                Password
+              </label>
+              <div className="relative">
                 <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  className="w-full px-6 py-4 rounded-2xl border-2 border-gray-200 focus:border-indigo-500 focus:outline-none transition-colors text-base bg-white"
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors pr-12"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#4b4658] hover:text-[#14111F] p-1.5 rounded-lg transition-colors cursor-pointer"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  tabIndex={-1}
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
               </div>
+            </div>
 
-              {/* Password Input */}
-              <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-text-primary mb-2">
-                  Password
-                </label>
-                <div className="relative">
-                  <input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="w-full px-6 py-4 pr-12 rounded-2xl border-2 border-gray-200 focus:border-indigo-500 focus:outline-none transition-colors text-base bg-white"
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1.5 rounded-lg transition-colors cursor-pointer"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    tabIndex={-1}
-                  >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                  </button>
-                </div>
+            {error && (
+              <div className="p-4 rounded-[14px] border-2 border-red-200 bg-red-50 text-red-700 text-base">
+                {error}
               </div>
+            )}
 
-              {/* Error Message */}
-              {error && (
-                <div className="p-4 rounded-2xl border-2 border-red-200 bg-red-50 text-red-700 text-sm">
-                  {error}
-                </div>
-              )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full h-[60px] mt-2 rounded-2xl bg-[#05BE55] text-[#14111F] font-encode font-semibold text-xl shadow-[0_5px_0_#038A43] active:translate-y-[3px] active:shadow-[0_2px_0_#038A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? 'Signing in...' : 'Sign in'}
+            </button>
+          </form>
 
-              {/* Submit Button */}
-              <motion.button
-                type="submit"
-                whileHover={{ y: 2 }}
-                whileTap={{ y: 4 }}
-                disabled={loading}
-                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-3xl px-6 py-4 text-base border-b-4 border-indigo-800 transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          {/* Quick Demo Credentials */}
+          <div className="mt-6 pt-5 border-t-2 border-[#E7F9EE]">
+            <p className="text-sm font-semibold text-[#4b4658] mb-2.5 text-center">
+              Quick demo accounts
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail('admin@eduvibe.com')
+                  setPassword('Admin@123456')
+                }}
+                className="px-3 py-3 rounded-[14px] bg-[#E7F9EE] hover:bg-[#D2F0DF] text-base font-semibold text-[#038A43] transition-colors cursor-pointer text-center"
               >
-                {loading ? 'Signing in...' : 'Sign in'}
-              </motion.button>
-            </form>
-
-            {/* Quick Demo Credentials */}
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 text-center">
-                Quick Demo Accounts (1-Click Fill)
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('admin@eduvibe.com')
-                    setPassword('Admin@123456')
-                  }}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 text-xs font-bold text-indigo-700 transition-all cursor-pointer active:scale-95 text-center"
-                >
-                  <span>👑</span> Admin Account
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('parent@eduvibe.com')
-                    setPassword('Parent@123456')
-                  }}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-pink-50 hover:bg-pink-100/80 border border-pink-200 text-xs font-bold text-pink-700 transition-all cursor-pointer active:scale-95 text-center"
-                >
-                  <span>👨‍👩‍👧</span> Parent Account
-                </button>
-              </div>
+                Admin Account
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail('parent@eduvibe.com')
+                  setPassword('Parent@123456')
+                }}
+                className="px-3 py-3 rounded-[14px] bg-[#E7F9EE] hover:bg-[#D2F0DF] text-base font-semibold text-[#038A43] transition-colors cursor-pointer text-center"
+              >
+                Parent Account
+              </button>
             </div>
+          </div>
 
-            {/* Sign up link */}
-            <div className="mt-5 text-center">
-              <p className="text-sm text-text-secondary">
-                Don't have an account?{' '}
-                <Link to="/signup" className="text-indigo-600 hover:text-indigo-700 font-semibold">
-                  Sign up
-                </Link>
-              </p>
-            </div>
-          </motion.div>
+          <p className="mt-6 text-base text-[#4b4658]">
+            New to Gradia?{' '}
+            <Link to="/signup" className="text-[#038A43] font-semibold hover:underline">
+              Create an account
+            </Link>
+          </p>
         </div>
       </main>
     </div>
