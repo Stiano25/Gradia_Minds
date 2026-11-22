@@ -2,12 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ALL_MODES, isChildTurn } from '../../core/modes'
 import { usePulse } from '../../core/guide'
 import { DecisionCard } from '../../core/DecisionCard'
-import { showSentence, missSentence, type DecisionPick, type DecisionPoint } from '../../core/decision'
+import type { DecisionPick, DecisionPoint } from '../../core/decision'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
 import { toolButtonMain, toolButtonSide } from '../events'
 import { applyTrade, nextTrade, piecesOf, piecesValue, samePieces, tradePlan, tradeProgress, TRADES, type Pieces, type TradeId } from '../../packs/maths/placeValue/logic'
-import { placeSentence } from '../../packs/maths/placeValue/numbers'
 import { tradeDecision, tradeDownDecision, type TradeUnit } from '../../packs/maths/placeValue/decisions'
 import {
   TOOL_TASKS,
@@ -22,6 +21,7 @@ import {
 import { BigBundleArt, BundleArt, StickArt } from './art'
 import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } from './Shell'
 import { popIn, usePvSession } from './session'
+import { useIsNonReader } from '../../core/childText'
 
 /**
  * Bundles of sticks (concrete). Loose sticks lie on a mat. The child taps sticks to gather ten, then ties them
@@ -43,6 +43,13 @@ type Phase = 'none' | 'work' | 'answer' | 'done'
 const plural = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`
 
 /** "3 bundles and 4 loose sticks". */
+/** "345 = 3 hundreds 4 tens 5 ones": eight words at most. */
+const tidy = (n: number) => {
+  const q = piecesOf(n)
+  const parts = [q.hundreds > 0 && plural(q.hundreds, 'hundred', 'hundreds'), q.tens > 0 && plural(q.tens, 'ten', 'tens'), q.ones > 0 && plural(q.ones, 'one', 'ones')].filter(Boolean)
+  return parts.length > 1 ? `${n} = ${parts.join(' ')}` : String(n)
+}
+
 export const bundleText = (p: Pieces) => {
   const parts: string[] = []
   if (p.hundreds > 0) parts.push(plural(p.hundreds, 'big bundle', 'big bundles'))
@@ -80,6 +87,7 @@ export const Bundles = ({
   const S = usePvSession({ itemKey: key, seed: variant, representation: 'concrete', toolLevel: level, methodId: `bundles_${task}`, onEvent })
   const { mode, guide, decision, walk, later } = S
 
+  const nonReader = useIsNonReader()
   const [p, setP] = useState<Pieces>(setup.start)
   const pRef = useRef<Pieces>(setup.start)
   const [sel, setSel] = useState<Sel | null>(null)
@@ -117,7 +125,7 @@ export const Bundles = ({
     for (let i = m.from; i < count; i++) popIn(refs.current[`${m.kind}-${i}`])
   }, [p])
 
-  const tidyTitle = placeSentence(n)
+  const tidyTitle = tidy(n)
   const isRead = task === 'read'
   const isDown = task === 'trade_down'
   const childTurn = isChildTurn(mode)
@@ -136,16 +144,16 @@ export const Bundles = ({
 
   const instruct = (cur: Pieces) => {
     const t = nextTrade(cur, want)
-    if (t === 'ones_to_ten') return 'Tap 10 loose sticks to gather them. Then tie them.'
-    if (t === 'tens_to_hundred') return 'Tap 10 bundles to gather them. Then tie them.'
-    if (t === 'ten_to_ones') return 'Tap one bundle. Then untie it.'
-    if (t === 'hundred_to_tens') return 'Tap the big bundle. Then untie it.'
+    if (t === 'ones_to_ten') return 'Gather 10 loose sticks.'
+    if (t === 'tens_to_hundred') return 'Gather 10 bundles.'
+    if (t === 'ten_to_ones') return 'Untie one bundle.'
+    if (t === 'hundred_to_tens') return 'Untie the big bundle.'
     return ''
   }
 
   const complete = (m: typeof mode) => {
     setPhase('done')
-    S.setSay({ text: isDown ? 'The same number, in new pieces.' : `That is ${bundleText(piecesOf(n))}.`, tone: 'good' })
+    S.setSay({ text: isDown ? 'Same number, new pieces.' : `That is ${n}.`, tone: 'good' })
     onEvent?.({ type: 'step_done', step: 0, helped: false })
     S.finish(m)
   }
@@ -191,7 +199,7 @@ export const Bundles = ({
     S.setModeNow(as)
     if (isRead) {
       setPhase('answer')
-      S.setSay({ text: as === 'try' ? 'Each bundle is a ten. Each loose stick is a one. Count them. Then pick the number.' : '' })
+      S.setSay({ text: as === 'try' ? 'Count the sticks.' : '' })
       return
     }
     setPhase('work')
@@ -205,26 +213,26 @@ export const Bundles = ({
     if (isDown) {
       if (kind === 'loose') {
         guide.miss()
-        S.setSay({ text: 'Loose sticks cannot be untied. Tap a bundle.', tone: 'bad' })
+        S.setSay({ text: 'Tap a bundle.', tone: 'bad' })
         return
       }
       setSel({ kind, ids: [idx] })
       return
     }
     if (kind === 'big') {
-      S.setSay({ text: 'That big bundle is already tied. Gather loose sticks or bundles.' })
+      S.setSay({ text: 'That one is tied.' })
       guide.miss()
       return
     }
     if (sel && sel.kind !== kind) {
       guide.miss()
-      S.setSay({ text: 'Gather one kind together: sticks with sticks, or bundles with bundles.', tone: 'bad' })
+      S.setSay({ text: 'Gather one kind.', tone: 'bad' })
       return
     }
     const ids = sel?.ids.includes(idx) ? sel.ids.filter((i) => i !== idx) : [...(sel?.ids ?? []), idx]
     setSel(ids.length ? { kind, ids } : null)
     guide.clear()
-    S.setSay({ text: ids.length === 10 ? 'Ten! Now tie them.' : '' })
+    S.setSay({ text: ids.length === 10 ? 'Now tie them.' : '' })
   }
 
   const trade = (t: TradeId) => {
@@ -240,7 +248,7 @@ export const Bundles = ({
     if (!childTurn || phase !== 'work' || decision.active || S.solved || isDown) return
     const count = sel?.ids.length ?? 0
     if (!sel || count === 0) {
-      S.setSay({ text: 'Tap sticks to gather them first.' })
+      S.setSay({ text: 'Tap sticks first.' })
       return
     }
     const t: TradeId = sel.kind === 'loose' ? 'ones_to_ten' : 'tens_to_hundred'
@@ -248,27 +256,27 @@ export const Bundles = ({
       guide.miss()
       onEvent?.({ type: 'mistake', step: 0, tapped: count, mistake: count < 10 ? 'too_few' : 'too_many' })
       S.emitStep({ step: 'build', outcome: 'wrong', errorKind: 'decision' })
-      S.setSay({ text: `You have ${count}. We need exactly 10.`, tone: 'bad' })
+      S.setSay({ text: 'We need 10.', tone: 'bad' })
       if (S.modeRef.current === 'alone') ask(tradeDecision(count, sel.kind === 'loose' ? 'sticks' : 'bundles', true), () => S.setSay({ text: instruct(pRef.current) }), true)
       return
     }
     // Only a tie that is still needed counts as right.
     if (!tradeProgress(pRef.current, want, t)) {
       guide.miss()
-      S.setSay({ text: `We do not need that tie now. ${instruct(pRef.current)}`, tone: 'bad' })
+      S.setSay({ text: instruct(pRef.current), tone: 'bad' })
       return
     }
     guide.clear()
     S.emitStep({ step: 'build', outcome: 'correct', errorKind: null })
     const next = trade(t)
-    S.setSay({ text: `${TRADES[t].say} One ${t === 'ones_to_ten' ? 'bundle' : 'big bundle'}.`, tone: 'good' })
+    S.setSay({ text: TRADES[t].say, tone: 'good' })
     afterMove(next)
   }
 
   const onUntie = () => {
     if (!childTurn || phase !== 'work' || decision.active || S.solved || !isDown) return
     if (!sel || sel.ids.length !== 1) {
-      S.setSay({ text: 'Tap one bundle first. Then untie it.' })
+      S.setSay({ text: 'Tap one bundle first.' })
       return
     }
     const t: TradeId = sel.kind === 'big' ? 'hundred_to_tens' : 'ten_to_ones'
@@ -276,14 +284,14 @@ export const Bundles = ({
       guide.miss()
       const point = pointFor(pRef.current)
       S.emitStep({ step: 'build', outcome: 'wrong', errorKind: 'decision' })
-      S.setSay({ text: point ? missSentence(point, 'keep') : 'That is not the one to untie.', tone: 'bad' })
+      S.setSay({ text: 'Try another bundle.', tone: 'bad' })
       if (S.modeRef.current === 'alone' && point) ask(point, () => S.setSay({ text: instruct(pRef.current) }), true)
       return
     }
     guide.clear()
     S.emitStep({ step: 'build', outcome: 'correct', errorKind: null })
     const next = trade(t)
-    S.setSay({ text: `${TRADES[t].say} Now ${bundleText(next)}.`, tone: 'good' })
+    S.setSay({ text: TRADES[t].say, tone: 'good' })
     afterMove(next)
   }
 
@@ -292,7 +300,7 @@ export const Bundles = ({
       S.emitStep({ step: 'check', outcome: wrong.length >= 2 ? 'helped' : 'correct', errorKind: null })
       onEvent?.({ type: 'step_done', step: 0, helped: wrong.length >= 2 })
       setPhase('done')
-      S.setSay({ text: 'Well done!', tone: 'good' })
+      S.setSay({ text: 'You did it!', tone: 'good' })
       S.finish(S.modeRef.current)
       return
     }
@@ -303,20 +311,20 @@ export const Bundles = ({
     if (next.length >= 2) {
       onEvent?.({ type: 'step_done', step: 0, helped: true })
       setPhase('done')
-      S.setSay({ text: `That is ${bundleText(piecesOf(n))}.` })
+      S.setSay({ text: `That is ${n}.` })
       S.finish(S.modeRef.current)
     } else {
-      S.setSay({ text: `Not quite. Count the bundles for the tens and the loose sticks for the ones.`, tone: 'bad' })
+      S.setSay({ text: 'Count the bundles and sticks.', tone: 'bad' })
     }
   }
 
   // ---- Show me -----------------------------------------------------------------------------------------------
 
-  const gather = (kind: Kind, count: number, head: string, done: () => void) => {
+  const gather = (kind: Kind, count: number, done: () => void) => {
     for (let k = 1; k <= count; k++) {
       later(() => {
         setSel({ kind, ids: Array.from({ length: k }, (_, i) => i) })
-        walk.sayLive(`${head} ${Array.from({ length: k }, (_, i) => i + 1).join(', ')}`)
+        walk.sayLive(String(k))
       }, 150 + (k - 1) * 380)
     }
     later(done, 150 + count * 380 + 250)
@@ -326,19 +334,17 @@ export const Bundles = ({
     const steps: WalkStep[] = []
     let cur = setup.start
     if (isRead) {
-      const t = want.tens
-      const o = want.ones
       const h = want.hundreds
       return [
-        { say: `Look at the sticks: ${bundleText(want)}.`, run: (done) => { setPieces(want); setPhase('work'); later(done, 1600) } },
-        ...(h > 0 ? [{ say: `Each big bundle is a hundred. ${plural(h, 'big bundle', 'big bundles')} is ${h * 100}.`, run: (done: () => void) => later(done, 1800) }] : []),
-        { say: `Each bundle is a ten. ${plural(t, 'bundle', 'bundles')} is ${t * 10}.`, run: (done) => later(done, 1800) },
-        { say: `Each loose stick is a one. ${plural(o, 'loose stick', 'loose sticks')} is ${o}.`, run: (done) => later(done, 1800) },
+        { say: 'Look at the sticks.', run: (done) => { setPieces(want); setPhase('work'); later(done, 1600) } },
+        ...(h > 0 ? [{ say: 'Each big bundle is 100.', run: (done: () => void) => later(done, 1800) }] : []),
+        { say: 'Each bundle is a ten.', run: (done) => later(done, 1800) },
+        { say: 'Each stick is a one.', run: (done) => later(done, 1800) },
         { say: tidyTitle, tone: 'good', run: (done) => { S.setSolved(true); later(done, 400) } },
       ]
     }
     steps.push({
-      say: `Here are ${bundleText(cur)}. We want ${bundleText(want)}.`,
+      say: `Make ${n}.`,
       run: (done) => {
         setPieces(cur)
         setPhase('work')
@@ -353,23 +359,23 @@ export const Bundles = ({
         return tradeDownDecision(want.tens, cur.tens, 'bundles')
       })()
       steps.push({
-        say: showSentence(point),
+        say: TRADES[t].say,
         run: (done) => {
           decision.present(point)
           later(() => {
             decision.close()
             done()
-          }, Math.max(3000, showSentence(point).length * 55))
+          }, 3000)
         },
       })
       const kind = KIND_OF[t]
       const unit: TradeUnit = t === 'ones_to_ten' ? 'sticks' : t === 'tens_to_hundred' ? 'bundles' : t === 'ten_to_ones' ? 'sticks' : 'bundles'
       const before = cur
       if (t === 'ones_to_ten' || t === 'tens_to_hundred') {
-        const head = `Gather ten ${unit === 'sticks' ? 'loose sticks' : 'bundles'}:`
-        steps.push({ say: head, run: (done) => gather(kind, 10, head, done) })
+        const head = `Gather ten ${unit === 'sticks' ? 'loose sticks' : 'bundles'}.`
+        steps.push({ say: head, run: (done) => gather(kind, 10, done) })
         steps.push({
-          say: `${TRADES[t].say} Tie them: ${t === 'ones_to_ten' ? 'one bundle' : 'one big bundle'}.`,
+          say: TRADES[t].say,
           run: (done) => {
             const next = trade(t)
             setPieces(next)
@@ -377,7 +383,7 @@ export const Bundles = ({
           },
         })
       } else {
-        const head = `Tap ${t === 'ten_to_ones' ? 'a bundle' : 'the big bundle'}:`
+        const head = `Tap ${t === 'ten_to_ones' ? 'a bundle' : 'the big bundle'}.`
         steps.push({
           say: head,
           run: (done) => {
@@ -386,7 +392,7 @@ export const Bundles = ({
           },
         })
         steps.push({
-          say: `${TRADES[t].say} Untie it.`,
+          say: TRADES[t].say,
           run: (done) => {
             trade(t)
             later(done, 900)
@@ -398,18 +404,18 @@ export const Bundles = ({
     if (!isDown) {
       const last = tradeDecision(cur.ones, 'sticks')
       steps.push({
-        say: showSentence(last),
+        say: 'Fewer than ten stay loose.',
         run: (done) => {
           decision.present(last)
           later(() => {
             decision.close()
             done()
-          }, Math.max(3000, showSentence(last).length * 55))
+          }, 3000)
         },
       })
     }
     steps.push({
-      say: `${tidyTitle} ${isDown ? `${bundleText(want)}.` : `That is ${bundleText(piecesOf(n))}.`}`,
+      say: isDown ? `Still ${n}.` : `That is ${n}.`,
       tone: 'good',
       run: (done) => {
         S.setSolved(true)
@@ -472,7 +478,8 @@ export const Bundles = ({
         aria-label={`${label}: ${count}`}
       >
         <p className="mb-1 text-sm font-bold text-slate-700">
-          {label}: <span className="font-brand text-lg text-brand-ink">{count}</span>
+          {nonReader ? null : `${label}: `}
+          <span className="font-brand text-lg text-brand-ink">{count}</span>
         </p>
         <div className="flex min-h-10 flex-wrap items-end gap-1.5">
           {Array.from({ length: count }, (_, i) => {
@@ -488,19 +495,19 @@ export const Bundles = ({
                 aria-disabled={!childTurn || phase !== 'work'}
                 onClick={() => onTap(kind, i)}
                 aria-label={`${kind === 'loose' ? 'Loose stick' : kind === 'bundles' ? 'Bundle of ten' : 'Big bundle'} ${i + 1}`}
-                className={`${size} min-h-11 min-w-11 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${picked ? 'bg-brand-sun-soft ring-4 ring-brand-sun' : 'ring-0'}`}
+                className={`${size} min-h-14 min-w-14 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${picked ? 'bg-brand-sun-soft ring-4 ring-brand-sun' : 'ring-0'}`}
               >
                 {art}
               </button>
             )
           })}
-          {count === 0 && <span className="px-2 text-sm text-slate-400">none</span>}
+          {count === 0 && !nonReader && <span className="px-2 text-sm text-slate-400">none</span>}
         </div>
       </div>
     )
   }
 
-  const title = isRead ? (S.solved ? tidyTitle : 'What number is this?') : isDown ? `Show ${n} as ${bundleText(want)}` : S.solved ? tidyTitle : `Make ${n} with bundles`
+  const title = isRead ? (S.solved ? tidyTitle : 'What number is this?') : isDown ? `Untie to show ${n}` : S.solved ? tidyTitle : `Make ${n} with bundles`
   const gatherText = level === 0 && sel && !isDown && phase === 'work' ? `${sel.ids.length} of 10 gathered` : ''
   const showBig = grade >= 3 || p.hundreds > 0
   const canTie = childTurn && phase === 'work' && !isDown && !S.solved && !decision.active
@@ -515,12 +522,13 @@ export const Bundles = ({
             {showBig && zone('big', 'Big bundles (ten bundles each)', p.hundreds, <BigBundleArt className="h-full w-full" />, 'h-20 w-28')}
             {zone('bundles', 'Bundles of ten', p.tens, <BundleArt className="h-full w-full" />, 'h-16 w-16')}
             {zone('loose', 'Loose sticks', p.ones, <StickArt className="h-full w-full" />, 'h-14 w-8')}
-            <p className="font-brand-body text-sm font-bold text-brand-purple">
-              {piecesValue(p) === n ? `${n} sticks in all.` : `${piecesValue(p)} sticks in all.`} {gatherText}
-            </p>
+            {nonReader ? null : (
+              <p className="font-brand-body text-sm font-bold text-brand-purple">
+                {piecesValue(p) === n ? `${n} sticks in all.` : `${piecesValue(p)} sticks in all.`} {gatherText}
+              </p>
+            )}
           </>
         )}
-        {phase === 'none' && mode !== 'show' && <p className="p-3 text-slate-600">Press Show me, Let me try or On my own to start.</p>}
       </div>
       {(canTie || canUntie) && (
         <div className="flex flex-wrap gap-2">
@@ -531,9 +539,17 @@ export const Bundles = ({
                 refs.current.tie = el
               }}
               onClick={onTie}
+              aria-label="Tie with a rubber band"
               className={toolButtonMain}
             >
-              Tie with a rubber band
+              {nonReader ? (
+                <svg viewBox="0 0 24 24" className="mx-auto h-8 w-8" aria-hidden="true">
+                  <path d="M7 3 V21 M12 3 V21 M17 3 V21" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" />
+                  <rect x="3" y="10" width="18" height="5" rx="2.5" fill="none" stroke="#F5A524" strokeWidth={2.6} />
+                </svg>
+              ) : (
+                'Tie with a rubber band'
+              )}
             </button>
           )}
           {canUntie && (
@@ -543,9 +559,16 @@ export const Bundles = ({
                 refs.current.untie = el
               }}
               onClick={onUntie}
+              aria-label="Untie"
               className={toolButtonSide}
             >
-              Untie
+              {nonReader ? (
+                <svg viewBox="0 0 24 24" className="mx-auto h-8 w-8" aria-hidden="true">
+                  <path d="M6 3 L3 21 M12 3 V21 M18 3 L21 21" stroke="#5B3FA8" strokeWidth={2.4} strokeLinecap="round" />
+                </svg>
+              ) : (
+                'Untie'
+              )}
             </button>
           )}
         </div>

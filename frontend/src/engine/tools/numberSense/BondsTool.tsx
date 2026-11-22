@@ -4,6 +4,7 @@ import { bondScene } from '../../packs/maths/numberSense/bonds'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
 import { numberToWords } from '../../packs/maths/placeValue/numbers'
 import { INK, PURPLE, SUN, Stage, ThingAt } from './art'
+import { useIsNonReader } from '../../core/childText'
 import { useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
@@ -24,6 +25,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
   const scene = useMemo(() => bondScene({ task, grade, level, seed: sd, n }), [task, grade, level, sd, n])
   const key = `number_bonds|${scene.task}|${grade}|${sd}|${scene.whole}`
   const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'concrete', toolLevel: level, methodId: `number_bonds_${scene.task}`, modes, autoStart, onEvent })
+  const nonReader = useIsNonReader()
   const { whole } = scene
   const ways = scene.task === 'bond_ways'
 
@@ -57,7 +59,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
   return (
     <div className="space-y-3">
       <ToolTitle title={eq} say={run.S.sayNow} />
-      {words && <p className="font-brand-body text-lg font-bold capitalize text-brand-purple">{words}.</p>}
+      {words && !nonReader && <p className="font-brand-body text-lg font-bold capitalize text-brand-purple">{words}.</p>}
       <Stage w={134} h={h} label={`${A} and ${hideB ? 'some more' : B} in a frame, and a bond diagram`}>
         {Array.from({ length: cells }, (_, i) => {
           const { x, y } = cellXY(i)
@@ -85,7 +87,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
               {c.text}
             </text>
             <text x={c.side ? c.x + 11 : c.x} y={c.side ? c.y + 1.5 : c.y + 14} textAnchor={c.side ? 'start' : 'middle'} fontSize={4.4} fill={INK} className="font-brand-body">
-              {c.label}
+              {nonReader ? '' : c.label}
             </text>
           </g>
         ))}

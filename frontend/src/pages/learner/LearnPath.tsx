@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan, type ItemResult } from '@/engine'
-import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
+import { Check, Play, Star } from 'lucide-react'
+import { FocusShell, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMap, PathMapSection, TeachingWay } from '@/types'
 import { BrainBreak } from '@/engine/templates/BrainBreak'
+import { ChildGradeContext } from '@/engine/core/childText'
+import { shortLine } from '@/engine/core/shortLine'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { parseGradeNumber } from '@/lib/complexityBands'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -33,6 +36,15 @@ type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?
 type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result' | 'break'
 type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
 
+/** The grade the child sees text for: 1 (no reading, bubbles of 5 words), or 2 and up (8 words). Unknown grade is treated as 1, the strictest. */
+const childGradeOf = (g?: string | null) => {
+  const n = parseGradeNumber(g)
+  return Number.isFinite(n) ? Math.max(1, Math.round(n)) : 1
+}
+
+/** Cuts a line to a fixed number of words (for lines that carry a prefix such as "Next up:"). */
+const limitWords = (text: string, max: number) => text.trim().split(/\s+/).slice(0, max).join(' ')
+
 const decisionFor = (id?: string) => {
   if (!id) return null
   const found = registry.catalog().decisions.find((d) => d.id === id)
@@ -44,6 +56,7 @@ const WhyQuestion = ({
   onDone,
   busy,
   young,
+  grade,
   header,
   total,
 }: {
@@ -51,9 +64,12 @@ const WhyQuestion = ({
   onDone: () => void
   busy: boolean
   young: boolean
+  grade: number
   header: string
   total: number
 }) => {
+  // Grade 1 does not read: the question and the feedback come only through Vibe's short bubble, the buttons are icons
+  const grade1 = grade <= 1
   const decision = useMemo(() => decisionFor(why.decision), [why.decision])
   const [picked, setPicked] = useState<string | null>(null)
   const [thought, setThought] = useState(false)
@@ -67,11 +83,11 @@ const WhyQuestion = ({
       const tries = attempts + 1
       setAttempts(tries)
       if (tries < 2) {
-        setFeedback(why.reasons?.[picked] || 'Not quite. Have another think.')
+        setFeedback(why.reasons?.[picked] || 'Have another think.')
         setPicked(null)
       } else {
         setPicked(why.correct)
-        setFeedback(`Here is the answer. ${why.reasons?.[why.correct] || decision.rule}`)
+        setFeedback(why.reasons?.[why.correct] || decision.rule)
       }
       return
     }
@@ -82,22 +98,25 @@ const WhyQuestion = ({
   const placeholderOptions = !!decision && decision.options.length === 2 && decision.options[0].id === 'right' && decision.options[1].id === 'other'
   return (
     <FocusShell
-      title={header}
-      center={<ProgressDots index={Math.max(1, total)} total={Math.max(1, total)} />}
-      right={<ModePill label="Think why" tone="purple" />}
+      title={grade1 ? undefined : limitWords(header, 8)}
+      center={grade1 ? undefined : <ProgressDots index={Math.max(1, total)} total={Math.max(1, total)} />}
       footer={
         <>
           <span />
           <SunButton young={young} onClick={onContinue} disabled={busy || !answered}>
-            Continue
+            {grade1 ? <span className="sr-only">Continue</span> : 'Continue'}
           </SunButton>
         </>
       }
     >
       <div className="flex w-full flex-1 flex-col justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto [@media(min-height:800px)]:gap-[calc(32_*_var(--ev-s))]">
-        <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]">
-          {why.childPrompt || (decision ? decision.prompt : why.text || 'Think about how you solved it. Why did it work?')}
-        </p>
+        {grade1 ? (
+          <VibeBubble className="w-full" tone="ask" text={why.childPrompt || (decision ? decision.prompt : why.text || 'Why did it work?')} />
+        ) : (
+          <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]">
+            {shortLine(why.childPrompt || (decision ? decision.prompt : why.text || 'How did you solve it? Why?'), grade)}
+          </p>
+        )}
         {decision ? (
           <>
             <div className="grid gap-[calc(24_*_var(--ev-s))] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]" data-why-placeholder-options={placeholderOptions ? 'true' : undefined}>
@@ -116,31 +135,48 @@ const WhyQuestion = ({
               ))}
             </div>
             {feedback ? <VibeBubble className="w-full" tone="soft" text={feedback} /> : null}
-            {answered && !why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{decision.rule}</p> : null}
+            {answered && !why.explanation ? (
+              grade1 ? <VibeBubble className="w-full" tone="praise" text={decision.rule} /> : <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{shortLine(decision.rule, grade)}</p>
+            ) : null}
           </>
         ) : !thought ? (
           <div>
             <button
               type="button"
               onClick={() => setThought(true)}
-              className="min-h-[calc(64_*_var(--ev-s))] w-full rounded-[calc(28_*_var(--ev-s))] border-2 border-[#DED9EE] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] shadow-[0_5px_0_#DED9EE] sm:w-auto"
+              aria-label={grade1 ? 'I thought about it' : undefined}
+              className="inline-flex min-h-[calc(64_*_var(--ev-s))] min-w-14 w-full items-center justify-center rounded-[calc(28_*_var(--ev-s))] border-2 border-[#DED9EE] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] shadow-[0_5px_0_#DED9EE] sm:w-auto"
             >
-              I thought about it
+              {grade1 ? <Check className="h-8 w-8 text-[#5B3FA8]" aria-hidden /> : 'I thought about it'}
             </button>
           </div>
         ) : (
-          <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>Great thinking!</p>
+          grade1 ? <VibeBubble className="w-full" tone="praise" text="Great thinking!" /> : <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>Great thinking!</p>
         )}
-        {answered && why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{why.explanation}</p> : null}
+        {answered && why.explanation ? (
+          grade1 ? <VibeBubble className="w-full" tone="praise" text={why.explanation} /> : <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{shortLine(why.explanation, grade)}</p>
+        ) : null}
       </div>
     </FocusShell>
   )
 }
 
+/** Every text the child sees on this page is capped for their grade (Grade 1: 5 words in a bubble, Grades 2-3: 8). */
 export const LearnPath = () => {
+  const userGrade = useAuthStore((s) => s.user?.grade)
+  return (
+    <ChildGradeContext.Provider value={childGradeOf(userGrade)}>
+      <LearnPathPlayer />
+    </ChildGradeContext.Provider>
+  )
+}
+
+const LearnPathPlayer = () => {
   const userGrade = useAuthStore((s) => s.user?.grade)
   const gradeNum = parseGradeNumber(userGrade)
   const young = !(gradeNum >= 3)
+  const grade = childGradeOf(userGrade)
+  const grade1 = grade <= 1
   const [phase, setPhase] = useState<Phase>('loading')
   const [error, setError] = useState('')
   const [activity, setActivity] = useState<Activity | null>(null)
@@ -225,9 +261,9 @@ export const LearnPath = () => {
         invalidateEngine()
         setResult(
           correct
-            ? { tone: 'praise', headline: 'You remembered it!', detail: 'Well done.' }
+            ? { tone: 'praise', headline: 'You remembered it!', detail: 'Good remembering.' }
             : mostlyRight
-              ? { tone: 'praise', headline: 'Well done!', detail: "We'll practise the tricky part again soon." }
+              ? { tone: 'praise', headline: 'Nearly there!', detail: "We'll practise the tricky part again soon." }
               : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
         )
       } else {
@@ -250,7 +286,7 @@ export const LearnPath = () => {
           setResult({
             done: true,
             headline: 'You did it!',
-            detail: 'You have learned this one. Well done!',
+            detail: 'You learned this one.',
             title: activity.childTitle || activity.title,
             nextUp: res?.next?.type && res.next.type !== 'none' ? res.next.childTitle || res.next.title : undefined,
             section,
@@ -258,7 +294,7 @@ export const LearnPath = () => {
         } else if (correct && !hinted) {
           setResult({ tone: 'praise', headline: 'Great job!', detail: 'You got them all right.' })
         } else if (mostlyRight) {
-          setResult({ tone: 'praise', headline: 'Well done!', detail: "Nearly all right. Let's keep going." })
+          setResult({ tone: 'praise', headline: 'Nearly there!', detail: "Let's keep going." })
         } else {
           setResult({ tone: 'soft', headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
         }
@@ -305,13 +341,22 @@ export const LearnPath = () => {
         ? "Let's try again together"
         : activity.summary || "Let's play"
 
+  // nothing to draw (no items): never show an empty screen, the retry card (Grade 1: only the round Play button) loads the next activity
+  const nothingToPlay = phase === 'playing' && (!plan || plan.items.length === 0)
+  useEffect(() => {
+    if (nothingToPlay) {
+      setError('There is nothing to play right now.')
+      setPhase('error')
+    }
+  }, [nothingToPlay])
+
   if (phase === 'playing' && activity && plan) {
     return (
       <EngineLessonBlock
         key={`${activity.stepId}-${round}`}
         plan={plan}
         systemDriven
-        focus={{ title: header, young }}
+        focus={{ title: limitWords(header, 8), young, grade }}
         support={!!teachingWay?.support}
         breakAtEnd={false}
         onItemResult={(_item, r) => results.current.push(r)}
@@ -321,7 +366,7 @@ export const LearnPath = () => {
   }
 
   if (phase === 'why' && activity?.why) {
-    return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} header={header} total={activity.items.length} />
+    return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} grade={grade} header={header} total={activity.items.length} />
   }
 
   if (phase === 'break') {
@@ -337,22 +382,53 @@ export const LearnPath = () => {
       <div className="flex w-full flex-1 flex-col items-center justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(24_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto">
         {phase === 'loading' || phase === 'saving' ? (
           <p className="py-[calc(64_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#5F5C6E]" role="status">
-            {phase === 'loading' ? 'Getting your next activity...' : 'Saving...'}
+            {grade1 ? (
+              <>
+                <Star className="mx-auto h-16 w-16 animate-pulse fill-[#F5A524] text-[#F5A524]" aria-hidden />
+                <span className="sr-only">{phase === 'loading' ? 'Getting your next activity' : 'Saving'}</span>
+              </>
+            ) : phase === 'loading' ? (
+              'Getting your next activity...'
+            ) : (
+              'Saving...'
+            )}
           </p>
         ) : null}
 
         {phase === 'error' ? (
           <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#EFECF6] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
-            <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#1E1B2E]">Oops, let's try that again.</p>
-            <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#5F5C6E]">{error}</p>
-            <PurpleButton onClick={() => void (saveFailed ? finishItems() : load())}>Try again</PurpleButton>
+            {grade1 ? null : (
+              <>
+                <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#1E1B2E]">Oops, let's try that again.</p>
+                <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#5F5C6E]">{shortLine(error, grade)}</p>
+              </>
+            )}
+            <PurpleButton onClick={() => void (saveFailed ? finishItems() : load())}>
+              {grade1 ? (
+                <>
+                  <Play className="h-8 w-8" aria-hidden />
+                  <span className="sr-only">Try again</span>
+                </>
+              ) : (
+                'Try again'
+              )}
+            </PurpleButton>
           </div>
         ) : null}
 
         {phase === 'none' ? (
           <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#F7F5FB] p-[calc(40_*_var(--ev-s))] text-center">
-            <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E]">You've finished everything for now</p>
-            <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">Great work! Come back soon for more.</p>
+            {grade1 ? (
+              <>
+                <Star className="mx-auto h-24 w-24 fill-[#F5A524] text-[#F5A524]" aria-hidden />
+                <p className="sr-only">All done for now. Come back soon.</p>
+              </>
+            ) : (
+              <>
+                <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E]">You've finished everything for now</p>
+                <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">Come back soon for more.</p>
+              </>
+            )}
           </div>
         ) : null}
 
@@ -363,12 +439,21 @@ export const LearnPath = () => {
         {phase === 'result' && result?.done && !result.section ? (
           <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
             <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F7F5FB]" />
-            <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
-            <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{result.title || result.detail}</p>
-            {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {result.nextUp}</p> : null}
+            {grade1 ? (
+              <>
+                <Star className="sc-pop relative h-28 w-28 fill-[#F5A524] text-[#F5A524]" aria-hidden />
+                <p className="sr-only">{result.headline}</p>
+              </>
+            ) : (
+              <>
+                <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
+                <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{limitWords(result.title || result.detail, 8)}</p>
+                {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {limitWords(result.nextUp, 6)}</p> : null}
+              </>
+            )}
             <div className="relative pt-[calc(16_*_var(--ev-s))]">
               <SunButton young={false} onClick={goNext}>
-                Next
+                {grade1 ? <span className="sr-only">Next</span> : 'Next'}
               </SunButton>
             </div>
           </div>
@@ -378,7 +463,7 @@ export const LearnPath = () => {
           <div className="flex w-full flex-col items-center gap-[calc(24_*_var(--ev-s))] text-center" role="status">
             <VibeBubble className="w-full" tone={result.tone ?? 'soft'} text={`${result.headline} ${result.detail}`} />
             <SunButton young={false} onClick={goNext}>
-              Next
+              {grade1 ? <span className="sr-only">Next</span> : 'Next'}
             </SunButton>
           </div>
         ) : null}

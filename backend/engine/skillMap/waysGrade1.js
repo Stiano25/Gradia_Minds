@@ -39,11 +39,11 @@ export const WAYS_GRADE_1 = {
   },
   "1C3": {
     ways: {
-      A: W("drag", "sort", "Drag 3 to 7 sticks, pencils or cups into a staircase. Each snaps to a shared baseline so only size decides."),
-      B: W("tap", "pick", "A bar staircase with one bar missing: drop in the right one. Two ladders, one up and one down: tap the one that matches Vibe's words."),
-      C: W("story", "drag", "Family queue from shortest to tallest, cups of juice least to most, Vibe stacking a tower from the widest block up."),
+      A: W("drag", "sort", "One shelf with empty slots; pencils of different sizes in a mixed row below. Drag or tap a pencil, then a slot, smallest first. All stand on one line so only size decides."),
+      B: W("drag", "sort", "The same shelf with balls of different sizes. Vibe places the smallest first; the next right ball glows after a wrong try."),
+      C: W("drag", "sort", "The same shelf with oranges of different sizes (3, then 4). Drag or tap; Enter or Space also work."),
     },
-    hard: ["more items", "sizes closer together", "direction swapped between rounds (now biggest first)", "items unaligned or rotated so only the one dimension counts"],
+    hard: ["more items", "sizes closer together", "biggest-to-smallest as a later separate item with a swap-arrow icon (not built yet)", "items unaligned or rotated so only the one dimension counts"],
     stepBack: ["1C1"],
     wrong: [
       { when: "whole order reversed", means: "direction words are mixed up" },

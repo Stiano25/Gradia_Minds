@@ -71,7 +71,7 @@ export const MatchingPairsLive = ({
     <div className={`${LEARNER_PANEL} p-5 space-y-4`}>
       <div ref={interactiveRef} className="space-y-4">
         <MathText as="p" text={question.question} className="text-lg font-bold text-ev-ink" />
-        <p className="text-sm font-semibold text-ev-muted">Tap a word on the left, then tap its match.</p>
+        <p className="text-sm font-semibold text-ev-muted">Tap a word, then its match.</p>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">

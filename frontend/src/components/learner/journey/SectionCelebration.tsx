@@ -1,8 +1,10 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { Award } from 'lucide-react'
 import { SunButton } from '@/components/learner/FocusShell'
 import { SectionSticker } from '@/components/learner/journey/SectionSticker'
 import { useAuthStore } from '@/store/useAuthStore'
+import { parseGradeNumber } from '@/lib/complexityBands'
 import { isSectionDone, markSectionCelebrated, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMapSection } from '@/types'
 
@@ -28,6 +30,10 @@ const usePhone = () => {
 export const SectionCelebrationCard = ({ section, onNext }: { section: PathMapSection; onNext: () => void }) => {
   const phone = usePhone()
   const size = phone ? 120 : 180
+  // Grade 1 does not read: sticker, a badges icon and a Next arrow only (an unknown grade is treated as Grade 1)
+  const g = parseGradeNumber(useAuthStore((s) => s.user?.grade))
+  const grade1 = !(g >= 2)
+  const title = section.title.trim().split(/\s+/).slice(0, 4).join(' ')
   return (
   <div className="flex w-full min-w-0 flex-col items-center gap-5 text-center" role="status" data-section-celebration={section.key}>
     <div className="relative">
@@ -43,17 +49,22 @@ export const SectionCelebrationCard = ({ section, onNext }: { section: PathMapSe
         <SectionSticker k={section.key} size={size} />
       </div>
     </div>
-    <p className="font-brand text-[36px] font-extrabold leading-tight text-[#1E1B2E] sm:text-[56px]">You did it!</p>
-    <p className="font-lexend text-[22px] text-[#5F5C6E]">You won the {section.title} badge.</p>
+    {grade1 ? null : (
+      <>
+        <p className="font-brand text-[36px] font-extrabold leading-tight text-[#1E1B2E] sm:text-[56px]">You did it!</p>
+        <p className="font-lexend text-[22px] text-[#5F5C6E]">You won the {title} badge.</p>
+      </>
+    )}
     <Link
       to="/learner/badges"
-      className="font-lexend text-[18px] font-semibold text-[#5B3FA8] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
+      aria-label="See my badges"
+      className="inline-flex min-h-14 min-w-14 items-center justify-center gap-2 px-3 font-lexend text-[18px] font-semibold text-[#5B3FA8] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
     >
-      See my badges
+      {grade1 ? <Award className="h-8 w-8" aria-hidden /> : 'See my badges'}
     </Link>
     <div className="w-full pt-2 sm:w-auto">
       <SunButton young={false} onClick={onNext}>
-        Next
+        {grade1 ? <span className="sr-only">Next</span> : 'Next'}
       </SunButton>
     </div>
   </div>

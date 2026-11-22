@@ -24,16 +24,6 @@ export const ProgressDots = ({ index, total }: { index: number; total: number })
   </div>
 )
 
-export const ModePill = ({ label, tone }: { label: string; tone: 'purple' | 'sun' }) => (
-  <span
-    className={`inline-flex h-[calc(44_*_var(--ev-s))] items-center rounded-full px-3 font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] font-semibold md:px-[calc(20_*_var(--ev-s))] ${
-      tone === 'sun' ? 'bg-[#FEF6E9] text-[#1E1B2E]' : 'bg-[#F7F5FB] text-[#5B3FA8]'
-    }`}
-  >
-    {label}
-  </span>
-)
-
 export const SunButton = ({
   children,
   onClick,
@@ -52,7 +42,7 @@ export const SunButton = ({
     onClick={onClick}
     disabled={disabled}
     className={`inline-flex w-full items-center justify-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 sm:w-auto sm:min-w-[calc(240_*_var(--ev-s))] ${
-      young ? 'h-12 md:h-[calc(72_*_var(--ev-s))]' : 'h-12 md:h-[calc(64_*_var(--ev-s))]'
+      young ? 'h-14 min-h-14 md:h-[calc(72_*_var(--ev-s))]' : 'h-14 min-h-14 md:h-[calc(64_*_var(--ev-s))]'
     } ${
       disabled
         ? 'bg-[#FDEDD3] text-[#9a8c7a]'
@@ -69,18 +59,18 @@ export const PurpleButton = ({ children, onClick, disabled }: { children: ReactN
     type="button"
     onClick={onClick}
     disabled={disabled}
-    className="inline-flex h-[calc(64_*_var(--ev-s))] min-w-[calc(200_*_var(--ev-s))] items-center justify-center rounded-[calc(20_*_var(--ev-s))] bg-[#5B3FA8] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold text-white shadow-[0_4px_0_#46308A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5A524]/60 disabled:opacity-60"
+    className="inline-flex h-[calc(64_*_var(--ev-s))] min-h-14 min-w-[calc(200_*_var(--ev-s))] items-center justify-center rounded-[calc(20_*_var(--ev-s))] bg-[#5B3FA8] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold text-white shadow-[0_4px_0_#46308A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5A524]/60 disabled:opacity-60"
   >
     {children}
   </button>
 )
 
 /**
- * Full-screen play mode for the Grade 1 games: no app chrome (no top bar, pill, dots or Next button), only a big close button.
+ * Full-screen play mode for the Grade 1 games: it sits over the whole app frame (no sidebar, search or grade pill), with no top bar, pill, dots or Next button, only a big close button.
  * The game fills the screen, shows its own progress stars and moves on by itself when it ends.
  */
 export const PlayShell = ({ children }: { children: ReactNode }) => (
-  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#F3F0FA] font-lexend text-[#1E1B2E]">
+  <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#F3F0FA] font-lexend text-[#1E1B2E]">
     <Link
       to="/learner"
       aria-label="Close lesson"
@@ -92,7 +82,7 @@ export const PlayShell = ({ children }: { children: ReactNode }) => (
   </div>
 )
 
-/** Full-height column: top bar, scrolling content, optional bottom action bar. */
+/** Full-screen column (covers the app frame): top bar, scrolling content, optional bottom action bar. */
 export const FocusShell = ({
   title,
   center,
@@ -106,13 +96,13 @@ export const FocusShell = ({
   footer?: ReactNode
   children: ReactNode
 }) => (
-  <div className="flex h-full w-full flex-col overflow-hidden bg-white font-lexend text-[#1E1B2E]">
+  <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white font-lexend text-[#1E1B2E]">
     <header className={`flex shrink-0 flex-wrap items-center justify-between gap-x-[10px] gap-y-0 py-1 md:min-h-[calc(64_*_var(--ev-s))] md:gap-x-[calc(16_*_var(--ev-s))] md:gap-y-[calc(8_*_var(--ev-s))] md:py-[calc(8_*_var(--ev-s))] md:[@media(min-height:800px)]:min-h-[calc(96_*_var(--ev-s))] md:[@media(min-height:800px)]:py-[calc(12_*_var(--ev-s))] ${FOCUS_PAD}`}>
       <div className="flex min-w-0 flex-1 items-center gap-[10px] md:gap-[calc(16_*_var(--ev-s))]">
         <Link
           to="/learner"
           aria-label="Close lesson"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 md:h-[calc(52_*_var(--ev-s))] md:w-[calc(52_*_var(--ev-s))] border-[#EFECF6] text-[#5F5C6E] hover:bg-[#F7F5FB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#EFECF6] text-[#5F5C6E] hover:bg-[#F7F5FB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
         >
           <X className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
         </Link>

@@ -25,11 +25,11 @@ const addSet = (seed, grade) => {
         const a1 = h + t * 10; // e.g. 750
         const a2 = h + 70 + pickInt(rand, 5, 9); // e.g. 778: the tens hops pass the next hundred
         return {
-            why: 'The numbers look alike, but the hops are not the same. Look before you choose the line.',
+            why: 'Look first. Different hops.',
             items: [
-                { item: { a: a1, b }, note: 'Tens first, then ones. The hops stay inside this hundred.' },
-                { item: { a: a2, b }, note: `Same second number, but the hops cross ${h + 100}, a new hundred.` },
-                { item: { a: a1, b: tensB * 10 }, note: 'Only tens this time, so only tens hops.' },
+                { item: { a: a1, b }, note: 'Tens, then ones. Same hundred.' },
+                { item: { a: a2, b }, note: `Hops cross ${h + 100}.` },
+                { item: { a: a1, b: tensB * 10 }, note: 'Only tens hops.' },
             ],
         };
     }
@@ -37,11 +37,11 @@ const addSet = (seed, grade) => {
     const a1 = tens + pickInt(rand, 1, 9 - onesB); // the ones plus onesB stay in the ten
     const a2 = tens + 10 + pickInt(rand, 10 - onesB, 9); // the ones plus onesB pass the next ten
     return {
-        why: 'The numbers look alike, but the hops are not the same. Look before you choose the line.',
+        why: 'Look first. Different hops.',
         items: [
-            { item: { a: a1, b }, note: 'Tens first, then ones. The ones stay inside this ten.' },
-            { item: { a: a2, b }, note: 'Same second number, but the ones hops cross a new ten.' },
-            { item: { a: a1, b: tensB * 10 }, note: 'Only tens this time, so only tens hops.' },
+            { item: { a: a1, b }, note: 'Tens, then ones. Same ten.' },
+            { item: { a: a2, b }, note: 'Ones hops cross a ten.' },
+            { item: { a: a1, b: tensB * 10 }, note: 'Only tens hops.' },
         ],
     };
 };
@@ -57,11 +57,11 @@ const subSet = (seed, grade) => {
         const a1 = h + 90; // e.g. 790: back 42 stays above the hundred
         const a2 = h + 10 * pickInt(rand, 2, 3) + pickInt(rand, 0, onesB - 1); // e.g. 721: back 42 goes below the hundred
         return {
-            why: 'The numbers look alike, but the hops are not the same. Look before you choose the line.',
+            why: 'Look first. Different hops.',
             items: [
-                { item: { a: a1, b }, note: 'Tens back first, then ones. The hops stay inside this hundred.' },
-                { item: { a: a2, b }, note: `Same second number, but the hops go back past ${h}, down into the hundred below.` },
-                { item: { a: a1, b: tensB * 10 }, note: 'Only tens this time, so only tens hops.' },
+                { item: { a: a1, b }, note: 'Tens back, then ones.' },
+                { item: { a: a2, b }, note: `Hops go back past ${h}.` },
+                { item: { a: a1, b: tensB * 10 }, note: 'Only tens hops.' },
             ],
         };
     }
@@ -69,11 +69,11 @@ const subSet = (seed, grade) => {
     const a1 = tens + pickInt(rand, onesB, 9);
     const a2 = tens + pickInt(rand, 0, onesB - 1);
     return {
-        why: 'The numbers look alike, but the hops are not the same. Look before you choose the line.',
+        why: 'Look first. Different hops.',
         items: [
-            { item: { a: a1, b }, note: 'Tens back first, then ones. The ones stay inside this ten.' },
-            { item: { a: a2, b }, note: 'Same second number, but the ones hops go back past a ten.' },
-            { item: { a: a1, b: tensB * 10 }, note: 'Only tens this time, so only tens hops.' },
+            { item: { a: a1, b }, note: 'Tens back, then ones.' },
+            { item: { a: a2, b }, note: 'Hops go back past ten.' },
+            { item: { a: a1, b: tensB * 10 }, note: 'Only tens hops.' },
         ],
     };
 };
@@ -84,11 +84,11 @@ const countUpSet = (seed, grade) => {
     const rand = fresh(seed, 'up');
     const h = pickInt(rand, 1, 8) * 100;
     return {
-        why: 'Look at where the total sits before you choose the hops.',
+        why: 'Look at the total.',
         items: [
-            { item: { a: h + 51, b: h + 93 }, note: 'The hops stay inside this hundred.' },
-            { item: { a: h + 68, b: h + 110 }, note: `The hops pass ${h + 100}, a new hundred.` },
-            { item: { a: h + 68, b: h + 100 }, note: `The total is exactly ${h + 100}, a hundred.` },
+            { item: { a: h + 51, b: h + 93 }, note: 'Hops stay in the hundred.' },
+            { item: { a: h + 68, b: h + 110 }, note: `Hops pass ${h + 100}.` },
+            { item: { a: h + 68, b: h + 100 }, note: `The total is ${h + 100}.` },
         ],
     };
 };
@@ -102,5 +102,5 @@ export const mathsLookAlikes = (method, seed, grade) => makeContrastSet(MATHS_CO
 export const MATHS_CONTRAST_LIST = [
     { method: 'add_tens_ones', why: 'Same second number; one crosses a ten or hundred, one is tens only.', grades: [2, 3] },
     { method: 'sub_tens_ones', why: 'Same second number; one goes back past a ten or hundred, one is tens only.', grades: [2, 3] },
-    { method: 'count_up_missing', why: 'Totals that stay inside a hundred, pass it, or land exactly on it.', grades: [3] },
+    { method: 'count_up_missing', why: 'Stay in, pass, or land.', grades: [3] },
 ];

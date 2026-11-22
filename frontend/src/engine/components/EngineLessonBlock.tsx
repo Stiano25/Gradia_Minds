@@ -1,5 +1,5 @@
-import { useRef, useState, type ComponentProps } from 'react'
-import { FocusShell, ModePill, PlayShell, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
+import { FocusShell, PlayShell, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
 import { EngineTool } from './EngineTool'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { api } from '@/lib/api'
@@ -7,6 +7,7 @@ import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
 import { pickLine } from '../core/shortLine'
 import { SystemDrivenContext } from '../core/SystemDriven'
+import { ChildGradeContext } from '../core/childText'
 import { BrainBreak } from '../templates/BrainBreak'
 import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '../lessonPlan'
 import { usesBallGame } from '../packs/maths/numberSense/sorting'
@@ -24,6 +25,9 @@ const isBallGame = (item: EngineLessonItem, grade?: number) => item.tool === 'so
 
 /** Is this item "Compare the sets" by matching? It plays as one game on the exercise shell (demo, together, three alone), like the ball game. */
 const isShellGame = (item: EngineLessonItem) => hasWaysSpec(item) || (item.tool === 'compare_sets' && (item.task ?? 'compare_match') === 'compare_match')
+
+/** Grade 1 plays every step full screen and moves on by itself this long after the tool says it is finished (ui brief rule 6). */
+export const NEXT_DELAY_MS = 1000
 
 /**
  * Plays a lesson's engine items in order: for each outcome, watch the worked
@@ -50,7 +54,7 @@ export const EngineLessonBlock = ({
   /** Called when the child finishes a turn (not a watched example): was it right, and was a hint used. */
   onItemResult?: (item: EngineLessonItem, result: ItemResult) => void
   /** Presentation only: render the full-width focus layout (top bar, stage, action bar). */
-  focus?: { title?: string; young: boolean }
+  focus?: { title?: string; young: boolean; /** The child's grade number when known (Grade 2 is "young" for sizes but still gets the Next button). */ grade?: number }
   /** From the path's teachingWay: true = give the hint bubble early, before a miss. */
   support?: boolean
   /** Show a short brain break after the last activity, before onDone. The step path turns it off and counts its own sittings. */
@@ -112,6 +116,29 @@ export const EngineLessonBlock = ({
     return correct
   }
 
+  const advance = useRef<{ timer?: number; index: number }>({ index: -1 })
+  const nextRef = useRef<() => void>(() => {})
+  // Grade 1: never leave a timer running after the lesson block goes away
+  useEffect(() => () => window.clearTimeout(advance.current.timer), [])
+
+  const next = () => {
+    setFinished(false)
+    if (index >= steps.length - 1) {
+      if (breakAtEnd) setBreaking(true)
+      else onDone?.()
+    } else setIndex((i) => i + 1)
+  }
+  // the delayed advance always calls the latest `next` (a rescue step may have been slotted in since the tool finished)
+  useEffect(() => {
+    nextRef.current = next
+  })
+  /** Once per step: wait NEXT_DELAY_MS, then move on. */
+  const scheduleNext = () => {
+    if (advance.current.index === index) return
+    advance.current.index = index
+    advance.current.timer = window.setTimeout(() => nextRef.current(), NEXT_DELAY_MS)
+  }
+
   /** After a missed turn, slot in an easier worked example and turn (once per outcome). */
   const insertRescue = (item: EngineLessonItem) => {
     const r = plan.rescue?.[String(item.outcomeIndex)]
@@ -127,9 +154,13 @@ export const EngineLessonBlock = ({
     })
   }
 
+  // shared text components read the child's grade from here to cap their words (Grade 1: 5, Grades 2-3: 8)
+  const childGrade = grade ?? focus?.grade ?? (focus?.young ? 1 : 2)
+  const withGrade = (node: ReactNode) => <ChildGradeContext.Provider value={childGrade}>{node}</ChildGradeContext.Provider>
+
   if (steps.length === 0) return null
   if (breaking) {
-    return (
+    return withGrade(
       <div className="fixed inset-0 z-50">
         <BrainBreak onDone={() => onDone?.()} />
       </div>
@@ -139,13 +170,7 @@ export const EngineLessonBlock = ({
   const isLast = index >= steps.length - 1
   const story = step.item.story || steps.find((s) => s.item.outcomeIndex === step.item.outcomeIndex && s.item.story)?.item.story
 
-  const next = () => {
-    setFinished(false)
-    if (isLast) {
-      if (breakAtEnd) setBreaking(true)
-      else onDone?.()
-    } else setIndex((i) => i + 1)
-  }
+  const autoAdvance = !!focus && childGrade <= 1
 
   const onToolEvent: ComponentProps<typeof EngineTool>['onEvent'] = (e) => {
     if (step.kind !== 'watch') {
@@ -162,13 +187,31 @@ export const EngineLessonBlock = ({
     if (e.type === 'finished') setFinished(true)
     // the ball game ends with its own wipe: no Next button, the page moves on by itself
     if (e.type === 'finished' && step.ball) next()
+    // Grade 1: every other step also moves on by itself, after a short pause
+    else if (e.type === 'finished' && autoAdvance) scheduleNext()
   }
 
-  if (focus && step.ball) {
-    return (
+  // Grade 1 (and the self-playing shell games at any grade): full screen, no top bar, pills, dots or Next button
+  if (focus && (step.ball || autoAdvance)) {
+    // Grade 1 bubble: a 'watch' step is a "do it together" turn (Vibe says one short line); extra support gives the hint up front.
+    // Never a sentence beyond the 5-word cap, and no story or rescue text.
+    const nar = step.item.narration
+    const bubbleText = step.ball
+      ? ''
+      : step.kind === 'watch'
+        ? pickLine([nar?.intro, ...(nar?.lines ?? [])], childGrade)
+        : support
+          ? pickLine([nar?.intro], childGrade)
+          : ''
+    return withGrade(
       <SystemDrivenContext.Provider value={systemDriven}>
         <PlayShell>
-          <EngineTool key={step.item.id} item={step.item} modes={['try']} autoStart grade={grade} onEvent={onToolEvent} />
+          {bubbleText ? (
+            <div className="pointer-events-none absolute left-20 right-3 top-3 z-10 max-w-md md:left-28 md:top-6">
+              <VibeBubble text={bubbleText} tone="hint" />
+            </div>
+          ) : null}
+          <EngineTool key={step.item.id} item={step.item} modes={step.kind === 'solo' ? ['alone'] : ['try']} autoStart grade={grade} onEvent={onToolEvent} />
         </PlayShell>
       </SystemDrivenContext.Provider>
     )
@@ -181,18 +224,16 @@ export const EngineLessonBlock = ({
     const together = step.kind === 'watch'
     const nar = step.item.narration
     const bubbleText = together
-      ? pickLine([nar?.intro, ...(nar?.lines ?? [])], grade, story)
+      ? pickLine([nar?.intro, ...(nar?.lines ?? [])], childGrade, story)
       : support
-        ? pickLine([nar?.intro], grade, story)
+        ? pickLine([nar?.intro], childGrade, story)
         : ''
     const hasSide = !!(step.rescue || story || bubbleText)
-    const label = together ? '' : systemDriven ? 'Your turn' : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try
-    return (
+    return withGrade(
       <SystemDrivenContext.Provider value={systemDriven}>
         <FocusShell
           title={focus.title}
           center={<ProgressDots index={index} total={steps.length} />}
-          right={label ? <ModePill label={label} tone="sun" /> : <span />}
           footer={
             <>
               <span />
@@ -207,7 +248,7 @@ export const EngineLessonBlock = ({
               <div className="flex flex-col gap-[10px] max-md:order-2 max-md:mt-[10px] md:gap-3 lg:min-h-0 lg:w-[clamp(280px,28%,420px)] lg:shrink-0 lg:overflow-y-auto [@media(min-height:800px)]:gap-5">
                 {step.rescue ? (
                   <p className={`font-lexend font-semibold text-[#5B3FA8] ${text} [@media(max-height:799px)]:lg:!text-[20px]`} data-engine-rescue>
-                    Let's look at an easier one together.
+                    Let's try an easier one.
                   </p>
                 ) : null}
                 {bubbleText ? <VibeBubble text={bubbleText} tone="hint" /> : null}
@@ -232,17 +273,17 @@ export const EngineLessonBlock = ({
     )
   }
 
-  return (
+  return withGrade(
     <SystemDrivenContext.Provider value={systemDriven}>
     <div className="space-y-4" data-engine-step={step.kind}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-800">
-          {systemDriven ? (step.kind === 'watch' ? 'Watch' : 'Your turn') : step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try} · {index + 1} of {steps.length}
+          {systemDriven ? '' : `${step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try} · `}{index + 1} of {steps.length}
         </span>
       </div>
       {step.rescue ? (
         <p className="text-base font-semibold text-violet-700" data-engine-rescue>
-          Let's look at an easier one together.
+          Let's try an easier one.
         </p>
       ) : null}
       {story ? <p className="text-lg font-semibold text-slate-800">{story}</p> : null}
@@ -272,9 +313,9 @@ export const EngineLessonBlock = ({
         <button
           type="button"
           onClick={next}
-          className="min-h-12 rounded-full bg-emerald-600 px-6 text-lg font-bold text-white hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          className="min-h-14 rounded-full bg-emerald-600 px-6 text-lg font-bold text-white hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
         >
-          {isLast ? 'Done' : step.kind === 'watch' ? 'Now you try' : 'Next one'}
+          {isLast ? 'Done' : 'Next'}
         </button>
       ) : null}
     </div>

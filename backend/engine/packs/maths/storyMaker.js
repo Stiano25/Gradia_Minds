@@ -300,10 +300,10 @@ export const makeStory = (input) => {
     }
     const known = type.equation.order.filter((r) => r !== unknownRole).map((r) => numbers[r]);
     const routineHints = [
-        { step: 'see', text: level <= 1 ? 'Look at the numbers and the sign.' : 'Read it slowly. Look at the picture.' },
+        { step: 'see', text: level <= 1 ? 'Find the numbers and sign.' : 'Read slowly. Study the picture.' },
         {
             step: 'find_numbers',
-            text: `Use ${joinWords(known)}.${distractorNumber !== undefined ? ` The number ${distractorNumber} is not needed.` : ''}`,
+            text: `Use ${joinWords(known)}.${distractorNumber !== undefined ? ` ${distractorNumber} is not needed.` : ''}`,
         },
         { step: 'what_asked', text: type.hints.asked[unknown] },
         { step: 'which_story', text: type.hints.which_story },

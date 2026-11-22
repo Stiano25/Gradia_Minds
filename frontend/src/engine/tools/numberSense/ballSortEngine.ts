@@ -741,12 +741,11 @@ export const createBallSort = (cfg: BallSortConfig) => {
   async function showCard() {
     const stars = [-126, -42, 42, 126].map((x, i) => {
       const r = [-10, -4, 4, 10][i]
-      const y = i === 1 || i === 2 ? -52 : -40
+      const y = i === 1 || i === 2 ? -12 : 0
       return `<path d="${STAR}" fill="#F5A524" stroke="#D98A0B" stroke-width="1.3" stroke-linejoin="round" transform="translate(${x} ${y}) rotate(${r}) scale(2.7) translate(-12 -12)"/>`
     }).join('')
     card.innerHTML = `<rect x="-250" y="-112" width="500" height="240" rx="36" fill="#E4DEF3"/>
-      <rect x="-250" y="-120" width="500" height="240" rx="36" fill="#FFFFFF"/>${stars}
-      <text x="0" y="72" text-anchor="middle" font-family="Outfit, Segoe UI, sans-serif" font-weight="700" font-size="56" fill="#1E1B2E">Well done!</text>`
+      <rect x="-250" y="-120" width="500" height="240" rx="36" fill="#FFFFFF"/>${stars}`
     await tween(ms('endIn'), (e) => { card.setAttribute('opacity', String(Math.min(1, e * 1.6))); card.setAttribute('transform', `translate(512 326) scale(${lerp(0.8, 1, e)})`) }, ease.outBack)
   }
   const hideCard = () => tween(380, (e) => { card.setAttribute('opacity', String(1 - e)); card.setAttribute('transform', `translate(512 326) scale(${lerp(1, 0.7, e)})`) }, ease.inOutSine)

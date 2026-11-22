@@ -22,16 +22,36 @@ const ITEMS_PER_ACTIVITY = 3;
 
 // Why questions whose right answer never depends on the round's numbers: the player can check the pick and answer a wrong one gently.
 // { correct: option id, reasons: what to say for each option }. Other why questions are not checked (their answer depends on the round).
-const WHY_ANSWERS = {
+// Every reason is at most 8 words (22 Nov rule). The decision points come from a generated file whose reasons may be longer, so
+// short ones are kept here by decision id and option id and used only where the generated reason is over 8 words.
+const SHORT_REASONS = {
+  count_same_moved: { same: 'Yes. Nothing was added or taken away.', more: 'They only look more. Nothing was added.', fewer: 'Nothing was taken away. They only moved.' },
+  ones_only_change: { ones_only: 'Yes. We only add ones.', all_change: 'The tens have nothing added.', tens_change: 'We are not adding any tens.' },
+  tens_only_change: { tens_only: 'Yes. Multiples of 10 have 0 ones.', ones_too: 'The ones are 0 and 0.', both: 'Only the tens have something to add.' },
+  stop_at_ten: { easy_place: 'Yes. A ten is easy to count from.', anywhere: 'We could, but a ten is easier.', far: 'It is the nearest ten, a short hop.' },
+  add_finds_takeaway: { undo: 'Yes. Adding undoes taking away.', same_thing: 'Not the same, but they undo each other.', sometimes: 'It works every time.' },
+  tens_with_tens: { same_worth: 'Yes. Tens are all worth the same.', any_digits: 'A ten is worth more than a one.', tens_ones: 'Tens go with tens, ones with ones.' },
+  add_checks_takeaway: { back_to_start: 'Yes. Adding back should reach the start.', bigger: 'A take-away answer is smaller.', cannot: 'It can. Adding undoes taking away.' },
+  times_swap_same: { turn: 'Yes. Turning keeps the same counters.', more: 'Both have the same counters.', different: 'Turning shows they hold the same number.' },
+  hundreds_with_hundreds: { same_worth: 'Yes. Hundreds are worth the same.', any_column: 'Each column has its own worth.', ones_first: 'Hundreds are worth much more than ones.' },
+  add_finds_gap: { count_up: 'Yes. Counting up measures the gap.', smaller: 'The gap is between the numbers.', cannot: 'It can. Count up to find it.' },
+  array_turn_answer: { same_counters: 'Yes. Turning only moves the counters.', adds: 'Nothing is added when we turn.', removes: 'Nothing is taken away when we turn.' }
+};
+
+export const WHY_ANSWERS = {
   compare_how_check: {
     correct: 'match',
     reasons: {
-      match: 'Yes. Put one thing with one thing. What is left over has more.',
-      look: 'A row that is spread out can look big and still have fewer. Do not judge by size.',
-      guess: 'A guess can be wrong. We can check by matching.'
+      match: 'Yes. Match them. Left over has more.',
+      look: 'Spread out rows can look bigger.',
+      guess: 'A guess can be wrong. Match instead.'
     }
   },
-  ...Object.fromEntries(WHY_DECISION_POINTS.map((p) => [p.id, { correct: p.correct, reasons: p.reasons }]))
+  ...Object.fromEntries(WHY_DECISION_POINTS.map((p) => [p.id, {
+    correct: p.correct,
+    // a generated reason that already fits is kept; a longer one is replaced by the short reason kept above
+    reasons: Object.fromEntries(Object.entries(p.reasons).map(([option, reason]) => [option, String(reason).trim().split(/\s+/).length <= 8 ? reason : (SHORT_REASONS[p.id]?.[option] ?? reason)]))
+  }]))
 };
 
 const SECTION_OF = new Map([
@@ -191,6 +211,8 @@ export const buildActivity = (step, state, { grade, showMe = false, seed = 1, co
 export const buildReviewActivity = (step, state, { grade, seed = 1, content = null } = {}) => {
   const stageIndex = step.stages.length - 1;
   const stage = step.stages[stageIndex];
-  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content, stageIndex);
+  // a step taught through ways needs the same way spec on its review items, or the legacy tool (which may no longer draw it) is used
+  const chosen = chooseWay(step, state);
+  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, Array(ITEMS_PER_ACTIVITY).fill('alone')), content, stageIndex).map((i) => (chosen ? { ...i, ...chosen, stepId: step.id } : i));
   return { stepId: step.id, stageIndex, stage, showMe: false, review: true, items };
 };

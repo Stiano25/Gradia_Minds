@@ -15,8 +15,8 @@ import { choose, fresh, gradeOf, inRange, numberOptions, pickThing, shuffled, ta
 import { divRange, gpOffers, gpPick } from './shared.js';
 export const DIVIDE_TASKS = ['divide_say', 'divide_tiles', 'divide_bar'];
 export const DIVIDE_RULE = '÷ means share into equal groups.';
-export const TILE_RULE = 'Start with all of them. Then ÷, the groups, =, and the answer.';
-export const BAR_RULE = 'The whole bar is cut into equal parts. Each part is the same.';
+export const TILE_RULE = 'Whole first. Then ÷, groups, =, answer.';
+export const BAR_RULE = 'The bar is cut into equal parts.';
 const DIVIDE_THINGS = ['mango', 'orange', 'apple', 'banana', 'egg', 'bottle_top', 'bead', 'block', 'counter', 'star'];
 export const divideSentence = (total, n, b) => `${total} ÷ ${n} = ${b}`;
 export const tileStepId = (k) => `dv_tile_${k}`;
@@ -35,18 +35,18 @@ const extraNumbers = (total, n, b) => {
 };
 /** Why a tile is not the one that goes next. */
 const tileReason = (slot, id, total, n, b) => {
-    const want = ['all of them: ' + total, '÷', 'the number of groups: ' + n, '=', 'how many in each group: ' + b][slot];
+    const want = ['the whole, ' + total, '÷', 'the groups, ' + n, '=', 'each group, ' + b][slot];
     if (id === 'times')
-        return `× is for multiplying. We share, so we use ÷. Next is ${want}.`;
+        return `× is for multiplying. Next: ${want}.`;
     if (id === 'div' || id === 'eq')
-        return `That sign comes in another place. Next is ${want}.`;
+        return `Wrong place. Next: ${want}.`;
     if (id === 'extra1' || id === 'extra2')
-        return `That number is not in this story. Next is ${want}.`;
+        return `That number is extra. Next: ${want}.`;
     if (id === 'whole')
-        return `${total} is all of them. It goes at the start. Next is ${want}.`;
+        return `${total} goes first. Next: ${want}.`;
     if (id === 'groups')
-        return `${n} is how many groups there are. Next is ${want}.`;
-    return `${b} is how many in each group. It is the answer, so it goes last. Next is ${want}.`;
+        return `${n} is the groups. Next: ${want}.`;
+    return `${b} goes last. Next: ${want}.`;
 };
 export const divideScene = (o) => {
     const grade = gradeOf(o.grade);
@@ -71,7 +71,7 @@ export const divideScene = (o) => {
         prompt,
         options: eachOptions.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(b),
-        reasons: Object.fromEntries(eachOptions.map((x) => [String(x), x === b ? `Yes. ${n} groups of ${b} make ${total}. So ${b} in each group.` : x === n ? `${n} is how many groups there are. Count the ${thing.many} in one group: ${b}.` : `Count the ${thing.many} in one group. There are ${b}, not ${x}.`])),
+        reasons: Object.fromEntries(eachOptions.map((x) => [String(x), x === b ? `Yes. ${n} groups of ${b} make ${total}.` : x === n ? `${n} is how many groups. Count one group.` : `One group has ${b}, not ${x}.`])),
         rule: 'Each group has the same. Count one group.',
         after: `${total} ÷ ${n} = ${b}`,
     });
@@ -80,7 +80,7 @@ export const divideScene = (o) => {
         return opts;
     };
     if (task === 'divide_say') {
-        steps.push(watch('dv_intro', `${total} ${thing.many} are shared into ${n} equal groups. Each group has ${b}.`, 3000));
+        steps.push(watch('dv_intro', `${total} ${thing.many} shared into ${n} groups.`, 3000));
         steps.push(choose({
             id: 'div_sign',
             prompt: 'What does ÷ mean?',
@@ -92,12 +92,12 @@ export const divideScene = (o) => {
             correct: 'share',
             reasons: {
                 share: 'Yes. ÷ means share into equal groups.',
-                join: 'Putting together is adding. ÷ means share into equal groups.',
-                take: 'Taking away is subtracting. ÷ means share into equal groups.',
+                join: 'That is adding. ÷ means sharing.',
+                take: 'That is subtracting. ÷ means sharing.',
             },
             rule: DIVIDE_RULE,
         }));
-        steps.push(eachStep(`${total} ${thing.many} are shared into ${n} equal groups. How many in each group?`));
+        steps.push(eachStep('How many in each group?'));
         const opts = sentenceOptions([`${n} ÷ ${total} = ${b}`, `${total} × ${n} = ${b}`]);
         steps.push(choose({
             id: 'div_read',
@@ -106,16 +106,16 @@ export const divideScene = (o) => {
             correct: 'right',
             reasons: Object.fromEntries(opts.map((x) => [
                 x.id,
-                x.id === 'right' ? `Yes. ${total} ÷ ${n} = ${b}. All ${total}, shared into ${n} groups, ${b} in each.` : x.label.includes('×') ? `× is for multiplying. We share, so we use ÷. The right one is ${sentence}.` : `We start with all ${total}. The right one is ${sentence}.`,
+                x.id === 'right' ? `Yes. ${sentence}.` : x.label.includes('×') ? `Not ×, we share. Answer: ${sentence}.` : `Start with all ${total}. Answer: ${sentence}.`,
             ])),
-            rule: 'Say the whole first, then ÷, then the number of groups.',
+            rule: 'Whole first, then ÷, then groups.',
             after: sentence,
         }));
-        steps.push(watch('dv_done', `${sentence}. We read it: ${total} shared into ${n} groups is ${b} in each group.`, 3200));
+        steps.push(watch('dv_done', `${sentence}. ${b} in each group.`, 3200));
     }
     else if (task === 'divide_tiles') {
-        steps.push(watch('dv_intro', `${total} ${thing.many} are shared into ${n} equal groups. Now we write it with number tiles.`, 3000));
-        steps.push(eachStep(`${total} ${thing.many} are shared into ${n} equal groups. How many in each group?`));
+        steps.push(watch('dv_intro', 'Now write it with tiles.', 3000));
+        steps.push(eachStep('How many in each group?'));
         const says = [
             `Touch the tile for all of them: ${total}.`,
             'Now the ÷ tile.',
@@ -135,17 +135,17 @@ export const divideScene = (o) => {
                 check: (tapped) => (tapped === id || labelOf(tapped) === labelOf(id) ? null : tileReason(k, tapped, total, n, b)),
             });
         });
-        steps.push(watch('dv_done', `${sentence}. We wrote it with tiles: all ${total}, ÷, ${n} groups, =, ${b} in each.`, 3200));
+        steps.push(watch('dv_done', `${sentence}. We wrote it with tiles.`, 3200));
     }
     else {
-        steps.push(watch('dv_intro', `One bar is all ${total} ${thing.many}. We cut the bar into ${n} equal parts.`, 3000));
+        steps.push(watch('dv_intro', `One bar: all ${total}, cut into ${n} parts.`, 3000));
         const partOptions = eachOptions;
         steps.push(choose({
             id: 'div_part',
-            prompt: `The bar is cut into ${n} equal parts. How many in each part?`,
+            prompt: 'How many in each part?',
             options: partOptions.map((x) => ({ id: String(x), label: String(x) })),
             correct: String(b),
-            reasons: Object.fromEntries(partOptions.map((x) => [String(x), x === b ? `Yes. ${n} equal parts of ${b} make ${total}.` : x === n ? `${n} is how many parts there are. Each part is ${b}.` : `Every part is the same. ${n} parts of ${b} make ${total}, not ${x}.`])),
+            reasons: Object.fromEntries(partOptions.map((x) => [String(x), x === b ? `Yes. ${n} parts of ${b} make ${total}.` : x === n ? `${n} is how many parts. Each is ${b}.` : `${n} parts of ${b} make ${total}, not ${x}.`])),
             rule: BAR_RULE,
             after: `${total} ÷ ${n} = ${b}`,
         }));
@@ -157,12 +157,12 @@ export const divideScene = (o) => {
             correct: 'right',
             reasons: Object.fromEntries(opts.map((x) => [
                 x.id,
-                x.id === 'right' ? `Yes. The whole bar is ${total}. Cut into ${n} parts, each part is ${b}. ${sentence}.` : x.label.includes('×') ? `× is for multiplying. We cut the bar, so we use ÷. The right one is ${sentence}.` : `The whole bar, ${total}, comes first. The right one is ${sentence}.`,
+                x.id === 'right' ? `Yes. ${sentence}.` : x.label.includes('×') ? `Not ×, we cut. Answer: ${sentence}.` : `Start with ${total}. Answer: ${sentence}.`,
             ])),
-            rule: 'The whole bar is the first number. ÷ is cutting it into equal parts.',
+            rule: 'The whole bar is the first number.',
             after: sentence,
         }));
-        steps.push(watch('dv_done', `${sentence}. The bar is ${total}. ${n} equal parts, ${b} in each part.`, 3200));
+        steps.push(watch('dv_done', `${sentence}. ${n} parts, ${b} in each.`, 3200));
     }
     return { tool: 'divide_ways', task, grade, level, seed: o.seed, n, b, total, thing, sentence, order, tiles, steps };
 };

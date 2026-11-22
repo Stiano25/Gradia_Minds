@@ -9,7 +9,7 @@
 import { pickThing, choose, numberOptions, watch, type NsStep, type NsThing } from '../numberSense/shared'
 import { dealSteps } from '../groups/sharePlates'
 import { shareChunks } from '../groups/shared'
-import { GROUP_EACH, GROUP_PARTS, frCap, frNumWord, frOne, frPlural, frPickFrom, frUnit, type FrSceneBase, type FrSceneOptions } from './shared'
+import { GROUP_EACH, GROUP_PARTS, frCap, frNumWord, frOne, frPlural, frPickFrom, type FrSceneBase, type FrSceneOptions } from './shared'
 
 export type GroupFracTask = 'group_half' | 'group_quarter' | 'group_eighth'
 export const GROUP_FRAC_TASKS: GroupFracTask[] = ['group_half', 'group_quarter', 'group_eighth']
@@ -29,7 +29,7 @@ export type GroupFracScene = FrSceneBase & {
 
 const GROUP_THINGS = ['mango', 'orange', 'apple', 'banana', 'egg', 'bead', 'counter', 'star']
 
-export const GROUP_RULE = 'To find a fraction of a group, share the group into that many equal groups. One group is the answer.'
+export const GROUP_RULE = 'Share into equal groups. Take one group.'
 
 export const groupFracScene = (o: FrSceneOptions): GroupFracScene => {
   const task: GroupFracTask = GROUP_FRAC_TASKS.includes(o.task as GroupFracTask) ? (o.task as GroupFracTask) : 'group_half'
@@ -45,13 +45,13 @@ export const groupFracScene = (o: FrSceneOptions): GroupFracScene => {
   const name = frOne(d)
   const steps: NsStep[] = []
 
-  steps.push(watch('fg_intro', `${total} ${thing.many}. We want ${name} of them. A ${frUnit(d)} of a group means ${frNumWord(d)} equal groups.`, 3400))
+  steps.push(watch('fg_intro', `Find ${name} of ${total} ${thing.many}.`, 3400))
 
   const groupOptions = numberOptions(d, [d / 2, d * 2, d + 1], 1)
   steps.push(
     choose({
       id: 'fg_groups',
-      prompt: `To find ${name} of ${total}, how many equal groups do we make?`,
+      prompt: 'How many equal groups do we make?',
       options: groupOptions.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(d),
       reasons: Object.fromEntries(
@@ -60,11 +60,11 @@ export const groupFracScene = (o: FrSceneOptions): GroupFracScene => {
           x === d
             ? `Yes. ${frCap(frPlural(d))} need ${frNumWord(d)} equal groups.`
             : [2, 4, 8].includes(x)
-              ? `${x} equal groups make ${frPlural(x)}. We want ${frPlural(d)}, so we need ${frNumWord(d)} equal groups.`
-              : `We want ${name}. That needs ${frNumWord(d)} equal groups, not ${x}.`,
+              ? `${x} groups make ${frPlural(x)}, not ${frPlural(d)}.`
+              : `We need ${frNumWord(d)} equal groups, not ${x}.`,
         ])
       ),
-      rule: 'Half is 2 equal groups. A quarter is 4. An eighth is 8.',
+      rule: 'Half: 2 groups. Quarter: 4. Eighth: 8.',
       after: `${frCap(frNumWord(d))} equal groups.`,
     })
   )
@@ -82,12 +82,12 @@ export const groupFracScene = (o: FrSceneOptions): GroupFracScene => {
         answerOptions.map((x) => [
           String(x),
           x === b
-            ? `Yes. ${total} shared into ${d} equal groups is ${b} in each group. ${frCap(name)} of ${total} is ${b}.`
+            ? `Yes. ${total} shared into ${d} groups: ${b} each.`
             : x === total
-              ? `${total} is all of the ${thing.many}. ${frCap(name)} is one group.`
+              ? `${total} is all of them. Take one group.`
               : x === d
-                ? `${d} is how many groups there are. Count the ${thing.many} in one group: ${b}.`
-                : `Count the ${thing.many} in one group. There are ${b}, not ${x}.`,
+                ? `${d} is how many groups. Count one group.`
+                : `One group has ${b}, not ${x}.`,
         ])
       ),
       rule: 'One group is the fraction of the group.',
@@ -95,7 +95,7 @@ export const groupFracScene = (o: FrSceneOptions): GroupFracScene => {
     })
   )
 
-  steps.push(watch('fg_done', `${frCap(name)} of ${total} is ${b}. ${total} shared into ${d} equal groups is ${b} in each. ${total} ÷ ${d} = ${b}.`, 3600))
+  steps.push(watch('fg_done', `${frCap(name)} of ${total} is ${b}.`, 3600))
 
   return { tool: 'fraction_of_group', task, grade: 3, level, seed: o.seed, n: d, b, total, thing, chunks, steps }
 }

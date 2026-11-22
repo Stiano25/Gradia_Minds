@@ -33,7 +33,7 @@ export const ShareOrGroupTool = ({ task = 'decide_model', n, b, grade = 2, seed 
   // the plates only come out when we model it, so the picture does not give the answer to "sharing or grouping?"
 
   const title = decided ? (share ? 'Sharing' : 'Grouping') : 'Sharing or grouping?'
-  const words = known ? (share ? `We know how many groups: ${scene.n} children` : `We know how many in each group: ${scene.b} in each bag`) : started ? 'Read the story. What do we know?' : 'Read the story'
+  const words = known ? (share ? `We know how many groups: ${scene.n} children` : `${scene.b} in each bag`) : started ? 'What do we know?' : 'Read the story'
 
   return (
     <div className="space-y-3">

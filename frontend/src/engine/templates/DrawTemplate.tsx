@@ -284,7 +284,7 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
       className="mx-auto block select-none"
       style={{ touchAction: 'none', width: W * scale, height: H * scale }}
       role="application"
-      aria-label={mode === 'ring' ? 'Draw a ring round the right ones' : 'Draw a line to the partner'}
+      aria-label={mode === 'ring' ? 'Ring the right ones' : 'Join to the partner'}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}

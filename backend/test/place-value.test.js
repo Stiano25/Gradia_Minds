@@ -89,10 +89,10 @@ test('columns: what each digit is worth, and the zero as a placeholder', () => {
   assert.deepEqual(zeroPlaces(750), ['ones']);
   assert.deepEqual(zeroPlaces(700), ['tens', 'ones']);
   assert.deepEqual(zeroPlaces(752), []);
-  assert.match(zeroNote(705), /no tens, so we write 0/);
-  assert.match(zeroNote(750), /no ones, so we write 0/);
+  assert.match(zeroNote(705), /Write 0: no tens/);
+  assert.match(zeroNote(750), /Write 0: no ones/);
   assert.equal(zeroNote(752), null);
-  assert.match(digitInColumn(0, 'tens'), /Nothing in the tens, so we write 0/);
+  assert.match(digitInColumn(0, 'tens'), /No tens: write 0/);
   assert.match(digitInColumn(7, 'hundreds'), /7 hundreds = 700/);
   assert.deepEqual(digitsOf(705), { hundreds: 7, tens: 0, ones: 5 });
 });
@@ -207,11 +207,11 @@ test('comparing decisions: "Which place do we look at first?" has reasons and th
   const d = comparePlaceDecision(345, 354);
   wellFormed(d);
   assert.equal(d.id, 'compare_place');
-  assert.equal(d.prompt, 'Which place do we look at first?');
+  assert.equal(d.prompt, 'Which place first?');
   assert.equal(d.correct, 'hundreds');
   assert.deepEqual(d.options.map((o) => o.id), ['hundreds', 'tens', 'ones']);
   assert.equal(d.rule, 'Start with the biggest place.');
-  assert.match(d.reasons.tens, /count less than the hundreds/);
+  assert.match(d.reasons.tens, /count less than hundreds/);
   assert.equal(comparePlaceDecision(34, 52).correct, 'tens');
   assert.deepEqual(comparePlaceDecision(34, 52).options.map((o) => o.id), ['tens', 'ones']);
   assert.equal(comparePlaceDecision(99, 100).correct, 'hundreds');
@@ -234,7 +234,7 @@ test('comparing decisions: "Which place do we look at first?" has reasons and th
     }
   }
   assert.match(compareSymbolDecision(345, 354).reasons['<'], /345 is less than 354/);
-  assert.match(compareSymbolDecision(345, 354).reasons['>'], /345 is more than 354/);
+  assert.match(compareSymbolDecision(345, 354).reasons['>'], /Look at the open side/);
   assert.match(compareSymbolDecision(20, 20).reasons['='], /same/);
 });
 
@@ -268,7 +268,7 @@ test('look-alike pairs for comparing: swapped digits, a zero, and just before a 
 test('trade decisions: ten loose sticks tie a bundle, fewer than ten stay as they are', () => {
   const yes = tradeDecision(10, 'sticks');
   wellFormed(yes);
-  assert.equal(yes.prompt, 'Do we have 10 loose sticks?');
+  assert.equal(yes.prompt, 'Do we have 10 sticks?');
   assert.equal(yes.correct, 'yes');
   assert.equal(yes.rule, 'Ten ones make one ten.');
   assert.equal(yes.options.find((o) => o.id === 'yes').label, 'Yes. Tie a bundle.');
@@ -277,8 +277,8 @@ test('trade decisions: ten loose sticks tie a bundle, fewer than ten stay as the
   assert.match(no.reasons.no, /Only 4 loose sticks/);
   assert.equal(tradeDecision(14, 'sticks').correct, 'yes');
   assert.equal(tradeDecision(10, 'bundles').rule, 'Ten tens make one hundred.');
-  assert.equal(tradeDecision(10, 'ones').options[0].label, 'Yes. Trade them for a ten.');
-  assert.equal(tradeDecision(10, 'tens').options[0].label, 'Yes. Trade them for a hundred.');
+  assert.equal(tradeDecision(10, 'ones').options[0].label, 'Yes. Trade for a ten.');
+  assert.equal(tradeDecision(10, 'tens').options[0].label, 'Yes. Trade for a hundred.');
   for (const unit of ['sticks', 'bundles', 'ones', 'tens']) for (const have of [0, 4, 9, 10, 13]) {
     const d = tradeDecision(have, unit);
     wellFormed(d);
@@ -288,7 +288,7 @@ test('trade decisions: ten loose sticks tie a bundle, fewer than ten stay as the
   wellFormed(down);
   assert.equal(down.correct, 'break');
   assert.match(down.reasons.break, /4 and 10 make 14/);
-  assert.equal(down.rule, 'One ten is the same as ten ones.');
+  assert.equal(down.rule, 'One ten is ten ones.');
   wellFormed(tradeDownDecision(13, 3, 'tens'));
   wellFormed(tradeDownDecision(14, 4, 'bundles'));
 });
@@ -298,16 +298,16 @@ test('chart decisions: which column does the digit go in, and the zero placehold
   const d = columnDecision(7, 'hundreds', cols, 752);
   wellFormed(d);
   assert.equal(d.id, 'column_for_digit');
-  assert.equal(d.prompt, 'Which column does the 7 go in?');
+  assert.equal(d.prompt, 'Which column for 7?');
   assert.equal(d.correct, 'hundreds');
   assert.match(d.reasons.hundreds, /7 hundreds = 700/);
-  assert.match(d.reasons.tens, /only be worth 70/);
-  assert.match(d.reasons.ones, /only be worth 7\./);
+  assert.match(d.reasons.tens, /Worth only 70/);
+  assert.match(d.reasons.ones, /Worth only 7\./);
   const z = columnDecision(0, 'tens', cols, 705);
   wellFormed(z);
   assert.equal(z.id, 'zero_place');
   assert.equal(z.correct, 'tens');
-  assert.match(z.reasons.tens, /no tens, so we write 0/);
+  assert.match(z.reasons.tens, /No tens, so write 0/);
   assert.match(z.rule, /holds the place/);
   for (let n = 10; n <= 999; n += 13) {
     const dd = digitsOf(n);
@@ -569,24 +569,24 @@ test('comparing stories: the words, the hints and the story-type decision say wh
     assert.ok(w.meaning.length > 0 && w.storyTypes.includes('comparing'), id);
     assert.equal(w.grades.join(), '1,2,3');
   }
-  assert.match(WORD_BANK_BY_ID.get('how_many_more').caution, /do not add/);
-  assert.match(WORD_BANK_BY_ID.get('how_many_more').caution, /taking the small number from the big number/);
+  assert.match(WORD_BANK_BY_ID.get('how_many_more').caution, /Do not add/);
+  assert.match(WORD_BANK_BY_ID.get('how_many_more').caution, /Take away/);
   assert.equal(WORD_BANK_BY_ID.get('how_many_more').sign, '-');
-  assert.match(WORD_BANK_BY_ID.get('difference').caution, /small number from the big number/);
+  assert.match(WORD_BANK_BY_ID.get('difference').caution, /Take small from big/);
   assert.match(WORD_BANK_BY_ID.get('less_than').caution, /fewer/);
   const type = MATHS_STORY_TYPES.find((t) => t.id === 'comparing');
-  assert.match(type.hints.build, /Take the small number from the big number/);
+  assert.match(type.hints.build, /Take small from big/);
   assert.match(type.hints.asked.diff, /how many more/);
   const s = makeStory({ storyType: 'comparing', grade: 2, ladderLevel: 3, seed: 4 });
-  assert.match(s.routineHints.find((h) => h.step === 'build').text, /Take the small number from the big number/);
+  assert.match(s.routineHints.find((h) => h.step === 'build').text, /Take small from big/);
   assert.match(s.routineHints.find((h) => h.step === 'check').text, /^Check: \d+ − \d+ = \d+\.$/);
   const d = storyDecision('comparing');
   wellFormed(d);
   assert.equal(d.correct, 'comparing');
   assert.equal(d.options.length, 6);
   assert.equal(d.options.find((o) => o.id === 'comparing').picture, 'compare_bars');
-  assert.match(d.reasons.comparing, /take the small number from the big number/);
-  assert.match(d.reasons.joining, /Two groups sit side by side/);
+  assert.match(d.reasons.comparing, /take small from big/);
+  assert.match(d.reasons.joining, /We compare two groups here/);
   assert.match(askedReason('comparing', 'diff'), /how many more/);
   // the other story types still choose their own picture
   for (const t of ['joining', 'taking_away', 'part_whole']) assert.equal(storyDecision(t).correct, t);

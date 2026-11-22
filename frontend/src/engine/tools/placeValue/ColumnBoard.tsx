@@ -3,7 +3,7 @@ import { gsap } from '@/lib/gsap'
 import { ALL_MODES, isChildTurn } from '../../core/modes'
 import { reducedMotion, usePulse } from '../../core/guide'
 import { DecisionCard } from '../../core/DecisionCard'
-import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/decision'
+import type { DecisionPick, DecisionPoint } from '../../core/decision'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
 import { PLACE_VALUE, PLACE_WORD, type PlaceId } from '../../packs/maths/placeValue/numbers'
@@ -12,6 +12,7 @@ import { TOOL_TASKS, columnPairAtLevel, placeValueNumbersFit, type PlaceValueNum
 import { BigBundleArt, BundleArt, StickArt } from './art'
 import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } from './Shell'
 import { popIn, usePvSession } from './session'
+import { useIsNonReader } from '../../core/childText'
 import { toolButtonSide } from '../events'
 
 /**
@@ -63,6 +64,7 @@ const Board = ({
   // Grade 1 only adds, and only without carrying
   const g = grade >= 3 ? 3 : grade <= 1 ? 1 : 2
   const op: ColumnOp = task === 'column_subtract' && g !== 1 ? 'subtract' : 'add'
+  const nonReader = useIsNonReader()
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => columnPairAtLevel(op, g, seed, toolLevel))
   const given = numbers ?? own
@@ -255,7 +257,7 @@ const Board = ({
     reset()
     S.setModeNow(as)
     setPhase('work')
-    S.setSay({ text: as === 'try' ? `${a} ${sign} ${b}. We work in columns, with bundles.` : '' })
+    S.setSay({ text: as === 'try' ? `${a} ${sign} ${b}.` : '' })
     later(() => runStep(0), as === 'try' ? 1300 : 0)
   }
 
@@ -288,10 +290,10 @@ const Board = ({
     wrongRef.current = [...wrongRef.current, c]
     setWrong(wrongRef.current)
     if (wrongRef.current.length >= 2) {
-      applyStep(idx, () => { S.setSay({ text: `Let me do it. ${sayOf(cur)}`, tone: 'bad' }); later(() => runStep(idx + 1), 1500) })
+      applyStep(idx, () => { S.setSay({ text: sayOf(cur), tone: 'bad' }); later(() => runStep(idx + 1), 1500) })
       return
     }
-    S.setSay({ text: `Not quite. ${cur.say.replace(/= \d+\..*$/, '')}count it again.`, tone: 'bad' })
+    S.setSay({ text: 'Count it again.', tone: 'bad' })
   }
 
   /** You do: carry (tie a bundle) or write it, untie or take away. A wrong action brings up the question, with its reason. */
@@ -318,20 +320,20 @@ const Board = ({
   // ---- Show me -----------------------------------------------------------------------------------------------------------
 
   const narrate = (point: DecisionPoint): WalkStep => ({
-    say: showSentence(point),
+    say: 'Look at this column.',
     run: (d) => {
       decision.present(point)
       later(() => {
         decision.close()
         d()
-      }, Math.max(3000, showSentence(point).length * 55))
+      }, 3000)
     },
   })
 
   const showSteps = (): WalkStep[] => {
     const list: WalkStep[] = [
       {
-        say: `${a} ${sign} ${b}. We work in columns. Each column has its pieces and its digits.`,
+        say: `${a} ${sign} ${b}.`,
         run: (d) => {
           setPhase('work')
           later(d, 2600)
@@ -467,9 +469,7 @@ const Board = ({
     <div className="space-y-3">
       <ToolTitle title={title} say={S.sayNow} />
       <div ref={boardRef} className="relative space-y-2 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-2 sm:p-3">
-        {phase === 'none' && mode !== 'show' ? (
-          <p className="p-3 text-slate-600">Press Show me, Let me try or On my own to start.</p>
-        ) : (
+        {phase === 'none' && mode !== 'show' ? null : (
           <div className={`grid gap-2 ${cols === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
             {places.map((p) => {
               const c = cellOf(frame, p)
@@ -486,9 +486,10 @@ const Board = ({
                     }}
                     aria-disabled={!headerClickable}
                     onClick={() => onHeader(p)}
-                    className="w-full rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 sm:text-base"
+                    aria-label={`${PLACE_WORD[p].label} column`}
+                    className="min-h-14 w-full rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 sm:text-base"
                   >
-                    {PLACE_WORD[p].label} <span className="opacity-70">({PLACE_WORD[p].letter})</span>
+                    {nonReader ? '\u00A0' : <>{PLACE_WORD[p].label} <span className="opacity-70">({PLACE_WORD[p].letter})</span></>}
                   </button>
                   <div
                     ref={(el) => {
@@ -552,21 +553,27 @@ const Board = ({
       )}
       {controlsOn && mode === 'alone' && cur && cur.kind === 'carry' && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="What do we do with this column?">
-          <button type="button" ref={(el) => { refs.current['act-yes'] = el }} onClick={() => onAction(true)} className={toolButtonSide}>
-            Tie a bundle and carry it
+          <button type="button" ref={(el) => { refs.current['act-yes'] = el }} onClick={() => onAction(true)} aria-label="Tie a bundle and carry it" className={toolButtonSide}>
+            {nonReader ? <span className="inline-flex items-center justify-center gap-1"><BundleArt className="h-8 w-8" />&rarr;</span> : 'Tie a bundle. Carry.'}
           </button>
-          <button type="button" ref={(el) => { refs.current['act-no'] = el }} onClick={() => onAction(false)} className={toolButtonSide}>
-            Write the digit
+          <button type="button" ref={(el) => { refs.current['act-no'] = el }} onClick={() => onAction(false)} aria-label="Write the digit" className={toolButtonSide}>
+            {nonReader ? (
+              <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7" aria-hidden="true">
+                <path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="none" stroke="#5B3FA8" strokeWidth={2} strokeLinejoin="round" />
+              </svg>
+            ) : (
+              'Write the digit'
+            )}
           </button>
         </div>
       )}
       {controlsOn && mode === 'alone' && cur && cur.kind === 'need' && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="What do we do with this column?">
-          <button type="button" ref={(el) => { refs.current['act-yes'] = el }} onClick={() => onAction(true)} className={toolButtonSide}>
-            Untie {cur.place === 'ones' ? 'a ten' : 'a hundred'}
+          <button type="button" ref={(el) => { refs.current['act-yes'] = el }} onClick={() => onAction(true)} aria-label={`Untie ${cur.place === 'ones' ? 'a ten' : 'a hundred'}`} className={toolButtonSide}>
+            {nonReader ? <span className="inline-flex items-center justify-center gap-1">{UNIT_ART[cur.place === 'ones' ? 'tens' : 'hundreds']}&rarr;</span> : `Untie ${cur.place === 'ones' ? 'a ten' : 'a hundred'}`}
           </button>
-          <button type="button" ref={(el) => { refs.current['act-no'] = el }} onClick={() => onAction(false)} className={toolButtonSide}>
-            Take away
+          <button type="button" ref={(el) => { refs.current['act-no'] = el }} onClick={() => onAction(false)} aria-label="Take away" className={toolButtonSide}>
+            {nonReader ? <span className="text-2xl">&minus;</span> : 'Take away'}
           </button>
         </div>
       )}

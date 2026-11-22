@@ -209,7 +209,7 @@ test('is it a half: one cut is equal, the other really is not, and the reason sa
     assert.match(which.reasons[other], /not the same size/);
     const is = find(scene, 'fr_is_fraction').decision;
     assert.equal(is.correct, 'no');
-    assert.match(is.reasons.no, task === 'half_or_not' ? /^No\. The parts are not the same size, so it is not a half\.$/ : /^No\. The parts are not the same size, so it is not a quarter\.$/);
+    assert.match(is.reasons.no, task === 'half_or_not' ? /^No\. Not equal, so not a half\.$/ : /^No\. Not equal, so not a quarter\.$/);
     // the bigger part to touch really is the biggest, and a smaller part is refused with a reason
     const tap = find(scene, 'fr_bigger');
     const biggest = Math.max(...scene.unequal);
@@ -236,7 +236,7 @@ test('fraction of a group: the group divides exactly into equal groups, and one 
     assert.equal(find(scene, 'fg_groups').decision.correct, String(d));
     const answer = find(scene, 'fg_answer').decision;
     assert.equal(answer.correct, String(scene.total / d));
-    assert.match(answer.reasons[answer.correct], new RegExp(`${scene.total} shared into ${d} equal groups is ${scene.b} in each group`));
+    assert.match(answer.reasons[answer.correct], new RegExp(`${scene.total} shared into ${d} groups: ${scene.b} each`));
     // one tap for every plate in every round, so every group gets its share
     const taps = scene.steps.filter((s) => s.kind === 'tap');
     assert.equal(taps.length, d * scene.chunks.length);
@@ -292,7 +292,7 @@ test('comparing: the fraction with fewer parts is more, and the pairs differ', (
     const which = find(scene, 'fc_which_more').decision;
     assert.equal(which.correct, `d${small}`);
     assert.ok(which.options.every((o) => /^frac:1\/\d+$/.test(o.picture)));
-    assert.match(which.reasons[which.correct], /fewer parts/);
+    assert.match(which.reasons[which.correct], /fewer parts/i);
     assert.equal(find(scene, 'fc_more_parts').decision.correct, 'smaller');
     assert.ok(scene.shadedLeft < scene.n && scene.shadedRight < scene.b);
   }

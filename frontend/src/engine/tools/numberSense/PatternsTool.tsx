@@ -4,6 +4,7 @@ import { patternScene } from '../../packs/maths/numberSense/patterns'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
 import { numberToWords } from '../../packs/maths/placeValue/numbers'
 import { INK, PURPLE, PieceAt, PieceChip, SUN, Stage } from './art'
+import { useIsNonReader } from '../../core/childText'
 import { useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
@@ -31,6 +32,7 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
     autoStart,
     onEvent,
   })
+  const nonReader = useIsNonReader()
   const lastIdx = scene.steps.length - 1
 
   // a hidden place (piece or term) is filled once the step that fills it is done
@@ -76,7 +78,7 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
                 <>
                   <PieceAt piece={p} x={x} y={22} size={size} />
                   <text x={x} y={40} textAnchor="middle" fontSize={5.5} fontWeight={700} fill={INK} className="font-brand">
-                    {scene.letters[i % len]}
+                    {nonReader ? '' : scene.letters[i % len]}
                   </text>
                 </>
               )}
@@ -131,7 +133,7 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
       </>
     )
     const known = shown.filter((v): v is number => v !== null)
-    line = known.map((v) => numberToWords(v)).join(', ')
+    line = known.slice(-8).map((v) => numberToWords(v)).join(', ')
   } else {
     const shown = scene.terms.map((t, i) => (i < 3 || filled(i) ? t : null))
     h = 56
@@ -162,7 +164,7 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
       </>
     )
     const known = shown.filter((v): v is number => v !== null)
-    line = known.map((v) => numberToWords(v)).join(', ')
+    line = known.slice(-8).map((v) => numberToWords(v)).join(', ')
   }
 
   const title =
@@ -174,7 +176,7 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
       <Stage w={100} h={h} label={scene.kind === 'pieces' ? 'A pattern of pieces' : scene.kind === 'grow' ? 'Stacks of blocks that grow' : 'A number pattern'}>
         {picture}
       </Stage>
-      {line && <p className="font-brand-body text-lg font-bold text-brand-purple">{line.charAt(0).toUpperCase() + line.slice(1)}</p>}
+      {line && !nonReader && <p className="font-brand-body text-lg font-bold text-brand-purple">{line.charAt(0).toUpperCase() + line.slice(1)}</p>}
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} renderPicture={renderPicture} />
     </div>
   )

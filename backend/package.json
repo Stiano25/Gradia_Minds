@@ -14,7 +14,8 @@
     "seed-parent": "node scripts/seed-parent.js",
     "backup": "node database/backup.js",
     "test": "node --test test/*.test.js",
-    "gen:engine": "node scripts/gen-engine-mirror.js"
+    "gen:engine": "node scripts/gen-engine-mirror.js",
+    "check:learner-rules": "node scripts/check-learner-rules.js"
   },
   "keywords": [],
   "author": "",

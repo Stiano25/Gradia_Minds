@@ -3,8 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { ALONE_LINE, MODE_LABELS, ALL_MODES, isChildTurn, type OfferedMode } from '../core/modes'
 import { usePulse, useGuide } from '../core/guide'
 import { DecisionCard, type ActiveDecision } from '../core/DecisionCard'
-import { newDecisionState, pickDecision, showSentence, missSentence, type DecisionState } from '../core/decision'
-import { askedReason, storyDecision } from '../packs/maths/decisions'
+import { newDecisionState, pickDecision, type DecisionState } from '../core/decision'
+import { storyDecision } from '../packs/maths/decisions'
 import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
 import type { LadderLevel, Representation, RoutineStepId, StepErrorKind, StepOutcome } from '../core/types'
 import { makeStory, type Story, type StoryToken } from '../packs/maths/storyMaker'
@@ -28,6 +28,7 @@ import {
   type Hot,
 } from './wordProblemFlow'
 import { ModeControls } from '../core/SystemDriven'
+import { useIsNonReader } from '../core/childText'
 
 /** The add or take-away behind a story's answer (so a regrouping one gets wrong choices from named mistakes), or undefined. */
 const answerSum = (story: Story): AnswerSum | undefined => {
@@ -68,12 +69,12 @@ type Props = {
 type Prog = { read: boolean; found: string[]; asked: boolean; story: boolean; built: string[]; sign: boolean; answered: boolean; blanks: string[] }
 const FRESH: Prog = { read: false, found: [], asked: false, story: false, built: [], sign: false, answered: false, blanks: [] }
 const MISS_NOTES: Record<StepErrorKind, string> = {
-  numbers: 'Look again. Which numbers tell how many?',
-  word_meaning: 'Look again. Find the words that ask the question.',
-  story_type: 'Not quite. Does it get bigger, get smaller, or are there parts?',
-  decision: 'Not quite. Think about what happens in the story.',
-  operation: 'Not quite. Do the groups join, do some go away, or is it the same number in every group?',
-  calculation: 'Not quite. Count again with the picture.',
+  numbers: 'Look again for the numbers.',
+  word_meaning: 'Find the question words.',
+  story_type: 'Think about the story.',
+  decision: 'Think about the story.',
+  operation: 'Think about the groups.',
+  calculation: 'Count again with the picture.',
 }
 const SHOW_PAUSE = 1000
 
@@ -115,6 +116,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const stepRef = useRef(0)
   const [prog, setProgState] = useState<Prog>(FRESH)
   const progRef = useRef<Prog>(FRESH)
+  const nonReader = useIsNonReader()
   const [say, setSay] = useState<ToolSay>({ text: '' })
   const [hot, setHot] = useState<Hot>(NO_HOT)
   const [glowQ, setGlowQ] = useState(false)
@@ -187,18 +189,18 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
 
   const equation = story.equationFull
   const instruction = (step: RoutineStepId): string => {
-    if (step === 'see') return level <= 1 ? 'Look at the numbers and the sign.' : 'Read the story. Look at the words.'
+    if (step === 'see') return level <= 1 ? 'Look at the numbers.' : 'Read the story.'
     if (step === 'find_numbers') return 'Tap the numbers you need.'
-    if (step === 'what_asked') return 'Tap the words that ask the question.'
-    if (step === 'which_story') return 'Which picture fits the story?'
-    if (step === 'build') return level >= 6 ? 'Tap a number to fill the story.' : level <= 1 ? 'Tap the numbers in the sum, one by one.' : 'Tap the numbers to build the sum.'
+    if (step === 'what_asked') return 'Tap the question words.'
+    if (step === 'which_story') return 'Which picture fits?'
+    if (step === 'build') return level >= 6 ? 'Fill each line.' : 'Build the sum.'
     return 'Pick the answer.'
   }
   const helpNote = (step: RoutineStepId): string => {
-    if (step === 'find_numbers') return `The numbers are ${joinNumbers(knownValues)}.`
-    if (step === 'what_asked') return askedReason(story.storyType, story.unknown)
-    if (step === 'which_story') return showSentence(sd)
-    if (step === 'build') return level >= 6 ? 'Each number goes in its own line.' : `The sum is ${story.equation}.`
+    if (step === 'find_numbers') return `Use ${joinNumbers(knownValues)}.`
+    if (step === 'what_asked') return 'Find the question.'
+    if (step === 'which_story') return 'This picture fits.'
+    if (step === 'build') return level >= 6 ? 'Each number has a line.' : `${story.equation}.`
     return `${equation}.`
   }
 
@@ -232,14 +234,13 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     const i = stepRef.current
     if (i >= steps.length - 1) {
       setFinished(true)
-      setSay({ text: `Well done! ${equation}.`, tone: 'good' })
+      setSay({ text: `${equation}.`, tone: 'good' })
       onEventRef.current?.({ type: 'finished', mode: modeRef.current === 'idle' ? 'try' : modeRef.current })
       return
     }
     setStep(i + 1)
-    // Why the answer was right (the story type, what the question asks), then the next move.
-    const why = helped ? helpNote(step) : step === 'which_story' ? sd.reasons[sd.correct] : step === 'what_asked' ? askedReason(story.storyType, story.unknown) : ''
-    setSay({ text: [why, instruction(steps[i + 1])].filter(Boolean).join(' ') })
+    // After help, say what the help was; otherwise the next move.
+    setSay({ text: helped ? helpNote(step) : instruction(steps[i + 1]) })
   }
 
   const doItForChild = (step: RoutineStepId) => {
@@ -277,7 +278,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     const found = [...progRef.current.found, ref]
     patch({ found })
     if (known.every((r) => found.includes(r))) finishStep('find_numbers', false)
-    else setSay({ text: 'Good. Find the next number.', tone: 'good' })
+    else setSay({ text: 'Find the next number.', tone: 'good' })
   }
   const onWordTap = (tok: StoryToken) => {
     const entry = tok.ref ? WORD_BANK_BY_ID.get(tok.ref) : undefined
@@ -300,12 +301,12 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     if (id === sd.correct) {
       patch({ story: true })
       finishStep('which_story', false)
-    } else miss('decision', { say: missSentence(sd, id), decisionId: sd.id })
+    } else miss('decision', { decisionId: sd.id })
   }
   const afterBuild = (p: Prog) => {
     if (p.built.length === known.length && (level <= 1 || p.sign)) finishStep('build', false)
     else if (p.built.length === known.length) setSay({ text: 'Now tap the sign.', tone: 'good' })
-    else setSay({ text: 'Good. Next number.', tone: 'good' })
+    else setSay({ text: 'Tap the next number.', tone: 'good' })
   }
   const onChip = (v: number) => {
     if (level >= 6) {
@@ -314,7 +315,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       const blanks = [...progRef.current.blanks, role]
       patch({ blanks })
       if (blanks.length === order.length) finishStep('build', false)
-      else setSay({ text: 'Good. Next line.', tone: 'good' })
+      else setSay({ text: 'Fill the next line.', tone: 'good' })
       return
     }
     const role = known[progRef.current.built.length]
@@ -353,7 +354,6 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   // ---- Show me: the tool does each routine step in turn ----
   const buildShow = (): WalkStep[] =>
     steps.map((id, i): WalkStep => {
-      const hint = (h: string) => story.routineHints.find((x) => x.step === h)?.text ?? ''
       const begin = () => {
         setStep(i)
         setHot(NO_HOT)
@@ -363,7 +363,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
         return { say: instruction('see'), pause: SHOW_PAUSE, run: (done) => { begin(); patch({ read: true }); later(done, 1800) } }
       if (id === 'find_numbers')
         return {
-          say: `Find the numbers: ${joinNumbers(knownValues)}.`,
+          say: `Use ${joinNumbers(knownValues)}.`,
           pause: SHOW_PAUSE,
           run: (done) => {
             begin()
@@ -372,10 +372,10 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           },
         }
       if (id === 'what_asked')
-        return { say: askedReason(story.storyType, story.unknown), pause: SHOW_PAUSE, run: (done) => { begin(); setGlowQ(true); setHot({ roles: [unknownRole], sign: false }); patch({ asked: true }); later(done, 2400) } }
+        return { say: 'Find the question.', pause: SHOW_PAUSE, run: (done) => { begin(); setGlowQ(true); setHot({ roles: [unknownRole], sign: false }); patch({ asked: true }); later(done, 2400) } }
       if (id === 'which_story')
         return {
-          say: showSentence(sd),
+          say: 'This picture fits.',
           pause: SHOW_PAUSE,
           run: (done) => {
             begin()
@@ -391,7 +391,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       if (id === 'build') {
         const parts = level >= 6 ? order : known
         return {
-          say: level >= 6 ? 'Put each number in its line.' : hint('build'),
+          say: level >= 6 ? 'Fill each line.' : 'Build the sum.',
           pause: SHOW_PAUSE,
           run: (done) => {
             begin()
@@ -406,7 +406,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           },
         }
       }
-      return { say: `Check: ${equation}.`, tone: 'good', pause: SHOW_PAUSE, run: (done) => { begin(); setHot({ roles: [unknownRole], sign: false }); patch({ answered: true }); later(done, 2400) } }
+      return { say: `${equation}.`, tone: 'good', pause: SHOW_PAUSE, run: (done) => { begin(); setHot({ roles: [unknownRole], sign: false }); patch({ answered: true }); later(done, 2400) } }
     })
 
   const start = (m: OfferedMode) => {
@@ -581,7 +581,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                     setCard(WORD_BANK_BY_ID.get(c.id) ?? null)
                     flash(hotForWord(story.storyType, c.id, unknownRole))
                   }}
-                  className="min-h-9 rounded-full border-2 border-brand-sun bg-brand-sun-soft px-3 text-base font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                  className="min-h-14 min-w-14 rounded-full border-2 border-brand-sun bg-brand-sun-soft px-3 text-base font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
                 >
                   {c.word}
                 </button>
@@ -603,7 +603,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                 setCard(WORD_BANK_BY_ID.get(chip1.id) ?? null)
                 flash(hotForWord(story.storyType, chip1.id, unknownRole))
               }}
-              className="min-h-9 rounded-full border-2 border-brand-sun bg-brand-sun-soft px-3 text-base font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+              className="min-h-14 min-w-14 rounded-full border-2 border-brand-sun bg-brand-sun-soft px-3 text-base font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
             >
               {chip1.word}
             </button>
@@ -638,8 +638,14 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       )}
 
       {childStep === 'see' && (
-        <button type="button" ref={reg('read')} onClick={onRead} className={toolButtonMain}>
-          I have read it
+        <button type="button" ref={reg('read')} onClick={onRead} aria-label="I have read it" className={toolButtonMain}>
+          {nonReader ? (
+            <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7" aria-hidden="true">
+              <path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#FFFFFF" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ) : (
+            'I have read it'
+          )}
         </button>
       )}
       {(childStep === 'which_story' || (mode === 'show' && showCard)) && (

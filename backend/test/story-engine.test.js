@@ -495,7 +495,7 @@ test('equal groups: the decision names equal groups, and the story is told in ti
   assert.ok(d.options.some((o) => o.id === 'equal_groups' && o.picture === 'equal_groups'));
   assert.match(d.reasons.equal_groups, /equal groups/i);
   assert.match(d.reasons.joining, /./);
-  assert.match(d.rule, /same number/);
+  assert.match(d.rule, /What happens to the group/);
   for (let seed = 1; seed <= 100; seed++) {
     const s = serverMake({ storyType: 'equal_groups', grade: 3, ladderLevel: 4, seed });
     assert.equal(s.sentences.length, 3, `${s.id}`);
@@ -565,8 +565,8 @@ test('sharing: the decision reason mentions sharing, Grade 1 is not offered it, 
   assert.equal(d.correct, 'sharing');
   assert.ok(d.options.some((o) => o.id === 'sharing' && o.picture === 'sharing'));
   assert.match(d.reasons.sharing, /sharing/i);
-  assert.match(d.reasons.joining, /sharing/i);
-  assert.match(d.rule, /shared out equally/);
+  assert.match(d.reasons.joining, /shared out equally/i);
+  assert.match(d.rule, /What happens to the group/);
   assert.ok(storyDecision('joining', 1).options.every((o) => o.id !== 'sharing' && o.id !== 'equal_groups'));
   for (const g of [2, 3]) assert.ok(storyDecision('joining', g).options.some((o) => o.id === 'sharing'));
   for (let seed = 1; seed <= 100; seed++) {

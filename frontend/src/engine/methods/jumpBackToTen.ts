@@ -98,15 +98,15 @@ export const mistakeHelp = (n: JumpBackNumbers, stepIndex: number, tapped: numbe
   const second = ten - answer
   switch (mistake) {
     case 'jumped_forward':
-      return 'Taking away means jumping back, to the left.'
+      return 'Jump back, to the left.'
     case 'not_a_ten':
-      return `${tapped} is not a ten. The nearest ten going back from ${n.a} is ${ten}.`
+      return `${tapped} is not a ten.`
     case 'skipped_past_ten':
-      return `${tapped} is a ten, but too far. The nearest ten going back from ${n.a} is ${ten}.`
+      return `${tapped} is too far.`
     case 'jumped_too_far':
-      return `Too far. From ${ten}, jump back only ${second} more.`
+      return `Too far. Hop back ${second}.`
     case 'jumped_too_short':
-      return `Not far enough. From ${ten}, jump back ${second} more.`
+      return `Hop back ${second} more.`
     default:
       return stepIndex === 0 ? `Jump back to ${ten}.` : `Jump back to ${answer}.`
   }

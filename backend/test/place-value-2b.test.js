@@ -138,7 +138,7 @@ test('hundred chart decisions: move, row, page and tens first have reasons and a
     wellFormed(d);
     assert.deepEqual(d.options.map((o) => o.id).sort(), ['down', 'left', 'right', 'up']);
     assert.equal(d.correct, MOVES[m].dir);
-    assert.ok(d.prompt.startsWith('Which way do we move for'));
+    assert.ok(d.prompt.startsWith('Which way is'));
     const wrong = pickDecision(d, newDecisionState(), d.options.find((o) => o.id !== d.correct).id);
     assert.equal(wrong.outcome, 'wrong');
   }
@@ -192,7 +192,7 @@ test('column board: add plans are right for many random cases, carrying only whe
   for (const [a, b] of [[100, 200], [305, 205], [99, 1], [90, 10], [555, 445], [909, 91], [450, 450], [37, 25], [34, 25]]) checkPlan('add', a, b);
   const p = columnPlan('add', 37, 25);
   assert.equal(p.steps[1].say, 'Add the ones first. 7 + 5 = 12.');
-  assert.match(p.steps[2].say, /10 or more ones\? Yes\. Tie a bundle and move it to the tens/);
+  assert.match(p.steps[2].say, /12 ones\. Tie a bundle\./);
   assert.equal(p.steps[2].frame.cells.tens.carryIn, 1);
   assert.equal(columnPlan('add', 34, 25).steps.filter((s) => s.kind === 'carry' && s.yes).length, 0);
 });
@@ -216,7 +216,7 @@ test('column board: subtract plans, including a zero in the middle, are right fo
   const cells = z.steps[4].frame.cells;
   assert.deepEqual([cells.hundreds.top, cells.tens.top, cells.ones.top], [2, 9, 14]);
   assert.equal(z.answer, 176);
-  assert.match(z.steps[1].say, /Not enough ones\? Untie a ten: now we have 10 more ones\./);
+  assert.match(z.steps[1].say, /Not enough\. Untie a ten\./);
   assert.equal(columnPlan('subtract', 56, 23).steps.some((s) => s.kind === 'untie'), false);
   assert.equal(columnPlan('subtract', 52, 27).steps.some((s) => s.kind === 'untie'), true);
 });
@@ -359,7 +359,7 @@ test('open number line: the step plan covers every hop, in order, with room on t
 
 test('open number line: crossings and landings are called out', () => {
   assert.equal(stageCrossing({ from: 27, to: 35, size: 1, hops: 8 }), 'We cross 30, a ten.');
-  assert.equal(stageCrossing({ from: 27, to: 30, size: 1, hops: 3 }), 'We land on 30, a new ten.');
+  assert.equal(stageCrossing({ from: 27, to: 30, size: 1, hops: 3 }), 'We land on 30.');
   assert.equal(stageCrossing({ from: 34, to: 26, size: 1, hops: 8 }), 'We cross 30, a ten.');
   assert.equal(stageCrossing({ from: 30, to: 37, size: 1, hops: 7 }), null);
   assert.equal(stageCrossing({ from: 70, to: 120, size: 10, hops: 5 }), 'We cross 100, a hundred.');

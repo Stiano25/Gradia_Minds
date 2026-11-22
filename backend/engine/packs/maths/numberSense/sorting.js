@@ -10,11 +10,11 @@
 import { pickInt } from '../../../core/random.js';
 import { ballPiece, choose, discPiece, fresh, gradeOf, NS_THINGS, nsThing, pickThing, shuffled, tapPoint, thingPiece, watch, COLOURS } from './shared.js';
 export const SORT_TASKS = ['sort_rule', 'sort_find_rule', 'sort_odd', 'order_size'];
-export const SORT_RULE = 'Things that are the same go together.';
-export const ODD_RULE = 'Find what is the same. The odd one is different.';
-export const ORDER_UP_RULE = 'Smallest to biggest: start with the smallest, then the next smallest.';
-export const ORDER_BACK_RULE = 'Biggest to smallest: start with the biggest, then the next biggest.';
-export const ORDER_FLIP_RULE = 'Smallest to biggest and biggest to smallest use the same line, read from opposite ends.';
+export const SORT_RULE = 'Same things go together.';
+export const ODD_RULE = 'Find the different one.';
+export const ORDER_UP_RULE = 'Smallest first, then the next.';
+export const ORDER_BACK_RULE = 'Biggest first, then the next.';
+export const ORDER_FLIP_RULE = 'Same line, other end.';
 /** How big each thing is (a share of full size), smallest first. Three to five things use evenly spread sizes. */
 export const ORDER_SCALES = {
     3: [0.5, 0.74, 1],
@@ -120,20 +120,20 @@ const ruleOptions = (attr, b) => {
         ];
     const reasons = attr === 'colour'
         ? {
-            colour: `Yes. One box is all ${x.label.toLowerCase()} and one is all ${y.label.toLowerCase()}. The rule is colour.`,
-            size: 'Both boxes have big and small ones. Size is not the rule.',
-            shape: 'All the pieces are circles. Shape is not the rule.',
+            colour: `One box ${x.label.toLowerCase()}, one ${y.label.toLowerCase()}.`,
+            size: 'Each box has both sizes.',
+            shape: 'All are circles.',
         }
         : attr === 'size'
             ? {
-                colour: 'Both boxes have more than one colour. Colour is not the rule.',
-                size: 'Yes. One box is all big and one is all small. The rule is size.',
-                shape: 'All the pieces are circles. Shape is not the rule.',
+                colour: 'Each box has many colours.',
+                size: 'One box big, one small.',
+                shape: 'All are circles.',
             }
             : {
-                kind: `Yes. One box is all ${x.label.toLowerCase()} and one is all ${y.label.toLowerCase()}. The rule is what they are.`,
-                size: 'All the pictures are the same size. Look at what they are.',
-                count: 'Boxes can hold any number. Look at what is in each box.',
+                kind: `One box ${x.label.toLowerCase()}, one ${y.label.toLowerCase()}.`,
+                size: 'All the same size.',
+                count: 'Look at what is inside.',
             };
     return { options, reasons, correct: attr === 'kind' ? 'kind' : attr };
 };
@@ -152,9 +152,9 @@ const buildOdd = (attr, seed) => {
         add(discPiece(d, 'big'));
         common = c;
         statements = [
-            { id: 'same', label: `They are all ${c}`, reason: `Yes. Three are ${c}. One is ${d}.` },
-            { id: 'big', label: 'They are all big', reason: 'One of the three is small. Look at the colour.' },
-            { id: 'small', label: 'They are all small', reason: 'One of the three is big. Look at the colour.' },
+            { id: 'same', label: `They are all ${c}`, reason: `Three ${c}, one ${d}.` },
+            { id: 'big', label: 'They are all big', reason: 'One of them is small.' },
+            { id: 'small', label: 'They are all small', reason: 'One of them is big.' },
         ];
     }
     else if (attr === 'size') {
@@ -168,9 +168,9 @@ const buildOdd = (attr, seed) => {
         add(discPiece(c2, o));
         common = s;
         statements = [
-            { id: 'same', label: `They are all ${s}`, reason: `Yes. Three are ${s}. One is ${o}.` },
-            { id: 'c1', label: `They are all ${c1}`, reason: `One of the three is ${c2}. Look at the size.` },
-            { id: 'c2', label: `They are all ${c2}`, reason: `One of the three is ${c1}. Look at the size.` },
+            { id: 'same', label: `They are all ${s}`, reason: `Three ${s}, one ${o}.` },
+            { id: 'c1', label: `They are all ${c1}`, reason: `One is ${c2}.` },
+            { id: 'c2', label: `They are all ${c2}`, reason: `One is ${c1}.` },
         ];
     }
     else {
@@ -183,9 +183,9 @@ const buildOdd = (attr, seed) => {
         add(thingPiece(b[0]));
         common = k1;
         statements = [
-            { id: 'same', label: `They are all ${KIND_WORDS[k1].many}`, reason: `Yes. Three are ${KIND_WORDS[k1].many}. One is ${KIND_WORDS[k2].a}.` },
-            { id: 'k2', label: `They are all ${KIND_WORDS[k2].many}`, reason: `Only one is ${KIND_WORDS[k2].a}. The other three are ${KIND_WORDS[k1].many}.` },
-            { id: 'k3', label: `They are all ${KIND_WORDS[k3].many}`, reason: `There are no ${KIND_WORDS[k3].many} here. The three are ${KIND_WORDS[k1].many}.` },
+            { id: 'same', label: `They are all ${KIND_WORDS[k1].many}`, reason: `Three are ${KIND_WORDS[k1].many}.` },
+            { id: 'k2', label: `They are all ${KIND_WORDS[k2].many}`, reason: `Only one is ${KIND_WORDS[k2].a}.` },
+            { id: 'k3', label: `They are all ${KIND_WORDS[k3].many}`, reason: `There are no ${KIND_WORDS[k3].many} here.` },
         ];
     }
     const odd = pieces[3].id;
@@ -212,30 +212,24 @@ const orderScene = (o, grade, level) => {
                 kind: 'tap',
                 say: k === 0
                     ? up
-                        ? `Put the ${name}s in order, smallest to biggest. Touch the smallest.`
-                        : `Now go back. Biggest to smallest. Touch the biggest.`
-                    : `Touch the ${ordinal(k, up)} one.`,
-                showSay: k === 0 ? (up ? `Smallest to biggest. We start with the smallest ${name}.` : `Now go back, biggest to smallest. We start with the biggest ${name}.`) : `Next: the ${ordinal(k, up)} one.`,
-                point: tapPoint(id, up ? 'Which one comes next, from smallest to biggest?' : 'Which one comes next, from biggest to smallest?', up ? ORDER_UP_RULE : ORDER_BACK_RULE),
+                        ? 'Touch the smallest.'
+                        : 'Touch the biggest.'
+                    : `Touch the ${ordinal(k, up)}.`,
+                showSay: k === 0 ? (up ? 'Smallest first.' : 'Biggest first.') : `The ${ordinal(k, up)}.`,
+                point: tapPoint(id, 'Which one comes next?', up ? ORDER_UP_RULE : ORDER_BACK_RULE),
                 target: () => want,
                 check: (tapped, hist) => {
                     if (tapped === want)
                         return null;
                     const mine = up ? hist.slice(0, n) : hist.slice(n);
                     if (mine.includes(tapped))
-                        return 'That one is already in the line. Find the next one.';
+                        return 'That one is placed.';
                     const t = ranked.find((p) => p.id === tapped);
                     const w = ranked.find((p) => p.id === want);
-                    return (t.scale ?? 1) > (w.scale ?? 1)
-                        ? up
-                            ? `That one is bigger. Look for the ${ordinal(k, up)} one that is left.`
-                            : 'That one is bigger than the one we need. Look at the sizes again.'
-                        : up
-                            ? 'That one is smaller than the one we need. Look at the sizes again.'
-                            : `That one is smaller. Look for the ${ordinal(k, up)} one that is left.`;
+                    return (t.scale ?? 1) > (w.scale ?? 1) ? 'Try a smaller one.' : 'Try a bigger one.';
                 },
                 meta: { rank: up ? k : n - 1 - k, pass: up ? 0 : 1 },
-                after: k === n - 1 ? (up ? 'Smallest to biggest!' : 'Biggest to smallest!') : undefined,
+                after: k === n - 1 ? (up ? 'All in order!' : 'Other way round!') : undefined,
             });
         }
     };
@@ -243,17 +237,17 @@ const orderScene = (o, grade, level) => {
     pass(false);
     steps.push(choose({
         id: 'order_flip',
-        prompt: 'Why does the order flip when you go back?',
+        prompt: 'Why does the order flip?',
         options: [
-            { id: 'other_end', label: 'We start at the other end' },
+            { id: 'other_end', label: 'We start at the end' },
             { id: 'new_things', label: 'The things are different now' },
             { id: 'sizes_change', label: 'The sizes changed' },
         ],
         correct: 'other_end',
         reasons: {
-            other_end: `Yes. It is the same line of ${name}s. Going back, we start with the biggest, so the order flips.`,
-            new_things: `These are the same ${name}s. Only the end we start from has changed.`,
-            sizes_change: `No ${name} got bigger or smaller. We read the same line from the other end.`,
+            other_end: `Yes. We start biggest.`,
+            new_things: `Same ${name}s, other start.`,
+            sizes_change: `No ${name} changed. Other end.`,
         },
         rule: ORDER_FLIP_RULE,
     }));
@@ -280,21 +274,21 @@ export const sortScene = (o) => {
         steps.push({
             id: 'odd_which',
             kind: 'tap',
-            say: 'Which one is the odd one out? Touch it.',
-            showSay: 'One of these is different. It is the odd one out.',
-            point: tapPoint('odd_which', 'Which one is the odd one out?', ODD_RULE),
+            say: 'Touch the odd one out.',
+            showSay: 'One is different.',
+            point: tapPoint('odd_which', 'Which is the odd one?', ODD_RULE),
             target: () => b.odd,
             check: (id) => {
                 if (id === b.odd)
                     return null;
                 const p = b.pieces.find((q) => q.id === id);
-                return `The ${p.name} is ${valueOf(p, attr)}, like most of the others. Look for the one that is different.`;
+                return `Not the ${p.name}. Look again.`;
             },
-            after: `The ${odd.name} is the odd one out.`,
+            after: `The ${odd.name} is different.`,
         });
         steps.push(choose({
             id: 'odd_why',
-            prompt: 'What is the same about the other three?',
+            prompt: 'What do the three share?',
             options: b.statements.map((s) => ({ id: s.id, label: s.label })),
             correct: 'same',
             reasons: Object.fromEntries(b.statements.map((s) => [s.id, s.reason])),
@@ -309,7 +303,7 @@ export const sortScene = (o) => {
         const r = ruleOptions(attr, built);
         steps.push(choose({
             id: 'sort_rule',
-            prompt: 'What was my rule? How did I sort?',
+            prompt: 'What was my rule?',
             options: r.options,
             correct: r.correct,
             reasons: r.reasons,
@@ -323,22 +317,19 @@ export const sortScene = (o) => {
         const mine = built.boxes.find((b) => b.id === built.home[p.id]);
         const reasons = {};
         for (const b of built.boxes) {
-            reasons[b.id] =
-                b.id === mine.id
-                    ? `Yes. The ${p.name} is ${valueOf(p, attr)}. It goes in the ${mine.label.toLowerCase()} box.`
-                    : `The ${p.name} is ${valueOf(p, attr)}, not ${b.label.toLowerCase()}. It goes in the ${mine.label.toLowerCase()} box.`;
+            reasons[b.id] = `The ${p.name} is ${valueOf(p, attr)}.`;
         }
         steps.push(choose({
             id: 'sort_where',
             meta: { piece: p.id, box: mine.id },
             prompt: `Where does the ${p.name} go?`,
-            say: i === 0 ? `Sort by ${attrWord}. Where does the ${p.name} go?` : `Where does the ${p.name} go?`,
+            say: i === 0 ? `Sort by ${attrWord}.` : `Where does the ${p.name} go?`,
             options: built.boxes.map((b) => ({ id: b.id, label: b.label })),
             correct: mine.id,
             reasons,
             rule: SORT_RULE,
         }));
     });
-    steps.push(watch('sort_done', `Look. Each box has things that are the same. That is sorting by ${attrWord}.`, 3000));
+    steps.push(watch('sort_done', 'Same things, same box.', 3000));
     return { tool: 'sorting', task, grade, level, seed: o.seed, attr, ...built, odd: null, presorted: false, ...(balls ? { balls: true } : {}), steps };
 };

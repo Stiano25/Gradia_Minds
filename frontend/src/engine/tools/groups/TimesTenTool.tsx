@@ -24,12 +24,11 @@ export const TimesTenTool = ({ n, grade = 2, seed = 1, toolLevel, modes = ALL_MO
   const tensDone = run.done > idOf('tens_how_many')
   const timesDone = run.done > idOf('tens_times')
   const { n: bundles, total } = scene
-  const counted = Array.from({ length: bundles }, (_, i) => run.labels[bundleId(i)]).filter((v) => v !== undefined).length
 
   return (
     <div className="space-y-3">
       <ToolTitle title={`${bundles} bundles of ten`} say={run.S.sayNow} />
-      <WordsLine>{`${bundles} bundles = ${tensDone ? bundles : '?'} tens${counted > 0 ? `, ${counted * 10} sticks so far` : ''}`}.</WordsLine>
+      <WordsLine>{`${bundles} bundles = ${tensDone ? bundles : '?'} tens`}.</WordsLine>
       <div className="flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-4" role="group" aria-label={`${bundles} bundles of ten sticks`}>
         {Array.from({ length: bundles }, (_, i) => {
           const id = bundleId(i)

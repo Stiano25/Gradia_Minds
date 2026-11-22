@@ -3,6 +3,7 @@ import type { PlaceValueNumbers, PlaceValueTask } from '../../packs/maths/placeV
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolSay } from '../events'
 import { ModeControls } from '../../core/SystemDriven'
 import { VibeBubble } from '@/components/learner/player/VibeBubble'
+import { useIsNonReader } from '../../core/childText'
 
 /** What every place value tool takes. */
 export type PlaceValueToolProps = {
@@ -20,15 +21,23 @@ export type PlaceValueToolProps = {
   onEvent?: (e: ToolEvent) => void
 }
 
-/** The title line and the sentence under it. */
-export const ToolTitle = ({ title, say }: { title: React.ReactNode; say: ToolSay }) => (
-  <>
-    <div className="font-brand text-3xl font-bold text-brand-ink sm:text-4xl" aria-live="polite">
-      {title}
-    </div>
-    <VibeBubble text={say.text} tone={say.tone === 'good' ? 'praise' : say.tone === 'bad' ? 'soft' : 'ask'} />
-  </>
-)
+/**
+ * The title line and the sentence under it. Grade 1 children do not read titles: they get the picture and the short
+ * bubble only. Grades 2-3 keep the title. The bubble itself caps its words for the grade (5 / 8) and hides when empty.
+ */
+export const ToolTitle = ({ title, say }: { title: React.ReactNode; say: ToolSay }) => {
+  const nonReader = useIsNonReader()
+  return (
+    <>
+      {!nonReader && (
+        <div className="font-brand text-3xl font-bold text-brand-ink sm:text-4xl" aria-live="polite">
+          {title}
+        </div>
+      )}
+      <VibeBubble text={say.text} tone={say.tone === 'good' ? 'praise' : say.tone === 'bad' ? 'soft' : 'ask'} />
+    </>
+  )
+}
 
 /** Show me, Let me try, On my own and New numbers. */
 export const ModeButtons = ({
@@ -74,4 +83,4 @@ export const ModeButtons = ({
 
 /** Words for the answer buttons: a number, with its words under it when asked. */
 export const answerButtonClass =
-  'min-h-12 min-w-16 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-2xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white'
+  'min-h-14 min-w-16 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-2xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white'

@@ -8,6 +8,7 @@ import {
   type CompareScene,
 } from "../../packs/maths/numberSense/compareSets";
 import { tapPoint } from "../../packs/maths/numberSense/shared";
+import { useIsNonReader } from "../../core/childText";
 import { DragTemplate, type DragRound } from "../../templates/DragTemplate";
 import { ExerciseShell, type TurnCtx } from "../../templates/ExerciseShell";
 import type { ToolEvent } from "../events";
@@ -130,7 +131,7 @@ const MatchGame = ({ scene, task, grade, level, sd, itemKey, onEvent }: { scene:
       title="Compare the sets"
       mode="match"
       turns={ALONE_TURNS}
-      bubbles={{ demo: "Watch me match them up.", together: "Your turn with me. Drag one to a partner.", alone: "Match them all.", done: "All matched up." }}
+      bubbles={{ demo: "Watch me.", together: "Drag one to a partner.", alone: "Match them.", done: "You did it!" }}
       question="Which has *more*?"
       round={round}
       onEvent={onEvent}
@@ -141,9 +142,8 @@ const MatchGame = ({ scene, task, grade, level, sd, itemKey, onEvent }: { scene:
       doneSay={(r) => {
         const s = sceneOf.current.get(r);
         if (!s) return "";
-        const diff = Math.abs(s.a - s.b);
         const big = s.a > s.b ? s.thingA : s.thingB;
-        return s.relation === "same" ? "Every one has a partner. It is the same!" : `${diff} ${diff === 1 ? big.one : big.many} ${diff === 1 ? "has" : "have"} no partner. ${capital(big.many)} have more!`;
+        return s.relation === "same" ? "It is the same!" : `${capital(big.many)} have more!`;
       }}
       answer={({ round: r, ctx }) => {
         const s = sceneOf.current.get(r);
@@ -185,6 +185,7 @@ const CompareRows = ({
     autoStart,
     onEvent,
   });
+  const nonReader = useIsNonReader();
   const target = nextTarget(run);
   const { a, b: bb, w, relation } = scene;
   // counting runs on the exercise shell: bigger things (as big as the spacing allows) in a slightly shorter picture
@@ -250,8 +251,8 @@ const CompareRows = ({
             fill={INK}
             className="font-brand"
           >
-            {capital(scene.thingA.many)}
-            {showA ? ` · ${a}` : ""}
+            {nonReader ? (showA ? a : "") : capital(scene.thingA.many)}
+            {!nonReader && showA ? ` · ${a}` : ""}
           </text>
           <text
             x={4}
@@ -261,8 +262,8 @@ const CompareRows = ({
             fill={INK}
             className="font-brand"
           >
-            {capital(scene.thingB.many)}
-            {showB ? ` · ${bb}` : ""}
+            {nonReader ? (showB ? bb : "") : capital(scene.thingB.many)}
+            {!nonReader && showB ? ` · ${bb}` : ""}
           </text>
           {matching &&
             posA
@@ -345,7 +346,7 @@ const CompareRows = ({
         title={finished ? sentence : "Compare the sets"}
         say={run.S.sayNow}
       />
-      {finished && (
+      {finished && !nonReader && (
         <p className="font-brand-body text-lg font-bold text-brand-purple">
           {capital(words)}.
         </p>

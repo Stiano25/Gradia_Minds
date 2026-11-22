@@ -85,7 +85,7 @@ export const ModalityPreferencePrompt = () => {
           type="button"
           disabled={saving}
           onClick={() => save(selected)}
-          className="w-full min-h-12 py-3 rounded-full bg-ev-pink text-white font-semibold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ev-pink/40"
+          className="w-full min-h-14 py-3 rounded-full bg-ev-pink text-white font-semibold disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ev-pink/40"
         >
           {saving ? 'Saving...' : 'Continue'}
         </button>

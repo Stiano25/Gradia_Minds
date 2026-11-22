@@ -73,25 +73,25 @@ export const NS_TASK_LABELS: Record<NsTask, { label: string; short: string }> = 
   look_frame: { label: 'Ten frame', short: 'Flash a ten frame; a full row is 5' },
   look_scatter: { label: 'Scattered dots', short: 'Flash scattered dots; look for groups you know' },
   count_line: { label: 'Count a line', short: 'Touch each thing in a line once; the last number tells how many' },
-  count_scattered: { label: 'Count scattered things', short: 'Touch each scattered thing once, marking as you go' },
+  count_scattered: { label: 'Count scattered things', short: 'Touch each thing once' },
   compare_match: { label: 'Match them up', short: 'Join each thing to a partner; what is left over has more' },
   compare_count: { label: 'Compare by counting', short: 'Count both sets; more than, fewer than, the same as' },
-  compare_spread: { label: 'Spread out or close', short: 'A spread-out row against a close row: do not judge by size' },
+  compare_spread: { label: 'Spread out or close', short: 'Not by size' },
   bond_whole: { label: 'Find the whole', short: 'Two parts are shown; how many altogether?' },
   bond_missing: { label: 'Find the missing part', short: 'The whole and one part are shown; find the other part' },
-  bond_ways: { label: 'All the ways', short: 'Every way to make a number, in order' },
-  sort_rule: { label: 'Sort by a rule', short: 'Sort things by colour, size or kind' },
+  bond_ways: { label: 'All the ways', short: 'Every way, in order' },
+  sort_rule: { label: 'Sort by a rule', short: 'Sort by colour, size, kind' },
   sort_find_rule: { label: 'What was my rule?', short: 'A sorted set is shown; find the rule' },
-  sort_odd: { label: 'Odd one out', short: 'Find the one that is different, and say what the others share' },
-  order_size: { label: 'Order by size', short: 'Touch 3 to 5 things from smallest to biggest, then back from biggest to smallest' },
-  pattern_continue: { label: 'Continue the pattern', short: 'AB, ABB or ABC: what comes next?' },
-  pattern_missing: { label: 'Find the missing piece', short: 'One piece is missing from the pattern' },
+  sort_odd: { label: 'Odd one out', short: 'Find the different one' },
+  order_size: { label: 'Order by size', short: 'Order 3 to 5 things' },
+  pattern_continue: { label: 'Continue the pattern', short: 'AB, ABB or ABC patterns' },
+  pattern_missing: { label: 'Find the missing piece', short: 'One piece is missing' },
   pattern_unit: { label: 'The part that repeats', short: 'Name the unit that repeats' },
-  pattern_grow: { label: 'Growing pattern', short: 'Stacks of blocks that grow by the same number' },
-  pattern_number: { label: 'Number pattern', short: 'Count by 2, 5, 10 or bigger steps' },
+  pattern_grow: { label: 'Growing pattern', short: 'Stacks that grow evenly' },
+  pattern_number: { label: 'Number pattern', short: 'Count in steps' },
   ordinal_who: { label: 'Who is 3rd?', short: 'A position is named; the child finds who is there' },
   ordinal_position: { label: 'What position?', short: 'A thing is shown; the child names its position' },
-  words_match: { label: 'Match word, numeral and set', short: 'The word, the numeral and the things say the same number' },
+  words_match: { label: 'Match word, numeral and set', short: 'Word, numeral, things match' },
   words_build: { label: 'Build the word', short: 'fourteen = four + teen = 10 + 4' },
   words_tricky: { label: 'Tricky words', short: 'eleven, twelve, fifteen; thirteen against thirty' },
   rule_guess: { label: 'Guess my rule', short: 'Vibe shows in and out pairs; the child picks the rule, then gives the next output' },
@@ -108,34 +108,34 @@ export const QUICK_LADDER: ToolLadder = [
 export const COUNTING_LADDER: ToolLadder = [
   { level: 0, id: 'line_to_6', label: 'A line, 3 to 6', short: 'Things in a line; each touched thing gets its number', status: 'live' },
   { level: 1, id: 'scattered_to_10', label: 'Scattered, 5 to 10', short: 'Scattered things; mark each one as you go', status: 'live' },
-  { level: 2, id: 'to_20', label: 'Bigger sets, 11 to 20', short: 'The same rule with more things', status: 'live' },
+  { level: 2, id: 'to_20', label: 'Bigger sets, 11 to 20', short: 'Same rule, more things', status: 'live' },
 ]
 
 export const COMPARE_LADDER: ToolLadder = [
   { level: 0, id: 'match_up', label: 'Match them up', short: 'Lines join the things; what is left over has more', status: 'live' },
   { level: 1, id: 'count_and_compare', label: 'Count and compare', short: 'Count both; more than, fewer than, the same as', status: 'live' },
-  { level: 2, id: 'spread_or_close', label: 'Spread out or close', short: 'Do not judge by how big a row looks', status: 'live' },
+  { level: 2, id: 'spread_or_close', label: 'Spread out or close', short: 'Not by row size', status: 'live' },
 ]
 
 export const BONDS_LADDER: ToolLadder = [
-  { level: 0, id: 'bonds_of_5', label: 'Bonds of 5', short: 'Part and part make 5: things, a ten frame and a bond diagram', status: 'live' },
-  { level: 1, id: 'bonds_of_10', label: 'Bonds of 10', short: 'Part and part make 10: find the missing part', status: 'live' },
-  { level: 2, id: 'all_ways', label: 'All the ways', short: 'Every way to make 10, in order', status: 'live' },
-  { level: 3, id: 'bonds_to_20', label: 'Bonds to 20', short: 'Wholes from 11 to 20 (end of Grade 1)', status: 'live' },
+  { level: 0, id: 'bonds_of_5', label: 'Bonds of 5', short: 'Parts make 5', status: 'live' },
+  { level: 1, id: 'bonds_of_10', label: 'Bonds of 10', short: 'Parts make 10', status: 'live' },
+  { level: 2, id: 'all_ways', label: 'All the ways', short: 'Every way, in order', status: 'live' },
+  { level: 3, id: 'bonds_to_20', label: 'Bonds to 20', short: 'Wholes from 11 to 20', status: 'live' },
 ]
 
 export const SORTING_LADDER: ToolLadder = [
   { level: 0, id: 'sort_by_colour', label: 'Sort by colour', short: 'Two boxes; the rule is told', status: 'live' },
   { level: 1, id: 'sort_by_size_or_kind', label: 'Sort by size or kind', short: 'The rule is told; kind comes from what a thing is', status: 'live' },
   { level: 2, id: 'find_the_rule', label: 'What was my rule?', short: 'A sorted set is shown; the child finds the rule', status: 'live' },
-  { level: 3, id: 'odd_one_out', label: 'Odd one out', short: 'Find the one that is different and say why', status: 'live' },
+  { level: 3, id: 'odd_one_out', label: 'Odd one out', short: 'Find the different one', status: 'live' },
   { level: 4, id: 'order_by_size', label: 'Order by size', short: 'Smallest to biggest, then biggest to smallest; say why the order flips', status: 'live' },
 ]
 
 export const PATTERNS_LADDER: ToolLadder = [
-  { level: 0, id: 'ab_patterns', label: 'AB patterns', short: 'Continue, find the missing piece, name the part that repeats', status: 'live' },
-  { level: 1, id: 'abb_and_abc', label: 'ABB and ABC', short: 'Longer units with things or colours', status: 'live' },
-  { level: 2, id: 'growing', label: 'Growing patterns', short: 'Stacks that grow by the same number each time', status: 'live' },
+  { level: 0, id: 'ab_patterns', label: 'AB patterns', short: 'Continue, find, name', status: 'live' },
+  { level: 1, id: 'abb_and_abc', label: 'ABB and ABC', short: 'Longer units', status: 'live' },
+  { level: 2, id: 'growing', label: 'Growing patterns', short: 'Stacks that grow evenly', status: 'live' },
   { level: 3, id: 'number_patterns', label: 'Number patterns', short: 'Count by 2, 5, 10; older children count by bigger steps', status: 'live' },
 ]
 
@@ -143,14 +143,14 @@ export const ORDINALS_LADDER: ToolLadder = [
   { level: 0, id: 'first_to_fifth', label: 'First to fifth', short: 'Five in a line; 1st to 5th are written under each one', status: 'live' },
   { level: 1, id: 'first_to_tenth', label: 'First to tenth', short: 'Up to ten in a line; the child works out the positions', status: 'live' },
   { level: 2, id: 'front_or_back', label: 'Front or back?', short: 'The line may face either way; always start at the front', status: 'live' },
-  { level: 3, id: 'to_twentieth', label: 'Eleventh to twentieth', short: 'Longer lines for Grades 2 and 3 (to 20th)', status: 'live' },
+  { level: 3, id: 'to_twentieth', label: 'Eleventh to twentieth', short: 'Longer lines, to 20th', status: 'live' },
 ]
 
 export const WORDS_LADDER: ToolLadder = [
-  { level: 0, id: 'words_to_20', label: 'Words to twenty', short: 'Match the word, the numeral and the things', status: 'live' },
+  { level: 0, id: 'words_to_20', label: 'Words to twenty', short: 'Match word, numeral, things', status: 'live' },
   { level: 1, id: 'build_words', label: 'Build the words', short: 'fourteen = four + teen = 10 + 4; forty = four + ty', status: 'live' },
   { level: 2, id: 'tricky_words', label: 'Tricky words', short: 'eleven, twelve, fifteen; thirteen and thirty; twelve and twenty', status: 'live' },
-  { level: 3, id: 'bigger_numbers', label: 'Bigger numbers', short: 'To 100 in Grade 2 and to 1000 in Grade 3', status: 'live' },
+  { level: 3, id: 'bigger_numbers', label: 'Bigger numbers', short: 'To 100, then 1000', status: 'live' },
 ]
 
 export const GUESS_RULE_LADDER: ToolLadder = [
@@ -345,9 +345,9 @@ export const nsLookAlikes = (tool: NsTool, seed: number, grade?: number): NsCont
 }
 
 export const NS_CONTRAST_LIST: PackContrast[] = [
-  { method: 'compare_spread_or_close', why: 'A spread-out row against a close-together row: do not judge by size, match them up.', grades: [1, 2, 3] },
-  { method: 'ordinal_front_or_back', why: 'The same line turned the other way round: always start counting at the front.', grades: [1, 2, 3] },
-  { method: 'number_word_teen_or_ty', why: 'Teen and ty sound alike (thirteen and thirty): listen to the end of the word.', grades: [1, 2, 3] },
+  { method: 'compare_spread_or_close', why: 'Match them up.', grades: [1, 2, 3] },
+  { method: 'ordinal_front_or_back', why: 'Always start at the front.', grades: [1, 2, 3] },
+  { method: 'number_word_teen_or_ty', why: 'Teen and ty sound alike.', grades: [1, 2, 3] },
 ]
 
 // ---- What the catalog lists --------------------------------------------------------------------------------
@@ -416,7 +416,7 @@ export const NS_DECISIONS: PackDecision[] = DECISION_SPECS.flatMap((spec) => {
 })
 
 export const NS_PATTERNS: PackPattern[] = [
-  { id: 'bond_ways_order', tool: 'number_bonds', note: 'All the ways to make a number, in order: the first part goes up by 1 and the other goes down by 1.', grades: [1, 2, 3] },
-  { id: 'grow_next_stack', tool: 'patterns', note: 'A growing pattern adds the same number of blocks each time: predict the next stack.', grades: [1, 2, 3] },
-  { id: 'number_next', tool: 'patterns', note: 'A number pattern adds the same step each time (2, 5, 10 or bigger): predict the next number.', grades: [1, 2, 3] },
+  { id: 'bond_ways_order', tool: 'number_bonds', note: 'One part up, one down.', grades: [1, 2, 3] },
+  { id: 'grow_next_stack', tool: 'patterns', note: 'Each stack adds the same.', grades: [1, 2, 3] },
+  { id: 'number_next', tool: 'patterns', note: 'Each number adds the same.', grades: [1, 2, 3] },
 ]

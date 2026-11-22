@@ -200,7 +200,7 @@ const noTenPair = (n) => threePlan(n).makes === null;
 
 const addThree = define({
   id: 'add_three',
-  label: 'Add three numbers: make a ten first',
+  label: 'Make a ten first',
   op: 'add',
   tool: 'ten_frame',
   grades: [1, 2, 3],
@@ -283,7 +283,7 @@ const COUNT_UP = {
 
 const countUpMissing = define({
   id: 'count_up_missing',
-  label: 'Count up to find the missing number',
+  label: 'Count up to find it',
   op: 'sub',
   tool: 'number_line',
   grades: [1, 2, 3],
@@ -389,7 +389,7 @@ const tensThenOnes = (from, b, dir) =>
 
 const addTensOnes = define({
   id: 'add_tens_ones',
-  label: 'Add the tens, then the ones',
+  label: 'Tens first, then ones',
   op: 'add',
   tool: 'number_line',
   grades: [2, 3],
@@ -412,7 +412,7 @@ const addTensOnes = define({
 
 const subTensOnes = define({
   id: 'sub_tens_ones',
-  label: 'Take away the tens, then the ones',
+  label: 'Take away tens, then ones',
   op: 'sub',
   tool: 'number_line',
   grades: [2, 3],

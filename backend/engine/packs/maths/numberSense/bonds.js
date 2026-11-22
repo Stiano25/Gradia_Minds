@@ -6,10 +6,10 @@
  * Mirrors backend/engine/packs/maths/numberSense/bonds.js (generated: npm run gen:engine).
  */
 import { pickInt } from '../../../core/random.js';
-import { patternChoices, patternHelp, patternSentence } from '../../../core/pattern.js';
+import { patternChoices, patternHelp } from '../../../core/pattern.js';
 import { choose, fresh, gradeOf, inRange, numberOptions, otherThing, pickThing, watch } from './shared.js';
 export const BOND_TASKS = ['bond_whole', 'bond_missing', 'bond_ways'];
-export const BOND_RULE = 'Part and part make the whole.';
+export const BOND_RULE = 'Parts make the whole.';
 /** Any whole the tool can play: 3 to 20 (a whole of 2 is only 1 and 1). */
 export const BOND_ANY = { min: 3, max: 20 };
 /** The whole at a ladder level: 5, then 10 (two levels), then 11 to 20. */
@@ -37,15 +37,15 @@ export const bondScene = (o) => {
     const join = `${A} and ${B} make ${whole}.`;
     const roleStep = (find) => choose({
         id: 'bond_role',
-        prompt: find === 'whole' ? 'We know both parts. What do we find?' : 'We know the whole and one part. What do we find?',
+        prompt: find === 'whole' ? 'Both parts are shown.' : 'One part is missing.',
         options: [
             { id: 'whole', label: 'The whole (all together)' },
             { id: 'part', label: 'A part (some of it)' },
         ],
         correct: find,
         reasons: {
-            whole: find === 'whole' ? 'Yes. We put the two parts together to find the whole.' : 'We already know the whole. The part is missing.',
-            part: find === 'part' ? 'Yes. The whole is given. We find the part that is missing.' : 'We already know both parts. The whole is missing.',
+            whole: find === 'whole' ? 'Put the parts together.' : 'We know the whole.',
+            part: find === 'part' ? 'We find the missing part.' : 'We know both parts.',
         },
         rule: BOND_RULE,
     });
@@ -56,21 +56,21 @@ export const bondScene = (o) => {
         for (const x of options) {
             reasons[String(x)] =
                 x === whole
-                    ? `Yes. ${join}`
+                    ? join
                     : x === partA || x === partB
-                        ? `${x} is only one part. The whole is all of it: ${join}`
-                        : `Not ${x}. Put the parts together: ${join}`;
+                        ? `${x} is only one part.`
+                        : join;
         }
         steps.push(choose({
             id: 'bond_altogether',
-            prompt: `${A} and ${B} make how many?`,
+            prompt: `${A} and ${B} make ___.`,
             options: options.map((x) => ({ id: String(x), label: String(x) })),
             correct: String(whole),
             reasons,
             rule: BOND_RULE,
             after: join,
         }));
-        steps.push(watch('bond_done', `The whole is ${whole}. The parts are ${A} and ${B}.`, 2600));
+        steps.push(watch('bond_done', join, 2600));
     }
     else if (task === 'bond_missing') {
         steps.push(roleStep('part'));
@@ -79,34 +79,34 @@ export const bondScene = (o) => {
         for (const x of options) {
             reasons[String(x)] =
                 x === partB
-                    ? `Yes. The empty places show ${partB}. ${join}`
+                    ? join
                     : x === whole
-                        ? `${whole} is the whole. We want the missing part.`
+                        ? `${whole} is the whole.`
                         : x === partA
-                            ? `${partA} is the part we can see. We want the other part.`
-                            : `Count the empty places. There are ${partB}, not ${x}.`;
+                            ? `${partA} is already shown.`
+                            : 'Count the empty places.';
         }
         steps.push(choose({
             id: 'bond_missing',
-            prompt: `${whole} is the whole. ${A} is one part. What is the other part?`,
+            prompt: `${A} and ___ make ${whole}.`,
             options: options.map((x) => ({ id: String(x), label: String(x) })),
             correct: String(partB),
             reasons,
             rule: BOND_RULE,
             after: join,
         }));
-        steps.push(watch('bond_done', `Check: ${A} and ${B} make ${whole}.`, 2600));
+        steps.push(watch('bond_done', join, 2600));
     }
     else {
-        steps.push(watch('ways_intro', `Let us find every way to make ${whole}. We go in order. ${allWays(whole)[0].join(' and ')}, then ${allWays(whole)[1].join(' and ')}.`, 3200));
+        steps.push(watch('ways_intro', `Every way to make ${whole}.`, 3200));
         const asked = Math.min(3, whole - 1);
         for (let k = 2; k < 2 + asked; k++) {
             const shown = Array.from({ length: k }, (_, i) => whole - i);
-            const p = { shown, note: 'The first part goes up by 1. The other part goes down by 1', next: whole - k };
+            const p = { shown, note: 'The parts change by 1', next: whole - k };
             const options = patternChoices(p, 3);
             const reasons = {};
             for (const x of options)
-                reasons[String(x)] = x === p.next ? `Yes. ${k} and ${p.next} make ${whole}. ${patternSentence(p)}` : `${patternHelp(p)} ${k} and ${p.next} make ${whole}.`;
+                reasons[String(x)] = x === p.next ? `${k} and ${p.next} make ${whole}.` : patternHelp(p);
             steps.push(choose({
                 id: 'bond_next_way',
                 meta: { row: k },
@@ -114,12 +114,11 @@ export const bondScene = (o) => {
                 options: options.map((x) => ({ id: String(x), label: String(x) })),
                 correct: String(p.next),
                 reasons,
-                rule: 'The first part goes up by 1. The other part goes down by 1.',
+                rule: 'The parts change by 1.',
                 after: `${k} and ${p.next} make ${whole}.`,
             }));
         }
-        const turn = Math.min(2, Math.floor(whole / 2));
-        steps.push(watch('ways_done', `That is every way to make ${whole}. They turn around: ${turn} and ${whole - turn} is the same as ${whole - turn} and ${turn}.`, 4200));
+        steps.push(watch('ways_done', `Turned around, still ${whole}.`, 4200));
     }
     return {
         tool: 'number_bonds',

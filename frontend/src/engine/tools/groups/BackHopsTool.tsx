@@ -41,7 +41,7 @@ export const BackHopsTool = ({ task = 'back_hops', n, b, grade = 2, seed = 1, to
   const takeNow = landed > 0 ? `${total}${Array.from({ length: landed }, () => ` − ${step}`).join('')} = ${here}` : ''
 
   const title = landed > 0 ? `${total} − ${step} … ${here}` : `Start at ${total}`
-  const words = `Start at ${total}. Take away ${step} each hop${landed > 0 ? `, ${landed} ${landed === 1 ? 'hop' : 'hops'} so far` : ''}`
+  const words = landed > 0 ? `${landed} ${landed === 1 ? 'hop' : 'hops'} so far` : `Take away ${step} each hop`
 
   return (
     <div className="space-y-3">

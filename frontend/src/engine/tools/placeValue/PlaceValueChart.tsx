@@ -3,11 +3,11 @@ import { gsap } from '@/lib/gsap'
 import { ALL_MODES, isChildTurn } from '../../core/modes'
 import { reducedMotion, usePulse } from '../../core/guide'
 import { DecisionCard } from '../../core/DecisionCard'
-import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/decision'
+import type { DecisionPick, DecisionPoint } from '../../core/decision'
 import { mulberry32 } from '../../core/random'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
-import { PLACES, PLACES_K, PLACE_WORD, columnValueText, digitInColumn, digitsOf, expandedChoices, expandedForm, expandedParts, numberToWords, placeSentence, zeroNote, type PlaceId } from '../../packs/maths/placeValue/numbers'
+import { PLACES, PLACES_K, PLACE_WORD, columnValueText, digitsOf, expandedChoices, expandedForm, numberToWords, zeroNote, type PlaceId } from '../../packs/maths/placeValue/numbers'
 import { columnDecision } from '../../packs/maths/placeValue/decisions'
 import {
   TOOL_TASKS,
@@ -23,6 +23,7 @@ import { MiniBlocks } from './art'
 import { CompareTool } from './CompareTool'
 import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } from './Shell'
 import { usePvSession } from './session'
+import { useIsNonReader } from '../../core/childText'
 
 /**
  * Place value chart (abstract, with words): columns H | T | O (Grade 3; Grades 1 and 2 use T | O; from 1000 up, Th | H | T | O). Digits slide into
@@ -68,6 +69,7 @@ const ChartBoard = ({
   onNumbersChange,
   onEvent,
 }: PlaceValueToolProps & { task: PlaceValueTask }) => {
+  const nonReader = useIsNonReader()
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => ({ a: placeValueNumber(task, grade, seed) }))
   const fits = placeValueNumbersFit(task, numbers ?? own, grade, 'place_value_chart')
@@ -136,9 +138,12 @@ const ChartBoard = ({
     S.finish(m)
   }
 
+  /** Five words at most: "4 tens = 40", or "Write 0 for no tens". */
+  const colSay = (digit: number, pl: PlaceId) => (digit === 0 ? `Write 0 for no ${PLACE_WORD[pl].many}.` : `${columnValueText(digit, pl)}.`)
+
   const instruct = () => {
     const left = columns.find((pl) => placedRef.current[pl] === undefined)
-    return left ? 'Tap a digit. Then say which column it goes in.' : ''
+    return left ? 'Tap a digit.' : ''
   }
 
   const placeDigit = (pl: PlaceId) => {
@@ -160,7 +165,7 @@ const ChartBoard = ({
         if (pick.outcome !== 'correct') guide.miss()
         // A right pick (or the tool picking) slides the digit in at once; the card stays lit for a moment.
         if (pick.state.resolved) {
-          S.setSay({ text: `${digitInColumn(digits[pl], pl)} ${pick.say}`, tone: 'good' })
+          S.setSay({ text: colSay(digits[pl], pl), tone: 'good' })
           const all = placeDigit(pl)
           if (all) later(() => complete(S.modeRef.current), 1300)
         }
@@ -182,8 +187,8 @@ const ChartBoard = ({
       return
     }
     setPhase('answer')
-    if (isExpanded) S.setSay({ text: as === 'try' ? `Each digit is worth its column. Which one shows what each digit is worth?` : '' })
-    else S.setSay({ text: as === 'try' ? 'Read the digits from the biggest column. Each column tells what its digit is worth. Then pick the number.' : '' })
+    if (isExpanded) S.setSay({ text: as === 'try' ? 'Pick the expanded form.' : '' })
+    else S.setSay({ text: as === 'try' ? 'What number is it?' : '' })
   }
 
   const onTile = (pl: PlaceId) => {
@@ -208,7 +213,7 @@ const ChartBoard = ({
     if (pl === active) {
       guide.clear()
       S.emitDecision(decisionFor(active), 'correct', 0, 0)
-      S.setSay({ text: digitInColumn(digits[active], active), tone: 'good' })
+      S.setSay({ text: colSay(digits[active], active), tone: 'good' })
       if (placeDigit(active)) later(() => complete('alone'), 600)
       return
     }
@@ -227,7 +232,7 @@ const ChartBoard = ({
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) complete(S.modeRef.current, true)
-    else S.setSay({ text: `Not quite. ${columns.map((p) => columnValueText(digits[p], p)).join(', ')}.${zero ? ` ${zero}` : ''}`, tone: 'bad' })
+    else S.setSay({ text: 'Look at each column.', tone: 'bad' })
   }
 
   const expChoices = useMemo(() => {
@@ -247,28 +252,27 @@ const ChartBoard = ({
     S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'calculation' })
     const next = [...wrong, form]
     setWrong(next)
-    const help = expandedParts(n, k).map((p) => columnValueText(p.digit, p.place)).join(', ')
     if (next.length >= 2) complete(S.modeRef.current, true)
-    else S.setSay({ text: `Not quite. Each digit is worth its column: ${help}.`, tone: 'bad' })
+    else S.setSay({ text: 'Look at each column.', tone: 'bad' })
   }
 
   // ---- Show me -----------------------------------------------------------------------------------------------
 
   const presentStep = (point: DecisionPoint): WalkStep => ({
-    say: showSentence(point),
+    say: 'Which column is it?',
     run: (done) => {
       decision.present(point)
       later(() => {
         decision.close()
         done()
-      }, Math.max(3000, showSentence(point).length * 55))
+      }, 3000)
     },
   })
 
   const showSteps = (): WalkStep[] => {
     const list: WalkStep[] = []
     list.push({
-      say: `${isBuild ? 'Build' : 'Look at'} ${n}. In words: ${words}.`,
+      say: `${isBuild ? 'Build' : 'Look at'} ${n}.`,
       run: (done) => {
         setPhase('work')
         if (!isBuild) {
@@ -284,18 +288,18 @@ const ChartBoard = ({
       if (isBuild) {
         list.push(presentStep(decisionFor(pl)))
         list.push({
-          say: digitInColumn(digits[pl], pl),
+          say: colSay(digits[pl], pl),
           run: (done) => {
             placeDigit(pl)
             later(done, 1700)
           },
         })
       } else {
-        list.push({ say: digitInColumn(digits[pl], pl), run: (done) => later(done, 1900) })
+        list.push({ say: colSay(digits[pl], pl), run: (done) => later(done, 1900) })
       }
     }
     list.push({
-      say: `${expandedForm(n, k)} = ${n}. ${words}.${zero ? ` ${zero}` : ''}`,
+      say: `${expandedForm(n, k)} = ${n}.`,
       tone: 'good',
       run: (done) => {
         S.setSolved(true)
@@ -337,7 +341,7 @@ const ChartBoard = ({
 
   // ---- drawing ------------------------------------------------------------------------------------------------
 
-  const title = S.solved ? placeSentence(n, k) : isBuild ? `Build ${n}` : isExpanded ? `Write ${n} in expanded form` : 'What number is in the chart?'
+  const title = S.solved ? `${expandedForm(n, k)} = ${n}` : isBuild ? `Build ${n}` : isExpanded ? `Write ${n} in expanded form` : 'What number is this?'
   const slots = columns.map((pl) => {
     const d = placed[pl]
     const has = isBuild ? d !== undefined : shown(pl)
@@ -345,7 +349,7 @@ const ChartBoard = ({
     return (
       <div key={pl} className="min-w-0 space-y-1 text-center">
         <p className="rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-xs font-bold text-white sm:text-base">
-          {PLACE_WORD[pl].label} <span className="hidden opacity-70 sm:inline">({PLACE_WORD[pl].letter})</span>
+          {nonReader ? '\u00A0' : <>{PLACE_WORD[pl].label} <span className="hidden opacity-70 sm:inline">({PLACE_WORD[pl].letter})</span></>}
         </p>
         <button
           type="button"
@@ -368,7 +372,7 @@ const ChartBoard = ({
             </span>
           )}
         </button>
-        <p className="min-h-10 font-brand-body text-xs font-bold text-brand-purple sm:text-sm">{has && valuesOn ? value : ''}</p>
+        <p className="min-h-10 font-brand-body text-xs font-bold text-brand-purple sm:text-sm">{has && valuesOn && !nonReader ? value : ''}</p>
       </div>
     )
   })
@@ -380,18 +384,16 @@ const ChartBoard = ({
         {isBuild && (
           <div className="flex flex-wrap items-center gap-3">
             <MiniBlocks thousands={k ? digits.thousands : 0} hundreds={digits.hundreds} tens={digits.tens} ones={digits.ones} />
-            <p className="font-brand-body text-base font-bold text-brand-ink">In words: {words}</p>
+            {nonReader ? null : <p className="font-brand-body text-base font-bold text-brand-ink">In words: {words}</p>}
           </div>
         )}
-        {!isBuild && phase !== 'none' && <p className="font-brand-body text-base font-bold text-brand-ink">In words: {S.solved || phase === 'done' || mode !== 'alone' ? words : '(say it, then pick the number)'}</p>}
-        {phase === 'none' && mode !== 'show' ? (
-          <p className="p-3 text-slate-600">Press Show me, Let me try or On my own to start.</p>
-        ) : (
+        {!isBuild && phase !== 'none' && !nonReader && <p className="font-brand-body text-base font-bold text-brand-ink">In words: {S.solved || phase === 'done' || mode !== 'alone' ? words : '?'}</p>}
+        {phase === 'none' && mode !== 'show' ? null : (
           <div className={`grid gap-2 ${columns.length === 4 ? 'grid-cols-4' : columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>{slots}</div>
         )}
         {isBuild && phase === 'work' && childTurn && !S.solved && (
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Digits to place">
-            <span className="text-sm font-bold text-slate-600">Digits:</span>
+            {nonReader ? null : <span className="text-sm font-bold text-slate-600">Digits:</span>}
             {tiles.map((pl) =>
               placed[pl] !== undefined ? null : (
                 <button
@@ -411,7 +413,7 @@ const ChartBoard = ({
             )}
           </div>
         )}
-        {(S.solved || phase === 'done') && zero && <p className="rounded-xl bg-brand-sun-soft px-3 py-2 font-brand-body text-base font-bold text-brand-ink">{zero}</p>}
+        {(S.solved || phase === 'done') && zero && !nonReader && <p className="rounded-xl bg-brand-sun-soft px-3 py-2 font-brand-body text-base font-bold text-brand-ink">The 0 holds the place.</p>}
       </div>
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {phase === 'answer' && !isExpanded && (

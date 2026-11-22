@@ -38,7 +38,7 @@ export const ordinalBoth = (n: number) => `${ordinalNumeral(n)} (${ordinalWord(n
 /** "1st, 2nd, 3rd": the numerals up to k (the middle is left out when it is long). */
 export const ordinalList = (k: number) => (k <= 5 ? Array.from({ length: k }, (_, i) => ordinalNumeral(i + 1)).join(', ') : `1st, 2nd, 3rd ... ${ordinalNumeral(k)}`)
 
-export const START_RULE = 'Start at the front. The front is 1st.'
+export const START_RULE = 'Start at the front.'
 
 /** How long the line may be: Grade 1 to 10, Grades 2 and 3 to 20. */
 export const ordinalMax = (grade: number) => (gradeOf(grade) === 1 ? 10 : 20)
@@ -89,7 +89,6 @@ export const ordinalScene = (o: NsSceneOptions): OrdinalScene => {
   const racers = ids.map((thing, i) => ({ id: `r${i}`, thing, name: nsThing(thing).one }))
   // levels 0 and 1 face left (the front is on the left, so counting goes the way we read); later levels may turn
   const facing: 'left' | 'right' = o.flip === true ? 'right' : o.flip === false ? 'left' : level >= 2 && fresh(o.seed, 'ordinal-facing')() < 0.5 ? 'right' : 'left'
-  const side = facing === 'left' ? 'left' : 'right'
   const me = racers[k - 1]
   const fromBack = n + 1 - k
   const marks = racers.slice(0, k).map((r, i) => ({ id: r.id, label: ordinalNumeral(i + 1) }))
@@ -98,8 +97,8 @@ export const ordinalScene = (o: NsSceneOptions): OrdinalScene => {
   steps.push(
     choose({
       id: 'ordinal_start',
-      prompt: 'Where do we start counting from?',
-      say: `The line goes to the ${side}. The flag is at the front. Where do we start counting from?`,
+      prompt: 'Where do we start?',
+      say: 'Where do we start?',
       options: [
         { id: 'front', label: 'The front' },
         { id: 'back', label: 'The back' },
@@ -107,7 +106,7 @@ export const ordinalScene = (o: NsSceneOptions): OrdinalScene => {
       correct: 'front',
       reasons: {
         front: 'Yes. The front is first.',
-        back: 'The back is last. If we start at the back, we count the wrong way. Start at the front.',
+        back: 'The back is last.',
       },
       rule: START_RULE,
     })
@@ -117,15 +116,15 @@ export const ordinalScene = (o: NsSceneOptions): OrdinalScene => {
     steps.push({
       id: 'ordinal_who',
       kind: 'tap',
-      say: `Who is ${ordinalNumeral(k)} (${ordinalWord(k)})? Touch it.`,
-      showSay: `Count from the front: ${ordinalList(k)}. Who is ${ordinalNumeral(k)}?`,
+      say: `Touch the ${ordinalNumeral(k)} (${ordinalWord(k)}).`,
+      showSay: `Count: ${ordinalList(k)}.`,
       point: tapPoint('ordinal_who', `Who is ${ordinalNumeral(k)}?`, START_RULE),
       target: () => me.id,
       check: (id) => {
         if (id === me.id) return null
         const p = racers.findIndex((r) => r.id === id) + 1
-        if (p === fromBack) return `That one is ${ordinalNumeral(p)} from the front. You counted from the back. Start at the front.`
-        return `That one is ${ordinalNumeral(p)}. We want ${ordinalNumeral(k)}. Count from the front: ${ordinalList(k)}.`
+        if (p === fromBack) return `That is ${ordinalNumeral(p)}. Start front.`
+        return `That is ${ordinalNumeral(p)}, not ${ordinalNumeral(k)}.`
       },
       marks,
       after: `The ${me.name} is ${ordinalNumeral(k)} (${ordinalWord(k)}).`,
@@ -136,10 +135,10 @@ export const ordinalScene = (o: NsSceneOptions): OrdinalScene => {
     for (const p of options) {
       reasons[String(p)] =
         p === k
-          ? `Yes. Count from the front: ${ordinalList(k)}. The ${me.name} is ${ordinalNumeral(k)}.`
+          ? `The ${me.name} is ${ordinalNumeral(k)}.`
           : p === fromBack
-            ? `That counts from the back. Start at the front: the ${me.name} is ${ordinalNumeral(k)}.`
-            : `Count again from the front: ${ordinalList(k)}. The ${me.name} is ${ordinalNumeral(k)}, not ${ordinalNumeral(p)}.`
+            ? 'That counts from the back.'
+            : `It is ${ordinalNumeral(k)}, not ${ordinalNumeral(p)}.`
     }
     steps.push(
       choose({
@@ -164,10 +163,10 @@ export const ordinalLookAlikes = (seed: number, grade?: number) => {
   const n = pickInt(fresh(seed, 'ordinal-look'), 6, Math.min(10, ordinalMax(g)))
   const k = pickPosition(n, seed)
   return {
-    why: 'A line can face either way. The front is where the line is going. Always count from the front.',
+    why: 'The front leads the line.',
     items: [
-      { item: { n, k, flip: false }, note: `The line goes to the left. The front is on the left. ${ordinalNumeral(k)} is ${k} places from the front.` },
-      { item: { n, k, flip: true }, note: `The same line turned round. The front is on the right now. ${ordinalNumeral(k)} is still ${k} places from the front, not from the back.` },
+      { item: { n, k, flip: false }, note: 'Front is on the left.' },
+      { item: { n, k, flip: true }, note: 'Front is on the right.' },
     ],
   }
 }

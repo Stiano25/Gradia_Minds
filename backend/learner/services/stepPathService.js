@@ -94,7 +94,26 @@ const changedOnly = (before, after) => {
   return out;
 };
 
+/** An activity can be played when it has items and each one names a way spec (way + template) or a tool/method to draw it. */
+export const isPlayableActivity = (activity) =>
+  !!activity && Array.isArray(activity.items) && activity.items.length > 0 &&
+  activity.items.every((i) => i && ((i.way && i.template && i.stepId) || i.tool || i.method));
+
+/**
+ * The next activity, skipping (for this answer only, nothing is saved) a step whose activity could not be drawn,
+ * so the child is never shown an empty screen. After a few skips it answers "none".
+ */
 const describeNext = async (states, grade, now, loadContent = null) => {
+  let view = states;
+  for (let tries = 0; tries < 5; tries += 1) {
+    const out = await describeNextOnce(view, grade, now, loadContent);
+    if (out.type === "none" || isPlayableActivity(out.activity)) return out;
+    view = { ...view, [out.stepId]: park(view[out.stepId] || startLearning(undefined), now) };
+  }
+  return { type: "none", activity: null };
+};
+
+const describeNextOnce = async (states, grade, now, loadContent = null) => {
   const next = nextActivity(skillMap, states, grade, now);
   if (next.type === 'none') return { ...next, activity: null };
   const step = skillMap.getStep(next.stepId);

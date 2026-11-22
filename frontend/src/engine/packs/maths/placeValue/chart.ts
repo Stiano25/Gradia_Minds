@@ -54,7 +54,7 @@ export const MOVES: Record<MoveId, { delta: number; dir: MoveDir; label: string;
 export const MOVE_IDS = Object.keys(MOVES) as MoveId[]
 export const MOVE_OF_DIR: Record<MoveDir, MoveId> = { down: 'plus_10', up: 'minus_10', right: 'plus_1', left: 'minus_1' }
 
-export const CHART_RULE = 'Down is ten more. Up is ten less. Right is one more. Left is one less.'
+export const CHART_RULE = 'Down +10. Right +1.'
 
 /** The number after a move (it may not exist on the chart: see moveFits). */
 export const applyMove = (n: number, id: MoveId) => n + MOVES[id].delta
@@ -256,11 +256,11 @@ export const missingHint = (n: number, blanks: number[], grade: number): Missing
   const band = chartBand(grade)
   const { col } = chartCell(n)
   const shown = (v: number) => inBand(v, band) && chartPageStart(v) === chartPageStart(n) && !blanks.includes(v)
-  if (col > 0 && shown(n - 1)) return { from: n - 1, move: 'plus_1', say: `The number on the left is ${n - 1}. +1 goes right, so this is ${n}.` }
-  if (col < 9 && shown(n + 1)) return { from: n + 1, move: 'minus_1', say: `The number on the right is ${n + 1}. −1 goes left, so this is ${n}.` }
-  if (shown(n - 10)) return { from: n - 10, move: 'plus_10', say: `The number above is ${n - 10}. +10 goes down, so this is ${n}.` }
-  if (shown(n + 10)) return { from: n + 10, move: 'minus_10', say: `The number below is ${n + 10}. −10 goes up, so this is ${n}.` }
-  return { from: n - 1, move: 'plus_1', say: `Count on from ${n - 1}. +1 goes right, so this is ${n}.` }
+  if (col > 0 && shown(n - 1)) return { from: n - 1, move: 'plus_1', say: `Left ${n - 1}. Add 1: ${n}.` }
+  if (col < 9 && shown(n + 1)) return { from: n + 1, move: 'minus_1', say: `Right ${n + 1}. Take 1: ${n}.` }
+  if (shown(n - 10)) return { from: n - 10, move: 'plus_10', say: `Above ${n - 10}. Add 10: ${n}.` }
+  if (shown(n + 10)) return { from: n + 10, move: 'minus_10', say: `Below ${n + 10}. Take 10: ${n}.` }
+  return { from: n - 1, move: 'plus_1', say: `${n - 1}, then +1: ${n}.` }
 }
 
 /** The right number and two near misses (a ten off, one off), in order. */
@@ -320,10 +320,10 @@ export const patternCells = (n: number, kind: 'column' | 'row', grade: number): 
 const DIRS: MoveDir[] = ['down', 'right', 'up', 'left']
 const DIR_LABEL: Record<MoveDir, string> = { down: 'Down', right: 'Right', up: 'Up', left: 'Left' }
 const DIR_WHY: Record<MoveDir, string> = {
-  down: 'Each row down is ten more.',
-  up: 'Each row up is ten less.',
-  right: 'Each step right is one more.',
-  left: 'Each step left is one less.',
+  down: 'Down is ten more.',
+  up: 'Up is ten less.',
+  right: 'Right is one more.',
+  left: 'Left is one less.',
 }
 
 /** Which way do we move for +10? (down, right, up, left, each with its reason). */
@@ -335,11 +335,11 @@ export const chartMoveDecision = (move: MoveId): DecisionPoint => {
     reasons[d] =
       d === m.dir
         ? `Yes. ${m.label} is ${m.meaning}. ${DIR_WHY[d]}`
-        : `Going ${d} is ${own.label}, ${own.meaning}. We want ${m.label}, ${m.meaning}, so we go ${m.dir}.`
+        : `${DIR_LABEL[d]} is ${own.label}, not ${m.label}.`
   }
   return {
     id: 'chart_move',
-    prompt: `Which way do we move for ${m.label}?`,
+    prompt: `Which way is ${m.label}?`,
     options: DIRS.map((d) => ({ id: d, label: DIR_LABEL[d] })),
     correct: m.dir,
     reasons,
@@ -357,8 +357,8 @@ export const chartRowDecision = (n: number): DecisionPoint => {
   for (const s of starts) {
     reasons[`row_${s}`] =
       s === row
-        ? `Yes. ${n} is more than ${s - 1} and not more than ${s + 9}, so it is in the row ${s} to ${s + 9}.`
-        : `The row ${s} to ${s + 9} stops at ${s + 9}${n > s + 9 ? ` and ${n} is more` : ` and starts at ${s}, which is more than ${n}`}. ${n} is in the row ${row} to ${row + 9}.`
+        ? `Yes. Row ${s} to ${s + 9}.`
+        : `No. Row ${row} to ${row + 9}.`
   }
   return {
     id: 'chart_row',
@@ -366,7 +366,7 @@ export const chartRowDecision = (n: number): DecisionPoint => {
     options: starts.map((s) => ({ id: `row_${s}`, label: `${s} to ${s + 9}` })),
     correct: `row_${row}`,
     reasons,
-    rule: 'Find the row by the tens, then count along by the ones.',
+    rule: 'Tens pick the row.',
   }
 }
 
@@ -379,8 +379,8 @@ export const chartPageDecision = (n: number): DecisionPoint => {
   for (const s of picked) {
     reasons[`page_${s}`] =
       s === page
-        ? `Yes. ${n} is more than ${s - 1} and not more than ${s + 99}, so it is on the page ${chartPageLabel(s)}.`
-        : `The page ${chartPageLabel(s)} stops at ${s + 99}${n > s + 99 ? ` and ${n} is more` : ` and starts at ${s}, which is more than ${n}`}. ${n} is on the page ${chartPageLabel(page)}.`
+        ? `Yes. Page ${chartPageLabel(s)}.`
+        : `No. Page ${chartPageLabel(page)}.`
   }
   return {
     id: 'chart_page',
@@ -393,23 +393,20 @@ export const chartPageDecision = (n: number): DecisionPoint => {
 }
 
 /** Adding or taking away a 2-digit number: the tens move first. */
-export const chartTensFirstDecision = (op: ChartOp, b: number): DecisionPoint => {
-  const tens = Math.floor(b / 10)
-  const ones = b % 10
-  const way = op === 'add' ? 'down' : 'up'
+export const chartTensFirstDecision = (_op: ChartOp, _b: number): DecisionPoint => {
   return {
     id: 'chart_tens_first',
-    prompt: 'What do we move first, the tens or the ones?',
+    prompt: 'Move tens or ones first?',
     options: [
       { id: 'tens', label: 'The tens' },
       { id: 'ones', label: 'The ones' },
     ],
     correct: 'tens',
     reasons: {
-      tens: `Yes. ${b} is ${tens} ${tens === 1 ? 'ten' : 'tens'} and ${ones} ${ones === 1 ? 'one' : 'ones'}. The tens are the big moves: ${tens} ${tens === 1 ? 'row' : 'rows'} ${way}. Then the small ones.`,
-      ones: `We could, but the tens are the big moves. Tens first, ${tens} ${tens === 1 ? 'row' : 'rows'} ${way}, then the ${ones} small steps.`,
+      tens: `Yes. Tens are big moves.`,
+      ones: `Tens are the big moves.`,
     },
-    rule: 'Tens first, then ones. It is the same as the hops on the number line.',
+    rule: 'Tens first, then ones.',
   }
 }
 

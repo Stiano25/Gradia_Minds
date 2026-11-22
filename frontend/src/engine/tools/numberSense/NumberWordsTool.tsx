@@ -4,17 +4,21 @@ import { ALL_MODES } from '../../core/modes'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
 import { wordsScene } from '../../packs/maths/numberSense/words'
 import { numberToWords } from '../../packs/maths/placeValue/numbers'
+import { useIsNonReader } from '../../core/childText'
 import { Stage } from './art'
 import { NumberBlocks, ThingsGrid, gridSize, useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
 
-const Card = ({ label, shown, children }: { label: string; shown: boolean; children: ReactNode }) => (
+const Card = ({ label, shown, children }: { label: string; shown: boolean; children: ReactNode }) => {
+  const nonReader = useIsNonReader()
+  return (
   <div className={`flex min-h-32 flex-col justify-between gap-2 rounded-2xl border-2 p-3 ${shown ? 'border-brand-purple bg-white' : 'border-dashed border-slate-300 bg-slate-50'}`}>
-    <p className="font-brand text-sm font-bold uppercase tracking-wide text-slate-500">{label}</p>
+    <p className={nonReader ? 'sr-only' : 'font-brand text-sm font-bold uppercase tracking-wide text-slate-500'}>{label}</p>
     <div className="flex flex-1 items-center justify-center text-center">{shown ? children : <span className="font-brand text-4xl font-bold text-brand-purple">?</span>}</div>
   </div>
-)
+  )
+}
 
 /**
  * Number words. Three cards stay on screen together: the things (or tens and ones for big numbers), the numeral and the

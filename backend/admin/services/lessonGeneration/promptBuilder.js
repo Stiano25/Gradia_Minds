@@ -10,6 +10,7 @@ import {
   assignedOutcomeForLesson,
   fallbackShellTitle
 } from './contentFormatter.js';
+import { childWordCaps } from '../../../utils/childWordCaps.js';
 
 export const CHUNK_SIZE = 10;
 
@@ -149,6 +150,7 @@ export const buildQuizChunkPrompt = (
     .join('\n');
   const { profile } = ctx;
   const band = ctx.complexityBand || getComplexityBand(ctx.gradeNumber);
+  const caps = childWordCaps(ctx.gradeNumber ?? ctx.grade);
   const ageGroup = ctx.ageGroup || band.ageGroup;
   const diagramTypeList = profile.allowedDiagramTypes.join('|');
   const avoidBlock =
@@ -229,8 +231,8 @@ COMPACT QUESTION SHAPE — include ONLY:
 - for multiple_choice: options (3-4 strings OR {diagramType,params} picture options), correctAnswerIndex
 - for numeric_entry: params {a,b,layout:"vertical"}, answerFormula, question "Add."; options must be []
 - for drag_to_target: activity "count_into_box", params {a,b,target,objectPool,objectKind}, answerFormula; options may be []
-- explanation (max 16 words)
-- distractors:[{"optionIndex":number,"misconception":"max 8 words"}] for wrong MCQ options
+- explanation (max ${caps.explanation} words)
+- distractors:[{"optionIndex":number,"misconception":"max ${caps.misconception} words"}] for wrong MCQ options
 - reviewRationale:[{"optionIndex":number,"text":"..."}] for EVERY MCQ option, correct and wrong
 - learningOutcomeIndex, bloomLevel, modality, difficulty
 Do NOT include id, type, points, skillFocus, optionExplanations, feedbackCorrect or feedbackIncorrect; the server adds them.
@@ -238,8 +240,9 @@ Do NOT include id, type, points, skillFocus, optionExplanations, feedbackCorrect
 reviewRationale is ADMIN-REVIEW-ONLY and is never shown to a learner, so write it for an adult
 reviewer: 1-2 full sentences, 20-30 words per option. For the correct option say precisely why it
 is right; for each wrong option say exactly which wrong step, rule or misunderstanding produces it.
-"explanation" (16 words) and each "misconception" (8 words) are the learner-facing strings and MUST
-stay that short — put the longer reasoning in reviewRationale only, never in them.
+"explanation" (${caps.explanation} words) and each "misconception" (${caps.misconception} words) are the learner-facing strings and MUST
+stay that short (the server drops any that are longer) — put the longer reasoning in reviewRationale only, never in them.
+Write them calm and plain: no "Well done", no "Great job", no exclamation marks.
 
 Visual questions MUST include "diagram": { "diagramType": one of ${diagramTypeList}, "params":{...}, "brief":"..." }.
 - "params" must hold real, specific values for THIS question — never {} and never generic placeholders.

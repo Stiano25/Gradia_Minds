@@ -38,7 +38,7 @@ export const FactFamilyTool = ({ task = 'family_array', n, b, grade = 2, seed = 
 
   const doneCount = FACT_STEPS.filter((id) => run.done > idOf(id)).length
   const title = array ? `${rows} rows of ${cols}` : `${rows} groups of ${cols}`
-  const words = `${total} ${thing.many} altogether. ${doneCount === 4 ? 'Three numbers, four facts' : 'The picture stays the same'}`
+  const words = doneCount === 4 ? 'Three numbers, four facts' : `${total} ${thing.many} altogether`
 
   return (
     <div className="space-y-3">

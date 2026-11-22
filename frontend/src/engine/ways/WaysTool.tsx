@@ -17,10 +17,12 @@ export const hasWaysSpec = (item: Partial<Pick<EngineLessonItem, 'stepId' | 'tem
 
 const BACKDROP = { market: '#FFF1D6', yard: '#E6F5E3', school: '#E8EEFB', home: '#F6ECF7' }
 const BUBBLES: Record<'drag' | 'tap' | 'draw', { demo: string; together: string; alone: string; done: string }> = {
-  drag: { demo: 'Watch me.', together: 'Drag one with me.', alone: 'Now you.', done: 'Well done!' },
-  tap: { demo: 'Watch me.', together: 'Tap with me.', alone: 'Now you.', done: 'Well done!' },
-  draw: { demo: 'Watch me.', together: 'Draw with me.', alone: 'Now you.', done: 'Well done!' },
+  drag: { demo: 'Watch me.', together: 'Drag one with me.', alone: 'Now you.', done: 'You did it!' },
+  tap: { demo: 'Watch me.', together: 'Tap with me.', alone: 'Now you.', done: 'You did it!' },
+  draw: { demo: 'Watch me.', together: 'Draw with me.', alone: 'Now you.', done: 'You did it!' },
 }
+/** Order by size: five words at most, never a sentence. */
+const ORDER_BUBBLES = { demo: 'Smallest first.', together: 'Pick the smallest.', alone: 'Now you.', done: 'You did it!' }
 const plain = (s: string) => s.replace(/\*/g, '')
 
 /**
@@ -37,7 +39,8 @@ export const WaysTool = ({ item, onEvent }: { item: Partial<EngineLessonItem>; o
   const way = (item.way ?? 'A') as Way
   const seed = item.seed ?? 1
   const base = item.mode === 'alone' ? 1 : 0
-  const mode = resolveMode(spec.form, template, wayMode)
+  // order by size is always the shelf (drag or tap a thing, then a slot), whatever template the way names
+  const mode = spec.form === 'order' ? 'sort' : resolveMode(spec.form, template, wayMode)
   const owner = useRef(new WeakMap<object, Made>())
   const lvOf = (turn: number) => Math.min(2, base + (turn >= 3 ? 1 : 0) + (turn >= 4 ? 1 : 0))
   const get = useRounds((turn: number) => {
@@ -60,7 +63,7 @@ export const WaysTool = ({ item, onEvent }: { item: Partial<EngineLessonItem>; o
   const shell = {
     title: spec.title,
     turns: 3,
-    bubbles: BUBBLES[kind],
+    bubbles: spec.form === 'order' ? ORDER_BUBBLES : BUBBLES[kind],
     question: (ctx: { turn: number }) => get(ctx.turn).q,
     onEvent,
   }
@@ -93,6 +96,19 @@ export const WaysTool = ({ item, onEvent }: { item: Partial<EngineLessonItem>; o
     return { ...m, targets: m.targets ?? [] } as unknown as DragRound
   }
 
+  if (spec.form === 'order')
+    return (
+      <DragTemplate
+        {...shell}
+        mode="sort"
+        order
+        rounds={dragRound}
+        validate={validate}
+        doneSay={doneSay}
+        wrongSay={spec.fix}
+        onPlace={(e) => report(e.phase, e.turn, e.ok, e.ms)}
+      />
+    )
   if (template === 'draw')
     return (
       <DrawTemplate

@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Vibe, VibeDefs, type VibeState } from '../vibe/Vibe'
+import { useIsNonReader } from '../core/childText'
 
 /**
  * A short (3 to 5 s) Vibe wiggle between lessons. The lesson player can show it on its own, or pass `brainBreak` to the
  * ExerciseShell. Calls `onDone` after `ms` (default 4 s, kept between 3 and 5 s).
  */
 export const BrainBreak = ({ onDone, ms = 4000, text = 'Wiggle time!' }: { onDone: () => void; ms?: number; text?: string }) => {
+  const nonReader = useIsNonReader()
   const [state, setState] = useState<VibeState>('joy')
   useEffect(() => {
     const flip = window.setInterval(() => setState((s) => (s === 'joy' ? 'armsUp' : 'joy')), 1300)
@@ -24,7 +26,7 @@ export const BrainBreak = ({ onDone, ms = 4000, text = 'Wiggle time!' }: { onDon
         </defs>
         <Vibe state={state} x={0} y={0} scale={1} />
       </svg>
-      <p className="font-brand text-3xl font-bold text-white">{text}</p>
+      <p className={nonReader ? 'sr-only' : 'font-brand text-3xl font-bold text-white'}>{text}</p>
     </div>
   )
 }

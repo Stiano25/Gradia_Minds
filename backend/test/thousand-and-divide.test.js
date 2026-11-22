@@ -85,7 +85,7 @@ test('the questions for the thousand piece', () => {
   assert.equal(tradeDecision(10, 'hundreds').rule, 'Ten hundreds make one thousand.');
   const down = tradeDownDecision(10, 0, 'hundreds');
   assert.equal(down.correct, 'break');
-  assert.match(down.reasons.break, /One thousand is 10 hundreds/);
+  assert.match(down.reasons.break, /0 and 10 make 10/);
 });
 
 test('comparing with a thousands place: the thousands decide 1000 against 999', () => {

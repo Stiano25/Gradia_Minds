@@ -25,19 +25,19 @@ const STAR_LABELS: Array<[keyof LessonRewards['flags'], string]> = [
 export const FinishCard = ({ passed, mastered, rewards, onAgain }: FinishCardProps) => {
   const rushed = rewards && !rewards.flags.finished
   const title = rushed
-    ? 'Let us go a bit slower'
+    ? 'Go a bit slower'
     : mastered
       ? 'You know this one!'
       : passed
-        ? 'Well done!'
+        ? 'Nice work!'
         : 'Good effort!'
   const message = rushed
-    ? 'Take your time with each question. Stars come when you do your best.'
+    ? 'Take your time. Do your best.'
     : mastered
-      ? 'You have got this skill. Ready for something new?'
+      ? 'You know this skill. Ready for more?'
       : passed
-        ? 'You finished the lesson. A little more practice will make it stick.'
-        : 'This one is tricky. Let us look at it another way.'
+        ? 'You finished! A little more practice helps.'
+        : 'This one is tricky. Try another way.'
   return (
     <div
       className="rounded-ev-lg border-2 border-brand-sun bg-brand-sun/10 p-6 text-center sm:p-8"

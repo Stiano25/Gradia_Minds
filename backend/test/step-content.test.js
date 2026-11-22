@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
 import {
-  buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, STORY_GUIDE, expectedNamesFor, expectedThingsFor, KENYAN_THINGS, sameThing, hasWordStage, storyTypesOf
+  buildStepContentPrompt, validateStepContent, KENYAN_FIRST_NAMES, LIMITS, storySentenceLimit, BANNED_PHRASES, STORY_GUIDE, expectedNamesFor, expectedThingsFor, KENYAN_THINGS, sameThing, hasWordStage, storyTypesOf
 } from '../engine/content/stepContent.js';
 import { createStepContentService } from '../admin/services/stepContentService.js';
 import { buildActivity } from '../engine/rules/activity.js';
@@ -12,13 +12,14 @@ const wordStep = map.SKILL_STEPS.find((s) => s.id === '1S3'); // taking_away, ha
 const noWordStep = map.SKILL_STEPS.find((s) => s.stages.length && !hasWordStage(s));
 const stepOfType = (t) => map.SKILL_STEPS.find((s) => storyTypesOf(s).includes(t));
 
+// Story sentences: at most 5 words (the Grade 1 cap); {a} and {b} each count as one word.
 const SENTENCE = {
-  joining: (k) => `One child has {a} ${k} and {b} more come.`,
-  taking_away: (k) => `A basket has {a} ${k} and one child eats {b} of them.`,
-  part_whole: (k) => `One bag has {a} red ${k} and another has {b}, so how many altogether?`,
-  comparing: (k) => `One child has {a} ${k}, more than the {b} a friend has.`,
-  equal_groups: (k) => `There are {a} bags with {b} ${k} in each bag.`,
-  sharing: (k) => `One child shares {a} ${k} equally among {b} friends.`
+  joining: () => '{a} here, {b} more come.',
+  taking_away: () => '{a} here, one eats {b}.',
+  part_whole: () => '{a} red and {b} other.',
+  comparing: () => '{a} is more than {b}.',
+  equal_groups: () => '{a} bags, {b} in each.',
+  sharing: () => 'Share {a} equally among {b}.'
 };
 const SETTINGS = ['at the market', 'on the shamba', 'at school', 'in the matatu', 'at home'];
 
@@ -48,7 +49,7 @@ test('prompt asks only for stories, with the engine names, and explains the stor
   for (const gone of ['showMe', 'intro', 'Show me', '"why"', 'childPrompt', 'explanation', 'lines']) assert.ok(!p.includes(gone), `prompt still mentions ${gone}`);
   const pairs = expectedNamesFor(wordStep);
   assert.ok(p.includes(`story 1: ${pairs[0][0]} and ${pairs[0][1]}`) && p.includes(`story 5: ${pairs[4][0]} and ${pairs[4][1]}`));
-  assert.ok(/Kenyan/.test(p) && p.includes(`at most ${LIMITS.sentence} words`) && p.includes('{a} and {b}'));
+  assert.ok(/Kenyan/.test(p) && p.includes(`at most ${storySentenceLimit(wordStep)} words`) && p.includes('{a} and {b}'));
   assert.ok(/One named child does the action/.test(p));
   assert.ok(/its own thing/.test(p) && /different setting/.test(p));
 });
@@ -181,17 +182,17 @@ test('stories must show the story type: an action, not just who has what', () =>
     return validateStepContent(step, c);
   };
   const take = stepOfType('taking_away');
-  const r = check(take, 'One child has {a} potatoes and a friend has {b} potatoes.');
+  const r = check(take, '{a} here, a friend {b}.');
   assert.equal(r.ok, false);
   assert.ok(r.problems.some((x) => x.includes('does not show the story')));
-  assert.equal(check(take, 'One child has {a} potatoes and gives away {b}.').ok, true);
-  assert.equal(check(take, 'Amina eats {b} of the {a} mangoes.').ok, true);
-  assert.equal(check(stepOfType('joining'), 'One child has {a} potatoes and a friend has {b} potatoes.').ok, false);
-  assert.equal(check(stepOfType('joining'), 'One child has {a} potatoes and {b} more come.').ok, true);
-  assert.equal(check(stepOfType('comparing'), 'One child has {a} eggs and a friend has {b} eggs.').ok, false);
-  { const r2 = check(stepOfType('comparing'), 'One child has {a} eggs and a friend has fewer, {b} eggs.'); assert.equal(r2.ok, true, r2.problems.join(';')); }
-  assert.equal(check(stepOfType('equal_groups'), 'There are {a} bags and {b} mangoes.').ok, false);
-  assert.equal(check(stepOfType('sharing'), 'There are {a} mangoes and {b} children.').ok, false);
+  assert.equal(check(take, '{a} here, one gives {b}.').ok, true);
+  assert.equal(check(take, 'Amina eats {b} of {a}.').ok, true);
+  assert.equal(check(stepOfType('joining'), '{a} here, a friend {b}.').ok, false);
+  assert.equal(check(stepOfType('joining'), '{a} here, {b} more come.').ok, true);
+  assert.equal(check(stepOfType('comparing'), '{a} eggs, a friend {b}.').ok, false);
+  { const r2 = check(stepOfType('comparing'), '{a} eggs, fewer {b}.'); assert.equal(r2.ok, true, r2.problems.join(';')); }
+  assert.equal(check(stepOfType('equal_groups'), '{a} bags and {b} mangoes.').ok, false);
+  assert.equal(check(stepOfType('sharing'), '{a} mangoes, {b} children.').ok, false);
   // every story type's own example sentence passes
   for (const t of Object.keys(SENTENCE)) {
     const s = stepOfType(t);
@@ -203,11 +204,11 @@ test('awkward "A and B ... take away" wording is refused: one named child does t
   const take = stepOfType('taking_away');
   const c = goodFor(take);
   const [x, y] = c.stories[0].names;
-  c.stories[0].sentence = `${x} and ${y} have {a} oranges and take away {b}.`;
+  c.stories[0].sentence = `${x} and ${y} take {a} {b}.`;
   const r = validateStepContent(take, c);
   assert.equal(r.ok, false);
   assert.ok(r.problems.some((p) => p.includes('both children the subject')));
-  c.stories[0].sentence = `${x} has {a} oranges and gives {b} to ${y}.`;
+  c.stories[0].sentence = `${x} gives ${y} {b} {a}.`;
   assert.equal(validateStepContent(take, c).ok, true);
 });
 
@@ -335,4 +336,34 @@ test('activity: old saved content (showMe and why inside) still works; its showM
 test('1S3 and 2W7 no longer use decisions that do not fit their stages', () => {
   assert.equal(map.getStep('1S3').why.decision, 'back_next');
   assert.equal(map.getStep('2W7').why.decision, 'skip_next');
+});
+
+test('story sentences have a cap per grade: 5 words in Grade 1, 8 in Grades 2 and 3, and the prompt and the validator agree', () => {
+  assert.deepEqual(LIMITS.sentenceByGrade, { 1: 5, 2: 8, 3: 8 });
+  const g1 = map.SKILL_STEPS.find((s) => s.grade === 1 && hasWordStage(s));
+  const g2 = map.SKILL_STEPS.find((s) => s.grade === 2 && hasWordStage(s));
+  const g3 = map.SKILL_STEPS.find((s) => s.grade === 3 && hasWordStage(s));
+  for (const [step, cap] of [[g1, 5], [g2, 8], [g3, 8]]) {
+    assert.ok(step);
+    assert.equal(storySentenceLimit(step), cap);
+    assert.ok(buildStepContentPrompt(step).includes(`at most ${cap} words`), `grade ${step.grade} prompt`);
+    const type = storyTypesOf(step)[0];
+    const make = (words) => {
+      const c = goodFor(step);
+      c.stories[0].sentence = `${SENTENCE[type]()} ${Array(words).fill('x').join(' ')}`.trim().replace(/\.\s/, ' ').replace(/ x/g, ' x');
+      return validateStepContent(step, c);
+    };
+    const base = SENTENCE[type]().replace(/\.$/, '').split(/\s+/).length;
+    assert.equal(make(cap - base).ok, true, `grade ${step.grade}: exactly ${cap} words is fine`);
+    const over = make(cap - base + 1);
+    assert.equal(over.ok, false, `grade ${step.grade}: ${cap + 1} words is refused`);
+    assert.ok(over.problems.some((x) => x.includes(`maximum ${cap}`)), over.problems.join(';'));
+  }
+});
+
+test('the story prompt and validator refuse the praise and prompt phrases for children', () => {
+  for (const phrase of ['well done', 'your turn', 'now you try', 'next one', 'do it on your own']) assert.ok(BANNED_PHRASES.includes(phrase), phrase);
+  const c = goodFor(wordStep);
+  c.stories[0].setting = 'your turn at school';
+  assert.equal(validateStepContent(wordStep, c).ok, false);
 });

@@ -42,10 +42,10 @@ export const partId = (i: number) => `p${i}`
 
 /** One short rule for the grade: only the names the grade knows. */
 export const nameRule = (grade: number) =>
-  frParts(grade).includes(8) ? 'The number of equal parts gives the name: 2 is halves, 4 is quarters, 8 is eighths.' : 'The number of equal parts gives the name: 2 is halves, 4 is quarters.'
+  frParts(grade).includes(8) ? 'Equal parts: 2 halves, 4 quarters, 8 eighths.' : 'Equal parts: 2 halves, 4 quarters.'
 
-export const SHADE_RULE = 'All the parts are the same size, so any one part will do.'
-export const WRITE_RULE = 'The bottom number is how many equal parts. The top number is how many we take.'
+export const SHADE_RULE = 'Any part will do. All are equal.'
+export const WRITE_RULE = 'Bottom: all the parts. Top: parts we take.'
 
 export const fairScene = (o: FrSceneOptions): FairScene => {
   const grade = gradeOf(o.grade)
@@ -64,8 +64,8 @@ export const fairScene = (o: FrSceneOptions): FairScene => {
     watch(
       'fr_intro',
       task === 'cut_shade'
-        ? `${frCap(w.a)}. We cut it into ${frNumWord(n)} equal parts. Equal parts are all the same size.`
-        : `${frCap(w.a)} is cut into ${frNumWord(n)} equal parts. Equal parts are all the same size. One part is shaded.`,
+        ? `${frCap(w.a)}, cut into ${frNumWord(n)} equal parts.`
+        : `${frCap(w.a)}: ${frNumWord(n)} equal parts, one shaded.`,
       3200
     )
   )
@@ -74,11 +74,11 @@ export const fairScene = (o: FrSceneOptions): FairScene => {
   steps.push(
     choose({
       id: 'fr_how_many_parts',
-      prompt: `How many equal parts is the ${w.name} cut into?`,
+      prompt: 'How many equal parts?',
       options: countOptions.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(n),
-      reasons: Object.fromEntries(countOptions.map((x) => [String(x), x === n ? `Yes. Count the parts: ${n}. They are all the same size.` : `Count the parts again. There are ${n}, not ${x}.`])),
-      rule: 'Count every part. Equal parts are the same size.',
+      reasons: Object.fromEntries(countOptions.map((x) => [String(x), x === n ? `Yes. ${n} equal parts.` : `Count again. There are ${n}, not ${x}.`])),
+      rule: 'Count every part. They are equal.',
       after: `${frCap(frNumWord(n))} equal parts.`,
     })
   )
@@ -88,7 +88,7 @@ export const fairScene = (o: FrSceneOptions): FairScene => {
       id: 'fr_shade',
       kind: 'tap',
       say: `Touch one part to shade it.`,
-      after: `One part is shaded. It is one of ${frNumWord(n)} equal parts.`,
+      after: `One of ${frNumWord(n)} equal parts is shaded.`,
       point: tapPoint('fr_shade_tap', 'Which part do we shade?', SHADE_RULE),
       target: () => partId(shaded),
       check: (id) => {
@@ -106,13 +106,13 @@ export const fairScene = (o: FrSceneOptions): FairScene => {
   steps.push(
     choose({
       id: 'fr_name',
-      prompt: `The shaded part is one of ${frNumWord(n)} equal parts. What do we call it?`,
+      prompt: 'What do we call this part?',
       options: nameOrder,
       correct: 'right',
       reasons: {
-        right: `Yes. One of ${frNumWord(n)} equal parts is ${frOne(n)}.`,
-        near: `${frCap(frOne(near))} is one of ${frNumWord(near)} equal parts. This ${w.name} has ${frNumWord(n)} equal parts, so each part is ${frOne(n)}.`,
-        whole: `The whole ${w.name} is all of it. One part is not all of it.`,
+        right: `Yes. One of ${frNumWord(n)} parts is ${frOne(n)}.`,
+        near: `${frCap(frNumWord(n))} parts: each is ${frOne(n)}.`,
+        whole: 'One part is not all of it.',
       },
       rule: nameRule(grade),
       after: `${frCap(frOne(n))}.`,
@@ -131,16 +131,16 @@ export const fairScene = (o: FrSceneOptions): FairScene => {
       options: symbolOrder,
       correct: 'right',
       reasons: {
-        right: `Yes. 1 part is shaded, so 1 goes on top. There are ${n} equal parts, so ${n} goes on the bottom.`,
-        flip: `The bottom number is how many equal parts. There are ${n} parts, so ${n} goes on the bottom and 1 on top.`,
-        other: `The bottom number is how many equal parts. This ${w.name} has ${n} parts, not ${near}.`,
+        right: `Yes. 1 on top, ${n} on the bottom.`,
+        flip: `${n} parts, so ${n} goes on the bottom.`,
+        other: `It has ${n} parts, not ${near}.`,
       },
       rule: WRITE_RULE,
-      after: `${frCap(frOne(n))}: one of ${frNumWord(n)} equal parts.`,
+      after: `${frCap(frOne(n))}: one of ${frNumWord(n)} parts.`,
     })
   )
 
-  steps.push(watch('fr_done', `${frCap(frOne(n))} is one of ${frNumWord(n)} equal parts. We write it 1 over ${n}.`, 3400))
+  steps.push(watch('fr_done', `We write ${frOne(n)} as 1 over ${n}.`, 3400))
 
   return { tool: 'fair_shares', task, grade, level, seed: o.seed, n, whole, cut, shaded, steps }
 }

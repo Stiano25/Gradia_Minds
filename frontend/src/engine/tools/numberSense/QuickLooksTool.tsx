@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ALL_MODES } from '../../core/modes'
 import { FLASH_MS, quickScene } from '../../packs/maths/numberSense/quickLooks'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
+import { useIsNonReader } from '../../core/childText'
 import { toolButtonQuiet } from '../events'
 import { GROUP_COLOURS, INK, PURPLE, Stage } from './art'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
@@ -17,6 +18,7 @@ import { useNsRun } from './useNsRun'
  * On my own (you do): the same with no words until a miss.
  */
 export const QuickLooksTool = ({ task = 'look_dice', n, grade = 1, seed = 1, toolLevel, modes = ALL_MODES, allowNew = true, autoStart = false, onNew, onEvent }: NsToolProps) => {
+  const nonReader = useIsNonReader()
   const [own, setOwn] = useState(seed)
   const sd = onNew ? seed : own
   const level = toolLevel ?? ladderLevelOf('quick_looks', task as never)
@@ -84,8 +86,15 @@ export const QuickLooksTool = ({ task = 'look_dice', n, grade = 1, seed = 1, too
       </Stage>
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={() => (onNew ? onNew() : setOwn((v) => v + 1))}>
         {askOpen && (
-          <button type="button" onClick={flashAgain} className={toolButtonQuiet}>
-            Look again
+          <button type="button" onClick={flashAgain} aria-label="Look again" className={toolButtonQuiet}>
+            {nonReader ? (
+              <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7" aria-hidden="true">
+                <path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="#5B3FA8" strokeWidth={2} strokeLinejoin="round" />
+                <circle cx="12" cy="12" r="3.2" fill="#5B3FA8" />
+              </svg>
+            ) : (
+              'Look again'
+            )}
           </button>
         )}
       </NsFooter>

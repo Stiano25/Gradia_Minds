@@ -18,8 +18,8 @@ export const DECIDE_TASKS: DecideTask[] = ['decide_model']
 
 export type DivisionKind = 'share' | 'group'
 
-export const KIND_RULE = 'Sharing: we know how many groups. Grouping: we know how many in each group.'
-export const BAG_RULE = 'Fill one bag at a time with the same number.'
+export const KIND_RULE = 'Sharing knows the groups. Grouping knows each group.'
+export const BAG_RULE = 'Fill one bag at a time.'
 
 export type ShareOrGroupScene = GpSceneBase & {
   tool: 'share_or_group'
@@ -45,7 +45,7 @@ export type ShareOrGroupScene = GpSceneBase & {
 const DECIDE_THINGS = ['mango', 'orange', 'apple', 'banana', 'egg', 'bottle_top', 'bead', 'block', 'counter', 'star']
 
 export const situationText = (kind: DivisionKind, n: number, b: number, thing: NsThing) =>
-  kind === 'share' ? `${n * b} ${thing.many} are shared among ${n} children. How many does each child get?` : `${n * b} ${thing.many}. We put ${b} in each bag. How many bags do we need?`
+  kind === 'share' ? `${n * b} ${thing.many} shared among ${n} children.` : `${n * b} ${thing.many}, ${b} in each bag.`
 
 export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
   const grade = gradeOf(o.grade)
@@ -66,7 +66,7 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
   const chunks = shareChunks(b)
   const steps: NsStep[] = []
 
-  steps.push(watch('sg_read', `Read it. ${situation}`, 3800))
+  steps.push(watch('sg_read', situation, 3800))
   steps.push(
     choose({
       id: 'sg_which',
@@ -78,12 +78,12 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
       correct: kind,
       reasons: share
         ? {
-            share: `Yes. It is shared among ${n} children. We know how many groups.`,
-            group: `In grouping we know how many go in each group. Here we know ${n} children, not how many each gets.`,
+            share: 'Yes. We know how many groups.',
+            group: `We know the groups: ${n} children.`,
           }
         : {
-            share: `In sharing we know how many groups. Here we do not know how many bags. We know ${b} go in each bag.`,
-            group: `Yes. We know ${b} go in each bag. We find how many bags.`,
+            share: `We know ${b} go in each bag.`,
+            group: `Yes. We know ${b} go in each bag.`,
           },
       rule: KIND_RULE,
     })
@@ -99,18 +99,18 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
       correct: share ? 'groups' : 'each',
       reasons: share
         ? {
-            groups: `Yes. There are ${n} children. We find how many each gets.`,
-            each: `We do not know how many each child gets. That is what we find. We know there are ${n} children.`,
+            groups: `Yes. There are ${n} children.`,
+            each: `We find that. There are ${n} children.`,
           }
         : {
-            groups: `We do not know how many bags. That is what we find. We know ${b} go in each bag.`,
-            each: `Yes. ${b} go in each bag. We find how many bags.`,
+            groups: `We find the bags. ${b} go in each.`,
+            each: `Yes. ${b} go in each bag.`,
           },
       rule: KIND_RULE,
       after: share ? `Sharing: we know ${n} groups.` : `Grouping: we know ${b} in each group.`,
     })
   )
-  steps.push(watch('sg_model', share ? `Let us share them onto ${n} plates, one plate for each child.` : `Let us fill bags. Each bag gets ${b}. We touch the pile for each bag.`, 2800))
+  steps.push(watch('sg_model', share ? `Share onto ${n} plates, one for each child.` : `Fill bags. Each bag gets ${b}.`, 2800))
 
   if (share) {
     steps.push(...dealSteps(n, chunks, thing, 'sg_deal'))
@@ -121,7 +121,7 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
         prompt: `How many ${thing.many} does each child get?`,
         options: options.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(b),
-        reasons: Object.fromEntries(options.map((x) => [String(x), x === b ? `Yes. Each plate has ${b}. ${total} shared among ${n} is ${b}.` : x === n ? `${n} is how many children there are. Count one plate: ${b}.` : `Count the ${thing.many} on one plate. There are ${b}.`])),
+        reasons: Object.fromEntries(options.map((x) => [String(x), x === b ? `Yes. Each plate has ${b}.` : x === n ? `${n} is the children. Count one plate.` : `One plate has ${b}.`])),
         rule: 'Each plate has the same. Count one plate.',
         after: `${total} ÷ ${n} = ${b}`,
       })
@@ -131,11 +131,11 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
       steps.push({
         id: `sg_bag_${i}`,
         kind: 'tap',
-        say: i === 0 ? `Touch the pile. Put ${b} in a bag.` : `Touch the pile. Fill the next bag with ${b}.`,
+        say: i === 0 ? `Touch the pile. Put ${b} in a bag.` : `Touch the pile. Fill a bag with ${b}.`,
         after: `${i + 1} ${i === 0 ? 'bag' : 'bags'} filled.`,
-        point: tapPoint('share_bag_tap', 'What do we touch to fill the next bag?', BAG_RULE),
+        point: tapPoint('share_bag_tap', 'What do we touch for the next bag?', BAG_RULE),
         target: () => 'pile',
-        check: (id) => (id === 'pile' ? null : `Touch the pile of ${thing.many}. Take ${b} for the next bag.`),
+        check: (id) => (id === 'pile' ? null : `Touch the pile of ${thing.many}.`),
         label: (_id, hist) => String(hist.length + 1),
       })
     }
@@ -146,7 +146,7 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
         prompt: `How many bags do we need?`,
         options: options.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(n),
-        reasons: Object.fromEntries(options.map((x) => [String(x), x === n ? `Yes. We filled ${n} bags with ${b} in each. ${total} put in groups of ${b} is ${n}.` : x === b ? `${b} is how many go in each bag. Count the bags: ${n}.` : `Count the bags. We filled ${n}.`])),
+        reasons: Object.fromEntries(options.map((x) => [String(x), x === n ? `Yes. We filled ${n} bags.` : x === b ? `${b} is in each bag. Count the bags.` : `Count the bags. We filled ${n}.`])),
         rule: 'Count the bags we filled.',
         after: `${total} ÷ ${b} = ${n}`,
       })
@@ -155,7 +155,7 @@ export const shareOrGroupScene = (o: GpSceneOptions): ShareOrGroupScene => {
   steps.push(
     watch(
       'sg_done',
-      share ? `${total} shared among ${n} is ${b} each. ${total} ÷ ${n} = ${b}. We knew how many groups.` : `${total} in groups of ${b} is ${n} bags. ${total} ÷ ${b} = ${n}. We knew how many in each group.`,
+      share ? `${total} shared among ${n} is ${b} each.` : `${total} in groups of ${b}: ${n} bags.`,
       3600
     )
   )
@@ -177,7 +177,7 @@ export const shareGroupLookAlikes = (seed: number, grade?: number) => {
   const c = options[pickInt(rand, 0, options.length - 1)]
   const t = a * c
   return {
-    why: 'Look at what we know. Sharing: we know how many groups. Grouping: we know how many in each group. The same numbers can ask different questions.',
+    why: 'Look at what we know: groups or each.',
     items: [
       { item: { n: a, b: c }, note: `${t} shared among ${a} children: we know ${a} groups, and find ${c} each.` },
       { item: { n: c, b: a }, note: `${t} with ${a} in each bag: we know ${a} in each group, and find ${c} bags.` },

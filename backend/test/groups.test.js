@@ -372,7 +372,7 @@ test('sharing or grouping: the decision, its reason, the model and the sentence 
       assert.equal(s.steps.filter((x) => x.kind === 'tap').length, s.n * s.chunks.length);
       assert.equal(s.steps.find((x) => x.id === 'sg_each_gets').decision.correct, String(s.b));
     } else {
-      assert.match(s.situation, new RegExp(`We put ${s.b} in each bag`));
+      assert.match(s.situation, new RegExp(`${s.b} in each bag`));
       assert.equal(s.divisor, s.b);
       assert.equal(s.answer, s.n);
       const taps = s.steps.filter((x) => x.kind === 'tap');

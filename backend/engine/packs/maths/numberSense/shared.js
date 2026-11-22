@@ -84,7 +84,7 @@ export const tapPoint = (id, prompt, rule) => ({
         { id: 'other', label: 'Another one' },
     ],
     correct: 'right',
-    reasons: { right: 'Yes. That is the one.', other: 'That is not the one. Look again.' },
+    reasons: { right: 'Yes. That is the one.', other: 'Not this one. Look again.' },
     rule,
 });
 /** One question with a reason for every option. */

@@ -1,0 +1,75 @@
+{
+  "_how_to": "Add an object to entries: { \"rule\": \"word-cap-source\", \"where\": \"frontend/src/engine/tools/Foo.tsx\" (or \"step:1W4\" for generated content), \"contains\": \"optional part of the offending text\", \"reason\": \"why this is an intended exception\" }. Entries without a reason are ignored. Rule names are listed at the top of check-learner-rules.js.",
+  "entries": [
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/packs/maths/placeValue/items.ts",
+      "reason": "Admin/teacher text (task labels, contrast notes); never shown to learners"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/packs/maths/fractions/items.ts",
+      "reason": "Admin/teacher text (task labels, contrast notes); never shown to learners"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/packs/maths/placeValue/column.ts",
+      "reason": "Admin contrast why/note text"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/packs/maths/placeValue/chart.ts",
+      "reason": "Admin PackPattern notes"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/core/mistakes.ts",
+      "reason": "Admin mistake descriptions"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/core/types.ts",
+      "reason": "Admin labels"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/core/ladder.ts",
+      "reason": "Admin labels"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/components/EngineReviewPanel.tsx",
+      "reason": "Admin review panel"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/tools/fractions/FractionStripsTool.tsx",
+      "reason": "Screen-reader scene descriptions (aria), not visible"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/tools/fractions/CompareFractionsTool.tsx",
+      "reason": "Screen-reader scene descriptions (aria), not visible"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/tools/groups/BackHopsTool.tsx",
+      "reason": "Screen-reader scene description (aria)"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/tools/groups/DivideWaysTool.tsx",
+      "reason": "Screen-reader scene description (aria)"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/tools/numberSense/OrdinalsTool.tsx",
+      "reason": "Screen-reader scene description (aria)"
+    },
+    {
+      "rule": "word-cap-source",
+      "where": "frontend/src/engine/tools/numberSense/ballSortEngine.ts",
+      "reason": "SVG path data, not text"
+    }
+  ]
+}

@@ -36,8 +36,8 @@ test('decision points: every decision the maths pack builds is well formed', () 
 });
 
 test('line rule: the hop decides the marks', () => {
-  assert.equal(lineRule(), 'The hop decides the marks. Hops of ten need a line marked in tens. Hops of one need a line marked in ones.');
-  assert.match(lineRule([100, 10, 1]), /Hops of a hundred need a line marked in hundreds\./);
+  assert.equal(lineRule(), 'The hop decides the marks. Ten hops need tens marks. One hops need ones marks.');
+  assert.match(lineRule([100, 10, 1]), /Hundred hops need hundreds marks\./);
   assert.equal(lineDecision(10).rule, lineRule([10]));
   assert.equal(lineDecision(10).correct, 'tens');
   assert.equal(lineDecision(1).correct, 'ones');
@@ -45,8 +45,8 @@ test('line rule: the hop decides the marks', () => {
   assert.deepEqual(lineDecision(10, [100, 10, 1]).options.map((o) => o.id), ['hundreds', 'tens', 'ones']);
   assert.equal(hopSizeDecision({ from: 0, to: 40, size: 10, hops: 4 }).correct, 'hop_10');
   assert.equal(countOnStartDecision(3, 8).correct, 'bigger');
-  assert.equal(countOnStartDecision(3, 8).rule, 'Start at the bigger number, then count on the smaller one.');
-  assert.equal(makeTenDecision(8, 5).rule, 'Fill the ten first, then add the rest.');
+  assert.equal(countOnStartDecision(3, 8).rule, 'Start at the bigger number.');
+  assert.equal(makeTenDecision(8, 5).rule, 'Fill the ten first.');
   assert.ok(hasLineDecisions([{ from: 0, to: 10, size: 10, hops: 1 }]));
   assert.ok(!hasLineDecisions([{ from: 0, to: 10, size: 5, hops: 2 }]));
 });
@@ -62,7 +62,7 @@ test('decision modes: show tells, try asks, alone asks only after a miss', () =>
   assert.equal(ruleShown('alone', false), false);
   assert.equal(ruleShown('alone', true), true);
   const d = storyDecision('taking_away');
-  assert.equal(showSentence(d), `Some went away, so the group gets smaller: taking away. ${d.rule}`);
+  assert.equal(showSentence(d), `It gets smaller: taking away. ${d.rule}`);
 });
 
 test('decision picks: right is settled, wrong shows its reason and the rule, then the tool picks after two misses', () => {
@@ -117,17 +117,17 @@ test('decision result: errorKind decision on a miss, and the decision id is alwa
 });
 
 test('story decision: a reason per story type, and what the question asks', () => {
-  assert.match(storyDecision('taking_away').reasons.taking_away, /Some went away, so the group gets smaller: taking away\./);
+  assert.match(storyDecision('taking_away').reasons.taking_away, /It gets smaller: taking away\./);
   assert.match(storyDecision('joining').reasons.joining, /bigger/);
   assert.ok(storyDecision('joining', 1).options.every((o) => o.id !== 'equal_groups'), 'Grade 1 is not offered equal groups');
   for (const g of [2, 3]) assert.equal(storyDecision('joining', g).options.length, 6);
   assert.equal(storyDecision('equal_groups', 2).correct, 'equal_groups');
   assert.equal(storyDecision('part_whole').options.find((o) => o.id === 'part_whole').picture, 'part_whole_bar');
-  assert.equal(askedReason('joining', 'result'), 'The question asks for the total.');
-  assert.equal(askedReason('part_whole', 'whole'), 'The question asks for the total.');
-  assert.equal(askedReason('taking_away', 'result'), 'The question asks for what is left.');
-  assert.equal(askedReason('joining', 'change'), 'The question asks for the missing part.');
-  assert.equal(askedReason('part_whole', 'part'), 'The question asks for the missing part.');
+  assert.equal(askedReason('joining', 'result'), 'We want the total.');
+  assert.equal(askedReason('part_whole', 'whole'), 'We want the total.');
+  assert.equal(askedReason('taking_away', 'result'), 'We want what is left.');
+  assert.equal(askedReason('joining', 'change'), 'We want the missing part.');
+  assert.equal(askedReason('part_whole', 'part'), 'We want the missing part.');
 });
 
 test('tool ladder: the number line declares levels 0 to 3 and every level is live', () => {

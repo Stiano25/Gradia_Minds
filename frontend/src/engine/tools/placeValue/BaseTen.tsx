@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ALL_MODES, isChildTurn } from '../../core/modes'
 import { usePulse } from '../../core/guide'
 import { DecisionCard } from '../../core/DecisionCard'
-import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/decision'
+import type { DecisionPick, DecisionPoint } from '../../core/decision'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
 import { toolButtonSide } from '../events'
 import { TRADES, applyTrade, canTrade, nextTrade, piecesOf, piecesValue, samePieces, tradePlan, tradeProgress, type Pieces, type TradeId } from '../../packs/maths/placeValue/logic'
-import { PLACES, PLACES_K, PLACE_VALUE, PLACE_WORD, digitAt, placeCount, placeSentence, type PlaceId } from '../../packs/maths/placeValue/numbers'
+import { PLACES, PLACES_K, PLACE_WORD, digitAt, placeCount, type PlaceId } from '../../packs/maths/placeValue/numbers'
 import { tradeDecision, tradeDownDecision } from '../../packs/maths/placeValue/decisions'
 import {
   TOOL_TASKS,
@@ -24,6 +24,7 @@ import { BundleArt, CubeArt, FlatArt, RodArt, ThousandArt } from './art'
 import { CompareTool } from './CompareTool'
 import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } from './Shell'
 import { popIn, usePvSession } from './session'
+import { useIsNonReader } from '../../core/childText'
 
 /**
  * Base-ten blocks (pictorial): ones cubes, tens rods, hundreds flats. A rod is like a bundle of ten sticks and a
@@ -60,14 +61,26 @@ const DOWN: TradeId[] = ['ten_to_ones', 'hundred_to_tens']
 /** With the thousand cube (1000 and up) there is one more trade each way. */
 const UP_K: TradeId[] = [...UP, 'hundreds_to_thousand']
 const DOWN_K: TradeId[] = [...DOWN, 'thousand_to_hundreds']
+/** Five words at most, so the same line fits a Grade 1 bubble. */
 const TRADE_LABEL: Record<TradeId, string> = {
-  ones_to_ten: 'Trade 10 ones for 1 ten',
-  tens_to_hundred: 'Trade 10 tens for 1 hundred',
-  hundreds_to_thousand: 'Trade 10 hundreds for 1 thousand',
-  ten_to_ones: 'Trade 1 ten for 10 ones',
-  hundred_to_tens: 'Trade 1 hundred for 10 tens',
-  thousand_to_hundreds: 'Trade 1 thousand for 10 hundreds',
+  ones_to_ten: '10 ones to 1 ten',
+  tens_to_hundred: '10 tens to 1 hundred',
+  hundreds_to_thousand: '10 hundreds to 1 thousand',
+  ten_to_ones: '1 ten to 10 ones',
+  hundred_to_tens: '1 hundred to 10 tens',
+  thousand_to_hundreds: '1 thousand to 10 hundreds',
 }
+
+/** "345 = 3 hundreds 4 tens 5 ones" (eight words at most; from 1000 up just the number). */
+const tidyLine = (n: number, k: boolean) => {
+  const q = piecesOf(n, k)
+  const parts = PLACES_K.filter((pl) => digitAt(q, pl) > 0).map((pl) => placeCount(digitAt(q, pl), pl))
+  return parts.length > 1 && !k ? `${n} = ${parts.join(' ')}` : String(n)
+}
+
+/** The piece for a place, at a small size (trade buttons for children who do not read). */
+const PieceIcon = ({ pl }: { pl: PlaceId }) =>
+  pl === 'thousands' ? <ThousandArt className="h-8 w-8" /> : pl === 'hundreds' ? <FlatArt className="h-8 w-8" /> : pl === 'tens' ? <RodArt className="h-8 w-2" /> : <CubeArt className="h-6 w-6" />
 const DEST: Record<TradeId, PlaceId> = {
   ones_to_ten: 'tens',
   tens_to_hundred: 'hundreds',
@@ -105,6 +118,7 @@ const BaseTenBoard = ({
   onNumbersChange,
   onEvent,
 }: PlaceValueToolProps & { task: PlaceValueTask }) => {
+  const nonReader = useIsNonReader()
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => ({ a: placeValueNumber(task, grade, seed) }))
   const fits = placeValueNumbersFit(task, numbers ?? own, grade, 'base_ten')
@@ -163,7 +177,7 @@ const BaseTenBoard = ({
   }, [p])
 
   const childTurn = isChildTurn(mode)
-  const tidyTitle = placeSentence(n, k)
+  const tidyTitle = tidyLine(n, k)
   /** Too many of one piece to leave as they are (ten of a kind can be traded up). */
   const heavy = (c: Pieces) => c.ones >= 10 || c.tens >= 10 || (k && c.hundreds >= 10)
   const heavyPoint = (c: Pieces) => (c.ones >= 10 ? tradeDecision(c.ones, 'ones') : c.tens >= 10 ? tradeDecision(c.tens, 'tens') : tradeDecision(c.hundreds, 'hundreds'))
@@ -190,18 +204,18 @@ const BaseTenBoard = ({
 
   const instruct = (cur: Pieces) => {
     if (isBuild) {
-      if (heavy(cur)) return 'That is a lot of one piece. Trade ten for the next piece.'
+      if (heavy(cur)) return 'Trade ten for the next.'
       const pl = placeToFill(cur)
-      return pl ? `Add ${PIECE_WORD[pl].many}: ${digitAt(want, pl) - digitAt(cur, pl)} more for the ${PLACE_WORD[pl].many}.` : ''
+      return pl ? `Add ${digitAt(want, pl) - digitAt(cur, pl)} ${digitAt(want, pl) - digitAt(cur, pl) === 1 ? PIECE_WORD[pl].one : PIECE_WORD[pl].many}.` : ''
     }
     const t = nextTrade(cur, want)
-    return t ? `Press the button: ${TRADE_LABEL[t].toLowerCase()}.` : ''
+    return t ? `${TRADE_LABEL[t]}.` : ''
   }
 
   const complete = (m: typeof mode) => {
     setPhase('done')
     setHot(null)
-    S.setSay({ text: isDown ? 'The same number, in new pieces.' : `That is ${blocksText(tidy)}.`, tone: 'good' })
+    S.setSay({ text: isDown ? 'Same number, new pieces.' : `That is ${n}.`, tone: 'good' })
     onEvent?.({ type: 'step_done', step: 0, helped: false })
     S.finish(m)
   }
@@ -235,7 +249,7 @@ const BaseTenBoard = ({
       if (heavy(cur)) {
         const point = heavyPoint(cur)
         if (m === 'try') ask(point, () => S.setSay({ text: instruct(pRef.current) }))
-        else S.setSay({ text: `${piecesValue(cur)}: ${instruct(cur)}` })
+        else S.setSay({ text: instruct(cur) })
         return
       }
       if (piecesValue(cur) === n) {
@@ -243,7 +257,7 @@ const BaseTenBoard = ({
         return
       }
       if (piecesValue(cur) > n) {
-        S.setSay({ text: `That is ${piecesValue(cur)}. We want ${n}. Take one away.`, tone: 'bad' })
+        S.setSay({ text: 'Take one away.', tone: 'bad' })
         guide.miss()
         return
       }
@@ -263,7 +277,7 @@ const BaseTenBoard = ({
     S.setModeNow(as)
     if (isRead) {
       setPhase('answer')
-      S.setSay({ text: as === 'try' ? `${k ? 'Big cubes are thousands. ' : ''}Flats are hundreds. Rods are tens. Cubes are ones. Count each kind. Then pick the number.` : '' })
+      S.setSay({ text: as === 'try' ? 'Count each kind.' : '' })
       return
     }
     setPhase('work')
@@ -299,7 +313,7 @@ const BaseTenBoard = ({
       onEvent?.({ type: 'mistake', step: 0, tapped: digitAt(cur, d.from), mistake: 'too_few' })
       S.emitStep({ step: 'build', outcome: 'wrong', errorKind: 'decision' })
       const point = d.takes === 10 ? tradeDecision(digitAt(cur, d.from), unit) : tradeDownDecision(digitAt(want, d.to), digitAt(cur, d.to), unit)
-      S.setSay({ text: `We only have ${placeCount(digitAt(cur, d.from), d.from)}. We need ${d.takes}.`, tone: 'bad' })
+      S.setSay({ text: `We need ${d.takes}.`, tone: 'bad' })
       if (S.modeRef.current === 'alone') ask(point, () => S.setSay({ text: instruct(pRef.current) }), true)
       return
     }
@@ -307,7 +321,7 @@ const BaseTenBoard = ({
     if (!needed) {
       guide.miss()
       S.emitStep({ step: 'build', outcome: 'wrong', errorKind: 'decision' })
-      S.setSay({ text: `That is not the trade we need now. ${instruct(cur)}`, tone: 'bad' })
+      S.setSay({ text: instruct(cur), tone: 'bad' })
       return
     }
     guide.clear()
@@ -324,7 +338,7 @@ const BaseTenBoard = ({
       S.emitStep({ step: 'check', outcome: wrong.length >= 2 ? 'helped' : 'correct', errorKind: null })
       onEvent?.({ type: 'step_done', step: 0, helped: wrong.length >= 2 })
       setPhase('done')
-      S.setSay({ text: 'Well done!', tone: 'good' })
+      S.setSay({ text: 'You did it!', tone: 'good' })
       S.finish(S.modeRef.current)
       return
     }
@@ -335,21 +349,21 @@ const BaseTenBoard = ({
     if (next.length >= 2) {
       onEvent?.({ type: 'step_done', step: 0, helped: true })
       setPhase('done')
-      S.setSay({ text: `${k ? 'Big cubes are thousands, flats' : 'Flats'} are hundreds, rods are tens and cubes are ones.` })
+      S.setSay({ text: 'Count each kind.' })
       S.finish(S.modeRef.current)
-    } else S.setSay({ text: 'Not quite. Count the flats, the rods and the cubes.', tone: 'bad' })
+    } else S.setSay({ text: 'Count each kind.', tone: 'bad' })
   }
 
   // ---- Show me -----------------------------------------------------------------------------------------------
 
-  const presentStep = (point: DecisionPoint): WalkStep => ({
-    say: showSentence(point),
+  const presentStep = (point: DecisionPoint, say: string): WalkStep => ({
+    say,
     run: (done) => {
       decision.present(point)
       later(() => {
         decision.close()
         done()
-      }, Math.max(3000, showSentence(point).length * 55))
+      }, 3000)
     },
   })
 
@@ -357,16 +371,16 @@ const BaseTenBoard = ({
     const steps: WalkStep[] = []
     if (isRead) {
       return [
-        { say: 'A rod is like a bundle of ten sticks. A flat is like ten bundles.', run: (done) => { setPieces(want); setPhase('work'); setLegendHot(true); later(() => { setLegendHot(false); done() }, 2600) } },
+        { say: 'Look at the blocks.', run: (done) => { setPieces(want); setPhase('work'); setLegendHot(true); later(() => { setLegendHot(false); done() }, 2600) } },
         ...(k ? PLACES_K : PLACES).filter((pl) => k || pl !== 'hundreds' || want.hundreds > 0).map((pl) => ({
-          say: `${placeCount(digitAt(want, pl), pl)}: ${digitAt(want, pl)} ${digitAt(want, pl) === 1 ? PIECE_WORD[pl].one : PIECE_WORD[pl].many}. That is ${digitAt(want, pl) * PLACE_VALUE[pl]}.`,
+          say: `${placeCount(digitAt(want, pl), pl)}.`,
           run: (done: () => void) => later(done, 1800),
         })),
-        { say: tidyTitle, tone: 'good' as const, run: (done) => { S.setSolved(true); later(done, 400) } },
+        { say: `That is ${n}.`, tone: 'good' as const, run: (done) => { S.setSolved(true); later(done, 400) } },
       ]
     }
     steps.push({
-      say: isBuild ? `We want ${n}. ${tidyTitle} A rod is like a bundle of ten sticks.` : `Here is ${blocksText(setup.start)}. We want ${blocksText(want)}.`,
+      say: isBuild ? `Make ${n}.` : `Show ${n}.`,
       run: (done) => {
         setPieces(setup.start)
         setPhase('work')
@@ -382,7 +396,7 @@ const BaseTenBoard = ({
       for (const pl of k ? PLACES_K : PLACES) {
         const count = digitAt(want, pl)
         if (count === 0) continue
-        const head = `${placeCount(count, pl)}: add ${count} ${count === 1 ? PIECE_WORD[pl].one : PIECE_WORD[pl].many}:`
+        const head = `Add ${count} ${count === 1 ? PIECE_WORD[pl].one : PIECE_WORD[pl].many}.`
         steps.push({
           say: head,
           run: (done) => {
@@ -391,14 +405,14 @@ const BaseTenBoard = ({
                 made.current = { place: pl, from: j - 1 }
                 cur = { ...cur, [pl]: j }
                 setPieces(cur)
-                walk.sayLive(`${head} ${Array.from({ length: j }, (_, i) => i + 1).join(', ')}`)
+                walk.sayLive(String(j))
               }, 200 + (j - 1) * 450)
             }
             later(done, 200 + count * 450 + 400)
           },
         })
       }
-      steps.push(presentStep(tradeDecision(want.ones, 'ones')))
+      steps.push(presentStep(tradeDecision(want.ones, 'ones'), 'Fewer than ten stay ones.'))
     } else {
       let cur = setup.start
       for (const t of tradePlan(setup.start, want)) {
@@ -416,9 +430,9 @@ const BaseTenBoard = ({
                   : t === 'hundred_to_tens'
                     ? tradeDownDecision(want.tens, before.tens, 'tens')
                     : tradeDownDecision(want.hundreds, before.hundreds, 'hundreds')
-        steps.push(presentStep(point))
+        steps.push(presentStep(point, d.say))
         steps.push({
-          say: `${d.say} ${d.takes === 10 ? `Take ${d.takes} ${PLACE_WORD[d.from].many}.` : `Take 1 ${PLACE_WORD[d.from].one}.`}`,
+          say: d.say,
           run: (done) => {
             setHot({ place: d.from, count: d.takes })
             later(() => {
@@ -431,9 +445,9 @@ const BaseTenBoard = ({
         })
         cur = applyTrade(cur, t)
       }
-      if (!isDown) steps.push(presentStep(tradeDecision(cur.ones, 'ones')))
+      if (!isDown) steps.push(presentStep(tradeDecision(cur.ones, 'ones'), 'Fewer than ten stay ones.'))
     }
-    steps.push({ say: `${tidyTitle}`, tone: 'good', run: (done) => { S.setSolved(true); later(done, 400) } })
+    steps.push({ say: `That is ${n}.`, tone: 'good', run: (done) => { S.setSolved(true); later(done, 400) } })
     return steps
   }
 
@@ -502,26 +516,24 @@ const BaseTenBoard = ({
         ? tidyTitle
         : `Make ${n} with blocks`
       : isDown
-        ? `Show ${n} as ${blocksText(want)}`
-        : `Trade up: show ${n} with the fewest pieces`
-  const running = isBuild && toolLevel === 0 && phase === 'work' && piecesValue(p) > 0 ? placeSentence(piecesValue(p), k) : ''
+        ? `Show ${n} in new pieces`
+        : `Show ${n} with fewest pieces`
+  const running = isBuild && toolLevel === 0 && phase === 'work' && piecesValue(p) > 0 && !nonReader ? tidyLine(piecesValue(p), k) : ''
 
   return (
     <div className="space-y-3">
       <ToolTitle title={title} say={S.sayNow} />
       <div className="space-y-2 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-2 sm:p-3">
-        {phase === 'none' && mode !== 'show' ? (
-          <p className="p-3 text-slate-600">Press Show me, Let me try or On my own to start.</p>
-        ) : (
+        {phase === 'none' && mode !== 'show' ? null : (
           <div className={`grid gap-2 ${columns.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
             {columns.map((pl) => (
               <div
                 key={pl}
                 className={`min-w-0 rounded-2xl border-2 p-2 transition-colors ${heading === pl ? 'border-dashed border-brand-sun bg-brand-sun-soft shadow-[0_0_14px_3px_rgba(245,165,36,0.45)]' : 'border-slate-200 bg-white/70'}`}
               >
-                <p className="text-sm font-bold text-slate-700">{PLACE_WORD[pl].label}</p>
+                {nonReader ? null : <p className="text-sm font-bold text-slate-700">{PLACE_WORD[pl].label}</p>}
                 <div className="flex min-h-20 flex-wrap items-end gap-1">{Array.from({ length: digitAt(p, pl) }, (_, i) => art(pl, i))}</div>
-                <p className="mt-1 min-h-5 font-brand-body text-sm font-bold text-brand-purple">{showCounts ? placeCount(digitAt(p, pl), pl) : ''}</p>
+                <p className="mt-1 min-h-5 font-brand-body text-sm font-bold text-brand-purple">{showCounts ? (nonReader ? digitAt(p, pl) : placeCount(digitAt(p, pl), pl)) : ''}</p>
                 {isBuild && childTurn && phase === 'work' && !S.solved && (
                   <div className="mt-1 flex gap-1">
                     <button
@@ -531,15 +543,21 @@ const BaseTenBoard = ({
                       }}
                       onClick={() => add(pl, 1)}
                       aria-label={`Add one ${PIECE_WORD[pl].one}`}
-                      className="min-h-11 flex-1 whitespace-nowrap rounded-full border-2 border-brand-purple bg-white px-1 font-brand text-sm font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                      className="min-h-14 min-w-14 flex-1 whitespace-nowrap rounded-full border-2 border-brand-purple bg-white px-1 font-brand text-sm font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
                     >
-                      + {PIECE_WORD[pl].one}
+                      {nonReader ? (
+                        <span className="inline-flex items-center justify-center gap-1">
+                          +<PieceIcon pl={pl} />
+                        </span>
+                      ) : (
+                        `+ ${PIECE_WORD[pl].one}`
+                      )}
                     </button>
                     <button
                       type="button"
                       onClick={() => add(pl, -1)}
                       aria-label={`Take one ${PIECE_WORD[pl].one} away`}
-                      className="min-h-11 w-11 rounded-full border-2 border-slate-300 bg-white font-brand text-lg font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                      className="min-h-14 min-w-14 rounded-full border-2 border-slate-300 bg-white font-brand text-lg font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
                     >
                       −
                     </button>
@@ -549,13 +567,15 @@ const BaseTenBoard = ({
             ))}
           </div>
         )}
-        {running && <p className="font-brand-body text-base font-bold text-brand-ink">Now: {running}</p>}
-        <div className={`flex flex-wrap items-center gap-3 rounded-xl px-2 py-1 text-sm font-bold text-slate-700 ${legendHot ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : ''}`} aria-label="What the pieces are">
-          <span className="flex items-center gap-1"><CubeArt className="h-4 w-4" /> cube = 1 one</span>
-          <span className="flex items-center gap-1"><RodArt className="h-6 w-2" /> rod = 1 ten, like <BundleArt className="inline h-6 w-6" /> a bundle of 10 sticks</span>
-          {(grade >= 3 || want.hundreds > 0) && <span className="flex items-center gap-1"><FlatArt className="h-6 w-6" /> flat = 1 hundred</span>}
-          {k && <span className="flex items-center gap-1"><ThousandArt className="h-7 w-7" /> big cube = 1 thousand, like 10 flats</span>}
-        </div>
+        {running && <p className="font-brand-body text-base font-bold text-brand-ink">{running}</p>}
+        {nonReader ? null : (
+          <div className={`flex flex-wrap items-center gap-3 rounded-xl px-2 py-1 text-sm font-bold text-slate-700 ${legendHot ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : ''}`} aria-label="What the pieces are">
+            <span className="flex items-center gap-1"><CubeArt className="h-4 w-4" /> cube = 1 one</span>
+            <span className="flex items-center gap-1"><RodArt className="h-6 w-2" /> rod = 1 ten <BundleArt className="inline h-6 w-6" /></span>
+            {(grade >= 3 || want.hundreds > 0) && <span className="flex items-center gap-1"><FlatArt className="h-6 w-6" /> flat = 1 hundred</span>}
+            {k && <span className="flex items-center gap-1"><ThousandArt className="h-7 w-7" /> big cube = 1 thousand</span>}
+          </div>
+        )}
       </div>
       {childTurn && phase === 'work' && !S.solved && tradeButtons.length > 0 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Trade">
@@ -568,9 +588,19 @@ const BaseTenBoard = ({
               }}
               disabled={!!decision.active}
               onClick={() => trade(t)}
+              aria-label={TRADE_LABEL[t]}
               className={toolButtonSide}
             >
-              {TRADE_LABEL[t]}
+              {nonReader ? (
+                <span className="inline-flex items-center justify-center gap-2 font-brand text-xl">
+                  {TRADES[t].takes}
+                  <PieceIcon pl={TRADES[t].from} />
+                  &rarr; {TRADES[t].gives}
+                  <PieceIcon pl={TRADES[t].to} />
+                </span>
+              ) : (
+                TRADE_LABEL[t]
+              )}
             </button>
           ))}
         </div>

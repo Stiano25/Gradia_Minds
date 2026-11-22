@@ -2,16 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ALL_MODES, isChildTurn } from '../../core/modes'
 import { usePulse } from '../../core/guide'
 import { DecisionCard } from '../../core/DecisionCard'
-import { showSentence, type DecisionPick, type DecisionPoint } from '../../core/decision'
+import type { DecisionPick, DecisionPoint } from '../../core/decision'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
-import { COMPARE_RULE, SYMBOL_WORDS, compareNumbers, compareSentence, compareStepSentence, compareSteps, comparePlaces, firstPlace, type CompareSymbol } from '../../packs/maths/placeValue/logic'
+import { COMPARE_RULE, SYMBOL_WORDS, compareNumbers, compareSentence, compareSteps, comparePlaces, firstPlace, type CompareSymbol } from '../../packs/maths/placeValue/logic'
 import { PLACE_WORD, compareBand, digitAt, digitsOf, inBand, needsThousands, numberToWords, placesUsed, type PlaceId } from '../../packs/maths/placeValue/numbers'
 import { compareBiggerDecision, comparePlaceDecision, compareSymbolDecision } from '../../packs/maths/placeValue/decisions'
 import { comparePair, type PlaceValueNumbers, type PlaceValueTool } from '../../packs/maths/placeValue/items'
 import { CubeArt, FlatArt, RodArt, ThousandArt } from './art'
 import { ModeButtons, ToolTitle, type PlaceValueToolProps } from './Shell'
 import { usePvSession } from './session'
+import { useIsNonReader } from '../../core/childText'
 
 /**
  * Comparing two numbers with blocks or with the chart. Biggest place first; if the digits are the same, go to
@@ -41,6 +42,7 @@ export const CompareTool = ({
   onNumbersChange,
   onEvent,
 }: PlaceValueToolProps & { tool: PlaceValueTool; view: 'blocks' | 'chart' }) => {
+  const nonReader = useIsNonReader()
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => comparePair(grade, seed))
   const band = compareBand(grade)
@@ -104,7 +106,7 @@ export const CompareTool = ({
   const complete = (m: typeof mode, helped = false) => {
     setPhase('done')
     setPicked(result.symbol)
-    S.setSay({ text: `${compareSentence(a, b)} ${result.deciding ? `The ${PLACE_WORD[result.deciding].many} decide.` : 'Every place is the same.'}`, tone: 'good' })
+    S.setSay({ text: compareSentence(a, b), tone: 'good' })
     onEvent?.({ type: 'step_done', step: 0, helped })
     S.finish(m)
   }
@@ -117,6 +119,9 @@ export const CompareTool = ({
   }
 
   /** Look at place index i: say what the digits are. */
+  /** One short line about a place: five words at most. */
+  const stepLine = (st: { same: boolean; a: number; b: number }) => (st.same ? 'Same digit so look next.' : `${Math.max(st.a, st.b)} is more.`)
+
   const lookAt = (i: number) => {
     setCur(i)
     const st = steps[i]
@@ -125,19 +130,19 @@ export const CompareTool = ({
     if (!st.same) {
       setPhase('bigger')
       if (m === 'try' && biggerD) {
-        S.setSay({ text: compareStepSentence(st, a, b) })
+        S.setSay({ text: stepLine(st) })
         later(() => ask(biggerD, toSymbol), 1800)
-      } else S.setSay({ text: m === 'alone' ? '' : compareStepSentence(st, a, b) })
+      } else S.setSay({ text: m === 'alone' ? '' : stepLine(st) })
       return
     }
     setPhase('look')
     if (i >= places.length - 1) {
       // Every place is the same: the numbers are the same.
-      S.setSay({ text: m === 'alone' ? '' : `${compareStepSentence(st, a, b)} Every place is the same.` })
+      S.setSay({ text: m === 'alone' ? '' : 'Every place is the same.' })
       later(toSymbol, m === 'alone' ? 0 : 1600)
       return
     }
-    S.setSay({ text: m === 'alone' ? '' : compareStepSentence(st, a, b) })
+    S.setSay({ text: m === 'alone' ? '' : stepLine(st) })
   }
 
   const start = (as: 'try' | 'alone') => {
@@ -152,12 +157,11 @@ export const CompareTool = ({
 
   const onHeader = (pl: PlaceId) => {
     if (!childTurn || S.solved || decision.active) return
-    const m = S.modeRef.current
     if (phase === 'place') {
       if (pl === first) {
         guide.clear()
         S.emitDecision(placeD, 'correct', 0, 0)
-        S.setSay({ text: placeD.reasons[pl], tone: 'good' })
+        S.setSay({ text: COMPARE_RULE, tone: 'good' })
         lookAt(0)
       } else {
         guide.miss()
@@ -172,8 +176,8 @@ export const CompareTool = ({
         lookAt(cur + 1)
       } else {
         guide.miss()
-        const order = here?.same ? `Go in order. After the ${PLACE_WORD[places[cur]].many} comes the ${PLACE_WORD[places[cur + 1]].many}.` : 'The digits are different here. The bigger digit decides.'
-        S.setSay({ text: m === 'alone' ? `${order} ${COMPARE_RULE}` : order, tone: 'bad' })
+        const order = here?.same ? 'Go in order.' : 'The bigger digit decides.'
+        S.setSay({ text: order, tone: 'bad' })
         S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'decision' })
       }
     }
@@ -185,14 +189,14 @@ export const CompareTool = ({
     const here = steps[cur]
     if (!here || here.same) {
       guide.miss()
-      S.setSay({ text: 'These digits are the same. Look at the next place.', tone: 'bad' })
+      S.setSay({ text: 'Same digit so look next.', tone: 'bad' })
       S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'decision' })
       return
     }
     if (which === biggerD.correct) {
       guide.clear()
       S.emitDecision(biggerD, 'correct', 0, 0)
-      S.setSay({ text: biggerD.reasons[which], tone: 'good' })
+      S.setSay({ text: `${which === 'a' ? a : b} is bigger.`, tone: 'good' })
       toSymbol()
     } else {
       guide.miss()
@@ -213,32 +217,32 @@ export const CompareTool = ({
     const next = [...wrongSigns, s]
     setWrongSigns(next)
     if (next.length >= 2) {
-      S.setSay({ text: `${symbolD.reasons[result.symbol]}`, tone: 'good' })
+      S.setSay({ text: compareSentence(a, b), tone: 'good' })
       complete(S.modeRef.current, true)
-    } else S.setSay({ text: `${symbolD.reasons[s]} ${symbolD.rule}`, tone: 'bad' })
+    } else S.setSay({ text: 'Have another go.', tone: 'bad' })
   }
 
   // ---- Show me -----------------------------------------------------------------------------------------------
 
-  const presentStep = (point: DecisionPoint): WalkStep => ({
-    say: showSentence(point),
+  const presentStep = (point: DecisionPoint, say: string): WalkStep => ({
+    say,
     run: (done) => {
       decision.present(point)
       later(() => {
         decision.close()
         done()
-      }, Math.max(3000, showSentence(point).length * 55))
+      }, 3000)
     },
   })
 
   const showSteps = (): WalkStep[] => {
     const list: WalkStep[] = [
-      { say: `Compare ${a} and ${b}. ${COMPARE_RULE}`, run: (done) => { setPhase('place'); later(done, 2200) } },
-      presentStep(placeD),
+      { say: `Compare ${a} and ${b}.`, run: (done) => { setPhase('place'); later(done, 2200) } },
+      presentStep(placeD, COMPARE_RULE),
     ]
     steps.forEach((st, i) => {
       list.push({
-        say: compareStepSentence(st, a, b),
+        say: stepLine(st),
         run: (done) => {
           setCur(i)
           setPhase('look')
@@ -246,8 +250,8 @@ export const CompareTool = ({
         },
       })
     })
-    if (biggerD) list.push(presentStep(biggerD))
-    list.push(presentStep(symbolD))
+    if (biggerD) list.push(presentStep(biggerD, 'Which digit is bigger?'))
+    list.push(presentStep(symbolD, 'Pick the sign.'))
     list.push({
       say: `${compareSentence(a, b)}`,
       tone: 'good',
@@ -300,7 +304,7 @@ export const CompareTool = ({
         {Array.from({ length: d }, (_, i) =>
           pl === 'thousands' ? <ThousandArt key={i} className="h-10 w-10" /> : pl === 'hundreds' ? <FlatArt key={i} className="h-9 w-9" /> : pl === 'tens' ? <RodArt key={i} className="h-10 w-2.5" /> : <CubeArt key={i} className="h-3.5 w-3.5" />
         )}
-        {d === 0 && <span className="text-sm text-slate-400">none</span>}
+        {d === 0 && !nonReader && <span className="text-sm text-slate-400">none</span>}
       </span>
     )
   }
@@ -324,10 +328,10 @@ export const CompareTool = ({
               }}
               aria-disabled={!childTurn || (phase !== 'place' && phase !== 'look')}
               onClick={() => onHeader(pl)}
-              className={`min-h-11 rounded-xl border-2 border-brand-purple px-1 font-brand text-base font-bold text-brand-purple focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${lookedAt === pl ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : 'bg-white hover:bg-brand-purple-soft'}`}
+              className={`min-h-14 rounded-xl border-2 border-brand-purple px-1 font-brand text-base font-bold text-brand-purple focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${lookedAt === pl ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : 'bg-white hover:bg-brand-purple-soft'}`}
             >
-              {PLACE_WORD[pl].label}
-              {view === 'chart' ? <span className="ml-1 hidden text-slate-400 sm:inline">({PLACE_WORD[pl].letter})</span> : null}
+              {nonReader ? '\u00A0' : PLACE_WORD[pl].label}
+              {view === 'chart' && !nonReader ? <span className="ml-1 hidden text-slate-400 sm:inline">({PLACE_WORD[pl].letter})</span> : null}
             </button>
           ))}
           {(['a', 'b'] as const).map((which) => {
@@ -345,7 +349,7 @@ export const CompareTool = ({
                   className="flex flex-col items-center justify-center rounded-xl border-2 border-slate-300 bg-white p-1 font-brand text-2xl font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
                 >
                   {n}
-                  <span className="text-[11px] font-bold leading-tight text-slate-500">{numberToWords(n, k)}</span>
+                  {nonReader ? null : <span className="text-[11px] font-bold leading-tight text-slate-500">{numberToWords(n, k)}</span>}
                 </button>
                 {places.map((pl) => (
                   <div key={pl} className={`flex items-center justify-center rounded-xl border p-1 transition-colors ${ring(pl)} ${used.includes(pl) ? 'border-slate-200' : 'border-dashed border-slate-300'}`}>
@@ -356,8 +360,8 @@ export const CompareTool = ({
             )
           })}
         </div>
-        {phase !== 'none' && lookedAt && here && !here.same && (
-          <p className="mt-2 font-brand-body text-sm font-bold text-brand-purple">{PLACE_WORD[lookedAt].label}: {here.a} and {here.b}. The first place that is different decides.</p>
+        {phase !== 'none' && lookedAt && here && !here.same && !nonReader && (
+          <p className="mt-2 font-brand-body text-sm font-bold text-brand-purple">{PLACE_WORD[lookedAt].label}: {here.a} and {here.b}.</p>
         )}
       </div>
       {phase === 'symbol' && childTurn && !decision.active && (
@@ -371,16 +375,16 @@ export const CompareTool = ({
               }}
               disabled={wrongSigns.includes(s)}
               onClick={() => onSign(s)}
-              className="min-h-12 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300"
+              className="min-h-14 min-w-14 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300"
             >
-              {s} <span className="text-base">{SYMBOL_WORDS[s]}</span>
+              {s} {nonReader ? null : <span className="text-base">{SYMBOL_WORDS[s]}</span>}
             </button>
           ))}
         </div>
       )}
       {showSign && (
         <p className="font-brand text-2xl font-bold text-brand-purple" aria-live="polite">
-          {a} {sign} {b} <span className="text-lg text-brand-ink">({a} {SYMBOL_WORDS[sign]} {b})</span>
+          {a} {sign} {b} {nonReader ? null : <span className="text-lg text-brand-ink">({a} {SYMBOL_WORDS[sign]} {b})</span>}
         </p>
       )}
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}

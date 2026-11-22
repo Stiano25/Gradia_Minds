@@ -40,7 +40,7 @@ export const IsItAHalfTool = ({ task = 'half_or_not', grade = 2, seed = 1, toolL
   const shapes = useMemo(() => partShapes(scene.whole, scene.unequal, x(unequalSide), CY, R), [scene.whole, scene.unequal, unequalSide])
   const tapping = idOf('fr_bigger')
 
-  const words = decided ? `Equal parts make ${frOne(n)}. The other one is not ${frA(n)}` : `Two ${w.plural}, each cut into ${frNumWord(n)} parts`
+  const words = decided ? `Equal parts make ${frOne(n)}. Not ${frA(n)}.` : `Two ${w.plural}, each cut into ${frNumWord(n)} parts`
 
   return (
     <div className="space-y-3">

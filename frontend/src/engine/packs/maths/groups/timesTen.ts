@@ -36,7 +36,7 @@ export const timesTenScene = (o: GpSceneOptions): TimesTenScene => {
     steps.push({
       id: `tt_tap_${i}`,
       kind: 'tap',
-      say: i === 0 ? 'Touch the first bundle. It has 10 sticks.' : `Touch the next bundle. Count on from ${i * 10}.`,
+      say: i === 0 ? 'Touch the first bundle. It has 10 sticks.' : `Touch bundle ${i + 1}. Count on from ${i * 10}.`,
       after: i === 0 ? '10 sticks so far.' : `${i * 10} and 10 more is ${(i + 1) * 10}.`,
       point: tapPoint('bundle_tap', 'Which bundle do we count next?', TEN_RULE),
       target: () => bundleId(i),
@@ -51,7 +51,7 @@ export const timesTenScene = (o: GpSceneOptions): TimesTenScene => {
       prompt: 'How many tens are there?',
       options: tensOptions.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(n),
-      reasons: Object.fromEntries(tensOptions.map((x) => [String(x), x === n ? `Yes. Each bundle is one ten. ${n} bundles is ${n} tens.` : `Each bundle is one ten. Count the bundles: ${n} tens.`])),
+      reasons: Object.fromEntries(tensOptions.map((x) => [String(x), x === n ? `Yes. ${n} bundles is ${n} tens.` : `Count the bundles: ${n} tens.`])),
       rule: TEN_RULE,
       after: `${n} tens`,
     })
@@ -66,17 +66,17 @@ export const timesTenScene = (o: GpSceneOptions): TimesTenScene => {
       reasons: Object.fromEntries(
         options.map((x) => [
           String(x),
-          x === total ? `Yes. ${n} tens is ${total}. So ${n} × 10 = ${total}.` : x === n ? `${n} is how many tens. Each ten is 10 sticks, so ${n} tens is ${total}.` : `Count in tens: ${Array.from({ length: n }, (_, k) => (k + 1) * 10).join(', ')}. It is ${total}.`,
+          x === total ? `Yes. ${n} × 10 = ${total}.` : x === n ? `${n} is how many tens. Count sticks.` : `Count in tens, ${n} times.`,
         ])
       ),
-      rule: 'n tens is n × 10. Count in tens.',
+      rule: 'n tens is n × 10.',
       after: `${n} × 10 = ${total}`,
     })
   )
   steps.push(
     watch(
       'tt_done',
-      n === 10 ? `10 bundles of ten make 100 sticks. 10 × 10 = 100.` : `${n} bundles of ten are ${n} tens. ${n} × 10 = ${total}. The ones place is 0.`,
+      n === 10 ? `10 tens make 100. 10 × 10 = 100.` : `${n} × 10 = ${total}. Ones place: 0.`,
       3200
     )
   )

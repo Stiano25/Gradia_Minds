@@ -59,7 +59,7 @@ export const WorkedExampleCard = ({ example, onContinue }: WorkedExampleCardProp
       type="button"
       onClick={onContinue}
       autoFocus
-      className="mt-5 w-full sm:w-auto min-h-12 rounded-full bg-brand-purple px-6 font-outfit text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+      className="mt-5 w-full sm:w-auto min-h-14 rounded-full bg-brand-purple px-6 font-outfit text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
     >
       Got it, keep going
     </button>

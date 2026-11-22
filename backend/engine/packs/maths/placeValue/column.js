@@ -50,29 +50,28 @@ export const columnStartDecision = (op, places) => {
         if (p === 'ones') {
             reasons[p] =
                 op === 'add'
-                    ? 'Yes. We start with the ones. If there are 10 or more, we tie a bundle and move it to the tens, so the tens come after.'
-                    : 'Yes. We start with the ones. If there are not enough, we untie a ten to get 10 more ones, so the ones come first.';
+                    ? 'Yes. Ones may carry.'
+                    : 'Yes. Ones may need untying.';
         }
         else {
             reasons[p] =
                 op === 'add'
-                    ? `The ${manyOf(p)} have to wait. A bundle may come to them from the ones. We start with the ones.`
-                    : `The ${manyOf(p)} may have to give a piece to the ones. Take away the ones first, then we know. We start with the ones.`;
+                    ? 'The ones come first.'
+                    : 'Take away the ones first.';
         }
     }
     return {
         id: 'column_start',
-        prompt: 'Which column do we start with?',
+        prompt: 'Which column first?',
         options: places.map((p) => ({ id: p, label: PLACE_WORD[p].label })),
         correct: 'ones',
         reasons,
-        rule: 'Always start with the ones, on the right.',
+        rule: 'Start with the ones.',
     };
 };
 /** Do we need to carry? Right answer: yes when the column has 10 or more. */
 export const carryDecision = (place, total, next) => {
     const needs = total >= 10 && next !== null;
-    const to = next ? manyOf(next) : 'next column';
     return {
         id: 'carry_when',
         prompt: 'Do we need to carry?',
@@ -83,13 +82,13 @@ export const carryDecision = (place, total, next) => {
         correct: needs ? 'yes' : 'no',
         reasons: {
             yes: needs
-                ? `Yes. We have ${total} ${manyOf(place)}. That is 10 or more, so we tie 10 into a bundle and move it to the ${to}.`
-                : `We only have ${total} ${manyOf(place)}. That is fewer than 10, so there is no bundle to tie.`,
+                ? `${total} ${manyOf(place)}: tie a bundle.`
+                : `Only ${total} ${manyOf(place)}.`,
             no: needs
-                ? `We have ${total} ${manyOf(place)}. That is 10 or more, so a bundle of ten has to move to the ${to}.`
-                : `Yes. We have ${total} ${manyOf(place)}, fewer than 10. Nothing to carry, so we write ${total}.`,
+                ? `${total} ${manyOf(place)}: a bundle moves.`
+                : `Nothing to carry. Write ${total}.`,
         },
-        rule: '10 or more? Tie a bundle and move it to the next column.',
+        rule: 'Ten or more? Carry.',
     };
 };
 /** Do we need to untie one? Right answer: yes when there are not enough to take away. */
@@ -98,37 +97,33 @@ export const untieDecision = (place, top, bottom) => {
     const up = ONE_OF_NEXT[place];
     return {
         id: 'untie_when',
-        prompt: `Do we need to untie a ${up}?`,
+        prompt: `Do we untie a ${up}?`,
         options: [
             { id: 'yes', label: `Yes. Untie a ${up}.` },
             { id: 'no', label: 'No. Take away.' },
         ],
         correct: need ? 'yes' : 'no',
         reasons: {
-            yes: need
-                ? `Yes. We have ${top} ${manyOf(place)} and need to take away ${bottom}. ${top} is not enough, so untie a ${up}: now we have 10 more ${manyOf(place)}.`
-                : `We have ${top} ${manyOf(place)} and take away ${bottom}. That is enough, so there is nothing to untie.`,
-            no: need
-                ? `We have ${top} ${manyOf(place)} and need to take away ${bottom}. That is not enough, so we must untie a ${up} first.`
-                : `Yes. ${top} ${manyOf(place)} is enough to take away ${bottom}. No need to untie.`,
+            yes: need ? `${top} is not enough.` : `${top} is enough.`,
+            no: need ? `${top} is not enough.` : `${top} is enough.`,
         },
-        rule: 'Not enough? Untie one from the next column: 10 more here.',
+        rule: 'Not enough? Untie one.',
     };
 };
 /** A zero in the middle: there is nothing to untie, so we go one column further. */
 export const untieZeroDecision = (place, middle, upper) => ({
     id: 'untie_zero',
-    prompt: `There are no ${manyOf(middle)} to untie. What do we do?`,
+    prompt: `No ${manyOf(middle)} to untie.`,
     options: [
         { id: 'untie_up', label: `Untie a ${oneOf(upper)} first` },
         { id: 'take_anyway', label: 'Take away anyway' },
     ],
     correct: 'untie_up',
     reasons: {
-        untie_up: `Yes. There are no ${manyOf(middle)}, so we untie a ${oneOf(upper)} first: it is 10 ${manyOf(middle)}. Then we untie a ${oneOf(middle)} into ten ${manyOf(place)}.`,
-        take_anyway: `We cannot take away yet: there are not enough ${manyOf(place)}. We get ${manyOf(middle)} from the ${manyOf(upper)} first.`,
+        untie_up: `Untie a ${oneOf(upper)} first.`,
+        take_anyway: `Not enough ${manyOf(place)}.`,
     },
-    rule: `No ${manyOf(middle)} to untie? Untie from the next column up first.`,
+    rule: 'Untie from the next column.',
 });
 // ---- The plan ----------------------------------------------------------------------------------------------------
 const termsText = (parts) => parts.join(' + ');
@@ -146,7 +141,7 @@ export const columnPlan = (op, a, b) => {
     steps.push({
         kind: 'start',
         place: 'ones',
-        say: 'We start with the ones column, on the right.',
+        say: 'Start with the ones.',
         frame: copyFrame(cur, 'ones'),
         decision: columnStartDecision(op, places),
     });
@@ -181,8 +176,8 @@ export const columnPlan = (op, a, b) => {
                 total,
                 yes: needs,
                 say: needs
-                    ? `We have ${total} ${manyOf(p)}. 10 or more ${manyOf(p)}? Yes. Tie a bundle and move it to the ${manyOf(next)}. ${written} ${written === 1 ? oneOf(p) : manyOf(p)} left, so we write ${written}.`
-                    : `We have ${total} ${total === 1 ? oneOf(p) : manyOf(p)}. 10 or more ${manyOf(p)}? No. Nothing to carry, so we write ${written}.`,
+                    ? `${total} ${manyOf(p)}. Tie a bundle.`
+                    : `${total} ${total === 1 ? oneOf(p) : manyOf(p)}. Write ${written}.`,
                 frame: copyFrame(cur, p),
                 decision: carryDecision(p, total, next),
             });
@@ -202,8 +197,8 @@ export const columnPlan = (op, a, b) => {
                 place: p,
                 yes: need,
                 say: need
-                    ? `${i === 0 ? `Take away the ${manyOf(p)} first.` : `Now the ${manyOf(p)}.`} We have ${c0.top}, and we take away ${c0.bottom}. Not enough ${manyOf(p)}? Untie a ${up}: now we have 10 more ${manyOf(p)}.`
-                    : `${i === 0 ? `Take away the ${manyOf(p)} first.` : `Now the ${manyOf(p)}.`} We have ${c0.top}, and we take away ${c0.bottom}. Enough ${manyOf(p)}? Yes. No need to untie.`,
+                    ? `Not enough. Untie a ${up}.`
+                    : `Enough ${manyOf(p)}. No untying.`,
                 frame: copyFrame(cur, p),
                 decision: untieDecision(p, c0.top, c0.bottom),
             });
@@ -216,7 +211,7 @@ export const columnPlan = (op, a, b) => {
                         kind: 'untie_zero',
                         place: q,
                         from: r,
-                        say: `There are no ${manyOf(q)} to untie. Untie a ${oneOf(r)} first.`,
+                        say: `Untie a ${oneOf(r)} first.`,
                         frame: copyFrame(cur, q),
                         decision: untieZeroDecision(p, q, r),
                     });
@@ -231,7 +226,7 @@ export const columnPlan = (op, a, b) => {
                         kind: 'untie',
                         place: q,
                         from: r,
-                        say: `Untie a ${oneOf(r)}: it is 10 ${manyOf(q)}. Now we have ${qc.top} ${manyOf(q)}.`,
+                        say: `Now we have ${qc.top} ${manyOf(q)}.`,
                         frame: copyFrame(cur, q),
                     });
                 }
@@ -246,7 +241,7 @@ export const columnPlan = (op, a, b) => {
                     kind: 'untie',
                     place: p,
                     from: q,
-                    say: `Untie a ${oneOf(q)}: now we have 10 more ${manyOf(p)}. ${pc.was} and 10 make ${pc.top}.`,
+                    say: `${pc.was} and 10 make ${pc.top}.`,
                     frame: copyFrame(cur, p),
                 });
             }
@@ -260,7 +255,7 @@ export const columnPlan = (op, a, b) => {
             kind: 'take',
             place: p,
             total: diff,
-            say: `${isTop && order.length > 1 ? `Now the ${manyOf(p)}. ` : ''}Take away ${c.bottom}. ${c.top} − ${c.bottom} = ${diff}. We write ${diff}.`,
+            say: `${c.top} − ${c.bottom} = ${diff}.`,
             frame: copyFrame(cur, p),
         });
     });
@@ -308,11 +303,11 @@ const addSet = (seed, grade) => {
         const t1 = pickInt(rand, 1, 4);
         const t2 = pickInt(rand, 1, 4);
         return {
-            why: 'The sums look alike, but one needs a bundle carried and the other does not. Add the ones first, then ask: 10 or more?',
+            why: 'The sums look alike. Only one needs carrying.',
             items: [
-                { item: { a: t1 * 10 + small, b: t2 * 10 + bo }, note: `${small} + ${bo} is fewer than 10, so nothing to carry.` },
-                { item: { a: t1 * 10 + big, b: t2 * 10 + bo }, note: `${big} + ${bo} is 10 or more, so a bundle moves to the tens.` },
-                { item: { a: t1 * 10 + (10 - bo), b: t2 * 10 + bo }, note: `${10 - bo} + ${bo} is exactly 10: write 0 and carry the bundle.` },
+                { item: { a: t1 * 10 + small, b: t2 * 10 + bo }, note: `${small} + ${bo} is under 10: no carry.` },
+                { item: { a: t1 * 10 + big, b: t2 * 10 + bo }, note: `${big} + ${bo} makes 10 or more.` },
+                { item: { a: t1 * 10 + (10 - bo), b: t2 * 10 + bo }, note: `${10 - bo} + ${bo} is exactly 10: carry.` },
             ],
         };
     }
@@ -322,11 +317,11 @@ const addSet = (seed, grade) => {
     const t2 = pickInt(rand, 1, 3);
     const tb = pickInt(rand, 6, 8);
     return {
-        why: 'The sums look alike, but the carrying is not the same. Ask in every column: 10 or more?',
+        why: 'The sums look alike. Check every column.',
         items: [
             { item: { a: h1 * 100 + t1 * 10 + small, b: h2 * 100 + t2 * 10 + bo }, note: 'No column makes 10, so nothing to carry.' },
-            { item: { a: h1 * 100 + t1 * 10 + big, b: h2 * 100 + t2 * 10 + bo }, note: `The ones make ${big + bo}: one bundle moves to the tens.` },
-            { item: { a: h1 * 100 + (t1 + 3) * 10 + big, b: h2 * 100 + tb * 10 + bo }, note: 'The ones carry, and then the tens make 10 or more too: two bundles move.' },
+            { item: { a: h1 * 100 + t1 * 10 + big, b: h2 * 100 + t2 * 10 + bo }, note: `Ones make ${big + bo}: carry one bundle.` },
+            { item: { a: h1 * 100 + (t1 + 3) * 10 + big, b: h2 * 100 + tb * 10 + bo }, note: 'Two carries: ones, then tens.' },
         ],
     };
 };
@@ -339,10 +334,10 @@ const subSet = (seed, grade) => {
         const t1 = pickInt(rand, 5, 9);
         const t2 = pickInt(rand, 1, t1 - 2);
         return {
-            why: 'The sums look alike, but one needs a ten untied and the other does not. Look at the ones first.',
+            why: 'The sums look alike. Only one needs untying.',
             items: [
-                { item: { a: t1 * 10 + hi, b: t2 * 10 + lo }, note: `${hi} is enough to take away ${lo}. No untying.` },
-                { item: { a: t1 * 10 + lo, b: t2 * 10 + hi }, note: `${lo} is not enough to take away ${hi}. Untie a ten.` },
+                { item: { a: t1 * 10 + hi, b: t2 * 10 + lo }, note: `${hi} is enough. No untying.` },
+                { item: { a: t1 * 10 + lo, b: t2 * 10 + hi }, note: `${lo} is not enough. Untie a ten.` },
                 { item: { a: t1 * 10 + hi, b: t2 * 10 + hi }, note: `${hi} take away ${hi} is 0. No untying.` },
             ],
         };
@@ -352,11 +347,11 @@ const subSet = (seed, grade) => {
     const t1 = pickInt(rand, 3, 9);
     const t2 = pickInt(rand, 1, t1 - 1);
     return {
-        why: 'The sums look alike, but the untying is not the same. Look at every column before you start.',
+        why: 'The sums look alike. Check every column.',
         items: [
             { item: { a: h1 * 100 + t1 * 10 + hi, b: h2 * 100 + t2 * 10 + lo }, note: 'Every column has enough. No untying.' },
-            { item: { a: h1 * 100 + t1 * 10 + lo, b: h2 * 100 + t2 * 10 + hi }, note: `${lo} is not enough to take away ${hi}. Untie a ten.` },
-            { item: { a: h1 * 100 + lo, b: h2 * 100 + t2 * 10 + hi }, note: 'A zero in the middle: no tens to untie. Untie a hundred first, then a ten.' },
+            { item: { a: h1 * 100 + t1 * 10 + lo, b: h2 * 100 + t2 * 10 + hi }, note: `${lo} is not enough. Untie a ten.` },
+            { item: { a: h1 * 100 + lo, b: h2 * 100 + t2 * 10 + hi }, note: 'A zero in the middle. Untie a hundred.' },
         ],
     };
 };

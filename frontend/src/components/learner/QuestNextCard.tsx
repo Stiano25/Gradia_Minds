@@ -62,7 +62,7 @@ const Sparkle = ({ className, size, delay }: { className: string; size: number; 
 )
 
 const sunButtonClass =
-  `inline-flex max-md:w-full max-md:justify-center h-12 md:h-[max(48px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#F5A524] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#1E1B2E] shadow-[0_5px_0_#D98A0E] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]`
+  `inline-flex max-md:w-full max-md:justify-center h-14 md:h-[max(56px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#F5A524] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#1E1B2E] shadow-[0_5px_0_#D98A0E] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]`
 
 const HeroShell = ({
   state,

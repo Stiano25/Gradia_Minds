@@ -9,7 +9,7 @@ import { pickInt } from '../../../core/random.js';
 import { numberWord } from '../storyMaker.js';
 import { choose, fresh, gradeOf, inRange, numberOptions, pickThing, shuffled, tapPoint } from './shared.js';
 export const COUNT_TASKS = ['count_line', 'count_scattered'];
-export const COUNT_RULE = 'Touch each one once. The last number tells how many.';
+export const COUNT_RULE = 'Touch each one once.';
 /** Every counting set is 2 to 20 things. */
 export const COUNT_ANY = { min: 2, max: 20 };
 /** The size of a set at a ladder level: 3 to 6, then 5 to 10, then 11 to 20. */
@@ -61,16 +61,16 @@ export const countScene = (o) => {
     const steps = ids.map((_, i) => ({
         id: `touch-${i}`,
         kind: 'tap',
-        say: i === 0 ? `Touch each ${thing.one} once. Say a number as you touch.` : 'Touch the next one.',
-        showSay: i === 0 ? `Touch each one once. ${capital(numberWord(i + 1) ?? String(i + 1))}.` : `${capital(numberWord(i + 1) ?? String(i + 1))}.`,
+        say: i === 0 ? `Touch each ${thing.one} once.` : 'Touch the next.',
+        showSay: i === 0 ? `Touch each. ${capital(numberWord(i + 1) ?? String(i + 1))}.` : `${capital(numberWord(i + 1) ?? String(i + 1))}.`,
         after: i === n - 1 ? `The last number is ${n}.` : undefined,
         point: tapPoint('count_touch_once', 'Touch each one once.', COUNT_RULE),
         target: (hist) => (layout === 'line' ? ids[hist.length] : (order.find((id) => !hist.includes(id)) ?? ids[0])),
         check: (id, hist) => {
             if (hist.includes(id))
-                return 'You touched this one already. Touch each one once.';
+                return 'Already touched. Touch another.';
             if (layout === 'line' && id !== ids[hist.length])
-                return 'Start at the first one and go along the line. This one is not next.';
+                return 'This one is not next.';
             return null;
         },
         label: (_id, hist) => String(hist.length + 1),
@@ -80,10 +80,10 @@ export const countScene = (o) => {
     for (const x of options) {
         reasons[String(x)] =
             x === n
-                ? `Yes. The last number we said was ${n}, so there are ${n} ${thing.many}.`
+                ? `Yes. There are ${n} ${thing.many}.`
                 : x < n
-                    ? `${x} is too few. The last number we said was ${n}.`
-                    : `${x} is too many. We touched ${n} and the last number was ${n}.`;
+                    ? `${x} is too few.`
+                    : `${x} is too many.`;
     }
     steps.push(choose({
         id: 'count_how_many',

@@ -5,13 +5,13 @@
  * Mirrors backend/engine/packs/maths/groups/skipLine.js (generated: npm run gen:engine).
  */
 import { choose, fresh, gradeOf, numberOptions, watch, type NsStep } from '../numberSense/shared'
-import { gpOffers, repeatedSum, skipCounts, skipFits, skipMaxHops, skipSteps, skipStepsAt, type GpSceneBase, type GpSceneOptions } from './shared'
+import { gpOffers, skipCounts, skipFits, skipMaxHops, skipSteps, skipStepsAt, type GpSceneBase, type GpSceneOptions } from './shared'
 import { pickInt, pickOne } from '../../../core/random'
 
 export type SkipTask = 'skip_count' | 'skip_times'
 export const SKIP_TASKS: SkipTask[] = ['skip_count', 'skip_times']
 
-export const SKIP_RULE = 'Every hop is the same size. Add it on.'
+export const SKIP_RULE = 'Every hop is the same. Add it on.'
 
 /** How many hops are asked before the rest just play. */
 export const SKIP_ASKED = 3
@@ -45,7 +45,7 @@ export const skipScene = (o: GpSceneOptions): SkipScene => {
   const total = n * b
   const steps: NsStep[] = []
 
-  steps.push(watch('sk_intro', task === 'skip_count' ? `We count in ${b}s. We start at 0. Every hop is ${b}.` : `We hop ${b} each time. We start at 0. We make ${n} hops.`, 2800))
+  steps.push(watch('sk_intro', task === 'skip_count' ? `Count in ${b}s from 0.` : `Start at 0. Hop ${b}, ${n} times.`, 2800))
   steps.push({ ...watch('sk_hop_1', `Hop ${b}. We land on ${b}.`, 1700), meta: { hop: 1 } })
   const askedUntil = Math.min(n, 1 + SKIP_ASKED)
   for (let i = 2; i <= n; i++) {
@@ -63,7 +63,7 @@ export const skipScene = (o: GpSceneOptions): SkipScene => {
           reasons: Object.fromEntries(
             options.map((x) => [
               String(x),
-              x === land ? `Yes. ${prev} and ${b} more is ${land}. We say ${skipCounts(i, b)}.` : x === prev ? `${prev} is where we are now. Hop ${b} more to ${land}.` : x === land + b ? `That is one hop too far. One hop of ${b} from ${prev} lands on ${land}.` : `From ${prev}, hop ${b}. We land on ${land}, not ${x}.`,
+              x === land ? `Yes. ${prev} and ${b} more is ${land}.` : x === prev ? `We are on ${prev}. Hop ${b} more.` : x === land + b ? 'That is one hop too far.' : `${prev} and ${b} more is ${land}.`,
             ])
           ),
           rule: SKIP_RULE,
@@ -75,10 +75,9 @@ export const skipScene = (o: GpSceneOptions): SkipScene => {
     }
   }
   if (task === 'skip_count') {
-    steps.push(watch('sk_done', `We counted by ${b}s: ${skipCounts(n, b)}. ${n} hops.`, 3200))
+    steps.push(watch('sk_done', `We counted by ${b}s, ${n} hops.`, 3200))
   } else {
-    const sum = repeatedSum(n, b)
-    steps.push(watch('sk_add', `${sum} = ${total}. We added ${b} each hop, ${n} times.`, 3200))
+    steps.push(watch('sk_add', `${n} hops of ${b} is ${total}.`, 3200))
     const options = numberOptions(total, [total - b, total + b, total + 1], 1)
     steps.push(
       choose({
@@ -86,12 +85,12 @@ export const skipScene = (o: GpSceneOptions): SkipScene => {
         prompt: `${n} hops of ${b}. ${n} × ${b} = ?`,
         options: options.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(total),
-        reasons: Object.fromEntries(options.map((x) => [String(x), x === total ? `Yes. ${n} × ${b} is the same as ${sum}. It is ${total}.` : `${n} × ${b} means ${n} hops of ${b}: ${skipCounts(n, b)}. It is ${total}.`])),
-        rule: 'Times means that many hops of the same size.',
+        reasons: Object.fromEntries(options.map((x) => [String(x), x === total ? `Yes. ${n} × ${b} = ${total}.` : `${n} × ${b} means ${n} hops of ${b}.`])),
+        rule: 'Times means equal hops.',
         after: `${n} × ${b} = ${total}`,
       })
     )
-    steps.push(watch('sk_done', `${sum} = ${total}. ${n} × ${b} = ${total}. We said ${skipCounts(n, b)}.`, 3400))
+    steps.push(watch('sk_done', `${n} × ${b} = ${total}. ${n} hops of ${b}.`, 3400))
   }
   return { tool: 'skip_line', task, grade, level, seed: o.seed, n, b, total, steps }
 }

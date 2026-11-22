@@ -62,6 +62,7 @@ export const SKILL_STEPS = [
   {
     id: "1C3",
     grade: 1,
+    ways: ["A", "B", "C"],
     subStrand: "concept",
     title: "Order objects smallest to biggest and back",
     childTitle: "Small to big",

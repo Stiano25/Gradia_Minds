@@ -82,7 +82,7 @@ export const stageCrossing = (s) => {
         // a mark the stage starts on is not crossed
         if (m === s.from)
             continue;
-        return m === s.to ? `We land on ${m}, a new ${word}.` : `We cross ${m}, a ${word}.`;
+        return m === s.to ? `We land on ${m}.` : `We cross ${m}, a ${word}.`;
     }
     return null;
 };

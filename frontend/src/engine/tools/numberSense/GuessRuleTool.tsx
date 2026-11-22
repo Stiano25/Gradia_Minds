@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { VibeBubble, type VibeBubbleTone } from '@/components/learner/player/VibeBubble'
 import { guessRuleScene } from '../../packs/maths/numberSense/guessRule'
+import { ModeControls } from '../../core/SystemDriven'
+import { useIsNonReader } from '../../core/childText'
 import { toolButtonMain, toolButtonQuiet } from '../events'
 import { useSeed } from './parts'
 import type { NsToolProps } from './Shell'
@@ -18,13 +20,14 @@ const choiceButton =
  */
 export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onEvent }: NsToolProps) => {
   const { sd, next } = useSeed(seed, onNew)
+  const nonReader = useIsNonReader()
   const scene = useMemo(() => guessRuleScene({ task: 'rule_guess', grade, level: 0, seed: sd }), [grade, sd])
   const key = `guess_rule|${grade}|${sd}`
   const [stage, setStage] = useState<Stage>('rule')
   const [misses, setMisses] = useState(0)
   const [wrongPicks, setWrongPicks] = useState<string[]>([])
   const [shownRule, setShownRule] = useState(false)
-  const [say, setSay] = useState<Say>({ text: 'I follow a secret rule. Look at the pairs. What is my rule?', tone: 'ask' })
+  const [say, setSay] = useState<Say>({ text: 'What is my secret rule?', tone: 'ask' })
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const eventRef = useRef(onEvent)
   eventRef.current = onEvent
@@ -36,7 +39,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
     setWrongPicks([])
     setShownRule(false)
     helped.current = false
-    setSay({ text: 'I follow a secret rule. Look at the pairs. What is my rule?', tone: 'ask' })
+    setSay({ text: 'What is my secret rule?', tone: 'ask' })
     return () => {
       if (timer.current) clearTimeout(timer.current)
     }
@@ -46,7 +49,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
     setStage('next')
     setMisses(0)
     setWrongPicks([])
-    setSay({ text: `Now you try. My rule says ${scene.rule.text}. What comes out when ${scene.nextIn} goes in?`, tone: 'ask' })
+    setSay({ text: `What comes out for ${scene.nextIn}?`, tone: 'ask' })
   }
 
   const finish = () => {
@@ -58,7 +61,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
     if (stage !== 'rule' || wrongPicks.includes(id)) return
     if (id === scene.rule.id) {
       eventRef.current?.({ type: 'step_done', step: 0, helped: misses > 0 })
-      setSay({ text: `Yes! My rule is ${scene.rule.text}. Well spotted!`, tone: 'praise' })
+      setSay({ text: 'You found my rule!', tone: 'praise' })
       timer.current = setTimeout(goNext, 1600)
       return
     }
@@ -70,11 +73,10 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
       helped.current = true
       setShownRule(true)
       eventRef.current?.({ type: 'step_done', step: 0, helped: true })
-      setSay({ text: `Let me show you. My rule is ${scene.rule.text}. ${scene.pairs[0].a} becomes ${scene.pairs[0].b}.`, tone: 'hint' })
+      setSay({ text: `It is ${scene.rule.text}`, tone: 'hint' })
       timer.current = setTimeout(goNext, 2600)
     } else {
-      const p = scene.pairs[0]
-      setSay({ text: `Good try! Check the first pair: ${p.a} goes in and ${p.b} comes out. Does that rule fit?`, tone: 'soft' })
+      setSay({ text: 'Look at the first pair.', tone: 'soft' })
     }
   }
 
@@ -82,7 +84,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
     if (stage !== 'next' || wrongPicks.includes(String(v))) return
     if (v === scene.nextOut) {
       eventRef.current?.({ type: 'step_done', step: 1, helped: misses > 0 || helped.current })
-      setSay({ text: `Brilliant! ${scene.nextIn} becomes ${scene.nextOut}.`, tone: 'praise' })
+      setSay({ text: 'Brilliant!', tone: 'praise' })
       finish()
       return
     }
@@ -92,10 +94,10 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
     eventRef.current?.({ type: 'mistake', step: 1, tapped: v, mistake: 'wrong_output' })
     if (m >= 2) {
       eventRef.current?.({ type: 'step_done', step: 1, helped: true })
-      setSay({ text: `Let me show you. ${scene.rule.text}: ${scene.nextIn} becomes ${scene.nextOut}.`, tone: 'hint' })
+      setSay({ text: `${scene.nextIn} becomes ${scene.nextOut}`, tone: 'hint' })
       finish()
     } else {
-      setSay({ text: `Nearly! Use the rule, ${scene.rule.text}, on ${scene.nextIn}. Try again.`, tone: 'soft' })
+      setSay({ text: 'Have another go.', tone: 'soft' })
     }
   }
 
@@ -136,8 +138,8 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
           ))}
         </div>
       )}
-      {stage === 'done' && shownRule && <p className="text-center font-brand-body text-lg font-bold text-brand-ink">The rule was: {scene.rule.text}</p>}
-      <div className="flex flex-wrap gap-2">
+      {stage === 'done' && shownRule && !nonReader && <p className="text-center font-brand-body text-lg font-bold text-brand-ink">The rule was: {scene.rule.text}</p>}
+      <ModeControls className="flex flex-wrap gap-2">
         {stage === 'done' && allowNew && (
           <button type="button" onClick={next} className={toolButtonMain}>
             Another rule
@@ -148,7 +150,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
             New
           </button>
         )}
-      </div>
+      </ModeControls>
     </div>
   )
 }

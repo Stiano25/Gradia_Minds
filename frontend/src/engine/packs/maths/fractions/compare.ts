@@ -8,7 +8,7 @@
  * Ids the tool draws: the shaded parts are left and right.
  */
 import { choose, fresh, tapPoint, watch, type NsStep } from '../numberSense/shared'
-import { FR_WHOLE_WORDS, comparePairs, frCap, frNumWord, frOne, frPicture, frPickFrom, pickWhole, type FrSceneBase, type FrSceneOptions, type FrWholeKind } from './shared'
+import { comparePairs, frCap, frNumWord, frOne, frPicture, frPickFrom, pickWhole, type FrSceneBase, type FrSceneOptions, type FrWholeKind } from './shared'
 
 export type CompareTask = 'compare_unit'
 export const COMPARE_TASKS: CompareTask[] = ['compare_unit']
@@ -27,7 +27,7 @@ export type CompareScene = FrSceneBase & {
   shadedRight: number
 }
 
-export const COMPARE_RULE = 'The same whole cut into more equal parts has smaller parts.'
+export const COMPARE_RULE = 'More parts means smaller parts.'
 
 export const compareScene = (o: FrSceneOptions): CompareScene => {
   const level = o.level === undefined ? 0 : Math.max(0, Math.min(1, Math.trunc(Number(o.level)) || 0))
@@ -37,7 +37,6 @@ export const compareScene = (o: FrSceneOptions): CompareScene => {
   const pair = asked ?? frPickFrom(o.seed, 'fc-pair', pairs)
   const { n, b } = pair
   const whole = pickWhole(o.seed, 'fr-whole')
-  const w = FR_WHOLE_WORDS[whole]
   const small = Math.min(n, b)
   const large = Math.max(n, b)
   const bigger: 'left' | 'right' = n < b ? 'left' : 'right'
@@ -47,17 +46,17 @@ export const compareScene = (o: FrSceneOptions): CompareScene => {
   const steps: NsStep[] = []
 
   steps.push(
-    watch('fc_intro', `Two ${w.plural} the same size. The first is cut into ${frNumWord(n)} equal parts. The second is cut into ${frNumWord(b)}. One part is shaded in each.`, 3800)
+    watch('fc_intro', `Cut into ${frNumWord(n)} and ${frNumWord(b)} equal parts.`, 3800)
   )
 
   steps.push({
     id: 'fc_bigger',
     kind: 'tap',
     say: 'Touch the bigger shaded part.',
-    after: `The ${bigger} one is bigger. It is ${frOne(small)}.`,
-    point: tapPoint('fc_tap_bigger', 'Which shaded part is bigger?', 'Look at the two shaded parts. They come from wholes of the same size.'),
+    after: `The ${bigger} is bigger: ${frOne(small)}.`,
+    point: tapPoint('fc_tap_bigger', 'Which shaded part is bigger?', 'Both wholes are the same size.'),
     target: () => bigger,
-    check: (id) => (id === bigger ? null : id === smaller ? 'That shaded part is smaller. Look at the two shaded parts again.' : 'Touch one of the shaded parts.'),
+    check: (id) => (id === bigger ? null : id === smaller ? 'That part is smaller. Look again.' : 'Touch one of the shaded parts.'),
   })
 
   const first = { id: `d${n}`, label: frOne(n), picture: frPicture(1, n) }
@@ -69,8 +68,8 @@ export const compareScene = (o: FrSceneOptions): CompareScene => {
       options: [first, second],
       correct: `d${small}`,
       reasons: {
-        [`d${small}`]: `Yes. ${frCap(frOne(small))} is more than ${frOne(large)}. The ${w.name} is cut into fewer parts, so each part is bigger.`,
-        [`d${large}`]: `${frCap(frOne(large))} is less. The ${w.name} is cut into ${frNumWord(large)} parts, so each part is smaller.`,
+        [`d${small}`]: 'Yes. Fewer parts means bigger parts.',
+        [`d${large}`]: 'More parts means smaller parts.',
       },
       rule: 'More equal parts means smaller parts.',
       after: `${frCap(frOne(small))} is more than ${frOne(large)}.`,
@@ -80,7 +79,7 @@ export const compareScene = (o: FrSceneOptions): CompareScene => {
   steps.push(
     choose({
       id: 'fc_more_parts',
-      prompt: `We cut the same ${w.name} into more equal parts. Each part is...`,
+      prompt: 'Cut into more equal parts. Each part is...',
       options: [
         { id: 'bigger', label: 'bigger' },
         { id: 'smaller', label: 'smaller' },
@@ -88,15 +87,15 @@ export const compareScene = (o: FrSceneOptions): CompareScene => {
       ],
       correct: 'smaller',
       reasons: {
-        smaller: 'Yes. The same whole is shared into more parts, so each part is smaller.',
-        bigger: 'With more parts, the same whole is shared out more. Each part is smaller, not bigger.',
-        same: 'The whole stays the same size, but it is shared into more parts. Each part is smaller.',
+        smaller: 'Yes. More parts means smaller parts.',
+        bigger: 'Not quite. More parts make smaller parts.',
+        same: 'Not the same. More parts, smaller parts.',
       },
       rule: COMPARE_RULE,
     })
   )
 
-  steps.push(watch('fc_done', `${frCap(frOne(small))} is more than ${frOne(large)}. More parts means smaller parts.`, 3400))
+  steps.push(watch('fc_done', `${frCap(frOne(small))} is more than ${frOne(large)}.`, 3400))
 
   return { tool: 'compare_fractions', task: 'compare_unit', grade: 3, level, seed: o.seed, n, b, whole, bigger, shadedLeft, shadedRight, steps }
 }

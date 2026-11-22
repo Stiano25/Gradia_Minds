@@ -11,8 +11,8 @@ export const ALL_MODES: OfferedMode[] = ['show', 'try', 'alone']
 
 export const MODE_LABELS: Record<OfferedMode, string> = { show: 'Show me', try: 'Let me try', alone: 'On my own' }
 
-/** What the line under the title says in "on my own" while there is nothing to help with yet. */
-export const ALONE_LINE = 'Do it on your own.'
+/** What the line under the title says in "on my own" while there is nothing to help with yet: nothing (empty means no bubble). */
+export const ALONE_LINE = ''
 
 /** Is the child the one acting (we do or you do)? */
 export const isChildTurn = (mode: ToolMode) => mode === 'try' || mode === 'alone'

@@ -167,7 +167,7 @@ test('order_size: 3 to 5 things, up then back, then why the order flips', () => 
     });
     const flip = scene.steps[2 * n].decision;
     assert.equal(flip.id, 'order_flip');
-    assert.equal(flip.prompt, 'Why does the order flip when you go back?');
+    assert.equal(flip.prompt, 'Why does the order flip?');
     assert.equal(pickDecision(flip, newDecisionState(), flip.correct).outcome, 'correct');
     assert.deepEqual(Object.keys(flip.reasons).sort(), flip.options.map((o) => o.id).sort());
   }

@@ -22,7 +22,7 @@ export const LineZoomButton = forwardRef<HTMLButtonElement, { onClick: () => voi
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="absolute right-2 top-2 flex h-12 w-12 items-center justify-center rounded-full border-2 border-brand-purple bg-white shadow-md hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+      className="absolute right-2 top-2 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand-purple bg-white shadow-md hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
     >
       <MagnifierIcon />
     </button>

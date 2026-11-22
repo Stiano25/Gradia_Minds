@@ -35,6 +35,7 @@ import { TensOnesBlocks, tensOnesSentence } from './TensOnesBlocks'
 import { ShowSteps } from './ShowSteps'
 import { useWalkthrough, type WalkStep } from '../core/useWalkthrough'
 import { ModeControls } from '../core/SystemDriven'
+import { useIsNonReader } from '../core/childText'
 
 /**
  * Block B — Tool: number line. Plays any number-line method from the registry.
@@ -215,6 +216,7 @@ const LinedNumberLine = ({
   const [stepNow, setStepNow] = useState(0)
   const [piecesUsed, setPiecesUsed] = useState(0)
   const [blocksShown, setBlocksShown] = useState(false)
+  const nonReader = useIsNonReader()
   const [say, setSay] = useState<Say>({ text: '' })
   const [keyNums, setKeyNums] = useState<number[]>([])
   const [doneStages, setDoneStages] = useState<number[]>([])
@@ -462,7 +464,7 @@ const LinedNumberLine = ({
     })
   }
 
-  const ZOOM_SAY = 'Tap the magnifier to zoom in on the last ten.'
+  const ZOOM_SAY = 'Tap the magnifier.'
 
   /** Before stage `si`: ask what the mode asks, then put the right line on screen (the child zooms with the magnifier). */
   const gate = (si: number, then: () => void) => {
@@ -572,7 +574,7 @@ const LinedNumberLine = ({
       if (chooses) out.push(narrate(hopSizeDecision(s, sizes)))
       if (asksLine(si)) out.push(narrate(lineDecision(s.size, sizes)))
       out.push({
-        say: isZoom(si) ? `Zoom in to the last ten. ${head}:` : `${head}:`,
+        say: isZoom(si) ? `Zoom in. ${head}:` : `${head}:`,
         pause: si === stageList.length - 1 ? 900 : 1200,
         run: (done) => {
           const counted: number[] = []
@@ -672,7 +674,7 @@ const LinedNumberLine = ({
       if (pat) {
         patternDone.current[h.stage] = true
         setPredict({ pat, hop: i + 1, wrong: [] })
-        setSay({ text: `${prefix}${patternSentence(pat)} What comes next?` })
+        setSay({ text: 'What comes next?' })
         setStepNow(i + 1)
         return
       }
@@ -691,7 +693,7 @@ const LinedNumberLine = ({
     const { pat, hop } = predict
     if (predictedRight(pat, v)) {
       setPredict(null)
-      setSay({ text: `Yes, ${v}.`, tone: 'good' })
+      setSay({ text: `Yes it is ${v}.`, tone: 'good' })
       jumpTo(v, false, () => landed(hop, v, predict.wrong.length >= 2), hop)
       return
     }
@@ -742,7 +744,7 @@ const LinedNumberLine = ({
 
   /** After two wrong taps on one hop, the tool hops it and carries on. */
   const hopForChild = (i: number, to: number) => {
-    setSay({ text: `Let me hop this one for you: ${to}.` })
+    setSay({ text: `I hop to ${to}.` })
     setGlow(null)
     jumpTo(to, false, () => landed(i, to, true), i)
   }
@@ -883,7 +885,7 @@ const LinedNumberLine = ({
       {decision.active && (
         <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />
       )}
-      {showRule && <p className="font-brand-body text-base font-bold text-brand-purple">{ruleText}</p>}
+      {showRule && !nonReader && <p className="font-brand-body text-base font-bold text-brand-purple">{ruleText}</p>}
       {showBlocks && (
         <div className="rounded-2xl border border-slate-200 bg-white p-3">
           <TensOnesBlocks value={blockValue} usedTens={splits ? usedTens : 0} usedOnes={splits ? usedOnes : 0} pulse={splits ? pulsePiece : null} />
@@ -925,7 +927,7 @@ const LinedNumberLine = ({
             <g ref={tickLayerRef}>{shownTicks.map((v) => drawTick(v))}</g>
             <g ref={arcLayerRef} />
             {/* Stage totals under the line, e.g. "3 hops". */}
-            {doneStages.filter(inView).map((si) => {
+            {!nonReader && doneStages.filter(inView).map((si) => {
               const s = stageList[si]
               const a = xOf(Math.min(s.from, s.to))
               const b = xOf(Math.max(s.from, s.to))
@@ -959,9 +961,9 @@ const LinedNumberLine = ({
             ))}
         </div>
       )}
-      {earlier.length > 0 && (
+      {earlier.length > 0 && !nonReader && (
         <p className="font-brand-body text-base font-bold text-brand-purple">
-          So far: {earlier.map((si) => stageTotal(stageList[si], skip)).join(', then ')}
+          So far: {earlier.slice(-2).map((si) => stageTotal(stageList[si], skip)).join(', then ')}
         </p>
       )}
       {mode === 'show' && <ShowSteps walk={walk} onReplay={onShowMe} />}

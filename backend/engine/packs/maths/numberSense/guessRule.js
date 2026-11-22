@@ -38,27 +38,27 @@ export const guessRuleScene = (o) => {
     const ruleReasons = {};
     for (const c of choices) {
         const bad = pairs.find((p) => c.apply(p.a) !== p.b);
-        ruleReasons[c.id] = bad ? `Not this one. ${c.text} would turn ${bad.a} into ${c.apply(bad.a)}, but it turned into ${bad.b}.` : `Yes. ${c.text} fits every pair.`;
+        ruleReasons[c.id] = bad ? `${bad.a} must become ${bad.b}.` : 'It fits every pair.';
     }
     const nextReasons = {};
     for (const v of nextChoices)
-        nextReasons[String(v)] = v === nextOut ? `Yes. ${rule.text}: ${nextIn} becomes ${nextOut}.` : `Not this one. Use the rule, ${rule.text}, on ${nextIn}.`;
+        nextReasons[String(v)] = v === nextOut ? `${nextIn} becomes ${nextOut}.` : 'Use the rule again.';
     const steps = [
         choose({
             id: 'rule_which',
-            prompt: 'Which rule turns every number in into the number out?',
+            prompt: 'Which rule fits every pair?',
             options: choices.map((c) => ({ id: c.id, label: c.text })),
             correct: rule.id,
             reasons: ruleReasons,
-            rule: 'Try the rule on every pair. The right rule works for all of them.',
+            rule: 'Try it on every pair.',
         }),
         choose({
             id: 'rule_next',
-            prompt: `What comes out when ${nextIn} goes in?`,
+            prompt: `What comes out of ${nextIn}?`,
             options: nextChoices.map((v) => ({ id: String(v), label: String(v) })),
             correct: String(nextOut),
             reasons: nextReasons,
-            rule: 'Use the rule on the new number.',
+            rule: 'Use the rule again.',
         }),
     ];
     return { tool: 'guess_rule', task: 'rule_guess', grade, level: o.level, seed: o.seed, steps, rule, pairs, choices, nextIn, nextOut, nextChoices };

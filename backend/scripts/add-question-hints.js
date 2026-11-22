@@ -17,6 +17,7 @@ import { generateContent } from '../providers/contentProvider.js';
 import { extractJsonText } from '../admin/services/lessonGeneration/contentFormatter.js';
 import { isTemplateBackedQuiz } from '../utils/quizSessionSize.js';
 import { cleanHint } from '../utils/questionHint.js';
+import { childWordCaps } from '../utils/childWordCaps.js';
 
 const write = process.argv.includes('--write');
 const limitArg = process.argv.find((a) => a.startsWith('--limit='));
@@ -34,7 +35,7 @@ const eligible = (q) =>
   q.options.every((o) => typeof o === 'string');
 
 const buildPrompt = (grade, batch) => `Write one hint per question for Kenyan Grade ${grade} children.
-A hint is a nudge toward the METHOD, at most 12 words, in simple words a child that age can read.
+A hint is a nudge toward the METHOD, at most ${childWordCaps(grade).hint} words, in simple words a child that age can read.
 Say what to notice or try, not the full method. Never state or imply the answer.
 Never use a number or word that is one of the options. Never reword the question as the hint.
 Return ONLY a JSON array: [{"id":"<question id>","hint":"..."}] with one item per question.
@@ -75,7 +76,7 @@ for (const lesson of lessons) {
     for (const item of items) {
       const q = byId.get(item?.id);
       if (!q) continue;
-      const hint = cleanHint(item.hint, q);
+      const hint = cleanHint(item.hint, q, lesson.grade);
       if (!hint) {
         dropped += 1;
         continue;

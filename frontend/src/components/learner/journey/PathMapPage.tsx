@@ -282,7 +282,7 @@ export const PathMapPage = () => {
               key={s.key}
               type="button"
               onClick={() => scrollToSection(i)}
-              className={`inline-flex h-11 shrink-0 snap-start items-center gap-[calc(6_*_var(--ev-s))] md:h-[calc(28_*_var(--ev-s))] rounded-full px-[calc(12_*_var(--ev-s))] text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${cls}`}
+              className={`inline-flex h-14 shrink-0 snap-start items-center gap-[calc(6_*_var(--ev-s))] md:h-[max(56px,calc(28_*_var(--ev-s)))] rounded-full px-[calc(12_*_var(--ev-s))] text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${cls}`}
               style={TEXT_FONT}
             >
               {isDone && <Check size={18} strokeWidth={3.2} color="#5B3FA8" />}

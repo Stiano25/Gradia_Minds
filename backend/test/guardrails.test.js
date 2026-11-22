@@ -9,7 +9,7 @@ import { buildActivity, buildReviewActivity } from '../engine/rules/activity.js'
 import { nextActivity, blankState } from '../engine/rules/path.js';
 import { isValidWordItem } from '../engine/planner.js';
 import { registry } from '../engine/core/registry.js';
-import { narrationProblems, whyForStep, NARRATION_LIMITS } from '../engine/content/engineNarration.js';
+import { narrationProblems, whyForStep, NARRATION_LIMITS, capFor } from '../engine/content/engineNarration.js';
 import { BANNED_PHRASES } from '../engine/content/stepContent.js';
 
 const SEEDS = Array.from({ length: 50 }, (_, i) => i + 1);
@@ -43,10 +43,10 @@ const checkNarration = (step, stage, item, label) => {
   const nar = item.narration;
   assert.ok(nar, `${label}: show item has no narration`);
   const L = NARRATION_LIMITS;
-  assert.deepEqual(narrationProblems(nar), [], `${label}: ${JSON.stringify(nar)}`);
+  assert.deepEqual(narrationProblems(nar, step), [], `${label}: ${JSON.stringify(nar)}`);
   assert.ok(nar.lines.length >= L.minLines && nar.lines.length <= L.maxLines, `${label}: line count`);
-  assert.ok(nar.intro && words(nar.intro) <= L.intro, `${label}: intro missing or too long`);
-  nar.lines.forEach((l) => assert.ok(words(l) <= L.line, `${label}: long line ${l}`));
+  assert.ok(nar.intro && words(nar.intro) <= capFor(step), `${label}: intro missing or too long`);
+  nar.lines.forEach((l) => assert.ok(words(l) <= capFor(step), `${label}: long line ${l}`));
   assert.ok(!/[{}]/.test(textOf(nar)), `${label}: unfilled placeholder`);
   assert.equal(new Set(nar.lines).size, nar.lines.length, `${label}: duplicate lines`);
   assert.notEqual(nar.intro, nar.lines[0], `${label}: intro equals line 1`);
@@ -142,7 +142,7 @@ test('why: every step with a why has words within limits and a decision in the c
   for (const step of map.SKILL_STEPS.filter((s) => s.why)) {
     const w = whyForStep(step);
     assert.ok(w, `${step.id}: why words`);
-    assert.ok(w.childPrompt && words(w.childPrompt) <= NARRATION_LIMITS.childPrompt, `${step.id}: childPrompt ${w.childPrompt}`);
+    assert.ok(w.childPrompt && words(w.childPrompt) <= capFor(step), `${step.id}: childPrompt ${w.childPrompt}`);
     assert.ok(w.explanation && words(w.explanation) <= NARRATION_LIMITS.explanation, `${step.id}: explanation ${w.explanation}`);
     assert.ok(!/[{}]|undefined|NaN/.test(`${w.childPrompt} ${w.explanation}`), `${step.id}: placeholder`);
     if (step.why.decision) for (const d of [step.why.decision, ...(step.why.alsoDecisions || [])]) assert.ok(decisions.has(d), `${step.id}: decision ${d} not in the catalog`);

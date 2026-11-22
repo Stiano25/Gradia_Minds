@@ -1,4 +1,5 @@
 import { cleanHint } from '../../utils/questionHint.js';
+import { childWordCaps, CALM_FALLBACKS, textWithinWords, calmFeedback } from '../../utils/childWordCaps.js';
 import { generateContent } from '../../providers/contentProvider.js';
 import { planEngineItems, isEngineScope, engineScopeCheck,ENGINE_PLAN_VERSION } from '../../engine/planner.js';
 import { buildEngineQuizQuestions } from '../../engine/quizItems.js';
@@ -512,6 +513,10 @@ export const normalizeQuiz = (
       Math.max(options.length - 1, 0)
     );
 
+    // Learner-facing strings keep to the per-grade word caps (5 in Grade 1, 8 in Grades 2-3). Longer text is
+    // dropped and a short calm fallback is used. With no grade known, nothing is dropped (old behaviour).
+    const caps = childWordCaps(gradeNumber);
+    const withinCap = (text, max) => (caps.enforced ? textWithinWords(text, max) : String(text ?? '').trim());
     const distractors = options
       .map((_, optIndex) => {
         if (optIndex === correctAnswerIndex) return null;
@@ -519,9 +524,9 @@ export const normalizeQuiz = (
         return {
           optionIndex: optIndex,
           misconception:
-            fromAi?.misconception ||
-            q.optionExplanations?.[optIndex] ||
-            'Common mix-up for this skill'
+            withinCap(fromAi?.misconception, caps.misconception) ||
+            withinCap(q.optionExplanations?.[optIndex], caps.misconception) ||
+            CALM_FALLBACKS.misconception
         };
       })
       .filter(Boolean);
@@ -529,14 +534,14 @@ export const normalizeQuiz = (
       ? q.optionExplanations
       : [];
     const optionExplanations = options.map((_, optIndex) => {
-      const supplied = String(suppliedOptionExplanations[optIndex] || '').trim();
+      const supplied = withinCap(suppliedOptionExplanations[optIndex], caps.explanation);
       if (supplied) return supplied;
       if (optIndex === correctAnswerIndex) {
-        return String(q.explanation || 'This is the correct answer.').trim();
+        return withinCap(q.explanation, caps.explanation) || CALM_FALLBACKS.explanation;
       }
       return (
         distractors.find((d) => d.optionIndex === optIndex)?.misconception ||
-        'This option does not match the skill.'
+        CALM_FALLBACKS.wrongOption
       );
     });
 
@@ -749,14 +754,14 @@ export const normalizeQuiz = (
       ...(isOddOneOut ? { activity: 'odd_one_out' } : {}),
       options,
       correctAnswerIndex,
-      explanation: q.explanation || '',
-      ...(cleanHint(q.hint, { options, correctAnswerIndex }) ? { hint: cleanHint(q.hint, { options, correctAnswerIndex }) } : {}),
+      explanation: withinCap(q.explanation, caps.explanation),
+      ...(cleanHint(q.hint, { options, correctAnswerIndex }, gradeNumber) ? { hint: cleanHint(q.hint, { options, correctAnswerIndex }, gradeNumber) } : {}),
       // The model now emits one compact distractor reason per wrong option.
       // Expand it locally into the display-space array instead of paying for
       // both distractors[] and optionExplanations[] in every generated item.
       optionExplanations,
-      feedbackCorrect: q.feedbackCorrect || 'Well done!',
-      feedbackIncorrect: q.feedbackIncorrect || 'Review this skill and try again.',
+      feedbackCorrect: calmFeedback(withinCap(q.feedbackCorrect, caps.explanation)) || CALM_FALLBACKS.feedbackCorrect,
+      feedbackIncorrect: calmFeedback(withinCap(q.feedbackIncorrect, caps.explanation)) || CALM_FALLBACKS.feedbackIncorrect,
       difficulty,
       points: Number(q.points) || 15,
       learningOutcomeIndex: outcomeIndex,
@@ -1244,7 +1249,7 @@ Topic: ${ctx.subject.name} · ${ctx.strand.name} · ${ctx.subStrand.name}
 ${buildComplexityBlock(ctx.grade, band, ageGroup)}
 ${avoidBlock}
 Use bloomLevel "understand" or "apply" (mix). Use the same COMPACT shape as the main bank:
-interactionType (multiple_choice, numeric_entry, or drag_to_target), question, options(3-4) and correctAnswerIndex for multiple_choice (options may be {diagramType,params} picture options), or params{a,b,layout:"vertical"}+answerFormula and question "Add." for numeric_entry, or params{a,b,target,objectPool,objectKind}+answerFormula for drag_to_target, explanation (max 16 words), hint (max 12 words: a nudge about what to notice or try, never the answer, never a number from the options, never the question reworded), distractors[{optionIndex,misconception max 8 words}] for MCQ, reviewRationale[{optionIndex,text}] for EVERY MCQ option, learningOutcomeIndex (from the uncovered list), bloomLevel, modality (visual|text_steps|practice), difficulty (easy|intermediate|advanced).
+interactionType (multiple_choice, numeric_entry, or drag_to_target), question, options(3-4) and correctAnswerIndex for multiple_choice (options may be {diagramType,params} picture options), or params{a,b,layout:"vertical"}+answerFormula and question "Add." for numeric_entry, or params{a,b,target,objectPool,objectKind}+answerFormula for drag_to_target, explanation (max ${childWordCaps(ctx.gradeNumber ?? ctx.grade).explanation} words), hint (max ${childWordCaps(ctx.gradeNumber ?? ctx.grade).hint} words: a nudge about what to notice or try, never the answer, never a number from the options, never the question reworded), distractors[{optionIndex,misconception max ${childWordCaps(ctx.gradeNumber ?? ctx.grade).misconception} words}] for MCQ, reviewRationale[{optionIndex,text}] for EVERY MCQ option, learningOutcomeIndex (from the uncovered list), bloomLevel, modality (visual|text_steps|practice), difficulty (easy|intermediate|advanced).
 reviewRationale is admin-review-only: 1-2 sentences, 20-30 words per option, saying precisely why that option is right or exactly what mistake produces it. Keep "explanation" and "misconception" as short as stated — they are learner-facing.
 Only tag a question visual when its content is genuinely visual, and then include a real "diagram" object with specific params. Otherwise use practice or text_steps.
 Do NOT include id, type, points, skillFocus, optionExplanations or feedback fields; the server adds them.

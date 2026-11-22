@@ -2,6 +2,7 @@
  * Content formatting, stem length counting, and title generation utilities
  * for lesson generation.
  */
+import { childWordCaps } from '../../../utils/childWordCaps.js';
 
 export const COMPLEXITY_BANDS = [
   {
@@ -17,7 +18,7 @@ export const COMPLEXITY_BANDS = [
       'No subordinate, temporal or comparative clauses. Never join ideas with "while", "after", "before", "since", "because", "although" or "whereas".',
       'One situation only: no multi-part scenarios, no two cases to compare, no chain of events.',
       'Prefer direct concrete phrasing — "How many ... ?", "Which one ... ?", "What is ... ?".',
-      'The stem must still ASK something. End it with a question mark, or with a direct instruction such as "Find the sum." Never leave it as a bare statement of a situation: "A girl has 61 shillings, finds 7 more." asks nothing and is not acceptable — write "A girl has 61 shillings and finds 7 more. How many now?" as one sentence: "A girl has 61 shillings and finds 7 more — how many?"',
+      'The stem must still ASK something. End it with a question mark, or with a direct instruction such as "Find the sum." Never leave it as a bare statement of a situation: "A girl has 61 shillings, finds 7 more." asks nothing and is not acceptable.',
       'Short does not mean ungrammatical. No comma splices, no dropped verbs, no telegraphic phrasing.',
       'Keep the options short too: a number, a word, or a very short phrase.'
     ]
@@ -54,10 +55,21 @@ export const COMPLEXITY_BANDS = [
 
 const TEEN_BAND = COMPLEXITY_BANDS[COMPLEXITY_BANDS.length - 1];
 
+/**
+ * The band for a grade. Grades 1 to 3 get a tighter stem cap than the band default (5 words in Grade 1, 8 in
+ * Grades 2 and 3, the 22 Nov 2026 child-text rule); Grade 4 and up keep the band's own limit.
+ */
 export const getComplexityBand = (gradeNumber) => {
   const n = Number(gradeNumber);
   if (!Number.isFinite(n)) return TEEN_BAND;
-  return COMPLEXITY_BANDS.find((band) => n <= band.maxGradeNumber) || TEEN_BAND;
+  const band = COMPLEXITY_BANDS.find((b) => n <= b.maxGradeNumber) || TEEN_BAND;
+  const cap = band.constrained && n >= 0 ? childWordCaps(n).stem : null;
+  if (!cap) return band;
+  return {
+    ...band,
+    maxWords: cap,
+    rules: band.rules.map((rule) => rule.replace(/^At most \d+ words in the stem( in total)?\./, `At most ${cap} words in the stem${'$1'}.`))
+  };
 };
 
 export const countStemWords = (stem = '') =>

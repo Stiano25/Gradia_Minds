@@ -3,11 +3,11 @@ import { ALL_MODES, isChildTurn } from '../../core/modes'
 import { usePulse } from '../../core/guide'
 import { DecisionCard } from '../../core/DecisionCard'
 import { missSentence, showSentence, type DecisionPick, type DecisionPoint } from '../../core/decision'
-import { patternChoices, patternHelp, patternSentence, predictedRight, type PatternStep } from '../../core/pattern'
+import { patternChoices, patternHelp, predictedRight, type PatternStep } from '../../core/pattern'
 import type { WalkStep } from '../../core/useWalkthrough'
 import { ShowSteps } from '../ShowSteps'
 import {
-  CHART_RULE,
+  MOVES,
   blankCount,
   chartBand,
   chartBlanks,
@@ -26,10 +26,7 @@ import {
   missingHint,
   patternCells,
   patternKindFor,
-  stageName,
   stagePath,
-  stageSentence,
-  stageWraps,
   wrapNote,
   type ChartOp,
   type ChartStage,
@@ -38,6 +35,7 @@ import {
 import { TOOL_TASKS, placeValueNumbers, placeValueNumbersFit, taskForLevel, type PlaceValueNumbers, type PlaceValueTask } from '../../packs/maths/placeValue/items'
 import { ModeButtons, ToolTitle, answerButtonClass, type PlaceValueToolProps } from './Shell'
 import { popIn, usePvSession } from './session'
+import { useIsNonReader } from '../../core/childText'
 
 /**
  * Hundred chart (pictorial): a grid of numbers, 1 to 100 (Grade 3 uses a page of a hundred at a time: 101 to 200 ... 901 to
@@ -65,10 +63,23 @@ const dirOfTap = (from: number, to: number): MoveDir | null => {
   return null
 }
 
+/** "3 tens and 4 ones": five words at most. */
 const tensOnes = (b: number) => {
   const t = Math.floor(b / 10)
   const o = b % 10
-  return `${b} is ${t} ${t === 1 ? 'ten' : 'tens'}${o ? ` and ${o} ${o === 1 ? 'one' : 'ones'}` : ''}`
+  return `${t} ${t === 1 ? 'ten' : 'tens'}${o ? ` and ${o} ${o === 1 ? 'one' : 'ones'}` : ''}`
+}
+
+/** The move as a short line: "Ten more", "One less 3 times". */
+const moveSay = (s: ChartStage) => {
+  const w = MOVES[s.move].meaning
+  return `${w.charAt(0).toUpperCase()}${w.slice(1)}${s.count > 1 ? ` ${s.count} times` : ''}`
+}
+
+/** One short hint for a blank: "One more than 4". */
+const hintLine = (h: { from: number; move: keyof typeof MOVES }) => {
+  const w = MOVES[h.move].meaning
+  return `${w.charAt(0).toUpperCase()}${w.slice(1)} than ${h.from}`
 }
 
 export const HundredChart = (props: PlaceValueToolProps) => {
@@ -79,6 +90,7 @@ export const HundredChart = (props: PlaceValueToolProps) => {
 
 /** The hops the chart made, drawn like the number line (tens first, then ones), so the two tools are seen to be the same thing. */
 const HopsStrip = ({ stages, from, to }: { stages: ChartStage[]; from: number; to: number }) => {
+  const nonReader = useIsNonReader()
   const W = 320
   const pad = 26
   const weights = stages.map((s) => 1 + Math.min(s.count, 5) * 0.35)
@@ -94,14 +106,14 @@ const HopsStrip = ({ stages, from, to }: { stages: ChartStage[]; from: number; t
   })
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-2">
-      <p className="font-brand-body text-sm font-bold text-brand-purple">The same hops on a number line: tens first, then ones.</p>
+      {nonReader ? null : <p className="font-brand-body text-sm font-bold text-brand-purple">Tens first, then ones.</p>}
       <svg viewBox={`0 0 ${W} 82`} className="block h-auto w-full" role="img" aria-label={`Hops from ${from} to ${to}`}>
         <line x1={pad - 10} x2={W - pad + 10} y1={48} y2={48} stroke="#1E293B" strokeWidth={2.5} strokeLinecap="round" />
         {arcs.map(({ x1, x2, s }, i) => (
           <g key={i}>
             <path d={`M${x1} 44 Q ${(x1 + x2) / 2} 0 ${x2} 44`} fill="none" stroke="#6D28D9" strokeWidth={3} strokeLinecap="round" />
             <text x={(x1 + x2) / 2} y={14} textAnchor="middle" fontSize={11} fontWeight={800} fill="#6D28D9">
-              {stageName(s)}
+              {nonReader ? '' : MOVES[s.move].label}
             </text>
           </g>
         ))}
@@ -130,6 +142,7 @@ const ChartGrid = ({
   onNumbersChange,
   onEvent,
 }: PlaceValueToolProps & { task: PlaceValueTask }) => {
+  const nonReader = useIsNonReader()
   const [variant, setVariant] = useState(seed)
   const [own, setOwn] = useState<PlaceValueNumbers>(() => placeValueNumbers(task, grade, seed))
   const given = numbers ?? own
@@ -210,7 +223,7 @@ const ChartGrid = ({
       : op
         ? `${a} ${op === 'add' ? '+' : '−'} ${b} = ${answer}.`
         : isMissing
-          ? 'All the numbers are in. Each one follows the pattern.'
+          ? 'All the numbers are in.'
           : `We are at ${answer}.`
     S.setSolved(true)
     if (m === 'show') walk.sayLive(say)
@@ -267,14 +280,13 @@ const ChartGrid = ({
   const stageDone = (i: number, helped: boolean) => {
     const stage = stages[i]
     const m = S.modeRef.current
-    const wraps = stageWraps(stage)
     if (i < stages.length - 1) {
-      speak(`${stageSentence(stage)}${wraps.length ? ` ${wraps[0]}` : ''}`, 'good')
+      speak(`Yes it is ${stage.to}.`, 'good')
       later(() => beginStage(i + 1), 1100)
       return
     }
     if (task === 'move') {
-      speak(`${stageSentence(stage)}${wraps.length ? ` ${wraps[0]}` : ''}`, 'good')
+      speak(`Yes it is ${stage.to}.`, 'good')
       later(() => startPattern(helped), 1200)
       return
     }
@@ -291,7 +303,7 @@ const ChartGrid = ({
     setMarker(stage.from)
     setVisited((v) => (v.includes(stage.from) ? v : [...v, stage.from]))
     guide.clear()
-    const tap = `${stageName(stage)}. Tap where you land.`
+    const tap = `${moveSay(stage)}. Tap where you land.`
     const decide = () => {
       if (m === 'try') {
         st.current.moveAsked = true
@@ -327,21 +339,21 @@ const ChartGrid = ({
     const onesFirst = op !== null && i === 0 && stages.length > 1 && v === a + (op === 'add' ? 1 : -1) * stages[1].count
     if (onesFirst && m === 'alone' && !st.current.tensAsked) {
       st.current.tensAsked = true
-      ask(chartTensFirstDecision(op as ChartOp, b), () => S.setSay({ text: `${stageName(stage)}. Tap where you land.` }), 'ones')
+      ask(chartTensFirstDecision(op as ChartOp, b), () => S.setSay({ text: `${moveSay(stage)}. Tap where you land.` }), 'ones')
       return
     }
     const reason = onesFirst
       ? chartTensFirstDecision(op as ChartOp, b).reasons.ones
       : dir
         ? missSentence(point, WORD_DIR[dir])
-        : `That is ${v}. ${stageSentence(stage)}`
+        : 'Have another go.'
     if (m === 'alone' && !st.current.moveAsked) {
       st.current.moveAsked = true
-      ask(point, () => S.setSay({ text: `${stageName(stage)}. Tap where you land.` }), dir ?? undefined)
+      ask(point, () => S.setSay({ text: `${moveSay(stage)}. Tap where you land.` }), dir ?? undefined)
       return
     }
     if (st.current.wrong >= 2) {
-      speak(`Let me move it for you. ${stageSentence(stage)}`, 'bad')
+      speak('I move it for you.', 'bad')
       walkPath(stage, () => stageDone(i, true))
       return
     }
@@ -357,8 +369,7 @@ const ChartGrid = ({
     setLit(patternCells(last.to, kind, grade))
     setPhase('pattern')
     setPat({ step, wrong: [] })
-    const m = S.modeRef.current
-    S.setSay({ text: m === 'try' ? `${patternSentence(step)} What comes next?` : 'Look at the lit numbers. What comes next?' })
+    S.setSay({ text: 'What comes next?' })
     if (helped) guide.miss()
   }
 
@@ -367,7 +378,7 @@ const ChartGrid = ({
     const m = S.modeRef.current
     if (predictedRight(pat.step, v)) {
       S.emitStep({ step: 'check', outcome: pat.wrong.length >= 2 ? 'helped' : 'correct', errorKind: null })
-      S.setSay({ text: `Yes, ${v}. ${pat.step.note}.`, tone: 'good' })
+      S.setSay({ text: `Yes it is ${v}.`, tone: 'good' })
       later(() => complete(m, pat.wrong.length >= 2), 1300)
       setPat(null)
       return
@@ -376,7 +387,7 @@ const ChartGrid = ({
     S.emitStep({ step: 'check', outcome: 'wrong', errorKind: 'calculation' })
     const wrong = [...pat.wrong, v]
     if (wrong.length >= 2) {
-      S.setSay({ text: `${patternSentence(pat.step)} Next is ${pat.step.next}.`, tone: 'bad' })
+      S.setSay({ text: `${pat.step.next} comes next.`, tone: 'bad' })
       setPat(null)
       later(() => complete(m, true), 1800)
       return
@@ -393,7 +404,7 @@ const ChartGrid = ({
     st.current.rowAsked = true
     ask(chartRowDecision(a), () => {
       setRowLit(rowStart)
-      S.setSay({ text: `Count along the row from ${rowStart} to find ${a}.` })
+      S.setSay({ text: `Count along from ${rowStart}.` })
       then?.()
     })
   }
@@ -404,14 +415,14 @@ const ChartGrid = ({
       S.emitDecision(chartPageDecision(a), 'correct', 0, 0)
       setPage(start)
       setPageAsked(true)
-      S.setSay({ text: `${a} is on the page ${chartPageLabel(start)}.`, tone: 'good' })
+      S.setSay({ text: `It is on page ${chartPageLabel(start)}.`, tone: 'good' })
       return
     }
     guide.miss()
     setPage(start)
     ask(chartPageDecision(a), () => {
       setPage(chartPageStart(a))
-      S.setSay({ text: `${a} is on the page ${chartPageLabel(chartPageStart(a))}.` })
+      S.setSay({ text: `It is on page ${chartPageLabel(chartPageStart(a))}.` })
     }, `page_${start}`)
   }
 
@@ -440,7 +451,7 @@ const ChartGrid = ({
       return
     }
     if (st.current.wrong >= 2) {
-      speak(`That is ${v}. Here is ${a}.`, 'bad')
+      speak(`Here is ${a}.`, 'bad')
       setMarker(a)
       setRowLit(rowStart)
       later(() => complete(m, true), 1500)
@@ -448,8 +459,8 @@ const ChartGrid = ({
     }
     speak(
       sameRow
-        ? `${v} is in the right row. ${a} is ${v < a ? 'further along' : 'before it'}: count from ${rowStart}.`
-        : `That is ${v}. ${a} is in the row ${rowStart} to ${rowStart + 9}.`,
+        ? `Count along from ${rowStart}.`
+        : `Try row ${rowStart} to ${rowStart + 9}.`,
       'bad'
     )
   }
@@ -460,7 +471,7 @@ const ChartGrid = ({
     setBlankOpen(v)
     setBlankWrong([])
     const m = S.modeRef.current
-    S.setSay({ text: m === 'try' ? missingHint(v, blanks, grade).say : '' })
+    S.setSay({ text: m === 'try' ? hintLine(missingHint(v, blanks, grade)) : '' })
   }
 
   const fillBlank = (v: number, helped: boolean) => {
@@ -468,7 +479,7 @@ const ChartGrid = ({
     setFilled(next)
     setBlankOpen(null)
     setMarker(v)
-    S.setSay({ text: missingHint(v, blanks, grade).say, tone: 'good' })
+    S.setSay({ text: `Yes it is ${v}.`, tone: 'good' })
     if (blanks.every((x) => next.includes(x))) later(() => complete(S.modeRef.current, helped), 1300)
   }
 
@@ -490,7 +501,7 @@ const ChartGrid = ({
       fillBlank(v, true)
       return
     }
-    S.setSay({ text: `Not quite. ${hint.say}`, tone: 'bad' })
+    S.setSay({ text: hintLine(hint), tone: 'bad' })
   }
 
   // ---- tapping the grid ----------------------------------------------------------------------------------------------------
@@ -526,7 +537,7 @@ const ChartGrid = ({
       return
     }
     if (isMissing) {
-      S.setSay({ text: as === 'try' ? 'Some numbers are missing. Tap one. Look at the numbers beside it.' : '' })
+      S.setSay({ text: as === 'try' ? 'Tap a blank number.' : '' })
       return
     }
     setMarker(a)
@@ -559,7 +570,7 @@ const ChartGrid = ({
       }
       list.push(narrate(chartRowDecision(a)))
       list.push({
-        say: `Count along the row from ${rowStart} to ${a}.`,
+        say: `Count ${rowStart} to ${a}.`,
         run: (done) => {
           setRowLit(rowStart)
           let v = rowStart
@@ -579,11 +590,11 @@ const ChartGrid = ({
       return list
     }
     if (isMissing) {
-      list.push({ say: 'Some numbers are missing. Look at the numbers beside each blank.', run: (done) => { setPhase('work'); later(done, 2200) } })
+      list.push({ say: 'Some numbers are missing.', run: (done) => { setPhase('work'); later(done, 2200) } })
       for (const v of blanks) {
         const hint = missingHint(v, blanks, grade)
         list.push({
-          say: hint.say,
+          say: hintLine(hint),
           run: (done) => {
             setBlankOpen(v)
             later(() => {
@@ -599,7 +610,7 @@ const ChartGrid = ({
       return list
     }
     list.push({
-      say: op ? `${a} ${op === 'add' ? '+' : '−'} ${b}. ${tensOnes(b)}.` : `Start at ${a}. ${CHART_RULE}`,
+      say: op ? `${a} ${op === 'add' ? '+' : '−'} ${b}. ${tensOnes(b)}.` : `Start at ${a}.`,
       run: (done) => {
         setPhase('work')
         setMarker(a)
@@ -611,7 +622,7 @@ const ChartGrid = ({
     stages.forEach((stage) => {
       list.push(narrate(chartMoveDecision(stage.move)))
       list.push({
-        say: stageSentence(stage),
+        say: `${moveSay(stage)}.`,
         run: (done) => {
           setMarker(stage.from)
           walkPath(stage, () => later(done, 600))
@@ -623,7 +634,7 @@ const ChartGrid = ({
       const kind = patternKindFor(last.move)
       const step = chartPattern(last.to, kind, grade)
       list.push({
-        say: `${patternSentence(step)} Next is ${step.next}.`,
+        say: `${step.next} comes next.`,
         run: (done) => {
           setLit(patternCells(last.to, kind, grade))
           later(done, 3200)
@@ -692,7 +703,7 @@ const ChartGrid = ({
   return (
     <div className="space-y-3">
       <ToolTitle title={title} say={S.sayNow} />
-      {phase !== 'none' && showRule && <p className="font-brand-body text-sm font-bold text-brand-purple">{CHART_RULE}</p>}
+      {phase !== 'none' && showRule && !nonReader && stages[stageIdx] && <p className="font-brand-body text-sm font-bold text-brand-purple">{`${MOVES[stages[stageIdx].move].dir.charAt(0).toUpperCase()}${MOVES[stages[stageIdx].move].dir.slice(1)} is ${MOVES[stages[stageIdx].move].meaning}.`}</p>}
       <div className="space-y-2 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-2 sm:p-3">
         {grade >= 3 && (
           <div className="flex flex-wrap items-center gap-2">
@@ -700,7 +711,7 @@ const ChartGrid = ({
             {needPage && childTurn && mode === 'alone' && phase === 'work' && !pageAsked && page !== chartPageStart(a) && (
               <div className="flex flex-wrap gap-1" role="group" aria-label="Pick a page">
                 {Array.from({ length: 10 }, (_, i) => 1 + i * 100).map((p) => (
-                  <button key={p} type="button" onClick={() => pickPage(p)} className="min-h-9 rounded-full border-2 border-brand-purple bg-white px-2 font-brand text-xs font-bold text-brand-purple hover:bg-brand-purple-soft">
+                  <button key={p} type="button" onClick={() => pickPage(p)} className="min-h-14 min-w-14 rounded-full border-2 border-brand-purple bg-white px-2 font-brand text-sm font-bold text-brand-purple hover:bg-brand-purple-soft">
                     {p}
                   </button>
                 ))}
@@ -750,7 +761,6 @@ const ChartGrid = ({
             )
           })}
         </div>
-        {phase === 'none' && mode !== 'show' && <p className="p-1 text-slate-600">Press Show me, Let me try or On my own to start.</p>}
       </div>
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {pat && (

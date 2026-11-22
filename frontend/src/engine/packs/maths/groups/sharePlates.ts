@@ -15,7 +15,7 @@ export type ShareTask = 'share_one' | 'share_groups'
 export const SHARE_TASKS: ShareTask[] = ['share_one', 'share_groups']
 
 export const SHARE_RULE = 'Sharing fairly means every plate gets the same.'
-export const DEAL_RULE = 'Go round the plates in turn. Every plate gets the same.'
+export const DEAL_RULE = 'Go round the plates in turn.'
 
 export type ShareScene = GpSceneBase & {
   tool: 'sharing_plates'
@@ -50,7 +50,7 @@ export const dealSteps = (n: number, chunks: number[], thing: NsThing, idPrefix 
       steps.push({
         id: `${idPrefix}_${k}`,
         kind: 'tap',
-        say: p === 0 ? `Round ${round + 1}: ${amountWords(amount, thing)} for each plate. Touch plate 1.` : `Touch plate ${p + 1}.`,
+        say: p === 0 ? `Touch plate 1: ${amountWords(amount, thing)} each.` : `Touch plate ${p + 1}.`,
         after: p === n - 1 ? `Each plate has ${upTo}.` : undefined,
         point: tapPoint('share_plate_tap', 'Which plate gets the next ones?', DEAL_RULE),
         target: () => plateId(p),
@@ -58,7 +58,7 @@ export const dealSteps = (n: number, chunks: number[], thing: NsThing, idPrefix 
           if (id === plateId(p)) return null
           const g = Number(id.slice(1))
           const had = hist.filter((x) => x === id).length
-          return had > round ? `Plate ${g + 1} has its ${amountWords(amount, thing)} this round. Plate ${p + 1} is next.` : `Plate ${p + 1} is next. We go round in turn.`
+          return had > round ? `Plate ${g + 1} has enough. Try plate ${p + 1}.` : `Plate ${p + 1} is next. We go round.`
         },
         label: (id, hist) => String(chunks.slice(0, hist.filter((x) => x === id).length + 1).reduce((a, c) => a + c, 0)),
       })
@@ -81,11 +81,11 @@ export const shareScene = (o: GpSceneOptions): ShareScene => {
   const steps: NsStep[] = []
 
   if (task === 'share_one') {
-    steps.push(watch('sh_intro', `${total} ${thing.many} to share onto ${n} plates. We give one to each plate, again and again.`, 3000))
+    steps.push(watch('sh_intro', `Share ${total} ${thing.many} onto ${n} plates.`, 3000))
     steps.push(
       choose({
         id: 'share_fair',
-        prompt: 'We want to share fairly. What must be true?',
+        prompt: 'How do we share fairly?',
         options: [
           { id: 'same', label: 'Every plate gets the same' },
           { id: 'first', label: 'The first plate gets the most' },
@@ -94,24 +94,24 @@ export const shareScene = (o: GpSceneOptions): ShareScene => {
         correct: 'same',
         reasons: {
           same: 'Yes. That is fair.',
-          first: 'That is not fair. Everyone must get the same, so we go round the plates in turn.',
-          some: 'That is not fair. Every plate gets some. We go round the plates in turn.',
+          first: 'Not fair. Everyone gets the same.',
+          some: 'Not fair. Every plate gets some.',
         },
         rule: SHARE_RULE,
       })
     )
   } else {
     const c = chunks[0]
-    steps.push(watch('sh_intro', `${total} ${thing.many} to share onto ${n} plates. This time we put ${c} on each plate at once. It is faster.`, 3000))
+    steps.push(watch('sh_intro', `Put ${c} on each plate at once.`, 3000))
     const options = numberOptions(n * c, [n + c, n * c + c, n], 1)
     steps.push(
       choose({
         id: 'share_round_out',
-        prompt: `We put ${c} on each plate. How many ${thing.many} go out in one round?`,
+        prompt: 'How many go out in one round?',
         options: options.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(n * c),
-        reasons: Object.fromEntries(options.map((x) => [String(x), x === n * c ? `Yes. ${n} plates with ${c} each: ${repeatedSum(n, c)} = ${n * c}.` : `${n} plates with ${c} each: ${repeatedSum(n, c)} = ${n * c}.`])),
-        rule: 'Count what goes on every plate in the round.',
+        reasons: Object.fromEntries(options.map((x) => [String(x), x === n * c ? `Yes. ${n} × ${c} = ${n * c}.` : `${n} plates with ${c} each make ${n * c}.`])),
+        rule: 'Count what goes on every plate.',
         after: `${repeatedSum(n, c)} = ${n * c}`,
       })
     )
@@ -127,7 +127,7 @@ export const shareScene = (o: GpSceneOptions): ShareScene => {
       options: options.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(b),
       reasons: Object.fromEntries(
-        options.map((x) => [String(x), x === b ? `Yes. Each plate has ${b}. ${total} shared among ${n} is ${b}.` : x === n ? `${n} is how many plates there are. Count the ${thing.many} on one plate: ${b}.` : `Count the ${thing.many} on one plate. There are ${b}, not ${x}.`])
+        options.map((x) => [String(x), x === b ? `Yes. Each plate has ${b}.` : x === n ? `${n} is how many plates. Count one plate.` : `One plate has ${b}, not ${x}.`])
       ),
       rule: 'Each plate has the same. Count one plate.',
       after: `${total} ÷ ${n} = ${b}`,
@@ -137,8 +137,8 @@ export const shareScene = (o: GpSceneOptions): ShareScene => {
     watch(
       'sh_done',
       task === 'share_one'
-        ? `Each plate has ${b}. ${total} shared among ${n} is ${b}. ${total} ÷ ${n} = ${b}.`
-        : `Each plate has ${b}. Putting ${chunks[0]} at a time is faster, and the answer is the same. ${total} ÷ ${n} = ${b}.`,
+        ? `${total} shared among ${n} is ${b} each.`
+        : `${total} ÷ ${n} = ${b}. Same answer, faster.`,
       3400
     )
   )

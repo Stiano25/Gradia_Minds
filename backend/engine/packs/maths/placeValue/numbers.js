@@ -25,7 +25,7 @@ export const PLACE_WORD = {
     ones: { one: 'one', many: 'ones', label: 'Ones', letter: 'O' },
 };
 /** The one rule every place value tool says. */
-export const TEN_RULE = 'Ten ones make one ten. Ten tens make one hundred.';
+export const TEN_RULE = 'Ten ones make one ten.';
 /** The rule for the thousand piece. */
 export const THOUSAND_RULE = 'Ten hundreds make one thousand.';
 /** The digit in a place (0 when the place is not there). */
@@ -112,12 +112,12 @@ export const zeroNote = (n, k = false) => {
     if (z.length === 0)
         return null;
     const none = z.map((p) => `no ${PLACE_WORD[p].many}`).join(' and no ');
-    return `There are ${none}, so we write 0. The 0 holds the place.`;
+    return `Write 0: ${none}.`;
 };
 /** The sentence a child hears when a digit goes into its column: "The 7 is in the hundreds. 7 hundreds = 700." */
 export const digitInColumn = (digit, place) => digit === 0
-    ? `Nothing in the ${PLACE_WORD[place].many}, so we write 0.`
-    : `The ${digit} is in the ${PLACE_WORD[place].many}. ${columnValueText(digit, place)}.${place === 'hundreds' && digit === 10 ? ` ${THOUSAND_NOTE}` : ''}`;
+    ? `No ${PLACE_WORD[place].many}: write 0.`
+    : `${digit} in ${PLACE_WORD[place].many}. ${columnValueText(digit, place)}.${place === 'hundreds' && digit === 10 ? ` ${THOUSAND_NOTE}` : ''}`;
 /** Build, trade, read and expanded form: Grade 1 10 to 20, Grade 2 10 to 99, Grade 3 100 to 1000 (1000 is 10 hundreds). */
 export const pieceBand = (grade) => {
     const g = Math.trunc(Number(grade));

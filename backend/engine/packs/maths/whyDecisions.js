@@ -13,61 +13,61 @@ const why = (id, tool, methods, grades, prompt, options, correct, rule) => ({
     },
 });
 const WHYS = [
-    why('count_same_moved', 'counting', [], [1, 2, 3], 'Did the number change when we spread them out?', [
-        ['same', 'No, it is still the same number', 'Yes. Nothing was added and nothing was taken away. We only moved them, so there are still the same number.'],
-        ['more', 'Yes, there are more now', 'They only look more because they take up more room. Nothing was added.'],
-        ['fewer', 'Yes, there are fewer now', 'Nothing was taken away. They only moved, so there are not fewer.'],
-    ], 'same', 'Moving things around does not change how many there are.'),
+    why('count_same_moved', 'counting', [], [1, 2, 3], 'Did spreading change how many?', [
+        ['same', 'No, still the same number', 'Nothing added or taken.'],
+        ['more', 'Yes, there are more now', 'They only look more.'],
+        ['fewer', 'Yes, there are fewer now', 'They only moved.'],
+    ], 'same', 'Moving keeps the number.'),
     why('ones_only_change', 'column_board', [], [1, 2, 3], 'Why only the ones change?', [
-        ['ones_only', 'We are only adding ones', 'Yes. We add ones to the ones column. There are no tens to add, so the tens stay the same.'],
-        ['all_change', 'Every column changes', 'The tens have nothing added to them, so they stay the same.'],
-        ['tens_change', 'The tens change most', 'We are not adding any tens. Only the ones change.'],
-    ], 'ones_only', 'Ones go with ones. If we add only ones, only the ones column changes.'),
-    why('tens_only_change', 'column_board', [], [1, 2, 3], 'Why do only the tens change?', [
-        ['tens_only', 'We are only adding tens', 'Yes. A multiple of 10 has 0 ones. Adding 0 ones changes nothing, so only the tens change.'],
-        ['ones_too', 'The ones change too', 'The ones are 0 and 0. Adding nothing leaves the ones as 0.'],
-        ['both', 'Both columns change', 'Only the tens column has anything to add. The ones stay at 0.'],
-    ], 'tens_only', 'Multiples of 10 have 0 ones, so only the tens column changes.'),
-    why('stop_at_ten', 'number_line', ['jump_back_to_ten'], [1, 2, 3], 'Why stop at the ten first?', [
-        ['easy_place', 'A ten is an easy place to count from', 'Yes. A ten is a place we know well. From the ten we can see exactly how much is left to take away.'],
-        ['anywhere', 'We can stop anywhere', 'We could, but then the hops are harder to follow. A ten is the easiest place to land.'],
-        ['far', 'It is the longest hop', 'It is the nearest ten, so it is a short hop. We stop there because a ten is easy to count from.'],
-    ], 'easy_place', 'Hop back to the ten first, then take away what is left.'),
-    why('add_finds_takeaway', 'number_line', ['count_up_missing'], [1, 2, 3], 'Why can adding find a take-away answer?', [
-        ['undo', 'Adding undoes taking away', 'Yes. If we take some away and then add them back, we are where we started. So counting up finds what was taken away.'],
-        ['same_thing', 'Adding and taking away are the same', 'They are not the same, but they undo each other. That is why adding can find the answer.'],
-        ['sometimes', 'It only works sometimes', 'It works every time. Adding always undoes taking away.'],
-    ], 'undo', 'Adding and taking away undo each other. Count up to find what was taken away.'),
+        ['ones_only', 'We only add ones', 'Only ones are added.'],
+        ['all_change', 'Every column changes', 'No tens are added.'],
+        ['tens_change', 'The tens change most', 'We add no tens.'],
+    ], 'ones_only', 'Add ones, ones change.'),
+    why('tens_only_change', 'column_board', [], [1, 2, 3], 'Why do only tens change?', [
+        ['tens_only', 'We only add tens', 'Ten multiples have 0 ones.'],
+        ['ones_too', 'The ones change too', 'Ones are 0 and 0.'],
+        ['both', 'Both columns change', 'Only tens are added.'],
+    ], 'tens_only', 'Only tens change.'),
+    why('stop_at_ten', 'number_line', ['jump_back_to_ten'], [1, 2, 3], 'Why stop at ten first?', [
+        ['easy_place', 'Ten is an easy place', 'Ten is easy to see.'],
+        ['anywhere', 'We can stop anywhere', 'Hops get hard to follow.'],
+        ['far', 'It is the longest hop', 'It is a short hop.'],
+    ], 'easy_place', 'Hop to ten first.'),
+    why('add_finds_takeaway', 'number_line', ['count_up_missing'], [1, 2, 3], 'Why can adding solve take-away?', [
+        ['undo', 'Adding undoes taking away', 'Adding back reaches the start.'],
+        ['same_thing', 'They are the same thing', 'They undo each other.'],
+        ['sometimes', 'It only works sometimes', 'It works every time.'],
+    ], 'undo', 'They undo. Count up.'),
     why('tens_with_tens', 'number_line', ['add_tens_ones'], [2, 3], 'Why add tens with tens?', [
-        ['same_worth', 'Tens are all worth the same', 'Yes. Tens are all worth ten each, so they can be put together. We keep the ones for after.'],
-        ['any_digits', 'We can add any digits together', 'A ten and a one are not worth the same. Add tens with tens and ones with ones.'],
-        ['tens_ones', 'We add the tens to the ones', 'A ten is worth more than a one. We add tens with tens first, then ones.'],
-    ], 'same_worth', 'Add things that are worth the same: tens with tens, ones with ones.'),
-    why('add_checks_takeaway', 'number_line', ['count_up_missing'], [2, 3], 'Why can adding check a take-away?', [
-        ['back_to_start', 'Adding the answer back gets us to the start', 'Yes. Take away, then add the answer back. If we are at the start number again, the take-away was right.'],
-        ['bigger', 'The answer is bigger', 'The answer to a take-away is smaller. We check by adding it back to the number we took away.'],
-        ['cannot', 'It cannot check it', 'It can. Adding undoes taking away, so we should get back to where we began.'],
-    ], 'back_to_start', 'Take away, then add the answer back. Back at the start means it is right.'),
-    why('times_swap_same', 'arrays', [], [2, 3], 'Why is 3 × 4 the same as 4 × 3?', [
-        ['turn', 'Turn the array: it is the same counters', 'Yes. Turn the array and the rows become columns. The counters are the same, so the total is the same.'],
-        ['more', 'The second one has more', 'Both have the same counters. Turning does not add any.'],
-        ['different', 'They are different sums', 'They look different, but turning the array shows they hold the same number.'],
-    ], 'turn', 'Turn an array and the total stays the same: 3 × 4 = 4 × 3.'),
+        ['same_worth', 'Tens are worth the same', 'Each ten is worth ten.'],
+        ['any_digits', 'Add any digits together', 'Ten is worth more.'],
+        ['tens_ones', 'Add tens to ones', 'Add tens first.'],
+    ], 'same_worth', 'Tens with tens.'),
+    why('add_checks_takeaway', 'number_line', ['count_up_missing'], [2, 3], 'Why can adding check?', [
+        ['back_to_start', 'Adding back reaches start', 'Back at start is right.'],
+        ['bigger', 'The answer is bigger', 'Add the answer back.'],
+        ['cannot', 'It cannot check it', 'It can. Adding undoes.'],
+    ], 'back_to_start', 'Add back. Start means right.'),
+    why('times_swap_same', 'arrays', [], [2, 3], 'Why is 3 × 4 = 4 × 3?', [
+        ['turn', 'Turn it: same counters', 'Rows become columns.'],
+        ['more', 'The second one has more', 'Turning adds no counters.'],
+        ['different', 'They are different sums', 'Same number, different look.'],
+    ], 'turn', 'Turning keeps the total.'),
     why('hundreds_with_hundreds', 'column_board', [], [3], 'Why add hundreds with hundreds?', [
-        ['same_worth', 'Hundreds are all worth the same', 'Yes. Hundreds are worth a hundred each. We line up the columns so hundreds go with hundreds.'],
-        ['any_column', 'Any column will do', 'A hundred is worth more than a ten or a one. Each column has its own worth, so we keep them apart.'],
-        ['ones_first', 'Hundreds go with the ones', 'Hundreds are worth much more than ones. Hundreds go with hundreds.'],
-    ], 'same_worth', 'Line up the columns: hundreds with hundreds, tens with tens, ones with ones.'),
-    why('add_finds_gap', 'number_line', ['count_up_missing'], [3], 'Why can adding find the gap?', [
-        ['count_up', 'The gap is how far we count up', 'Yes. The gap is how much we add to the small number to reach the big one. Counting up measures it.'],
-        ['smaller', 'The gap is the smaller number', 'The gap is the space between the two numbers, not one of them. We count up to find it.'],
-        ['cannot', 'Adding cannot find a gap', 'It can. Count up from the small number to the big one. The hops add up to the gap.'],
-    ], 'count_up', 'The gap is how far we count up from the small number to the big one.'),
-    why('array_turn_answer', 'arrays', [], [3], 'Why does turning the array give the same answer?', [
-        ['same_counters', 'It is the same counters in a new shape', 'Yes. Turning only moves the counters round. None are added and none are taken away.'],
-        ['adds', 'Turning adds counters', 'Nothing is added when we turn the array. The count stays the same.'],
-        ['removes', 'Turning takes some away', 'Nothing is taken away when we turn the array. The count stays the same.'],
-    ], 'same_counters', 'Turning an array moves the counters but never adds or takes any away.'),
+        ['same_worth', 'Hundreds are worth the same', 'Each is worth a hundred.'],
+        ['any_column', 'Any column will do', 'Columns differ in worth.'],
+        ['ones_first', 'Hundreds go with the ones', 'Hundreds are worth more.'],
+    ], 'same_worth', 'Line up by worth.'),
+    why('add_finds_gap', 'number_line', ['count_up_missing'], [3], 'Why can adding help?', [
+        ['count_up', 'The gap is counted up', 'Counting up measures the gap.'],
+        ['smaller', 'The gap is smaller', 'It is the space between.'],
+        ['cannot', 'Adding cannot find a gap', 'It can. Hops make it.'],
+    ], 'count_up', 'The gap is the count.'),
+    why('array_turn_answer', 'arrays', [], [3], 'Why does turning keep it?', [
+        ['same_counters', 'Same counters, new shape', 'Turning only moves counters.'],
+        ['adds', 'Turning adds counters', 'Turning adds nothing.'],
+        ['removes', 'Turning takes some away', 'Turning takes nothing away.'],
+    ], 'same_counters', 'Turning only moves counters.'),
 ];
 /** The real decision points (reasons for every option), for a tool or a test. */
 export const WHY_DECISION_POINTS = WHYS.map((w) => w.point);

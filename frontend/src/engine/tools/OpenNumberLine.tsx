@@ -389,7 +389,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     const toX = clampTo(x, w)
     if (toX > x + 1 && dir > 0 && !st.current.shortSaid) {
       st.current.shortSaid = true
-      S.setSay({ text: 'A little longer, so there is room for the number.' })
+      S.setSay({ text: 'Make it longer, so the number fits.' })
     }
     setWin(null)
     jumpTo(toX, h.to, () => landed(i, false))
@@ -414,7 +414,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     stageStartX.current = {}
     goPhase('start')
     setWin(startZone(dir, LO, HI))
-    S.setSay({ text: as === 'try' ? `An open line has no marks. Tap the line to put ${startAt} on it.` : '' })
+    S.setSay({ text: as === 'try' ? `No marks. Tap to put ${startAt} here.` : '' })
   }
 
   // ---- Show me -----------------------------------------------------------------------------------------------------------------
@@ -434,11 +434,11 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     const out: WalkStep[] = []
     stageStartX.current = {}
     out.push({
-      say: 'An open number line has no marks. We only write the numbers we need.',
+      say: 'No marks. We write only some numbers.',
       run: (done) => later(done, 2600),
     })
     out.push({
-      say: `Put ${startAt} on the line. That is where we start.`,
+      say: `Put ${startAt} on. We start here.`,
       run: (done) => {
         const zone = startZone(dir, LO, HI)
         putStart(dir > 0 ? zone.min + 8 : zone.max - 8)
@@ -563,7 +563,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
           </g>
         </svg>
       </div>
-      {showNote && phase !== 'none' && <p className="font-brand-body text-base font-bold text-brand-purple">An open number line is not to scale. We only mark the numbers we need.</p>}
+      {showNote && phase !== 'none' && <p className="font-brand-body text-base font-bold text-brand-purple">Not to scale. We mark only some numbers.</p>}
       {chips.length > 0 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="How big should each hop be?">
           {chips.map((o) => (

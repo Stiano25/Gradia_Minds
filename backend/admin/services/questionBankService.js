@@ -19,6 +19,7 @@ import {
 import { detectTemplatableSkill, outcomesNeedingBank } from '../../utils/templateLadders.js';
 import { resolveInteractionType } from '../../utils/interactionTypes.js';
 import { OBJECT_KINDS } from '../../utils/objectKinds.js';
+import { childWordCaps } from '../../utils/childWordCaps.js';
 import { QuestionBankEntry, QuestionBankServe } from '../../models/QuestionBankEntry.js';
 
 export { isColumnArithmeticTopic, isFractionTopic };
@@ -39,6 +40,7 @@ export const buildBankGenerationPrompt = (ctx, count, quizExemplarsBlock) => {
   const { grade, ageGroup, subject, strand, subStrand, outcomesBlock, complexityBand } = ctx;
   const profile = ctx.profile || getSubjectProfile(subject?.name);
   const diagramTypeList = (profile.allowedDiagramTypes || ['labeled_boxes']).join('|');
+  const caps = childWordCaps(ctx.gradeNumber ?? grade);
   const ceiling = complexityBand?.constrained
     ? `GRADE COMPLEXITY CEILING: at most ${complexityBand.maxSentences} sentence(s) and ${complexityBand.maxWords} words per stem.`
     : `Write clearly for ${ageGroup} (Grade ${grade}).`;
@@ -77,9 +79,9 @@ COMPACT QUESTION SHAPE — include ONLY:
 - for matching_pairs: left[], right[], correctPairs:[[leftIndex,rightIndex],...]; options must be []
 - for numeric_entry: params {a,b,layout:"vertical",operation} and answerFormula when this is column add/subtract; otherwise params for the scalar answer; options must be []
 - for drag_to_target: activity "count_into_box", params {a,b,target,objectPool,objectKind}, answerFormula; options may be []
-- explanation (max 16 words)
-- hint (max 12 words: a nudge about what to notice or try, never the answer, never a number from the options, never the question reworded)
-- distractors:[{"optionIndex","misconception":"max 8 words"}] for wrong MCQ options
+- explanation (max ${caps.explanation} words)
+- hint (max ${caps.hint} words: a nudge about what to notice or try, never the answer, never a number from the options, never the question reworded)
+- distractors:[{"optionIndex","misconception":"max ${caps.misconception} words"}] for wrong MCQ options
 - reviewRationale:[{"optionIndex","text"}] for EVERY MCQ option, correct and wrong
 - learningOutcomeIndex, bloomLevel (recall|understand|apply|reason), modality (visual|text_steps|practice), difficulty (easy|intermediate|advanced)
 Do NOT include id, type, template, or feedback fields.
@@ -93,7 +95,7 @@ Match diagram type to topic:
 ${profile.diagramGuidance || ''}
 ${profile.mathRule || ''}
 Do not force pictures onto abstract number comparisons ("which number is bigger") or bare symbolic math.
-Keep learner-facing strings concise. Complete valid JSON only. No markdown fences.`;
+Keep learner-facing strings concise and calm: no "Well done", no exclamation marks. Explanation, hint and misconception over their word limit are dropped by the server. Complete valid JSON only. No markdown fences.`;
 };
 
 const toBankRow = (normalizedQuestion, ctx, { status, styleSourceNote, qaFlagged, qaIssue, flaggedNearDuplicate, rejectReason }) => ({

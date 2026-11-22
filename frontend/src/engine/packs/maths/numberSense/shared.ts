@@ -136,7 +136,7 @@ export const tapPoint = (id: string, prompt: string, rule: string): DecisionPoin
     { id: 'other', label: 'Another one' },
   ],
   correct: 'right',
-  reasons: { right: 'Yes. That is the one.', other: 'That is not the one. Look again.' },
+  reasons: { right: 'Yes. That is the one.', other: 'Not this one. Look again.' },
   rule,
 })
 

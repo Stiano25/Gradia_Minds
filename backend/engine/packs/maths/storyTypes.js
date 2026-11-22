@@ -22,19 +22,19 @@ const joining = {
     },
     questions2: ['How many [in all]?', 'How many [altogether]?'],
     hints: {
-        which_story: 'Some, then more come. It gets bigger.',
-        build: 'Make the first group, then add the second group.',
+        which_story: 'More come. It gets bigger.',
+        build: 'Make a group. Add more.',
         asked: {
             result: 'We want the total.',
-            change: 'We want how many more came.',
-            start: 'We want how many there were at first.',
+            change: 'We want how many came.',
+            start: 'We want the starting number.',
         },
     },
     templates: {},
 };
 const takingAway = {
     id: 'taking_away',
-    label: 'Taking away: some, then some go',
+    label: 'Taking away: some go away',
     roles: [
         { id: 'start', label: 'Start' },
         { id: 'change', label: 'Change' },
@@ -53,12 +53,12 @@ const takingAway = {
     },
     questions2: ['How many are [left]?', 'How many are there now?'],
     hints: {
-        which_story: 'Some, then some go. It gets smaller.',
-        build: 'Make the group, then take some away.',
+        which_story: 'Some go. It gets smaller.',
+        build: 'Make a group. Take some.',
         asked: {
-            result: 'We want how many are left.',
-            change: 'We want how many went away.',
-            start: 'We want how many there were at first.',
+            result: 'We want what is left.',
+            change: 'We want how many went.',
+            start: 'We want the starting number.',
         },
     },
     templates: {},
@@ -84,7 +84,7 @@ const partWhole = {
     questions2: ['How many [in all]?', 'How many [altogether]?'],
     hints: {
         which_story: 'Two parts make a whole.',
-        build: 'Fill the two parts of the bar.',
+        build: 'Fill the two parts.',
         asked: {
             whole: 'We want the whole.',
             part: 'We want the missing part.',
@@ -94,7 +94,7 @@ const partWhole = {
 };
 const comparing = {
     id: 'comparing',
-    label: 'Comparing: how many more or fewer',
+    label: 'Comparing: more or fewer',
     roles: [
         { id: 'big', label: 'Bigger group' },
         { id: 'small', label: 'Smaller group' },
@@ -114,17 +114,17 @@ const comparing = {
     // ("How many more?"). "How many fewer?" would leave the child asking: fewer than whom?
     questions2: ['[how many more]?'],
     hints: {
-        which_story: 'Two groups to compare. We ask how many more.',
-        build: 'Line up the two groups. The extra ones are the gap. Take the small number from the big number.',
+        which_story: 'Compare the two groups.',
+        build: 'Take small from big.',
         asked: {
-            diff: 'We want how many more. That is the gap between the two groups.',
+            diff: 'We want how many more.',
         },
     },
     templates: {},
 };
 const equalGroups = {
     id: 'equal_groups',
-    label: 'Equal groups: the same number in every group',
+    label: 'Equal groups: same in each',
     roles: [
         { id: 'groups', label: 'Groups' },
         { id: 'size', label: 'In each group' },
@@ -142,10 +142,10 @@ const equalGroups = {
     },
     questions2: ['How many [altogether]?', 'How many [in all]?'],
     hints: {
-        which_story: 'Every group has the same number in it. They are equal groups.',
-        build: 'Make the groups. Put the same number in each one. Then count them all.',
+        which_story: 'Every group is the same.',
+        build: 'Make equal groups.',
         asked: {
-            result: 'We want the total in all the groups.',
+            result: 'We want the total.',
         },
     },
     templates: {},
@@ -168,12 +168,12 @@ const sharing = {
     questions: {
         each: ['How many {thing} does [each] {c} get?', 'How many {thing} will [each] {c} get?'],
     },
-    questions2: ['How many does [each] {c} get?', 'How many will [each] one get?'],
+    questions2: ['How many does [each] {c} get?', 'How many will [each] get?'],
     hints: {
-        which_story: 'The things are shared out so everyone gets the same. That is sharing.',
-        build: 'Make the total. Share them out one at a time until none are left. Count what each one has.',
+        which_story: 'Everyone gets the same.',
+        build: 'Make the total. Share.',
         asked: {
-            each: 'We want how many each one gets.',
+            each: 'We want each share.',
         },
     },
     templates: {},
@@ -278,7 +278,7 @@ joining.templates = {
             change: 'Next, {n:change} [more] were bought.',
             change_x: 'Next, some [more] were bought.',
             result: 'Now there are {n:result} {thing}.',
-            q_change: 'How many [more] were bought next?',
+            q_change: 'How many [more] were bought?',
         },
     ],
 };

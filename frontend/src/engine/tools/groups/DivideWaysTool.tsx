@@ -30,7 +30,7 @@ export const DivideWaysTool = ({ task = 'divide_say', n, b, grade = 2, seed = 1,
   const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'pictorial', toolLevel: level, methodId: `divide_ways_${scene.task}`, modes, autoStart, onEvent })
   const target = nextTarget(run)
   const idOf = (id: string) => scene.steps.findIndex((s) => s.id === id)
-  const { n: groups, b: each, total, thing, sentence } = scene
+  const { n: groups, b: each, total, thing } = scene
   const started = run.idx >= 0
   const answerStep = scene.task === 'divide_bar' ? 'div_part' : 'div_each'
   const answered = run.done > idOf(answerStep)
@@ -39,7 +39,7 @@ export const DivideWaysTool = ({ task = 'divide_say', n, b, grade = 2, seed = 1,
   const partW = (BAR_X1 - BAR_X0) / groups
 
   const title = `${total} ÷ ${groups} = ${answered ? each : '?'}`
-  const words = `${total} ${thing.many} shared into ${groups} equal groups${answered ? `. ${each} in each group` : ''}`
+  const words = answered ? `${each} in each group` : `${total} ${thing.many} into ${groups} groups`
 
   const used = run.hist
   const labelOf = (id: string) => scene.tiles.find((t) => t.id === id)?.label ?? ''
@@ -119,7 +119,7 @@ export const DivideWaysTool = ({ task = 'divide_say', n, b, grade = 2, seed = 1,
       ) : (
         <SumLine>{`${total} ÷ ${groups} = ${answered ? each : '?'}`}</SumLine>
       )}
-      {scene.task === 'divide_say' && run.done > idOf('div_read') && <WordsLine>{`${sentence}: ${total} shared into ${groups} groups is ${each} in each.`}</WordsLine>}
+      {scene.task === 'divide_say' && run.done > idOf('div_read') && <WordsLine>{`${total} shared into ${groups} is ${each} each.`}</WordsLine>}
 
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} />
     </div>

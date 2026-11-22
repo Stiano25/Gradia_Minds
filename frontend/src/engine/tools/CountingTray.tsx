@@ -14,6 +14,7 @@ import { ALL_MODES, ALONE_LINE, MODE_LABELS, isChildTurn, type OfferedMode } fro
 import { carryHand, hideHand, useGuide, usePulse } from '../core/guide'
 import { GuideHand, GuideOutline } from '../core/GuideMarks'
 import { ModeControls } from '../core/SystemDriven'
+import { useIsNonReader } from '../core/childText'
 
 /**
  * Block B — Tool: counting tray. Plays "count all" (add) and "take away" (subtract).
@@ -96,6 +97,7 @@ export const CountingTray = ({
   const onEventRef = useRef(onEvent)
   onEventRef.current = onEvent
 
+  const nonReader = useIsNonReader()
   const [mode, setMode] = useState<ToolMode>('idle')
   const modeRef = useRef<ToolMode>('idle')
   const guide = useGuide(mode)
@@ -118,7 +120,7 @@ export const CountingTray = ({
 
   // ---- Layout -------------------------------------------------------------
   const W = width || 480
-  const size = Math.max(28, Math.min(44, W / 14))
+  const size = Math.max(56, Math.min(64, W / 10))
   const zoneW = (W - SIGN_W) / 2
   const A = trayGrid(zoneW, Math.max(1, n.a), size)
   const B = trayGrid(zoneW, Math.max(1, n.b), size)
@@ -263,17 +265,15 @@ export const CountingTray = ({
   }
 
   // ---- Show me (I do) -----------------------------------------------------
-  const upTo = (k: number) => Array.from({ length: k }, (_, c) => c + 1).join(', ')
-
-  const addSteps = (): WalkStep[] => {
-    const first = `First group: ${n.a} ${name(n.a)}.`
-    const second = `Second group: ${n.b} ${name(n.b)}.`
+    const addSteps = (): WalkStep[] => {
+    const first = `${n.a} ${name(n.a)}.`
+    const second = `${n.b} more ${name(n.b)}.`
     return [
       {
         say: first,
         run: (done) => {
           const t = appear(0, n.a)
-          later(() => countThese(range(0, n.a), () => (setLabels((l) => ({ ...l, a: n.a })), done()), 150, (c) => walk.sayLive(`${first} ${c.join(', ')}`)), t)
+          later(() => countThese(range(0, n.a), () => (setLabels((l) => ({ ...l, a: n.a })), done()), 150, (c) => walk.sayLive(String(c[c.length - 1]))), t)
         },
       },
       {
@@ -281,19 +281,19 @@ export const CountingTray = ({
         run: (done) => {
           setShowSign(true)
           const t = appear(n.a, total)
-          later(() => countThese(range(n.a, total), () => (setLabels((l) => ({ ...l, b: n.b })), done()), 150, (c) => walk.sayLive(`${second} ${c.join(', ')}`)), t)
+          later(() => countThese(range(n.a, total), () => (setLabels((l) => ({ ...l, b: n.b })), done()), 150, (c) => walk.sayLive(String(c[c.length - 1]))), t)
         },
       },
       {
-        say: `${n.a} and ${n.b}. Plus means we put them together.`,
+        say: 'Put them together.',
         run: (done) => {
           join()
           later(done, 1100)
         },
       },
       {
-        say: 'Now count them all:',
-        run: (done) => countThese(range(0, total), done, 150, (c) => walk.sayLive(`Now count them all: ${c.join(', ')}`)),
+        say: 'Count them all.',
+        run: (done) => countThese(range(0, total), done, 150, (c) => walk.sayLive(String(c[c.length - 1]))),
         pause: 900,
       },
       {
@@ -308,17 +308,17 @@ export const CountingTray = ({
   }
 
   const subSteps = (): WalkStep[] => {
-    const first = `Here are ${n.a} ${name(n.a)}.`
+    const first = `${n.a} ${name(n.a)}.`
     return [
       {
         say: first,
         run: (done) => {
           const t = appear(0, n.a)
-          later(() => countThese(range(0, n.a), () => (setLabels({ a: n.a }), done()), 150, (c) => walk.sayLive(`${first} ${c.join(', ')}`)), t)
+          later(() => countThese(range(0, n.a), () => (setLabels({ a: n.a }), done()), 150, (c) => walk.sayLive(String(c[c.length - 1]))), t)
         },
       },
       {
-        say: `Take away ${n.b}. Minus means we take some away.`,
+        say: `Take away ${n.b}.`,
         run: (done) => {
           clearBadges()
           setShowSign(true)
@@ -343,7 +343,7 @@ export const CountingTray = ({
                 carry: 0.6,
                 onGrab: () => {
                   takeAway(item)
-                  walk.sayLive(`Take away ${n.b}: ${upTo(k + 1)}`)
+                  walk.sayLive(`Take away ${n.b}.`)
                 },
                 onDone: () => {
                   if (k + 1 < n.b) carry(k + 1)
@@ -359,11 +359,11 @@ export const CountingTray = ({
         },
       },
       {
-        say: answer === 0 ? 'None are left.' : 'Count what is left:',
+        say: answer === 0 ? 'None are left.' : 'Count what is left.',
         run: (done) => {
           const end = () => (setLabels({ a: answer, b: n.b }), done())
           if (answer === 0) later(end, 500)
-          else countThese(range(0, answer), end, 150, (c) => walk.sayLive(`Count what is left: ${c.join(', ')}`))
+          else countThese(range(0, answer), end, 150, (c) => walk.sayLive(String(c[c.length - 1])))
         },
         pause: 900,
       },
@@ -395,12 +395,12 @@ export const CountingTray = ({
       setShowSign(true)
       appear(0, total)
       setPhase('countA')
-      setSay({ text: `Tap each ${name(1)} in the first group to count.` })
+      setSay({ text: 'Tap each one to count.' })
     } else {
       appear(0, n.a)
       setLabels({ a: n.a })
       setPhase('remove')
-      setSay({ text: `Tap ${n.b} ${name(n.b)} to take them away.` })
+      setSay({ text: `Take away ${n.b} ${name(n.b)}.` })
     }
   }
   const onTry = () => begin('try')
@@ -433,13 +433,13 @@ export const CountingTray = ({
 
   /** The words for the move the child is on (shown again after a miss). */
   const instruction = () => {
-    if (phase === 'countA') return `Tap each ${name(1)} in the first group to count.`
-    if (phase === 'countB') return 'Now count the other group.'
+    if (phase === 'countA') return 'Tap each one to count.'
+    if (phase === 'countB') return 'Count the other group.'
     if (phase === 'remove') {
       const left = n.b - taken.length
-      return `Tap ${left} ${name(left)} to take them away.`
+      return `Take away ${left} ${name(left)}.`
     }
-    if (phase === 'count') return 'Tap each one that is left to count.'
+    if (phase === 'count') return 'Count what is left.'
     return adding ? 'How many altogether?' : 'How many are left?'
   }
 
@@ -458,7 +458,7 @@ export const CountingTray = ({
       if (c === n.a) {
         setLabels({ a: n.a })
         setPhase('countB')
-        setSay({ text: `${n.a}! Now count the other group.`, tone: 'good' })
+        setSay({ text: 'Count the other group.', tone: 'good' })
       }
     } else if (phase === 'countB') {
       const c = counted(n.a, total) + 1
@@ -466,7 +466,7 @@ export const CountingTray = ({
       if (c === n.b) {
         setLabels({ a: n.a, b: n.b })
         onEventRef.current?.({ type: 'step_done', step: 0, helped: false })
-        setSay({ text: `${n.a} and ${n.b}. Let's put them together.`, tone: 'good' })
+        setSay({ text: 'Put them together.', tone: 'good' })
         later(() => {
           join()
           setPhase('answer')
@@ -484,7 +484,7 @@ export const CountingTray = ({
           setSay({ text: 'How many are left?' })
         } else {
           setPhase('count')
-          setSay({ text: 'Good. Now tap each one that is left to count.', tone: 'good' })
+          setSay({ text: 'Count what is left.', tone: 'good' })
         }
       } else {
         setSay({ text: `${left} more to take away.` })
@@ -503,7 +503,7 @@ export const CountingTray = ({
   const onPick = (v: number) => {
     if (v === answer) {
       onEventRef.current?.({ type: 'step_done', step: 1, helped: wrong.length >= 2 })
-      setSay({ text: `Well done! ${sum} = ${answer}.`, tone: 'good' })
+      setSay({ text: `${sum} = ${answer}.`, tone: 'good' })
       finish(modeRef.current)
       return
     }
@@ -512,11 +512,11 @@ export const CountingTray = ({
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) {
-      setSay({ text: `There are ${answer}. ${sum} = ${answer}.` })
+      setSay({ text: `${sum} = ${answer}.` })
       onEventRef.current?.({ type: 'step_done', step: 1, helped: true })
       finish(modeRef.current)
     } else {
-      setSay({ text: 'Not quite. Count them again.', tone: 'bad' })
+      setSay({ text: 'Count them again.', tone: 'bad' })
       clearBadges()
       later(() => countThese(adding ? range(0, total) : range(0, total).filter((k) => !taken.includes(k)), () => {}), 200)
     }
@@ -595,10 +595,10 @@ export const CountingTray = ({
                 className={`absolute rounded-full px-3 py-0.5 font-brand text-lg font-extrabold ${adding ? 'bg-brand-sun text-brand-ink' : 'bg-slate-500 text-white'}`}
                 style={{ left: zoneB.x + zoneB.w / 2, bottom: 12, transform: 'translateX(-50%)' }}
               >
-                {adding ? labels.b : `${labels.b} taken away`}
+                {adding || nonReader ? labels.b : `${labels.b} taken away`}
               </span>
             )}
-            {!adding && labels.b === undefined && (
+            {!adding && !nonReader && labels.b === undefined && (
               <span
                 className="absolute font-brand-body text-sm font-bold text-slate-400"
                 style={{ left: zoneB.x + zoneB.w / 2, bottom: 14, transform: 'translateX(-50%)' }}
@@ -620,7 +620,7 @@ export const CountingTray = ({
                 itemRefs.current[i] = el
               }}
               className="absolute left-0 top-0"
-              style={{ width: size, height: size, minWidth: 44, minHeight: 44, opacity: 0 }}
+              style={{ width: size, height: size, minWidth: 56, minHeight: 56, opacity: 0 }}
             >
               <button
                 type="button"

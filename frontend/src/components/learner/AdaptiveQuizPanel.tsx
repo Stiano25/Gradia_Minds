@@ -437,7 +437,7 @@ export const AdaptiveQuizPanel = ({
               <button
                 type="button"
                 onClick={onRetake}
-                className="min-h-12 rounded-full bg-brand-purple px-5 font-outfit text-base font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                className="min-h-14 rounded-full bg-brand-purple px-5 font-outfit text-base font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
               >
                 Try this lesson again
               </button>
@@ -495,7 +495,7 @@ export const AdaptiveQuizPanel = ({
               onClick={toggleSound}
               aria-pressed={soundOn}
               aria-label={soundOn ? 'Turn sound off' : 'Turn sound on'}
-              className="grid place-items-center min-h-12 min-w-12 rounded-full text-ev-muted hover:bg-ev-line/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ev-blue/40"
+              className="grid place-items-center min-h-14 min-w-14 rounded-full text-ev-muted hover:bg-ev-line/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ev-blue/40"
             >
               {soundOn ? <SpeakerHigh className="w-5 h-5" /> : <SpeakerSlash className="w-5 h-5" />}
             </button>
@@ -551,7 +551,7 @@ export const AdaptiveQuizPanel = ({
           <button
             type="button"
             onClick={() => setHintOpenFor(question.id)}
-            className="min-h-12 rounded-full border-2 border-brand-sun px-5 font-outfit text-base font-bold text-brand-ink hover:bg-brand-sun/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+            className="min-h-14 rounded-full border-2 border-brand-sun px-5 font-outfit text-base font-bold text-brand-ink hover:bg-brand-sun/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
           >
             Need a hint?
           </button>

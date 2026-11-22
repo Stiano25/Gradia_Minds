@@ -12,7 +12,7 @@ import { choose, fresh, gradeOf, numberOptions, pickThing, shuffled, watch, type
 export type WordsTask = 'words_match' | 'words_build' | 'words_tricky'
 export const WORDS_TASKS: WordsTask[] = ['words_match', 'words_build', 'words_tricky']
 
-export const WORDS_RULE = 'The word, the numeral and the things say the same number.'
+export const WORDS_RULE = 'Word, numeral, things: same number.'
 
 /** What a tricky word is mixed up with: teen against ty, and the special words. */
 export const TRICKY_NS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 30, 40, 50, 60, 70, 80, 90]
@@ -48,14 +48,14 @@ export const lookAlikeNumber = (n: number): number | null => {
 }
 
 /** "Teen means ten and some more." / "Ty means tens." / ''. */
-export const endingNote = (n: number) => (isTeen(n) ? 'Teen means ten and some more.' : isTyNumber(n) ? 'Ty means tens.' : '')
+export const endingNote = (n: number) => (isTeen(n) ? 'Teen means ten and more.' : isTyNumber(n) ? 'Ty means tens.' : '')
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 const SPECIAL: Record<number, { wrong: string[]; note: string }> = {
-  11: { wrong: ['oneteen', 'tenone'], note: 'Eleven is a special word. It is 10 and 1. We do not say "oneteen".' },
-  12: { wrong: ['twoteen', 'twenty'], note: 'Twelve is a special word. It is 10 and 2. We do not say "twoteen". Twenty is 20.' },
-  15: { wrong: ['fiveteen', 'fifty'], note: '"Fif" is a short way to say five. Fifteen is 10 and 5. We do not say "fiveteen". Fifty is 50.' },
+  11: { wrong: ['oneteen', 'tenone'], note: 'Eleven is 10 and 1.' },
+  12: { wrong: ['twoteen', 'twenty'], note: 'Twelve is 10 and 2.' },
+  15: { wrong: ['fiveteen', 'fifty'], note: 'Fifteen is 10 and 5.' },
 }
 
 export type WordsScene = NsSceneBase & {
@@ -90,17 +90,16 @@ const wordOptions = (n: number, conf: number | null): number[] => {
 
 const matchSteps = (n: number, word: string, from: WordsScene['from'], thing: NsThing, useBlocks: boolean): NsStep[] => {
   const conf = lookAlikeNumber(n)
-  const note = endingNote(n)
   const numeralStep = (prompt: string, why: string) => {
     const opts = numeralOptions(n, conf)
     const reasons: Record<string, string> = {}
-    for (const x of opts) reasons[String(x)] = x === n ? `Yes. ${why}` : `${x} is "${numberToWords(x)}". We want ${n}. ${endingNote(n) || `The word is "${word}".`}`
+    for (const x of opts) reasons[String(x)] = x === n ? `Yes. ${why}` : `${x} is "${numberToWords(x)}".`
     return choose({ id: 'word_numeral', prompt, options: opts.map((x) => ({ id: String(x), label: String(x) })), correct: String(n), reasons, rule: WORDS_RULE, after: `${word} is ${n}.` })
   }
   const wordStep = (prompt: string) => {
     const opts = wordOptions(n, conf)
     const reasons: Record<string, string> = {}
-    for (const x of opts) reasons[String(x)] = x === n ? `Yes. ${n} is "${word}".` : `"${numberToWords(x)}" is ${x}. We want ${n}. ${note}`.trim()
+    for (const x of opts) reasons[String(x)] = x === n ? `Yes. ${n} is "${word}".` : `"${numberToWords(x)}" is ${x}.`
     return choose({
       id: 'word_word',
       prompt,
@@ -112,8 +111,8 @@ const matchSteps = (n: number, word: string, from: WordsScene['from'], thing: Ns
     })
   }
   const setLine = useBlocks ? 'tens and ones' : thing.many
-  const done = watch('words_done', `${capital(word)} is ${n}. Count the ${setLine}: ${n}.`, 3200)
-  if (from === 'set') return [numeralStep(`How many ${useBlocks ? 'are there' : thing.many + '?'} Count them.`, `We count ${n}.`), wordStep(`Which word says ${n}?`), done]
+  const done = watch('words_done', `${capital(word)} is ${n}.`, 3200)
+  if (from === 'set') return [numeralStep(`How many ${useBlocks ? 'are there' : thing.many}?`, `We count ${n}.`), wordStep(`Which word says ${n}?`), done]
   if (from === 'numeral') return [wordStep(`Which word says ${n}?`), watch('words_set', `Now count the ${setLine}.`, 1800), done]
   return [numeralStep(`Which number is "${word}"?`, `"${word}" is ${n}.`), watch('words_set', `Now count the ${setLine}.`, 1800), done]
 }
@@ -128,15 +127,15 @@ const buildSteps = (n: number, word: string) => {
     opts.sort((a, b) => a - b)
     const reasons: Record<string, string> = {}
     for (const x of opts) reasons[String(x)] = x === right ? rightWhy : why(x)
-    return choose({ id, prompt, options: opts.map((x) => ({ id: String(x), label: String(x) })), correct: String(right), reasons, rule: 'Break the word into parts. Each part has a value.', after: rightWhy.replace(/^Yes\. /, '') })
+    return choose({ id, prompt, options: opts.map((x) => ({ id: String(x), label: String(x) })), correct: String(right), reasons, rule: 'Break the word into parts.', after: rightWhy.replace(/^Yes\. /, '') })
   }
   const textQ = (id: string, prompt: string, options: { id: string; label: string }[], correct: string, reasons: Record<string, string>, after: string) =>
-    choose({ id, prompt, options, correct, reasons, rule: 'Break the word into parts. Each part has a value.', after })
+    choose({ id, prompt, options, correct, reasons, rule: 'Break the word into parts.', after })
 
   if (isTeen(n)) {
     const ones = n - 10
     const stem = TEEN_STEM[ones]
-    const stemNote = stem === numberWord(ones) ? '' : ` "${stem}" is a short way to say ${numberWord(ones)}.`
+    const stemNote = stem === numberWord(ones) ? '' : `"${stem}" is short for ${numberWord(ones)}.`
     sentence = `${word} = ${stem} + teen = 10 + ${ones}`
     parts.push({ text: stem, value: String(ones), at: 2 }, { text: 'teen', value: '10', at: 1 })
     steps.push(
@@ -150,19 +149,19 @@ const buildSteps = (n: number, word: string) => {
         ],
         'ten',
         {
-          ten: `Yes. Teen means ten. ${word} has a ten and some ones.`,
-          ones: `${word} is more than 9. It has a ten as well. Teen means ten.`,
-          hundred: `A hundred is much bigger. ${word} is less than 20. Teen means ten.`,
+          ten: 'Yes. Teen means ten.',
+          ones: 'It has a ten too.',
+          hundred: 'Teen is not a hundred.',
         },
         'Teen means ten.'
       ),
-      valueQ('build_part', `What does "${stem}" tell us in ${word}?`, ones, ones + 1, ones - 1, `Yes. "${stem}" tells the ones: ${ones}.${stemNote}`, (x) => `"${stem}" is ${ones}, not ${x}.${stemNote}`),
-      valueQ('build_total', `10 + ${ones} = ?`, n, ones * 10 + 1, ones, `Yes. ${sentence} = ${n}.`, (x) => (x === ones ? `${x} is only the ones. ${word} has the ten too: 10 + ${ones}.` : `${x} is "${numberToWords(x)}". One ten and ${ones} ones is ${n}.`))
+      valueQ('build_part', `What is "${stem}" in ${word}?`, ones, ones + 1, ones - 1, stemNote || `Yes. "${stem}" is ${ones}.`, (x) => `"${stem}" is ${ones}, not ${x}.`),
+      valueQ('build_total', `10 + ${ones} = ?`, n, ones * 10 + 1, ones, `Yes. 10 + ${ones} = ${n}.`, (x) => (x === ones ? `${x} is only the ones.` : `${x} is "${numberToWords(x)}".`))
     )
   } else if (isTyNumber(n)) {
     const d = n / 10
     const stem = TY_STEM[d]
-    const stemNote = stem === numberWord(d) ? '' : ` "${stem}" is a short way to say ${numberWord(d)}.`
+    const stemNote = stem === numberWord(d) ? '' : `"${stem}" is short for ${numberWord(d)}.`
     sentence = `${word} = ${stem} + ty = ${d} tens`
     parts.push({ text: stem, value: String(d), at: 2 }, { text: 'ty', value: 'tens', at: 1 })
     steps.push(
@@ -176,14 +175,14 @@ const buildSteps = (n: number, word: string) => {
         ],
         'tens',
         {
-          tens: `Yes. Ty means tens. ${word} is some tens.`,
-          ones: `${word} is more than 9. Ty is not ones. Ty means tens.`,
-          hundreds: `${word} is less than 100. Ty means tens, not hundreds.`,
+          tens: 'Yes. Ty means tens.',
+          ones: 'Ty is not ones.',
+          hundreds: 'Ty is not hundreds.',
         },
         'Ty means tens.'
       ),
-      valueQ('build_part', `How many tens are in ${word}? What does "${stem}" tell us?`, d, d + 1, d - 1, `Yes. "${stem}" tells how many tens: ${d}.${stemNote}`, (x) => `"${stem}" is ${d}, not ${x}.${stemNote}`),
-      valueQ('build_total', `${d} tens = ?`, n, d, n + 10, `Yes. ${sentence} = ${n}.`, (x) => (x === d ? `${x} is ${x} ones. ${d} tens is ${n}.` : `${x} is one ten too many. ${d} tens is ${n}.`))
+      valueQ('build_part', `How many tens in ${word}?`, d, d + 1, d - 1, stemNote || `Yes. "${stem}" is ${d}.`, (x) => `"${stem}" is ${d}, not ${x}.`),
+      valueQ('build_total', `${d} tens = ?`, n, d, n + 10, `Yes. ${d} tens = ${n}.`, (x) => (x === d ? `${x} is only ${x} ones.` : `${x} is too big.`))
     )
   } else if (n < 100) {
     const t = Math.floor(n / 10)
@@ -193,9 +192,9 @@ const buildSteps = (n: number, word: string) => {
     sentence = `${word} = ${tw} + ${ow} = ${t * 10} + ${u}`
     parts.push({ text: tw, value: String(t * 10), at: 1 }, { text: ow, value: String(u), at: 2 })
     steps.push(
-      valueQ('build_part', `In ${word}, how much is "${tw}"?`, t * 10, t, t * 10 + 10, `Yes. "${tw}" is ${t * 10}.`, (x) => (x === t ? `${x} is only ${x} ones. "${tw}" is ${t} tens: ${t * 10}.` : `${x} is one ten too many. "${tw}" is ${t * 10}.`)),
+      valueQ('build_part', `How much is "${tw}" here?`, t * 10, t, t * 10 + 10, `Yes. "${tw}" is ${t * 10}.`, (x) => (x === t ? `${x} is only ${x} ones.` : `${x} is one ten too many.`)),
       valueQ('build_part', `How much is "${ow}"?`, u, u + 1, u - 1, `Yes. "${ow}" is ${u}.`, (x) => `"${ow}" is ${u}, not ${x}.`),
-      valueQ('build_total', `${t * 10} + ${u} = ?`, n, u * 10 + t, t * 10, `Yes. ${sentence} = ${n}.`, (x) => (x === t * 10 ? `${x} is only the tens. Add the ${u} ones: ${n}.` : `${x} has the digits the wrong way round. ${t * 10} + ${u} = ${n}.`))
+      valueQ('build_total', `${t * 10} + ${u} = ?`, n, u * 10 + t, t * 10, `Yes. ${t * 10} + ${u} = ${n}.`, (x) => (x === t * 10 ? `${x} is only the tens. Add ${u}.` : `${x} has the digits swapped.`))
     )
   } else {
     const h = Math.floor(n / 100)
@@ -205,9 +204,9 @@ const buildSteps = (n: number, word: string) => {
     sentence = `${word} = ${h * 100} + ${r}`
     parts.push({ text: hw, value: String(h * 100), at: 1 }, { text: rw, value: String(r), at: 2 })
     steps.push(
-      valueQ('build_part', `In ${word}, how much is "${hw}"?`, h * 100, h * 10, h, `Yes. "${hw}" is ${h * 100}.`, (x) => (x === h ? `${x} is only ${x} ones. "${hw}" is ${h} hundreds: ${h * 100}.` : `${x} is only ${h} tens. "${hw}" is ${h} hundreds: ${h * 100}.`)),
+      valueQ('build_part', `How much is "${hw}" here?`, h * 100, h * 10, h, `Yes. "${hw}" is ${h * 100}.`, (x) => (x === h ? `${x} is only ${x} ones.` : `${x} is only ${h} tens.`)),
       valueQ('build_part', `How much is "${rw}"?`, r, r + 10, r === 0 ? r + 1 : r < 10 ? r * 10 : (r % 10) * 10 + Math.floor(r / 10), `Yes. "${rw}" is ${r}.`, (x) => `"${rw}" is ${r}, not ${x}.`),
-      valueQ('build_total', `${h * 100} + ${r} = ?`, n, n + 10, n - 10, `Yes. ${sentence} = ${n}.`, (x) => `${x} is "${numberToWords(x)}". ${word} is ${n}.`)
+      valueQ('build_total', `${h * 100} + ${r} = ?`, n, n + 10, n - 10, `Yes. ${h * 100} + ${r} = ${n}.`, (x) => `${x} is "${numberToWords(x)}".`)
     )
   }
   steps.push(watch('words_done', `${sentence} = ${n}.`, 3600))
@@ -220,37 +219,37 @@ const trickySteps = (n: number, word: string, seed: number): { steps: NsStep[]; 
   if (sp) {
     const rightWord = word
     const wordOpts = shuffled(rand, [{ id: 'right', label: rightWord }, ...sp.wrong.map((w, i) => ({ id: `w${i}`, label: w }))])
-    const reasons: Record<string, string> = { right: `Yes. ${sp.note}` }
+    const reasons: Record<string, string> = { right: sp.note }
     sp.wrong.forEach((w, i) => {
-      reasons[`w${i}`] = w === 'twenty' || w === 'fifty' || w === 'tenone' ? (w === 'tenone' ? `We do not say "tenone". ${sp.note}` : `${capital(w)} is ${w === 'twenty' ? 20 : 50}. ${sp.note}`) : sp.note
+      reasons[`w${i}`] = w === 'twenty' || w === 'fifty' ? `${capital(w)} is ${w === 'twenty' ? 20 : 50}.` : `We do not say "${w}".`
     })
-    const first = choose({ id: 'word_tricky', prompt: `Which is the right word for ${n}?`, options: wordOpts, correct: 'right', reasons, rule: 'Some number words are special. Learn them.', after: `${n} is "${word}".` })
+    const first = choose({ id: 'word_tricky', prompt: `Which word says ${n}?`, options: wordOpts, correct: 'right', reasons, rule: 'Some words are special.', after: `${n} is "${word}".` })
     const opts = numberOptions(n, [n - 1, n - 10], 1)
     const r2: Record<string, string> = {}
-    for (const x of opts) r2[String(x)] = x === n ? `Yes. "${word}" is ${n}. It is 10 and ${n - 10}.` : x === n - 1 ? `${x} is "${numberToWords(x)}". ${word} is one more: ${n}.` : `${x} is only the ones. ${word} has a ten as well: ${n}.`
+    for (const x of opts) r2[String(x)] = x === n ? `Yes. "${word}" is ${n}.` : x === n - 1 ? `${x} is "${numberToWords(x)}".` : `${x} is only the ones.`
     const second = choose({ id: 'word_numeral', prompt: `Which number is "${word}"?`, options: opts.map((x) => ({ id: String(x), label: String(x) })), correct: String(n), reasons: r2, rule: WORDS_RULE, after: `"${word}" is ${n}.` })
     return { steps: [first, second, watch('words_done', sp.note, 3800)], other: null }
   }
   const other = lookAlikeNumber(n) as number
   const ow = numberToWords(other)
-  const noteFor = (x: number) => (isTeen(x) ? `${capital(numberToWords(x))} ends in "teen": 10 and ${x - 10}.` : isTyNumber(x) ? `${capital(numberToWords(x))} ends in "ty": ${x / 10} tens.` : x === 12 ? 'Twelve is a special word: 10 and 2.' : '')
+  const noteFor = (x: number) => (isTeen(x) ? `${capital(numberToWords(x))} is 10 and ${x - 10}.` : isTyNumber(x) ? `${capital(numberToWords(x))} is ${x / 10} tens.` : x === 12 ? 'Twelve is 10 and 2.' : '')
   const opts = numberOptions(n, [other, n + 1], 1)
   const reasons: Record<string, string> = {}
-  for (const x of opts) reasons[String(x)] = x === n ? `Yes. ${noteFor(n)}` : x === other ? `${x} is "${ow}". ${noteFor(other)} ${noteFor(n)}` : `${x} is "${numberToWords(x)}". We want "${word}".`
-  const first = choose({ id: 'word_tricky', prompt: `Which number is "${word}"?`, options: opts.map((x) => ({ id: String(x), label: String(x) })), correct: String(n), reasons, rule: 'Look at the end of the word. Teen is a ten and some ones. Ty is tens.', after: `"${word}" is ${n}.` })
+  for (const x of opts) reasons[String(x)] = x === n ? noteFor(n) : x === other ? `${x} is "${ow}".` : `${x} is "${numberToWords(x)}".`
+  const first = choose({ id: 'word_tricky', prompt: `Which number is "${word}"?`, options: opts.map((x) => ({ id: String(x), label: String(x) })), correct: String(n), reasons, rule: 'Look at the word end.', after: `"${word}" is ${n}.` })
   const wopts = numberOptions(other, [n, other + 1], 1)
   const wr: Record<string, string> = {}
-  for (const x of wopts) wr[String(x)] = x === other ? `Yes. "${ow}" is ${other}. ${noteFor(other)}` : x === n ? `"${word}" is ${n}. ${noteFor(n)} We want ${other}.` : `"${numberToWords(x)}" is ${x}. We want ${other}.`
+  for (const x of wopts) wr[String(x)] = x === other ? noteFor(other) : x === n ? `"${word}" is ${n}.` : `"${numberToWords(x)}" is ${x}.`
   const second = choose({
     id: 'word_tricky',
     prompt: `Which word says ${other}?`,
     options: wopts.map((x) => ({ id: String(x), label: numberToWords(x) })),
     correct: String(other),
     reasons: wr,
-    rule: 'Look at the end of the word. Teen is a ten and some ones. Ty is tens.',
+    rule: 'Look at the word end.',
     after: `${other} is "${ow}".`,
   })
-  return { steps: [first, second, watch('words_done', `${noteFor(n)} ${noteFor(other)}`.trim(), 4000)], other }
+  return { steps: [first, second, watch('words_done', noteFor(n), 4000)], other }
 }
 
 export const wordsScene = (o: NsSceneOptions): WordsScene => {
@@ -296,10 +295,10 @@ export const wordLookAlikes = (seed: number, grade?: number) => {
   const teen = pickInt(rand, 13, 19)
   const ty = (teen - 10) * 10
   return {
-    why: 'Teen and ty sound alike. Listen to the end of the word.',
+    why: 'Teen and ty sound alike.',
     items: [
-      { item: { n: teen }, note: `${capital(numberToWords(teen))} ends in "teen": 10 and ${teen - 10}.` },
-      { item: { n: ty }, note: `${capital(numberToWords(ty))} ends in "ty": ${ty / 10} tens.` },
+      { item: { n: teen }, note: `${capital(numberToWords(teen))} is 10 and ${teen - 10}.` },
+      { item: { n: ty }, note: `${capital(numberToWords(ty))} is ${ty / 10} tens.` },
     ],
   }
 }

@@ -17,6 +17,7 @@ import { DecisionCard, useDecision } from '../core/DecisionCard'
 import { decisionResult, showSentence, type DecisionPick, type DecisionPoint } from '../core/decision'
 import { addThreeDecision, makeTenDecision } from '../packs/maths/decisions'
 import { ModeControls } from '../core/SystemDriven'
+import { useIsNonReader } from '../core/childText'
 
 /**
  * Block B — Tool: ten frame. Plays "make a ten" (e.g. 8 + 5): fill the first frame
@@ -98,6 +99,7 @@ export const TenFrame = ({
   const onEventRef = useRef(onEvent)
   onEventRef.current = onEvent
 
+  const nonReader = useIsNonReader()
   const [mode, setMode] = useState<ToolMode>('idle')
   const modeRef = useRef<ToolMode>('idle')
   const guide = useGuide(mode)
@@ -220,17 +222,17 @@ export const TenFrame = ({
   }
 
   /** Say "head 1, 2, 3 ..." one number at a time (aloud in the text); returns how long it takes (ms). */
-  const countAloud = (head: string, from: number, to: number, every = 380, startAt = 150) => {
+  const countAloud = (from: number, to: number, every = 380, startAt = 150) => {
     for (let v = from; v <= to; v++) {
-      later(() => walk.sayLive(`${head} ${Array.from({ length: v - from + 1 }, (_, c) => from + c).join(', ')}`), startAt + (v - from) * every)
+      later(() => walk.sayLive(String(v)), startAt + (v - from) * every)
     }
     return startAt + (to - from + 1) * every + 200
   }
 
   const showSteps = (): WalkStep[] => {
-    const firstHead = `First frame: ${g0} ${thingName(thingId, g0)}.`
-    const secondHead = `Second frame: ${g1} ${thingName(thingId, g1)}.`
-    const thirdHead = `Third frame: ${g2} ${thingName(thingId, g2)}.`
+    const firstHead = `${g0} ${thingName(thingId, g0)}.`
+    const secondHead = `${g1} more.`
+    const thirdHead = `${g2} more.`
     const askStep: WalkStep = {
       say: showSentence(first),
       run: (done) => {
@@ -244,12 +246,12 @@ export const TenFrame = ({
     // Add three, and no two make ten: nothing to move. Say the groups, the question, then add them.
     if (plan && !plan.makes) {
       return [
-        { say: firstHead, run: (done) => { appear(); later(done, countAloud(firstHead, 1, g0, 380, 900 + total * 70)) } },
-        { say: secondHead, run: (done) => later(done, countAloud(secondHead, 1, g1)) },
-        { say: thirdHead, run: (done) => later(done, countAloud(thirdHead, 1, g2)) },
+        { say: firstHead, run: (done) => { appear(); later(done, countAloud(1, g0, 380, 900 + total * 70)) } },
+        { say: secondHead, run: (done) => later(done, countAloud(1, g1)) },
+        { say: thirdHead, run: (done) => later(done, countAloud(1, g2)) },
         askStep,
         {
-          say: `Add two of them first: ${g0} + ${g1} = ${g0 + g1}. Then add ${g2}: ${g0 + g1} + ${g2} = ${answer}.`,
+          say: `${answer} altogether.`,
           tone: 'good',
           run: (done) => {
             setSolved(true)
@@ -263,24 +265,24 @@ export const TenFrame = ({
         say: firstHead,
         run: (done) => {
           appear()
-          later(done, countAloud(firstHead, 1, g0, 380, 900 + total * 70))
+          later(done, countAloud(1, g0, 380, 900 + total * 70))
         },
       },
       {
         say: secondHead,
-        run: (done) => later(done, countAloud(secondHead, 1, g1)),
+        run: (done) => later(done, countAloud(1, g1)),
       },
-      ...(three ? [{ say: thirdHead, run: (done: () => void) => later(done, countAloud(thirdHead, 1, g2)) }] : []),
+      ...(three ? [{ say: thirdHead, run: (done: () => void) => later(done, countAloud(1, g2)) }] : []),
       askStep,
       {
-        say: `The first frame has ${g0}. It needs ${need} more to make ${goal === 5 ? 'a full row of five' : 'ten'}.`,
+        say: `We need ${need} more.`,
         run: (done) => {
           setHint(true)
           later(done, 1000)
         },
       },
       {
-        say: `Move ${need} over to make ${goal === 5 ? 'five' : 'ten'}:`,
+        say: `Move ${need} over.`,
         run: (done) => {
           setHint(false)
           const hand = handRef.current
@@ -300,7 +302,7 @@ export const TenFrame = ({
               reach: k === 0 ? 0.7 : 0.35,
               carry: 0.7,
               onGrab: () => {
-                walk.sayLive(`Move ${need} over to make ${goal === 5 ? 'five' : 'ten'}: ${Array.from({ length: k + 1 }, (_, c) => c + 1).join(', ')}`)
+                walk.sayLive(`Move ${need} over.`)
                 moveIn(item, 0, k === need - 1)
               },
               onDone: () => {
@@ -316,11 +318,11 @@ export const TenFrame = ({
         },
       },
       {
-        say: `${full} and ${rest} more. Count on:`,
-        run: (done) => later(done, countAloud(`${full} and ${rest} more. Count on:`, base, base + rest, 450, 300)),
+        say: `Count on from ${base}.`,
+        run: (done) => later(done, countAloud(base, base + rest, 450, 300)),
       },
       {
-        say: `${base} + ${rest} = ${answer}. So ${three ? `${n.a} + ${n.b} + ${n.c}` : `${n.a} + ${n.b}`} = ${answer}.`,
+        say: `${answer} altogether.`,
         tone: 'good',
         run: (done) => {
           setSolved(true)
@@ -337,8 +339,8 @@ export const TenFrame = ({
     walk.start(showSteps())
   }
 
-  const FILL_SAY = goal === 5 ? 'Tap things to move them in. Fill the first row to make five.' : 'Tap things to move them in. Fill the first frame to make ten.'
-  const ADD_SAY = 'No two make ten. Add them up. How many altogether?'
+  const FILL_SAY = goal === 5 ? 'Fill the first row.' : 'Fill the first frame.'
+  const ADD_SAY = 'How many altogether?'
 
   const emitDecision = (point: DecisionPoint, outcome: DecisionPick['outcome'], hints: number, ms: number) => {
     const md = modeRef.current
@@ -405,7 +407,7 @@ export const TenFrame = ({
     if (locs.current[i]?.frame !== 1) {
       // A thing already in the first frame cannot move: a miss, so the next move is pointed out.
       guide.miss()
-      setSay({ text: goal === 5 ? 'Tap a thing in the second frame to move it into the first row.' : 'Tap a thing in the second frame to move it into the first frame.' })
+      setSay({ text: 'Tap the other frame.' })
       // You do: the miss brings up the question, with the rule.
       if (mode === 'alone' && !asked.current) askFirst('wrong')
       return
@@ -416,7 +418,7 @@ export const TenFrame = ({
       setHint(false)
       onEventRef.current?.({ type: 'step_done', step: 0, helped: false })
       setPhase('answer')
-      setSay({ text: `${full}! ${rest} more. How many altogether?`, tone: 'good' })
+      setSay({ text: 'How many altogether?', tone: 'good' })
     } else {
       setSay({ text: `${need - moved.current} more to make ${goal === 5 ? 'five' : 'ten'}.` })
     }
@@ -425,7 +427,7 @@ export const TenFrame = ({
   const onPick = (v: number) => {
     if (v === answer) {
       onEventRef.current?.({ type: 'step_done', step: 1, helped: wrong.length >= 2 })
-      setSay({ text: `Well done! ${three ? `${n.a} + ${n.b} + ${n.c}` : `${n.a} + ${n.b}`} = ${answer}.`, tone: 'good' })
+      setSay({ text: `${answer} altogether.`, tone: 'good' })
       finish(modeRef.current)
       return
     }
@@ -436,11 +438,11 @@ export const TenFrame = ({
     const next = [...wrong, v]
     setWrong(next)
     if (next.length >= 2) {
-      setSay({ text: `${base} and ${rest} more is ${answer}.` })
+      setSay({ text: `${answer} altogether.` })
       onEventRef.current?.({ type: 'step_done', step: 1, helped: true })
       finish(modeRef.current)
     } else {
-      setSay({ text: noMove ? `Not quite. ${g0} and ${g1} make ${g0 + g1}. Then add ${g2}.` : `Not quite. ${full} and ${rest} more.`, tone: 'bad' })
+      setSay({ text: noMove ? `Add ${g0} and ${g1} first.` : `${base} and ${rest} more.`, tone: 'bad' })
     }
   }
 
@@ -485,14 +487,14 @@ export const TenFrame = ({
         {started && (
           <>
             <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[0], top: Y0 + 2 * s + 8 }}>
-              {goal > 0 && filled >= goal ? full : countHint && goal > 0 ? `${goal - filled} more to make ${goal === 5 ? 'five' : 'ten'}` : `${filled} in the frame`}
+              {nonReader ? (goal > 0 && filled >= goal ? goal : countHint && goal > 0 ? goal - filled : filled) : goal > 0 && filled >= goal ? full : countHint && goal > 0 ? `${goal - filled} more to make ${goal === 5 ? 'five' : 'ten'}` : `${filled} in the frame`}
             </span>
             <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[1], top: Y0 + 2 * s + 8 }}>
-              {!three && filled >= 10 ? `${rest} more` : 'Second frame'}
+              {!three && filled >= 10 ? (nonReader ? rest : `${rest} more`) : nonReader ? '' : 'Second frame'}
             </span>
             {three && (
               <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[2], top: Y0 + 2 * s + 8 }}>
-                {goal > 0 && filled >= goal ? `${rest} more` : 'Third frame'}
+                {goal > 0 && filled >= goal ? (nonReader ? rest : `${rest} more`) : nonReader ? '' : 'Third frame'}
               </span>
             )}
           </>
@@ -506,7 +508,7 @@ export const TenFrame = ({
               itemRefs.current[i] = el
             }}
             className="absolute left-0 top-0"
-            style={{ width: s, height: s, minWidth: 44, minHeight: 44, opacity: 0 }}
+            style={{ width: s, height: s, minWidth: 56, minHeight: 56, opacity: 0 }}
           >
             <button
               type="button"

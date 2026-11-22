@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { mulberry32, pickInt } from '../core/random'
 import { NS_THINGS, shuffled } from '../packs/maths/numberSense/shared'
+import { ORDER_SCALES } from '../packs/maths/numberSense/sorting'
 import { ThingAt } from '../tools/numberSense/art'
 import type { StepSpec } from './stepContent'
 
@@ -10,7 +11,7 @@ import type { StepSpec } from './stepContent'
  * way of doing the same skill. Difficulty climbs with `lv` (0 to 2): bigger numbers, more things, closer values, bigger jumps.
  */
 export type Art = (size: number) => ReactNode
-export type Obj = { id: string; art: Art; label?: string; group?: string; correct?: boolean }
+export type Obj = { id: string; art: Art; label?: string; group?: string; correct?: boolean; /** Order: drawn this many times the smallest size. */ grow?: number }
 export type Tgt = { id: string; art: Art; label?: string; group?: string; scale?: number }
 export type Made = {
   items: Obj[]
@@ -133,6 +134,21 @@ export const makeRound = ({ spec, template, wayMode, way, lv, turn, seed }: Args
   const mn = nameOf(main)
   const N = pickInt(r, lo, hi)
   const done = (text: string) => ({ done: text, harder })
+
+  // ---- order: one shelf of empty slots, the things in a mixed row (smallest goes first). One thing per way: A, B, C.
+  if (spec.form === 'order') {
+    const id = spec.things[way === 'A' ? 0 : way === 'B' ? 1 : 2] ?? main
+    const scales = ORDER_SCALES[N] ?? ORDER_SCALES[3]
+    const ranked = scales.map((sc, k) => ({ id: `o${k}`, group: `r${k}`, art: thing(id), grow: 1 + (sc - scales[0]) / (scales[scales.length - 1] - scales[0]) * 0.8 }))
+    let mixed = shuffled(r, ranked)
+    for (let k = 0; k < 20 && (mixed.every((o, i) => o.id === ranked[i].id) || mixed.every((o, i) => o.id === ranked[ranked.length - 1 - i].id)); k++) mixed = shuffled(r, ranked)
+    return {
+      items: mixed.map((o, i) => ({ ...o, label: `${nameOf(id).one} ${i + 1}` })),
+      targets: ranked.map((o, k) => ({ id: `s${k}`, group: o.group, art: () => null, label: `spot ${k + 1}` })),
+      q: fill(q, {}),
+      ...done('Nice work!'),
+    }
+  }
 
   // ---- sort: each one with its own kind
   if (spec.form === 'sort') {

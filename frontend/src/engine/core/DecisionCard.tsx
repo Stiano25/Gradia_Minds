@@ -1,6 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { newDecisionState, pickDecision, type DecisionPick, type DecisionPoint, type DecisionState } from './decision'
 import { SystemDrivenContext } from './SystemDriven'
+import { useChildLine, useIsNonReader } from './childText'
 
 /**
  * Draws a decision point (see core/decision.ts for the behaviour) and the hook a tool uses to run one.
@@ -100,9 +101,13 @@ export const DecisionCard = ({
   // shows the reason instead, so the question comes back here.
   const systemDriven = useContext(SystemDrivenContext)
   const askHere = !systemDriven || state.wrong.length > 0
+  // Word caps for the grade (Grade 1: 5, Grades 2-3: 8). Grade 1 never sees the rule paragraph (it goes to the parent view).
+  const prompt = useChildLine(point.prompt)
+  const rule = useChildLine(point.rule)
+  const nonReader = useIsNonReader()
   return (
-    <div className="space-y-2 rounded-2xl border-2 border-brand-purple bg-white p-3" role="group" aria-label={point.prompt}>
-      {askHere && <p className="font-brand text-xl font-bold text-brand-ink sm:text-2xl">{point.prompt}</p>}
+    <div className="space-y-2 rounded-2xl border-2 border-brand-purple bg-white p-3" role="group" aria-label={prompt || point.prompt}>
+      {askHere && prompt && <p className="font-brand text-xl font-bold text-brand-ink sm:text-2xl">{prompt}</p>}
       <div className="flex flex-wrap gap-2">
         {point.options.map((o) => {
           const lit = highlight === o.id
@@ -115,7 +120,7 @@ export const DecisionCard = ({
               aria-disabled={!interactive || out}
               disabled={out}
               onClick={() => onPick(o.id)}
-              className={`flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-brand text-lg font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
+              className={`flex min-h-14 items-center gap-2 rounded-full border-2 px-4 font-brand text-lg font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
                 lit
                   ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-4 ring-brand-sun/60'
                   : out
@@ -129,7 +134,7 @@ export const DecisionCard = ({
           )
         })}
       </div>
-      {showRule && <p className="font-brand-body text-base font-bold text-brand-purple">{point.rule}</p>}
+      {showRule && !nonReader && rule && <p className="font-brand-body text-base font-bold text-brand-purple">{rule}</p>}
     </div>
   )
 }

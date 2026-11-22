@@ -10,10 +10,10 @@
 import { pickThing, choose, numberOptions, watch } from '../numberSense/shared.js';
 import { dealSteps } from '../groups/sharePlates.js';
 import { shareChunks } from '../groups/shared.js';
-import { GROUP_EACH, GROUP_PARTS, frCap, frNumWord, frOne, frPlural, frPickFrom, frUnit } from './shared.js';
+import { GROUP_EACH, GROUP_PARTS, frCap, frNumWord, frOne, frPlural, frPickFrom } from './shared.js';
 export const GROUP_FRAC_TASKS = ['group_half', 'group_quarter', 'group_eighth'];
 const GROUP_THINGS = ['mango', 'orange', 'apple', 'banana', 'egg', 'bead', 'counter', 'star'];
-export const GROUP_RULE = 'To find a fraction of a group, share the group into that many equal groups. One group is the answer.';
+export const GROUP_RULE = 'Share into equal groups. Take one group.';
 export const groupFracScene = (o) => {
     const task = GROUP_FRAC_TASKS.includes(o.task) ? o.task : 'group_half';
     const d = GROUP_PARTS[task];
@@ -27,11 +27,11 @@ export const groupFracScene = (o) => {
     const chunks = shareChunks(b);
     const name = frOne(d);
     const steps = [];
-    steps.push(watch('fg_intro', `${total} ${thing.many}. We want ${name} of them. A ${frUnit(d)} of a group means ${frNumWord(d)} equal groups.`, 3400));
+    steps.push(watch('fg_intro', `Find ${name} of ${total} ${thing.many}.`, 3400));
     const groupOptions = numberOptions(d, [d / 2, d * 2, d + 1], 1);
     steps.push(choose({
         id: 'fg_groups',
-        prompt: `To find ${name} of ${total}, how many equal groups do we make?`,
+        prompt: 'How many equal groups do we make?',
         options: groupOptions.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(d),
         reasons: Object.fromEntries(groupOptions.map((x) => [
@@ -39,10 +39,10 @@ export const groupFracScene = (o) => {
             x === d
                 ? `Yes. ${frCap(frPlural(d))} need ${frNumWord(d)} equal groups.`
                 : [2, 4, 8].includes(x)
-                    ? `${x} equal groups make ${frPlural(x)}. We want ${frPlural(d)}, so we need ${frNumWord(d)} equal groups.`
-                    : `We want ${name}. That needs ${frNumWord(d)} equal groups, not ${x}.`,
+                    ? `${x} groups make ${frPlural(x)}, not ${frPlural(d)}.`
+                    : `We need ${frNumWord(d)} equal groups, not ${x}.`,
         ])),
-        rule: 'Half is 2 equal groups. A quarter is 4. An eighth is 8.',
+        rule: 'Half: 2 groups. Quarter: 4. Eighth: 8.',
         after: `${frCap(frNumWord(d))} equal groups.`,
     }));
     steps.push(...dealSteps(d, chunks, thing, 'fg_deal'));
@@ -55,16 +55,16 @@ export const groupFracScene = (o) => {
         reasons: Object.fromEntries(answerOptions.map((x) => [
             String(x),
             x === b
-                ? `Yes. ${total} shared into ${d} equal groups is ${b} in each group. ${frCap(name)} of ${total} is ${b}.`
+                ? `Yes. ${total} shared into ${d} groups: ${b} each.`
                 : x === total
-                    ? `${total} is all of the ${thing.many}. ${frCap(name)} is one group.`
+                    ? `${total} is all of them. Take one group.`
                     : x === d
-                        ? `${d} is how many groups there are. Count the ${thing.many} in one group: ${b}.`
-                        : `Count the ${thing.many} in one group. There are ${b}, not ${x}.`,
+                        ? `${d} is how many groups. Count one group.`
+                        : `One group has ${b}, not ${x}.`,
         ])),
         rule: 'One group is the fraction of the group.',
         after: `${frCap(name)} of ${total} is ${b}.`,
     }));
-    steps.push(watch('fg_done', `${frCap(name)} of ${total} is ${b}. ${total} shared into ${d} equal groups is ${b} in each. ${total} ÷ ${d} = ${b}.`, 3600));
+    steps.push(watch('fg_done', `${frCap(name)} of ${total} is ${b}.`, 3600));
     return { tool: 'fraction_of_group', task, grade: 3, level, seed: o.seed, n: d, b, total, thing, chunks, steps };
 };

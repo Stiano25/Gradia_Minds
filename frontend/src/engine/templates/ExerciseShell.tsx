@@ -4,6 +4,8 @@ import { Vibe, VibeDefs, type VibeState } from '../vibe/Vibe'
 import type { ToolEvent } from '../tools/events'
 import { VIBE_T } from '../vibe/timings'
 import { BrainBreak } from './BrainBreak'
+import { useChildGrade } from '../core/childText'
+import { shortLine } from '../core/shortLine'
 
 /** demo: Vibe shows one. together: Vibe and the child do one. alone: the child does the rest. */
 export type TurnPhase = 'demo' | 'together' | 'alone'
@@ -92,7 +94,9 @@ const CORNER = { left: 64, top: 88, width: 104 }
  * joy when right, anticipation when close, a head shake when wrong (never a smile on a wrong answer). Before a harder turn he
  * warns. After the last turn (and an optional brain break) it sends `step_done` and `finished` (mode alone).
  */
-export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubbleText, bubbleTone, stage, footer, onEvent, intro, harder, harderSay = 'Ooh, a trickier one!', brainBreak }: ExerciseShellProps) => {
+export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubbleText, bubbleTone, stage, footer, onEvent, intro, harder, harderSay = 'A tricky one!', brainBreak }: ExerciseShellProps) => {
+  const grade = useChildGrade()
+  const nonReader = grade <= 1
   const alone = Math.max(1, Math.min(3, turns))
   const total = alone + 2
   const introOn = intro ?? !phase
@@ -184,15 +188,17 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
   const pos = centre ? CENTRE : { left: CORNER.left, top: CORNER.top, width: CORNER.width }
 
   // one line in the strip: the summary, a message, the question or the phase bubble. Never blank, never the same text twice.
-  const stripText = bubbleText || line || said?.text || (ended ? bubbles.done ?? '' : '') || (current === 'alone' && q ? '' : bubbles[current])
+  // (the bubble and the caption are cut to the grade's word cap; the round summary and the question are not)
+  const cap = (t: string) => shortLine(t, grade)
+  const stripText = line || cap(bubbleText || said?.text || (ended ? bubbles.done ?? '' : '') || (current === 'alone' && q ? '' : bubbles[current]))
   const stripQuestion = !bubbleText && !line && !said?.text && !ended && current === 'alone' && q ? q : ''
-  const caption = beat?.text ?? ''
+  const caption = beat?.ask ? beat.text : cap(beat?.text ?? '')
   const dupe = !!caption && stripText === caption
 
   return (
     <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden bg-[#F3F0FA] font-lexend text-[#1E1B2E]">
       <header className="flex h-10 shrink-0 items-center justify-between gap-3 pl-20 pr-4 md:pl-24">
-        <h2 className="truncate font-brand text-sm font-bold">{title}</h2>
+        <h2 className={nonReader ? 'sr-only' : 'truncate font-brand text-sm font-bold'}>{title}</h2>
         {phase || !started ? null : (
           <div className="flex items-center gap-2" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={Math.min(turn + 1, total)} aria-label={`Turn ${Math.min(turn + 1, total)} of ${total}`}>
             {Array.from({ length: total }, (_, i) => (
@@ -229,14 +235,21 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
         </div>
         {!started ? (
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-4 text-center" style={{ top: 'calc(40% + min(110px, 17vh) + 12px)' }}>
-            <p className="font-brand text-lg font-bold">{title}</p>
+            {nonReader ? null : <p className="font-brand text-lg font-bold">{title}</p>}
             <button
               type="button"
               autoFocus
+              aria-label="Start"
               onClick={() => setStarted(true)}
               className="pointer-events-auto min-h-16 rounded-full bg-[#F5A524] px-14 font-brand text-2xl font-bold text-[#1E1B2E] shadow-[0_5px_0_#C97F08]"
             >
-              Start
+              {nonReader ? (
+                <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9" aria-hidden="true">
+                  <path d="M8 5 L19 12 L8 19 Z" fill="#1E1B2E" />
+                </svg>
+              ) : (
+                'Start'
+              )}
             </button>
           </div>
         ) : beat && caption ? (

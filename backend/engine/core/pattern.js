@@ -17,4 +17,4 @@ export const patternChoices = (p, count = 3) => {
     return [...set].sort((a, b) => a - b);
 };
 /** What to say after a wrong prediction. */
-export const patternHelp = (p) => `${patternSentence(p)} Count on the same way.`;
+export const patternHelp = (_p) => 'Count on the same way.';

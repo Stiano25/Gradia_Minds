@@ -7,9 +7,10 @@
  */
 import type { DecisionPoint } from '../../../core/decision'
 import type { PackDecision } from '../../../core/registry'
-import { PLACE_VALUE, PLACE_WORD, columnValueText, numberToWords, placeCount, type PlaceId } from './numbers'
+import { PLACE_VALUE, PLACE_WORD, columnValueText, numberToWords, type PlaceId } from './numbers'
 import { COMPARE_RULE, RELATION_OF, SYMBOL_WORDS, compareNumbers, comparePlaces, compareSteps, type CompareSymbol } from './logic'
 
+const capitalOf = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const plainOptions = (d: DecisionPoint) => d.options.map((o) => ({ id: o.id, label: o.label }))
 
 // ---- Trading up: do we have ten? ---------------------------------------------------------------------------
@@ -18,11 +19,11 @@ const plainOptions = (d: DecisionPoint) => d.options.map((o) => ({ id: o.id, lab
 export type TradeUnit = 'sticks' | 'bundles' | 'ones' | 'tens' | 'hundreds'
 
 const UP: Record<TradeUnit, { prompt: string; thing: string; yes: string; made: string; rule: string }> = {
-  sticks: { prompt: 'Do we have 10 loose sticks?', thing: 'loose sticks', yes: 'Yes. Tie a bundle.', made: 'a bundle', rule: 'Ten ones make one ten.' },
-  bundles: { prompt: 'Do we have 10 bundles?', thing: 'bundles', yes: 'Yes. Tie a big bundle.', made: 'a big bundle of ten bundles', rule: 'Ten tens make one hundred.' },
-  ones: { prompt: 'Do we have 10 ones?', thing: 'ones', yes: 'Yes. Trade them for a ten.', made: 'a ten', rule: 'Ten ones make one ten.' },
-  tens: { prompt: 'Do we have 10 tens?', thing: 'tens', yes: 'Yes. Trade them for a hundred.', made: 'a hundred', rule: 'Ten tens make one hundred.' },
-  hundreds: { prompt: 'Do we have 10 hundreds?', thing: 'hundreds', yes: 'Yes. Trade them for a thousand.', made: 'a thousand', rule: 'Ten hundreds make one thousand.' },
+  sticks: { prompt: 'Do we have 10 sticks?', thing: 'loose sticks', yes: 'Yes. Tie a bundle.', made: 'a bundle', rule: 'Ten ones make one ten.' },
+  bundles: { prompt: 'Do we have 10 bundles?', thing: 'bundles', yes: 'Yes. Tie a big bundle.', made: 'a big bundle', rule: 'Ten tens make one hundred.' },
+  ones: { prompt: 'Do we have 10 ones?', thing: 'ones', yes: 'Yes. Trade for a ten.', made: 'a ten', rule: 'Ten ones make one ten.' },
+  tens: { prompt: 'Do we have 10 tens?', thing: 'tens', yes: 'Yes. Trade for a hundred.', made: 'a hundred', rule: 'Ten tens make one hundred.' },
+  hundreds: { prompt: 'Do we have 10 hundreds?', thing: 'hundreds', yes: 'Yes. Trade for a thousand.', made: 'a thousand', rule: 'Ten hundreds make one thousand.' },
 }
 
 /**
@@ -31,7 +32,7 @@ const UP: Record<TradeUnit, { prompt: string; thing: string; yes: string; made: 
  */
 export const tradeDecision = (have: number, unit: TradeUnit, gathered = false): DecisionPoint => {
   const gatheredThing = unit === 'sticks' ? 'sticks gathered' : `${UP[unit].thing} gathered`
-  const u = gathered ? { ...UP[unit], prompt: `Do we have 10 ${gatheredThing}?`, thing: gatheredThing } : UP[unit]
+  const u = gathered ? { ...UP[unit], prompt: 'Do we have 10 yet?', thing: gatheredThing } : UP[unit]
   const enough = have >= 10
   return {
     id: 'trade_when',
@@ -42,8 +43,8 @@ export const tradeDecision = (have: number, unit: TradeUnit, gathered = false): 
     ],
     correct: enough ? 'yes' : 'no',
     reasons: {
-      yes: enough ? `Yes. We have ${have} ${u.thing}. Ten make ${u.made}.` : `We only have ${have} ${u.thing}. It takes 10 to make ${u.made}.`,
-      no: enough ? `We have ${have} ${u.thing}. That is 10 or more, so we can make ${u.made}.` : `Only ${have} ${u.thing}. That is not enough for ${u.made}, so they stay as they are.`,
+      yes: enough ? `Yes. We have ${have}.` : `Only ${have} ${u.thing}.`,
+      no: enough ? `We have ${have} ${u.thing}.` : `Only ${have} ${u.thing}.`,
     },
     rule: u.rule,
   }
@@ -52,11 +53,11 @@ export const tradeDecision = (have: number, unit: TradeUnit, gathered = false): 
 // ---- Trading down: do we need to break one up? -------------------------------------------------------------
 
 const DOWN: Record<TradeUnit, { break: string; thing: string; from: string; rule: string }> = {
-  sticks: { break: 'Untie a bundle', thing: 'loose sticks', from: 'A bundle is 10 loose sticks', rule: 'One ten is the same as ten ones.' },
-  bundles: { break: 'Untie the big bundle', thing: 'bundles', from: 'A big bundle is 10 bundles', rule: 'One hundred is the same as ten tens.' },
-  ones: { break: 'Trade a ten for ten ones', thing: 'ones', from: 'One ten is 10 ones', rule: 'One ten is the same as ten ones.' },
-  tens: { break: 'Trade a hundred for ten tens', thing: 'tens', from: 'One hundred is 10 tens', rule: 'One hundred is the same as ten tens.' },
-  hundreds: { break: 'Trade a thousand for ten hundreds', thing: 'hundreds', from: 'One thousand is 10 hundreds', rule: 'One thousand is the same as ten hundreds.' },
+  sticks: { break: 'Untie a bundle', thing: 'loose sticks', from: 'A bundle is 10 sticks', rule: 'One ten is ten ones.' },
+  bundles: { break: 'Untie the big bundle', thing: 'bundles', from: 'Big bundle is 10 bundles', rule: 'One hundred is ten tens.' },
+  ones: { break: 'Trade a ten for ones', thing: 'ones', from: 'One ten is 10 ones', rule: 'One ten is ten ones.' },
+  tens: { break: 'Trade a hundred for tens', thing: 'tens', from: 'One hundred is 10 tens', rule: 'One hundred is ten tens.' },
+  hundreds: { break: 'Trade a thousand for hundreds', thing: 'hundreds', from: 'One thousand is 10 hundreds', rule: 'One thousand is ten hundreds.' },
 }
 
 /** We need `need` of something and only have `have`: break a bigger piece into ten smaller ones. */
@@ -64,15 +65,15 @@ export const tradeDownDecision = (need: number, have: number, unit: TradeUnit): 
   const d = DOWN[unit]
   return {
     id: 'trade_down_when',
-    prompt: `We need ${need} ${d.thing}. We have ${have}. What do we do?`,
+    prompt: `Need ${need}, have ${have}.`,
     options: [
       { id: 'break', label: d.break },
       { id: 'keep', label: 'Keep them as they are' },
     ],
     correct: 'break',
     reasons: {
-      break: `Yes. ${d.from}. ${have} and 10 make ${have + 10}.`,
-      keep: `We only have ${have} ${d.thing} and we need ${need}. ${d.from}, so break one up to get 10 more.`,
+      break: `${have} and 10 make ${have + 10}.`,
+      keep: `We only have ${have}.`,
     },
     rule: d.rule,
   }
@@ -88,27 +89,25 @@ export const columnOptions = (columns: PlaceId[]) => columns.map((p) => ({ id: p
  * the digit in each place (so a reason can say what the digit would be worth in a wrong column).
  * A 0 has its own wording: it goes where a column has none.
  */
-export const columnDecision = (digit: number, place: PlaceId, columns: PlaceId[], n: number): DecisionPoint => {
+export const columnDecision = (digit: number, place: PlaceId, columns: PlaceId[], _n: number): DecisionPoint => {
   const zero = digit === 0
   const reasons: Record<string, string> = {}
   for (const c of columns) {
     if (c === place) {
-      reasons[c] = zero
-        ? `Yes. There are no ${PLACE_WORD[place].many}, so we write 0 in the ${PLACE_WORD[place].many} column. The 0 holds the place.`
-        : `Yes. ${columnValueText(digit, place)}, so the ${digit} goes in the ${PLACE_WORD[place].many} column.`
+      reasons[c] = zero ? `No ${PLACE_WORD[place].many}, so write 0.` : `${columnValueText(digit, place)}.`
     } else if (zero) {
-      reasons[c] = `The ${PLACE_WORD[c].many} are not empty in ${n}. The 0 goes where there are none: the ${PLACE_WORD[place].many}.`
+      reasons[c] = `${capitalOf(PLACE_WORD[c].many)} are not empty.`
     } else {
-      reasons[c] = `In the ${PLACE_WORD[c].many} column the ${digit} would only be worth ${digit * PLACE_VALUE[c]}. We have ${placeCount(digit, place)}, which is ${digit * PLACE_VALUE[place]}.`
+      reasons[c] = `Worth only ${digit * PLACE_VALUE[c]}.`
     }
   }
   return {
     id: zero ? 'zero_place' : 'column_for_digit',
-    prompt: `Which column does the ${digit} go in?`,
+    prompt: `Which column for ${digit}?`,
     options: columnOptions(columns),
     correct: place,
     reasons,
-    rule: zero ? 'A zero holds the place when a column has none.' : 'The column tells what a digit is worth.',
+    rule: zero ? 'Zero holds the place.' : 'The column sets the worth.',
   }
 }
 
@@ -120,12 +119,12 @@ export const comparePlaceDecision = (a: number, b: number, k = false): DecisionP
   const first = places[0]
   const reasons: Record<string, string> = {}
   for (const p of places) {
-    if (p === first) reasons[p] = `Yes. The ${PLACE_WORD[p].many} are the biggest place, so they count the most. We start there.`
-    else reasons[p] = `The ${PLACE_WORD[p].many} count less than the ${PLACE_WORD[first].many}. If the ${PLACE_WORD[first].many} are different, they decide. We start with the ${PLACE_WORD[first].many}.`
+    if (p === first) reasons[p] = `${capitalOf(PLACE_WORD[p].many)} count the most.`
+    else reasons[p] = `${capitalOf(PLACE_WORD[p].many)} count less than ${PLACE_WORD[first].many}.`
   }
   return {
     id: 'compare_place',
-    prompt: 'Which place do we look at first?',
+    prompt: 'Which place first?',
     options: columnOptions(places),
     correct: first,
     reasons,
@@ -138,10 +137,8 @@ export const compareBiggerDecision = (a: number, b: number, k = false): Decision
   const r = compareNumbers(a, b, k)
   const steps = compareSteps(a, b, k)
   const last = steps[steps.length - 1]
-  const w = PLACE_WORD[last.place].many
-  const bigger = a > b ? a : b
   const smaller = a > b ? b : a
-  const why = r.deciding ? `In the ${w}, ${Math.max(last.a, last.b)} is more than ${Math.min(last.a, last.b)}.` : ''
+  const why = r.deciding ? `${Math.max(last.a, last.b)} is more than ${Math.min(last.a, last.b)}.` : ''
   return {
     id: 'compare_bigger',
     prompt: 'Which number is more?',
@@ -151,10 +148,10 @@ export const compareBiggerDecision = (a: number, b: number, k = false): Decision
     ],
     correct: a > b ? 'a' : 'b',
     reasons: {
-      a: a > b ? `Yes. ${why} So ${bigger} is more.` : `${why} So ${smaller} is the smaller one.`,
-      b: b > a ? `Yes. ${why} So ${bigger} is more.` : `${why} So ${smaller} is the smaller one.`,
+      a: a > b ? why : `${smaller} is the smaller one.`,
+      b: b > a ? why : `${smaller} is the smaller one.`,
     },
-    rule: 'The first place that is different decides.',
+    rule: 'First different place decides.',
   }
 }
 
@@ -168,18 +165,18 @@ export const compareSymbolDecision = (a: number, b: number, k = false): Decision
     if (s === r.symbol) {
       reasons[s] =
         s === '='
-          ? `Yes. The numbers are the same, so ${sentence}.`
-          : `Yes. The sign opens towards the bigger number: ${sentence}.`
-    } else if (s === '=') reasons[s] = `${a} and ${b} are not the same number, so it cannot be =.`
-    else reasons[s] = `That sign says ${sentence}, but ${a} ${SYMBOL_WORDS[r.symbol]} ${b}.`
+          ? 'They are the same.'
+          : `${sentence}.`
+    } else if (s === '=') reasons[s] = `${a} and ${b} are different.`
+    else reasons[s] = 'Look at the open side.'
   }
   return {
     id: 'compare_symbol',
-    prompt: `Which sign goes between ${a} and ${b}?`,
+    prompt: 'Which sign goes here?',
     options: SIGNS.map((s) => ({ id: s, label: `${s}  ${SYMBOL_WORDS[s]}` })),
     correct: r.symbol,
     reasons,
-    rule: 'The sign opens towards the bigger number.',
+    rule: 'It opens to the bigger.',
   }
 }
 

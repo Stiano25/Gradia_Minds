@@ -62,14 +62,14 @@ export const scatterGroups = (n, seed) => {
 export const revealSentence = (layout, n, groups) => {
     if (layout === 'frame') {
         if (n === 5)
-            return 'A full row is 5. Five is a whole row.';
+            return 'A full row is 5.';
         if (n < 5)
-            return `${n} is in the top row. A full row is 5, so ${n} is ${5 - n} less than 5.`;
-        return `5 and ${n - 5} make ${n}. A full row is 5.${n === 10 ? ' Two full rows.' : ''}`;
+            return `${n}: ${5 - n} short of 5.`;
+        return n === 10 ? 'Two full rows.' : `5 and ${n - 5} make ${n}.`;
     }
     if (groups.length === 1)
-        return layout === 'dice' ? `This is the ${n} on a dice. You know it.` : `It is a group you know: ${n}.`;
-    return `${groups.join(' and ')} make ${n}.${layout === 'dice' ? ' Two dice you know.' : ''}`;
+        return layout === 'dice' ? `A ${n} on a dice.` : `You know this ${n}.`;
+    return `${groups.join(' and ')} make ${n}.`;
 };
 const dotsFor = (layout, n, groups, seed) => {
     const dots = [];
@@ -126,7 +126,7 @@ export const quickScene = (o) => {
     const options = numberOptions(n, [n - 1, n + 1], 1);
     const reasons = {};
     for (const x of options)
-        reasons[String(x)] = x === n ? `Yes. ${reveal}` : `It was ${n}, not ${x}. ${reveal}`;
+        reasons[String(x)] = x === n ? reveal : `It was ${n}, not ${x}.`;
     return {
         tool: 'quick_looks',
         task,
@@ -142,7 +142,7 @@ export const quickScene = (o) => {
         h,
         reveal,
         steps: [
-            watch('flash', `Look fast. Do not count. ${QUICK_RULE}`, FLASH_MS),
+            watch('flash', 'Look fast. Do not count.', FLASH_MS),
             choose({
                 id: 'subitise_how_many',
                 prompt: 'How many did you see?',

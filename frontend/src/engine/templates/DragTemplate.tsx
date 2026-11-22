@@ -5,7 +5,7 @@ import { Finger, useBoxSize, type FingerAt, type RoundExtras, type TemplateBase 
 /** match: one item to one target. sort: items go to the target of their group. group: all items go into one area. */
 export type DragMode = 'match' | 'sort' | 'group'
 
-export type DragItem = { id: string; /** Which group it belongs to (sort). */ group?: string; /** Draws it centred on 0, 0, `size` across. */ art: (size: number) => ReactNode; label?: string; /** A fixed place on the 1000 x 600 board (story scenes). */ at?: { x: number; y: number } }
+export type DragItem = { id: string; /** Which group it belongs to (sort). */ group?: string; /** Draws it centred on 0, 0, `size` across. */ art: (size: number) => ReactNode; label?: string; /** A fixed place on the 1000 x 600 board (story scenes). */ at?: { x: number; y: number }; /** Order mode: drawn this many times the smallest size (1 = the smallest). */ grow?: number }
 export type DragTarget = { id: string; group?: string; art: (size: number) => ReactNode; label?: string; /** Width and height as a multiple of the item size (default 1; a basket is bigger). */ scale?: number; /** A fixed place and size on the 1000 x 600 board (story scenes: the fridge door, a drawer). */ box?: { x: number; y: number; w: number; h: number } }
 export type DragRound = RoundExtras & { items: DragItem[]; targets: DragTarget[] }
 
@@ -30,6 +30,8 @@ export type DragTemplateProps = TemplateBase & {
   doneSay?: (round: DragRound) => string
   /** Said after a drop that does not fit. */
   wrongSay?: string
+  /** Order by size: the targets are one shelf of empty slots (left to right, `group` = the rank that fits), the items a mixed row under it, each drawn `grow` times the base size and standing on one line. A wrong drop glows the next right thing. Use with mode 'sort'. */
+  order?: boolean
   /** The alone turn's last part (answer buttons) once everything is placed. It must call ctx.finishTurn() when done. Without it the turn ends by itself. */
   answer?: (o: { round: DragRound; ctx: TurnCtx }) => ReactNode
 }
@@ -52,7 +54,7 @@ const rowCentres = (count: number, size: number, y0: number, gap: number, perRow
 }
 
 const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; props: DragTemplateProps }) => {
-  const { mode, validate, glowLeftover = mode === 'match', onPlace, doneSay, wrongSay = 'Try another spot.', answer } = props
+  const { mode, validate, glowLeftover = mode === 'match', onPlace, doneSay, wrongSay = 'Try another spot.', answer, order = false } = props
   const { items, targets } = round
   const svgRef = useRef<SVGSVGElement>(null)
   const started = useRef(Date.now())
@@ -60,6 +62,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
   const [placed, setPlaced] = useState<Record<string, string>>({})
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
+  const [nudge, setNudge] = useState(false)
   const ctxRef = useRef(ctx)
   ctxRef.current = ctx
   const phase = ctx.phase
@@ -72,6 +75,30 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
 
   const layout = useMemo(() => {
     const gap = 10
+    if (order) {
+      // one shelf of slots on top, the mixed row under it; things are never under 64 px (the smallest is `size`), the biggest is `grow` times that
+      const og = 14
+      const n = Math.max(1, items.length, targets.length)
+      const tall = Math.max(1, ...items.map((m) => m.grow ?? 1))
+      const base = Math.max(floor, Math.min(100, Math.floor((940 - (n - 1) * og) / (n * tall))))
+      const cell = Math.ceil(base * tall + 16)
+      const per = Math.max(1, Math.min(n, Math.floor((940 + og) / (cell + og))))
+      const rowsOf = (c: number) => Math.ceil(c / per)
+      const shelf = rowCentres(targets.length, cell, 30, og, per)
+      const trayTop = 30 + rowsOf(targets.length) * (cell + og) - og + 50
+      const tray = rowCentres(items.length, cell, trayTop, og, per)
+      const drawn = items.map((m) => base * (m.grow ?? 1))
+      // every thing stands on the bottom of its cell, so only its size tells them apart
+      const rest = (c: Pos, d: number): Pos => ({ x: c.x, y: c.y + (cell - d) / 2 - 8 })
+      return {
+        size: base,
+        H: Math.max(H0, trayTop + rowsOf(items.length) * (cell + og) - og + 30),
+        homes: tray.map((c, i) => rest(c, drawn[i])),
+        boxes: shelf.map((c) => ({ ...c, w: cell, h: cell })),
+        draws: drawn,
+        rest,
+      }
+    }
     const per = (n: number) => Math.ceil(n / (n > 8 ? 2 : 1))
     const widest = Math.max(1, per(items.length), mode === 'match' ? per(targets.length) : 1)
     const size = Math.max(floor, Math.min(130, 940 / widest))
@@ -123,10 +150,10 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
       boxes = out
     }
     const homes = rowCentres(items.length, size, 40, gap, perRow(items.length))
-    return { size, H, homes: homes.map((h, i) => items[i]?.at ?? h), boxes: boxes.map((b, i) => targets[i]?.box ?? b) }
-  }, [items, targets, mode, floor])
+    return { size, H, homes: homes.map((h, i) => items[i]?.at ?? h), boxes: boxes.map((b, i) => targets[i]?.box ?? b), draws: items.map(() => size), rest: undefined }
+  }, [items, targets, mode, floor, order])
 
-  const { size, homes, boxes, H } = layout
+  const { size, homes, boxes, H, draws, rest } = layout
   const occupied = (tid: string) => Object.values(placed).includes(tid)
   const isOk = (it: DragItem, t: DragTarget) => (validate ? validate(it, t, placed) : mode === 'match' ? !occupied(t.id) : mode === 'sort' ? it.group === t.group : true)
   const need = mode === 'match' ? Math.min(items.length, targets.length) : items.length
@@ -137,6 +164,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     const tid = placed[it.id]
     const b = boxes[targets.findIndex((t) => t.id === tid)]
     if (!b) return homes[items.indexOf(it)]
+    if (rest) return rest(b, draws[items.indexOf(it)])
     if (mode === 'match') return b
     const mates = items.filter((m) => placed[m.id] === tid)
     const k = mates.indexOf(it)
@@ -151,8 +179,12 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     onPlace?.({ phase: ctxRef.current.phase, turn: ctxRef.current.turn, item: it, target: t, ok, ms: Date.now() - started.current }, ctxRef.current)
     if (ok) {
       setPlaced((p) => ({ ...p, [it.id]: t.id }))
+      setNudge(false)
       ctxRef.current.say('')
-    } else ctxRef.current.react('wrong', wrongSay)
+    } else {
+      if (order) setNudge(true)
+      ctxRef.current.react('wrong', wrongSay)
+    }
     started.current = Date.now()
   }
 
@@ -229,7 +261,9 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     const taken = new Set<string>()
     let n = 0
     let t = 800
-    for (const it of items) {
+    // order: the smallest goes first, then the next one
+    const rankOf = (m: DragItem) => targets.findIndex((x) => x.group === m.group)
+    for (const it of order ? [...items].sort((a, b) => rankOf(a) - rankOf(b)) : items) {
       const ti = targets.findIndex((x) => !(mode === 'match' && taken.has(x.id)) && (mode === 'match' || (mode === 'sort' ? it.group === x.group : true)))
       if (ti < 0 || n >= need) continue
       const tg = targets[ti]
@@ -270,8 +304,11 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [complete])
 
-  const hintItem = phase === 'together' && open ? items.find((m) => !placed[m.id]) : undefined
-  const hintTarget = hintItem ? targets.find((t) => isOk(hintItem, t)) : undefined
+  // order: the next right thing is the one that fits the first empty slot
+  const freeSlot = order ? targets.find((t) => !occupied(t.id)) : undefined
+  const nextRight = freeSlot ? items.find((m) => !placed[m.id] && m.group === freeSlot.group) : undefined
+  const hintItem = order ? (open && (phase === 'together' || nudge) ? nextRight : undefined) : phase === 'together' && open ? items.find((m) => !placed[m.id]) : undefined
+  const hintTarget = order ? (hintItem ? freeSlot : undefined) : hintItem ? targets.find((t) => isOk(hintItem, t)) : undefined
   const leftItems = complete && glowLeftover && mode === 'match' ? items.filter((m) => !placed[m.id]) : []
   const leftTargets = complete && glowLeftover && mode === 'match' ? targets.filter((t) => !occupied(t.id)) : []
   const ring = (r: number) => <circle r={r} fill="none" stroke="#F5A524" strokeWidth={8} strokeDasharray="22 14" className="animate-pulse" />
@@ -286,7 +323,8 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
           const b = boxes[i]
           return (
             <g key={t.id} transform={`translate(${b.x} ${b.y})`} tabIndex={0} role="button" aria-label={t.label ?? `spot ${i + 1}`} onClick={() => pickTarget(t)} onKeyDown={(e) => key(e, () => pickTarget(t))}>
-              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={b.h * 0.2} fill="#FFFFFF" fillOpacity={0.7} stroke="#DED9EE" strokeWidth={4} />
+              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={b.h * 0.2} fill="#FFFFFF" fillOpacity={0.7} stroke="#DED9EE" strokeWidth={4} strokeDasharray={order ? '14 10' : undefined} />
+              {order ? <rect x={-b.w / 2 - 7} y={b.h / 2 - 2} width={b.w + 14} height={12} rx={5} fill="#C9A27A" /> : null}
               {t.art(Math.min(b.w, b.h) * 0.8)}
               {hintTarget === t || leftTargets.includes(t) ? ring(Math.max(b.w, b.h) * 0.62) : null}
             </g>
@@ -312,9 +350,9 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
               onKeyDown={(e) => key(e, () => !locked && setSelected((s) => (s === it.id ? null : it.id)))}
               style={{ transform: `translate(${at.x}px, ${at.y}px) scale(${lifted ? 1.12 : 1})`, transition: drag?.id === it.id ? 'none' : 'transform .4s ease', cursor: locked ? 'default' : 'grab', touchAction: 'none' }}
             >
-              <circle r={size * 0.55} fill="transparent" />
-              {it.art(size)}
-              {selected === it.id || hintItem === it || leftItems.includes(it) ? ring(size * 0.62) : null}
+              <circle r={draws[i] * 0.55} fill="transparent" />
+              {it.art(draws[i])}
+              {selected === it.id || hintItem === it || leftItems.includes(it) ? ring(draws[i] * 0.62) : null}
             </g>
           )
         })}
@@ -334,7 +372,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
  * Items are 64 to 130 units on a 1000 wide board that scales to fit the stage.
  */
 export const DragTemplate = (props: DragTemplateProps) => {
-  const { template: _t, mode: _m, round: round1, rounds, scene: _s, validate: _v, glowLeftover: _g, onPlace: _p, doneSay: _d, wrongSay: _w, answer: _a, ...shell } = props
+  const { template: _t, mode: _m, round: round1, rounds, scene: _s, validate: _v, glowLeftover: _g, onPlace: _p, doneSay: _d, wrongSay: _w, answer: _a, order: _o, ...shell } = props
   const round = (rounds ?? round1)!
   const cache = useRef(new Map<number, DragRound>())
   const get = (t: number) => {

@@ -153,14 +153,17 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
             <path d="M38 10 a10 10 0 0 1 20 0 v34 h4 a9 9 0 0 1 9 9 v2 a9 9 0 0 1 9 9 v14 c0 14 -10 24 -26 24 h-10 c-12 0 -20 -6 -26 -16 l-12 -20 a8 8 0 0 1 13 -9 l9 10 z" fill="#FFFFFF" stroke="#1E1B2E" strokeWidth={4} strokeLinejoin="round" />
           </g>
           <g data-layer="confetti" aria-hidden="true" />
-          <g data-layer="endCard" opacity={0} transform="translate(512 326) scale(0.8)" role="status" aria-label="Well done" />
+          <g data-layer="endCard" opacity={0} transform="translate(512 326) scale(0.8)" role="status" aria-label="You did it" />
           <g data-layer="transition" opacity={0} style={{ pointerEvents: 'none' }} aria-hidden="true" />
         </g>
       </svg>
       {replay && ended ? (
         <div className="absolute inset-x-0 bottom-3 flex justify-center">
-          <button type="button" onClick={() => { setEnded(false); game.current?.start() }} className="min-h-11 rounded-full bg-[#F5A524] px-6 font-brand font-bold text-[#1E1B2E] shadow-[0_4px_0_#C97F08]">
-            Play again
+          <button type="button" onClick={() => { setEnded(false); game.current?.start() }} aria-label="Play again" className="min-h-14 min-w-14 rounded-full bg-[#F5A524] px-6 font-brand font-bold text-[#1E1B2E] shadow-[0_4px_0_#C97F08]">
+            <svg viewBox="0 0 24 24" className="mx-auto h-8 w-8" aria-hidden="true">
+              <path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="#1E1B2E" strokeWidth={2.6} strokeLinecap="round" />
+              <path d="M3.5 4.5 L7.5 7.5 L3.8 9.6 Z" fill="#1E1B2E" stroke="#1E1B2E" strokeWidth={1.4} strokeLinejoin="round" />
+            </svg>
           </button>
         </div>
       ) : null}

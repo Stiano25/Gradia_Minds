@@ -13,8 +13,8 @@ export const COMPARE_TASKS: CompareTask[] = ['compare_match', 'compare_count', '
 
 export type Relation = 'more' | 'fewer' | 'same'
 
-export const MATCH_RULE = 'Match them up. What is left over has more.'
-export const COUNT_RULE_WORDS = 'The number that comes later when we count is more.'
+export const MATCH_RULE = 'Match them. Extras have more.'
+export const COUNT_RULE_WORDS = 'Later in counting means more.'
 export const RELATION_WORDS: Record<Relation, string> = { more: 'more than', fewer: 'fewer than', same: 'the same as' }
 
 /** Biggest set in a row: Grade 1 to 8 (10 when spread), older children to 12. */
@@ -97,33 +97,33 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
     for (const [id, n, t] of [['a', a, thingA], ['b', b, thingB]] as const) {
       const options = numberOptions(n, [n - 1, n + 1], 1)
       const reasons: Record<string, string> = {}
-      for (const x of options) reasons[String(x)] = x === n ? `Yes. There are ${n} ${t.many}.` : `Count again, one by one. There are ${n} ${t.many}, not ${x}.`
+      for (const x of options) reasons[String(x)] = x === n ? `Yes. There are ${n} ${t.many}.` : `Count again. Not ${x}.`
       steps.push(
         choose({
           id: 'compare_count_set',
           meta: { row: id },
-          prompt: `How many ${t.many}? Count them.`,
+          prompt: `How many ${t.many}?`,
           options: options.map((x) => ({ id: String(x), label: String(x) })),
           correct: String(n),
           reasons,
-          rule: 'Touch each one once. The last number tells how many.',
+          rule: 'Last number tells how many.',
           after: `${n} ${t.many}.`,
         })
       )
     }
-    const sentence = relation === 'same' ? `${a} is the same as ${b}.` : `${a} is ${RELATION_WORDS[relation]} ${b}. ${b} is ${RELATION_WORDS[relation === 'more' ? 'fewer' : 'more']} ${a}.`
+    const sentence = relation === 'same' ? `${a} is the same as ${b}.` : `${a} is ${RELATION_WORDS[relation]} ${b}.`
     const reasons: Record<string, string> = {}
     for (const r of ['more', 'fewer', 'same'] as Relation[]) {
       reasons[r] =
         r === relation
           ? relation === 'same'
-            ? `Yes. ${a} and ${b} are the same number.`
-            : `Yes. ${a} ${relation === 'more' ? 'comes later than' : 'comes before'} ${b} when we count. ${sentence}`
+            ? `Both are ${a}.`
+            : sentence
           : relation === 'same'
-            ? `${a} and ${b} are the same number, so one is not ${r === 'more' ? 'more' : 'fewer'}.`
+            ? `Both are ${a}.`
             : r === 'same'
-              ? `${a} and ${b} are not the same number. ${sentence}`
-              : `Not that way round. ${sentence}`
+              ? 'They are not the same.'
+              : sentence
     }
     steps.push(
       choose({
@@ -137,22 +137,20 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
       })
     )
   } else {
-    const spreadNote = mode === 'spread' ? 'One row is spread out. One row is close together. ' : ''
     steps.push(
       choose({
         id: 'compare_how_check',
-        prompt: 'How can we check which has more?',
-        say: `${spreadNote}How can we check which has more?`,
+        prompt: 'How do we check?',
         options: [
           { id: 'match', label: 'Match them up' },
-          { id: 'look', label: 'Pick the row that looks bigger' },
+          { id: 'look', label: 'The longer row' },
           { id: 'guess', label: 'Guess' },
         ],
         correct: 'match',
         reasons: {
-          match: 'Yes. Put one thing with one thing. What is left over has more.',
-          look: 'A row that is spread out can look big and still have fewer. Do not judge by size.',
-          guess: 'A guess can be wrong. We can check by matching.',
+          match: 'Matching shows who has more.',
+          look: 'Spread out can fool us.',
+          guess: 'A guess can be wrong.',
         },
         rule: MATCH_RULE,
       })
@@ -162,19 +160,19 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
       steps.push({
         id: `match-${i}`,
         kind: 'tap',
-        say: i === 0 ? `Touch a ${thingA.one} in the top row. It gets a partner.` : 'Touch the next one.',
-        showSay: i === 0 ? `One ${thingA.one} goes with one ${thingB.one}.` : 'Next.',
+        say: i === 0 ? `Touch a ${thingA.one} on top.` : 'Touch the next.',
+        showSay: i === 0 ? `${capital(thingA.one)} and ${thingB.one} match.` : 'Next.',
         after:
           i === m - 1
             ? relation === 'same'
-              ? 'Every one has a partner. Nothing is left over.'
+              ? 'Every one has a partner.'
               : `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner.`
             : undefined,
         point: tapPoint('compare_match_up', 'Match them up.', MATCH_RULE),
         target: (hist) => `a-${hist.length}`,
         check: (id, hist) => {
-          if (!id.startsWith('a-')) return 'Touch a thing in the top row. It gets a partner in the bottom row.'
-          if (hist.includes(id)) return 'This one has a partner already. Touch one with no partner.'
+          if (!id.startsWith('a-')) return 'Touch one on top.'
+          if (hist.includes(id)) return 'Already matched. Touch another.'
           return null
         },
       })
@@ -188,14 +186,13 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
     for (const id of ['a', 'b', 'same']) {
       const winner = relation === 'more' ? 'a' : relation === 'fewer' ? 'b' : 'same'
       if (id === winner) {
-        reasons[id] = id === 'same' ? 'Yes. Every one has a partner. Nothing is left over. It is the same.' : `Yes. ${capital(big.many)} have ${diff} left over with no partner, so there are more ${big.many}.`
+        reasons[id] = id === 'same' ? 'Every one has a partner.' : `${diff} ${bigN} left over.`
       } else if (relation === 'same') {
-        reasons[id] = 'Every one has a partner. Nothing is left over, so it is the same.'
+        reasons[id] = 'Every one has a partner.'
       } else if (id === 'same') {
-        reasons[id] = `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner. They are not the same.`
+        reasons[id] = `${diff} ${bigN} ${diff === 1 ? 'has' : 'have'} no partner.`
       } else {
-        const lessMany = id === 'a' ? A : B
-        reasons[id] = `${capital(big.many)} have ${diff} left over. ${capital(lessMany)} do not have more.${spread === 'a' && id === 'a' ? ' Spread out does not mean more.' : ''}`
+        reasons[id] = spread === 'a' && id === 'a' ? 'Spread out is not more.' : `${diff} ${bigN} left over.`
       }
     }
     steps.push(
@@ -212,21 +209,21 @@ export const compareScene = (o: NsSceneOptions): CompareScene => {
     for (const r of ['more', 'fewer', 'same'] as Relation[]) {
       words[r] =
         r === relation
-          ? `Yes. ${a} ${A} and ${b} ${B}. ${a} is ${RELATION_WORDS[r]} ${b}.`
+          ? `${a} is ${RELATION_WORDS[r]} ${b}.`
           : relation === 'same'
-            ? 'They match with none left over, so they are the same.'
+            ? 'Nothing is left over.'
             : r === 'same'
-              ? 'There are some left over, so they are not the same.'
-              : `Not that way round. The ${A} are ${RELATION_WORDS[relation]} the ${B}.`
+              ? 'Some are left over.'
+              : `${a} is ${RELATION_WORDS[relation]} ${b}.`
     }
     steps.push(
       choose({
         id: 'compare_words',
-        prompt: `The ${A} ___ the ${B}. Pick the words.`,
+        prompt: `The ${A} ___ the ${B}.`,
         options: (['more', 'fewer', 'same'] as Relation[]).map((r) => ({ id: r, label: r === 'same' ? 'are the same as' : `are ${RELATION_WORDS[r]}` })),
         correct: relation,
         reasons: words,
-        rule: 'More than, fewer than, the same as.',
+        rule: 'More, fewer or the same.',
         after: `${a} ${relation === 'same' ? 'is the same as' : `is ${RELATION_WORDS[relation]}`} ${b}.`,
       })
     )
@@ -263,11 +260,11 @@ export const compareLookAlikes = (seed: number, grade?: number) => {
   const rand = fresh(seed, 'compare-look-alike')
   const k = pickInt(rand, 4, compareMax(g) - 2)
   return {
-    why: 'A spread-out row looks bigger, but size does not tell how many. Match them up.',
+    why: 'Spread out is not more.',
     items: [
-      { item: { a: k, b: k + 1 }, note: `The first row is spread out, but it has ${k}. The second row is close together and has ${k + 1}.` },
-      { item: { a: k, b: k }, note: 'One row is spread out and one is close together. They are the same.' },
-      { item: { a: k + 1, b: k }, note: 'The spread-out row has more this time. Check by matching, not by size.' },
+      { item: { a: k, b: k + 1 }, note: `${k} spread, ${k + 1} close together.` },
+      { item: { a: k, b: k }, note: 'They are the same.' },
+      { item: { a: k + 1, b: k }, note: 'Spread out has more here.' },
     ] as { item: CompareLookAlike; note: string }[],
   }
 }

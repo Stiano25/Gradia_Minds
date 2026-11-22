@@ -27,9 +27,9 @@ export const TRADES: Record<TradeId, TradeDef> = {
   ones_to_ten: { from: 'ones', to: 'tens', takes: 10, gives: 1, say: 'Ten ones make one ten.' },
   tens_to_hundred: { from: 'tens', to: 'hundreds', takes: 10, gives: 1, say: 'Ten tens make one hundred.' },
   hundreds_to_thousand: { from: 'hundreds', to: 'thousands', takes: 10, gives: 1, say: 'Ten hundreds make one thousand.' },
-  ten_to_ones: { from: 'tens', to: 'ones', takes: 1, gives: 10, say: 'One ten is the same as ten ones.' },
-  hundred_to_tens: { from: 'hundreds', to: 'tens', takes: 1, gives: 10, say: 'One hundred is the same as ten tens.' },
-  thousand_to_hundreds: { from: 'thousands', to: 'hundreds', takes: 1, gives: 10, say: 'One thousand is the same as ten hundreds.' },
+  ten_to_ones: { from: 'tens', to: 'ones', takes: 1, gives: 10, say: 'One ten is ten ones.' },
+  hundred_to_tens: { from: 'hundreds', to: 'tens', takes: 1, gives: 10, say: 'One hundred is ten tens.' },
+  thousand_to_hundreds: { from: 'thousands', to: 'hundreds', takes: 1, gives: 10, say: 'One thousand is ten hundreds.' },
 }
 
 export const canTrade = (p: Pieces, t: TradeId) => digitAt(p, TRADES[t].from) >= TRADES[t].takes

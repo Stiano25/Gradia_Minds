@@ -9,7 +9,7 @@
  * Ids the tool draws: the parts of the unequal whole are p0, p1, ... (the ones the child touches).
  */
 import { choose, fresh, gradeOf, tapPoint, watch, type NsStep } from '../numberSense/shared'
-import { FR_WHOLE_WORDS, biggestParts, equalCut, frA, frCap, frNumWord, frOne, frPlural, pickWhole, unequalCut, type FrSceneBase, type FrSceneOptions, type FrWholeKind } from './shared'
+import { FR_WHOLE_WORDS, biggestParts, equalCut, frA, frNumWord, frPlural, pickWhole, unequalCut, type FrSceneBase, type FrSceneOptions, type FrWholeKind } from './shared'
 
 export type HalfTask = 'half_or_not' | 'quarter_or_not'
 export const HALF_TASKS: HalfTask[] = ['half_or_not', 'quarter_or_not']
@@ -28,7 +28,7 @@ export type HalfScene = FrSceneBase & {
   biggest: number[]
 }
 
-export const SAME_SIZE_RULE = 'Only equal parts can be named. Check the sizes first.'
+export const SAME_SIZE_RULE = 'Equal parts only. Check the sizes first.'
 
 export const halfPartId = (i: number) => `p${i}`
 
@@ -47,38 +47,38 @@ export const halfScene = (o: FrSceneOptions): HalfScene => {
   const steps: NsStep[] = []
   const side = (s: 'left' | 'right') => `the one on the ${s}`
 
-  steps.push(watch('fr_intro', `Two ${w.plural}. Each is cut into ${frNumWord(n)} parts. One cut is fair. One is not. Look at the sizes.`, 3400))
+  steps.push(watch('fr_intro', `Two ${w.plural}, each cut into ${frNumWord(n)} parts.`, 3400))
 
   steps.push(
     choose({
       id: 'fr_which_equal',
-      prompt: `Which ${w.name} is cut into ${frNumWord(n)} equal parts?`,
+      prompt: `Which one has ${frNumWord(n)} equal parts?`,
       options: [
         { id: 'left', label: 'The one on the left' },
         { id: 'right', label: 'The one on the right' },
       ],
       correct: equalSide,
       reasons: {
-        [equalSide]: `Yes. ${n === 2 ? 'Both' : `All ${frNumWord(n)}`} parts are the same size. Each part is ${frOne(n)}.`,
-        [otherSide]: `No. The parts are not the same size, so they are not ${frPlural(n)}.`,
+        [equalSide]: 'Yes. The parts are the same size.',
+        [otherSide]: 'No. The parts are not the same size.',
       },
-      rule: `${frCap(frPlural(n))} are equal parts. They must be the same size.`,
-      after: `The parts on ${side(equalSide)} are the same size.`,
+      rule: 'Equal parts are the same size.',
+      after: `Equal parts: ${side(equalSide)}.`,
     })
   )
 
   steps.push(
     choose({
       id: 'fr_is_fraction',
-      prompt: `Is the shaded part of the other ${w.name} ${frA(n)}?`,
+      prompt: `Is the other shaded part ${frA(n)}?`,
       options: [
         { id: 'yes', label: 'Yes' },
         { id: 'no', label: 'No' },
       ],
       correct: 'no',
       reasons: {
-        no: `No. The parts are not the same size, so it is not ${frA(n)}.`,
-        yes: `Look at the parts. They are not the same size, so it is not ${frA(n)}.`,
+        no: `No. Not equal, so not ${frA(n)}.`,
+        yes: 'Look again. The parts are not equal.',
       },
       rule: SAME_SIZE_RULE,
     })
@@ -87,18 +87,18 @@ export const halfScene = (o: FrSceneOptions): HalfScene => {
   steps.push({
     id: 'fr_bigger',
     kind: 'tap',
-    say: `Touch a part that is bigger than the others.`,
-    after: `That part is bigger. Parts that are not the same size are not ${frPlural(n)}.`,
-    point: tapPoint('fr_bigger_tap', 'Which part is bigger?', 'When parts are not equal, some are bigger than others.'),
+    say: `Touch a part bigger than the others.`,
+    after: `Unequal parts are not ${frPlural(n)}.`,
+    point: tapPoint('fr_bigger_tap', 'Which part is bigger?', 'Unequal parts: some are bigger.'),
     target: () => halfPartId(biggest[0]),
     check: (id) => {
       const k = Number(id.slice(1))
-      if (!id.startsWith('p') || !Number.isInteger(k) || k < 0 || k >= n) return `Touch a part of the ${w.name} that is not cut fairly.`
-      return biggest.includes(k) ? null : 'That part is smaller. Look for the biggest part.'
+      if (!id.startsWith('p') || !Number.isInteger(k) || k < 0 || k >= n) return `Touch a part of the ${w.name}.`
+      return biggest.includes(k) ? null : 'That part is smaller. Find a bigger one.'
     },
   })
 
-  steps.push(watch('fr_done', `Equal parts are the same size. Only equal parts make ${frPlural(n)}. Parts that are not the same size do not.`, 3400))
+  steps.push(watch('fr_done', `Only equal parts make ${frPlural(n)}.`, 3400))
 
   return { tool: 'is_it_a_half', task, grade, level, seed: o.seed, n, whole, equalSide, equal, unequal, biggest, steps }
 }

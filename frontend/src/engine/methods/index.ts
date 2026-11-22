@@ -133,10 +133,10 @@ const countOn: EngineMethod = {
     return { a: big, b: pick(r, B.small[0], Math.min(B.small[1], B.cap - big)) }
   },
   line: {
-    intro: (n) => `Start at ${Math.max(n.a, n.b)}, the bigger number. Hop on ${Math.min(n.a, n.b)}.`,
+    intro: (n) => `Start at ${Math.max(n.a, n.b)}, then hop.`,
     hop: (s, i) => `Hop ${i + 1}: ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop on 1.`,
-    done: (n) => `Well done! ${n.a} + ${n.b} = ${n.a + n.b}.`,
+    done: (n) => `${n.a} + ${n.b} = ${n.a + n.b}.`,
   },
 }
 
@@ -162,10 +162,10 @@ const countBack: EngineMethod = {
     return { a: pick(r, B.a[0], B.a[1]), b: pick(r, B.b[0], B.b[1]) }
   },
   line: {
-    intro: (n) => `Start at ${n.a}. Hop back ${n.b}, one at a time.`,
+    intro: (n) => `Start at ${n.a}, hop back.`,
     hop: (s, i) => `Hop back ${i + 1}: ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop back 1.`,
-    done: (n) => `Well done! ${n.a} − ${n.b} = ${n.a - n.b}.`,
+    done: (n) => `${n.a} − ${n.b} = ${n.a - n.b}.`,
   },
 }
 
@@ -219,7 +219,7 @@ const noTenPair = (n: EngineNumbers) => threePlan(n).makes === null
 
 const addThree: EngineMethod = {
   id: 'add_three',
-  label: 'Add three numbers: make a ten first',
+  label: 'Make a ten first',
   op: 'add',
   tool: 'ten_frame',
   grades: [1, 2, 3],
@@ -286,10 +286,10 @@ const jumpForwardToTen: EngineMethod = {
     return { a, b: pick(r, 11 - ones, 9) }
   },
   line: {
-    intro: (n) => `Start at ${n.a}. Add ${n.b} by hopping on to the next ten first.`,
+    intro: () => 'Hop on to ten first.',
     hop: (s) => `Hop on to ${s.to}${isTen(s.to) ? ', a ten' : ''}.`,
     ask: (s) => `Tap ${s.to}. Hop on 1.`,
-    done: (n) => `Well done! ${n.a} + ${n.b} = ${n.a + n.b}.`,
+    done: (n) => `${n.a} + ${n.b} = ${n.a + n.b}.`,
   },
 }
 
@@ -301,7 +301,7 @@ const COUNT_UP: Record<number, { a: [number, number]; bMax: number; gap: number 
 
 const countUpMissing: EngineMethod = {
   id: 'count_up_missing',
-  label: 'Count up to find the missing number',
+  label: 'Count up to find it',
   op: 'sub',
   tool: 'number_line',
   grades: [1, 2, 3],
@@ -331,10 +331,10 @@ const countUpMissing: EngineMethod = {
     return { a, b: pick(r, nextTen(a) + 1, Math.min(B.bMax, a + B.gap)) }
   },
   line: {
-    intro: (n) => `Start at ${n.a}. Hop up to ${n.b}. How far is the whole hop?`,
+    intro: (n) => `Hop from ${n.a} to ${n.b}.`,
     hop: (s) => `Hop up ${s.size} to ${s.to}${isTen(s.to) ? ', a ten' : ''}.`,
     ask: (s) => `Tap ${s.to}. Hop up ${s.size}.`,
-    done: (n) => `The hops add up to ${n.b - n.a}. ${n.a} + ${n.b - n.a} = ${n.b}.`,
+    done: (n) => `${n.a} + ${n.b - n.a} = ${n.b}.`,
   },
 }
 
@@ -358,7 +358,7 @@ const skipCount: EngineMethod = {
   answer: (n) => n.a + n.b * (n.count ?? 0),
   stages: (n) => [stageOf(n.a, n.a + n.b * (n.count ?? 0), n.b)],
   steps: (n) => flattenStages(skipCount.stages!(n)),
-  title: (n) => ({ before: `Count by ${n.b}s, ${n.count} times, from ${n.a}: `, after: '' }),
+  title: (n) => ({ before: `Count by ${n.b}s from ${n.a}: `, after: '' }),
   random: (g, r = Math.random) => {
     const gr = gradeFor([1, 2, 3], g)
     const count = pick(r, 3, 8)
@@ -372,10 +372,10 @@ const skipCount: EngineMethod = {
     return { a: b * pick(r, 20 / b, Math.floor(Math.min(80, 100 - b * count) / b)), b, count }
   },
   line: {
-    intro: (n) => `Count by ${n.b}s. Start at ${n.a}.`,
+    intro: (n) => `Count by ${n.b}s from ${n.a}.`,
     hop: (s) => `Jump ${s.size}: ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop ${s.size}.`,
-    done: (n) => `We counted ${n.count} jumps of ${n.b}. We land on ${n.a + n.b * (n.count ?? 0)}.`,
+    done: (n) => `We land on ${n.a + n.b * (n.count ?? 0)}.`,
   },
 }
 
@@ -392,10 +392,10 @@ const jumpBack: EngineMethod = {
   title: minus,
   random: (g, r = Math.random) => jumpBackToTen.randomNumbers(r, gradeFor([1, 2, 3], g)),
   line: {
-    intro: (n) => `Start at ${n.a}. Take ${n.b} away by hopping back to the ten first.`,
+    intro: () => 'Hop back to ten first.',
     hop: (s) => `Hop back to ${s.to}${isTen(s.to) ? ', a ten' : ''}.`,
     ask: (s) => `Tap ${s.to}. Hop back 1.`,
-    done: (n) => `Well done! ${n.a} − ${n.b} = ${n.a - n.b}.`,
+    done: (n) => `${n.a} − ${n.b} = ${n.a - n.b}.`,
   },
 }
 
@@ -409,7 +409,7 @@ const tensThenOnes = (from: number, b: number, dir: 1 | -1) =>
 
 const addTensOnes: EngineMethod = {
   id: 'add_tens_ones',
-  label: 'Add the tens, then the ones',
+  label: 'Tens first, then ones',
   op: 'add',
   tool: 'number_line',
   grades: [2, 3],
@@ -424,16 +424,16 @@ const addTensOnes: EngineMethod = {
     return { a: pick(r, ADD_TENS[gr].a[0], Math.min(ADD_TENS[gr].a[1], ADD_TENS[gr].cap - b)), b }
   },
   line: {
-    intro: (n) => `Start at ${n.a}. Add ${n.b}: hop on the tens first, then the ones.`,
+    intro: () => 'Hop on the tens first.',
     hop: (s) => `Hop on ${s.size} to ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop on ${s.size}.`,
-    done: (n) => `Well done! ${n.a} + ${n.b} = ${n.a + n.b}.`,
+    done: (n) => `${n.a} + ${n.b} = ${n.a + n.b}.`,
   },
 }
 
 const subTensOnes: EngineMethod = {
   id: 'sub_tens_ones',
-  label: 'Take away the tens, then the ones',
+  label: 'Take away tens, then ones',
   op: 'sub',
   tool: 'number_line',
   grades: [2, 3],
@@ -448,10 +448,10 @@ const subTensOnes: EngineMethod = {
     return { a: pick(r, Math.max(SUB_TENS[gr].a[0], b), SUB_TENS[gr].a[1]), b }
   },
   line: {
-    intro: (n) => `Start at ${n.a}. Take away ${n.b}: hop back the tens first, then the ones.`,
+    intro: () => 'Hop back the tens first.',
     hop: (s) => `Hop back ${s.size} to ${s.to}.`,
     ask: (s) => `Tap ${s.to}. Hop back ${s.size}.`,
-    done: (n) => `Well done! ${n.a} − ${n.b} = ${n.a - n.b}.`,
+    done: (n) => `${n.a} − ${n.b} = ${n.a - n.b}.`,
   },
 }
 
@@ -492,9 +492,9 @@ export const checkLineTap = (
 export const lineHelp = (m: EngineMethod, n: EngineNumbers, i: number, _tapped: number, mistake: LineMistake) => {
   const plan = m.steps(n)
   const s = plan[i]
-  if (mistake === 'wrong_way') return s.to > s.from ? 'This one goes on, to the right.' : 'This one goes back, to the left.'
-  if (s.size === 1) return `Hop one at a time. Count ${s.to > s.from ? 'on' : 'back'} from ${s.from}.`
-  return `Hop ${direction(s)} ${s.size}, from ${s.from} to ${s.to}.`
+  if (mistake === 'wrong_way') return s.to > s.from ? 'Hop on, to the right.' : 'Hop back, to the left.'
+  if (s.size === 1) return `Count ${s.to > s.from ? 'on' : 'back'} from ${s.from}.`
+  return `Hop ${direction(s)} ${s.size} to ${s.to}.`
 }
 
 // ---- Words for a stage (a run of equal hops) --------------------------------
@@ -512,7 +512,7 @@ export const stageShowHead = (s: MethodStage, o: { first: boolean; skip: boolean
   const dir = stageDir(s)
   if (o.skip) return `${start}Count by ${s.size}s`
   if (s.size === 1) {
-    if (reachesTen(s)) return `${start}${dir === 'on' ? 'Hop on to the next ten' : 'Hop back to the ten'}`
+    if (reachesTen(s)) return `${start}${dir === 'on' ? 'Hop to the next ten' : 'Hop back to the ten'}`
     return `${start}Hop ${dir} ${s.hops}${dir === 'on' && !o.first ? ' more' : ''}`
   }
   if (s.size === 10 || s.size === 100) return `${start}Hop ${dir} ${s.hops} ${unitWord(s.size, s.hops !== 1)}`
@@ -525,9 +525,9 @@ export const stageTryLead = (s: MethodStage, o: { first: boolean; skip: boolean 
   if (o.skip) return o.first ? `Count by ${s.size}s` : `Keep counting by ${s.size}s`
   if (s.size === 1) {
     if (reachesTen(s)) return `${o.first ? 'Hop' : 'Now hop'} ${dir} one at a time to the ${dir === 'on' ? 'next ' : ''}ten`
-    return o.first ? `Hop ${dir} one at a time` : `Now hop ${dir} ${s.hops} more`
+    return o.first ? `Hop ${dir} one by one` : `Now hop ${dir} ${s.hops} more`
   }
-  return o.first ? `Hop ${dir} ${s.size} at a time` : `Now hop ${dir} ${s.hops} more ${unitWord(s.size, s.hops !== 1)}`
+  return o.first ? `Hop ${dir} by ${s.size}` : `Hop ${dir} ${s.hops} more ${unitWord(s.size, s.hops !== 1)}`
 }
 
 /** Let me try: the instruction for a hop that is not the first of its stage. */

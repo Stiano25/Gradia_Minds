@@ -11,7 +11,7 @@
  */
 import { choose, fresh, gradeOf, numberOptions, tapPoint, watch } from '../numberSense/shared.js';
 export const STRIPS_TASKS = ['strips_quarters', 'strips_eighths'];
-export const STRIP_RULE = 'The strips are the same whole. Parts that are the same length are the same amount.';
+export const STRIP_RULE = 'Same whole. Same length means same amount.';
 export const stripId = (row, i) => `${row === 2 ? 'h' : row === 4 ? 'q' : 'e'}${i}`;
 export const stripsScene = (o) => {
     const grade = gradeOf(o.grade);
@@ -24,7 +24,7 @@ export const stripsScene = (o) => {
     const rows = task === 'strips_eighths' ? [1, 2, 4, 8] : [1, 2, 4];
     const steps = [];
     if (task === 'strips_quarters') {
-        steps.push(watch('fs_intro', 'One whole strip. Under it are two halves and four quarters. Every strip is the same whole.', 3400));
+        steps.push(watch('fs_intro', 'A whole strip. Halves and quarters under it.', 3400));
         steps.push({
             id: 'fs_half',
             kind: 'tap',
@@ -32,7 +32,7 @@ export const stripsScene = (o) => {
             after: 'One half is one of two equal parts.',
             point: tapPoint('fs_tap_half', 'Which part is one half?', 'A half is one of two equal parts.'),
             target: () => stripId(2, half),
-            check: (id) => (id === 'h0' || id === 'h1' ? null : 'That is not a half. A half is one of the two long parts.'),
+            check: (id) => (id === 'h0' || id === 'h1' ? null : 'Not a half. Try a long part.'),
         });
         steps.push({
             id: 'fs_quarter',
@@ -41,25 +41,25 @@ export const stripsScene = (o) => {
             after: 'One quarter is one of four equal parts.',
             point: tapPoint('fs_tap_quarter', 'Which part is one quarter?', 'A quarter is one of four equal parts.'),
             target: () => stripId(4, half * 2),
-            check: (id) => (/^q[0-3]$/.test(id) ? null : 'That is not a quarter. A quarter is one of the four short parts.'),
+            check: (id) => (/^q[0-3]$/.test(id) ? null : 'Not a quarter. Try a short part.'),
         });
         const options = numberOptions(2, [1, 4, 3], 1);
         steps.push(choose({
             id: 'fs_quarters_in_half',
-            prompt: 'How many quarters are as long as one half?',
+            prompt: 'How many quarters equal one half?',
             options: options.map((x) => ({ id: String(x), label: String(x) })),
             correct: '2',
             reasons: Object.fromEntries(options.map((x) => [
                 String(x),
-                x === 2 ? 'Yes. Two quarters are as long as one half. 2 quarters = 1 half.' : x === 4 ? 'Four quarters make the whole strip, not one half.' : 'One quarter is shorter than one half. We need more quarters.',
+                x === 2 ? 'Yes. 2 quarters = 1 half.' : x === 4 ? 'Four quarters make the whole strip.' : 'One quarter is shorter. Need more.',
             ])),
             rule: STRIP_RULE,
             after: '2 quarters = 1 half.',
         }));
-        steps.push(watch('fs_done', 'Two quarters are as long as one half. 2 quarters = 1 half. Same length, two names.', 3400));
+        steps.push(watch('fs_done', '2 quarters = 1 half. Same length.', 3400));
     }
     else {
-        steps.push(watch('fs_intro', 'One whole strip. Under it are halves, quarters and eighths. Every strip is the same whole.', 3400));
+        steps.push(watch('fs_intro', 'A whole strip. Halves, quarters, eighths below.', 3400));
         steps.push({
             id: 'fs_eighth',
             kind: 'tap',
@@ -67,17 +67,17 @@ export const stripsScene = (o) => {
             after: 'One eighth is one of eight equal parts.',
             point: tapPoint('fs_tap_eighth', 'Which part is one eighth?', 'An eighth is one of eight equal parts.'),
             target: () => stripId(8, eighth),
-            check: (id) => (/^e[0-7]$/.test(id) ? null : 'That is not an eighth. An eighth is one of the eight shortest parts.'),
+            check: (id) => (/^e[0-7]$/.test(id) ? null : 'Not an eighth. Try a shortest part.'),
         });
         const inQuarter = numberOptions(2, [1, 4, 3], 1);
         steps.push(choose({
             id: 'fs_eighths_in_quarter',
-            prompt: 'How many eighths are as long as one quarter?',
+            prompt: 'How many eighths equal one quarter?',
             options: inQuarter.map((x) => ({ id: String(x), label: String(x) })),
             correct: '2',
             reasons: Object.fromEntries(inQuarter.map((x) => [
                 String(x),
-                x === 2 ? 'Yes. Two eighths are as long as one quarter. 2 eighths = 1 quarter.' : x === 4 ? 'Four eighths are as long as one half. One quarter is shorter.' : 'One eighth is shorter than one quarter. We need more eighths.',
+                x === 2 ? 'Yes. 2 eighths = 1 quarter.' : x === 4 ? 'Four eighths make one half.' : 'One eighth is shorter. Need more.',
             ])),
             rule: STRIP_RULE,
             after: '2 eighths = 1 quarter.',
@@ -85,17 +85,17 @@ export const stripsScene = (o) => {
         const inHalf = numberOptions(4, [2, 8, 3], 1);
         steps.push(choose({
             id: 'fs_eighths_in_half',
-            prompt: 'How many eighths are as long as one half?',
+            prompt: 'How many eighths equal one half?',
             options: inHalf.map((x) => ({ id: String(x), label: String(x) })),
             correct: '4',
             reasons: Object.fromEntries(inHalf.map((x) => [
                 String(x),
-                x === 4 ? 'Yes. Four eighths are as long as one half. 4 eighths = 1 half.' : x === 8 ? 'Eight eighths make the whole strip, not one half.' : 'Two eighths are as long as one quarter. One half is longer, so we need more.',
+                x === 4 ? 'Yes. 4 eighths = 1 half.' : x === 8 ? 'Eight eighths make the whole strip.' : 'Two eighths make one quarter. Need more.',
             ])),
             rule: STRIP_RULE,
             after: '4 eighths = 1 half.',
         }));
-        steps.push(watch('fs_done', `2 eighths = 1 quarter. 4 eighths = 1 half. Same length, different names.`, 3600));
+        steps.push(watch('fs_done', `2 eighths = 1 quarter. 4 eighths = 1 half.`, 3600));
     }
     return { tool: 'fraction_strips', task, grade, level, seed: o.seed, rows, half, quarter, eighth, steps };
 };

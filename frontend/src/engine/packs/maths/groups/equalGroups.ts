@@ -8,12 +8,12 @@
  */
 import { pickInt } from '../../../core/random'
 import { choose, fresh, gradeOf, inRange, numberOptions, pickThing, tapPoint, watch, type NsStep, type NsThing } from '../numberSense/shared'
-import { equalRange, gpOffers, gpPick, repeatedSum, skipCounts, type GpSceneBase, type GpSceneOptions } from './shared'
+import { equalRange, gpOffers, gpPick, repeatedSum, type GpSceneBase, type GpSceneOptions } from './shared'
 
 export type EqualGroupsTask = 'groups_equal' | 'groups_make' | 'groups_count'
 export const EQUAL_TASKS: EqualGroupsTask[] = ['groups_equal', 'groups_make', 'groups_count']
 
-export const EQUAL_RULE = 'Equal groups have the same number in each group.'
+export const EQUAL_RULE = 'Equal groups: the same number in each.'
 export const COUNT_GROUPS_RULE = 'Count one group, then count the groups.'
 
 export type EqualGroupsScene = GpSceneBase & {
@@ -68,8 +68,6 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
   let to = -1
   let moveId = ''
 
-  const others = n === 2 ? `the other has ${b}` : `the others have ${b}`
-
   if (task === 'groups_equal') {
     equal = rand() < 0.5
     if (!equal) {
@@ -78,12 +76,12 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
       const up = !(grade === 1 && total >= 20) && rand() < 0.5
       sizes = sizes.map((s, i) => (i === odd ? s + (up ? 1 : -1) : s))
     }
-    steps.push(watch('eg_intro', `Here are ${n} groups. Let us count what is in each group.`, 2400))
+    steps.push(watch('eg_intro', `${n} groups. Count each group.`, 2400))
     sizes.forEach((size, i) => {
       steps.push({
         id: `eg_count_${i}`,
         kind: 'tap',
-        say: `Touch group ${i + 1}. Count the ${thing.many} in it.`,
+        say: `Touch group ${i + 1}. Count them.`,
         after: `Group ${i + 1} has ${size}.`,
         point: tapPoint('group_count_each', 'Which group do we count next?', 'Count every group, one at a time.'),
         target: () => groupId(i),
@@ -92,16 +90,16 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
       })
     })
     const rest = equal
-      ? yesNo('yes', { yes: `Yes. Every group has ${b}.`, no: `Look again. Every group has ${b}, so the groups are equal.` })
+      ? yesNo('yes', { yes: `Yes. Every group has ${b}.`, no: `Look again. Every group has ${b}.` })
       : yesNo('no', {
-          yes: `Not quite. Group ${odd + 1} has ${sizes[odd]}, but ${others}.`,
-          no: `No. Group ${odd + 1} has ${sizes[odd]}, but ${others}.`,
+          yes: `Not quite. Group ${odd + 1} has ${sizes[odd]}.`,
+          no: `No. Group ${odd + 1} has ${sizes[odd]}, not ${b}.`,
         })
     steps.push(choose({ id: 'group_equal', prompt: 'Are the groups equal?', rule: EQUAL_RULE, after: equal ? `Equal: ${b} in each group.` : `Not equal: group ${odd + 1} has ${sizes[odd]}.`, ...rest }))
     steps.push(
       watch(
         'eg_done',
-        equal ? `${n} groups, and ${b} in each group. They are equal groups.` : `Group ${odd + 1} has ${sizes[odd]}, ${others}. These are not equal groups.`,
+        equal ? `${n} groups of ${b}. They are equal.` : `Group ${odd + 1} has ${sizes[odd]}. Not equal.`,
         2800
       )
     )
@@ -112,7 +110,7 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
     sizes = sizes.map((s, i) => (i === odd ? s + 1 : i === to ? s - 1 : s))
     moveId = thingId(odd, sizes[odd] - 1)
     equal = false
-    steps.push(watch('eg_intro', `These groups are not equal. Let us move one ${thing.one} so the groups are equal.`, 2800))
+    steps.push(watch('eg_intro', `Not equal yet. Move one ${thing.one}.`, 2800))
     steps.push(
       choose({
         id: 'group_too_many',
@@ -122,25 +120,25 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
         reasons: Object.fromEntries(
           sizes.map((s, i) => [
             groupId(i),
-            i === odd ? `Yes. Group ${i + 1} has ${s}. That is one more than ${b}.` : i === to ? `Group ${i + 1} has only ${s}. It needs one more, not one less.` : `Group ${i + 1} has ${s}. That is the same as most groups.`,
+            i === odd ? `Yes. Group ${i + 1} has one too many.` : i === to ? `Group ${i + 1} has too few, not too many.` : `Group ${i + 1} has ${s}, like most groups.`,
           ])
         ),
-        rule: 'Count each group. Find the group that has more than the rest.',
+        rule: 'Find the group with more than the rest.',
       })
     )
     steps.push({
       id: 'eg_move_from',
       kind: 'tap',
       say: `Touch one ${thing.one} in group ${odd + 1}.`,
-      showSay: `Touch one ${thing.one} in group ${odd + 1}, the group with too many.`,
-      point: tapPoint('group_move_from', 'Which thing do we move?', 'Move a thing from the group with too many.'),
+      showSay: `Group ${odd + 1} has too many. Touch one.`,
+      point: tapPoint('group_move_from', 'Which thing do we move?', 'Take one from the group with too many.'),
       target: () => moveId,
       check: (id) => {
         const g = Number(id.slice(1).split('-')[0])
         if (g === odd) return null
-        return g === to ? `Group ${g + 1} has only ${sizes[g]}. Take a ${thing.one} from group ${odd + 1}, which has ${sizes[odd]}.` : `Group ${g + 1} has ${sizes[g]}, the same as most groups. Take one from group ${odd + 1}.`
+        return `Take from group ${odd + 1}, not group ${g + 1}.`
       },
-      after: `We pick up one ${thing.one} from group ${odd + 1}.`,
+      after: `Picked up one from group ${odd + 1}.`,
     })
     steps.push({
       id: 'eg_move_to',
@@ -148,8 +146,8 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
       say: `Now touch group ${to + 1}. It needs one more.`,
       point: tapPoint('group_move_to', 'Which group needs one more?', 'Give it to the group that has fewer.'),
       target: () => groupId(to),
-      check: (id) => (id === groupId(to) ? null : id === groupId(odd) ? `It came from group ${odd + 1}. Put it in group ${to + 1}, which has ${sizes[to]}.` : `Group ${Number(id.slice(1)) + 1} has ${b}. Put it in group ${to + 1}, which has only ${sizes[to]}.`),
-      after: `Group ${to + 1} now has ${b}, and group ${odd + 1} has ${b}.`,
+      check: (id) => (id === groupId(to) ? null : `Put it in group ${to + 1}.`),
+      after: `Both groups now have ${b}.`,
     })
     steps.push(
       choose({
@@ -157,13 +155,13 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
         prompt: 'Are the groups equal now?',
         rule: EQUAL_RULE,
         after: `Equal: ${b} in each group.`,
-        ...yesNo('yes', { yes: `Yes. Every group has ${b} now.`, no: `Count again. Every group has ${b} now, so they are equal.` }),
+        ...yesNo('yes', { yes: `Yes. Every group has ${b} now.`, no: `Count again. Every group has ${b} now.` }),
       })
     )
-    steps.push(watch('eg_done', `${n} groups, and ${b} in each group. We made equal groups.`, 2800))
+    steps.push(watch('eg_done', `Now equal: ${n} groups of ${b}.`, 2800))
   } else {
     // groups_count: n groups of b, count all
-    steps.push(watch('eg_intro', `${n} groups of ${b}. That is ${n} groups, with ${b} in each group.`, 3000))
+    steps.push(watch('eg_intro', `${n} groups, ${b} in each group.`, 3000))
     const nOptions = numberOptions(n, [n - 1, n + 1], 1)
     steps.push(
       choose({
@@ -171,7 +169,7 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
         prompt: 'How many groups are there?',
         options: nOptions.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(n),
-        reasons: Object.fromEntries(nOptions.map((x) => [String(x), x === n ? `Yes. Count the rings: ${n} groups.` : x === b ? `${b} is how many are in each group. Count the rings: ${n} groups.` : `Count the rings, not the ${thing.many}. There are ${n} groups.`])),
+        reasons: Object.fromEntries(nOptions.map((x) => [String(x), x === n ? `Yes. Count the rings: ${n} groups.` : x === b ? `${b} is in each group. Count rings.` : `Count the rings. There are ${n} groups.`])),
         rule: COUNT_GROUPS_RULE,
       })
     )
@@ -182,7 +180,7 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
         prompt: 'How many are in each group?',
         options: bOptions.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(b),
-        reasons: Object.fromEntries(bOptions.map((x) => [String(x), x === b ? `Yes. There are ${b} in each group.` : x === n ? `${n} is how many groups there are. Count the ${thing.many} in one group: ${b}.` : `Count the ${thing.many} in one group. There are ${b}, not ${x}.`])),
+        reasons: Object.fromEntries(bOptions.map((x) => [String(x), x === b ? `Yes. There are ${b} in each group.` : x === n ? `${n} is how many groups. Count one group.` : `One group has ${b}, not ${x}.`])),
         rule: COUNT_GROUPS_RULE,
       })
     )
@@ -206,13 +204,13 @@ export const equalGroupsScene = (o: GpSceneOptions): EqualGroupsScene => {
         options: tOptions.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(total),
         reasons: Object.fromEntries(
-          tOptions.map((x) => [String(x), x === total ? `Yes. ${repeatedSum(n, b)} = ${total}. So ${n} × ${b} = ${total}.` : `Count on in groups of ${b}: ${skipCounts(n, b)}. Altogether there are ${total}.`])
+          tOptions.map((x) => [String(x), x === total ? `Yes. ${n} × ${b} = ${total}.` : `Count on by ${b}, ${n} times.`])
         ),
         rule: 'Altogether means all the groups together.',
         after: `${repeatedSum(n, b)} = ${total}`,
       })
     )
-    steps.push(watch('eg_done', `${n} groups of ${b} is ${total} altogether. ${n} × ${b} = ${total}.`, 3200))
+    steps.push(watch('eg_done', `${n} groups of ${b}: ${n} × ${b} = ${total}.`, 3200))
   }
 
   return { tool: 'equal_groups', task, grade, level, seed: o.seed, n, b, sizes, thing, equal, odd, to, moveId, total, steps }
@@ -226,7 +224,7 @@ export const equalGroupLookAlikes = (seed: number, grade?: number) => {
   const a = pickInt(rand, r.n.min, Math.min(r.n.max, r.b.max))
   const c = a === 2 ? 3 : a - 1
   return {
-    why: 'Groups of and in each group are different numbers. Read it as: how many groups, how many in each group.',
+    why: 'How many groups, how many each?',
     items: [
       { item: { n: a, b: c }, note: `${a} groups of ${c}: ${a} groups, with ${c} in each group.` },
       { item: { n: c, b: a }, note: `${c} groups of ${a}: ${c} groups, with ${a} in each group. It looks different, but the total is the same.` },

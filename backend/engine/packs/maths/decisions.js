@@ -2,9 +2,9 @@
 // ---- The number line: the hop decides the marks ----------------------------------------------------
 export const LINE_RULE_HEAD = 'The hop decides the marks.';
 const LINE_RULE_PARTS = {
-    100: 'Hops of a hundred need a line marked in hundreds.',
-    10: 'Hops of ten need a line marked in tens.',
-    1: 'Hops of one need a line marked in ones.',
+    100: 'Hundred hops need hundreds marks.',
+    10: 'Ten hops need tens marks.',
+    1: 'One hops need ones marks.',
 };
 /** The rule, said every time a line is chosen. Ten and one are always named; a hundred only when the plan hops by it. */
 export const lineRule = (sizes = [10, 1]) => {
@@ -27,13 +27,13 @@ export const lineDecision = (size, sizes = [10, 1]) => {
     for (const s of list) {
         const id = LINE_IDS[s];
         if (s === size)
-            reasons[id] = `Yes. We hop ${HOP_WORDS[size]}, so we need a line marked in ${MARK_WORDS[size]}.`;
+            reasons[id] = `Yes. Use ${MARK_WORDS[size]} marks.`;
         else if (s < size)
-            reasons[id] = `Hops of ${HOP_WORDS[size]} would skip over every mark on that line. We need a line marked in ${MARK_WORDS[size]}.`;
+            reasons[id] = 'Marks too close together.';
         else
-            reasons[id] = `The marks on that line are too far apart for hops of ${HOP_WORDS[size]}. We need a line marked in ${MARK_WORDS[size]}.`;
+            reasons[id] = 'Marks too far apart.';
     }
-    return { id: 'line_which', prompt: 'Which line do we need now?', options, correct: LINE_IDS[size], reasons, rule: lineRule([...sizes, size]) };
+    return { id: 'line_which', prompt: 'Which line do we need?', options, correct: LINE_IDS[size], reasons, rule: lineRule([...sizes, size]) };
 };
 const hopsWord = (size, hops) => `${hops} ${size === 100 ? (hops === 1 ? 'hundred' : 'hundreds') : hops === 1 ? 'ten' : 'tens'}`;
 /** Level 2: how big should each hop be? */
@@ -45,20 +45,20 @@ export const hopSizeDecision = (s, sizes = [10, 1]) => {
     for (const x of list) {
         const id = `hop_${x}`;
         if (x === s.size) {
-            reasons[id] = x === 1 ? `Yes. We only go ${dist} more, so we hop one at a time.` : `Yes. We go ${dist}, which is ${hopsWord(x, s.hops)}, so we hop ${HOP_WORDS[x]} at a time.`;
+            reasons[id] = x === 1 ? `Only ${dist}: hop one.` : `${hopsWord(x, s.hops)}: hop ${HOP_WORDS[x]}.`;
         }
         else if (x > s.size)
-            reasons[id] = `That hop is too big. We only go ${dist}.`;
+            reasons[id] = `Too big for ${dist}.`;
         else
-            reasons[id] = `That would work, but it is ${dist / x} hops. Use the bigger hop that fits.`;
+            reasons[id] = `That takes ${dist / x} hops.`;
     }
     return {
         id: 'hop_size',
-        prompt: 'How big should each hop be?',
+        prompt: 'How big is each hop?',
         options,
         correct: `hop_${s.size}`,
         reasons,
-        rule: 'Use the biggest hop that fits, then smaller hops to finish.',
+        rule: 'Biggest hop that fits.',
     };
 };
 // ---- Count on: where do we start? ---------------------------------------------------------------
@@ -74,14 +74,14 @@ export const countOnStartDecision = (a, b) => {
         ],
         correct: 'bigger',
         reasons: {
-            bigger: `Yes. ${big} is bigger than ${small}, so we start at ${big} and count on ${small}. That is fewer hops.`,
-            smaller: `Starting at ${small} means counting on ${big}, which is a lot more hops.`,
+            bigger: `Start at ${big}: fewer hops.`,
+            smaller: `Counting on ${big} takes longer.`,
         },
-        rule: 'Start at the bigger number, then count on the smaller one.',
+        rule: 'Start at the bigger number.',
     };
 };
 // ---- Ten frame: fill the ten first ----------------------------------------------------------------
-export const makeTenDecision = (a, b) => ({
+export const makeTenDecision = (a, _b) => ({
     id: 'make_ten_first',
     prompt: 'What do we do first?',
     options: [
@@ -90,10 +90,10 @@ export const makeTenDecision = (a, b) => ({
     ],
     correct: 'fill_ten',
     reasons: {
-        fill_ten: `Yes. ${a} needs ${10 - a} more to make a full ten. Then only ${a + b - 10} are left to add.`,
-        count_all: `Counting everything is slow, and it is easy to lose count of ${a + b}. A full ten is easy to see.`,
+        fill_ten: `${a} needs ${10 - a} more first.`,
+        count_all: `Counting all is slow.`,
     },
-    rule: 'Fill the ten first, then add the rest.',
+    rule: 'Fill the ten first.',
 });
 // ---- Ten frame: which two make 10 first? -----------------------------------------------------------------------------
 /**
@@ -106,23 +106,23 @@ export const addThreeDecision = (a, b, c) => {
     const pairs = [['ab', 0, 1, 2], ['ac', 0, 2, 1], ['bc', 1, 2, 0]];
     const hit = pairs.find(([, i, j]) => v[i] + v[j] === target);
     const reasons = {};
-    for (const [id, i, j, k] of pairs) {
+    for (const [id, i, j] of pairs) {
         const sum = v[i] + v[j];
         if (hit && hit[0] === id)
-            reasons[id] = `Yes. ${v[i]} and ${v[j]} make ${target}. Then we only add the ${v[k]} that is left.`;
+            reasons[id] = `${v[i]} and ${v[j]} make ${target}.`;
         else
-            reasons[id] = hit ? `${v[i]} and ${v[j]} make ${sum}, not ${target}. Look for the two that make ${target}.` : `${v[i]} and ${v[j]} make ${sum}, not ${target}. No two of these make ${target}.`;
+            reasons[id] = `${v[i]} and ${v[j]} make ${sum}.`;
     }
     reasons.none = hit
-        ? `Look again. ${v[hit[1]]} and ${v[hit[2]]} make ${target}, so we add those first.`
-        : `Yes. No two of these make ${target}, so we add two of them first, then add the third.`;
+        ? `Add ${v[hit[1]]} and ${v[hit[2]]} first.`
+        : `No two make ${target}.`;
     return {
         id: 'add_three_pair',
         prompt: `Which two make ${target} first?`,
         options: [...pairs.map(([id, i, j]) => ({ id, label: `${v[i]} and ${v[j]}` })), { id: 'none', label: `None make ${target}` }],
         correct: hit ? hit[0] : 'none',
         reasons,
-        rule: `Look for two that make ${target}. Add them first, then add the third.`,
+        rule: `Find two making ${target}.`,
     };
 };
 // ---- Word problems: which story, and what is asked ------------------------------------------------
@@ -135,23 +135,23 @@ const STORY_CHOICES = {
     sharing: { picture: 'sharing', label: 'Sharing equally' },
 };
 const STORY_SAYS = {
-    joining: 'Some more came, so the group gets bigger: joining.',
-    taking_away: 'Some went away, so the group gets smaller: taking away.',
-    part_whole: 'There are two parts that make one whole: parts and whole.',
-    comparing: 'Two groups sit side by side and we ask how many more. The gap is the extra ones, so we take the small number from the big number: comparing.',
-    equal_groups: 'Every group has the same number in it, so it is equal groups. We count the groups and how many are in each one.',
-    sharing: 'We know the total and how many friends share it, and each gets the same, so it is sharing. We find how many each one gets.',
+    joining: 'It gets bigger: joining.',
+    taking_away: 'It gets smaller: taking away.',
+    part_whole: 'Two parts make a whole.',
+    comparing: 'Compare: take small from big.',
+    equal_groups: 'Equal groups: all the same.',
+    sharing: 'We share equally: sharing.',
 };
 /** Why a wrong picture does not fit this story. */
 const STORY_NOT = {
-    joining: 'In this story some more come, so the group gets bigger.',
-    taking_away: 'In this story some go away, so the group gets smaller.',
-    part_whole: 'In this story nothing joins or goes away. Two parts make a whole.',
-    comparing: 'In this story nothing joins or goes away. Two groups sit side by side and we ask how many more.',
-    equal_groups: 'In this story every group has the same number in it. These are equal groups.',
-    sharing: 'In this story the things are shared out so that each one gets the same. This is sharing.',
+    joining: 'Here, more come. It grows.',
+    taking_away: 'Here some go. It shrinks.',
+    part_whole: 'Two parts make a whole.',
+    comparing: 'We compare two groups here.',
+    equal_groups: 'Every group is the same.',
+    sharing: 'Things are shared out equally.',
 };
-const STORY_RULE = 'Ask: does the group get bigger, get smaller, are there two parts, are two groups side by side, does every group have the same number in it, or are the things shared out equally?';
+const STORY_RULE = 'What happens to the group?';
 /** The Story step as a decision: which kind of story is it? */
 export const storyDecision = (storyType, grade) => {
     // Grade 1 has no equal groups or sharing story, so those cards are not offered there
@@ -172,16 +172,16 @@ export const storyDecision = (storyType, grade) => {
 /** The Asked step: why the question points at the total, what is left, or the missing part. */
 export const askedReason = (storyType, unknown) => {
     if (unknown === 'whole' || (storyType === 'joining' && unknown === 'result'))
-        return 'The question asks for the total.';
+        return 'We want the total.';
     if (storyType === 'taking_away' && unknown === 'result')
-        return 'The question asks for what is left.';
+        return 'We want what is left.';
     if (storyType === 'equal_groups')
-        return 'The question asks for the total in all the equal groups.';
+        return 'We want the total.';
     if (storyType === 'sharing')
-        return 'The question asks how many each one gets.';
+        return 'We want each share.';
     if (unknown === 'diff')
-        return 'The question asks how many more. That is the gap between the two groups.';
-    return 'The question asks for the missing part.';
+        return 'We want how many more.';
+    return 'We want the missing part.';
 };
 // ---- Pattern spotting on the number line ------------------------------------------------------------
 /**
@@ -202,7 +202,7 @@ export const linePattern = (s) => {
         return null;
     if (s.size === 1 && ![...shown, next].every((v) => Math.floor(v / 10) === Math.floor(shown[0] / 10)))
         return null;
-    const note = s.size === 10 ? 'The ones stay the same' : s.size === 1 ? 'The tens stay the same' : 'The tens and the ones stay the same';
+    const note = s.size === 10 ? 'The ones stay the same' : s.size === 1 ? 'The tens stay the same' : 'Tens and ones stay';
     return { shown, note, next };
 };
 /** A landing on a hundred is called out: "800, a new hundred!" (null for any other landing). */
@@ -225,7 +225,7 @@ export const MATHS_DECISIONS = [
             { id: 'bigger', label: 'The bigger number' },
             { id: 'smaller', label: 'The smaller number' },
         ],
-        rule: 'Start at the bigger number, then count on the smaller one.',
+        rule: 'Start at the bigger number.',
         grades: [1, 2, 3],
     },
     {
@@ -237,7 +237,7 @@ export const MATHS_DECISIONS = [
             { id: 'fill_ten', label: 'Fill the ten first' },
             { id: 'count_all', label: 'Count everything' },
         ],
-        rule: 'Fill the ten first, then add the rest.',
+        rule: 'Fill the ten first.',
         grades: [1, 2],
     },
     {
@@ -260,5 +260,5 @@ export const MATHS_DECISIONS = [
     },
 ];
 export const MATHS_PATTERNS = [
-    { id: 'line_next_landing', tool: 'number_line', note: 'After the second hop of a run: the ones stay the same (hops of ten), the tens stay the same (hops of one).', grades: [2, 3] },
+    { id: 'line_next_landing', tool: 'number_line', note: 'Ones or tens stay put.', grades: [2, 3] },
 ];

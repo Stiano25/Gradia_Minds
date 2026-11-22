@@ -6,14 +6,14 @@
  * Mirrors backend/engine/packs/maths/numberSense/patterns.js (generated: npm run gen:engine).
  */
 import { pickInt } from '../../../core/random'
-import { patternChoices, patternHelp, patternSentence, type PatternStep } from '../../../core/pattern'
-import { COLOURS, COUNT_THING_IDS, choose, discPiece, fresh, gradeOf, listWords, shuffled, thingPiece, watch, type NsPiece, type NsSceneBase, type NsSceneOptions, type NsStep } from './shared'
+import { patternChoices, patternHelp, type PatternStep } from '../../../core/pattern'
+import { COLOURS, COUNT_THING_IDS, choose, discPiece, fresh, gradeOf, shuffled, thingPiece, watch, type NsPiece, type NsSceneBase, type NsSceneOptions, type NsStep } from './shared'
 
 export type PatternTask = 'pattern_continue' | 'pattern_missing' | 'pattern_unit' | 'pattern_grow' | 'pattern_number'
 export const PATTERN_TASKS: PatternTask[] = ['pattern_continue', 'pattern_missing', 'pattern_unit', 'pattern_grow', 'pattern_number']
 
 export const UNIT_RULE = 'Find the part that repeats.'
-export const NEXT_RULE = 'The part that repeats comes again and again.'
+export const NEXT_RULE = 'The part repeats.'
 
 /** The steps a number pattern may count by, per grade. */
 export const NUMBER_STEPS: Record<number, number[]> = { 1: [2, 5, 10], 2: [3, 4, 5, 10, 20], 3: [6, 7, 8, 9, 25, 50, 100] }
@@ -78,38 +78,37 @@ export const patternScene = (o: NsSceneOptions): PatternScene => {
     const rand = fresh(o.seed, `pattern-start|${task}|${step}`)
     const start = isGrow ? pickInt(rand, 1, 2) : step * pickInt(rand, grade === 1 ? 0 : 1, Math.max(grade === 1 ? 0 : 1, Math.floor(numberCap(grade, step) / step) - 4))
     const terms = Array.from({ length: 5 }, (_, i) => start + step * i)
-    const what = isGrow ? 'blocks' : 'numbers'
-    const addWords = isGrow ? `We add ${stepWords(step)} each time` : `We add ${step} each time`
+    const addWords = isGrow ? `Add ${stepWords(step)} each time` : `Add ${step} each time`
     const options = (step >= 10 ? [step, Math.round(step / 2), step * 2] : [step, step === 1 ? 2 : step - 1, step + 1]).filter((x, i, a) => x >= 1 && a.indexOf(x) === i)
     const sortedOptions = options.sort((a, b) => a - b)
     const reasons: Record<string, string> = {}
     for (const x of sortedOptions) {
       reasons[String(x)] =
         x === step
-          ? `Yes. ${terms[0]} to ${terms[1]} is ${step}. ${addWords}.`
-          : `${terms[1]} take away ${terms[0]} is ${step}, not ${x}. Look at two ${what} next to each other.`
+          ? `${addWords}.`
+          : `It is ${step}, not ${x}.`
     }
     steps.push(
       choose({
         id: isGrow ? 'grow_step' : 'number_step',
-        prompt: isGrow ? 'How many blocks do we add each time?' : 'How much do we add each time?',
-        say: isGrow ? `The stacks grow. How many blocks do we add each time?` : 'Look at the numbers. How much do we add each time?',
+        prompt: isGrow ? 'How many blocks each time?' : 'How much each time?',
+        say: isGrow ? 'How many blocks each time?' : 'How much each time?',
         options: sortedOptions.map((x) => ({ id: String(x), label: String(x) })),
         correct: String(step),
         reasons,
-        rule: 'Look at two next to each other. The same is added each time.',
+        rule: 'Add the same each time.',
       })
     )
     for (const k of [3, 4]) {
       const p: PatternStep = { shown: terms.slice(0, k), note: addWords, next: terms[k] }
       const opts = patternChoices(p, 3)
       const r: Record<string, string> = {}
-      for (const x of opts) r[String(x)] = x === p.next ? `Yes. ${terms[k - 1]} and ${step} make ${p.next}. ${patternSentence(p)}` : `${patternHelp(p)} ${terms[k - 1]} and ${step} make ${p.next}.`
+      for (const x of opts) r[String(x)] = x === p.next ? `${terms[k - 1]} and ${step} make ${p.next}.` : patternHelp(p)
       steps.push(
         choose({
           id: isGrow ? 'grow_next' : 'number_next',
           meta: { fills: k },
-          prompt: isGrow ? `How many blocks in the next stack?` : `What number comes next?`,
+          prompt: isGrow ? `How many blocks next?` : `What number comes next?`,
           options: opts.map((x) => ({ id: String(x), label: String(x) })),
           correct: String(p.next),
           reasons: r,
@@ -143,15 +142,15 @@ export const patternScene = (o: NsSceneOptions): PatternScene => {
     const right = letterAt(idx)
     const reasons: Record<string, string> = {}
     for (const l of distinct) {
-      const lead = task === 'pattern_missing' ? `Look at the pattern. The part that repeats is ${unitWords}.` : `After ${nameAt(idx - 1)} comes ${kinds[right].name}.`
-      reasons[l] = l === right ? `Yes. ${lead}` : `${lead} It is ${kinds[right].name}, not ${kinds[l].name}.`
+      const lead = task === 'pattern_missing' ? `${unitWords} repeats.` : `After ${nameAt(idx - 1)} comes ${kinds[right].name}.`
+      reasons[l] = l === right ? lead : `It is ${kinds[right].name}, not ${kinds[l].name}.`
     }
     steps.push(
       choose({
         id: task === 'pattern_missing' ? 'pattern_missing' : 'pattern_next',
         meta: { fills: idx },
-        prompt: task === 'pattern_missing' ? 'What goes in the empty place?' : idx === hidden[0] ? 'What comes next?' : 'And then?',
-        say: task === 'pattern_missing' ? `One piece is missing. What goes in the empty place?` : idx === hidden[0] ? `Look at the pattern. What comes next?` : 'What comes after that?',
+        prompt: task === 'pattern_missing' ? 'What goes in the gap?' : idx === hidden[0] ? 'What comes next?' : 'And then?',
+        say: task === 'pattern_missing' ? 'What goes in the gap?' : idx === hidden[0] ? 'What comes next?' : 'What comes after that?',
         options: shuffled(rand, distinct).map((l) => ({ id: l, label: kinds[l].name, picture: `p:${l}` })),
         correct: right,
         reasons,
@@ -177,14 +176,14 @@ export const patternScene = (o: NsSceneOptions): PatternScene => {
       options: shuffled(rand, unitOptions),
       correct: 'unit',
       reasons: {
-        unit: `Yes. ${unitWords} is the part that repeats.`,
-        short: `${short} is only part of it. After ${short} the pattern goes on with ${unit[len - 1]}. The part that repeats is ${unitWords}.`,
-        long: `${long} is too long. The pattern starts again after ${unitWords}.`,
+        unit: `${unitWords} repeats.`,
+        short: 'That is too short.',
+        long: 'That is too long.',
       },
       rule: UNIT_RULE,
-      after: `${unitWords} is the part that repeats.`,
+      after: `${unitWords} repeats.`,
     })
   )
-  steps.push(watch('pattern_done', `The pattern is ${listWords(seq.map((p) => p.name))}. The part that repeats is ${unitWords}.`, 3600))
+  steps.push(watch('pattern_done', `${unitWords} repeats.`, 3600))
   return { ...base, kind: 'pieces', letters, kinds, seq, hidden, terms: [], step: 0, unitWords, steps }
 }

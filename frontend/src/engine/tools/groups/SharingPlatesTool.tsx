@@ -28,7 +28,7 @@ export const SharingPlatesTool = ({ task = 'share_one', n, b, grade = 2, seed = 
   const answered = run.done > idOf('share_each_has')
 
   const title = `Share ${total} among ${plates}`
-  const words = answered ? `${total} ${thing.many} shared among ${plates} plates. Each plate gets ${each}` : dealt > 0 ? `${total} ${thing.many} shared among ${plates} plates. Each plate has ${dealt} so far` : `${total} ${thing.many} shared among ${plates} plates`
+  const words = answered ? `Each plate gets ${each}` : dealt > 0 ? `Each plate has ${dealt} so far` : `${total} ${thing.many} among ${plates} plates`
 
   return (
     <div className="space-y-3">

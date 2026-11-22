@@ -13,7 +13,7 @@ import { arrayRange, gpOffers, gpPick, type GpSceneBase, type GpSceneOptions } f
 export type FamilyTask = 'family_array' | 'family_groups'
 export const FAMILY_TASKS: FamilyTask[] = ['family_array', 'family_groups']
 
-export const FAMILY_RULE = 'Multiplying and dividing go together. Three numbers make four facts.'
+export const FAMILY_RULE = 'Three numbers make four facts.'
 
 export type FamilyFact = { id: 'times_a' | 'times_b' | 'divide_a' | 'divide_b'; text: string; hidden: string; words: string }
 
@@ -63,7 +63,7 @@ export const familyScene = (o: GpSceneOptions): FamilyScene => {
   steps.push(
     watch(
       'fam_intro',
-      array ? `${n} rows of ${b}. ${total} ${thing.many} altogether. The picture stays the same. It tells us four facts.` : `${n} groups of ${b}. ${total} ${thing.many} altogether. The picture stays the same. It tells us four facts.`,
+      array ? `${n} rows of ${b}: ${total} ${thing.many}.` : `${n} groups of ${b}: ${total} ${thing.many}.`,
       3400
     )
   )
@@ -74,8 +74,8 @@ export const familyScene = (o: GpSceneOptions): FamilyScene => {
       prompt: `${n} ${word} of ${b}. ${n} × ${b} = ?`,
       options: timesA.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(total),
-      reasons: Object.fromEntries(timesA.map((x) => [String(x), x === total ? `Yes. ${n} × ${b} = ${total}.` : `${n} ${word} of ${b} is ${total} altogether. Count ${word} of ${b}.`])),
-      rule: 'Times means that many groups of the same size.',
+      reasons: Object.fromEntries(timesA.map((x) => [String(x), x === total ? `Yes. ${n} × ${b} = ${total}.` : `Count ${word} of ${b}: ${total} altogether.`])),
+      rule: 'Times means equal groups.',
       after: facts[0].text,
     })
   )
@@ -83,11 +83,11 @@ export const familyScene = (o: GpSceneOptions): FamilyScene => {
   steps.push(
     choose({
       id: 'fam_turned',
-      prompt: array ? `Turn the picture: ${b} rows of ${n}. ${b} × ${n} = ?` : `Look the other way: ${b} groups of ${n}. ${b} × ${n} = ?`,
+      prompt: array ? `Turn it: ${b} rows of ${n}. ${b} × ${n} = ?` : `Other way: ${b} groups of ${n}. ${b} × ${n} = ?`,
       options: timesB.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(total),
-      reasons: Object.fromEntries(timesB.map((x) => [String(x), x === total ? `Yes. ${b} × ${n} = ${total}. It is the same picture, so the same total.` : `It is the same picture, so the total is still ${total}.`])),
-      rule: 'The same things, so the same total. We can multiply in either order.',
+      reasons: Object.fromEntries(timesB.map((x) => [String(x), x === total ? `Yes. ${b} × ${n} = ${total}.` : `Same picture, so still ${total}.`])),
+      rule: 'Same things, same total.',
       after: facts[1].text,
     })
   )
@@ -95,11 +95,11 @@ export const familyScene = (o: GpSceneOptions): FamilyScene => {
   steps.push(
     choose({
       id: 'fam_share',
-      prompt: `Share the ${total} ${thing.many} among ${n} groups. ${total} ÷ ${n} = ?`,
+      prompt: `Share ${total} among ${n} groups. ${total} ÷ ${n} = ?`,
       options: shareOptions.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(b),
       reasons: Object.fromEntries(
-        shareOptions.map((x) => [String(x), x === b ? `Yes. ${n} × ${b} = ${total}, so ${total} ÷ ${n} = ${b}. Dividing undoes multiplying.` : x === n ? `${n} is how many groups there are. Each group has ${b}, so ${total} ÷ ${n} = ${b}.` : `${n} × ${b} = ${total}, so ${total} ÷ ${n} = ${b}.`])
+        shareOptions.map((x) => [String(x), x === b ? `Yes. ${n} × ${b} = ${total}, so ${total} ÷ ${n} = ${b}.` : x === n ? `${n} is how many groups. Each has ${b}.` : `${n} × ${b} = ${total}, so ${total} ÷ ${n} = ${b}.`])
       ),
       rule: 'Division undoes multiplication: think of the times fact.',
       after: facts[2].text,
@@ -109,11 +109,11 @@ export const familyScene = (o: GpSceneOptions): FamilyScene => {
   steps.push(
     choose({
       id: 'fam_group',
-      prompt: `Put the ${total} ${thing.many} in groups of ${b}. ${total} ÷ ${b} = ?`,
+      prompt: `Put ${total} in groups of ${b}. ${total} ÷ ${b} = ?`,
       options: groupOptions.map((x) => ({ id: String(x), label: String(x) })),
       correct: String(n),
       reasons: Object.fromEntries(
-        groupOptions.map((x) => [String(x), x === n ? `Yes. ${n} × ${b} = ${total}, so ${total} ÷ ${b} = ${n}. There are ${n} groups of ${b}.` : x === b ? `${b} is how many are in each group. Count the groups: ${n}, so ${total} ÷ ${b} = ${n}.` : `${n} × ${b} = ${total}, so ${total} ÷ ${b} = ${n}.`])
+        groupOptions.map((x) => [String(x), x === n ? `Yes. ${n} × ${b} = ${total}, so ${total} ÷ ${b} = ${n}.` : x === b ? `${b} is in each group. Count the groups.` : `${n} × ${b} = ${total}, so ${total} ÷ ${b} = ${n}.`])
       ),
       rule: 'Division undoes multiplication: think of the times fact.',
       after: facts[3].text,
@@ -133,14 +133,14 @@ export const familyScene = (o: GpSceneOptions): FamilyScene => {
       options: odd,
       correct: 'wrong',
       reasons: {
-        wrong: `Yes. ${total} ÷ ${n} = ${b}, not ${n}. It does not match the picture.`,
-        divide_b: `${facts[3].text} is a fact from this picture. Look for the one that does not match.`,
-        times_b: `${facts[1].text} is a fact from this picture. Look for the one that does not match.`,
+        wrong: `Yes. ${total} ÷ ${n} = ${b}, not ${n}.`,
+        divide_b: `${facts[3].text} matches the picture.`,
+        times_b: `${facts[1].text} matches the picture.`,
       },
-      rule: 'Every fact in the family uses the same three numbers.',
+      rule: 'Facts in a family share three numbers.',
     })
   )
-  steps.push(watch('fam_done', `${facts[0].text}, ${facts[1].text}, ${facts[2].text} and ${facts[3].text}. Three numbers, four facts.`, 3600))
+  steps.push(watch('fam_done', 'Three numbers, four facts.', 3600))
 
   return { tool: 'fact_family', task, grade, level, seed: o.seed, n, b, total, thing, facts, steps }
 }

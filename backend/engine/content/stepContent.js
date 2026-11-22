@@ -6,8 +6,15 @@ import { SKILL_STEPS } from '../skillMap/index.js';
 import '../packs/index.js'; // makes sure the maths pack is registered (the catalog is empty without it)
 
 export const PLACEHOLDERS = ['a', 'b'];
-/** Word limits. Short on purpose: the child is 6 to 9 and is assumed to know nothing yet. */
-export const LIMITS = { sentence: 15, storySentences: 1, minStories: 3, maxStories: 5 };
+/**
+ * Word limits. Short on purpose: the child is 6 to 9 and is assumed to know nothing yet.
+ * A story sentence has at most 5 words in Grade 1 and at most 8 words in Grades 2 and 3 (decision of 22 Nov 2026);
+ * `sentence` is the longest of those (Grades 2-3). Use storySentenceLimit(step) for the cap that applies to a step.
+ * Placeholders such as {a} count as one word each.
+ */
+export const LIMITS = { sentence: 8, sentenceByGrade: { 1: 5, 2: 8, 3: 8 }, storySentences: 1, minStories: 3, maxStories: 5 };
+/** The most words a story sentence may have for this step's grade (a step with no known grade gets the Grades 2-3 cap). */
+export const storySentenceLimit = (step) => LIMITS.sentenceByGrade[Number(step?.grade)] ?? LIMITS.sentence;
 /** Filler and praise the validator refuses (case-insensitive). Any exclamation mark is refused too. */
 /** The most characters the validator reads in a reply, and in any one text field. Longer is refused. */
 export const MAX_REPLY_CHARS = 20000;
@@ -15,7 +22,7 @@ export const MAX_FIELD_CHARS = 200;
 /** Text that talks to the AI instead of the child (prompt injection) is refused. */
 const INJECTION = /ignore (all |any |the )?(previous|prior|above|earlier)|disregard|system prompt|instructions?\b|you are (now )?an? (ai|assistant|model)|as an ai\b/i;
 const URL_LIKE = /https?:|www\.|:\/\/|\b[a-z0-9-]+\.(com|org|net|io|co|ke|info|xyz)\b/i;
-export const BANNED_PHRASES = ['well done', 'great job', 'let us', "let's", 'today we will'];
+export const BANNED_PHRASES = ['well done', 'great job', 'let us', "let's", 'today we will', 'your turn', 'now you try', 'next one', 'do it on your own'];
 
 /** The only first names the AI may use in stories (checked by the validator, case-insensitive). */
 export const KENYAN_FIRST_NAMES = [
@@ -164,6 +171,7 @@ export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, exp
   const pairs = expectedNames || expectedNamesFor(step);
   const things = expectedThings || expectedThingsFor(step);
   const types = storyTypesOf(step);
+  const maxWords = storySentenceLimit(step);
   return [
     'You write short child-friendly story settings for maths word problems. The maths engine does all numbers, checks and teaching words; you write the stories only.',
     '',
@@ -178,14 +186,14 @@ export const buildStepContentPrompt = (step, { exemplars = '', avoid = null, exp
     'Rules:',
     `- Write ${LIMITS.minStories} to ${LIMITS.maxStories} stories. Each story uses its own thing (given above) and a different setting.`,
     '- Use Kenyan settings (market, shamba, matatu, school, home) and the thing given for that story.',
-    `- The sentence is one sentence in the present tense, at most ${LIMITS.sentence} words, and uses {a} and {b} (no other placeholder, no {answer}). Do not write any digits.`,
+    `- The sentence is one sentence in the present tense, at most ${maxWords} words (each of {a} and {b} counts as one word), and uses {a} and {b} (no other placeholder, no {answer}). Do not write any digits.`,
     '- Use the story type above: the sentence must show what happens, not only say who has what.',
     '- One named child does the action (eats, gives away, loses, gets, picks, shares). The other named child may appear only in a different role, for example the child who receives or the friend who shares. Never write "X and Y have {a} things and take away {b}".',
-    '- Use simple English for children aged 6 to 9. No praise, no "Well done", no exclamation marks.',
+    '- Use simple English for children aged 6 to 9. Stay calm: no praise, no "Well done", no "Your turn", no "Now you try", no "Next one", no exclamation marks.',
     '- Do not change the maths and do not invent numbers.',
     exemplars ? `\n${exemplars}\n` : '',
     'Reply with strict JSON only, no code fences, no commentary, in exactly this shape:',
-    `{ "stories": [${LIMITS.minStories} to ${LIMITS.maxStories} items, each { "setting": string, "names": [exactly 2 first names, the pair given for that story], "thing": string (the thing given for that story, a plural noun), "sentence": string using {a} and {b}, at most ${LIMITS.sentence} words }] }`
+    `{ "stories": [${LIMITS.minStories} to ${LIMITS.maxStories} items, each { "setting": string, "names": [exactly 2 first names, the pair given for that story], "thing": string (the thing given for that story, a plural noun), "sentence": string using {a} and {b}, at most ${maxWords} words }] }`
   ].filter((l) => l !== '').join('\n');
 };
 
@@ -290,7 +298,7 @@ export const validateStepContent = (step, raw, { expectedNames = null, expectedT
             if (got !== want.map((n) => n.toLowerCase()).sort().join('|')) problems.push(`${at}.names must be exactly ${want[0]} and ${want[1]}`);
           }
         }
-        problems.push(...textProblems(`${at}.sentence`, s.sentence, { allowPlaceholders: true, maxWords: LIMITS.sentence, maxSentences: LIMITS.storySentences }));
+        problems.push(...textProblems(`${at}.sentence`, s.sentence, { allowPlaceholders: true, maxWords: storySentenceLimit(step), maxSentences: LIMITS.storySentences }));
         if (isText(s.sentence)) {
           if (!s.sentence.includes('{a}') || !s.sentence.includes('{b}')) problems.push(`${at}.sentence must contain {a} and {b}`);
           if (s.sentence.includes('{answer}')) problems.push(`${at}.sentence must not contain {answer}`);

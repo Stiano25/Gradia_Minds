@@ -41,16 +41,16 @@ export const GP_TOOL_LABELS: Record<GpTool, string> = {
 
 export const GP_TASK_LABELS: Record<GpTask, { label: string; short: string }> = {
   groups_equal: { label: 'Are the groups equal?', short: 'Count each group; yes or no, and say why' },
-  groups_make: { label: 'Make the groups equal', short: 'Move a thing so every group has the same' },
+  groups_make: { label: 'Make the groups equal', short: 'Move things to make groups equal' },
   groups_count: { label: 'Groups of', short: '3 groups of 4: count them all (Grades 2 and 3)' },
   array_read: { label: 'Read an array', short: '3 rows of 5: count row by row to find the total' },
   array_turn: { label: 'Turn the array', short: 'Turn it: 5 rows of 3 is the same total, 3 × 5 = 5 × 3' },
-  skip_count: { label: 'Skip count', short: 'Hops of the same size on a line: 4, 8, 12' },
+  skip_count: { label: 'Skip count', short: 'Equal hops on a line: 4, 8, 12' },
   skip_times: { label: 'Hops and times', short: '4 + 4 + 4 = 12, then 3 × 4 = 12 (Grades 2 and 3)' },
   ten_bundles: { label: 'Bundles of ten', short: '4 bundles = 4 tens = 4 × 10 = 40 (Grades 2 and 3)' },
   share_one: { label: 'Share one at a time', short: 'Deal one to each plate in turn: 12 shared among 3 is 4 each, 12 ÷ 3 = 4 (Grades 2 and 3)' },
-  share_groups: { label: 'Share by groups', short: 'Put 2 on each plate at once: faster, same answer (Grades 2 and 3)' },
-  decide_model: { label: 'Sharing or grouping?', short: 'Read a story, decide sharing (we know the groups) or grouping (we know how many in each), then model it' },
+  share_groups: { label: 'Share by groups', short: 'Put 2 on each plate at once' },
+  decide_model: { label: 'Sharing or grouping?', short: 'Read a story: sharing or grouping?' },
   back_hops: { label: 'Hops back', short: '12 − 3 − 3 − 3 − 3 = 0: four hops, so 12 ÷ 3 = 4 (Grades 2 and 3)' },
   family_array: { label: 'Fact family from an array', short: '3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4 from one array' },
   family_groups: { label: 'Fact family from groups', short: '3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4 from equal groups' },
@@ -63,12 +63,12 @@ export const GP_TASK_LABELS: Record<GpTask, { label: string; short: string }> = 
 
 export const EQUAL_LADDER: ToolLadder = [
   { level: 0, id: 'are_they_equal', label: 'Are the groups equal?', short: 'Count each group; say yes or no and why', status: 'live' },
-  { level: 1, id: 'make_them_equal', label: 'Make them equal', short: 'Move a thing from the group with too many', status: 'live' },
+  { level: 1, id: 'make_them_equal', label: 'Make them equal', short: 'Move one from the biggest group', status: 'live' },
   { level: 2, id: 'groups_of', label: 'Groups of', short: '3 groups of 4: how many altogether? (Grades 2 and 3)', status: 'live' },
 ]
 
 export const ARRAYS_LADDER: ToolLadder = [
-  { level: 0, id: 'read_an_array', label: 'Read an array', short: 'Rows and columns: 3 rows of 5, count row by row', status: 'live' },
+  { level: 0, id: 'read_an_array', label: 'Read an array', short: '3 rows of 5: count row by row', status: 'live' },
   { level: 1, id: 'turn_an_array', label: 'Turn the array', short: 'Turn it a quarter turn: 3 × 5 = 5 × 3', status: 'live' },
 ]
 
@@ -81,17 +81,17 @@ export const SKIP_LADDER: ToolLadder = [
 
 export const TEN_LADDER: ToolLadder = [
   { level: 0, id: 'up_to_5_tens', label: 'Up to 5 tens', short: 'Bundles of ten sticks: 3 bundles = 3 tens = 30', status: 'live' },
-  { level: 1, id: 'up_to_10_tens', label: 'More tens', short: 'Up to 10 tens in Grade 2 and 9 tens in Grade 3', status: 'live' },
+  { level: 1, id: 'up_to_10_tens', label: 'More tens', short: 'Up to 10 tens, then 9', status: 'live' },
 ]
 
 export const SHARE_LADDER: ToolLadder = [
-  { level: 0, id: 'one_at_a_time', label: 'One at a time', short: 'Deal one to each plate in turn, then say how many each plate has', status: 'live' },
-  { level: 1, id: 'by_groups', label: 'By groups', short: 'Put 2 or more on each plate at once: faster, same answer', status: 'live' },
+  { level: 0, id: 'one_at_a_time', label: 'One at a time', short: 'Deal one to each plate in turn', status: 'live' },
+  { level: 1, id: 'by_groups', label: 'By groups', short: 'Put 2 or more on each plate', status: 'live' },
 ]
 
 export const DECIDE_LADDER: ToolLadder = [
-  { level: 0, id: 'small_stories', label: 'Small stories', short: 'Sharing or grouping with 2 or 3 groups and small numbers', status: 'live' },
-  { level: 1, id: 'more_stories', label: 'More stories', short: 'Sharing or grouping with every number the grade allows', status: 'live' },
+  { level: 0, id: 'small_stories', label: 'Small stories', short: 'Sharing or grouping, small numbers', status: 'live' },
+  { level: 1, id: 'more_stories', label: 'More stories', short: 'Sharing or grouping, bigger numbers', status: 'live' },
 ]
 
 export const BACK_LADDER: ToolLadder = [
@@ -100,14 +100,14 @@ export const BACK_LADDER: ToolLadder = [
 ]
 
 export const FAMILY_LADDER: ToolLadder = [
-  { level: 0, id: 'from_an_array', label: 'From an array', short: 'One array gives 3 × 4, 4 × 3, 12 ÷ 3 and 12 ÷ 4', status: 'live' },
+  { level: 0, id: 'from_an_array', label: 'From an array', short: 'One array gives four facts', status: 'live' },
   { level: 1, id: 'from_equal_groups', label: 'From equal groups', short: 'The same four facts from equal groups', status: 'live' },
 ]
 
 export const DIVIDE_LADDER: ToolLadder = [
   { level: 0, id: 'say_it', label: 'Say it', short: '12 shared into 3 equal groups is 4 in each group: 12 ÷ 3 = 4', status: 'live' },
-  { level: 1, id: 'write_it', label: 'Write it with tiles', short: 'Touch the tiles in order to write the division sentence', status: 'live' },
-  { level: 2, id: 'bar_it', label: 'Bar model', short: 'One bar for the whole, cut into equal parts', status: 'live' },
+  { level: 1, id: 'write_it', label: 'Write it with tiles', short: 'Touch the tiles to write it', status: 'live' },
+  { level: 2, id: 'bar_it', label: 'Bar model', short: 'One bar, cut into equal parts', status: 'live' },
 ]
 
 export const GP_LADDERS: Record<GpTool, ToolLadder> = {
@@ -249,8 +249,8 @@ export const gpLookAlikes = (tool: GpTool, seed: number, grade?: number): GpCont
 }
 
 export const GP_CONTRAST_LIST: PackContrast[] = [
-  { method: 'groups_of_or_in_each', why: 'Groups of and in each group are different numbers: 3 groups of 4 and 4 groups of 3 look different but make the same total.', grades: [2, 3] },
-  { method: 'share_or_group', why: 'The same numbers can ask different questions. Sharing: we know how many groups and find how many in each. Grouping: we know how many in each group and find how many groups.', grades: [2, 3] },
+  { method: 'groups_of_or_in_each', why: '3 groups of 4 differs from 4 groups of 3.', grades: [2, 3] },
+  { method: 'share_or_group', why: 'Same numbers, different questions: sharing or grouping.', grades: [2, 3] },
 ]
 
 // ---- What the catalog lists --------------------------------------------------------------------------------
@@ -326,11 +326,11 @@ export const GP_DECISIONS: PackDecision[] = DECISION_SPECS.flatMap((spec) => {
 })
 
 export const GP_PATTERNS: PackPattern[] = [
-  { id: 'skip_next_landing', tool: 'skip_line', note: 'Every hop is the same size: add it to where you are to find the next landing (4, 8, 12).', grades: [1, 2, 3] },
+  { id: 'skip_next_landing', tool: 'skip_line', note: 'Equal hops: add the size again.', grades: [1, 2, 3] },
   { id: 'array_turn_same', tool: 'arrays', note: 'Turn an array: rows and columns swap, but the total stays the same (3 × 5 = 5 × 3).', grades: [2, 3] },
-  { id: 'share_turns', tool: 'sharing_plates', note: 'Deal in turn: each plate gets one, then one more. Every plate always has the same, and putting more on at once gives the same answer.', grades: [2, 3] },
-  { id: 'back_hop_next', tool: 'repeated_subtraction', note: 'Every hop takes away the same: take it away again to find the next landing (12, 9, 6, 3, 0). The number of hops is the answer to the division.', grades: [2, 3] },
+  { id: 'share_turns', tool: 'sharing_plates', note: 'Deal in turn: every plate has the same.', grades: [2, 3] },
+  { id: 'back_hop_next', tool: 'repeated_subtraction', note: 'Take away the same. Count hops.', grades: [2, 3] },
   { id: 'fact_family_same', tool: 'fact_family', note: 'Three numbers make four facts: 3 × 4 = 12, 4 × 3 = 12, 12 ÷ 3 = 4 and 12 ÷ 4 = 3. Division undoes multiplication.', grades: [2, 3] },
   { id: 'divide_three_ways', tool: 'divide_ways', note: 'The same sharing, three ways: say it (12 shared into 3 equal groups is 4 in each), write it with tiles (12 ÷ 3 = 4) and draw it as a bar cut into 3 equal parts of 4.', grades: [2, 3] },
-  { id: 'times_ten_next', tool: 'times_ten', note: 'Each bundle adds one ten: 10, 20, 30. n tens is n × 10.', grades: [2, 3] },
+  { id: 'times_ten_next', tool: 'times_ten', note: 'Each bundle adds ten: 10, 20, 30.', grades: [2, 3] },
 ]

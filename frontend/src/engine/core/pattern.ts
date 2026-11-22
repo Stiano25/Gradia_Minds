@@ -31,4 +31,4 @@ export const patternChoices = (p: PatternStep, count = 3): number[] => {
 }
 
 /** What to say after a wrong prediction. */
-export const patternHelp = (p: PatternStep) => `${patternSentence(p)} Count on the same way.`
+export const patternHelp = (_p: PatternStep) => 'Count on the same way.'

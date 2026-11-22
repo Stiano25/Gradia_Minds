@@ -28,7 +28,7 @@ export const EngineReviewPanel = ({ plan }: { plan: EngineLessonPlan }) => {
             </button>
             <p className="text-xs text-slate-600">
               {g.show ? `Watch me: ${itemSum(g.show)}` : ''}
-              {g.tries.length ? ` · Your turn: ${g.tries.map((t) => itemSum(t)).join(', ')}` : ''}
+              {g.tries.length ? ` · Tries:${g.tries.map((t) => itemSum(t)).join(', ')}` : ''}
               {g.show ? ` · ${thingName(g.show.thing, 2)} · ${g.show.storyType ? 'Word problem' : g.show.task ? 'Place value' : getMethod(g.show.method).label}` : ''}
             </p>
             {g.show?.story ? <p className="text-sm italic text-slate-700">“{g.show.story}”</p> : null}

@@ -5,7 +5,8 @@ import { buildActivity } from '../engine/rules/activity.js';
 import { getMethod, METHODS } from '../engine/methods/index.js';
 import '../engine/packs/index.js';
 import { registry } from '../engine/core/registry.js';
-import { narrationForStage, narrationProblems, whyForStep, WHY_TABLE, NARRATION_LIMITS } from '../engine/content/engineNarration.js';
+import { narrationForStage, narrationProblems, whyForStep, WHY_TABLE, NARRATION_LIMITS, FALLBACK_LINES, capFor } from '../engine/content/engineNarration.js';
+import { WHY_ANSWERS } from '../engine/rules/activity.js';
 
 const SEEDS = [1, 2, 7, 13, 99];
 const showItem = (step, stageIndex, seed) => buildActivity(step, { stageIndex, rounds: [] }, { grade: step.grade, showMe: true, seed }).items.find((i) => i.mode === 'show');
@@ -21,7 +22,7 @@ test('every skill-map stage gets narration: no unfilled placeholders, within lim
   let n = 0;
   for (const { step, i, seed, nar } of allStages()) {
     n++;
-    assert.deepEqual(narrationProblems(nar), [], `${step.id} stage ${i} seed ${seed}: ${JSON.stringify(nar)}`);
+    assert.deepEqual(narrationProblems(nar, step), [], `${step.id} stage ${i} seed ${seed}: ${JSON.stringify(nar)}`);
     assert.ok(nar.lines.length >= NARRATION_LIMITS.minLines && nar.lines.length <= NARRATION_LIMITS.maxLines);
     assert.ok(nar.intro && nar.intro !== nar.lines[0], `${step.id} stage ${i}: intro is empty or repeats line 1`);
     assert.ok(!/\b(well done|great job|let us|let's)\b/i.test(text(nar)));
@@ -34,7 +35,7 @@ test('every stage has an item to show, and every tool used in the skill map has 
     const item = showItem(step, i, 1);
     assert.ok(item, `${step.id} stage ${i} has no show item`);
     const nar = narrationForStage(step, i, item);
-    assert.notDeepEqual(nar.lines, ['Look at the screen.', 'Watch what happens, one step at a time.'], `${step.id} stage ${i} (${st.tool || st.storyType}) fell back to the generic text`);
+    assert.notDeepEqual(nar.lines, FALLBACK_LINES, `${step.id} stage ${i} (${st.tool || st.storyType}) fell back to the generic text`);
   });
 });
 
@@ -56,8 +57,8 @@ test('count_on: start on the bigger number, hop the smaller number, land on the 
     const nar = narrationForStage(step, 1, { method: 'count_on', tool: 'number_line', mode: 'show', numbers: { a, b }, cpa: 'pictorial' });
     const t = nar.lines.join(' ');
     assert.ok(t.includes(`Start on ${Math.max(a, b)}.`), t);
-    assert.ok(t.includes(`Hop on ${Math.min(a, b)}:`), t);
-    assert.ok(t.includes(`You land on ${method.answer({ a, b })}.`), t);
+    assert.ok(t.includes(`Hop on ${Math.min(a, b)}`) || t.includes(`Count on ${Math.min(a, b)}.`) || /Say \d/.test(t), t); // Grade 1 has at most 5 words a line
+    assert.ok(t.includes(`= ${method.answer({ a, b })}.`), t);
     assert.ok(!/take away|taking away/i.test(t));
   }
   const nums = (m) => m.numbers;
@@ -120,16 +121,16 @@ test('comparing steps reach "how many more"; pattern and missing steps end by fi
 test('narration is numbers-correct: take_away, count_back, make_ten, add_three and the line methods say the right answer', () => {
   const say = (id, numbers) => text(narrationForStage({ id: 'x', title: 't', grade: 2, stages: [{ kind: 'method', tool: id }] }, 0, { method: id, tool: getMethod(id).tool, mode: 'show', numbers, cpa: 'pictorial' }));
   assert.match(say('take_away', { a: 8, b: 3 }), /8 − 3 = 5/);
-  assert.match(say('count_back', { a: 12, b: 3 }), /Start on 12[\s\S]*Hop back 3: say 11, 10, 9[\s\S]*land on 9/);
-  assert.match(say('make_ten', { a: 8, b: 5 }), /needs 2 more[\s\S]*Move 2 from the 5 over\. 3 are left[\s\S]*Ten and 3 more is 13/);
+  assert.match(say('count_back', { a: 12, b: 3 }), /Start on 12[\s\S]*Hop back 3: say 11, 10, 9[\s\S]*Land on 9: 12 − 3 = 9/);
+  assert.match(say('make_ten', { a: 8, b: 5 }), /needs 2 more[\s\S]*Move 2 from the 5 over\.[\s\S]*Ten and 3 more is 13/);
   assert.match(say('add_three', { a: 6, b: 7, c: 4 }), /6 and 4 make ten|7 and 4|6 and 7/);
   assert.match(say('add_three', { a: 6, b: 7, c: 4 }), /= 17/);
-  assert.match(say('jump_forward_to_ten', { a: 27, b: 5 }), /Hop on to the next ten: 28, 29, 30[\s\S]*31, 32[\s\S]*32\. 27 \+ 5 = 32/);
-  assert.match(say('jump_back_to_ten', { a: 34, b: 8 }), /Hop back to the ten: 33, 32, 31, 30[\s\S]*26/);
-  assert.match(say('count_up_missing', { a: 26, b: 40 }), /Start at 26, count up to 40[\s\S]*add up to 14\. 26 \+ 14 = 40/);
+  assert.match(say('jump_forward_to_ten', { a: 27, b: 5 }), /Hop on to the next ten: 30[\s\S]*31, 32[\s\S]*Land on 32: 27 \+ 5 = 32/);
+  assert.match(say('jump_back_to_ten', { a: 34, b: 8 }), /Hop back to the ten: 30[\s\S]*26/);
+  assert.match(say('count_up_missing', { a: 26, b: 40 }), /Look at 26 and 40[\s\S]*add up to 14\./);
   assert.match(say('skip_count', { a: 10, b: 5, count: 4 }), /Count by 5s: 15, 20, 25, 30[\s\S]*4 jumps of 5\. We land on 30/);
-  assert.match(say('add_tens_ones', { a: 34, b: 25 }), /25 is 2 tens and 5 ones[\s\S]*Start at 34\. Hop on 2 tens: 44, 54[\s\S]*59/);
-  assert.match(say('sub_tens_ones', { a: 76, b: 41 }), /41 is 4 tens and 1 one[\s\S]*35/);
+  assert.match(say('add_tens_ones', { a: 34, b: 25 }), /25: 2 tens and 5 ones[\s\S]*Start at 34\. Hop on 2 tens: 54[\s\S]*59/);
+  assert.match(say('sub_tens_ones', { a: 76, b: 41 }), /41: 4 tens and 1 one[\s\S]*35/);
 });
 
 test('the same show wording children already see on screen is reused (number line hops, ten frame moves, tens and ones)', () => {
@@ -137,7 +138,7 @@ test('the same show wording children already see on screen is reused (number lin
   assert.ok(t('jump_forward_to_ten', { a: 27, b: 5 }).includes('Hop on to the next ten'));
   assert.ok(t('jump_back_to_ten', { a: 34, b: 8 }).includes('Hop back to the ten'));
   assert.ok(t('make_ten', { a: 8, b: 5 }).includes('Move 2 from'));
-  assert.ok(t('add_tens_ones', { a: 34, b: 25 }).includes('25 is 2 tens and 5 ones.'));
+  assert.ok(t('add_tens_ones', { a: 34, b: 25 }).includes('25: 2 tens and 5 ones.'));
 });
 
 // ---- why -----------------------------------------------------------------------------------------------------------
@@ -163,6 +164,17 @@ test('every decision id used in steps.js has a short child version', () => {
     assert.ok(w.e && words(w.e) <= NARRATION_LIMITS.explanation, `${id} explanation: ${w.e}`);
     assert.deepEqual(w.p.match(/\d+/g) || [], d.prompt.match(/\d+/g) || [], `${id} childPrompt keeps the decision's numbers`);
     assert.ok(!/!/.test(w.p + w.e));
+    // the question has at most 5 words wherever a Grade 1 step uses it (8 otherwise); explanations have at most 8 everywhere
+    for (const step of SKILL_STEPS.filter((s) => s.why?.decision === id || s.why?.alsoDecisions?.includes(id))) {
+      assert.ok(words(w.p) <= capFor(step), `${id} childPrompt over the cap for ${step.id}: ${w.p}`);
+    }
+    assert.ok(words(w.e) <= NARRATION_LIMITS.explanation, `${id} explanation: ${w.e}`);
+  }
+});
+
+test('why answers: every reason is at most 8 words', () => {
+  for (const [id, a] of Object.entries(WHY_ANSWERS)) {
+    for (const [option, reason] of Object.entries(a.reasons)) assert.ok(words(reason) <= NARRATION_LIMITS.explanation, `${id}.${option}: ${reason}`);
   }
 });
 
