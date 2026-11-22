@@ -6,7 +6,7 @@ export const CARD_HEAD =
 export const CARD_TITLE = 'text-[max(15px,calc(17_*_var(--ev-s)))] font-semibold leading-tight text-[#1F2228]'
 export const CARD_META = 'text-[max(14px,calc(14_*_var(--ev-s)))] text-[#6C727F]'
 export const CARD_LINK =
-  'text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold text-[#5B3FA8] hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40'
+  'text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold text-[var(--gradia-ink)] hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40'
 export const CARD_BODY = 'p-3 sm:p-[calc(16_*_var(--ev-s))]'
 export const CHIP =
   'inline-flex h-[calc(28_*_var(--ev-s))] items-center rounded-full px-[calc(12_*_var(--ev-s))] text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold'

@@ -79,7 +79,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
     if (r.state.resolved) ctx.finishTurn();
   };
   const cls = (id: string) =>
-    `flex min-h-16 flex-1 items-center justify-center rounded-2xl border-2 p-2 ${state.resolved && id === d.correct ? "border-[#F5A524] bg-[#FFF4DC]" : state.wrong.includes(id) ? "border-[#F5A524]/40 bg-[#FFF9EC] opacity-60" : "border-[#DED9EE] bg-white"}`;
+    `flex min-h-16 flex-1 items-center justify-center rounded-2xl border-2 p-2 ${state.resolved && id === d.correct ? "border-[#FFC81E] bg-[#FFF4DC]" : state.wrong.includes(id) ? "border-[#FFC81E]/40 bg-[#FFF9EC] opacity-60" : "border-[#D2F0DF] bg-white"}`;
   const set = (id: "a" | "b") => {
     const count = id === "a" ? scene.a : scene.b;
     const thing = id === "a" ? scene.thingA : scene.thingB;
@@ -97,7 +97,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
     <div className="flex flex-wrap items-stretch justify-center gap-3 px-2">
       {set("a")}
       {set("b")}
-      <button type="button" aria-label="The same" disabled={state.resolved || state.wrong.includes("same")} onClick={() => pick("same")} className={`${cls("same")} min-w-16 flex-none font-brand text-3xl font-bold text-[#5B3FA8]`}>
+      <button type="button" aria-label="The same" disabled={state.resolved || state.wrong.includes("same")} onClick={() => pick("same")} className={`${cls("same")} min-w-16 flex-none font-encode text-3xl font-bold text-[var(--gradia-ink)]`}>
         =
       </button>
     </div>
@@ -249,7 +249,7 @@ const CompareRows = ({
             fontSize={5}
             fontWeight={700}
             fill={INK}
-            className="font-brand"
+            className="font-encode"
           >
             {nonReader ? (showA ? a : "") : capital(scene.thingA.many)}
             {!nonReader && showA ? ` · ${a}` : ""}
@@ -260,7 +260,7 @@ const CompareRows = ({
             fontSize={5}
             fontWeight={700}
             fill={INK}
-            className="font-brand"
+            className="font-encode"
           >
             {nonReader ? (showB ? bb : "") : capital(scene.thingB.many)}
             {!nonReader && showB ? ` · ${bb}` : ""}
@@ -347,7 +347,7 @@ const CompareRows = ({
         say={run.S.sayNow}
       />
       {finished && !nonReader && (
-        <p className="font-brand-body text-lg font-bold text-brand-purple">
+        <p className="font-lexend text-lg font-bold text-[var(--gradia-ink)]">
           {capital(words)}.
         </p>
       )}

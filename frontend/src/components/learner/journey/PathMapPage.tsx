@@ -90,29 +90,29 @@ const SectionBlock = ({
   }, [section, map, index, width, height, earned, HEADER_H, FIRST_Y, GAP_Y, BADGE, sc])
 
   return (
-    <div data-section={index} className="relative overflow-hidden bg-[#F7F5FB]" style={{ height }}>
+    <div data-section={index} className="relative overflow-hidden bg-[#E7F9EE]" style={{ height }}>
       <Scenery skyTop={HEADER_H + 8} groundHeight={GROUND} />
       <Road points={layout.roadPts} width={width} height={height} doneFraction={layout.frac} scale={sc} />
       <div
-        className="absolute inset-x-0 top-0 flex flex-col justify-center gap-[calc(8_*_var(--ev-s))] bg-[#5B3FA8] px-[calc(24_*_var(--ev-s))] sm:flex-row sm:items-center sm:justify-between"
+        className="absolute inset-x-0 top-0 flex flex-col justify-center gap-[calc(8_*_var(--ev-s))] bg-[var(--gradia-green)] px-[calc(24_*_var(--ev-s))] sm:flex-row sm:items-center sm:justify-between"
         style={{ height: HEADER_H }}
       >
         <div className="min-w-0">
           {!guided && (
-            <p className="text-[max(15px,calc(15_*_var(--ev-s)))] text-[#DED9EE]" style={TEXT_FONT}>
+            <p className="text-[max(15px,calc(15_*_var(--ev-s)))] text-[var(--gradia-ink)]" style={TEXT_FONT}>
               Part {index + 1} of {map.sections.length}
             </p>
           )}
-          <h3 className="truncate text-[max(15px,calc(26_*_var(--ev-s)))] font-semibold leading-tight text-white" style={TITLE_FONT}>
+          <h3 className="truncate text-[max(15px,calc(26_*_var(--ev-s)))] font-semibold leading-tight text-[var(--gradia-ink)]" style={TITLE_FONT}>
             {section.title}
           </h3>
         </div>
         <div className="flex shrink-0 items-center gap-[calc(12_*_var(--ev-s))]">
-          <span className="text-[max(15px,calc(15_*_var(--ev-s)))] text-white" style={TEXT_FONT}>
+          <span className="text-[max(15px,calc(15_*_var(--ev-s)))] text-[var(--gradia-ink)]" style={TEXT_FONT}>
             {section.done} of {section.total} done
           </span>
-          <span className="h-[calc(12_*_var(--ev-s))] w-[calc(112_*_var(--ev-s))] overflow-hidden rounded-full bg-[#46308A]" aria-hidden="true">
-            <span className="block h-full rounded-full bg-[#F5A524]" style={{ width: `${pct}%` }} />
+          <span className="h-[calc(12_*_var(--ev-s))] w-[calc(112_*_var(--ev-s))] overflow-hidden rounded-full bg-[#038A43]" aria-hidden="true">
+            <span className="block h-full rounded-full bg-[#FFC81E]" style={{ width: `${pct}%` }} />
           </span>
         </div>
       </div>
@@ -153,7 +153,7 @@ const SectionBlock = ({
 const ContinueButton = () => (
   <Link
     to={LEARN_PATH}
-    className="flex min-h-[calc(60_*_var(--ev-s))] w-full items-center justify-center rounded-full bg-[#F5A524] text-[max(15px,calc(18_*_var(--ev-s)))] font-semibold text-[#1E1B2E] shadow-[0_5px_0_#D98A0E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]"
+    className="flex min-h-[calc(60_*_var(--ev-s))] w-full items-center justify-center rounded-full bg-[#FFC81E] text-[max(15px,calc(18_*_var(--ev-s)))] font-semibold text-[#14111F] shadow-[0_5px_0_#D98A0E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]"
     style={TEXT_FONT}
   >
     Continue
@@ -178,17 +178,17 @@ const SideList = ({ map, section, guided = false }: { map: PathMap; section: Pat
             <span
               className={`flex h-[calc(36_*_var(--ev-s))] w-[calc(36_*_var(--ev-s))] shrink-0 items-center justify-center rounded-full text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold ${
                 status === 'done'
-                  ? 'bg-[#5B3FA8] text-white'
+                  ? 'bg-[var(--gradia-green)] text-[var(--gradia-ink)]'
                   : status === 'current'
-                    ? 'bg-[#F5A524] text-[#1E1B2E]'
-                    : 'border-2 border-[#DED9EE] bg-white text-[#5F5C6E]'
+                    ? 'bg-[#FFC81E] text-[#14111F]'
+                    : 'border-2 border-[#D2F0DF] bg-white text-[#5F5C6E]'
               }`}
               style={TEXT_FONT}
               aria-hidden="true"
             >
-              {status === 'done' ? <Check size={18} strokeWidth={3.2} /> : status === 'current' ? <Play size={16} fill="#1E1B2E" /> : i + 1}
+              {status === 'done' ? <Check size={18} strokeWidth={3.2} /> : status === 'current' ? <Play size={16} fill="#14111F" /> : i + 1}
             </span>
-            <span className={`text-[max(15px,calc(15_*_var(--ev-s)))] ${status === 'locked' ? 'text-[#5F5C6E]' : 'font-semibold text-[#1E1B2E]'}`} style={TEXT_FONT}>
+            <span className={`text-[max(15px,calc(15_*_var(--ev-s)))] ${status === 'locked' ? 'text-[#5F5C6E]' : 'font-semibold text-[#14111F]'}`} style={TEXT_FONT}>
               {s.title}
               <span className="sr-only">{status === 'done' ? ', done' : status === 'current' ? ', you are here' : ', not open yet'}</span>
             </span>
@@ -273,20 +273,20 @@ export const PathMapPage = () => {
           const isCurrent = i === focus
           const isDone = !isCurrent && s.total > 0 && s.done === s.total
           const cls = isCurrent
-            ? 'bg-[#5B3FA8] text-white'
+            ? 'bg-[var(--gradia-green)] text-[var(--gradia-ink)]'
             : isDone
-              ? 'bg-white text-[#1E1B2E] border border-[#E7E5E4]'
-              : 'bg-[#F7F5FB] text-[#5F5C6E] border border-[#E7E5E4]'
+              ? 'bg-white text-[#14111F] border border-[#E7E5E4]'
+              : 'bg-[#E7F9EE] text-[#5F5C6E] border border-[#E7E5E4]'
           return (
             <button
               key={s.key}
               type="button"
               onClick={() => scrollToSection(i)}
-              className={`inline-flex h-14 shrink-0 snap-start items-center gap-[calc(6_*_var(--ev-s))] md:h-[max(56px,calc(28_*_var(--ev-s)))] rounded-full px-[calc(12_*_var(--ev-s))] text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${cls}`}
+              className={`inline-flex h-14 shrink-0 snap-start items-center gap-[calc(6_*_var(--ev-s))] md:h-[max(56px,calc(28_*_var(--ev-s)))] rounded-full px-[calc(12_*_var(--ev-s))] text-[max(14px,calc(14_*_var(--ev-s)))] font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40 ${cls}`}
               style={TEXT_FONT}
             >
-              {isDone && <Check size={18} strokeWidth={3.2} color="#5B3FA8" />}
-              {!isCurrent && !isDone && <Lock size={16} strokeWidth={2.6} color="#BDB2DC" />}
+              {isDone && <Check size={18} strokeWidth={3.2} color="#05BE55" />}
+              {!isCurrent && !isDone && <Lock size={16} strokeWidth={2.6} color="#6C727F" />}
               {s.title}
             </button>
           )

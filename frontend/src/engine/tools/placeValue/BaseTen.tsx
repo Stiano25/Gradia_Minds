@@ -488,7 +488,7 @@ const BaseTenBoard = ({
   const showCounts = !isRead || mode !== 'alone' || guide.missed || S.solved || phase === 'done'
   const art = (pl: PlaceId, i: number) => {
     const lit = hot && hot.place === pl && i < hot.count
-    const cls = lit ? 'rounded ring-4 ring-brand-sun' : ''
+    const cls = lit ? 'rounded ring-4 ring-[var(--gradia-yellow)]' : ''
     return (
       <span
         key={`${pl}-${i}`}
@@ -529,11 +529,11 @@ const BaseTenBoard = ({
             {columns.map((pl) => (
               <div
                 key={pl}
-                className={`min-w-0 rounded-2xl border-2 p-2 transition-colors ${heading === pl ? 'border-dashed border-brand-sun bg-brand-sun-soft shadow-[0_0_14px_3px_rgba(245,165,36,0.45)]' : 'border-slate-200 bg-white/70'}`}
+                className={`min-w-0 rounded-2xl border-2 p-2 transition-colors ${heading === pl ? 'border-dashed border-[var(--gradia-yellow)] bg-[var(--gradia-yellow)]/20 shadow-[0_0_14px_3px_rgba(255,200,30,0.45)]' : 'border-slate-200 bg-white/70'}`}
               >
                 {nonReader ? null : <p className="text-sm font-bold text-slate-700">{PLACE_WORD[pl].label}</p>}
                 <div className="flex min-h-20 flex-wrap items-end gap-1">{Array.from({ length: digitAt(p, pl) }, (_, i) => art(pl, i))}</div>
-                <p className="mt-1 min-h-5 font-brand-body text-sm font-bold text-brand-purple">{showCounts ? (nonReader ? digitAt(p, pl) : placeCount(digitAt(p, pl), pl)) : ''}</p>
+                <p className="mt-1 min-h-5 font-lexend text-sm font-bold text-[var(--gradia-ink)]">{showCounts ? (nonReader ? digitAt(p, pl) : placeCount(digitAt(p, pl), pl)) : ''}</p>
                 {isBuild && childTurn && phase === 'work' && !S.solved && (
                   <div className="mt-1 flex gap-1">
                     <button
@@ -543,7 +543,7 @@ const BaseTenBoard = ({
                       }}
                       onClick={() => add(pl, 1)}
                       aria-label={`Add one ${PIECE_WORD[pl].one}`}
-                      className="min-h-14 min-w-14 flex-1 whitespace-nowrap rounded-full border-2 border-brand-purple bg-white px-1 font-brand text-sm font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                      className="min-h-14 min-w-14 flex-1 whitespace-nowrap rounded-full border-2 border-[var(--gradia-green)] bg-white px-1 font-encode text-sm font-bold text-[var(--gradia-ink)] hover:bg-[var(--gradia-mint)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
                     >
                       {nonReader ? (
                         <span className="inline-flex items-center justify-center gap-1">
@@ -557,7 +557,7 @@ const BaseTenBoard = ({
                       type="button"
                       onClick={() => add(pl, -1)}
                       aria-label={`Take one ${PIECE_WORD[pl].one} away`}
-                      className="min-h-14 min-w-14 rounded-full border-2 border-slate-300 bg-white font-brand text-lg font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                      className="min-h-14 min-w-14 rounded-full border-2 border-slate-300 bg-white font-encode text-lg font-bold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
                     >
                       −
                     </button>
@@ -567,9 +567,9 @@ const BaseTenBoard = ({
             ))}
           </div>
         )}
-        {running && <p className="font-brand-body text-base font-bold text-brand-ink">{running}</p>}
+        {running && <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">{running}</p>}
         {nonReader ? null : (
-          <div className={`flex flex-wrap items-center gap-3 rounded-xl px-2 py-1 text-sm font-bold text-slate-700 ${legendHot ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : ''}`} aria-label="What the pieces are">
+          <div className={`flex flex-wrap items-center gap-3 rounded-xl px-2 py-1 text-sm font-bold text-slate-700 ${legendHot ? 'bg-[var(--gradia-yellow)]/20 ring-4 ring-[var(--gradia-yellow)]/60' : ''}`} aria-label="What the pieces are">
             <span className="flex items-center gap-1"><CubeArt className="h-4 w-4" /> cube = 1 one</span>
             <span className="flex items-center gap-1"><RodArt className="h-6 w-2" /> rod = 1 ten <BundleArt className="inline h-6 w-6" /></span>
             {(grade >= 3 || want.hundreds > 0) && <span className="flex items-center gap-1"><FlatArt className="h-6 w-6" /> flat = 1 hundred</span>}
@@ -592,7 +592,7 @@ const BaseTenBoard = ({
               className={toolButtonSide}
             >
               {nonReader ? (
-                <span className="inline-flex items-center justify-center gap-2 font-brand text-xl">
+                <span className="inline-flex items-center justify-center gap-2 font-encode text-xl">
                   {TRADES[t].takes}
                   <PieceIcon pl={TRADES[t].from} />
                   &rarr; {TRADES[t].gives}

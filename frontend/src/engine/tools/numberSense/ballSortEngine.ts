@@ -11,7 +11,7 @@ import { BALL_ALONE, BALL_DEMO, BALL_GUIDED, type SortScene } from '../../packs/
 import type { ToolEvent } from '../events'
 import { ease, clamp, lerp, smooth, Timeline } from '../../vibe/motion'
 import type { MiniHandle } from '../../vibe/MiniVibe'
-import type { VibeHandle } from '../../vibe/rig'
+import type { VibeHandle } from '../../kai/types'
 import { VIBE_T as T } from '../../vibe/timings'
 
 const NS = 'http://www.w3.org/2000/svg'
@@ -132,7 +132,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
   const setEarned = (n: number) => {
     earned = n
     slots.forEach((s, i) => {
-      s.star.setAttribute('fill', i < n ? '#F5A524' : '#EFECF6')
+      s.star.setAttribute('fill', i < n ? '#FFC81E' : '#E7F9EE')
       s.star.setAttribute('stroke', i < n ? '#D98A0B' : '#D9D2EC')
       s.inner.removeAttribute('transform')
     })
@@ -316,7 +316,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
   }
   function sparkles(k: Basket, c: ThingColour) {
     const col = THING_COLOURS[c].fill
-    const colors = [col, '#F5A524', '#7C65B9', col, '#F5A524']
+    const colors = [col, '#FFC81E', '#05BE55', col, '#FFC81E']
     for (let i = 0; i < 9; i++) {
       const a = ((-160 + (140 * i) / 8) * Math.PI) / 180
       const dist = 70 + Math.random() * 60
@@ -337,7 +337,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
   async function starFly(k: Basket, idx: number) {
     const slot = slots[idx]
     if (!slot) return
-    const p = el('path', { d: STAR, fill: '#F5A524', stroke: '#D98A0B', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, layer('fx'))
+    const p = el('path', { d: STAR, fill: '#FFC81E', stroke: '#D98A0B', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, layer('fx'))
     const x0 = k.mouth.x
     const y0 = k.mouth.y - 20
     const x2 = slot.x
@@ -352,7 +352,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
     }, ease.inOutSine)
     p.remove()
     if (!ok) return
-    slot.star.setAttribute('fill', '#F5A524')
+    slot.star.setAttribute('fill', '#FFC81E')
     slot.star.setAttribute('stroke', '#D98A0B')
     await tween(ms('starPop'), (_e, t) => { slot.inner.setAttribute('transform', `scale(${t < 0.4 ? lerp(1, 1.35, t / 0.4) : lerp(1.35, 1, ease.outBack((t - 0.4) / 0.6))})`) })
   }
@@ -496,7 +496,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
     layer('trail').innerHTML = ''
     const cx = (from.x + to.x) / 2
     const cy = (from.y + to.y) / 2 - arcH * 2
-    return el('path', { d: `M${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y - 14}`, fill: 'none', stroke: '#9D8CCB', 'stroke-width': 5, 'stroke-dasharray': '1 14', 'stroke-linecap': 'round' }, layer('trail'))
+    return el('path', { d: `M${from.x} ${from.y} Q ${cx} ${cy} ${to.x} ${to.y - 14}`, fill: 'none', stroke: '#D2F0DF', 'stroke-width': 5, 'stroke-dasharray': '1 14', 'stroke-linecap': 'round' }, layer('trail'))
   }
   async function startDemo() {
     const g = gen
@@ -589,7 +589,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
   }
   const placeVibe = (s: number) => { const pt = roadAt(s); vibe.setPos(pt.x - 150 * VS, pt.y - 292 * VS + 4) }
   function popSparkle(x: number, y: number, n = 7) {
-    const colors = ['#F5A524', '#7C65B9', '#FFFFFF', '#F5A524', '#7C65B9']
+    const colors = ['#FFC81E', '#05BE55', '#FFFFFF', '#FFC81E', '#05BE55']
     for (let i = 0; i < n; i++) {
       const a = (i / n) * Math.PI * 2 + Math.random() * 0.4
       const dist = 30 + Math.random() * 26
@@ -695,8 +695,8 @@ export const createBallSort = (cfg: BallSortConfig) => {
   async function popMarker() {
     const g = el('g', { transform: `translate(${MARK.x} ${MARK.y}) scale(0)`, role: 'button', tabindex: 0, 'aria-label': 'Next lesson', style: 'cursor:pointer' }, layer('road'))
     g.innerHTML = `<ellipse cx="0" cy="58" rx="40" ry="9" fill="#1E1B2E" fill-opacity=".12"/>
-      <circle class="bs-pulse" r="54" fill="none" stroke="#F5A524" stroke-width="6" opacity=".9"/>
-      <circle r="44" fill="#C97F08"/><circle r="40" fill="#F5A524"/>
+      <circle class="bs-pulse" r="54" fill="none" stroke="#FFC81E" stroke-width="6" opacity=".9"/>
+      <circle r="44" fill="#C97F08"/><circle r="40" fill="#FFC81E"/>
       <path d="M-10 -16 L18 0 L-10 16 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
       <circle r="60" fill="transparent"/>`
     // the sun button is a real button too: a tap or Enter skips the wait and goes straight on
@@ -709,12 +709,12 @@ export const createBallSort = (cfg: BallSortConfig) => {
   }
   async function wipe() {
     const t = layer('transition')
-    t.innerHTML = `<rect width="1024" height="768" fill="#5B3FA8"/>
+    t.innerHTML = `<rect width="1024" height="768" fill="#05BE55"/>
       <g transform="translate(512 384)"><g data-wipe-mark>
         <path d="M-80 -10 C -30 -18, 20 -26, 60 -38" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
         <path d="M-80 46 C -20 28, 30 2, 62 -34" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
         <path d="M-30 96 C 10 60, 44 20, 64 -30" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
-        <circle cx="78" cy="-50" r="22" fill="#F5A524"/></g></g>`
+        <circle cx="78" cy="-50" r="22" fill="#FFC81E"/></g></g>`
     const m = t.querySelector('[data-wipe-mark]') as SVGElement
     t.style.pointerEvents = 'all'
     await tween(ms('transition'), (e, tt) => { t.setAttribute('opacity', String(Math.min(1, tt * 2))); m.setAttribute('transform', `scale(${lerp(0.4, 1, e)})`) }, ease.outBack)
@@ -742,7 +742,7 @@ export const createBallSort = (cfg: BallSortConfig) => {
     const stars = [-126, -42, 42, 126].map((x, i) => {
       const r = [-10, -4, 4, 10][i]
       const y = i === 1 || i === 2 ? -12 : 0
-      return `<path d="${STAR}" fill="#F5A524" stroke="#D98A0B" stroke-width="1.3" stroke-linejoin="round" transform="translate(${x} ${y}) rotate(${r}) scale(2.7) translate(-12 -12)"/>`
+      return `<path d="${STAR}" fill="#FFC81E" stroke="#D98A0B" stroke-width="1.3" stroke-linejoin="round" transform="translate(${x} ${y}) rotate(${r}) scale(2.7) translate(-12 -12)"/>`
     }).join('')
     card.innerHTML = `<rect x="-250" y="-112" width="500" height="240" rx="36" fill="#E4DEF3"/>
       <rect x="-250" y="-120" width="500" height="240" rx="36" fill="#FFFFFF"/>${stars}`

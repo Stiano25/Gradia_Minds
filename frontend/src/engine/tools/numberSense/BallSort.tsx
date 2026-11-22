@@ -29,7 +29,7 @@ const CSS = `
 .bs-ball { cursor: grab; }
 .bs-ball.bs-locked { cursor: default; }
 .bs-stage :focus:not(:focus-visible) { outline: none; }
-.bs-stage :focus-visible { outline: 3px solid #F5A524; outline-offset: 2px; }
+.bs-stage :focus-visible { outline: 3px solid #FFC81E; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bs-pulse, .bs-glow.bs-glow-on { animation: none; } }
 `
 
@@ -74,7 +74,7 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
   }, [scene, itemKey, seed, toolLevel, tl])
 
   return (
-    <div className="bs-stage relative w-full" style={{ background: '#F3F0FA', aspectRatio: '1024 / 768', maxHeight: '100%' }}>
+    <div className="bs-stage relative w-full" style={{ background: '#E7F9EE', aspectRatio: '1024 / 768', maxHeight: '100%' }}>
       <style>{CSS}</style>
       <svg ref={svgRef} viewBox="0 0 1024 768" className="block h-full w-full select-none" style={{ touchAction: 'none' }} role="application" aria-label="Colour sorting game: put each ball in the basket of the same colour">
         <defs>
@@ -90,11 +90,11 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
           ))}
         </defs>
         <g clipPath={`url(#${uid}stage)`}>
-          <rect width={1024} height={768} fill="#F3F0FA" />
+          <rect width={1024} height={768} fill="#E7F9EE" />
           <g aria-hidden="true" transform="translate(674 -70) scale(1.05)">
-            <path d="M60 120 C 160 104, 250 88, 330 66" fill="none" stroke="#E7E2F5" strokeWidth={34} strokeLinecap="round" />
-            <path d="M60 220 C 170 186, 260 140, 330 70" fill="none" stroke="#E7E2F5" strokeWidth={34} strokeLinecap="round" />
-            <path d="M150 290 C 230 220, 290 150, 330 74" fill="none" stroke="#E7E2F5" strokeWidth={34} strokeLinecap="round" />
+            <path d="M60 120 C 160 104, 250 88, 330 66" fill="none" stroke="#D2F0DF" strokeWidth={34} strokeLinecap="round" />
+            <path d="M60 220 C 170 186, 260 140, 330 70" fill="none" stroke="#D2F0DF" strokeWidth={34} strokeLinecap="round" />
+            <path d="M150 290 C 230 220, 290 150, 330 74" fill="none" stroke="#D2F0DF" strokeWidth={34} strokeLinecap="round" />
             <circle cx={345} cy={52} r={40} fill="#FCE6C2" />
           </g>
           <rect y={150} width={1024} height={618} fill="#FCF1DE" />
@@ -105,7 +105,7 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
           <g data-layer="trail" />
           <g data-layer="shadows">
             {scene.pieces.map((p, i) => (
-              <ellipse key={p.id} data-shadow={p.id} cx={HOMES[i].x} cy={HOMES[i].y + 44} rx={34} ry={9} fill="#1E1B2E" fillOpacity={0.16} />
+              <ellipse key={p.id} data-shadow={p.id} cx={HOMES[i].x} cy={HOMES[i].y + 44} rx={34} ry={9} fill="#14111F" fillOpacity={0.16} />
             ))}
           </g>
           <g data-layer="baskets">
@@ -128,7 +128,7 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
             {scene.pieces.map((p) => (
               <g key={p.id} data-wrap={p.id}>
                 <g data-ball={p.id} className="bs-ball" tabIndex={0} role="button" aria-label={p.name}>
-                  <circle data-b="ring" r={60} fill="none" stroke="#F5A524" strokeWidth={7} opacity={0} />
+                  <circle data-b="ring" r={60} fill="none" stroke="#FFC81E" strokeWidth={7} opacity={0} />
                   <circle data-b="sel" r={57} fill="none" stroke="#FFFFFF" strokeWidth={7} opacity={0} />
                   <g data-b="spin">
                     <BallArtInner thing={p.thing ?? 'ball'} colour={(p.colour ?? 'red') as ThingColour} />
@@ -141,16 +141,16 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
           <g data-layer="stars">
             {SLOT_X.map((x, i) => (
               <g key={x} data-slot={i} transform={`translate(${x} 54)`}>
-                <circle r={28} cy={3} fill="#E1DBF1" opacity={0.6} />
+                <circle r={28} cy={3} fill="#D2F0DF" opacity={0.6} />
                 <circle r={28} fill="#FFFFFF" />
                 <g data-s="inner">
-                  <path data-s="star" d={STAR} transform="translate(-19 -19) scale(1.6)" fill="#EFECF6" stroke="#D9D2EC" strokeWidth={1.6} strokeLinejoin="round" />
+                  <path data-s="star" d={STAR} transform="translate(-19 -19) scale(1.6)" fill="#E7F9EE" stroke="#D2F0DF" strokeWidth={1.6} strokeLinejoin="round" />
                 </g>
               </g>
             ))}
           </g>
           <g data-hand opacity={0} aria-hidden="true">
-            <path d="M38 10 a10 10 0 0 1 20 0 v34 h4 a9 9 0 0 1 9 9 v2 a9 9 0 0 1 9 9 v14 c0 14 -10 24 -26 24 h-10 c-12 0 -20 -6 -26 -16 l-12 -20 a8 8 0 0 1 13 -9 l9 10 z" fill="#FFFFFF" stroke="#1E1B2E" strokeWidth={4} strokeLinejoin="round" />
+            <path d="M38 10 a10 10 0 0 1 20 0 v34 h4 a9 9 0 0 1 9 9 v2 a9 9 0 0 1 9 9 v14 c0 14 -10 24 -26 24 h-10 c-12 0 -20 -6 -26 -16 l-12 -20 a8 8 0 0 1 13 -9 l9 10 z" fill="#FFFFFF" stroke="#14111F" strokeWidth={4} strokeLinejoin="round" />
           </g>
           <g data-layer="confetti" aria-hidden="true" />
           <g data-layer="endCard" opacity={0} transform="translate(512 326) scale(0.8)" role="status" aria-label="You did it" />
@@ -159,10 +159,10 @@ export const BallSort = ({ scene, itemKey, seed, toolLevel, onEvent, replay = fa
       </svg>
       {replay && ended ? (
         <div className="absolute inset-x-0 bottom-3 flex justify-center">
-          <button type="button" onClick={() => { setEnded(false); game.current?.start() }} aria-label="Play again" className="min-h-14 min-w-14 rounded-full bg-[#F5A524] px-6 font-brand font-bold text-[#1E1B2E] shadow-[0_4px_0_#C97F08]">
+          <button type="button" onClick={() => { setEnded(false); game.current?.start() }} aria-label="Play again" className="min-h-14 min-w-14 rounded-full bg-[#FFC81E] px-6 font-encode font-bold text-[#14111F] shadow-[0_4px_0_#C97F08]">
             <svg viewBox="0 0 24 24" className="mx-auto h-8 w-8" aria-hidden="true">
-              <path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="#1E1B2E" strokeWidth={2.6} strokeLinecap="round" />
-              <path d="M3.5 4.5 L7.5 7.5 L3.8 9.6 Z" fill="#1E1B2E" stroke="#1E1B2E" strokeWidth={1.4} strokeLinejoin="round" />
+              <path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="#14111F" strokeWidth={2.6} strokeLinecap="round" />
+              <path d="M3.5 4.5 L7.5 7.5 L3.8 9.6 Z" fill="#14111F" stroke="#14111F" strokeWidth={1.4} strokeLinejoin="round" />
             </svg>
           </button>
         </div>

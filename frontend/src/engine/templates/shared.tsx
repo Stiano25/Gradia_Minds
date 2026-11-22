@@ -102,13 +102,13 @@ export const Finger = ({ at }: { at: FingerAt | null }) =>
         pointerEvents: 'none',
       }}
     >
-      <path d="M38 10 a10 10 0 0 1 20 0 v34 h4 a9 9 0 0 1 9 9 v2 a9 9 0 0 1 9 9 v14 c0 14 -10 24 -26 24 h-10 c-12 0 -20 -6 -26 -16 l-12 -20 a8 8 0 0 1 13 -9 l9 10 z" fill="#FFFFFF" stroke="#1E1B2E" strokeWidth={4} strokeLinejoin="round" />
+      <path d="M38 10 a10 10 0 0 1 20 0 v34 h4 a9 9 0 0 1 9 9 v2 a9 9 0 0 1 9 9 v14 c0 14 -10 24 -26 24 h-10 c-12 0 -20 -6 -26 -16 l-12 -20 a8 8 0 0 1 13 -9 l9 10 z" fill="#FFFFFF" stroke="#14111F" strokeWidth={4} strokeLinejoin="round" />
     </g>
   ) : null
 
 /** The sun dashed ring that says "this one". */
 export const Ring = ({ r }: { r: number }): ReactNode => (
-  <circle r={r} fill="none" stroke="#F5A524" strokeWidth={6} strokeDasharray="16 10" className="animate-pulse" />
+  <circle r={r} fill="none" stroke="#FFC81E" strokeWidth={6} strokeDasharray="16 10" className="animate-pulse" />
 )
 
 /** Enter or Space runs `fn`. */

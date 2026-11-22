@@ -143,7 +143,7 @@ export const PathBoard = ({ map: rawMap, younger }: { map: PathMap; younger: boo
             {section.title}
           </span>
         ) : (
-          <span className={`${CHIP} min-w-0 max-w-[45vw] bg-[#5B3FA8] text-white sm:max-w-none`} style={TEXT_FONT}>
+          <span className={`${CHIP} min-w-0 max-w-[45vw] bg-[var(--gradia-green)] text-[var(--gradia-ink)] sm:max-w-none`} style={TEXT_FONT}>
             <span className="truncate">{section.title}</span>
           </span>
         )}
@@ -155,7 +155,7 @@ export const PathBoard = ({ map: rawMap, younger }: { map: PathMap; younger: boo
           <span className="hidden sm:inline">See my whole path →</span>
         </Link>
       </header>
-      <div ref={bodyRef} className="relative overflow-hidden bg-[#F7F5FB]" style={{ height: BOARD_H }}>
+      <div ref={bodyRef} className="relative overflow-hidden bg-[#E7F9EE]" style={{ height: BOARD_H }}>
         {layout && !narrow && <Scenery skyTop={8} />}
         {layout && <Road points={layout.roadPts} width={width} height={BOARD_H} doneFraction={layout.frac} />}
         {layout && layout.items.map((it, i) => {
@@ -212,11 +212,11 @@ export const PathRail = ({ map }: { map: PathMap }) => {
                   className="flex h-12 w-12 items-center justify-center rounded-full sm:h-[calc(52_*_var(--ev-s))] sm:w-[calc(52_*_var(--ev-s))]"
                   style={
                     got
-                      ? { background: 'radial-gradient(circle at 40% 30%, #FFCD6B, #F5A524)' }
-                      : { border: '2px dashed #BDB2DC', background: '#F7F5FB' }
+                      ? { background: 'radial-gradient(circle at 40% 30%, #FFCD6B, #FFC81E)' }
+                      : { border: '2px dashed #D2F0DF', background: '#E7F9EE' }
                   }
                 >
-                  {got ? <Award size={Math.round(26 * sc)} color="#1E1B2E" strokeWidth={2.4} /> : <Lock size={Math.round(20 * sc)} color="#BDB2DC" strokeWidth={2.6} />}
+                  {got ? <Award size={Math.round(26 * sc)} color="#14111F" strokeWidth={2.4} /> : <Lock size={Math.round(20 * sc)} color="#6C727F" strokeWidth={2.6} />}
                 </span>
                 <span className="line-clamp-2 text-[12px] leading-tight sm:text-[max(14px,calc(14_*_var(--ev-s)))] text-[#5F5C6E]" style={TEXT_FONT}>
                   {s.title}

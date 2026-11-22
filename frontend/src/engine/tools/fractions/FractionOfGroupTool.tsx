@@ -44,7 +44,7 @@ export const FractionOfGroupTool = ({ task = 'group_half', n, b, grade = 3, seed
       <ToolTitle title={`${frCap(name)} of ${total}`} say={run.S.sayNow} />
       <WordsLine>{words}.</WordsLine>
       <ShareBoard kind="plates" n={groups} b={each} total={total} thing={thing} placed={placed} bags={0} run={run} target={target} showGroups={sharing} />
-      <div className="flex items-center gap-3 font-brand text-2xl font-bold text-brand-ink" aria-label={`${name} of ${total} is ${answered ? each : 'not yet known'}`}>
+      <div className="flex items-center gap-3 font-encode text-2xl font-bold text-[var(--gradia-ink)]" aria-label={`${name} of ${total} is ${answered ? each : 'not yet known'}`}>
         <FracStack num={1} den={groups} tone="purple" className="text-3xl" />
         <span>{`of ${total} = ${answered ? each : '?'}`}</span>
       </div>

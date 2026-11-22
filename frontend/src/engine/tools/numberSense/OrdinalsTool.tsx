@@ -47,7 +47,7 @@ export const OrdinalsTool = ({ task = 'ordinal_who', n, b, flip, grade = 1, seed
         hits={who && scene.racers.map((r, i) => <Hit key={r.id} w={W} h={H} x={pos(i).x} y={pos(i).y} size={Math.max(size * 1.25, 7)} label={`${r.name}, place ${i + 1} in the picture`} onClick={() => run.onTap(r.id)} refCb={run.refFor(r.id)} disabled={!run.tapping} />)}
       >
         <FlagAt x={frontX} y={34} facing={scene.facing} />
-        <text x={frontX} y={13} textAnchor={scene.facing === 'left' ? 'start' : 'end'} fontSize={4.6} fontWeight={700} fill={INK} className="font-brand">
+        <text x={frontX} y={13} textAnchor={scene.facing === 'left' ? 'start' : 'end'} fontSize={4.6} fontWeight={700} fill={INK} className="font-encode">
           Front
         </text>
         {scene.racers.map((r, i) => {
@@ -59,7 +59,7 @@ export const OrdinalsTool = ({ task = 'ordinal_who', n, b, flip, grade = 1, seed
               {lit && <Glow x={x} y={y} r={size * 0.7} />}
               <ThingAt id={r.thing} x={x} y={y} size={size} />
               {label && (
-                <text x={x} y={y + size / 2 + 4.6} textAnchor="middle" fontSize={Math.min(4, sp * 0.4)} fontWeight={700} fill={PURPLE} className="font-brand">
+                <text x={x} y={y + size / 2 + 4.6} textAnchor="middle" fontSize={Math.min(4, sp * 0.4)} fontWeight={700} fill={PURPLE} className="font-encode">
                   {label}
                 </text>
               )}
@@ -69,7 +69,7 @@ export const OrdinalsTool = ({ task = 'ordinal_who', n, b, flip, grade = 1, seed
         })}
       </Stage>
       {answered && (
-        <p className="font-brand-body text-lg font-bold text-brand-purple">
+        <p className="font-lexend text-lg font-bold text-[var(--gradia-ink)]">
           {ordinalNumeral(scene.k)} is {ordinalWord(scene.k)}. We count from the front.
         </p>
       )}

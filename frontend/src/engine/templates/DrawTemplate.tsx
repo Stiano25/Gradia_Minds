@@ -30,7 +30,7 @@ export type DrawTemplateProps = TemplateBase & {
 
 const W = 1000
 const H0 = 600
-const INK = '#5B3FA8'
+const INK = '#038A43'
 
 const inside = (p: Pt, poly: Pt[]) => {
   let c = false
@@ -303,7 +303,7 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
         : null}
       {targets.map((t, i) => (
         <g key={t.id} transform={`translate(${tpts[i].x} ${tpts[i].y})`} role="button" tabIndex={0} aria-label={t.label ?? `partner ${i + 1}`} onClick={() => pick(t)} onKeyDown={(e) => onKey(e, () => pick(t))}>
-          <circle r={size * 0.6} fill="#FFFFFF" fillOpacity={0.7} stroke="#DED9EE" strokeWidth={4} />
+          <circle r={size * 0.6} fill="#FFFFFF" fillOpacity={0.7} stroke="#D2F0DF" strokeWidth={4} />
           {t.art(size)}
         </g>
       ))}

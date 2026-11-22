@@ -14,7 +14,7 @@ const Platform = ({ status, scale = 1, stars = null }: PlatformProps) => {
   const { w, topH, off, cy, h } = stopMetrics(status, scale)
   const rx = w / 2 - 1
   const ry = topH / 2
-  const side = status === 'done' ? '#46308A' : status === 'current' ? '#D98A0E' : '#DED9EE'
+  const side = status === 'done' ? '#038A43' : status === 'current' ? '#D98A0E' : '#D2F0DF'
   const midOff = status === 'current' ? 8 : 6
   const gradId = `jm-top-${uid}`
   const iconSize = Math.round(w * 0.3)
@@ -32,20 +32,20 @@ const Platform = ({ status, scale = 1, stars = null }: PlatformProps) => {
         <defs>
           {status === 'done' && (
             <radialGradient id={gradId} cx="40%" cy="30%" r="75%">
-              <stop offset="0" stopColor="#7C65B9" />
-              <stop offset="1" stopColor="#5B3FA8" />
+              <stop offset="0" stopColor="#05BE55" />
+              <stop offset="1" stopColor="#038A43" />
             </radialGradient>
           )}
           {status === 'current' && (
             <radialGradient id={gradId} cx="40%" cy="30%" r="75%">
               <stop offset="0" stopColor="#FFCD6B" />
-              <stop offset="1" stopColor="#F5A524" />
+              <stop offset="1" stopColor="#FFC81E" />
             </radialGradient>
           )}
           {status === 'locked' && (
             <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#FFFFFF" />
-              <stop offset="1" stopColor="#F7F5FB" />
+              <stop offset="1" stopColor="#E7F9EE" />
             </linearGradient>
           )}
         </defs>
@@ -57,7 +57,7 @@ const Platform = ({ status, scale = 1, stars = null }: PlatformProps) => {
           rx={rx}
           ry={ry}
           fill={`url(#${gradId})`}
-          stroke={status === 'locked' ? '#DED9EE' : 'none'}
+          stroke={status === 'locked' ? '#D2F0DF' : 'none'}
           strokeWidth={status === 'locked' ? 2 : 0}
         />
         <ellipse
@@ -66,7 +66,7 @@ const Platform = ({ status, scale = 1, stars = null }: PlatformProps) => {
           rx={rx * 0.74}
           ry={ry * 0.74}
           fill="none"
-          stroke={status === 'locked' ? '#EFECF6' : 'rgba(255,255,255,.35)'}
+          stroke={status === 'locked' ? '#E7F9EE' : 'rgba(255,255,255,.35)'}
           strokeWidth={3}
         />
       </svg>
@@ -75,13 +75,13 @@ const Platform = ({ status, scale = 1, stars = null }: PlatformProps) => {
         style={{ left: 0, width: w, top: cy - iconSize / 2 - 1, height: iconSize }}
       >
         {status === 'done' && <Check size={iconSize} strokeWidth={3.2} color="#FFFFFF" />}
-        {status === 'current' && <Play size={iconSize} strokeWidth={2.5} color="#1E1B2E" fill="#1E1B2E" />}
-        {status === 'locked' && <Lock size={iconSize} strokeWidth={2.6} color="#BDB2DC" />}
+        {status === 'current' && <Play size={iconSize} strokeWidth={2.5} color="#14111F" fill="#14111F" />}
+        {status === 'locked' && <Lock size={iconSize} strokeWidth={2.6} color="#6C727F" />}
       </span>
       {showStars && (
         <span className="absolute left-0 flex w-full justify-center gap-0.5" style={{ top: h + 2 }} aria-hidden="true">
           {[1, 2, 3].map((n) => (
-            <Star key={n} size={16} color="#F5A524" fill={n <= (stars ?? 0) ? '#F5A524' : 'none'} />
+            <Star key={n} size={16} color="#FFC81E" fill={n <= (stars ?? 0) ? '#FFC81E' : 'none'} />
           ))}
         </span>
       )}
@@ -108,7 +108,7 @@ export const JourneyStop = ({ x, y, status, scale = 1, title, stars }: StopProps
         to={LEARN_PATH}
         data-current-stop
         aria-label={`Continue: ${title}`}
-        className="absolute block rounded-[50%] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/50"
+        className="absolute block rounded-[50%] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/50"
         style={style}
       >
         {[0, 1].map((n) => (
@@ -116,7 +116,7 @@ export const JourneyStop = ({ x, y, status, scale = 1, title, stars }: StopProps
             key={n}
             aria-hidden="true"
             className={`jm-ring ${n ? 'jm-ring-2' : ''} pointer-events-none absolute rounded-[50%]`}
-            style={{ left: 0, top: 1, width: m.w, height: m.topH, border: '4px solid #F5A524' }}
+            style={{ left: 0, top: 1, width: m.w, height: m.topH, border: '4px solid #FFC81E' }}
           />
         ))}
         <span
@@ -124,7 +124,7 @@ export const JourneyStop = ({ x, y, status, scale = 1, title, stars }: StopProps
           className="jm-hop pointer-events-none absolute left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1F2228] px-2.5 py-1 text-[12px] font-semibold text-white"
           style={{ ...TEXT_FONT, bottom: m.h + 6 }}
         >
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#F5A524' }} />
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#FFC81E' }} />
           You're here
           <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#1F2228]" />
         </span>
@@ -154,8 +154,8 @@ export const BadgeSpot = ({ x, y, size = 84, earned }: { x: number; y: number; s
       width: size,
       height: size,
       ...(earned
-        ? { background: 'radial-gradient(circle at 40% 30%, #FFCD6B, #F5A524)', boxShadow: '0 0 0 5px #FDEDD3, 0 10px 14px rgba(30,27,46,.16)' }
-        : { border: '3px dashed #BDB2DC', background: '#F7F5FB' }),
+        ? { background: 'radial-gradient(circle at 40% 30%, #FFCD6B, #FFC81E)', boxShadow: '0 0 0 5px #FDEDD3, 0 10px 14px rgba(30,27,46,.16)' }
+        : { border: '3px dashed #D2F0DF', background: '#E7F9EE' }),
     }}
     role="img"
     aria-label={earned ? 'Badge earned' : 'Badge not earned yet'}
@@ -169,9 +169,9 @@ export const BadgeSpot = ({ x, y, size = 84, earned }: { x: number; y: number; s
       </span>
     ) : null}
     {earned ? (
-      <Award size={size * 0.46} color="#1E1B2E" strokeWidth={2.4} className="relative" />
+      <Award size={size * 0.46} color="#14111F" strokeWidth={2.4} className="relative" />
     ) : (
-      <Lock size={size * 0.32} color="#BDB2DC" strokeWidth={2.6} />
+      <Lock size={size * 0.32} color="#6C727F" strokeWidth={2.6} />
     )}
   </div>
 )
@@ -181,7 +181,7 @@ type LabelProps = { box: Box; text: string; status: StopStatus | 'badge'; intera
 export const LabelPill = ({ box, text, status, interactive }: LabelProps) => {
   const cls =
     'absolute flex items-center justify-center overflow-hidden rounded-md bg-white/85 px-2 py-1 text-center text-[13px] leading-tight shadow-sm backdrop-blur-sm'
-  const color = status === 'done' ? '#5B3FA8' : status === 'current' ? '#1F2228' : status === 'badge' ? '#D98A0E' : '#6C727F'
+  const color = status === 'done' ? '#05BE55' : status === 'current' ? '#1F2228' : status === 'badge' ? '#D98A0E' : '#6C727F'
   const style = {
     ...TEXT_FONT,
     left: box.x,
@@ -197,7 +197,7 @@ export const LabelPill = ({ box, text, status, interactive }: LabelProps) => {
       <Link
         to={LEARN_PATH}
         title={text}
-        className={`${cls} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/50`}
+        className={`${cls} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/50`}
         style={style}
       >
         {inner}

@@ -68,9 +68,9 @@ export const FactFamilyTool = ({ task = 'family_array', n, b, grade = 2, seed = 
           const done = run.done > idOf(FACT_STEPS[i])
           const asking = run.idx === idOf(FACT_STEPS[i]) && !done
           return (
-            <div key={f.id} className={`rounded-2xl border-2 bg-white px-3 py-2 ${asking ? 'border-brand-sun' : done ? 'border-brand-purple' : 'border-slate-200'}`}>
-              <p className="font-brand text-2xl font-bold text-brand-ink">{done ? f.text : f.hidden}</p>
-              <p className="font-brand-body text-base font-bold text-brand-purple">{f.words}</p>
+            <div key={f.id} className={`rounded-2xl border-2 bg-white px-3 py-2 ${asking ? 'border-[var(--gradia-yellow)]' : done ? 'border-[var(--gradia-green)]' : 'border-slate-200'}`}>
+              <p className="font-encode text-2xl font-bold text-[var(--gradia-ink)]">{done ? f.text : f.hidden}</p>
+              <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">{f.words}</p>
             </div>
           )
         })}

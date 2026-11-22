@@ -106,11 +106,11 @@ export const WholeArt = ({
 /** A fraction written in the picture: the top number, a bar, the bottom number. `x`, `y` is the middle of the bar. */
 export const SvgFrac = ({ x, y, num, den, size = 6, colour = INK }: { x: number; y: number; num: string | number; den: string | number; size?: number; colour?: string }) => (
   <g aria-hidden>
-    <text x={x} y={y - size * 0.18} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-brand">
+    <text x={x} y={y - size * 0.18} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-encode">
       {num}
     </text>
     <line x1={x - size * 0.42} y1={y} x2={x + size * 0.42} y2={y} stroke={colour} strokeWidth={size * 0.1} strokeLinecap="round" />
-    <text x={x} y={y + size * 0.92} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-brand">
+    <text x={x} y={y + size * 0.92} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-encode">
       {den}
     </text>
   </g>
@@ -121,7 +121,7 @@ export const FracStack = ({ num, den, className = 'text-2xl', tone = 'ink' }: { 
   <span
     role="img"
     aria-label={`${num} over ${den}`}
-    className={`inline-flex flex-col items-center font-brand font-bold leading-none ${tone === 'purple' ? 'text-brand-purple' : 'text-brand-ink'} ${className}`}
+    className={`inline-flex flex-col items-center font-encode font-bold leading-none ${tone === 'purple' ? 'text-[var(--gradia-ink)]' : 'text-[var(--gradia-ink)]'} ${className}`}
   >
     <span className="px-1">{num}</span>
     <span className="my-0.5 h-0.5 w-full rounded-full bg-current" />
@@ -140,7 +140,7 @@ export const StripRow = ({
   lit = [],
   ring = null,
   label,
-  fill = '#EEE9F8',
+  fill = '#E7F9EE',
 }: {
   n: number
   x: number

@@ -71,7 +71,7 @@ export const NumberBlocks = ({ n }: { n: number }) => {
         const y = 3 + Math.floor(i / 3) * 14
         return (
           <g key={`h${i}`}>
-            <rect x={x} y={y} width={12} height={12} rx={1} fill="#EEE9F8" stroke={PURPLE} strokeWidth={0.7} />
+            <rect x={x} y={y} width={12} height={12} rx={1} fill="#E7F9EE" stroke={PURPLE} strokeWidth={0.7} />
             <line x1={x + 4} y1={y} x2={x + 4} y2={y + 12} stroke={PURPLE} strokeWidth={0.3} />
             <line x1={x + 8} y1={y} x2={x + 8} y2={y + 12} stroke={PURPLE} strokeWidth={0.3} />
             <line x1={x} y1={y + 4} x2={x + 12} y2={y + 4} stroke={PURPLE} strokeWidth={0.3} />

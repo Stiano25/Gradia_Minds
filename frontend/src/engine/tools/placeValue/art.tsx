@@ -5,9 +5,9 @@
 const WOOD = '#C58A3C'
 const WOOD_DARK = '#8A5A1E'
 const BAND = '#DC2626'
-const PURPLE = '#5B3FA8'
-const PURPLE_DEEP = '#46308A'
-const SUN = '#F5A524'
+const PURPLE = '#038A43'
+const PURPLE_DEEP = '#038A43'
+const SUN = '#FFC81E'
 
 /** One loose stick. */
 export const StickArt = ({ className = '' }: { className?: string }) => (
@@ -71,7 +71,7 @@ export const FlatArt = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 100 100" className={className} aria-hidden>
     <rect x="1" y="1" width="98" height="98" rx="4" fill={PURPLE_DEEP} />
     {Array.from({ length: 10 }, (_, r) =>
-      Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={3 + c * 9.5} y={3 + r * 9.5} width="8.3" height="8.3" rx="1" fill="#8E73D6" />)
+      Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={3 + c * 9.5} y={3 + r * 9.5} width="8.3" height="8.3" rx="1" fill="#05BE55" />)
     )}
   </svg>
 )
@@ -90,12 +90,12 @@ export const ThousandArt = ({ className = '' }: { className?: string }) => (
     {/* side */}
     <polygon points="98,22 112,6 112,96 98,112" fill="#3A2872" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
     {Array.from({ length: 9 }, (_, i) => (
-      <line key={`s${i}`} x1="98" y1={22 + (i + 1) * 9} x2="112" y2={6 + (i + 1) * 9} stroke="#8E73D6" strokeWidth="0.7" opacity="0.8" />
+      <line key={`s${i}`} x1="98" y1={22 + (i + 1) * 9} x2="112" y2={6 + (i + 1) * 9} stroke="#05BE55" strokeWidth="0.7" opacity="0.8" />
     ))}
     {/* front */}
     <rect x="8" y="22" width="90" height="90" rx="2" fill={PURPLE_DEEP} />
     {Array.from({ length: 10 }, (_, r) =>
-      Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={9 + c * 9} y={23 + r * 9} width="7.6" height="7.6" rx="1" fill="#8E73D6" />)
+      Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={9 + c * 9} y={23 + r * 9} width="7.6" height="7.6" rx="1" fill="#05BE55" />)
     )}
   </svg>
 )

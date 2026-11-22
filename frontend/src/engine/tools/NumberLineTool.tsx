@@ -321,7 +321,7 @@ const LinedNumberLine = ({
     const path = document.createElementNS(SVGNS, 'path')
     path.setAttribute('d', `M${x1} ${base} Q ${mid} ${base - arcH * 2} ${x2} ${base}`)
     path.setAttribute('fill', 'none')
-    path.setAttribute('stroke', wrong ? '#F5A524' : '#6D28D9')
+    path.setAttribute('stroke', wrong ? '#FFC81E' : '#038A43')
     path.setAttribute('stroke-width', dx < 24 ? '2.5' : '3.5')
     path.setAttribute('stroke-linecap', 'round')
     const label = document.createElementNS(SVGNS, 'text')
@@ -332,7 +332,7 @@ const LinedNumberLine = ({
     label.setAttribute('text-anchor', 'middle')
     label.setAttribute('font-size', String(Math.max(10, Math.min(17, dx * 0.75))))
     label.setAttribute('font-weight', '800')
-    label.setAttribute('fill', wrong ? '#F5A524' : '#6D28D9')
+    label.setAttribute('fill', wrong ? '#FFC81E' : '#038A43')
     label.textContent = `${v < from ? '−' : '+'}${Math.abs(from - v)}`
     g.appendChild(path)
     g.appendChild(label)
@@ -876,16 +876,16 @@ const LinedNumberLine = ({
 
   return (
     <div className="space-y-3">
-      <div className="font-brand text-3xl sm:text-4xl font-bold text-brand-ink" aria-live="polite">
+      <div className="font-encode text-3xl sm:text-4xl font-bold text-[var(--gradia-ink)]" aria-live="polite">
         {title.before}
-        <span className="text-brand-purple">{solved ? m.answer(n) : '?'}</span>
+        <span className="text-[var(--gradia-ink)]">{solved ? m.answer(n) : '?'}</span>
         {title.after}
       </div>
       <VibeBubble className={isChildTurn(mode) ? 'min-h-[6.5rem]' : ''} text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
       {decision.active && (
         <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />
       )}
-      {showRule && !nonReader && <p className="font-brand-body text-base font-bold text-brand-purple">{ruleText}</p>}
+      {showRule && !nonReader && <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">{ruleText}</p>}
       {showBlocks && (
         <div className="rounded-2xl border border-slate-200 bg-white p-3">
           <TensOnesBlocks value={blockValue} usedTens={splits ? usedTens : 0} usedOnes={splits ? usedOnes : 0} pulse={splits ? pulsePiece : null} />
@@ -905,23 +905,23 @@ const LinedNumberLine = ({
           <line x1={X0 - 14} y1={LINE_Y} x2={X1 + 14} y2={LINE_Y} stroke="#1E293B" strokeWidth={3} strokeLinecap="round" />
           <g ref={zoomRef}>
             {litTens.map((v) => (
-              <circle key={`hl${v}`} cx={xOf(v)} cy={LINE_Y} r={15} fill="#F5A524" opacity={0.35} />
+              <circle key={`hl${v}`} cx={xOf(v)} cy={LINE_Y} r={15} fill="#FFC81E" opacity={0.35} />
             ))}
             {litHundreds.map((v) => (
-              <circle key={`hh${v}`} cx={xOf(v)} cy={LINE_Y} r={18} fill="#F5A524" opacity={0.6} stroke="#B45309" strokeWidth={2} />
+              <circle key={`hh${v}`} cx={xOf(v)} cy={LINE_Y} r={18} fill="#FFC81E" opacity={0.6} stroke="#B45309" strokeWidth={2} />
             ))}
             {pointing && isChildTurn(mode) && glow !== null && view.ticks.includes(glow) && (
               <circle
                 cx={xOf(glow)}
                 cy={LINE_Y}
                 r={15}
-                fill="#F5A524"
+                fill="#FFC81E"
                 fillOpacity={0.2}
-                stroke="#F5A524"
+                stroke="#FFC81E"
                 strokeWidth={3}
                 strokeDasharray="5 4"
                 className="motion-safe:animate-pulse"
-                style={{ filter: 'drop-shadow(0 0 5px rgba(245,165,36,0.9))' }}
+                style={{ filter: 'drop-shadow(0 0 5px rgba(255,200,30,0.9))' }}
               />
             )}
             <g ref={tickLayerRef}>{shownTicks.map((v) => drawTick(v))}</g>
@@ -933,7 +933,7 @@ const LinedNumberLine = ({
               const b = xOf(Math.max(s.from, s.to))
               const y = LINE_Y + 46
               return (
-                <g key={`tot${si}`} stroke="#6D28D9" fill="#6D28D9">
+                <g key={`tot${si}`} stroke="#038A43" fill="#038A43">
                   <path d={`M${a} ${y - 5} V${y} H${b} V${y - 5}`} fill="none" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
                   <text x={clampX((a + b) / 2)} y={y + 20} textAnchor="middle" fontSize={16} fontWeight={800} stroke="none">
                     {stageTotal(s, skip)}
@@ -962,7 +962,7 @@ const LinedNumberLine = ({
         </div>
       )}
       {earlier.length > 0 && !nonReader && (
-        <p className="font-brand-body text-base font-bold text-brand-purple">
+        <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">
           So far: {earlier.slice(-2).map((si) => stageTotal(stageList[si], skip)).join(', then ')}
         </p>
       )}

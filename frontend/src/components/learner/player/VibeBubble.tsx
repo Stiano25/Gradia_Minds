@@ -8,9 +8,9 @@ const POSE: Record<VibeBubbleTone, VibeState> = { ask: 'idle', hint: 'point', so
 
 /** Brand colours only: a miss is pale sun, praise is mint. No red, no crosses. */
 const BUBBLE: Record<VibeBubbleTone, string> = {
-  ask: 'border-[#DED9EE] bg-white',
-  hint: 'border-[#DED9EE] bg-[#F7F5FB]',
-  soft: 'border-[#F5A524]/40 bg-[#FEF3DC]',
+  ask: 'border-[#D2F0DF] bg-white',
+  hint: 'border-[#D2F0DF] bg-[#E7F9EE]',
+  soft: 'border-[#FFC81E]/40 bg-[#FEF3DC]',
   praise: 'border-[#7CCBA5]/60 bg-[#E3F6EC]',
 }
 
@@ -28,7 +28,7 @@ export const VibeBubble = ({ text, tone = 'ask', className = '' }: { text: strin
         <Vibe state={POSE[tone]} x={0} y={0} scale={1} />
       </svg>
       <p
-        className={`relative min-h-8 flex-1 rounded-2xl border-2 px-4 py-2 font-brand-body text-xl font-bold text-brand-ink sm:text-2xl ${BUBBLE[tone]}`}
+        className={`relative min-h-8 flex-1 rounded-2xl border-2 px-4 py-2 font-lexend text-xl font-bold text-[var(--gradia-ink)] sm:text-2xl ${BUBBLE[tone]}`}
         aria-live="polite"
         data-vibe-bubble={tone}
       >

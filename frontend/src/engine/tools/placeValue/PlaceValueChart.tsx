@@ -348,7 +348,7 @@ const ChartBoard = ({
     const value = has ? columnValueText(digits[pl], pl) : ''
     return (
       <div key={pl} className="min-w-0 space-y-1 text-center">
-        <p className="rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-xs font-bold text-white sm:text-base">
+        <p className="rounded-t-xl bg-[var(--gradia-green)] px-1 py-1 font-encode text-xs font-bold text-[var(--gradia-ink)] sm:text-base">
           {nonReader ? '\u00A0' : <>{PLACE_WORD[pl].label} <span className="hidden opacity-70 sm:inline">({PLACE_WORD[pl].letter})</span></>}
         </p>
         <button
@@ -359,20 +359,20 @@ const ChartBoard = ({
           aria-disabled={!(childTurn && phase === 'work' && mode === 'alone')}
           aria-label={`${PLACE_WORD[pl].label} column${has ? `: ${digits[pl]}` : ''}`}
           onClick={() => onSlot(pl)}
-          className={`flex min-h-20 w-full items-center justify-center rounded-xl border-2 ${has ? 'border-brand-purple bg-white' : 'border-dashed border-slate-300 bg-white/60'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
+          className={`flex min-h-20 w-full items-center justify-center rounded-xl border-2 ${has ? 'border-[var(--gradia-green)] bg-white' : 'border-dashed border-slate-300 bg-white/60'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60`}
         >
           {has && (
             <span
               ref={(el) => {
                 refs.current[`digit-${pl}`] = el
               }}
-              className="font-brand text-5xl font-bold text-brand-ink"
+              className="font-encode text-5xl font-bold text-[var(--gradia-ink)]"
             >
               {digits[pl]}
             </span>
           )}
         </button>
-        <p className="min-h-10 font-brand-body text-xs font-bold text-brand-purple sm:text-sm">{has && valuesOn && !nonReader ? value : ''}</p>
+        <p className="min-h-10 font-lexend text-xs font-bold text-[var(--gradia-ink)] sm:text-sm">{has && valuesOn && !nonReader ? value : ''}</p>
       </div>
     )
   })
@@ -384,10 +384,10 @@ const ChartBoard = ({
         {isBuild && (
           <div className="flex flex-wrap items-center gap-3">
             <MiniBlocks thousands={k ? digits.thousands : 0} hundreds={digits.hundreds} tens={digits.tens} ones={digits.ones} />
-            {nonReader ? null : <p className="font-brand-body text-base font-bold text-brand-ink">In words: {words}</p>}
+            {nonReader ? null : <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">In words: {words}</p>}
           </div>
         )}
-        {!isBuild && phase !== 'none' && !nonReader && <p className="font-brand-body text-base font-bold text-brand-ink">In words: {S.solved || phase === 'done' || mode !== 'alone' ? words : '?'}</p>}
+        {!isBuild && phase !== 'none' && !nonReader && <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">In words: {S.solved || phase === 'done' || mode !== 'alone' ? words : '?'}</p>}
         {phase === 'none' && mode !== 'show' ? null : (
           <div className={`grid gap-2 ${columns.length === 4 ? 'grid-cols-4' : columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>{slots}</div>
         )}
@@ -405,7 +405,7 @@ const ChartBoard = ({
                   aria-pressed={active === pl}
                   aria-label={`Digit ${digits[pl]}`}
                   onClick={() => onTile(pl)}
-                  className={`min-h-14 min-w-14 rounded-xl border-2 font-brand text-3xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${active === pl ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-4 ring-brand-sun/60' : 'border-brand-purple bg-white text-brand-purple hover:bg-brand-purple-soft'}`}
+                  className={`min-h-14 min-w-14 rounded-xl border-2 font-encode text-3xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 ${active === pl ? 'border-[var(--gradia-yellow)] bg-[var(--gradia-yellow)]/20 text-[var(--gradia-ink)] ring-4 ring-[var(--gradia-yellow)]/60' : 'border-[var(--gradia-green)] bg-white text-[var(--gradia-ink)] hover:bg-[var(--gradia-mint)]'}`}
                 >
                   {digits[pl]}
                 </button>
@@ -413,7 +413,7 @@ const ChartBoard = ({
             )}
           </div>
         )}
-        {(S.solved || phase === 'done') && zero && !nonReader && <p className="rounded-xl bg-brand-sun-soft px-3 py-2 font-brand-body text-base font-bold text-brand-ink">The 0 holds the place.</p>}
+        {(S.solved || phase === 'done') && zero && !nonReader && <p className="rounded-xl bg-[var(--gradia-yellow)]/20 px-3 py-2 font-lexend text-base font-bold text-[var(--gradia-ink)]">The 0 holds the place.</p>}
       </div>
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {phase === 'answer' && !isExpanded && (

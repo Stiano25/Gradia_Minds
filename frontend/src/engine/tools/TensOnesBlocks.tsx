@@ -14,8 +14,8 @@ const CUBE = 16
 const CUBE_STEP = 22
 const COLS = 3
 const STICK_X = 8
-const PURPLE = '#5B3FA8'
-const SUN = '#F5A524'
+const PURPLE = '#038A43'
+const SUN = '#FFC81E'
 
 const plural = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`
 

@@ -28,7 +28,7 @@ const CHIP_TONES = [
   'bg-ev-pink text-white shadow-[0_5px_0_0_#DB3B87]',
   'bg-ev-green text-white shadow-[0_5px_0_0_#5FB93B]',
   'bg-amber-400 text-amber-950 shadow-[0_5px_0_0_#d97706]',
-  'bg-violet-400 text-white shadow-[0_5px_0_0_#7c3aed]',
+  'bg-[var(--gradia-green)] text-[var(--gradia-ink)] shadow-[0_5px_0_0_#038A43]',
 ]
 
 const EraserMark = () => (
@@ -146,7 +146,7 @@ export const NumericEntryLive = ({
           <img
             src={diagramUrl}
             alt={`Picture for the question: ${question.question}`}
-            className="max-h-52 mx-auto rounded-ev-sm border border-violet-100"
+            className="max-h-52 mx-auto rounded-ev-sm border border-[var(--gradia-mint-dark)]"
           />
         ) : !vertical && inferObjectKind(question.question) ? (
           <ObjectMentionVisual text={question.question} />

@@ -24,11 +24,11 @@ export const LessonSteps = ({ stages, current }: LessonStepsProps) => {
           <li key={stage} className="flex flex-1 flex-col items-center gap-1">
             <span
               className={`h-3 w-full rounded-full ${
-                done ? 'bg-brand-purple' : active ? 'bg-brand-sun' : 'bg-ev-line'
+                done ? 'bg-[var(--gradia-green)]' : active ? 'bg-[var(--gradia-yellow)]' : 'bg-ev-line'
               }`}
               aria-current={active ? 'step' : undefined}
             />
-            <span className={`text-xs font-bold ${active ? 'text-brand-ink' : 'text-ev-muted'}`}>
+            <span className={`text-xs font-bold ${active ? 'text-[var(--gradia-ink)]' : 'text-ev-muted'}`}>
               {LABELS[stage]}
             </span>
           </li>

@@ -1,6 +1,6 @@
 const Cloud = ({ w = 110 }: { w?: number }) => (
   <svg width={w} height={w * 0.5} viewBox="0 0 110 55">
-    <g fill="#FFFFFF" stroke="#EFECF6" strokeWidth="2">
+    <g fill="#FFFFFF" stroke="#E7F9EE" strokeWidth="2">
       <ellipse cx="35" cy="36" rx="26" ry="15" />
       <ellipse cx="62" cy="28" rx="26" ry="20" />
       <ellipse cx="84" cy="38" rx="20" ry="13" />
@@ -14,15 +14,15 @@ const Balloon = ({ color, edge }: { color: string; edge: string }) => (
     <ellipse cx="18" cy="19" rx="15" ry="18" fill={color} stroke={edge} strokeWidth="2" />
     <ellipse cx="12" cy="12" rx="4" ry="6" fill="#FFFFFF" opacity=".45" />
     <path d="M18 37 l-4 6 h8 z" fill={edge} />
-    <path d="M18 43 C14 50 22 54 18 61" fill="none" stroke="#9D8CCB" strokeWidth="2" />
+    <path d="M18 43 C14 50 22 54 18 61" fill="none" stroke="#D2F0DF" strokeWidth="2" />
   </svg>
 )
 
 const Pinwheel = () => (
   <svg width="54" height="76" viewBox="0 0 54 76">
-    <rect x="25" y="26" width="4" height="48" rx="2" fill="#BDB2DC" />
+    <rect x="25" y="26" width="4" height="48" rx="2" fill="#D2F0DF" />
     <g className="jm-spin" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-      <path d="M27 26 L27 4 Q46 6 27 26z" fill="#F5A524" />
+      <path d="M27 26 L27 4 Q46 6 27 26z" fill="#FFC81E" />
       <path d="M27 26 L49 26 Q47 45 27 26z" fill="#FF7A59" />
       <path d="M27 26 L27 48 Q8 46 27 26z" fill="#3D8BDB" />
       <path d="M27 26 L5 26 Q7 7 27 26z" fill="#1FA79A" />
@@ -33,7 +33,7 @@ const Pinwheel = () => (
 
 const Tree = () => (
   <svg width="64" height="92" viewBox="0 0 64 92" className="jm-sway">
-    <rect x="28" y="50" width="8" height="40" rx="3" fill="#7C65B9" />
+    <rect x="28" y="50" width="8" height="40" rx="3" fill="#05BE55" />
     <circle cx="32" cy="34" r="26" fill="#1FA79A" />
     <circle cx="20" cy="46" r="16" fill="#1FA79A" />
     <circle cx="44" cy="46" r="16" fill="#1FA79A" />
@@ -69,7 +69,7 @@ export const Scenery = ({ skyTop, groundHeight = 56 }: SceneryProps) => (
       <div className="jm-drift" style={{ animationDelay: '-7s' }}><Cloud w={90} /></div>
     </div>
     <div className="absolute" style={{ left: '38%', top: skyTop - 2 }}>
-      <div className="jm-float"><Balloon color="#F5A524" edge="#D98A0E" /></div>
+      <div className="jm-float"><Balloon color="#FFC81E" edge="#D98A0E" /></div>
     </div>
     <div className="absolute" style={{ right: '4%', top: skyTop - 2 }}>
       <div className="jm-float" style={{ animationDelay: '-2.4s' }}><Balloon color="#FF7A59" edge="#D9573A" /></div>

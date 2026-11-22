@@ -126,13 +126,13 @@ export const RectHit = ({
     aria-label={label}
     aria-disabled={disabled}
     onClick={onClick}
-    className="absolute rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+    className="absolute rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
     style={{ left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%`, width: `${(width / w) * 100}%`, height: `${(height / h) * 100}%` }}
   />
 )
 
 /** A line of words under the picture (groups of, in each group, altogether). */
-export const WordsLine = ({ children }: { children: ReactNode }) => <p className="font-brand-body text-lg font-bold text-brand-purple">{children}</p>
+export const WordsLine = ({ children }: { children: ReactNode }) => <p className="font-lexend text-lg font-bold text-[var(--gradia-ink)]">{children}</p>
 
 /** The sum line under the picture. */
-export const SumLine = ({ children }: { children: ReactNode }) => <p className="font-brand text-2xl font-bold text-brand-ink">{children}</p>
+export const SumLine = ({ children }: { children: ReactNode }) => <p className="font-encode text-2xl font-bold text-[var(--gradia-ink)]">{children}</p>

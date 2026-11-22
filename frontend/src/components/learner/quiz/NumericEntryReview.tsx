@@ -26,7 +26,7 @@ export const NumericEntryReview = ({
   return (
     <div
       className={`p-5 rounded-ev-md border-2 ${
-        item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#F5A524] bg-[#FDECC8]/40'
+        item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#FFC81E] bg-[#FDECC8]/40'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2 mb-2">

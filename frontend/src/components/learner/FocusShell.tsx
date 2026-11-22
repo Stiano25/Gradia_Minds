@@ -16,9 +16,9 @@ export const ProgressDots = ({ index, total }: { index: number; total: number })
   <div className="flex items-center gap-[calc(8_*_var(--ev-s))]" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={index + 1} aria-label={`Step ${index + 1} of ${total}`}>
     {Array.from({ length: total }).map((_, i) =>
       i === index ? (
-        <span key={i} aria-hidden="true" className="h-[calc(16_*_var(--ev-s))] w-[calc(46_*_var(--ev-s))] rounded-full bg-[#5B3FA8] ring-[5px] ring-[#EFECF6]" />
+        <span key={i} aria-hidden="true" className="h-[calc(16_*_var(--ev-s))] w-[calc(46_*_var(--ev-s))] rounded-full bg-[var(--gradia-green)] ring-[5px] ring-[var(--gradia-mint)]" />
       ) : (
-        <span key={i} aria-hidden="true" className={`h-[calc(16_*_var(--ev-s))] w-[calc(16_*_var(--ev-s))] rounded-full ${i < index ? 'bg-[#5B3FA8]' : 'bg-[#DED9EE]'}`} />
+        <span key={i} aria-hidden="true" className={`h-[calc(16_*_var(--ev-s))] w-[calc(16_*_var(--ev-s))] rounded-full ${i < index ? 'bg-[var(--gradia-green)]' : 'bg-[var(--gradia-mint-dark)]'}`} />
       )
     )}
   </div>
@@ -41,12 +41,12 @@ export const SunButton = ({
     type="button"
     onClick={onClick}
     disabled={disabled}
-    className={`inline-flex w-full items-center justify-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 sm:w-auto sm:min-w-[calc(240_*_var(--ev-s))] ${
+    className={`inline-flex w-full items-center justify-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40 sm:w-auto sm:min-w-[calc(240_*_var(--ev-s))] ${
       young ? 'h-14 min-h-14 md:h-[calc(72_*_var(--ev-s))]' : 'h-14 min-h-14 md:h-[calc(64_*_var(--ev-s))]'
     } ${
       disabled
         ? 'bg-[#FDEDD3] text-[#9a8c7a]'
-        : 'bg-[#F5A524] text-[#1E1B2E] shadow-[0_5px_0_#D98A0E] hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E] motion-reduce:transition-none motion-reduce:active:translate-y-0'
+        : 'bg-[#FFC81E] text-[#14111F] shadow-[0_5px_0_#D98A0E] hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E] motion-reduce:transition-none motion-reduce:active:translate-y-0'
     } ${className}`}
   >
     {children}
@@ -59,7 +59,7 @@ export const PurpleButton = ({ children, onClick, disabled }: { children: ReactN
     type="button"
     onClick={onClick}
     disabled={disabled}
-    className="inline-flex h-[calc(64_*_var(--ev-s))] min-h-14 min-w-[calc(200_*_var(--ev-s))] items-center justify-center rounded-[calc(20_*_var(--ev-s))] bg-[#5B3FA8] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold text-white shadow-[0_4px_0_#46308A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5A524]/60 disabled:opacity-60"
+    className="inline-flex h-[calc(64_*_var(--ev-s))] min-h-14 min-w-[calc(200_*_var(--ev-s))] items-center justify-center rounded-[calc(20_*_var(--ev-s))] bg-[var(--gradia-green)] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold text-[var(--gradia-ink)] shadow-[0_4px_0_#038A43] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFC81E]/60 disabled:opacity-60"
   >
     {children}
   </button>
@@ -70,11 +70,11 @@ export const PurpleButton = ({ children, onClick, disabled }: { children: ReactN
  * The game fills the screen, shows its own progress stars and moves on by itself when it ends.
  */
 export const PlayShell = ({ children }: { children: ReactNode }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#F3F0FA] font-lexend text-[#1E1B2E]">
+  <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#E7F9EE] font-lexend text-[#14111F]">
     <Link
       to="/learner"
       aria-label="Close lesson"
-      className="absolute left-3 top-3 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#1E1B2E] shadow-[0_3px_0_#E1DBF1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5A524]/60 md:left-6 md:top-6"
+      className="absolute left-3 top-3 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#14111F] shadow-[0_3px_0_#D2F0DF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FFC81E]/60 md:left-6 md:top-6"
     >
       <X className="h-6 w-6" aria-hidden />
     </Link>
@@ -96,13 +96,13 @@ export const FocusShell = ({
   footer?: ReactNode
   children: ReactNode
 }) => (
-  <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white font-lexend text-[#1E1B2E]">
+  <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white font-lexend text-[#14111F]">
     <header className={`flex shrink-0 flex-wrap items-center justify-between gap-x-[10px] gap-y-0 py-1 md:min-h-[calc(64_*_var(--ev-s))] md:gap-x-[calc(16_*_var(--ev-s))] md:gap-y-[calc(8_*_var(--ev-s))] md:py-[calc(8_*_var(--ev-s))] md:[@media(min-height:800px)]:min-h-[calc(96_*_var(--ev-s))] md:[@media(min-height:800px)]:py-[calc(12_*_var(--ev-s))] ${FOCUS_PAD}`}>
       <div className="flex min-w-0 flex-1 items-center gap-[10px] md:gap-[calc(16_*_var(--ev-s))]">
         <Link
           to="/learner"
           aria-label="Close lesson"
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#EFECF6] text-[#5F5C6E] hover:bg-[#F7F5FB] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#E7F9EE] text-[#5F5C6E] hover:bg-[#E7F9EE] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40"
         >
           <X className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
         </Link>
@@ -113,7 +113,7 @@ export const FocusShell = ({
     </header>
     <div className={`flex min-h-0 w-full flex-1 flex-col overflow-y-auto py-3 md:overflow-visible md:py-[calc(12_*_var(--ev-s))] md:[@media(min-height:800px)]:py-[calc(24_*_var(--ev-s))] ${FOCUS_PAD}`}>{children}</div>
     {footer ? (
-      <footer className={`z-10 flex min-h-[56px] shrink-0 items-center justify-between gap-[calc(16_*_var(--ev-s))] border-t-2 border-[#EFECF6] bg-white py-1 max-md:pb-[max(4px,env(safe-area-inset-bottom))] md:min-h-[calc(80_*_var(--ev-s))] md:py-[calc(12_*_var(--ev-s))] md:[@media(min-height:800px)]:min-h-[calc(112_*_var(--ev-s))] md:[@media(min-height:800px)]:py-[calc(16_*_var(--ev-s))] ${FOCUS_PAD}`}>
+      <footer className={`z-10 flex min-h-[56px] shrink-0 items-center justify-between gap-[calc(16_*_var(--ev-s))] border-t-2 border-[#E7F9EE] bg-white py-1 max-md:pb-[max(4px,env(safe-area-inset-bottom))] md:min-h-[calc(80_*_var(--ev-s))] md:py-[calc(12_*_var(--ev-s))] md:[@media(min-height:800px)]:min-h-[calc(112_*_var(--ev-s))] md:[@media(min-height:800px)]:py-[calc(16_*_var(--ev-s))] ${FOCUS_PAD}`}>
         {footer}
       </footer>
     ) : null}

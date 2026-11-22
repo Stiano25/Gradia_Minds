@@ -11,7 +11,7 @@ export type HintInfo = {
   sectionTitle?: string
 }
 
-const COLOR = { done: '#5B3FA8', current: '#F5A524', locked: '#6C727F', badge: '#D98A0E' } as const
+const COLOR = { done: '#05BE55', current: '#FFC81E', locked: '#6C727F', badge: '#D98A0E' } as const
 
 const bodyText = (i: HintInfo) => {
   if (i.status === 'done') return 'Done ✓'
@@ -149,7 +149,7 @@ export const StopHint = ({
             type="button"
             aria-label={`${info.title}. ${bodyText(info)}`}
             aria-describedby={open ? tipId : undefined}
-            className="pointer-events-auto absolute rounded-[50%] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/50"
+            className="pointer-events-auto absolute rounded-[50%] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/50"
             style={{ left: x - boxW / 2, top, width: boxW, height: bottom - top }}
             onPointerDown={(e) => {
               downState.current = { type: e.pointerType, wasOpen: open }

@@ -61,14 +61,14 @@ export const QuickLooksTool = ({ task = 'look_dice', n, grade = 1, seed = 1, too
           ))}
         {!visible && scene.layout !== 'frame' && (
           <g>
-            <rect x={20} y={5} width={60} height={40} rx={6} fill="#EEE9F8" stroke={PURPLE} strokeWidth={0.9} strokeDasharray="3 2" />
-            <text x={50} y={33} textAnchor="middle" fontSize={22} fontWeight={700} fill={PURPLE} className="font-brand">
+            <rect x={20} y={5} width={60} height={40} rx={6} fill="#E7F9EE" stroke={PURPLE} strokeWidth={0.9} strokeDasharray="3 2" />
+            <text x={50} y={33} textAnchor="middle" fontSize={22} fontWeight={700} fill={PURPLE} className="font-encode">
               ?
             </text>
           </g>
         )}
         {!visible && scene.layout === 'frame' && (
-          <text x={50} y={32} textAnchor="middle" fontSize={20} fontWeight={700} fill={PURPLE} className="font-brand">
+          <text x={50} y={32} textAnchor="middle" fontSize={20} fontWeight={700} fill={PURPLE} className="font-encode">
             ?
           </text>
         )}
@@ -89,8 +89,8 @@ export const QuickLooksTool = ({ task = 'look_dice', n, grade = 1, seed = 1, too
           <button type="button" onClick={flashAgain} aria-label="Look again" className={toolButtonQuiet}>
             {nonReader ? (
               <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7" aria-hidden="true">
-                <path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="#5B3FA8" strokeWidth={2} strokeLinejoin="round" />
-                <circle cx="12" cy="12" r="3.2" fill="#5B3FA8" />
+                <path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="#05BE55" strokeWidth={2} strokeLinejoin="round" />
+                <circle cx="12" cy="12" r="3.2" fill="#05BE55" />
               </svg>
             ) : (
               'Look again'

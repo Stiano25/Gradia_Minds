@@ -222,7 +222,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
         {tapped && mode !== 'count' ? <circle r={size * 0.58} fill="none" stroke={GREEN} strokeWidth={6} /> : null}
         {num ? (
           <g transform={`translate(${size * 0.32} ${-size * 0.32})`}>
-            <circle r={Math.max(13, size * 0.2)} fill="#5B3FA8" />
+            <circle r={Math.max(13, size * 0.2)} fill="#05BE55" />
             <text textAnchor="middle" dy="0.35em" fontSize={Math.max(14, size * 0.22)} fontWeight={700} fill="#FFFFFF">
               {num}
             </text>
@@ -261,13 +261,13 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
                     onKeyDown={(e) => onKey(e, () => add(d))}
                     style={{ transform: `translate(${p.x}px, ${p.y}px)`, cursor: open ? 'pointer' : 'default' }}
                   >
-                    <rect x={-bs * 0.7} y={-bs / 2} width={bs * 1.4} height={bs} rx={bs * 0.22} fill="#FFFFFF" stroke="#5B3FA8" strokeWidth={4} />
+                    <rect x={-bs * 0.7} y={-bs / 2} width={bs * 1.4} height={bs} rx={bs * 0.22} fill="#FFFFFF" stroke="#05BE55" strokeWidth={4} />
                     <g transform={`translate(${bs * 0.12} 0)`}>{d.art(bs * 0.62)}</g>
                     <g transform={`translate(${-bs * 0.45} ${-bs * 0.05})`}>
-                      <circle r={bs * 0.2} fill="#F5A524" />
-                      <path d={`M${-bs * 0.1} 0 H${bs * 0.1} M0 ${-bs * 0.1} V${bs * 0.1}`} stroke="#1E1B2E" strokeWidth={5} strokeLinecap="round" />
+                      <circle r={bs * 0.2} fill="#FFC81E" />
+                      <path d={`M${-bs * 0.1} 0 H${bs * 0.1} M0 ${-bs * 0.1} V${bs * 0.1}`} stroke="#14111F" strokeWidth={5} strokeLinecap="round" />
                     </g>
-                    {hintId === d.id ? <rect x={-bs * 0.76} y={-bs * 0.56} width={bs * 1.52} height={bs * 1.12} rx={bs * 0.26} fill="none" stroke="#F5A524" strokeWidth={6} strokeDasharray="16 10" className="animate-pulse" /> : null}
+                    {hintId === d.id ? <rect x={-bs * 0.76} y={-bs * 0.56} width={bs * 1.52} height={bs * 1.12} rx={bs * 0.26} fill="none" stroke="#FFC81E" strokeWidth={6} strokeDasharray="16 10" className="animate-pulse" /> : null}
                   </g>
                 )
               })

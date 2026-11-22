@@ -40,11 +40,11 @@ export const FinishCard = ({ passed, mastered, rewards, onAgain }: FinishCardPro
         : 'This one is tricky. Try another way.'
   return (
     <div
-      className="rounded-ev-lg border-2 border-brand-sun bg-brand-sun/10 p-6 text-center sm:p-8"
+      className="rounded-ev-lg border-2 border-[var(--gradia-yellow)] bg-[var(--gradia-yellow)]/10 p-6 text-center sm:p-8"
       data-lesson-finish="true"
     >
-      <h2 className="font-outfit text-3xl font-black text-brand-ink">{title}</h2>
-      <p className="mt-2 text-lg text-brand-ink">{message}</p>
+      <h2 className="font-encode text-3xl font-black text-[var(--gradia-ink)]">{title}</h2>
+      <p className="mt-2 text-lg text-[var(--gradia-ink)]">{message}</p>
 
       {rewards ? (
         <div className="mt-5" data-lesson-stars={rewards.stars}>
@@ -53,7 +53,7 @@ export const FinishCard = ({ passed, mastered, rewards, onAgain }: FinishCardPro
               <Star
                 key={flag}
                 className={`h-10 w-10 ${
-                  rewards.flags[flag] ? 'text-brand-sun' : 'text-brand-ink/25'
+                  rewards.flags[flag] ? 'text-[var(--gradia-yellow)]' : 'text-[var(--gradia-ink)]/25'
                 }`}
                 weight={rewards.flags[flag] ? 'fill' : 'regular'}
                 aria-hidden
@@ -61,12 +61,12 @@ export const FinishCard = ({ passed, mastered, rewards, onAgain }: FinishCardPro
               />
             ))}
           </div>
-          <ul className="mt-3 space-y-1 text-base font-semibold text-brand-ink">
+          <ul className="mt-3 space-y-1 text-base font-semibold text-[var(--gradia-ink)]">
             {STAR_LABELS.filter(([flag]) => rewards.flags[flag]).map(([flag, label]) => (
               <li key={flag}>{label}</li>
             ))}
           </ul>
-          <p className="mt-4 text-base font-bold text-brand-ink">
+          <p className="mt-4 text-base font-bold text-[var(--gradia-ink)]">
             {Math.min(rewards.weekLessons, rewards.weeklyGoal)} of {rewards.weeklyGoal} lessons this
             week
           </p>

@@ -305,7 +305,7 @@ export const LessonView = () => {
               // Placeholder hook: the lesson's own title and description until
               // teaching idea cards supply a real hook.
               <div className="py-6 text-center" data-lesson-stage="hook">
-                <h1 className="font-outfit text-3xl font-black tracking-tight text-brand-ink sm:text-5xl">
+                <h1 className="font-encode text-3xl font-black tracking-tight text-[var(--gradia-ink)] sm:text-5xl">
                   {lesson.title}
                 </h1>
                 {lesson.description ? (
@@ -321,7 +321,7 @@ export const LessonView = () => {
 
             {stage === 'show' && hasTeaching && (
               <div data-lesson-stage="show">
-                <h2 className="mb-4 font-outfit text-2xl font-black text-brand-ink">{lesson.title}</h2>
+                <h2 className="mb-4 font-encode text-2xl font-black text-[var(--gradia-ink)]">{lesson.title}</h2>
                 {hasEngine && enginePlan ? (
                   <div className="mb-8">
                     <EngineLessonBlock plan={enginePlan} lessonId={id} grade={gradeNumber} onDone={() => setStage('practice')} />
@@ -378,9 +378,9 @@ export const LessonView = () => {
                     />
 
                     {returnToId ? (
-                      <div className="p-5 rounded-ev-md bg-brand-purple/10 border-2 border-brand-purple">
-                        <h4 className="text-lg font-bold text-brand-ink mb-2">Ready to go back?</h4>
-                        <p className="text-sm text-brand-ink mb-3">
+                      <div className="p-5 rounded-ev-md bg-[var(--gradia-mint)] border-2 border-[var(--gradia-green)]">
+                        <h4 className="text-lg font-bold text-[var(--gradia-ink)] mb-2">Ready to go back?</h4>
+                        <p className="text-sm text-[var(--gradia-ink)] mb-3">
                           You have practised the tricky part. Now try your lesson again.
                         </p>
                         <Link
@@ -420,10 +420,10 @@ export const LessonView = () => {
                             <Link
                               key={nextLesson.id}
                               to={`/learner/lessons/${nextLesson.id}`}
-                              className="block p-4 rounded-ev-sm bg-white border-2 border-ev-line hover:border-brand-purple transition-all"
+                              className="block p-4 rounded-ev-sm bg-white border-2 border-ev-line hover:border-[var(--gradia-green)] transition-all"
                             >
                               <div className="flex items-center gap-3">
-                                <Play className="w-5 h-5 text-brand-purple" />
+                                <Play className="w-5 h-5 text-[var(--gradia-ink)]" />
                                 <span className="font-bold text-ev-ink">{nextLesson.title}</span>
                               </div>
                             </Link>

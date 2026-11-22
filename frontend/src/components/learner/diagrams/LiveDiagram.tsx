@@ -456,7 +456,7 @@ export const LiveDiagram = ({ diagramType, params, className = '' }: LiveDiagram
   if (!isLiveDiagramType(diagramType)) return null
   const p = params && typeof params === 'object' ? params : {}
   return (
-    <div className={`rounded-ev-sm border border-violet-100 overflow-hidden bg-white ${className}`}>
+    <div className={`rounded-ev-sm border border-[var(--gradia-mint-dark)] overflow-hidden bg-white ${className}`}>
       {diagramType === 'number_line' ? <NumberLine params={p} /> : null}
       {diagramType === 'fraction_bars' ? <FractionBars params={p} /> : null}
       {diagramType === 'labeled_boxes' ? <LabeledBoxes params={p} /> : null}

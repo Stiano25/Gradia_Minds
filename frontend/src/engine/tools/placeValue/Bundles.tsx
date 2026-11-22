@@ -474,12 +474,12 @@ export const Bundles = ({
     const lit = heading === kind
     return (
       <div
-        className={`rounded-2xl border-2 p-2 transition-colors ${lit ? 'border-dashed border-brand-sun bg-brand-sun-soft shadow-[0_0_14px_3px_rgba(245,165,36,0.45)]' : 'border-slate-200 bg-white/70'}`}
+        className={`rounded-2xl border-2 p-2 transition-colors ${lit ? 'border-dashed border-[var(--gradia-yellow)] bg-[var(--gradia-yellow)]/20 shadow-[0_0_14px_3px_rgba(255,200,30,0.45)]' : 'border-slate-200 bg-white/70'}`}
         aria-label={`${label}: ${count}`}
       >
         <p className="mb-1 text-sm font-bold text-slate-700">
           {nonReader ? null : `${label}: `}
-          <span className="font-brand text-lg text-brand-ink">{count}</span>
+          <span className="font-encode text-lg text-[var(--gradia-ink)]">{count}</span>
         </p>
         <div className="flex min-h-10 flex-wrap items-end gap-1.5">
           {Array.from({ length: count }, (_, i) => {
@@ -495,7 +495,7 @@ export const Bundles = ({
                 aria-disabled={!childTurn || phase !== 'work'}
                 onClick={() => onTap(kind, i)}
                 aria-label={`${kind === 'loose' ? 'Loose stick' : kind === 'bundles' ? 'Bundle of ten' : 'Big bundle'} ${i + 1}`}
-                className={`${size} min-h-14 min-w-14 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${picked ? 'bg-brand-sun-soft ring-4 ring-brand-sun' : 'ring-0'}`}
+                className={`${size} min-h-14 min-w-14 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 ${picked ? 'bg-[var(--gradia-yellow)]/20 ring-4 ring-[var(--gradia-yellow)]' : 'ring-0'}`}
               >
                 {art}
               </button>
@@ -523,7 +523,7 @@ export const Bundles = ({
             {zone('bundles', 'Bundles of ten', p.tens, <BundleArt className="h-full w-full" />, 'h-16 w-16')}
             {zone('loose', 'Loose sticks', p.ones, <StickArt className="h-full w-full" />, 'h-14 w-8')}
             {nonReader ? null : (
-              <p className="font-brand-body text-sm font-bold text-brand-purple">
+              <p className="font-lexend text-sm font-bold text-[var(--gradia-ink)]">
                 {piecesValue(p) === n ? `${n} sticks in all.` : `${piecesValue(p)} sticks in all.`} {gatherText}
               </p>
             )}
@@ -545,7 +545,7 @@ export const Bundles = ({
               {nonReader ? (
                 <svg viewBox="0 0 24 24" className="mx-auto h-8 w-8" aria-hidden="true">
                   <path d="M7 3 V21 M12 3 V21 M17 3 V21" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" />
-                  <rect x="3" y="10" width="18" height="5" rx="2.5" fill="none" stroke="#F5A524" strokeWidth={2.6} />
+                  <rect x="3" y="10" width="18" height="5" rx="2.5" fill="none" stroke="#FFC81E" strokeWidth={2.6} />
                 </svg>
               ) : (
                 'Tie with a rubber band'
@@ -564,7 +564,7 @@ export const Bundles = ({
             >
               {nonReader ? (
                 <svg viewBox="0 0 24 24" className="mx-auto h-8 w-8" aria-hidden="true">
-                  <path d="M6 3 L3 21 M12 3 V21 M18 3 L21 21" stroke="#5B3FA8" strokeWidth={2.4} strokeLinecap="round" />
+                  <path d="M6 3 L3 21 M12 3 V21 M18 3 L21 21" stroke="#05BE55" strokeWidth={2.4} strokeLinecap="round" />
                 </svg>
               ) : (
                 'Untie'

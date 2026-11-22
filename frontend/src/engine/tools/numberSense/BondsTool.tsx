@@ -59,7 +59,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
   return (
     <div className="space-y-3">
       <ToolTitle title={eq} say={run.S.sayNow} />
-      {words && !nonReader && <p className="font-brand-body text-lg font-bold capitalize text-brand-purple">{words}.</p>}
+      {words && !nonReader && <p className="font-lexend text-lg font-bold capitalize text-[var(--gradia-ink)]">{words}.</p>}
       <Stage w={134} h={h} label={`${A} and ${hideB ? 'some more' : B} in a frame, and a bond diagram`}>
         {Array.from({ length: cells }, (_, i) => {
           const { x, y } = cellXY(i)
@@ -68,7 +68,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
           const empty = inB && hideB
           return (
             <g key={i}>
-              <rect x={x} y={y} width={CELL} height={CELL} fill={inA ? '#EEE9F8' : inB && !empty ? '#FFF3D6' : '#fff'} stroke={empty ? SUN : INK} strokeWidth={empty ? 0.9 : 0.7} strokeDasharray={empty ? '2 1.5' : undefined} />
+              <rect x={x} y={y} width={CELL} height={CELL} fill={inA ? '#E7F9EE' : inB && !empty ? '#FFF3D6' : '#fff'} stroke={empty ? SUN : INK} strokeWidth={empty ? 0.9 : 0.7} strokeDasharray={empty ? '2 1.5' : undefined} />
               {inA && <ThingAt id={scene.thingA.id} x={x + CELL / 2} y={y + CELL / 2} size={11} />}
               {inB && !empty && <ThingAt id={scene.thingB.id} x={x + CELL / 2} y={y + CELL / 2} size={11} />}
             </g>
@@ -78,15 +78,15 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
         <line x1={108} y1={19} x2={116} y2={37} stroke={INK} strokeWidth={0.8} />
         {[
           { x: 104, y: 13, text: hideWhole ? '?' : String(whole), fill: '#fff', stroke: PURPLE, label: 'whole', side: true },
-          { x: 90, y: 45, text: String(A), fill: '#EEE9F8', stroke: PURPLE, label: 'part', side: false },
+          { x: 90, y: 45, text: String(A), fill: '#E7F9EE', stroke: PURPLE, label: 'part', side: false },
           { x: 118, y: 45, text: hideB ? '?' : String(B), fill: '#FFF3D6', stroke: SUN, label: 'part', side: false },
         ].map((c, i) => (
           <g key={i}>
             <circle cx={c.x} cy={c.y} r={8} fill={c.fill} stroke={c.stroke} strokeWidth={1.2} />
-            <text x={c.x} y={c.y + 2.6} textAnchor="middle" fontSize={8} fontWeight={700} fill={INK} className="font-brand">
+            <text x={c.x} y={c.y + 2.6} textAnchor="middle" fontSize={8} fontWeight={700} fill={INK} className="font-encode">
               {c.text}
             </text>
-            <text x={c.side ? c.x + 11 : c.x} y={c.side ? c.y + 1.5 : c.y + 14} textAnchor={c.side ? 'start' : 'middle'} fontSize={4.4} fill={INK} className="font-brand-body">
+            <text x={c.side ? c.x + 11 : c.x} y={c.side ? c.y + 1.5 : c.y + 14} textAnchor={c.side ? 'start' : 'middle'} fontSize={4.4} fill={INK} className="font-lexend">
               {nonReader ? '' : c.label}
             </text>
           </g>
@@ -97,7 +97,7 @@ export const BondsTool = ({ task = 'bond_whole', n, grade = 1, seed = 1, toolLev
           {scene.ways.slice(0, shownRows).map(([x, y], i) => {
             const open = i >= 2 && !allWays && !asked.some((a) => a.row === i && run.done > a.i)
             return (
-              <span key={i} className="rounded-full border-2 border-brand-purple bg-white px-3 py-1 font-brand text-base font-bold text-brand-purple">
+              <span key={i} className="rounded-full border-2 border-[var(--gradia-green)] bg-white px-3 py-1 font-encode text-base font-bold text-[var(--gradia-ink)]">
                 {x} + {open ? '?' : y}
               </span>
             )

@@ -409,7 +409,7 @@ const Board = ({
             className={`relative inline-flex ${gone ? 'opacity-30' : ''}`}
           >
             {UNIT_ART[place]}
-            {gone && <span className="absolute inset-0 flex items-center justify-center font-brand text-lg font-bold text-[#B45309]">×</span>}
+            {gone && <span className="absolute inset-0 flex items-center justify-center font-encode text-lg font-bold text-[#B45309]">×</span>}
           </span>
         )
       })}
@@ -437,7 +437,7 @@ const Board = ({
                 ref={(el) => {
                   refs.current[`carried-${p}`] = el
                 }}
-                className="inline-flex rounded-lg border-2 border-dashed border-brand-sun bg-brand-sun-soft p-0.5"
+                className="inline-flex rounded-lg border-2 border-dashed border-[var(--gradia-yellow)] bg-[var(--gradia-yellow)]/20 p-0.5"
                 title={`A carried ${word.one}`}
               >
                 {UNIT_ART[p]}
@@ -460,7 +460,7 @@ const Board = ({
     )
   }
 
-  const digitCell = (text: string | number, extra = '') => <span className={`font-brand text-3xl font-bold text-brand-ink sm:text-4xl ${extra}`}>{text}</span>
+  const digitCell = (text: string | number, extra = '') => <span className={`font-encode text-3xl font-bold text-[var(--gradia-ink)] sm:text-4xl ${extra}`}>{text}</span>
   const cols = places.length
   const title = `${a} ${sign} ${b} = ${S.solved ? plan.answer : '?'}`
   const headerClickable = controlsOn && cur?.kind === 'start' && mode === 'alone'
@@ -478,7 +478,7 @@ const Board = ({
               const hideBottom = b < PLACE_VALUE[p]
               const hideAnswer = c.answer === 0 && plan.answer < PLACE_VALUE[p]
               return (
-                <div key={p} className={`flex min-w-0 flex-col gap-1 rounded-xl border-2 p-1 text-center ${focus ? 'border-brand-sun bg-brand-sun-soft/50' : 'border-transparent'}`}>
+                <div key={p} className={`flex min-w-0 flex-col gap-1 rounded-xl border-2 p-1 text-center ${focus ? 'border-[var(--gradia-yellow)] bg-[var(--gradia-yellow)]/20/50' : 'border-transparent'}`}>
                   <button
                     type="button"
                     ref={(el) => {
@@ -487,7 +487,7 @@ const Board = ({
                     aria-disabled={!headerClickable}
                     onClick={() => onHeader(p)}
                     aria-label={`${PLACE_WORD[p].label} column`}
-                    className="min-h-14 w-full rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 sm:text-base"
+                    className="min-h-14 w-full rounded-t-xl bg-[var(--gradia-green)] px-1 py-1 font-encode text-sm font-bold text-[var(--gradia-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 sm:text-base"
                   >
                     {nonReader ? '\u00A0' : <>{PLACE_WORD[p].label} <span className="opacity-70">({PLACE_WORD[p].letter})</span></>}
                   </button>
@@ -501,18 +501,18 @@ const Board = ({
                     {pile(p, c)}
                   </div>
                   <div className="flex h-7 items-center justify-center" aria-label="Carried">
-                    {op === 'add' && c.carryIn > 0 && <span className="rounded-full bg-brand-sun px-2 font-brand text-base font-bold text-brand-ink">1</span>}
+                    {op === 'add' && c.carryIn > 0 && <span className="rounded-full bg-[var(--gradia-yellow)] px-2 font-encode text-base font-bold text-[var(--gradia-ink)]">1</span>}
                   </div>
                   <div className="flex h-10 items-center justify-center gap-1">
-                    {c.was !== null && <span className="font-brand text-xl font-bold text-slate-400 line-through">{c.was}</span>}
-                    {hideTop ? <span className="w-5" /> : digitCell(c.top, c.was !== null ? 'text-brand-purple' : '')}
+                    {c.was !== null && <span className="font-encode text-xl font-bold text-slate-400 line-through">{c.was}</span>}
+                    {hideTop ? <span className="w-5" /> : digitCell(c.top, c.was !== null ? 'text-[var(--gradia-ink)]' : '')}
                   </div>
                   <div className="relative flex h-10 items-center justify-center">
-                    {p === places[0] && <span className="absolute left-1 font-brand text-2xl font-bold text-brand-purple">{sign}</span>}
+                    {p === places[0] && <span className="absolute left-1 font-encode text-2xl font-bold text-[var(--gradia-ink)]">{sign}</span>}
                     {hideBottom ? <span className="w-5" /> : digitCell(c.bottom)}
                   </div>
-                  <div className="h-0.5 w-full bg-brand-ink" />
-                  <div className="flex h-11 items-center justify-center">{c.answer !== null && !hideAnswer && digitCell(c.answer, 'text-brand-purple')}</div>
+                  <div className="h-0.5 w-full bg-[var(--gradia-ink)]" />
+                  <div className="flex h-11 items-center justify-center">{c.answer !== null && !hideAnswer && digitCell(c.answer, 'text-[var(--gradia-ink)]')}</div>
                 </div>
               )
             })}
@@ -559,7 +559,7 @@ const Board = ({
           <button type="button" ref={(el) => { refs.current['act-no'] = el }} onClick={() => onAction(false)} aria-label="Write the digit" className={toolButtonSide}>
             {nonReader ? (
               <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7" aria-hidden="true">
-                <path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="none" stroke="#5B3FA8" strokeWidth={2} strokeLinejoin="round" />
+                <path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="none" stroke="#05BE55" strokeWidth={2} strokeLinejoin="round" />
               </svg>
             ) : (
               'Write the digit'

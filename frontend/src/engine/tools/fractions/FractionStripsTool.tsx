@@ -100,8 +100,8 @@ export const FractionStripsTool = ({ task = 'strips_quarters', grade = 2, seed =
         {scene.rows.map((n) =>
           n === 1 ? (
             <g key={n} aria-hidden>
-              <rect x={X} y={rowY(1)} width={SW} height={RH} fill="#EEE9F8" stroke="#5B3FA8" strokeWidth={0.6} />
-              <text x={X + SW / 2} y={rowY(1) + RH / 2 + 1.7} textAnchor="middle" fontSize={5} fontWeight={700} fill="#1E1B2E" className="font-brand">
+              <rect x={X} y={rowY(1)} width={SW} height={RH} fill="#E7F9EE" stroke="#05BE55" strokeWidth={0.6} />
+              <text x={X + SW / 2} y={rowY(1) + RH / 2 + 1.7} textAnchor="middle" fontSize={5} fontWeight={700} fill="#14111F" className="font-encode">
                 1 whole
               </text>
             </g>
@@ -111,7 +111,7 @@ export const FractionStripsTool = ({ task = 'strips_quarters', grade = 2, seed =
         )}
       </Stage>
       {equation && (
-        <div className="flex flex-wrap items-center gap-2 font-brand text-2xl font-bold text-brand-ink" aria-label="The fractions that are the same length">
+        <div className="flex flex-wrap items-center gap-2 font-encode text-2xl font-bold text-[var(--gradia-ink)]" aria-label="The fractions that are the same length">
           {equation[0].map((d, i) => (
             <Fragment key={i}>
               {i > 0 && <span>+</span>}

@@ -247,12 +247,12 @@ export const EngineLessonBlock = ({
             {hasSide ? (
               <div className="flex flex-col gap-[10px] max-md:order-2 max-md:mt-[10px] md:gap-3 lg:min-h-0 lg:w-[clamp(280px,28%,420px)] lg:shrink-0 lg:overflow-y-auto [@media(min-height:800px)]:gap-5">
                 {step.rescue ? (
-                  <p className={`font-lexend font-semibold text-[#5B3FA8] ${text} [@media(max-height:799px)]:lg:!text-[20px]`} data-engine-rescue>
+                  <p className={`font-lexend font-semibold text-[var(--gradia-ink)] ${text} [@media(max-height:799px)]:lg:!text-[20px]`} data-engine-rescue>
                     Let's try an easier one.
                   </p>
                 ) : null}
                 {bubbleText ? <VibeBubble text={bubbleText} tone="hint" /> : null}
-                {story ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
+                {story ? <p className={`font-lexend font-semibold text-[#14111F] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
               </div>
             ) : null}
             <div className="flex min-w-0 flex-1 flex-col max-md:order-1 max-md:min-h-[max(100%,300px)] max-md:shrink-0 md:min-h-0">
@@ -277,23 +277,23 @@ export const EngineLessonBlock = ({
     <SystemDrivenContext.Provider value={systemDriven}>
     <div className="space-y-4" data-engine-step={step.kind}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-800">
+        <span className="rounded-full bg-[var(--gradia-mint)] px-3 py-1 text-sm font-bold text-[var(--gradia-ink)]">
           {systemDriven ? '' : `${step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try} · `}{index + 1} of {steps.length}
         </span>
       </div>
       {step.rescue ? (
-        <p className="text-base font-semibold text-violet-700" data-engine-rescue>
+        <p className="text-base font-semibold text-[var(--gradia-ink)]" data-engine-rescue>
           Let's try an easier one.
         </p>
       ) : null}
       {story ? <p className="text-lg font-semibold text-slate-800">{story}</p> : null}
       {step.kind === 'watch' && step.item.narration ? (
-        <div className="space-y-2 rounded-2xl bg-violet-50 p-4" data-engine-narration>
-          {step.item.narration.intro ? <p className="font-brand text-xl font-bold text-ev-ink sm:text-2xl">{step.item.narration.intro}</p> : null}
+        <div className="space-y-2 rounded-2xl bg-[var(--gradia-mint)] p-4" data-engine-narration>
+          {step.item.narration.intro ? <p className="font-encode text-xl font-bold text-ev-ink sm:text-2xl">{step.item.narration.intro}</p> : null}
           {step.item.narration.lines.length > 0 ? (
             <ul className="space-y-1">
               {step.item.narration.lines.map((line, i) => (
-                <li key={i} className="text-lg font-semibold text-violet-800 sm:text-xl">
+                <li key={i} className="text-lg font-semibold text-[var(--gradia-ink)] sm:text-xl">
                   {line}
                 </li>
               ))}

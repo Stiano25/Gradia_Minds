@@ -108,16 +108,16 @@ const EngineBadgesView = ({ sections, currentId }: { sections: PathMapSection[];
     <div className="w-full space-y-[calc(16_*_var(--ev-s))]">
       <div
         className="relative flex flex-col items-stretch gap-3 overflow-hidden rounded-[calc(16_*_var(--ev-s))] px-4 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-[calc(24_*_var(--ev-s))] sm:px-[calc(32_*_var(--ev-s))] sm:py-[calc(16_*_var(--ev-s))] min-h-[calc(96_*_var(--ev-s))]"
-        style={{ background: 'linear-gradient(120deg,#5B3FA8,#7C65B9)', boxShadow: '0 1px 2px rgba(0,0,0,.04)' }}
+        style={{ background: '#05BE55', boxShadow: '0 1px 2px rgba(0,0,0,.04)' }}
       >
         <Sparkle className="hidden sm:block left-[66%] top-3 h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" delay="0s" />
         <Sparkle className="hidden sm:block bottom-2 left-[78%] h-[calc(20_*_var(--ev-s))] w-[calc(20_*_var(--ev-s))]" delay="0.9s" />
         <Sparkle className="hidden sm:block right-3 top-2 h-[calc(28_*_var(--ev-s))] w-[calc(28_*_var(--ev-s))]" delay="1.6s" />
         <div className="relative min-w-0">
-          <h1 className="text-[max(15px,calc(28_*_var(--ev-s)))] font-extrabold leading-tight text-white" style={TITLE_FONT}>
+          <h1 className="text-[max(15px,calc(28_*_var(--ev-s)))] font-extrabold leading-tight text-[var(--gradia-ink)]" style={TITLE_FONT}>
             {won === 0 ? 'Your first badge is waiting!' : `${won} ${won === 1 ? 'badge' : 'badges'} won!`}
           </h1>
-          <p className="mt-[calc(4_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] text-[#DED9EE]" style={TEXT_FONT}>
+          <p className="mt-[calc(4_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] text-[var(--gradia-ink)]" style={TEXT_FONT}>
             {current ? `Finish ${current.title} to win the next one.` : 'You won every badge. Well done.'}
           </p>
         </div>
@@ -131,9 +131,9 @@ const EngineBadgesView = ({ sections, currentId }: { sections: PathMapSection[];
             aria-valuenow={won}
             aria-label="Badges won"
           >
-            <div className="h-full rounded-full bg-[#F5A524]" style={{ width: `${total ? (won / total) * 100 : 0}%` }} />
+            <div className="h-full rounded-full bg-[#FFC81E]" style={{ width: `${total ? (won / total) * 100 : 0}%` }} />
           </div>
-          <span className="whitespace-nowrap text-[max(15px,calc(22_*_var(--ev-s)))] font-semibold text-white" style={TITLE_FONT}>
+          <span className="whitespace-nowrap text-[max(15px,calc(22_*_var(--ev-s)))] font-semibold text-[var(--gradia-ink)]" style={TITLE_FONT}>
             {won} of {total}
           </span>
         </div>
@@ -151,7 +151,7 @@ const EngineBadgesView = ({ sections, currentId }: { sections: PathMapSection[];
                 <span
                   className="relative flex h-[88px] w-[88px] sm:h-[calc(120_*_var(--ev-s))] sm:w-[calc(120_*_var(--ev-s))] items-center justify-center overflow-hidden rounded-full"
                   style={{
-                    background: i % 2 ? '#F7F5FB' : '#FEF6E9',
+                    background: i % 2 ? '#E7F9EE' : '#FEF6E9',
                     border: '4px solid #fff',
                     outline: '1px solid #E7E5E4',
                   }}
@@ -164,7 +164,7 @@ const EngineBadgesView = ({ sections, currentId }: { sections: PathMapSection[];
                     />
                   </span>
                 </span>
-                <h2 className="mt-[calc(16_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]" style={TITLE_FONT}>
+                <h2 className="mt-[calc(16_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] font-semibold leading-tight text-[#14111F]" style={TITLE_FONT}>
                   {s.title}
                 </h2>
               </li>
@@ -173,15 +173,15 @@ const EngineBadgesView = ({ sections, currentId }: { sections: PathMapSection[];
           if (i === curIdx) {
             const pct = s.total ? (s.done / s.total) * 100 : 0
             return (
-              <li key={s.key} data-badge={s.key} className={`${CARD_BASE} border border-dashed border-[#DED9EE] bg-[#FEF6E9]`}>
+              <li key={s.key} data-badge={s.key} className={`${CARD_BASE} border border-dashed border-[#D2F0DF] bg-[#FEF6E9]`}>
                 <span className="flex h-[88px] w-[88px] sm:h-[calc(120_*_var(--ev-s))] sm:w-[calc(120_*_var(--ev-s))] items-center justify-center rounded-full border-2 border-dashed border-[#F9C97C] bg-white/70">
                   <Lock size={44} color="#F9C97C" strokeWidth={2.6} aria-hidden="true" />
                 </span>
-                <h2 className="mt-[calc(16_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]" style={TITLE_FONT}>
+                <h2 className="mt-[calc(16_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] font-semibold leading-tight text-[#14111F]" style={TITLE_FONT}>
                   {s.title}
                 </h2>
                 <div className="mt-[calc(12_*_var(--ev-s))] h-[calc(12_*_var(--ev-s))] w-full max-w-[180px] overflow-hidden rounded-full bg-white">
-                  <div className="h-full rounded-full bg-[#F5A524]" style={{ width: `${pct}%` }} />
+                  <div className="h-full rounded-full bg-[#FFC81E]" style={{ width: `${pct}%` }} />
                 </div>
                 <p className="mt-[calc(8_*_var(--ev-s))] text-[max(15px,calc(15_*_var(--ev-s)))] text-[#5F5C6E]" style={TEXT_FONT}>
                   {s.done} of {s.total} done
@@ -190,9 +190,9 @@ const EngineBadgesView = ({ sections, currentId }: { sections: PathMapSection[];
             )
           }
           return (
-            <li key={s.key} data-badge={s.key} className={`${CARD_BASE} border border-dashed border-[#DED9EE] bg-white`}>
-              <span className="flex h-[88px] w-[88px] sm:h-[calc(120_*_var(--ev-s))] sm:w-[calc(120_*_var(--ev-s))] items-center justify-center rounded-full bg-[#F7F5FB]">
-                <Lock size={44} color="#BDB2DC" strokeWidth={2.6} aria-hidden="true" />
+            <li key={s.key} data-badge={s.key} className={`${CARD_BASE} border border-dashed border-[#D2F0DF] bg-white`}>
+              <span className="flex h-[88px] w-[88px] sm:h-[calc(120_*_var(--ev-s))] sm:w-[calc(120_*_var(--ev-s))] items-center justify-center rounded-full bg-[#E7F9EE]">
+                <Lock size={44} color="#6C727F" strokeWidth={2.6} aria-hidden="true" />
               </span>
               <h2 className="mt-[calc(16_*_var(--ev-s))] text-[max(15px,calc(17_*_var(--ev-s)))] font-semibold leading-tight text-[#5F5C6E]" style={TITLE_FONT}>
                 {s.title}
@@ -215,10 +215,10 @@ const EngineBadges = () => {
     <LearnerPage>
       {loading && !data ? (
         <div aria-busy="true" aria-label="Loading your badges" className="space-y-[calc(24_*_var(--ev-s))]">
-          <div className="h-[calc(120_*_var(--ev-s))] animate-pulse rounded-[calc(14_*_var(--ev-s))] bg-[#F7F5FB]" />
+          <div className="h-[calc(120_*_var(--ev-s))] animate-pulse rounded-[calc(14_*_var(--ev-s))] bg-[#E7F9EE]" />
           <div className="grid grid-cols-2 gap-[calc(16_*_var(--ev-s))] sm:grid-cols-3 xl:grid-cols-4">
             {[0, 1, 2, 3].map((n) => (
-              <div key={n} className="min-h-[calc(240_*_var(--ev-s))] animate-pulse rounded-[calc(14_*_var(--ev-s))] bg-[#F7F5FB]" />
+              <div key={n} className="min-h-[calc(240_*_var(--ev-s))] animate-pulse rounded-[calc(14_*_var(--ev-s))] bg-[#E7F9EE]" />
             ))}
           </div>
         </div>

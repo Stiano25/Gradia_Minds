@@ -11,7 +11,7 @@ type Stage = 'rule' | 'next' | 'done'
 type Say = { text: string; tone: VibeBubbleTone }
 
 const choiceButton =
-  'min-h-14 rounded-2xl border-2 border-brand-purple bg-white px-5 py-2 font-brand text-xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:opacity-60'
+  'min-h-14 rounded-2xl border-2 border-[var(--gradia-green)] bg-white px-5 py-2 font-encode text-xl font-bold text-[var(--gradia-ink)] hover:bg-[var(--gradia-mint)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 disabled:opacity-60'
 
 /**
  * Guess my rule. Vibe shows a few "in, out" pairs made by one rule. The child picks the rule (step 1), then gives the
@@ -106,16 +106,16 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
       <VibeBubble text={say.text} tone={say.tone} />
       <div className="flex flex-wrap items-center justify-center gap-3" aria-label="In and out pairs">
         {scene.pairs.map((p) => (
-          <div key={p.a} className="flex items-center gap-2 rounded-2xl border-2 border-[#DED9EE] bg-white px-4 py-2 font-brand text-2xl font-bold text-brand-ink">
+          <div key={p.a} className="flex items-center gap-2 rounded-2xl border-2 border-[#D2F0DF] bg-white px-4 py-2 font-encode text-2xl font-bold text-[var(--gradia-ink)]">
             <span>{p.a}</span>
-            <span aria-hidden="true" className="text-brand-purple">&rarr;</span>
+            <span aria-hidden="true" className="text-[var(--gradia-ink)]">&rarr;</span>
             <span className="sr-only">becomes</span>
             <span>{p.b}</span>
           </div>
         ))}
-        <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-[#F5A524] bg-[#FEF3DC] px-4 py-2 font-brand text-2xl font-bold text-brand-ink">
+        <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-[#FFC81E] bg-[#FEF3DC] px-4 py-2 font-encode text-2xl font-bold text-[var(--gradia-ink)]">
           <span>{scene.nextIn}</span>
-          <span aria-hidden="true" className="text-brand-purple">&rarr;</span>
+          <span aria-hidden="true" className="text-[var(--gradia-ink)]">&rarr;</span>
           <span className="sr-only">becomes</span>
           <span>{stage === 'done' ? scene.nextOut : '?'}</span>
         </div>
@@ -138,7 +138,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
           ))}
         </div>
       )}
-      {stage === 'done' && shownRule && !nonReader && <p className="text-center font-brand-body text-lg font-bold text-brand-ink">The rule was: {scene.rule.text}</p>}
+      {stage === 'done' && shownRule && !nonReader && <p className="text-center font-lexend text-lg font-bold text-[var(--gradia-ink)]">The rule was: {scene.rule.text}</p>}
       <ModeControls className="flex flex-wrap gap-2">
         {stage === 'done' && allowNew && (
           <button type="button" onClick={next} className={toolButtonMain}>

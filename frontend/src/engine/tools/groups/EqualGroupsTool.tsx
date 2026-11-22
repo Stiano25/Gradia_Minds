@@ -108,7 +108,7 @@ export const EqualGroupsTool = ({ task = 'groups_equal', n, b, grade = 1, seed =
             return (
               <g key={id}>
                 {target === id && <Ring x={p.x} y={p.y} r={L.size * 0.7} />}
-                {isMoving && picked && <circle cx={p.x} cy={p.y} r={L.size * 0.66} fill="#FFF3D6" stroke="#F5A524" strokeWidth={0.8} aria-hidden />}
+                {isMoving && picked && <circle cx={p.x} cy={p.y} r={L.size * 0.66} fill="#FFF3D6" stroke="#FFC81E" strokeWidth={0.8} aria-hidden />}
                 <Glide id={scene.thing.id} x={p.x} y={p.y} size={L.size} dx={dst.x - p.x} dy={dst.y - p.y} moved={isMoving && moved} />
               </g>
             )

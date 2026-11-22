@@ -190,7 +190,7 @@ export const LearnerLessons = () => {
       <LearnerPage width="wide">
         <Link
           to="/learner"
-          className="group -mb-1 -mt-3 hidden min-h-[44px] w-fit items-center gap-1.5 text-[14px] text-[#6C727F] hover:text-[#1F2228] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FA8]/40 md:flex"
+          className="group -mb-1 -mt-3 hidden min-h-[44px] w-fit items-center gap-1.5 text-[14px] text-[#6C727F] hover:text-[#1F2228] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gradia-green)]/40 md:flex"
         >
           <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />
           Back to home

@@ -30,7 +30,7 @@ export const ToolTitle = ({ title, say }: { title: React.ReactNode; say: ToolSay
   return (
     <>
       {!nonReader && (
-        <div className="font-brand text-3xl font-bold text-brand-ink sm:text-4xl" aria-live="polite">
+        <div className="font-encode text-3xl font-bold text-[var(--gradia-ink)] sm:text-4xl" aria-live="polite">
           {title}
         </div>
       )}
@@ -83,4 +83,4 @@ export const ModeButtons = ({
 
 /** Words for the answer buttons: a number, with its words under it when asked. */
 export const answerButtonClass =
-  'min-h-14 min-w-16 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-2xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white'
+  'min-h-14 min-w-16 rounded-full border-2 border-[var(--gradia-green)] bg-white px-4 font-encode text-2xl font-bold text-[var(--gradia-ink)] hover:bg-[var(--gradia-mint)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white'

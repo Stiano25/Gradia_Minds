@@ -58,9 +58,9 @@ export type ExerciseShellProps = {
 }
 
 const BUBBLE: Record<VibeBubbleTone, string> = {
-  ask: 'border-[#DED9EE] bg-white',
-  hint: 'border-[#DED9EE] bg-[#F7F5FB]',
-  soft: 'border-[#F5A524]/40 bg-[#FEF3DC]',
+  ask: 'border-[#D2F0DF] bg-white',
+  hint: 'border-[#D2F0DF] bg-[#E7F9EE]',
+  soft: 'border-[#FFC81E]/40 bg-[#FEF3DC]',
   praise: 'border-[#7CCBA5]/60 bg-[#E3F6EC]',
 }
 
@@ -71,7 +71,7 @@ export const Highlight = ({ text }: { text: string }) => (
   <>
     {text.split(KEY).map((p, i) =>
       i % 2 === 1 ? (
-        <span key={i} className="rounded-md bg-[#F5A524]/30 px-1.5 text-[#5B3FA8]">
+        <span key={i} className="rounded-md bg-[#FFC81E]/30 px-1.5 text-[var(--gradia-ink)]">
           {p.startsWith('<b>') ? p.slice(3, -4) : p.slice(1, -1)}
         </span>
       ) : (
@@ -196,24 +196,24 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
   const dupe = !!caption && stripText === caption
 
   return (
-    <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden bg-[#F3F0FA] font-lexend text-[#1E1B2E]">
+    <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden bg-[#E7F9EE] font-lexend text-[#14111F]">
       <header className="flex h-10 shrink-0 items-center justify-between gap-3 pl-20 pr-4 md:pl-24">
-        <h2 className={nonReader ? 'sr-only' : 'truncate font-brand text-sm font-bold'}>{title}</h2>
+        <h2 className={nonReader ? 'sr-only' : 'truncate font-encode text-sm font-bold'}>{title}</h2>
         {phase || !started ? null : (
           <div className="flex items-center gap-2" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={Math.min(turn + 1, total)} aria-label={`Turn ${Math.min(turn + 1, total)} of ${total}`}>
             {Array.from({ length: total }, (_, i) => (
-              <span key={i} aria-hidden="true" className={`h-2.5 rounded-full ${i === turn && !ended ? 'w-7 bg-[#5B3FA8]' : `w-2.5 ${i < turn || ended ? 'bg-[#5B3FA8]' : 'bg-[#DED9EE]'}`}`} />
+              <span key={i} aria-hidden="true" className={`h-2.5 rounded-full ${i === turn && !ended ? 'w-7 bg-[var(--gradia-green)]' : `w-2.5 ${i < turn || ended ? 'bg-[var(--gradia-green)]' : 'bg-[var(--gradia-mint-dark)]'}`}`} />
             ))}
           </div>
         )}
       </header>
       <div className="flex h-24 shrink-0 items-center justify-center pl-32 pr-3 md:pr-6" aria-live="polite">
         {!started || beat || dupe ? null : stripQuestion ? (
-          <p className="text-center font-brand text-xl font-bold">
+          <p className="text-center font-encode text-xl font-bold">
             <Highlight text={stripQuestion} />
           </p>
         ) : stripText ? (
-          <p data-vibe-bubble={tone} className={`flex-1 rounded-2xl border-2 px-4 py-2 font-brand-body text-base font-bold ${BUBBLE[tone]}`}>
+          <p data-vibe-bubble={tone} className={`flex-1 rounded-2xl border-2 px-4 py-2 font-lexend text-base font-bold ${BUBBLE[tone]}`}>
             {stripText}
           </p>
         ) : null}
@@ -235,17 +235,17 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
         </div>
         {!started ? (
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-4 text-center" style={{ top: 'calc(40% + min(110px, 17vh) + 12px)' }}>
-            {nonReader ? null : <p className="font-brand text-lg font-bold">{title}</p>}
+            {nonReader ? null : <p className="font-encode text-lg font-bold">{title}</p>}
             <button
               type="button"
               autoFocus
               aria-label="Start"
               onClick={() => setStarted(true)}
-              className="pointer-events-auto min-h-16 rounded-full bg-[#F5A524] px-14 font-brand text-2xl font-bold text-[#1E1B2E] shadow-[0_5px_0_#C97F08]"
+              className="pointer-events-auto min-h-16 rounded-full bg-[#FFC81E] px-14 font-encode text-2xl font-bold text-[#14111F] shadow-[0_5px_0_#C97F08]"
             >
               {nonReader ? (
                 <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9" aria-hidden="true">
-                  <path d="M8 5 L19 12 L8 19 Z" fill="#1E1B2E" />
+                  <path d="M8 5 L19 12 L8 19 Z" fill="#14111F" />
                 </svg>
               ) : (
                 'Start'
@@ -255,7 +255,7 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
         ) : beat && caption ? (
           <p
             role="status"
-            className="absolute left-1/2 w-[92%] max-w-xl -translate-x-1/2 text-center font-brand text-2xl font-bold"
+            className="absolute left-1/2 w-[92%] max-w-xl -translate-x-1/2 text-center font-encode text-2xl font-bold"
             style={{ top: 'calc(40% + min(110px, 17vh) + 12px)' }}
           >
             {beat.ask ? <Highlight text={caption} /> : caption}

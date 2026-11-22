@@ -59,16 +59,16 @@ export const CompareFractionsTool = ({ task = 'compare_unit', n, b, grade = 3, s
       >
         <WholeArt kind={scene.whole} cut={cutLeft} shaded={[scene.shadedLeft]} ring={target === 'left' ? scene.shadedLeft : null} cx={LEFT} cy={CY} r={R} />
         <WholeArt kind={scene.whole} cut={cutRight} shaded={[scene.shadedRight]} ring={target === 'right' ? scene.shadedRight : null} cx={RIGHT} cy={CY} r={R} />
-        <SvgFrac x={LEFT} y={53} num={1} den={scene.n} size={6.5} colour="#5B3FA8" />
-        <SvgFrac x={RIGHT} y={53} num={1} den={scene.b} size={6.5} colour="#5B3FA8" />
+        <SvgFrac x={LEFT} y={53} num={1} den={scene.n} size={6.5} colour="#05BE55" />
+        <SvgFrac x={RIGHT} y={53} num={1} den={scene.b} size={6.5} colour="#05BE55" />
         {found && (
-          <text x={scene.bigger === 'left' ? LEFT : RIGHT} y={4} textAnchor="middle" fontSize={3.8} fontWeight={700} fill="#16A34A" className="font-brand">
+          <text x={scene.bigger === 'left' ? LEFT : RIGHT} y={4} textAnchor="middle" fontSize={3.8} fontWeight={700} fill="#16A34A" className="font-encode">
             bigger
           </text>
         )}
       </Stage>
       {decided && (
-        <div className="flex items-center gap-2 font-brand text-2xl font-bold text-brand-ink" aria-label={`${frOne(small)} is more than ${frOne(large)}`}>
+        <div className="flex items-center gap-2 font-encode text-2xl font-bold text-[var(--gradia-ink)]" aria-label={`${frOne(small)} is more than ${frOne(large)}`}>
           <FracStack num={1} den={small} tone="purple" className="text-3xl" />
           <span>is more than</span>
           <FracStack num={1} den={large} tone="purple" className="text-3xl" />

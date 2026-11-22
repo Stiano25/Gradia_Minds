@@ -9,9 +9,9 @@ import { isSectionDone, markSectionCelebrated, readCelebrated } from '@/lib/sect
 import type { PathMapSection } from '@/types'
 
 const PIECES = [
-  { cls: 'left-[-150px] top-[10px] h-4 w-4 rounded-full bg-[#F5A524]', rot: '0deg', delay: '0s' },
-  { cls: 'right-[-140px] top-[40px] h-5 w-2.5 rounded-sm bg-[#5B3FA8]', rot: '25deg', delay: '0.8s' },
-  { cls: 'left-[-110px] bottom-[20px] h-2.5 w-5 rounded-sm bg-[#7C65B9]', rot: '-20deg', delay: '1.5s' },
+  { cls: 'left-[-150px] top-[10px] h-4 w-4 rounded-full bg-[#FFC81E]', rot: '0deg', delay: '0s' },
+  { cls: 'right-[-140px] top-[40px] h-5 w-2.5 rounded-sm bg-[var(--gradia-green)]', rot: '25deg', delay: '0.8s' },
+  { cls: 'left-[-110px] bottom-[20px] h-2.5 w-5 rounded-sm bg-[#05BE55]', rot: '-20deg', delay: '1.5s' },
   { cls: 'right-[-100px] bottom-[0px] h-4 w-4 rounded-full bg-[#F9C97C]', rot: '0deg', delay: '2.2s' },
 ]
 
@@ -51,14 +51,14 @@ export const SectionCelebrationCard = ({ section, onNext }: { section: PathMapSe
     </div>
     {grade1 ? null : (
       <>
-        <p className="font-brand text-[36px] font-extrabold leading-tight text-[#1E1B2E] sm:text-[56px]">You did it!</p>
+        <p className="font-encode text-[36px] font-extrabold leading-tight text-[#14111F] sm:text-[56px]">You did it!</p>
         <p className="font-lexend text-[22px] text-[#5F5C6E]">You won the {title} badge.</p>
       </>
     )}
     <Link
       to="/learner/badges"
       aria-label="See my badges"
-      className="inline-flex min-h-14 min-w-14 items-center justify-center gap-2 px-3 font-lexend text-[18px] font-semibold text-[#5B3FA8] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
+      className="inline-flex min-h-14 min-w-14 items-center justify-center gap-2 px-3 font-lexend text-[18px] font-semibold text-[var(--gradia-ink)] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40"
     >
       {grade1 ? <Award className="h-8 w-8" aria-hidden /> : 'See my badges'}
     </Link>
@@ -103,7 +103,7 @@ export const SectionCelebrationModal = ({ sections }: { sections: PathMapSection
   const done = () => setCurrent(null)
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#1E1B2E]/40 p-4" role="dialog" aria-label={`${current.title} badge won`}>
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-[#14111F]/40 p-4" role="dialog" aria-label={`${current.title} badge won`}>
       <div className="max-h-full w-full max-w-[420px] overflow-y-auto rounded-[28px] bg-white px-4 py-6 shadow-[0_20px_60px_rgba(30,27,46,.25)] sm:max-w-2xl sm:px-6 sm:py-10">
         <SectionCelebrationCard section={current} onNext={done} />
       </div>

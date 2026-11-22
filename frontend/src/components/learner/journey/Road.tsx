@@ -16,14 +16,14 @@ export const Road = ({ points, width, height, doneFraction, scale = 1 }: RoadPro
       viewBox={`0 0 ${width} ${height}`}
       aria-hidden="true"
     >
-      <path d={d} {...common} stroke="#DED9EE" strokeWidth={edge} transform="translate(0 6)" />
+      <path d={d} {...common} stroke="#D2F0DF" strokeWidth={edge} transform="translate(0 6)" />
       <path d={d} {...common} stroke="#FFFFFF" strokeWidth={edge} />
-      <path d={d} {...common} stroke="#EFECF6" strokeWidth={surface} />
+      <path d={d} {...common} stroke="#E7F9EE" strokeWidth={surface} />
       {doneFraction > 0 && (
         <path
           d={d}
           {...common}
-          stroke="#BDB2DC"
+          stroke="#D2F0DF"
           strokeWidth={surface}
           pathLength={1000}
           strokeDasharray={`${Math.round(doneFraction * 1000)} 2000`}

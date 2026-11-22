@@ -156,7 +156,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     const path = document.createElementNS(SVGNS, 'path')
     path.setAttribute('d', `M${a} ${y - 5} V${y} H${b} V${y - 5}`)
     path.setAttribute('fill', 'none')
-    path.setAttribute('stroke', '#6D28D9')
+    path.setAttribute('stroke', '#038A43')
     path.setAttribute('stroke-width', '2.5')
     path.setAttribute('stroke-linecap', 'round')
     path.setAttribute('stroke-linejoin', 'round')
@@ -166,7 +166,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     label.setAttribute('text-anchor', 'middle')
     label.setAttribute('font-size', '16')
     label.setAttribute('font-weight', '800')
-    label.setAttribute('fill', '#6D28D9')
+    label.setAttribute('fill', '#038A43')
     label.textContent = text
     g.appendChild(path)
     g.appendChild(label)
@@ -190,7 +190,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     const path = document.createElementNS(SVGNS, 'path')
     path.setAttribute('d', `M${x1} ${base} Q ${mid} ${base - arcH * 2} ${x2} ${base}`)
     path.setAttribute('fill', 'none')
-    path.setAttribute('stroke', '#6D28D9')
+    path.setAttribute('stroke', '#038A43')
     path.setAttribute('stroke-width', dx < 30 ? '2.5' : '3.5')
     path.setAttribute('stroke-linecap', 'round')
     const label = document.createElementNS(SVGNS, 'text')
@@ -200,7 +200,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
     label.setAttribute('text-anchor', 'middle')
     label.setAttribute('font-size', String(Math.max(11, Math.min(17, dx * 0.6))))
     label.setAttribute('font-weight', '800')
-    label.setAttribute('fill', '#6D28D9')
+    label.setAttribute('fill', '#038A43')
     label.textContent = `${v < from ? '−' : '+'}${Math.abs(from - v)}`
     g.appendChild(path)
     g.appendChild(label)
@@ -520,9 +520,9 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
 
   return (
     <div className="space-y-3">
-      <div className="font-brand text-3xl font-bold text-brand-ink sm:text-4xl" aria-live="polite">
+      <div className="font-encode text-3xl font-bold text-[var(--gradia-ink)] sm:text-4xl" aria-live="polite">
         {title.before}
-        <span className="text-brand-purple">{S.solved ? m.answer(n) : '?'}</span>
+        <span className="text-[var(--gradia-ink)]">{S.solved ? m.answer(n) : '?'}</span>
         {title.after}
       </div>
       <ToolTitleSay say={S.sayNow} />
@@ -545,13 +545,13 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
               width={Math.max(24, win.max - win.min + 8)}
               height={44}
               rx={12}
-              fill="#F5A524"
+              fill="#FFC81E"
               fillOpacity={0.15}
-              stroke="#F5A524"
+              stroke="#FFC81E"
               strokeWidth={3}
               strokeDasharray="6 5"
               className="motion-safe:animate-pulse"
-              style={{ filter: 'drop-shadow(0 0 5px rgba(245,165,36,0.9))' }}
+              style={{ filter: 'drop-shadow(0 0 5px rgba(255,200,30,0.9))' }}
               pointerEvents="none"
             />
           )}
@@ -563,7 +563,7 @@ export const OpenNumberLine = ({ thingId, methodId, numbers, onNumbersChange, on
           </g>
         </svg>
       </div>
-      {showNote && phase !== 'none' && <p className="font-brand-body text-base font-bold text-brand-purple">Not to scale. We mark only some numbers.</p>}
+      {showNote && phase !== 'none' && <p className="font-lexend text-base font-bold text-[var(--gradia-ink)]">Not to scale. We mark only some numbers.</p>}
       {chips.length > 0 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="How big should each hop be?">
           {chips.map((o) => (

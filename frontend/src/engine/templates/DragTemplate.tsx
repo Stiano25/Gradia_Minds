@@ -311,7 +311,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
   const hintTarget = order ? (hintItem ? freeSlot : undefined) : hintItem ? targets.find((t) => isOk(hintItem, t)) : undefined
   const leftItems = complete && glowLeftover && mode === 'match' ? items.filter((m) => !placed[m.id]) : []
   const leftTargets = complete && glowLeftover && mode === 'match' ? targets.filter((t) => !occupied(t.id)) : []
-  const ring = (r: number) => <circle r={r} fill="none" stroke="#F5A524" strokeWidth={8} strokeDasharray="22 14" className="animate-pulse" />
+  const ring = (r: number) => <circle r={r} fill="none" stroke="#FFC81E" strokeWidth={8} strokeDasharray="22 14" className="animate-pulse" />
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -323,7 +323,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
           const b = boxes[i]
           return (
             <g key={t.id} transform={`translate(${b.x} ${b.y})`} tabIndex={0} role="button" aria-label={t.label ?? `spot ${i + 1}`} onClick={() => pickTarget(t)} onKeyDown={(e) => key(e, () => pickTarget(t))}>
-              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={b.h * 0.2} fill="#FFFFFF" fillOpacity={0.7} stroke="#DED9EE" strokeWidth={4} strokeDasharray={order ? '14 10' : undefined} />
+              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={b.h * 0.2} fill="#FFFFFF" fillOpacity={0.7} stroke="#D2F0DF" strokeWidth={4} strokeDasharray={order ? '14 10' : undefined} />
               {order ? <rect x={-b.w / 2 - 7} y={b.h / 2 - 2} width={b.w + 14} height={12} rx={5} fill="#C9A27A" /> : null}
               {t.art(Math.min(b.w, b.h) * 0.8)}
               {hintTarget === t || leftTargets.includes(t) ? ring(Math.max(b.w, b.h) * 0.62) : null}

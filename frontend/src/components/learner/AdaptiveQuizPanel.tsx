@@ -437,7 +437,7 @@ export const AdaptiveQuizPanel = ({
               <button
                 type="button"
                 onClick={onRetake}
-                className="min-h-14 rounded-full bg-brand-purple px-5 font-outfit text-base font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                className="min-h-14 rounded-full bg-[var(--gradia-green)] px-5 font-encode text-base font-bold text-[var(--gradia-ink)] shadow-ev-sm hover:bg-[#038A43] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
               >
                 Try this lesson again
               </button>
@@ -542,7 +542,7 @@ export const AdaptiveQuizPanel = ({
       {question.hint && !flash ? (
         hintOpenFor === question.id ? (
           <p
-            className="rounded-ev-md bg-brand-sun/15 px-4 py-3 font-caveat text-xl text-brand-ink"
+            className="rounded-ev-md bg-[var(--gradia-yellow)]/15 px-4 py-3 font-encode text-xl text-[var(--gradia-ink)]"
             data-quiz-hint="true"
           >
             {question.hint}
@@ -551,7 +551,7 @@ export const AdaptiveQuizPanel = ({
           <button
             type="button"
             onClick={() => setHintOpenFor(question.id)}
-            className="min-h-14 rounded-full border-2 border-brand-sun px-5 font-outfit text-base font-bold text-brand-ink hover:bg-brand-sun/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+            className="min-h-14 rounded-full border-2 border-[var(--gradia-yellow)] px-5 font-encode text-base font-bold text-[var(--gradia-ink)] hover:bg-[var(--gradia-yellow)]/15 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
           >
             Need a hint?
           </button>

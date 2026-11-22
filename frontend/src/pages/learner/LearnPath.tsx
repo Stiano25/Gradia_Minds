@@ -113,7 +113,7 @@ const WhyQuestion = ({
         {grade1 ? (
           <VibeBubble className="w-full" tone="ask" text={why.childPrompt || (decision ? decision.prompt : why.text || 'Why did it work?')} />
         ) : (
-          <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]">
+          <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#14111F]">
             {shortLine(why.childPrompt || (decision ? decision.prompt : why.text || 'How did you solve it? Why?'), grade)}
           </p>
         )}
@@ -126,8 +126,8 @@ const WhyQuestion = ({
                   type="button"
                   onClick={() => setPicked(o.id)}
                   aria-pressed={picked === o.id}
-                  className={`flex min-h-[calc(180_*_var(--ev-s))] items-center justify-center rounded-[calc(28_*_var(--ev-s))] p-[calc(24_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${
-                    picked === o.id ? 'border-[3px] border-[#5B3FA8] bg-[#F7F5FB] shadow-[0_5px_0_#5B3FA8]' : 'border-2 border-[#DED9EE] bg-white shadow-[0_5px_0_#DED9EE]'
+                  className={`flex min-h-[calc(180_*_var(--ev-s))] items-center justify-center rounded-[calc(28_*_var(--ev-s))] p-[calc(24_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#14111F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40 ${
+                    picked === o.id ? 'border-[3px] border-[var(--gradia-green)] bg-[#E7F9EE] shadow-[0_5px_0_#05BE55]' : 'border-2 border-[#D2F0DF] bg-white shadow-[0_5px_0_#D2F0DF]'
                   }`}
                 >
                   {o.label}
@@ -136,7 +136,7 @@ const WhyQuestion = ({
             </div>
             {feedback ? <VibeBubble className="w-full" tone="soft" text={feedback} /> : null}
             {answered && !why.explanation ? (
-              grade1 ? <VibeBubble className="w-full" tone="praise" text={decision.rule} /> : <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{shortLine(decision.rule, grade)}</p>
+              grade1 ? <VibeBubble className="w-full" tone="praise" text={decision.rule} /> : <p className={`font-lexend font-semibold text-[var(--gradia-ink)] ${text}`}>{shortLine(decision.rule, grade)}</p>
             ) : null}
           </>
         ) : !thought ? (
@@ -145,16 +145,16 @@ const WhyQuestion = ({
               type="button"
               onClick={() => setThought(true)}
               aria-label={grade1 ? 'I thought about it' : undefined}
-              className="inline-flex min-h-[calc(64_*_var(--ev-s))] min-w-14 w-full items-center justify-center rounded-[calc(28_*_var(--ev-s))] border-2 border-[#DED9EE] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] shadow-[0_5px_0_#DED9EE] sm:w-auto"
+              className="inline-flex min-h-[calc(64_*_var(--ev-s))] min-w-14 w-full items-center justify-center rounded-[calc(28_*_var(--ev-s))] border-2 border-[#D2F0DF] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#14111F] shadow-[0_5px_0_#D2F0DF] sm:w-auto"
             >
-              {grade1 ? <Check className="h-8 w-8 text-[#5B3FA8]" aria-hidden /> : 'I thought about it'}
+              {grade1 ? <Check className="h-8 w-8 text-[var(--gradia-ink)]" aria-hidden /> : 'I thought about it'}
             </button>
           </div>
         ) : (
-          grade1 ? <VibeBubble className="w-full" tone="praise" text="Great thinking!" /> : <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>Great thinking!</p>
+          grade1 ? <VibeBubble className="w-full" tone="praise" text="Great thinking!" /> : <p className={`font-lexend font-semibold text-[var(--gradia-ink)] ${text}`}>Great thinking!</p>
         )}
         {answered && why.explanation ? (
-          grade1 ? <VibeBubble className="w-full" tone="praise" text={why.explanation} /> : <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{shortLine(why.explanation, grade)}</p>
+          grade1 ? <VibeBubble className="w-full" tone="praise" text={why.explanation} /> : <p className={`font-lexend font-semibold text-[var(--gradia-ink)] ${text}`}>{shortLine(why.explanation, grade)}</p>
         ) : null}
       </div>
     </FocusShell>
@@ -384,7 +384,7 @@ const LearnPathPlayer = () => {
           <p className="py-[calc(64_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#5F5C6E]" role="status">
             {grade1 ? (
               <>
-                <Star className="mx-auto h-16 w-16 animate-pulse fill-[#F5A524] text-[#F5A524]" aria-hidden />
+                <Star className="mx-auto h-16 w-16 animate-pulse fill-[#FFC81E] text-[#FFC81E]" aria-hidden />
                 <span className="sr-only">{phase === 'loading' ? 'Getting your next activity' : 'Saving'}</span>
               </>
             ) : phase === 'loading' ? (
@@ -396,10 +396,10 @@ const LearnPathPlayer = () => {
         ) : null}
 
         {phase === 'error' ? (
-          <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#EFECF6] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
+          <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#E7F9EE] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
             {grade1 ? null : (
               <>
-                <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#1E1B2E]">Oops, let's try that again.</p>
+                <p className="font-encode text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#14111F]">Oops, let's try that again.</p>
                 <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#5F5C6E]">{shortLine(error, grade)}</p>
               </>
             )}
@@ -417,15 +417,15 @@ const LearnPathPlayer = () => {
         ) : null}
 
         {phase === 'none' ? (
-          <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#F7F5FB] p-[calc(40_*_var(--ev-s))] text-center">
+          <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#E7F9EE] p-[calc(40_*_var(--ev-s))] text-center">
             {grade1 ? (
               <>
-                <Star className="mx-auto h-24 w-24 fill-[#F5A524] text-[#F5A524]" aria-hidden />
+                <Star className="mx-auto h-24 w-24 fill-[#FFC81E] text-[#FFC81E]" aria-hidden />
                 <p className="sr-only">All done for now. Come back soon.</p>
               </>
             ) : (
               <>
-                <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E]">You've finished everything for now</p>
+                <p className="font-encode text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#14111F]">You've finished everything for now</p>
                 <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">Come back soon for more.</p>
               </>
             )}
@@ -438,15 +438,15 @@ const LearnPathPlayer = () => {
 
         {phase === 'result' && result?.done && !result.section ? (
           <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
-            <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F7F5FB]" />
+            <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E7F9EE]" />
             {grade1 ? (
               <>
-                <Star className="sc-pop relative h-28 w-28 fill-[#F5A524] text-[#F5A524]" aria-hidden />
+                <Star className="sc-pop relative h-28 w-28 fill-[#FFC81E] text-[#FFC81E]" aria-hidden />
                 <p className="sr-only">{result.headline}</p>
               </>
             ) : (
               <>
-                <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
+                <p className="sc-pop relative font-encode text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#14111F] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
                 <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{limitWords(result.title || result.detail, 8)}</p>
                 {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {limitWords(result.nextUp, 6)}</p> : null}
               </>

@@ -46,7 +46,7 @@ type QuestNextCardProps = {
 }
 
 const BANNER_BG =
-  'radial-gradient(circle at 80% 125%, rgba(245,165,36,.55) 0%, rgba(245,165,36,0) 45%), radial-gradient(circle at 10% -20%, #7C65B9 0%, rgba(124,101,185,0) 55%), linear-gradient(120deg, #46308A 0%, #5B3FA8 55%, #7C65B9 100%)'
+  'radial-gradient(circle at 80% 125%, rgba(255,200,30,.55) 0%, rgba(255,200,30,0) 45%), linear-gradient(120deg, #038A43 0%, #038A43 100%)'
 
 const Sparkle = ({ className, size, delay }: { className: string; size: number; delay: string }) => (
   <svg
@@ -62,7 +62,7 @@ const Sparkle = ({ className, size, delay }: { className: string; size: number; 
 )
 
 const sunButtonClass =
-  `inline-flex max-md:w-full max-md:justify-center h-14 md:h-[max(56px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#F5A524] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#1E1B2E] shadow-[0_5px_0_#D98A0E] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]`
+  `inline-flex max-md:w-full max-md:justify-center h-14 md:h-[max(56px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#FFC81E] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#14111F] shadow-[0_5px_0_#D98A0E] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]`
 
 const HeroShell = ({
   state,
@@ -112,7 +112,7 @@ const HeroShell = ({
       height={51}
       className="ev-balloon pointer-events-none absolute bottom-3 right-[26rem] hidden lg:block"
     >
-      <ellipse cx="20" cy="20" rx="16" ry="19" fill="#F5A524" />
+      <ellipse cx="20" cy="20" rx="16" ry="19" fill="#FFC81E" />
       <ellipse cx="14" cy="13" rx="4" ry="6" fill="#F9C97C" opacity=".8" />
       <path d="M20 39 L16 44 H24 Z" fill="#D98A0E" />
       <path d="M20 44 C15 50 25 54 20 60" stroke="#F9C97C" strokeWidth="1.5" fill="none" />
@@ -133,7 +133,7 @@ const Eyebrow = ({ grade }: { grade?: string | null }) => {
 const Title = ({ name }: { name: string }) => {
   return (
   <p
-    className="mt-[calc(4_*_var(--ev-s))] break-words font-brand text-[26px] leading-[1.1] text-white md:text-[max(15px,calc(34_*_var(--ev-s)))]"
+    className="mt-[calc(4_*_var(--ev-s))] break-words font-encode text-[26px] leading-[1.1] text-white md:text-[max(15px,calc(34_*_var(--ev-s)))]"
     style={{ fontWeight: 800 }}
   >
     {name ? `Hi, ${name}!` : 'Hi!'}

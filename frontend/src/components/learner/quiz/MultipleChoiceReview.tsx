@@ -15,13 +15,13 @@ export const MultipleChoiceReview = ({
 }: MultipleChoiceReviewProps) => (
   <div
     className={`p-5 rounded-ev-md border-2 ${
-      item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#F5A524] bg-[#FDECC8]/40'
+      item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#FFC81E] bg-[#FDECC8]/40'
     }`}
   >
     <div className="flex flex-wrap items-center gap-2 mb-2">
       <span className="text-xs font-bold text-ev-muted">Q{index + 1}</span>
       {item.modality && (
-        <span className="px-2 py-0.5 text-[10px] font-semibold bg-violet-100 text-violet-800 rounded-full">
+        <span className="px-2 py-0.5 text-[10px] font-semibold bg-[var(--gradia-mint)] text-[var(--gradia-ink)] rounded-full">
           {modalityLabel(item.modality)}
         </span>
       )}
@@ -77,7 +77,7 @@ export const MultipleChoiceReview = ({
               isCorrectOpt
                 ? 'bg-ev-green-soft border-ev-green-edge'
                 : isSelected
-                  ? 'bg-[#FDECC8] border-[#F5A524]'
+                  ? 'bg-[#FDECC8] border-[#FFC81E]'
                   : 'bg-white border-ev-line'
             }`}
           >

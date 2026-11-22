@@ -13,7 +13,7 @@ import { LearnerSearch } from './LearnerSearch'
 
 type NavItem = { label: string; path: string; icon: LucideIcon; exact: boolean; color: string }
 
-const HOME: NavItem = { label: 'Home', path: '/learner', icon: House, exact: true, color: '#5B3FA8' }
+const HOME: NavItem = { label: 'Home', path: '/learner', icon: House, exact: true, color: '#05BE55' }
 const LEARN: NavItem = { label: 'Learn', path: '/learner/learn', icon: BookOpen, exact: true, color: '#D98A0E' }
 const MY_PATH: NavItem = { label: 'My path', path: '/learner/lessons', icon: Route, exact: false, color: '#1FA79A' }
 const BADGES: NavItem = { label: 'Badges', path: '/learner/badges', icon: Award, exact: true, color: '#C23A7B' }
@@ -153,11 +153,11 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   )
 
   const logo = (showText: boolean) => (
-    <Link to="/learner" className="flex items-center gap-[calc(12_*_var(--ev-s))]" aria-label="EduVibe home" title="EduVibe">
+    <Link to="/learner" className="flex items-center gap-[calc(12_*_var(--ev-s))]" aria-label="Gradia home" title="Gradia">
       {showText ? (
-        <img src="/brand/eduvibe-horizontal-colour.svg" alt="EduVibe" style={{ height: 30, width: 'auto' }} />
+        <img src="/brand/gradia-horizontal-colour.svg" alt="Gradia" style={{ height: 30, width: 'auto' }} />
       ) : (
-        <img src="/brand/eduvibe-mark-colour.svg" alt="EduVibe" style={{ height: 28, width: 'auto' }} />
+        <img src="/brand/gradia-horizontal-colour.svg" alt="Gradia" style={{ height: 28, width: 'auto' }} />
       )}
     </Link>
   )
@@ -183,7 +183,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   )
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-[#F8F7F7] text-[#1E1B2E] print:block print:h-auto print:overflow-visible">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#F8F7F7] text-[#14111F] print:block print:h-auto print:overflow-visible">
       {/* Sidebar: full at xl, icon rail at lg, hidden below */}
       <aside className={`hidden w-[calc(72_*_var(--ev-s))] shrink-0 flex-col justify-between border-r border-[#DDDBDA] bg-[#F3F2F2] shadow-[4px_0_32px_rgba(0,0,0,0.06)] md:flex xl:w-[calc(260_*_var(--ev-s))] print:hidden`}>
         <div className="flex min-h-0 flex-col">
@@ -199,10 +199,10 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
             aria-label={`${totalStars} stars this week`}
           >
             <span className="flex h-[calc(36_*_var(--ev-s))] w-[calc(36_*_var(--ev-s))] shrink-0 items-center justify-center rounded-full bg-[#FEF6E9]">
-              <Star className="h-[calc(20_*_var(--ev-s))] w-[calc(20_*_var(--ev-s))] fill-[#F5A524] text-[#F5A524]" aria-hidden />
+              <Star className="h-[calc(20_*_var(--ev-s))] w-[calc(20_*_var(--ev-s))] fill-[#FFC81E] text-[#FFC81E]" aria-hidden />
             </span>
             <span className="min-w-0">
-              <span className="block font-brand text-[max(15px,calc(24_*_var(--ev-s)))] font-bold leading-none text-[#1F2228]">{totalStars}</span>
+              <span className="block font-encode text-[max(15px,calc(24_*_var(--ev-s)))] font-bold leading-none text-[#1F2228]">{totalStars}</span>
               <span className="mt-1 block font-lexend text-[max(14px,calc(14_*_var(--ev-s)))] text-[#6C727F]">stars this week</span>
             </span>
           </div>
@@ -212,9 +212,9 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
             title={`${totalStars} stars this week`}
           >
             <span className="flex h-[calc(36_*_var(--ev-s))] w-[calc(36_*_var(--ev-s))] items-center justify-center rounded-full bg-[#FEF6E9]">
-              <Star className="h-[calc(20_*_var(--ev-s))] w-[calc(20_*_var(--ev-s))] fill-[#F5A524] text-[#F5A524]" aria-hidden />
+              <Star className="h-[calc(20_*_var(--ev-s))] w-[calc(20_*_var(--ev-s))] fill-[#FFC81E] text-[#FFC81E]" aria-hidden />
             </span>
-            <span className="font-brand text-[max(15px,calc(18_*_var(--ev-s)))] font-bold leading-none text-[#1F2228]">{totalStars}</span>
+            <span className="font-encode text-[max(15px,calc(18_*_var(--ev-s)))] font-bold leading-none text-[#1F2228]">{totalStars}</span>
           </div>
           {logoutLink(undefined, true)}
         </div>
@@ -223,15 +223,15 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className={`flex h-[calc(56_*_var(--ev-s))] shrink-0 items-center justify-between gap-[calc(16_*_var(--ev-s))] border-b border-[#DDDBDA] bg-[linear-gradient(135deg,rgba(255,255,255,.8)_0%,#FFFFFF_50%,rgba(255,255,255,.8)_100%)] px-[calc(12_*_var(--ev-s))] backdrop-blur-sm md:px-[calc(24_*_var(--ev-s))] print:hidden`}>
           <div className="flex min-w-0 items-center gap-[calc(12_*_var(--ev-s))]">
-            <Link to="/learner" className="flex shrink-0 items-center md:hidden" aria-label="EduVibe home">
-              <img src="/brand/eduvibe-mark-colour.svg" alt="" style={{ height: 28, width: 'auto' }} />
+            <Link to="/learner" className="flex shrink-0 items-center md:hidden" aria-label="Gradia home">
+              <img src="/brand/gradia-horizontal-colour.svg" alt="" style={{ height: 28, width: 'auto' }} />
             </Link>
             {grade && (
-              <span className="hidden h-[calc(24_*_var(--ev-s))] shrink-0 items-center rounded-full border border-[#5B3FA8]/45 bg-[#F7F5FB] px-[calc(10_*_var(--ev-s))] font-lexend text-[max(15px,calc(13_*_var(--ev-s)))] font-semibold uppercase tracking-[0.06em] text-[#5B3FA8] md:inline-flex">
+              <span className="hidden h-[calc(24_*_var(--ev-s))] shrink-0 items-center rounded-full border border-[var(--gradia-green)]/45 bg-[#E7F9EE] px-[calc(10_*_var(--ev-s))] font-lexend text-[max(15px,calc(13_*_var(--ev-s)))] font-semibold uppercase tracking-[0.06em] text-[var(--gradia-ink)] md:inline-flex">
                 {grade}
               </span>
             )}
-            <h1 className="max-w-[45vw] truncate font-brand md:max-w-none text-[max(15px,calc(22_*_var(--ev-s)))] font-semibold leading-none text-[#1F2228]">
+            <h1 className="max-w-[45vw] truncate font-encode md:max-w-none text-[max(15px,calc(22_*_var(--ev-s)))] font-semibold leading-none text-[#1F2228]">
               {titleFirst}
               {titleRest && <span className="ev-platinum-text"> {titleRest}</span>}
             </h1>
@@ -240,20 +240,20 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
           <div className="flex shrink-0 items-center gap-[calc(12_*_var(--ev-s))]">
             <LearnerSearch />
             <div
-              className="inline-flex h-[calc(32_*_var(--ev-s))] items-center gap-[calc(6_*_var(--ev-s))] rounded-full border border-[#E7E5E4] bg-white px-[calc(12_*_var(--ev-s))] font-brand text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-[#1F2228] lg:hidden"
+              className="inline-flex h-[calc(32_*_var(--ev-s))] items-center gap-[calc(6_*_var(--ev-s))] rounded-full border border-[#E7E5E4] bg-white px-[calc(12_*_var(--ev-s))] font-encode text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-[#1F2228] lg:hidden"
               aria-label={`${totalStars} stars this week`}
               title={`${totalStars} stars this week`}
             >
-              <Star className="h-4 w-4 fill-[#F5A524] text-[#F5A524]" aria-hidden />
+              <Star className="h-4 w-4 fill-[#FFC81E] text-[#FFC81E]" aria-hidden />
               {totalStars}
             </div>
             {!loading && (
               <div
-                className="hidden sm:inline-flex h-[calc(32_*_var(--ev-s))] items-center gap-[calc(6_*_var(--ev-s))] rounded-full border border-[#E7E5E4] bg-white px-[calc(12_*_var(--ev-s))] font-brand text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-[#1F2228]"
+                className="hidden sm:inline-flex h-[calc(32_*_var(--ev-s))] items-center gap-[calc(6_*_var(--ev-s))] rounded-full border border-[#E7E5E4] bg-white px-[calc(12_*_var(--ev-s))] font-encode text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-[#1F2228]"
                 aria-label={`${badgeCount} ${badgeCount === 1 ? 'badge' : 'badges'} won`}
                 title={`${badgeCount} ${badgeCount === 1 ? 'badge' : 'badges'} won`}
               >
-                <Award className="h-4 w-4 text-[#5B3FA8]" aria-hidden />
+                <Award className="h-4 w-4 text-[var(--gradia-ink)]" aria-hidden />
                 {badgeCount}
               </div>
             )}
@@ -264,13 +264,13 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
                 aria-expanded={acctOpen}
                 aria-label="Account menu"
                 onClick={() => setAcctOpen((v) => !v)}
-                className="flex items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(12_*_var(--ev-s))] px-[calc(8_*_var(--ev-s))] py-[calc(4_*_var(--ev-s))] hover:bg-[rgba(148,163,184,0.10)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40"
+                className="flex items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(12_*_var(--ev-s))] px-[calc(8_*_var(--ev-s))] py-[calc(4_*_var(--ev-s))] hover:bg-[rgba(148,163,184,0.10)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-green)]/40"
               >
-                <span className="flex h-[calc(36_*_var(--ev-s))] w-[calc(36_*_var(--ev-s))] items-center justify-center rounded-full border border-[#DDDBDA] bg-[#F7F5FB] font-brand text-[14px] font-semibold text-[#5B3FA8]">
+                <span className="flex h-[calc(36_*_var(--ev-s))] w-[calc(36_*_var(--ev-s))] items-center justify-center rounded-full border border-[#DDDBDA] bg-[#E7F9EE] font-encode text-[14px] font-semibold text-[var(--gradia-ink)]">
                   {initial}
                 </span>
                 <span className="hidden text-left leading-tight md:block">
-                  <span className="block font-brand text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-[#1F2228]">
+                  <span className="block font-encode text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-[#1F2228]">
                     {name.trim().split(/\s+/)[0] || 'Account'}
                   </span>
                   <span className="block font-lexend text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6C727F]">
@@ -328,7 +328,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
                 to={item.path}
                 aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
-                className="relative flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 font-lexend text-[12px] font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#5B3FA8]/40"
+                className="relative flex min-h-[48px] min-w-[48px] flex-1 flex-col items-center justify-center gap-0.5 font-lexend text-[12px] font-semibold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[var(--gradia-green)]/40"
                 style={{ color: active ? '#1F2228' : '#6C727F' }}
               >
                 {active && <span className="absolute top-0 h-1 w-8 rounded-full" style={{ background: item.color }} aria-hidden />}

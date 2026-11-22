@@ -73,7 +73,7 @@ export const LearnerProgress = () => {
   // Performance Levels Distribution
   const performanceLevelsData = [
     { level: 'Exceeding (EE)', count: 6, color: '#10B981' },
-    { level: 'Meeting (ME)', count: 9, color: '#6366F1' },
+    { level: 'Meeting (ME)', count: 9, color: '#05BE55' },
     { level: 'Approaching (AE)', count: 3, color: '#F59E0B' },
     { level: 'Below (BE)', count: 1, color: '#EF4444' },
   ]
@@ -87,7 +87,7 @@ export const LearnerProgress = () => {
       {/* Header Banner */}
       <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 via-blue-500 to-cyan-400 flex items-center justify-center text-white font-extrabold text-2xl shadow-md border-b-4 border-indigo-700">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[var(--gradia-green)] via-[var(--gradia-green)] to-[var(--gradia-green)] flex items-center justify-center text-[var(--gradia-ink)] font-extrabold text-2xl shadow-md border-b-4 border-[var(--gradia-deep)]">
             {user?.name?.charAt(0) || 'L'}
           </div>
           <div>
@@ -98,7 +98,7 @@ export const LearnerProgress = () => {
               >
                 {user?.name || 'Learner'}&apos;s Learning Journey
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--gradia-mint)] text-[var(--gradia-ink)]">
                 Grade {user?.grade || '4'}
               </span>
             </div>
@@ -132,13 +132,13 @@ export const LearnerProgress = () => {
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {/* Card 1: Mastery */}
-          <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-indigo-200 p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-[var(--gradia-mint-dark)] p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--gradia-mint)] text-[var(--gradia-ink)] flex items-center justify-center shrink-0">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
               <p className="text-xs text-slate-500 font-semibold">Average Mastery</p>
-              <h3 className="text-xl sm:text-2xl font-black text-indigo-950">{avgScore}%</h3>
+              <h3 className="text-xl sm:text-2xl font-black text-[var(--gradia-ink)]">{avgScore}%</h3>
             </div>
           </div>
 
@@ -217,9 +217,9 @@ export const LearnerProgress = () => {
                 <Line
                   type="monotone"
                   dataKey="score"
-                  stroke="#6366F1"
+                  stroke="#05BE55"
                   strokeWidth={3}
-                  dot={{ r: 5, fill: '#6366F1', strokeWidth: 2, stroke: '#FFFFFF' }}
+                  dot={{ r: 5, fill: '#05BE55', strokeWidth: 2, stroke: '#FFFFFF' }}
                   activeDot={{ r: 7 }}
                 />
               </LineChart>
@@ -239,7 +239,7 @@ export const LearnerProgress = () => {
               </h3>
               <p className="text-xs text-slate-500">Holistic performance across the 7 national pillars</p>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--gradia-mint)] text-[var(--gradia-ink)]">
               Balanced
             </span>
           </div>
@@ -254,7 +254,7 @@ export const LearnerProgress = () => {
                   name="Proficiency"
                   dataKey="value"
                   stroke="#4F46E5"
-                  fill="#6366F1"
+                  fill="#05BE55"
                   fillOpacity={0.35}
                 />
               </RadarChart>
@@ -312,7 +312,7 @@ export const LearnerProgress = () => {
             </div>
             <Link
               to="/learner/recommendations"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
+              className="text-xs font-semibold text-[var(--gradia-ink)] hover:text-[var(--gradia-ink)] inline-flex items-center gap-1"
             >
               View all
               <ArrowRight className="w-3.5 h-3.5" />
@@ -337,7 +337,7 @@ export const LearnerProgress = () => {
                 strand: 'English Language',
                 topic: 'Past perfect continuous tense in narrative writing',
                 priority: 'Review',
-                color: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                color: 'bg-[var(--gradia-mint)] text-[var(--gradia-ink)] border-[var(--gradia-mint-dark)]',
               },
             ].map((item, idx) => (
               <div
@@ -358,7 +358,7 @@ export const LearnerProgress = () => {
                   </span>
                   <Link
                     to="/learner/lessons"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--gradia-green)] hover:brightness-95 text-[var(--gradia-ink)] font-semibold text-xs shadow-xs transition-colors"
                   >
                     <span>Practice</span>
                     <ArrowRight className="w-3.5 h-3.5" />

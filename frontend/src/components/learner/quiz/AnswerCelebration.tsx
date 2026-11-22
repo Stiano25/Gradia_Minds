@@ -5,7 +5,7 @@ type AnswerCelebrationProps = {
   runKey: string
 }
 
-const COLORS = ['#6366F1', '#EC4899', '#F59E0B', '#10B981', '#8B5CF6', '#38BDF8']
+const COLORS = ['#05BE55', '#EC4899', '#F59E0B', '#10B981', '#038A43', '#38BDF8']
 const PIECES = 18
 
 /**

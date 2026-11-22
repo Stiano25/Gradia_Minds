@@ -298,7 +298,7 @@ export const CompareTool = ({
   const lookedAt = cur >= 0 ? places[cur] : null
   const cell = (n: number, pl: PlaceId) => {
     const d = digitAt(digitsOf(n, k), pl)
-    if (view === 'chart') return <span className="font-brand text-3xl font-bold text-brand-ink">{d}</span>
+    if (view === 'chart') return <span className="font-encode text-3xl font-bold text-[var(--gradia-ink)]">{d}</span>
     return (
       <span className="flex min-h-14 flex-wrap items-end justify-center gap-0.5">
         {Array.from({ length: d }, (_, i) =>
@@ -310,7 +310,7 @@ export const CompareTool = ({
   }
   const showSign = phase === 'done' || (mode === 'show' && picked)
   const sign = picked ?? result.symbol
-  const ring = (pl: PlaceId) => (lookedAt === pl ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : 'bg-white')
+  const ring = (pl: PlaceId) => (lookedAt === pl ? 'bg-[var(--gradia-yellow)]/20 ring-4 ring-[var(--gradia-yellow)]/60' : 'bg-white')
   const title = S.solved ? `${a} ${sign} ${b}` : `Compare ${a} and ${b}`
 
   return (
@@ -328,7 +328,7 @@ export const CompareTool = ({
               }}
               aria-disabled={!childTurn || (phase !== 'place' && phase !== 'look')}
               onClick={() => onHeader(pl)}
-              className={`min-h-14 rounded-xl border-2 border-brand-purple px-1 font-brand text-base font-bold text-brand-purple focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${lookedAt === pl ? 'bg-brand-sun-soft ring-4 ring-brand-sun/60' : 'bg-white hover:bg-brand-purple-soft'}`}
+              className={`min-h-14 rounded-xl border-2 border-[var(--gradia-green)] px-1 font-encode text-base font-bold text-[var(--gradia-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 ${lookedAt === pl ? 'bg-[var(--gradia-yellow)]/20 ring-4 ring-[var(--gradia-yellow)]/60' : 'bg-white hover:bg-[var(--gradia-mint)]'}`}
             >
               {nonReader ? '\u00A0' : PLACE_WORD[pl].label}
               {view === 'chart' && !nonReader ? <span className="ml-1 hidden text-slate-400 sm:inline">({PLACE_WORD[pl].letter})</span> : null}
@@ -346,7 +346,7 @@ export const CompareTool = ({
                   }}
                   aria-disabled={!childTurn || (phase !== 'look' && phase !== 'bigger')}
                   onClick={() => onBigger(which)}
-                  className="flex flex-col items-center justify-center rounded-xl border-2 border-slate-300 bg-white p-1 font-brand text-2xl font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                  className="flex flex-col items-center justify-center rounded-xl border-2 border-slate-300 bg-white p-1 font-encode text-2xl font-bold text-[var(--gradia-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
                 >
                   {n}
                   {nonReader ? null : <span className="text-[11px] font-bold leading-tight text-slate-500">{numberToWords(n, k)}</span>}
@@ -361,7 +361,7 @@ export const CompareTool = ({
           })}
         </div>
         {phase !== 'none' && lookedAt && here && !here.same && !nonReader && (
-          <p className="mt-2 font-brand-body text-sm font-bold text-brand-purple">{PLACE_WORD[lookedAt].label}: {here.a} and {here.b}.</p>
+          <p className="mt-2 font-lexend text-sm font-bold text-[var(--gradia-ink)]">{PLACE_WORD[lookedAt].label}: {here.a} and {here.b}.</p>
         )}
       </div>
       {phase === 'symbol' && childTurn && !decision.active && (
@@ -375,7 +375,7 @@ export const CompareTool = ({
               }}
               disabled={wrongSigns.includes(s)}
               onClick={() => onSign(s)}
-              className="min-h-14 min-w-14 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300"
+              className="min-h-14 min-w-14 rounded-full border-2 border-[var(--gradia-green)] bg-white px-4 font-encode text-xl font-bold text-[var(--gradia-ink)] hover:bg-[var(--gradia-mint)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60 disabled:border-slate-200 disabled:text-slate-300"
             >
               {s} {nonReader ? null : <span className="text-base">{SYMBOL_WORDS[s]}</span>}
             </button>
@@ -383,8 +383,8 @@ export const CompareTool = ({
         </div>
       )}
       {showSign && (
-        <p className="font-brand text-2xl font-bold text-brand-purple" aria-live="polite">
-          {a} {sign} {b} {nonReader ? null : <span className="text-lg text-brand-ink">({a} {SYMBOL_WORDS[sign]} {b})</span>}
+        <p className="font-encode text-2xl font-bold text-[var(--gradia-ink)]" aria-live="polite">
+          {a} {sign} {b} {nonReader ? null : <span className="text-lg text-[var(--gradia-ink)]">({a} {SYMBOL_WORDS[sign]} {b})</span>}
         </p>
       )}
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}

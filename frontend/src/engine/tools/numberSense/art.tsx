@@ -7,10 +7,10 @@ import { COLOUR_HEX, type NsPiece } from '../../packs/maths/numberSense/shared'
  * tappable things are real buttons laid over the picture (so they can be reached with a keyboard and pulsed).
  * Everything is drawn in code (things from the thing catalog, discs, flags): no emoji, no icon packs.
  */
-export const PURPLE = '#5B3FA8'
-export const SUN = '#F5A524'
-export const INK = '#1E1B2E'
-export const GROUP_COLOURS = ['#5B3FA8', '#F5A524', '#16A34A']
+export const PURPLE = '#038A43'
+export const SUN = '#FFC81E'
+export const INK = '#14111F'
+export const GROUP_COLOURS = ['#05BE55', '#FFC81E', '#16A34A']
 
 /** A thing from the thing catalog, centred on x, y. */
 export const ThingAt = ({ id, x, y, size, opacity = 1, colour }: { id: string; x: number; y: number; size: number; opacity?: number; colour?: ThingColour }) => {
@@ -50,7 +50,7 @@ export const PieceChip = ({ piece, className = 'h-8 w-8' }: { piece: NsPiece; cl
 export const Badge = ({ x, y, text, tone = 'purple' }: { x: number; y: number; text: string; tone?: 'purple' | 'sun' }) => (
   <g>
     <circle cx={x} cy={y} r={3.6} fill={tone === 'sun' ? SUN : PURPLE} stroke="#fff" strokeWidth={0.7} />
-    <text x={x} y={y + 1.7} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={tone === 'sun' ? INK : '#fff'} className="font-brand">
+    <text x={x} y={y + 1.7} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={tone === 'sun' ? INK : '#fff'} className="font-encode">
       {text}
     </text>
   </g>
@@ -94,7 +94,7 @@ export const Hit = ({
     aria-label={label}
     aria-disabled={disabled}
     onClick={onClick}
-    className="absolute min-h-14 min-w-14 rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+    className="absolute min-h-14 min-w-14 rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--gradia-deep)]/60"
     style={{ left: `${((x - size / 2) / w) * 100}%`, top: `${((y - size / 2) / h) * 100}%`, width: `${(size / w) * 100}%`, height: `${(size / h) * 100}%` }}
   />
 )
@@ -119,7 +119,7 @@ export const BasketArt = ({ fill, shade }: { fill: string; shade: string }) => (
   <g data-bk="hov">
     <g data-bk="sq">
       <ellipse cx={115} cy={210} rx={92} ry={10} fill={INK} fillOpacity={0.12} />
-      <rect data-bk="glow" className="bs-glow" x={-20} y={44} width={270} height={180} rx={44} fill="rgba(245,165,36,.22)" stroke={SUN} strokeWidth={6} opacity={0} />
+      <rect data-bk="glow" className="bs-glow" x={-20} y={44} width={270} height={180} rx={44} fill="rgba(255,200,30,.22)" stroke={SUN} strokeWidth={6} opacity={0} />
       <path d="M50 70 C 50 4, 180 4, 180 70" fill="none" stroke={shade} strokeWidth={12} strokeLinecap="round" />
       <ellipse cx={115} cy={74} rx={104} ry={16} fill={shade} />
       <ellipse cx={115} cy={76} rx={96} ry={11} fill={INK} fillOpacity={0.3} />

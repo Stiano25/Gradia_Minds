@@ -19,14 +19,14 @@ export const BrainBreak = ({ onDone, ms = 4000, text = 'Wiggle time!' }: { onDon
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
-    <div className="pointer-events-auto absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[#5B3FA8]" role="status">
+    <div className="pointer-events-auto absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[var(--gradia-green)]" role="status">
       <svg viewBox="0 0 300 300" className="h-[min(260px,45vh)] w-[min(260px,45vh)]" aria-hidden="true">
         <defs>
           <VibeDefs />
         </defs>
         <Vibe state={state} x={0} y={0} scale={1} />
       </svg>
-      <p className={nonReader ? 'sr-only' : 'font-brand text-3xl font-bold text-white'}>{text}</p>
+      <p className={nonReader ? 'sr-only' : 'font-encode text-3xl font-bold text-[var(--gradia-ink)]'}>{text}</p>
     </div>
   )
 }

@@ -16,7 +16,7 @@ export const MatchingPairsReview = ({ item, index }: MultipleChoiceReviewProps) 
   return (
     <div
       className={`${LEARNER_PANEL} p-5 border-2 ${
-        item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#F5A524] bg-[#FDECC8]/40'
+        item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#FFC81E] bg-[#FDECC8]/40'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -38,7 +38,7 @@ export const MatchingPairsReview = ({ item, index }: MultipleChoiceReviewProps) 
           const need = expected.get(i)
           const ok = got === need
           return (
-            <p key={i} className={`text-sm rounded-ev-sm border-2 p-3 ${ok ? 'border-ev-green-edge bg-ev-green-soft' : 'border-[#F5A524] bg-[#FDECC8]'}`}>
+            <p key={i} className={`text-sm rounded-ev-sm border-2 p-3 ${ok ? 'border-ev-green-edge bg-ev-green-soft' : 'border-[#FFC81E] bg-[#FDECC8]'}`}>
               <span className="font-bold">{label}</span>
               {' → '}
               {got != null ? right[got] ?? '—' : '—'}
