@@ -95,7 +95,11 @@ export const isFinished = (step, state) => {
   return true;
 };
 
-export const recordRound = (step, state, { correct, hinted, ms, mistakes, way }, now) => {
+/**
+ * `bktFinished` (optional boolean) is the BKT verdict (state Almost or better). When given it replaces isFinished (which stays as the
+ * fallback when there is no BKT data); a step that declares `ways` still needs clean rounds in at least two ways.
+ */
+export const recordRound = (step, state, { correct, hinted, ms, mistakes, way }, now, { bktFinished } = {}) => {
   const base = state || blankState();
   if (base.status === 'finished' || !step.stages.length) return base;
   const stage = base.stageIndex;
@@ -118,7 +122,10 @@ export const recordRound = (step, state, { correct, hinted, ms, mistakes, way },
   // Show me has now been seen (markShowMe notes it when it is served; this covers rounds recorded without it).
   next.showMeDone = true;
   if (validWay && clean(round)) next.waysClean = { A: 0, B: 0, C: 0, ...base.waysClean, [validWay]: (Number(base.waysClean?.[validWay]) || 0) + 1 };
-  if (isFinished(step, next)) {
+  const done = typeof bktFinished === 'boolean'
+    ? bktFinished && (!hasWays(step) || waysWithClean(next) >= MIN_WAYS_TO_FINISH)
+    : isFinished(step, next);
+  if (done) {
     next.status = 'finished';
     clearParkMarks(next);
     const wrong = rounds.filter((r) => !r.correct).length;
@@ -268,7 +275,8 @@ export const isOpen = (map, step, states, grade) => {
     const p = map.getStep(id);
     return !!p && p.grade < grade;
   };
-  if (!step.buildsOn.every(finishedFor)) return false;
+  // Only `needs` links lock a step; `uses` links never block. (Steps without needs/uses fall back to buildsOn.)
+  if (!(step.needs || step.buildsOn).every(finishedFor)) return false;
   if (step.kind === 'stretch') {
     const siblings = map.SKILL_STEPS.filter((x) => x.grade === step.grade && x.subStrand === step.subStrand && x.kind !== 'stretch' && x.stages.length);
     return siblings.every((x) => cleanFinish(states[x.id]));

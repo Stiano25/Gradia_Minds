@@ -199,7 +199,7 @@ test('service: 3 wrong rounds on a first step (nothing to step back to) park it 
   assert.equal(res.state.needsHelp, true);
   assert.equal(res.state.parkedUntil, 11000 + DAY);
   assert.equal(store.rows.get('kid')[step.id].needsHelp, true);
-  assert.equal(res.next.stepId, step.id); // 1C0 is the only first step and every other Grade 1 step builds on it, so there is no other step to pick: the path stays
+  assert.notEqual(res.next.stepId, step.id); // 1C0 is parked; some later step only `uses` it (never blocked by it), so the path moves on
 });
 
 test('buildMap: sections cover the grade, current matches getNext', async () => {
