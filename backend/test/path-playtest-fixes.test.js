@@ -73,7 +73,7 @@ test('effort stars are recorded on the step path and shown in the response', asy
   assert.ok(starsForRound({ correct: false, hinted: true, ms: 30000 }) >= 2, 'finishing honestly and using a hint still earns stars');
 });
 
-test('difficulty: item count stays 3 and the stage never drops after clean rounds', () => {
+test('difficulty: counted item count stays 10 and the stage never drops after clean rounds', () => {
   for (const s of map.SKILL_STEPS.filter((x) => x.stages.length > 1).slice(0, 25)) {
     let st = blankState();
     let last = 0;
@@ -82,7 +82,7 @@ test('difficulty: item count stays 3 and the stage never drops after clean round
       if (st.status === 'finished') break;
       assert.ok(st.stageIndex >= last, `${s.id} dropped a stage after a clean round`);
       last = st.stageIndex;
-      assert.equal(buildActivity(s, st, { grade: s.grade, seed: i + 1 }).items.length, 3, `${s.id} item count`);
+      assert.equal(buildActivity(s, st, { grade: s.grade, seed: i + 1 }).items.filter((it) => it.mode !== 'show').length, 10, `${s.id} item count`);
     }
   }
   const s = map.SKILL_STEPS.find((x) => x.stages.length > 1);

@@ -18,7 +18,10 @@ import { waysForStep } from '../skillMap/index.js';
 import { narrationForStage, whyForStep, explanationRepeatsRule } from '../content/engineNarration.js';
 
 const THINGS = ENGINE_THINGS.filter((t) => !t.tags.includes('money')).map((t) => t.id);
-const ITEMS_PER_ACTIVITY = 3;
+const ITEMS_PER_ACTIVITY = 3; // a review
+/** One activity = 10 counted questions in 3 sections (a demo before a kind is not counted). */
+export const SECTION_SIZES = [4, 4, 2];
+export const QUESTIONS_PER_ACTIVITY = SECTION_SIZES.reduce((a, b) => a + b, 0);
 
 // Why questions whose right answer never depends on the round's numbers: the player can check the pick and answer a wrong one gently.
 // { correct: option id, reasons: what to say for each option }. Other why questions are not checked (their answer depends on the round).
@@ -106,7 +109,7 @@ const wordItem = (step, stage, level, grade, mode, seed) => {
 };
 
 /** Items for one stage: `modes` is one mode per item. `state` decides the word level and which task a pack stage uses. */
-const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => {
+const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes, keepHoles = false) => {
   const seen = new Set();
   const visits = roundsAt(state, stageIndex);
   const tasks = stage.tasks?.length ? stage.tasks : stage.task ? [stage.task] : [];
@@ -130,6 +133,7 @@ const buildStageItems = (step, stage, stageIndex, state, grade, seed, modes) => 
       }
     }
     if (item) out.push({ ...item, id: `step-${step.id}-s${stageIndex}-${mode}-${k + 1}`, mode });
+    else if (keepHoles) out.push(null);
   });
   return out;
 };
@@ -166,18 +170,52 @@ export const chooseWay = (step, state) => {
 
 const gradeOf = (step, grade) => Number(step.grade) || Number(grade);
 
+/** The kinds (teaching ways) one activity uses: the way chosen by chooseWay, then the least-done other way. [] when the step has no ways data. */
+export const chooseWays = (step, state) => {
+  const first = chooseWay(step, state);
+  if (!first) return [];
+  const data = waysForStep(step.id).ways;
+  const clean = (k) => Number(state?.waysClean?.[k]) || 0;
+  const others = ['A', 'B', 'C'].filter((k) => data[k] && k !== first.way).sort((a, b) => clean(a) - clean(b));
+  return others.length ? [first, { way: others[0], template: data[others[0]].template, wayMode: data[others[0]].mode }] : [first];
+};
+
 /**
- * One activity for a step the child is learning.
- * showMe: one 'show' item then 2 'try' items at the current stage. Otherwise 3 items: 'try' at the first stage, 'alone' after it.
+ * One activity for a step the child is learning: 10 counted questions in 3 sections of 4, 4 and 2 (SECTION_SIZES).
+ * Every item carries `section` (1-3). A 'show' item is a demo: it leads its section and is not counted.
+ * Kinds: a step with ways data uses 2 of its ways: section 1 the first, section 2 the other (with its own demo and 'try' = "we do"),
+ * section 3 goes back to the first. Without ways data there is one kind, so section 2 carries on with new numbers and objects.
+ * Modes: the first counted question is 'try' (we do), the rest 'alone' (you do); at the step's first stage section 1 is all 'try'.
  * Number rules use the step's own grade (a method may not exist for an older child's grade).
  */
 export const buildActivity = (step, state, { grade, showMe = false, seed = 1, content = null } = {}) => {
   const stageIndex = Math.min(state?.stageIndex ?? 0, step.stages.length - 1);
   const stage = step.stages[stageIndex];
-  const modes = showMe ? ['show', 'try', 'try'] : Array(ITEMS_PER_ACTIVITY).fill(stageIndex === 0 ? 'try' : 'alone');
-  const chosen = chooseWay(step, state);
-  const items = attachContent(step, buildStageItems(step, stage, stageIndex, state, gradeOf(step, grade), seed, modes), content, stageIndex).map((i) => (chosen ? { ...i, ...chosen, stepId: step.id } : i));
-  const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, items };
+  const kinds = chooseWays(step, state);
+  const kindOf = (section) => (kinds.length === 0 ? null : kinds[section === 2 && kinds.length > 1 ? 1 : 0]);
+  const plan = []; // { mode, section }
+  SECTION_SIZES.forEach((size, i) => {
+    const section = i + 1;
+    if ((section === 1 && showMe) || (section === 2 && kinds.length > 1)) plan.push({ mode: 'show', section });
+    for (let c = 0; c < size; c++) {
+      const first = section === 1 ? c === 0 : section === 2 && kinds.length > 1 && c === 0;
+      plan.push({ mode: first || (section === 1 && stageIndex === 0) ? 'try' : 'alone', section });
+    }
+  });
+  const g = gradeOf(step, grade);
+  let built = buildStageItems(step, stage, stageIndex, state, g, seed, plan.map((p) => p.mode), true);
+  // A builder that missed leaves a hole: refill from new seeds so the activity still has 10 counted questions.
+  const full = plan.map((p, k) => ({ ...p, item: built[k] }));
+  for (let attempt = 0; attempt < 20 && full.some((f) => !f.item); attempt++) {
+    const retry = buildStageItems(step, stage, stageIndex, state, g, (seed + 7919 * (attempt + 1)) >>> 0, plan.map((p) => p.mode), true);
+    full.forEach((f, k) => { if (!f.item && retry[k]) f.item = { ...retry[k], id: `${retry[k].id}-r${attempt}` }; });
+  }
+  const placed = full.filter((f) => f.item).map((f) => {
+    const kind = kindOf(f.section);
+    return { ...f.item, section: f.section, ...(kind ? { ...kind, stepId: step.id } : {}) };
+  });
+  const items = attachContent(step, placed, content, stageIndex);
+  const activity = { stepId: step.id, stageIndex, stage, showMe: !!showMe, sections: SECTION_SIZES, questions: QUESTIONS_PER_ACTIVITY, items };
   if (needsWhy(step, state)) {
     const w = whyForStep(step);
     // The player already shows the decision's rule after the answer, so an explanation that only repeats it is left out.

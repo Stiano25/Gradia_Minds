@@ -1,12 +1,10 @@
 import {
   SquaresFour,
-  Books,
   GraduationCap,
   Exam,
   UsersThree,
   ChartLineUp,
   ClipboardText,
-  Checks,
   Shapes,
   ChatText,
   type Icon,
@@ -48,18 +46,6 @@ export const adminNavGroups: AdminNavGroup[] = [
         path: '/admin/subjects',
         icon: GraduationCap,
         description: 'Add subjects and read in curriculum PDFs',
-      },
-      {
-        label: 'Review',
-        path: '/admin/review',
-        icon: Checks,
-        description: 'Approve or reject lessons waiting for review',
-      },
-      {
-        label: 'Lessons',
-        path: '/admin/lessons',
-        icon: Books,
-        description: 'Generate, review and approve lessons',
       },
       {
         label: 'Exam bank',
@@ -129,9 +115,9 @@ export const adminWorkflowSteps = [
   },
   {
     step: 3,
-    title: 'Generate lessons',
-    path: '/admin/lessons',
-    detail: 'Pick a subject, strand and sub-strand, then generate and approve.',
+    title: 'Approve step content',
+    path: '/admin/step-content',
+    detail: 'Review the words written for each step, then approve them.',
   },
 ]
 
