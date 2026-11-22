@@ -1,4 +1,4 @@
-import { loadAnimation, type AnimationKey } from '@/lib/lottieAnimations'
+import type { AnimationKey } from '@/lib/lottieAnimations'
 import { LazyLottie } from '@/components/ui/LazyLottie'
 
 type AnswerCharacterReactionProps = {
@@ -6,11 +6,8 @@ type AnswerCharacterReactionProps = {
   runKey: string
 }
 
-/** Prefetch so the first tap is not blocked by a Lottie JSON fetch. */
-export const prefetchAnswerCharacters = () => {
-  void loadAnimation('happyBoy')
-  void loadAnimation('yogaDog')
-}
+/** Nothing to fetch any more (the characters are drawn in code); kept so callers do not change. */
+export const prefetchAnswerCharacters = () => {}
 
 /**
  * Brief in-feedback character. Plays inside the existing hold window —

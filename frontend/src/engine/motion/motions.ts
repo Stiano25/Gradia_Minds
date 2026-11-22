@@ -20,6 +20,7 @@ export type MotionState =
   | 'spin'
   | 'happy'
   | 'oops'
+  | 'nudge'
 
 export const MOTION_STATES: { id: MotionState; label: string; use: string }[] = [
   { id: 'rest', label: 'Rest', use: 'Idle, waiting. Gentle breathing.' },
@@ -32,6 +33,7 @@ export const MOTION_STATES: { id: MotionState; label: string; use: string }[] = 
   { id: 'spin', label: 'Spin', use: 'Celebrate or change.' },
   { id: 'happy', label: 'Happy', use: 'Right answer.' },
   { id: 'oops', label: 'Oops', use: 'Wrong answer.' },
+  { id: 'nudge', label: 'Nudge', use: 'A small hint to use this one, after about 6 seconds of no input.' },
 ]
 
 type Target = gsap.TweenTarget
@@ -92,6 +94,18 @@ const RECIPES: Record<MotionState, Recipe> = {
       yoyo: true,
       repeat: -1,
     })
+    // a slow, small bob (y) and a quick blink (opacity) run on their own properties beside the breathing
+    tl.to(el, { y: -3, duration: 1.6 + f.mass * 0.4, ease: 'sine.inOut', yoyo: true, repeat: -1 }, 0)
+    tl.to(el, { opacity: 0.86, duration: 0.09, yoyo: true, repeat: -1, repeatDelay: 4.2 + f.mass }, 2)
+  },
+  nudge: (tl, el, f, o) => {
+    if (o.reduced) {
+      tl.to(el, { opacity: 0.8, duration: 0.2, yoyo: true, repeat: 1 })
+      return
+    }
+    hop(tl, el, f, 14, { baseY: o.baseY })
+    tl.to(el, { rotation: 6 / f.mass, duration: 0.1, yoyo: true, repeat: 3, ease: 'sine.inOut' })
+    tl.to(el, { rotation: 0, duration: 0.1 })
   },
   bounce: (tl, el, f, o) => {
     const h = (70 * f.spring) / f.mass

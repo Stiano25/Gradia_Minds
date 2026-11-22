@@ -19,8 +19,24 @@ export interface ParentChild {
   needsHelp?: Array<{ stepId: string; title: string; waitingForGrownUp?: boolean }>
 }
 
+export interface BeforeAfterPhase {
+  answers: number
+  correct: number
+  percentRight: number | null
+  enough: boolean
+}
+
+export interface BeforeAfterStep {
+  stepId: string
+  label: string
+  flaggedAt: number
+  openedAt: number | null
+  phases: { A: BeforeAfterPhase; B: BeforeAfterPhase; C: BeforeAfterPhase & { retests: BeforeAfterPhase } }
+}
+
 export interface ParentChildProgress {
   child: ParentChild
+  beforeAfter?: BeforeAfterStep[]
   summary: {
     stepsFinished?: number
     stepsTotal?: number

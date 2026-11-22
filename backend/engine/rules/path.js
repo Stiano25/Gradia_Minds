@@ -26,7 +26,7 @@ export const DUPLICATE_WINDOW_MS = 2000;
 /** A step parks at most this many times; the second park stops retrying and waits for a grown-up (waitingForParent). */
 export const MAX_PARKS = 2;
 
-const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound', 'factsStepBack', 'parkCount', 'waitingForParent'];
+const PARK_MARKS = ['parkedUntil', 'needsHelp', 'parkedAtRound', 'stepBackAtRound', 'factsStepBack', 'parkCount', 'waitingForParent', 'flaggedAt', 'flagOpenedAt'];
 const clearParkMarks = (state) => { for (const k of PARK_MARKS) delete state[k]; return state; };
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 const blankReview = () => ({ intervalMs: 0, ease: START_EASE, dueAt: null, count: 0 });
@@ -226,7 +226,7 @@ export const shouldPark = (map, step, states, now) => {
 /** Sets the step aside for PARK_MS and flags that the child needs help. */
 export const park = (state, now) => {
   const parkCount = (state.parkCount || 0) + 1;
-  const next = { ...state, parkedUntil: now + PARK_MS, needsHelp: true, parkedAtRound: state.rounds.length, parkCount };
+  const next = { ...state, parkedUntil: now + PARK_MS, needsHelp: true, flaggedAt: finite(state.flaggedAt) ? state.flaggedAt : now, parkedAtRound: state.rounds.length, parkCount };
   if (parkCount >= MAX_PARKS) next.waitingForParent = true;
   return next;
 };

@@ -407,3 +407,30 @@ test('sitting: counts activities in a row, survives reload, resets after 30 minu
   // no sitting saved: behaves as 0
   assert.equal((await createStepPathService(fakeStore()).getNext('new', 1, 5)).sitting.count, 0);
 });
+
+test('picture why: right pick saves two attempts under step:<id>:why and adds stars; wrong saves nothing', async () => {
+  const made = [];
+  const attemptStore = { create: async (r) => { made.push(r); }, applyMastery: async () => {} };
+  const store = fakeStore();
+  const svc = createStepPathService(store, { attemptStore });
+  const id = (await svc.getNext('kid', 1, 1000)).stepId;
+  const wrong = await svc.markWhy('kid', { stepId: id, correct: false }, 1, 2000);
+  assert.equal(wrong.state.whyAsked, true);
+  assert.equal(made.length, 0);
+  assert.equal(Number(wrong.state.stars) || 0, 0);
+  const right = await svc.markWhy('kid', { stepId: id, correct: true, ms: 4000 }, 1, 3000);
+  assert.equal(made.length, 2);
+  assert.ok(made.every((r) => r.learningOutcomeKey === `step:${id}:why` && r.correct === true));
+  assert.ok(right.state.stars > 0);
+});
+
+test('picture why: grade 1 sorting gets colour, size and shape pictures; other steps keep the text question', async () => {
+  const { whyPicturesFor } = await import('../engine/content/whyPictures.js');
+  const skillMap = await import('../engine/skillMap/index.js');
+  const sort = skillMap.SKILL_STEPS.find((s) => s.grade === 1 && s.why?.decision === 'sort_rule');
+  const found = whyPicturesFor(sort);
+  assert.deepEqual(found.pictures.map((p) => p.id), ['colour', 'size', 'shape']);
+  assert.equal(found.correct, 'colour');
+  assert.ok(found.pictures.every((p) => p.label.split(' ').length <= 3));
+  assert.equal(whyPicturesFor(skillMap.SKILL_STEPS.find((s) => s.why?.decision === 'compare_how_check')), null);
+});

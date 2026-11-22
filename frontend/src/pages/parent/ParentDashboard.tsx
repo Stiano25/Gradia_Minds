@@ -2,11 +2,46 @@ import { useEffect, useState } from 'react'
 import { AlertCircle, Clock3, Link2, Loader2, Printer } from 'lucide-react'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
-import type { ParentChild, ParentChildProgress } from '@/types'
+import type { BeforeAfterPhase, BeforeAfterStep, ParentChild, ParentChildProgress } from '@/types'
 
 const scoreLabel = (score: number | null) => (score == null ? '—' : `${score}%`)
 const minutesLabel = (minutes: number) =>
   minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`
+
+const PhaseBar = ({ title, phase, note }: { title: string; phase: BeforeAfterPhase; note?: string }) => (
+  <div className="rounded-xl bg-white p-3">
+    <p className="text-xs font-bold text-slate-600">{title}</p>
+    {phase.enough && phase.percentRight != null ? (
+      <>
+        <p className="mt-1 text-lg font-black text-slate-900">{phase.percentRight}% right</p>
+        <div className="mt-1 h-2 w-full rounded-full bg-slate-100" aria-hidden="true">
+          <div className="h-2 rounded-full bg-indigo-400" style={{ width: `${phase.percentRight}%` }} />
+        </div>
+        <p className="mt-1 text-xs text-slate-500">{phase.answers} answers on their own{note ? `. ${note}` : ''}</p>
+      </>
+    ) : (
+      <p className="mt-1 text-sm text-slate-500">Not enough answers yet{phase.answers > 0 ? ` (${phase.answers} so far)` : ''}</p>
+    )}
+  </div>
+)
+
+const BeforeAfterCard = ({ item, onOpen }: { item: BeforeAfterStep; onOpen: (stepId: string) => void }) => {
+  const { A, B, C } = item.phases
+  const opened = item.openedAt != null
+  return (
+    <details className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4" onToggle={(event) => { if ((event.currentTarget as HTMLDetailsElement).open && !opened) onOpen(item.stepId) }}>
+      <summary className="cursor-pointer text-sm font-black text-slate-900">{item.label}: how it went before and after</summary>
+      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <PhaseBar title="Before" phase={A} />
+        <PhaseBar title="While waiting" phase={B} />
+        <PhaseBar title="After you looked" phase={C} note={C.retests.answers > 0 ? `${C.retests.answers} were a few days later` : undefined} />
+      </div>
+      <p className="mt-3 text-xs text-slate-600">
+        These are only the answers your child gave on their own. We can see when you opened this note, not whether you practised together, so this does not show that looking helped.
+      </p>
+    </details>
+  )
+}
 
 export const ParentDashboard = () => {
   const user = useAuthStore((state) => state.user)
@@ -60,6 +95,16 @@ export const ParentDashboard = () => {
       cancelled = true
     }
   }, [selectedId])
+
+  const handleOpenFlag = (stepId: string) => {
+    if (!selectedId) return
+    const childId = selectedId
+    api.parent.openFlag(childId, stepId).then((res) => {
+      setProgress((current) => current && current.child.id === childId
+        ? { ...current, beforeAfter: (current.beforeAfter || []).map((b) => b.stepId === stepId && b.openedAt == null ? { ...b, openedAt: res.openedAt } : b) }
+        : current)
+    }).catch(() => undefined)
+  }
 
   const handleLink = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -141,6 +186,12 @@ export const ParentDashboard = () => {
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {(progress?.beforeAfter || []).length > 0 && (
+            <section className="space-y-3">
+              {(progress?.beforeAfter || []).map((item) => <BeforeAfterCard key={item.stepId} item={item} onOpen={handleOpenFlag} />)}
             </section>
           )}
 

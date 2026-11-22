@@ -382,8 +382,8 @@ class ApiClient {
       this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
     postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number; mistake?: string }[]; items?: { mode: 'review'; correct: boolean; hinted: boolean; interactionType?: string; ms?: number }[] }) =>
       this.request<any>('/learner/path/review', { method: 'POST', body: JSON.stringify(body) }),
-    postPathWhy: (stepId: string) =>
-      this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId }) }),
+    postPathWhy: (stepId: string, answer?: { correct: boolean; ms?: number }) =>
+      this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId, ...(answer || {}) }) }),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
     getRewards: () =>
       this.request<{ totalStars: number; weekLessons: number; weeklyGoal: number; weekStart: string }>(
@@ -400,6 +400,8 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+    openFlag: (childId: string, stepId: string) =>
+      this.request<{ opened: boolean; openedAt: number }>(`/parent/child/${childId}/flag/${stepId}/open`, { method: 'POST' }),
   };
 }
 

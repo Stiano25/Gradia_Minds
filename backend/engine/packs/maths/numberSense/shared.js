@@ -92,6 +92,7 @@ export const choose = (o) => ({
     id: o.id,
     kind: 'choose',
     say: o.say ?? o.prompt,
+    showSay: o.showSay,
     after: o.after,
     meta: o.meta,
     decision: { id: o.id, prompt: o.prompt, options: o.options, correct: o.correct, reasons: o.reasons, rule: o.rule },

@@ -23,7 +23,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-lottie': ['lottie-react'],
           'vendor-charts': ['recharts'],
           'vendor-motion': ['framer-motion', 'gsap'],
         },

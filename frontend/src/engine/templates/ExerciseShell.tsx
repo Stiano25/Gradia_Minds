@@ -3,6 +3,7 @@ import type { VibeBubbleTone } from '@/components/learner/player/VibeBubble'
 import { Vibe, VibeDefs, type VibeState } from '../vibe/Vibe'
 import type { ToolEvent } from '../tools/events'
 import { VIBE_T } from '../vibe/timings'
+import { CelebrationBurst } from '../vibe/Celebration'
 import { BrainBreak } from './BrainBreak'
 import { ActivityBar, useActivityProgress } from '../core/ActivityProgress'
 import { celebrateAt, shakeGently } from '../motion/feedback'
@@ -256,6 +257,13 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
             <Vibe state={vState} x={0} y={0} scale={1} />
           </svg>
         </div>
+        {ended && celebrateMs > 0 ? (
+          <div className="absolute aspect-square -translate-x-1/2 -translate-y-1/2" style={{ left: CENTRE.left, top: CENTRE.top, width: CENTRE.width }}>
+            <svg viewBox="0 0 300 300" className="h-full w-full overflow-visible" aria-hidden="true">
+              <CelebrationBurst big={celebrateMs > 2000} />
+            </svg>
+          </div>
+        ) : null}
         {!started ? (
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-4 text-center" style={{ top: 'calc(40% + min(110px, 17vh) + 12px)' }}>
             <p className="font-brand text-lg font-bold">{title}</p>

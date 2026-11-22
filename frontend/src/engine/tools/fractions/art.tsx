@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { FR_WHOLE, type FrWholeKind } from '../../packs/maths/fractions/shared'
 import { INK, PURPLE, SUN } from '../numberSense/art'
+import { GroundShadow } from '../../things/style'
 
 /**
  * Drawing helpers for the fractions tools. Everything is drawn in code (no emoji, no icon packs): a chapati, an orange and a chocolate
@@ -86,6 +87,7 @@ export const WholeArt = ({
   const cutUp = cut.length > 1
   return (
     <g aria-hidden>
+      {kind === 'bar' ? <GroundShadow cx={cx} cy={cy + r * 0.55 + 1.2} rx={r * 1.05} ry={r * 0.1} /> : <GroundShadow cx={cx} cy={cy + r + 1} rx={r * 0.85} ry={r * 0.1} />}
       {parts.map((p, i) => (
         <path key={`base-${i}`} d={p.d} fill={fill} stroke={cutUp ? '#fff' : edge} strokeWidth={cutUp ? 0.9 : 1.1} strokeLinejoin="round" />
       ))}
@@ -93,6 +95,7 @@ export const WholeArt = ({
       {kind === 'orange' && <circle cx={cx} cy={cy} r={r * 0.9} fill="none" stroke={edge} strokeWidth={0.5} opacity={0.5} />}
       {kind === 'bar' && <line x1={cx - r * 1.05} y1={cy - r * 0.38} x2={cx + r * 1.05} y2={cy - r * 0.38} stroke="#fff" strokeWidth={0.6} opacity={0.3} />}
       {parts.map((p, i) => (shaded.includes(i) ? <path key={`shade-${i}`} d={p.d} fill={SHADE} opacity={0.86} stroke="#fff" strokeWidth={0.9} strokeLinejoin="round" /> : null))}
+      {kind !== 'bar' && <ellipse cx={cx - r * 0.38} cy={cy - r * 0.5} rx={r * 0.26} ry={r * 0.13} fill="#fff" fillOpacity={0.5} transform={`rotate(-25 ${cx - r * 0.38} ${cy - r * 0.5})`} pointerEvents="none" />}
       {kind === 'bar' ? (
         <rect x={cx - r * 1.1} y={cy - r * 0.55} width={r * 2.2} height={r * 1.1} fill="none" stroke={edge} strokeWidth={1.1} />
       ) : (

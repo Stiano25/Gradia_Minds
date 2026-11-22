@@ -2,6 +2,8 @@
  * Drawings for the place value tools, all in code (no emoji, no icon packs): sticks, a bundle, a big bundle,
  * and the base-ten pieces (cube, rod, flat, thousand cube). Each is a small SVG that fills the width it is given.
  */
+import { GroundShadow } from '../../things/style'
+
 const WOOD = '#C58A3C'
 const WOOD_DARK = '#8A5A1E'
 const BAND = '#DC2626'
@@ -11,7 +13,8 @@ const SUN = '#F5A524'
 
 /** One loose stick. */
 export const StickArt = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 12 56" className={className} aria-hidden>
+  <svg viewBox="0 0 12 56" className={className} style={{ overflow: 'visible' }} aria-hidden>
+    <GroundShadow cx={6} cy={55.5} rx={5} ry={1} />
     <rect x="2" y="2" width="8" height="52" rx="3" fill={WOOD} stroke={WOOD_DARK} strokeWidth="1.5" />
     <rect x="4" y="6" width="2" height="44" rx="1" fill="#E7B66E" />
   </svg>
@@ -19,7 +22,8 @@ export const StickArt = ({ className = '' }: { className?: string }) => (
 
 /** Ten sticks held by a rubber band. */
 export const BundleArt = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 64 64" className={className} aria-hidden>
+  <svg viewBox="0 0 64 64" className={className} style={{ overflow: 'visible' }} aria-hidden>
+    <GroundShadow cx={32} cy={62.5} rx={28} ry={2} />
     {Array.from({ length: 10 }, (_, i) => (
       <rect key={i} x={2 + i * 6} y="3" width="5" height="58" rx="2" fill={WOOD} stroke={WOOD_DARK} strokeWidth="1" />
     ))}
@@ -51,15 +55,18 @@ export const BigBundleArt = ({ className = '' }: { className?: string }) => (
 
 /** One cube: a one. */
 export const CubeArt = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" className={className} aria-hidden>
+  <svg viewBox="0 0 24 24" className={className} style={{ overflow: 'visible' }} aria-hidden>
+    <GroundShadow cx={12} cy={23.5} rx={9} ry={1.2} />
     <rect x="2" y="2" width="20" height="20" rx="3" fill={SUN} stroke="#fff" strokeWidth="2" />
     <rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="#B45309" strokeWidth="1" />
+    <ellipse cx="8" cy="7" rx="3" ry="1.5" fill="#fff" fillOpacity="0.6" transform="rotate(-25 8 7)" />
   </svg>
 )
 
 /** A rod: ten small squares in a column, a ten. */
 export const RodArt = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 24 100" className={className} aria-hidden>
+  <svg viewBox="0 0 24 100" className={className} style={{ overflow: 'visible' }} aria-hidden>
+    <GroundShadow cx={12} cy={99.5} rx={9} ry={1.5} />
     {Array.from({ length: 10 }, (_, i) => (
       <rect key={i} x="2" y={2 + i * 9.6} width="20" height="9" rx="1.5" fill={PURPLE} stroke="#fff" strokeWidth="1.2" />
     ))}
@@ -68,7 +75,8 @@ export const RodArt = ({ className = '' }: { className?: string }) => (
 
 /** A flat: ten rods side by side (a 10 by 10 square), a hundred. */
 export const FlatArt = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 100 100" className={className} aria-hidden>
+  <svg viewBox="0 0 100 100" className={className} style={{ overflow: 'visible' }} aria-hidden>
+    <GroundShadow cx={50} cy={99.5} rx={42} ry={2.5} />
     <rect x="1" y="1" width="98" height="98" rx="4" fill={PURPLE_DEEP} />
     {Array.from({ length: 10 }, (_, r) =>
       Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={3 + c * 9.5} y={3 + r * 9.5} width="8.3" height="8.3" rx="1" fill="#8E73D6" />)
@@ -81,7 +89,8 @@ export const FlatArt = ({ className = '' }: { className?: string }) => (
  * cube so it looks bigger than a hundred: you can see the front, the top and the side.
  */
 export const ThousandArt = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 120 120" className={className} aria-hidden>
+  <svg viewBox="0 0 120 120" className={className} style={{ overflow: 'visible' }} aria-hidden>
+    <GroundShadow cx={60} cy={113} rx={50} ry={3} />
     {/* top */}
     <polygon points="22,6 112,6 98,22 8,22" fill="#B6A2EA" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
     {Array.from({ length: 9 }, (_, i) => (

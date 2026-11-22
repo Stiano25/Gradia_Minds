@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { ThingAt } from '../numberSense/art'
+import { GroundShadow } from '../../things/style'
 
 /**
  * Drawing helpers for the groups tools (equal groups, arrays, skip counting line, times ten, sharing plates and bags). Things, the stage, the
@@ -69,14 +70,17 @@ export const pileLayout = (total: number) => {
 /** A plate: a round plate with a rim, centred on x, y. */
 export const PlateArt = ({ x, y, r, colour, lit = false }: { x: number; y: number; r: number; colour: string; lit?: boolean }) => (
   <g aria-hidden>
+    <GroundShadow cx={x} cy={y + r + 0.6} rx={r * 0.8} ry={r * 0.1} />
     <circle cx={x} cy={y} r={r} fill={lit ? '#FFF3D6' : '#fff'} stroke={colour} strokeWidth={1.2} />
     <circle cx={x} cy={y} r={r * 0.82} fill="none" stroke={colour} strokeWidth={0.4} opacity={0.6} />
+    <ellipse cx={x - r * 0.45} cy={y - r * 0.55} rx={r * 0.2} ry={r * 0.09} fill="#fff" fillOpacity={0.7} transform={`rotate(-25 ${x - r * 0.45} ${y - r * 0.55})`} />
   </g>
 )
 
 /** A bag (a sack tied at the top), centred on x, y, `w` across and `h` high. */
 export const BagArt = ({ x, y, w, h, colour }: { x: number; y: number; w: number; h: number; colour: string }) => (
   <g aria-hidden>
+    <GroundShadow cx={x} cy={y + h * 0.5 + 0.8} rx={w * 0.45} ry={h * 0.06} />
     <path
       d={`M ${x - w * 0.5} ${y + h * 0.5} Q ${x - w * 0.66} ${y + h * 0.02} ${x - w * 0.2} ${y - h * 0.3} L ${x + w * 0.2} ${y - h * 0.3} Q ${x + w * 0.66} ${y + h * 0.02} ${x + w * 0.5} ${y + h * 0.5} Z`}
       fill="#FFF3D6"
@@ -85,6 +89,7 @@ export const BagArt = ({ x, y, w, h, colour }: { x: number; y: number; w: number
       strokeLinejoin="round"
     />
     <path d={`M ${x - w * 0.2} ${y - h * 0.3} L ${x - w * 0.3} ${y - h * 0.5} M ${x + w * 0.2} ${y - h * 0.3} L ${x + w * 0.3} ${y - h * 0.5}`} fill="none" stroke={colour} strokeWidth={1} strokeLinecap="round" />
+    <ellipse cx={x - w * 0.22} cy={y + h * 0.05} rx={w * 0.07} ry={h * 0.12} fill="#fff" fillOpacity={0.6} transform={`rotate(15 ${x - w * 0.22} ${y + h * 0.05})`} />
     <line x1={x - w * 0.22} y1={y - h * 0.22} x2={x + w * 0.22} y2={y - h * 0.22} stroke={colour} strokeWidth={0.9} />
   </g>
 )

@@ -99,6 +99,7 @@ export const compareScene = (o) => {
             correct: relation,
             reasons,
             rule: COUNT_RULE_WORDS,
+            showSay: `We can pick more than, fewer than or the same as. ${reasons[relation]} ${COUNT_RULE_WORDS}`,
             after: sentence,
         }));
     }
@@ -173,6 +174,7 @@ export const compareScene = (o) => {
             correct: relation === 'more' ? 'a' : relation === 'fewer' ? 'b' : 'same',
             reasons,
             rule: MATCH_RULE,
+            showSay: `We can pick ${A}, ${B} or the same. ${reasons[relation === 'more' ? 'a' : relation === 'fewer' ? 'b' : 'same']} ${MATCH_RULE}`,
         }));
         const words = {};
         for (const r of ['more', 'fewer', 'same']) {
@@ -192,6 +194,7 @@ export const compareScene = (o) => {
             correct: relation,
             reasons: words,
             rule: 'More than, fewer than, the same as.',
+            showSay: `We can pick more than, fewer than or the same as. ${words[relation]} More than, fewer than, the same as.`,
             after: `${a} ${relation === 'same' ? 'is the same as' : `is ${RELATION_WORDS[relation]}`} ${b}.`,
         }));
     }
