@@ -14,3 +14,6 @@ frontend/.env.local
 # Temp / test artifacts
 tmp-playwright/
 tmp-ui-review/
+
+.env.elevenlabs
+audio-candidates/
