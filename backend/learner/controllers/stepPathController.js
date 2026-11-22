@@ -57,6 +57,22 @@ const cleanMistakes = (v) => {
 
 const cleanWay = (v) => (v === 'A' || v === 'B' || v === 'C' ? v : undefined);
 
+const ITEM_MODES = ['demo', 'weDo', 'youDo', 'correction', 'review', 'why'];
+const cleanItems = (v) => {
+  if (!Array.isArray(v)) return undefined;
+  return v.slice(0, 30)
+    .filter((i) => i && typeof i === 'object' && ITEM_MODES.includes(i.mode))
+    .map((i) => ({
+      way: cleanWay(i.way),
+      mode: i.mode,
+      correct: i.correct === true,
+      hinted: i.hinted === true,
+      options: Number.isInteger(i.options) && i.options >= 0 && i.options <= 12 ? i.options : undefined,
+      interactionType: typeof i.interactionType === 'string' && i.interactionType ? i.interactionType.slice(0, 40) : undefined,
+      ms: cleanMs(i.ms)
+    }));
+};
+
 const resultBody = (body) => ({
   way: cleanWay(body.way),
   stepId: String(body.stepId || ''),
@@ -68,6 +84,6 @@ const resultBody = (body) => ({
 
 export const getPathNext = withLearner(({ userId, grade, now }) => getNext(userId, grade, now));
 export const getPathMap = withLearner(({ userId, grade, now }) => getMap(userId, grade, now));
-export const postPathRound = withLearner(({ userId, grade, body, now }) => submitRound(userId, grade, resultBody(body), now));
+export const postPathRound = withLearner(({ userId, grade, body, now }) => submitRound(userId, grade, { ...resultBody(body), items: cleanItems(body.items) }, now));
 export const postPathReview = withLearner(({ userId, grade, body, now }) => submitReview(userId, grade, resultBody(body), now));
 export const postPathWhy = withLearner(({ userId, body }) => markWhy(userId, { stepId: String(body.stepId || '') }));

@@ -59,7 +59,10 @@ export const WaysTool = ({ item, onEvent }: { item: Partial<EngineLessonItem>; o
   const kind = template === 'story' ? (wayMode === 'tap' ? 'tap' : 'drag') : template
   const shell = {
     title: spec.title,
-    turns: 3,
+    turns: item.game?.turns ?? 3,
+    startTurn: item.game?.startTurn ?? 0,
+    celebrateMs: item.game?.celebrateMs ?? 0,
+    ...(item.game ? { intro: item.game.intro } : {}),
     bubbles: BUBBLES[kind],
     question: (ctx: { turn: number }) => get(ctx.turn).q,
     onEvent,

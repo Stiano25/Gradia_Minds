@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { KnowledgeBankPanel } from '@/components/admin/KnowledgeBankPanel'
-import { QuestionBankQueue } from '@/components/admin/QuestionBankQueue'
 import { PrerequisiteEdgeQueue } from '@/components/admin/PrerequisiteEdgeQueue'
 import { useSubjectStore } from '@/store/useSubjectStore'
 import { Books, ArrowRight, BookOpen } from '@phosphor-icons/react'
@@ -27,7 +26,7 @@ export const AdminKnowledgeBank = () => {
                 iconClassName="from-teal-500 to-brand-purple"
                 actions={
                   <Link
-                    to="/admin/lessons"
+                    to="/admin/step-content"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold hover:bg-brand-purple"
                   >
                     <BookOpen className="w-4 h-4" />
@@ -46,7 +45,6 @@ export const AdminKnowledgeBank = () => {
               </div>
 
               <KnowledgeBankPanel subjects={subjects} />
-              <QuestionBankQueue />
               <PrerequisiteEdgeQueue />
             </div>
           </>

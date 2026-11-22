@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { MagnifyingGlass as Search, BookOpen, SquaresFour as LayoutDashboard, Medal as Award, Lightbulb, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
+import { MagnifyingGlass as Search, SquaresFour as LayoutDashboard, Medal as Award, Lightbulb, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 interface SearchItem {
@@ -23,15 +23,6 @@ const SEARCH_ITEMS: SearchItem[] = [
     path: '/learner',
     category: 'Navigation',
     icon: LayoutDashboard,
-    role: 'learner',
-  },
-  {
-    id: 'l-lessons',
-    title: 'Lessons',
-    subtitle: 'Interactive competency-based lessons and activities',
-    path: '/learner/lessons',
-    category: 'Curriculum',
-    icon: BookOpen,
     role: 'learner',
   },
   {
@@ -79,15 +70,6 @@ const SEARCH_ITEMS: SearchItem[] = [
     path: '/admin/subjects',
     category: 'Curriculum',
     icon: Layers,
-    role: 'admin',
-  },
-  {
-    id: 'a-lessons',
-    title: 'Lesson Management & AI Generator',
-    subtitle: 'Generate lessons with AI, review and approve drafts',
-    path: '/admin/lessons',
-    category: 'Curriculum',
-    icon: BookOpen,
     role: 'admin',
   },
   {

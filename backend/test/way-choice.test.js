@@ -21,9 +21,14 @@ test('way choice: carries template and wayMode, and a step without ways data get
 
 test('way choice: activity items carry way and keep their own mode', () => {
   const a = buildActivity(step, null, { grade: 1, seed: 3 });
+  assert.equal(a.items.filter((i) => i.mode !== 'show').length, 10);
+  // section 1 (and 3) use the first way; section 2 uses the other way
   for (const i of a.items) {
-    assert.equal(i.way, 'A');
-    assert.equal(i.template, 'drag');
+    if (i.section === 2) assert.notEqual(i.way, 'A');
+    else {
+      assert.equal(i.way, 'A');
+      assert.equal(i.template, 'drag');
+    }
     assert.ok(['try', 'alone', 'show'].includes(i.mode));
   }
 });

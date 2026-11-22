@@ -2,6 +2,7 @@ import { lessonIsDone, lessonIsFullyCompleted } from '../../utils/lessonUnlock.j
 import { computePracticeScore } from '../../utils/practiceScore.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
 import { buildMap } from '../../learner/services/stepPathService.js';
+import { getStep } from '../../engine/skillMap/index.js';
 
 export const MAX_REPORT_LEARNERS = 50;
 
@@ -40,8 +41,17 @@ export const emptyBloomBreakdown = () =>
     return acc;
   }, {});
 
+/** Readable name for a skill key: `step:<id>` shows the step summary (or outcome), `step:<id>:why` shows "Knows why: ...". Other keys keep the fallback. */
+export const skillDisplayName = (key, fallback) => {
+  const m = /^step:(.+?)(:why)?$/.exec(String(key || ''));
+  const step = m ? getStep(m[1]) : null;
+  const text = step && (step.summary || step.outcome);
+  if (!text) return fallback;
+  return m[2] ? `Knows why: ${text}` : text;
+};
+
 export const mapSkill = (row) => ({
-  skillFocus: row.skillFocus || row.learningOutcomeKey || 'Skill',
+  skillFocus: skillDisplayName(row.learningOutcomeKey, row.skillFocus || row.learningOutcomeKey || 'Skill'),
   learningOutcomeKey: row.learningOutcomeKey,
   status: row.status || 'unknown',
   bktPKnow: row.bktPKnow == null ? null : Number(row.bktPKnow),

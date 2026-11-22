@@ -4,14 +4,12 @@ import { Download, BookOpen, CheckCircle2, TrendingUp } from 'lucide-react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { WelcomeHeader } from '@/components/learner/WelcomeHeader'
-import { SearchBar } from '@/components/learner/SearchBar'
 import { SubjectNavigation } from '@/components/learner/SubjectNavigation'
 import { DailyExerciseCard } from '@/components/learner/DailyExerciseCard'
 import { QuestNextCard, type NextTaskResponse } from '@/components/learner/QuestNextCard'
 import { LearnerPathBoard } from '@/components/learner/LearnerPath'
 import { UnitCompleteCelebration } from '@/components/learner/UnitCompleteCelebration'
 import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
-import { useLessonStore } from '@/store/useLessonStore'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import { flattenPathLessons, useLearnerPath } from '@/hooks/useLearnerPath'
@@ -46,11 +44,9 @@ type ProgressReport = {
 }
 
 export const LearnerDashboard = () => {
-  const { lessons } = useLessonStore()
   const user = useAuthStore((s) => s.user)
   const questNav = usesQuestNavigation(user?.grade)
   const journeyMap = isGrade1to3(user?.grade)
-  const [searchQuery, setSearchQuery] = useState('')
   const [report, setReport] = useState<ProgressReport | null>(null)
   const [reportError, setReportError] = useState<string | null>(null)
   const [loadingReport, setLoadingReport] = useState(true)
@@ -107,15 +103,6 @@ export const LearnerDashboard = () => {
     }
   }, [questNav, journeyMap])
 
-  const filteredLessons = lessons.filter((lesson) => {
-    const matchesSearch =
-      !searchQuery ||
-      lesson.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      lesson.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      lesson.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-    return matchesSearch
-  })
-
   const handlePrintReport = () => {
     window.print()
   }
@@ -147,7 +134,6 @@ export const LearnerDashboard = () => {
               ) : (
                 <>
                   <WelcomeHeader />
-                  <SearchBar value={searchQuery} onChange={setSearchQuery} />
                   <SubjectNavigation />
                   <DailyExerciseCard />
                 </>
@@ -306,28 +292,6 @@ export const LearnerDashboard = () => {
       <div className="print:hidden">
         <ModalityPreferencePrompt />
       </div>
-
-      {searchQuery && filteredLessons.length === 0 && (
-        <div className="fixed inset-0 z-[100] bg-white/95 p-8 overflow-y-auto animate-fade-in print:hidden">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-center justify-between mb-8">
-              <h2
-                className="text-2xl font-black tracking-tight text-ev-ink"
-               
-              >
-                No lessons found for "<span className="text-gradient">{searchQuery}</span>"
-              </h2>
-              <button
-                onClick={() => setSearchQuery('')}
-                className="p-3 rounded-3xl bg-white border-2 border-ev-line hover:bg-white transition-all font-black text-sm"
-               
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </LearnerPage>
   )
 }

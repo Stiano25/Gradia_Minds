@@ -100,7 +100,7 @@ export const AdminDashboard = () => {
         const [a, s, l, d] = await Promise.all([
           api.admin.getAnalytics() as Promise<AnalyticsPayload>,
           api.admin.getSubjects(),
-          api.admin.getLessons(),
+          api.admin.getLessons().catch(() => []),
           // Curriculum designs carry a grade each; used only to list extra grades. Optional.
           api.admin.getCurriculumDesigns().catch(() => []),
         ])
@@ -208,7 +208,7 @@ export const AdminDashboard = () => {
                 Approve before learners see them. {data.lessons.aiGenerated} made by AI.
               </p>
             </div>
-            <LinkButton to="/admin/review" variant="sun" className="relative self-start !h-12 !px-6 !text-[15px] sm:self-center">
+            <LinkButton to="/admin/step-content" variant="sun" className="relative self-start !h-12 !px-6 !text-[15px] sm:self-center">
               Start reviewing
             </LinkButton>
           </div>
@@ -226,7 +226,7 @@ export const AdminDashboard = () => {
                 <p className="mt-1 text-[14px] text-brand-ink/70">New lessons appear here when they are ready.</p>
               </div>
             </div>
-            <LinkButton to="/admin/lessons" variant="secondary" className="relative self-start sm:self-center">
+            <LinkButton to="/admin/step-content" variant="secondary" className="relative self-start sm:self-center">
               View lessons
             </LinkButton>
           </div>
@@ -245,7 +245,7 @@ export const AdminDashboard = () => {
           <div className="grid gap-3 sm:grid-cols-3">
             <StatTile to="/admin/users" label="Learners" value={data.users.learners} icon={UsersThree} tone="sky" />
             <StatTile
-              to="/admin/lessons"
+              to="/admin/step-content"
               label="Approved lessons"
               value={data.lessons.approved}
               note={`of ${data.lessons.total} lessons`}
@@ -490,7 +490,7 @@ export const AdminDashboard = () => {
                           <MotionLink
                             key={g}
                             role="cell"
-                            to="/admin/lessons"
+                            to="/admin/step-content"
                             aria-label={`${name}, ${gradeLabel(g)}: ${n} approved ${n === 1 ? 'lesson' : 'lessons'}`}
                             whileHover={reduce ? undefined : { y: -2, scale: 1.08 }}
                             whileTap={reduce ? undefined : { scale: 0.95 }}

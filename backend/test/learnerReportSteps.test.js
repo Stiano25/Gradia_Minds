@@ -27,3 +27,13 @@ test('summarizeSteps accepts "Grade 1" and numeric 1', () => {
   assert.equal(summarizeSteps(states, 'Grade 1').finished, 1);
   assert.equal(summarizeSteps(states, 1).finished, 1);
 });
+
+test('skillDisplayName shows step summary, "Knows why" for :why keys, and keeps other keys', async () => {
+  const { skillDisplayName, mapSkill } = await import('../admin/services/learnerReportMath.js');
+  const step = skillMap.getStep('1C0');
+  assert.equal(skillDisplayName('step:1C0', 'x'), step.summary || step.outcome);
+  assert.equal(skillDisplayName('step:1C0:why', 'x'), `Knows why: ${step.summary || step.outcome}`);
+  assert.equal(skillDisplayName('step:NOPE', 'fallback'), 'fallback');
+  assert.equal(skillDisplayName('LO-1', 'Old name'), 'Old name');
+  assert.equal(mapSkill({ learningOutcomeKey: 'step:1C0' }).skillFocus, step.summary || step.outcome);
+});

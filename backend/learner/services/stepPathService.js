@@ -3,9 +3,11 @@
 import * as skillMap from '../../engine/skillMap/index.js';
 import {
   nextActivity, recordRound, recordReview, creditPrerequisites, stepBackTarget, shouldPark, park, startLearning, markWhyAsked, noteStepBack,
-  isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay, markShowMe
+  isDuplicateRound, DUPLICATE_WINDOW_MS, nextTeachingWay, markShowMe, isParked
 } from '../../engine/rules/path.js';
+import { isFinishedState } from '../../engine/rules/bktState.js';
 import { computeStars } from '../../utils/rewards.js';
+import { recordStepItems, loadStepBktState, supabaseAttemptStore } from './stepAttemptService.js';
 import { buildActivity, buildReviewActivity } from '../../engine/rules/activity.js';
 
 export class StepPathError extends Error {
@@ -158,7 +160,7 @@ export const buildMap = (states, grade, now) => {
 };
 
 /** loadContent(stepId) returns approved content for a step (or null). Without it, activities are built as before. */
-export const createStepPathService = (store, { loadContent = null } = {}) => {
+export const createStepPathService = (store, { loadContent = null, attemptStore = supabaseAttemptStore } = {}) => {
   const loadStates = async (learnerId) => cleanStates(await store.load(learnerId));
   const saveStates = (learnerId, changed) => store.save(learnerId, changed);
 
@@ -175,7 +177,7 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
 
   const getMap = async (learnerId, grade, now) => buildMap(await loadStates(learnerId), grade, now);
 
-  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way }, now) => {
+  const submitRound = async (learnerId, grade, { stepId, correct, hinted, ms, mistakes, way, items }, now) => {
     const step = stepOrThrow(stepId);
     const before = await loadStates(learnerId);
     if (isDuplicateRound(before[stepId], { correct, hinted }, now)) {
@@ -184,7 +186,12 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
       return { state, finished: state.status === 'finished', steppedBackTo: null, duplicate: true, next: await describeNext(before, grade, now, loadContent) };
     }
     const isClean = !!correct && !hinted;
-    const recorded = recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes, way }, now);
+    // Evidence first, so the BKT state (not the old clean-rounds rule) can decide whether the step is finished.
+    // With no saved items or no readable BKT data, bkt.available is false and the old rule stays as the fallback.
+    const savedItems = await recordStepItems(attemptStore, { learnerId, step, grade, items, now });
+    const bkt = savedItems > 0 ? await loadStepBktState(attemptStore, { learnerId, stepId }) : { available: false, state: null };
+    const recorded = recordRound(step, before[stepId], { correct: !!correct, hinted: !!hinted, ms, mistakes, way }, now,
+      bkt.available ? { bktFinished: isFinishedState(bkt.state) } : {});
     const stars = recorded === (before[stepId] || null) ? 0 : starsForRound({ correct, hinted, ms });
     let after = { ...before, [stepId]: stars ? { ...recorded, stars: (Number(recorded.stars) || 0) + stars } : recorded };
     if (isClean) after = creditPrerequisites(skillMap, step, after, now);
@@ -192,12 +199,15 @@ export const createStepPathService = (store, { loadContent = null } = {}) => {
     if (target) {
       after[target.id] = startLearning(after[target.id]);
       after[stepId] = noteStepBack(after[stepId], !(step.stepBackTo || []).includes(target.id));
+    } else if (bkt.state === 'Stuck' && after[stepId].status !== 'finished' && !isParked(after[stepId], now)) {
+      // Stuck by the evidence: park it, flag the parent (needsHelp) and move on.
+      after[stepId] = park(after[stepId], now);
     } else if (shouldPark(skillMap, step, after, now)) {
       after[stepId] = park(after[stepId], now);
     }
     await saveStates(learnerId, changedOnly(before, after));
     const state = after[stepId];
-    return { state, finished: state.status === 'finished', steppedBackTo: target ? target.id : null, stars, next: await describeNext(after, grade, now, loadContent) };
+    return { state, finished: state.status === 'finished', bkt: bkt.available ? bkt : null, steppedBackTo: target ? target.id : null, stars, next: await describeNext(after, grade, now, loadContent) };
   };
 
   const submitReview = async (learnerId, grade, { stepId, correct, hinted }, now) => {

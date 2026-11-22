@@ -1,21 +1,20 @@
 import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Award, BookOpen, ChevronDown, House, Lock, LogOut, Route, Star } from 'lucide-react'
+import { Award, BookOpen, ChevronDown, House, Lock, LogOut, Star } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
 import { earnedUnitBadges, useLearnerPath } from '@/hooks/useLearnerPath'
 import { useLearnerPathMap } from '@/hooks/useLearnerPathMap'
 import { prefetchEngine } from '@/lib/learnerEngineCache'
-import { isGrade1to3, usesQuestNavigation } from '@/lib/complexityBands'
+import { isGrade1to3 } from '@/lib/complexityBands'
 import { LearnerSearch } from './LearnerSearch'
 
 type NavItem = { label: string; path: string; icon: LucideIcon; exact: boolean; color: string }
 
 const HOME: NavItem = { label: 'Home', path: '/learner', icon: House, exact: true, color: '#5B3FA8' }
 const LEARN: NavItem = { label: 'Learn', path: '/learner/learn', icon: BookOpen, exact: true, color: '#D98A0E' }
-const MY_PATH: NavItem = { label: 'My path', path: '/learner/lessons', icon: Route, exact: false, color: '#1FA79A' }
 const BADGES: NavItem = { label: 'Badges', path: '/learner/badges', icon: Award, exact: true, color: '#C23A7B' }
 
 // Routes that stay reachable but are not in the learner menu.
@@ -90,7 +89,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
     if (engineGrade) prefetchEngine()
   }, [engineGrade, user?.id])
 
-  const navItems = usesQuestNavigation(user?.grade) ? [HOME, LEARN, MY_PATH, BADGES] : [HOME, MY_PATH, BADGES]
+  const navItems = [HOME, LEARN, BADGES]
 
   const handleLogout = () => {
     logout()
@@ -294,10 +293,6 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
                   <Link to="/learner/badges" role="menuitem" onClick={() => setAcctOpen(false)} className="flex w-full items-center gap-[calc(10_*_var(--ev-s))] rounded-[calc(8_*_var(--ev-s))] px-[calc(10_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] text-left font-lexend text-[14px] text-[#1F2228] hover:bg-[rgba(148,163,184,0.14)] focus-visible:bg-[rgba(148,163,184,0.14)] focus-visible:outline-none">
                     <Award className="h-4 w-4 text-[#6C727F]" aria-hidden />
                     My badges
-                  </Link>
-                  <Link to="/learner/lessons" role="menuitem" onClick={() => setAcctOpen(false)} className="flex w-full items-center gap-[calc(10_*_var(--ev-s))] rounded-[calc(8_*_var(--ev-s))] px-[calc(10_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] text-left font-lexend text-[14px] text-[#1F2228] hover:bg-[rgba(148,163,184,0.14)] focus-visible:bg-[rgba(148,163,184,0.14)] focus-visible:outline-none">
-                    <Route className="h-4 w-4 text-[#6C727F]" aria-hidden />
-                    My path
                   </Link>
                   <div className="my-[calc(4_*_var(--ev-s))] h-px bg-[#DDDBDA]" />
                   <button type="button" role="menuitem" onClick={() => { setAcctOpen(false); handleLogout() }} className="flex w-full items-center gap-[calc(10_*_var(--ev-s))] rounded-[calc(8_*_var(--ev-s))] px-[calc(10_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] text-left font-lexend text-[14px] text-[#1F2228] hover:bg-[rgba(148,163,184,0.14)] focus-visible:bg-[rgba(148,163,184,0.14)] focus-visible:outline-none">

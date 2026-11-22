@@ -4,6 +4,8 @@ import { Vibe, VibeDefs, type VibeState } from '../vibe/Vibe'
 import type { ToolEvent } from '../tools/events'
 import { VIBE_T } from '../vibe/timings'
 import { BrainBreak } from './BrainBreak'
+import { ActivityBar, useActivityProgress } from '../core/ActivityProgress'
+import { celebrateAt, shakeGently } from '../motion/feedback'
 
 /** demo: Vibe shows one. together: Vibe and the child do one. alone: the child does the rest. */
 export type TurnPhase = 'demo' | 'together' | 'alone'
@@ -53,6 +55,10 @@ export type ExerciseShellProps = {
   harderSay?: string
   /** A short (3 to 5 s) Vibe wiggle after the last turn, before `finished`. true = 4 s, or the milliseconds. */
   brainBreak?: boolean | number
+  /** Start at this turn (default 0). 2 = skip the demo and the turn together: the child does the questions alone (section 3 of an activity). */
+  startTurn?: number
+  /** Hold Vibe's celebration in the centre this long (ms) after the last turn, before `finished`. Default 0. */
+  celebrateMs?: number
 }
 
 const BUBBLE: Record<VibeBubbleTone, string> = {
@@ -79,7 +85,8 @@ export const Highlight = ({ text }: { text: string }) => (
   </>
 )
 
-type Beat = { text: string; state: VibeState; tone: VibeBubbleTone; ask?: boolean }
+/** `corner`: Vibe reacts where he stands (a nod or a head shake); otherwise he moves to the centre. */
+type Beat = { text: string; state: VibeState; tone: VibeBubbleTone; ask?: boolean; corner?: boolean }
 
 const CENTRE = { left: '50%', top: '40%', width: 'min(220px, 34vh)' }
 const CORNER = { left: 64, top: 88, width: 104 }
@@ -92,12 +99,16 @@ const CORNER = { left: 64, top: 88, width: 104 }
  * joy when right, anticipation when close, a head shake when wrong (never a smile on a wrong answer). Before a harder turn he
  * warns. After the last turn (and an optional brain break) it sends `step_done` and `finished` (mode alone).
  */
-export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubbleText, bubbleTone, stage, footer, onEvent, intro, harder, harderSay = 'Ooh, a trickier one!', brainBreak }: ExerciseShellProps) => {
+export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubbleText, bubbleTone, stage, footer, onEvent, intro, harder, harderSay = 'Ooh, a trickier one!', brainBreak, startTurn = 0, celebrateMs = 0 }: ExerciseShellProps) => {
   const alone = Math.max(1, Math.min(3, turns))
   const total = alone + 2
   const introOn = intro ?? !phase
   const [started, setStarted] = useState(!introOn)
-  const [turn, setTurn] = useState(0)
+  const [turn, setTurn] = useState(startTurn)
+  const activity = useActivityProgress()
+  const stageRef = useRef<HTMLDivElement>(null)
+  const lastPoint = useRef<{ x: number; y: number } | null>(null)
+  const rights = useRef(0)
   const [said, setSaid] = useState<{ text: string; tone?: VibeBubbleTone } | null>(null)
   const [line, setLine] = useState('')
   const [beat, setBeat] = useState<Beat | null>(null)
@@ -117,6 +128,9 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
   )
 
   const current: TurnPhase = phase ?? (turn === 0 ? 'demo' : turn === 1 ? 'together' : 'alone')
+  // the questions that count in this game: the turn together and the alone turns (or only the alone turns when it starts at 2)
+  const firstCounted = startTurn === 0 ? 1 : startTurn
+  const counted = total - firstCounted
 
   const complete = useCallback(() => {
     emit.current?.({ type: 'step_done', step: 0, helped: false })
@@ -133,10 +147,11 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
       if (at + 1 >= total) {
         setEnded(true)
         if (brainBreak) setBreaking(true)
+        else if (celebrateMs > 0) timer.current = window.setTimeout(complete, celebrateMs)
         else complete()
       } else setTurn(at + 1)
     }, VIBE_T.nextDelay.ms)
-  }, [phase, turn, total, brainBreak, complete])
+  }, [phase, turn, total, brainBreak, complete, celebrateMs])
 
   const showBeat = useCallback((b: Beat, ms: number) => {
     window.clearTimeout(beatTimer.current)
@@ -145,15 +160,23 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
   }, [])
 
   const say = useCallback((text: string, tone?: VibeBubbleTone) => setSaid(text ? { text, tone } : null), [])
+  // Right and wrong are shown where Vibe stands (a nod, a head shake) and on the object (a sparkle or "Yay!", a gentle shake), never in the centre.
   const react = useCallback(
     (kind: ReactKind, text = '') => {
-      if (kind === 'right') showBeat({ text, state: 'joy', tone: 'praise' }, VIBE_T.cheer.ms + 300)
-      else if (kind === 'close') showBeat({ text, state: 'crouch', tone: 'hint' }, 1400)
-      else
-        showBeat(
-          { text, state: 'no', tone: 'soft' },
-          VIBE_T.oopsBrows.ms + VIBE_T.droop.ms + VIBE_T.eyeClose.ms + VIBE_T.shake.ms + VIBE_T.eyeReopen.ms
-        )
+      const host = stageRef.current
+      if (kind === 'right') {
+        showBeat({ text, state: 'joy', tone: 'praise', corner: true }, VIBE_T.cheer.ms + 300)
+        if (host) {
+          const box = host.getBoundingClientRect()
+          const p = lastPoint.current
+          rights.current += 1
+          celebrateAt(host, p ? p.x - box.left : box.width / 2, p ? p.y - box.top : box.height / 2, rights.current % 4 === 0)
+        }
+      } else if (kind === 'close') showBeat({ text, state: 'crouch', tone: 'hint', corner: true }, 1400)
+      else {
+        showBeat({ text, state: 'no', tone: 'soft', corner: true }, VIBE_T.oopsBrows.ms + VIBE_T.droop.ms + VIBE_T.eyeClose.ms + VIBE_T.shake.ms + VIBE_T.eyeReopen.ms)
+        shakeGently(host)
+      }
     },
     [showBeat]
   )
@@ -180,13 +203,13 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
   const tone: VibeBubbleTone = bubbleTone ?? said?.tone ?? (ended ? 'praise' : current === 'alone' ? 'ask' : 'hint')
   const base: VibeState = ended ? 'joy' : tone === 'soft' ? 'no' : tone === 'praise' ? 'joy' : current === 'demo' ? 'watch' : current === 'together' ? 'point' : 'idle'
   const vState: VibeState = !started ? 'idle' : beat ? beat.state : base
-  const centre = !started || !!beat
+  const centre = !started || (!!beat && !beat.corner) || (ended && !brainBreak)
   const pos = centre ? CENTRE : { left: CORNER.left, top: CORNER.top, width: CORNER.width }
 
   // one line in the strip: the summary, a message, the question or the phase bubble. Never blank, never the same text twice.
-  const stripText = bubbleText || line || said?.text || (ended ? bubbles.done ?? '' : '') || (current === 'alone' && q ? '' : bubbles[current])
+  const stripText = bubbleText || line || said?.text || (ended ? bubbles.done ?? '' : '') || (beat?.corner && beat.text ? beat.text : '') || (current === 'alone' && q ? '' : bubbles[current])
   const stripQuestion = !bubbleText && !line && !said?.text && !ended && current === 'alone' && q ? q : ''
-  const caption = beat?.text ?? ''
+  const caption = beat && !beat.corner ? beat.text : ''
   const dupe = !!caption && stripText === caption
 
   return (
@@ -194,15 +217,15 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
       <header className="flex h-10 shrink-0 items-center justify-between gap-3 pl-20 pr-4 md:pl-24">
         <h2 className="truncate font-brand text-sm font-bold">{title}</h2>
         {phase || !started ? null : (
-          <div className="flex items-center gap-2" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={Math.min(turn + 1, total)} aria-label={`Turn ${Math.min(turn + 1, total)} of ${total}`}>
-            {Array.from({ length: total }, (_, i) => (
-              <span key={i} aria-hidden="true" className={`h-2.5 rounded-full ${i === turn && !ended ? 'w-7 bg-[#5B3FA8]' : `w-2.5 ${i < turn || ended ? 'bg-[#5B3FA8]' : 'bg-[#DED9EE]'}`}`} />
-            ))}
-          </div>
+          <ActivityBar
+            answered={(activity?.before ?? 0) + (ended ? counted : Math.max(0, turn - firstCounted))}
+            total={activity?.total ?? counted}
+            marks={activity?.marks ?? []}
+          />
         )}
       </header>
       <div className="flex h-24 shrink-0 items-center justify-center pl-32 pr-3 md:pr-6" aria-live="polite">
-        {!started || beat || dupe ? null : stripQuestion ? (
+        {!started || (beat && !beat.corner) || dupe ? null : stripQuestion ? (
           <p className="text-center font-brand text-xl font-bold">
             <Highlight text={stripQuestion} />
           </p>
@@ -212,7 +235,13 @@ export const ExerciseShell = ({ title, bubbles, question, turns = 3, phase, bubb
           </p>
         ) : null}
       </div>
-      <div className={`min-h-0 flex-1 px-3 pb-2 transition-opacity duration-500 md:px-6 ${centre ? 'opacity-40' : ''}`}>{started && !ended ? stage(ctx) : null}</div>
+      <div
+        ref={stageRef}
+        onPointerUpCapture={(e) => {
+          lastPoint.current = { x: e.clientX, y: e.clientY }
+        }}
+        className={`relative min-h-0 flex-1 px-3 pb-2 transition-opacity duration-500 md:px-6 ${centre ? 'opacity-40' : ''}`}
+      >{started && !ended ? stage(ctx) : null}</div>
       {footer && started ? <div className="shrink-0 px-3 pb-3 md:px-6">{footer}</div> : null}
 
       <div className="pointer-events-none absolute inset-0">
