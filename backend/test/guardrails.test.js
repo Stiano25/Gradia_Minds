@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import * as map from '../engine/skillMap/index.js';
 import { withinStepLimits } from '../engine/skillMap/limits.js';
 import { getMethod } from '../engine/methods/index.js';
-import { buildActivity, buildReviewActivity } from '../engine/rules/activity.js';
+import { buildActivity, buildReviewActivity, chooseWays } from '../engine/rules/activity.js';
 import { nextActivity, blankState } from '../engine/rules/path.js';
 import { isValidWordItem } from '../engine/planner.js';
 import { registry } from '../engine/core/registry.js';
@@ -19,6 +19,14 @@ const learning = (stageIndex, rounds = []) => ({ ...blankState(), status: 'learn
 const clean = (stageIndex, n) => Array.from({ length: n }, (_, k) => ({ correct: true, hinted: false, at: k + 1, stageIndex }));
 const textOf = (nar) => [nar.intro, ...nar.lines].join(' ');
 const numsIn = (s) => (String(s).match(/\d+/g) || []).map(Number);
+
+/** Expected modes of the counted items, per section (4/4/2): the first counted 'try', the rest 'alone'; stage 0 section 1 all 'try';
+ *  section 2 starts with 'try' only for a step with ways data (it uses 2 kinds there). */
+const expectedCounted = (step, stageIndex) => {
+  const ways = chooseWays(step, null).length > 1;
+  const sec = (size, firstTry, allTry) => Array.from({ length: size }, (_, c) => (allTry || (firstTry && c === 0) ? 'try' : 'alone'));
+  return [...sec(4, true, stageIndex === 0), ...sec(4, ways, false), ...sec(2, false, false)];
+};
 
 /** Every activity the sweep looks at: each stage, 50 seeds, show me on and off, plus reviews. */
 function* activities() {
@@ -106,12 +114,20 @@ test('sweep: every stage of every step builds valid items (50 seeds, show me on 
   const failures = new Map(); // one message per step and stage, so a run lists everything that is wrong
   for (const { step, i, label, activity, review } of activities()) {
     try {
-    assert.equal(activity.items.length, 3, `${label}: items`);
     assert.equal(activity.stageIndex, i, `${label}: stage`);
-    const modes = activity.items.map((it) => it.mode);
-    if (review) assert.deepEqual(modes, ['alone', 'alone', 'alone'], label);
-    else if (activity.showMe) assert.deepEqual(modes, ['show', 'try', 'try'], label);
-    else assert.ok(modes.every((m) => m === (i === 0 ? 'try' : 'alone')), label);
+    if (review) {
+      assert.equal(activity.items.length, 3, `${label}: items`);
+      assert.deepEqual(activity.items.map((it) => it.mode), ['alone', 'alone', 'alone'], label);
+    } else {
+      const counted = activity.items.filter((it) => it.mode !== 'show');
+      assert.equal(counted.length, 10, `${label}: counted items`);
+      assert.deepEqual(counted.map((it) => it.section), [1, 1, 1, 1, 2, 2, 2, 2, 3, 3], `${label}: sections`);
+      assert.deepEqual(counted.map((it) => it.mode), expectedCounted(step, i), label);
+      assert.ok(activity.items.every((it) => it.section >= 1 && it.section <= 3), `${label}: section range`);
+      const shows = activity.items.filter((it) => it.mode === 'show');
+      assert.equal(shows.length, (activity.showMe ? 1 : 0) + (chooseWays(step, null).length > 1 ? 1 : 0), `${label}: show items`);
+      shows.forEach((it) => assert.equal(activity.items[activity.items.findIndex((x) => x.section === it.section)], it, `${label}: show leads its section`));
+    }
     activity.items.forEach((item, k) => checkItem(step, i, item, `${label} item ${k}`));
     } catch (err) {
       const key = `${step.id}/${i}/${String(err.message).slice(0, 25)}`;
@@ -180,6 +196,6 @@ test('graph: every grade in the map has a first step a new child can start', () 
     assert.equal(step.grade, g, `grade ${g}: first step ${step.id} is from grade ${step.grade}`);
     assert.equal(next.showMe, true);
     const a = buildActivity(step, null, { grade: g, showMe: next.showMe, seed: 1 });
-    assert.equal(a.items.length, 3);
+    assert.equal(a.items.filter((it) => it.mode !== 'show').length, 10);
   }
 });

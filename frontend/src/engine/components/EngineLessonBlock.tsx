@@ -11,12 +11,19 @@ import { groupEngineItems, type EngineLessonItem, type EngineLessonPlan } from '
 import { usesBallGame } from '../packs/maths/numberSense/sorting'
 import { ladderLevelOf } from '../packs/maths/numberSense/items'
 import { hasWaysSpec } from '../ways/WaysTool'
+import { ActivityBar, ActivityProgressContext } from '../core/ActivityProgress'
+import { SectionCelebration } from './SectionCelebration'
+
+/** A 10-question activity: 3 sections of 4, 4 and 2 questions; Vibe celebrates after question 4 and 8. */
+const CELEBRATE_MARKS = [4, 8]
+const SECTION_CELEBRATION_MS = 1800
+const FINAL_CELEBRATION_MS = 2600
 
 /** A wrong pick: the kind, the item, and the tapped value when the tool reports one. */
 export type ItemMistake = { kind: string; itemId?: string; value?: number; mistake?: string }
 export type ItemResult = { correct: boolean; hinted: boolean; ms?: number; mistakes?: ItemMistake[] }
 
-type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean; /** Grade 1 colour sorting: one self-playing game (its own demo, guided turn, three alone, ending). */ ball?: boolean }
+type Step = { item: EngineLessonItem; kind: 'watch' | 'turn' | 'solo'; rescue?: boolean; /** Sectioned activity: the section, and how many counted questions came before this step. */ section?: number; before?: number; /** A section that plays as one exercise game: how many questions it holds. */ counted?: number; /** Grade 1 colour sorting: one self-playing game (its own demo, guided turn, three alone, ending). */ ball?: boolean }
 
 /** Is this item the Grade 1 colour-sorting ball game? (the same test the sorting tool uses) */
 const isBallGame = (item: EngineLessonItem, grade?: number) => item.tool === 'sorting' && usesBallGame({ task: item.task, grade: item.grade ?? grade ?? 1, level: ladderLevelOf('sorting', (item.task ?? 'sort_rule') as never) })
@@ -53,8 +60,34 @@ export const EngineLessonBlock = ({
   /** Show a short brain break after the last activity, before onDone. The step path turns it off and counts its own sittings. */
   breakAtEnd?: boolean
 }) => {
+  const sectioned = plan.items.some((i) => i.section)
+  const totalQuestions = plan.items.filter((i) => i.mode !== 'show').length
   const [steps, setSteps] = useState<Step[]>(() => {
     const out: Step[] = []
+    if (sectioned) {
+      // One activity of 10 questions in sections: a section whose items play on the exercise templates is one game
+      // (demo, together, alone; the last section of 2 starts alone), the others play item by item.
+      let before = 0
+      const bySection = new Map<number, EngineLessonItem[]>()
+      for (const it of plan.items) bySection.set(it.section ?? 1, [...(bySection.get(it.section ?? 1) ?? []), it])
+      for (const [section, list] of [...bySection.entries()].sort((a, b) => a[0] - b[0])) {
+        const counted = list.filter((i) => i.mode !== 'show').length
+        const first = list[0]
+        if (first && (isBallGame(first, grade) || isShellGame(first))) {
+          const lead = list.some((i) => i.mode === 'show')
+          const game = { turns: Math.max(1, lead ? counted - 1 : counted), startTurn: lead ? 0 : 2, intro: section === 1, celebrateMs: before + counted >= totalQuestions ? FINAL_CELEBRATION_MS : SECTION_CELEBRATION_MS }
+          out.push({ item: { ...first, game }, kind: 'turn', ball: true, section, before, counted })
+        } else {
+          let done = before
+          for (const it of list) {
+            out.push({ item: it, kind: it.mode === 'show' ? 'watch' : it.mode === 'alone' ? 'solo' : 'turn', section, before: done })
+            if (it.mode !== 'show') done += 1
+          }
+        }
+        before += counted
+      }
+      return out
+    }
     for (const g of groupEngineItems(plan)) {
       // the ball game has the demo and the guided turn built in, so the show and try items collapse into one game
       const first = g.show ?? g.tries[0]
@@ -71,11 +104,12 @@ export const EngineLessonBlock = ({
   const [index, setIndex] = useState(0)
   const [finished, setFinished] = useState(false)
   const [breaking, setBreaking] = useState(false)
+  const [celebrating, setCelebrating] = useState(false)
   const results = useRef<StepResult[]>([])
   const mistakes = useRef(0)
   const mistakeLog = useRef<ItemMistake[]>([])
 
-  const sendEvidence = (item: EngineLessonItem): boolean => {
+  const sendEvidence = (item: EngineLessonItem, game = false): boolean => {
     const rs = results.current
     const missed = mistakes.current
     results.current = []
@@ -83,6 +117,13 @@ export const EngineLessonBlock = ({
     const log = mistakeLog.current
     mistakeLog.current = []
     for (const r of rs) if (r.outcome === 'wrong' && r.errorKind) log.push({ kind: r.errorKind, itemId: item.id, ...(r.mistake ? { mistake: r.mistake } : {}) })
+    if (game && rs.length > 1) {
+      // an exercise game holds several questions: each one is saved on its own
+      rs.forEach((r, k) => {
+        onItemResult?.({ ...item, mode: r.mode === 'alone' ? 'alone' : 'try' }, { correct: r.outcome === 'correct', hinted: (r.hintsUsed || 0) > 0, ms: r.ms || 0, mistakes: k === rs.length - 1 ? log : [] })
+      })
+      return rs.every((r) => r.outcome === 'correct')
+    }
     const correct = rs.length > 0 ? rs.every((r) => r.outcome === 'correct') : missed === 0
     onItemResult?.(item, {
       correct,
@@ -116,6 +157,7 @@ export const EngineLessonBlock = ({
       </div>
     )
   }
+  if (celebrating) return <SectionCelebration />
   const step = steps[Math.min(index, steps.length - 1)]
   const isLast = index >= steps.length - 1
   const story = step.item.story || steps.find((s) => s.item.outcomeIndex === step.item.outcomeIndex && s.item.story)?.item.story
@@ -125,6 +167,13 @@ export const EngineLessonBlock = ({
     if (isLast) {
       if (breakAtEnd) setBreaking(true)
       else onDone?.()
+    } else if (sectioned && !step.ball && step.section !== undefined && steps[index + 1].section !== step.section) {
+      // a section just ended: Vibe celebrates in the centre for a moment, then the next section starts
+      setCelebrating(true)
+      window.setTimeout(() => {
+        setCelebrating(false)
+        setIndex((i) => i + 1)
+      }, SECTION_CELEBRATION_MS)
     } else setIndex((i) => i + 1)
   }
 
@@ -136,7 +185,7 @@ export const EngineLessonBlock = ({
         mistakeLog.current.push({ kind: String(e.mistake).slice(0, 40), itemId: step.item.id, value: e.tapped })
       }
       else if (e.type === 'finished') {
-        const correct = sendEvidence(step.item)
+        const correct = sendEvidence(step.item, !!step.ball)
         if (!correct && !step.ball && (step.kind === 'turn' || step.kind === 'solo')) insertRescue(step.item)
       }
     }
@@ -148,9 +197,11 @@ export const EngineLessonBlock = ({
   if (focus && step.ball) {
     return (
       <SystemDrivenContext.Provider value={systemDriven}>
-        <PlayShell>
-          <EngineTool key={step.item.id} item={step.item} modes={['try']} autoStart grade={grade} onEvent={onToolEvent} />
-        </PlayShell>
+        <ActivityProgressContext.Provider value={sectioned ? { before: step.before ?? 0, total: totalQuestions, marks: CELEBRATE_MARKS, final: (step.before ?? 0) + (step.counted ?? 0) >= totalQuestions } : null}>
+          <PlayShell>
+            <EngineTool key={step.item.id} item={step.item} modes={['try']} autoStart grade={grade} onEvent={onToolEvent} />
+          </PlayShell>
+        </ActivityProgressContext.Provider>
       </SystemDrivenContext.Provider>
     )
   }
@@ -172,7 +223,7 @@ export const EngineLessonBlock = ({
       <SystemDrivenContext.Provider value={systemDriven}>
         <FocusShell
           title={focus.title}
-          center={<ProgressDots index={index} total={steps.length} />}
+          center={sectioned ? <ActivityBar answered={step.before ?? 0} total={totalQuestions} marks={CELEBRATE_MARKS} /> : <ProgressDots index={index} total={steps.length} />}
           right={label ? <ModePill label={label} tone="sun" /> : <span />}
           footer={
             <>
