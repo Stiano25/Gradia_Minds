@@ -9,6 +9,7 @@ import { useRounds } from '../templates/shared'
 import { StoryTemplate, type StoryRound } from '../templates/StoryTemplate'
 import { TapTemplate, type TapMode, type TapRound } from '../templates/TapTemplate'
 import type { ToolEvent } from '../tools/events'
+import { SceneArt, type SceneName } from '../scenes/Scene'
 import { makeRound, resolveMode, stripArt, type Made, type Template, type Way } from './buildRounds'
 import { STEP_CONTENT } from './stepContent'
 
@@ -21,6 +22,8 @@ const BUBBLES: Record<'drag' | 'tap' | 'draw', { demo: string; together: string;
   tap: { demo: 'Watch me.', together: 'Tap with me.', alone: 'Now you.', done: 'Well done!' },
   draw: { demo: 'Watch me.', together: 'Draw with me.', alone: 'Now you.', done: 'Well done!' },
 }
+/** Which scene art sits behind each step setting (Scene.tsx is 400 x 240; the story board is 1000 x 600, so x2.5). */
+const SCENE_ART: Record<'market' | 'yard' | 'school' | 'home', SceneName> = { market: 'kitchen', yard: 'clothesline', school: 'desk', home: 'kitchen' }
 const plain = (s: string) => s.replace(/\*/g, '')
 
 /**
@@ -76,7 +79,11 @@ export const WaysTool = ({ item, onEvent }: { item: Partial<EngineLessonItem>; o
         {template === 'story' ? (
           <>
             <rect x={-2000} y={-2000} width={6000} height={6000} fill={BACKDROP[spec.scene]} />
-            <rect x={-2000} y={520} width={6000} height={4000} fill="#000000" fillOpacity={0.05} />
+            <g transform="scale(2.5)">
+              <SceneArt name={SCENE_ART[spec.scene]} />
+            </g>
+            {/* a light wash so items and targets stay readable over the art */}
+            <rect x={0} y={0} width={1000} height={600} fill="#FFFFFF" fillOpacity={0.4} />
           </>
         ) : null}
         {s ? <g transform="translate(500 90)">{s}</g> : null}
