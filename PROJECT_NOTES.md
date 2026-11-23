@@ -73,3 +73,9 @@ Open product decisions:
 
 ## Teaching ways data (Grade 1)
 `backend/engine/skillMap/waysGrade1.js` holds the three ways, hard ladder, step-back list and wrong-answer meanings for the 35 Grade 1 steps (1C0 has none: not in the doc). Not wired into `ways` on steps yet: the lesson UI must report a `way` per round first, or steps could never finish. Grades 2 and 3 loaded the same way in `waysGrade2.js` (32 steps) and `waysGrade3.js` (28 steps); `waysForStep` in the skill map index looks across all three. Template and mode per way were picked by keyword from the doc text, so skim them when the templates thread lands. `ways` is still off on steps.
+
+## Landing page rebuild (23 Nov 2026, branch claude/project-thread-dnoi3s)
+- All old landing sections deleted and rebuilt (`frontend/src/pages/landing/sections/`, styles in `home.css`). Login, sign-up and demo accounts untouched.
+- Sections: floating-pill navbar; hero where the headline is fitted to one width per line and Kai stands on it; "See how Gradia picks the next step" (parent taps what the child did, the step number rolls like an odometer, a plain-words note is written); one scroll-lit statement; dark Kai quote ("Not quite yet. Let's look again.") with Kai changing state; final call with soft drifting light; footer. Sections stack as rounded sheets.
+- Hero H1 goes well above the 72px spec on purpose (up to 168px fitted). "I have an account" appears once (navbar), per the coordinator's note, not in the footer.
+- Not checked on a real phone. Screenshots were taken in a headless browser at 1440, 768 and 390.
