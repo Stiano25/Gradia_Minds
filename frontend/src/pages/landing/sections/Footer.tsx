@@ -20,6 +20,7 @@ export const Footer = () => (
         <h3>Start</h3>
         <ul>
           <li><Link to="/signup">Get started</Link></li>
+          <li><Link to="/login">I have an account</Link></li>
         </ul>
       </div>
     </div>

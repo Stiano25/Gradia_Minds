@@ -76,6 +76,6 @@ Open product decisions:
 
 ## Landing page rebuild (23 Nov 2026, branch claude/project-thread-dnoi3s)
 - All old landing sections deleted and rebuilt (`frontend/src/pages/landing/sections/`, styles in `home.css`). Login, sign-up and demo accounts untouched.
-- Sections: floating-pill navbar; hero where the headline is fitted to one width per line and Kai stands on it; "See how Gradia picks the next step" (parent taps what the child did, the step number rolls like an odometer, a plain-words note is written); one scroll-lit statement; dark Kai quote ("Not quite yet. Let's look again.") with Kai changing state; final call with soft drifting light; footer. Sections stack as rounded sheets.
+- Hero (revised after Duolingo comparison): Kai cluster (live Kai plus four outfit Kais from the locked outfit set in public/kai/outfits), the subline as the main centred text, stacked 3D "Get started" and outlined "I have an account". Navbar is just the centred logo. Phone budget at 385x629: logo 60, cluster about 240, text about 120, buttons 52+12+52. Other sections: see below.
 - Hero H1 goes well above the 72px spec on purpose (up to 168px fitted). "I have an account" appears once (navbar), per the coordinator's note, not in the footer.
 - Not checked on a real phone. Screenshots were taken in a headless browser at 1440, 768 and 390.

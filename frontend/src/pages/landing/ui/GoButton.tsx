@@ -8,8 +8,8 @@ const Liquid = () => (
   </span>
 )
 
-type Common = { variant?: 'green' | 'yellow'; full?: boolean; arrow?: boolean; className?: string }
-const cls = (v?: string, full?: boolean, extra?: string) => `g-btn ${v === 'yellow' ? 'g-btn--yellow' : ''} ${full ? 'g-btn--full' : ''} ${extra ?? ''}`
+type Common = { variant?: 'green' | 'yellow' | 'line'; full?: boolean; arrow?: boolean; className?: string }
+const cls = (v?: string, full?: boolean, extra?: string) => `g-btn ${v === 'yellow' ? 'g-btn--yellow' : v === 'line' ? 'g-btn--line' : ''} ${full ? 'g-btn--full' : ''} ${extra ?? ''}`
 
 export const GoLink = ({ to, children, variant, full, arrow = true, className }: Common & { to: string; children: ReactNode }) => (
   <Link to={to} className={cls(variant, full, className)}>

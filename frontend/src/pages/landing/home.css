@@ -2,64 +2,69 @@
 .landing { background: #FFF6DB; overflow-x: clip; }
 .landing main { position: relative; }
 
-/* ---------- navbar ---------- */
-.h-nav { position: fixed; inset: 0 0 auto; z-index: 40; padding: 0 16px; pointer-events: none; }
-@media (min-width: 768px) { .h-nav { padding: 0 48px; } }
-@media (min-width: 1200px) { .h-nav { padding: 0 64px; } }
-.h-nav__bar {
-  pointer-events: auto; max-width: 1200px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  border-radius: 999px; background: rgba(255,255,255,0); box-shadow: 0 0 0 rgba(0,0,0,0);
-  transition: background-color .25s ease, box-shadow .25s ease, margin .25s ease, padding .25s ease, height .25s ease, backdrop-filter .25s ease;
-}
-@media (min-width: 768px) { .h-nav__bar { height: 72px; } }
-.h-nav[data-solid="true"] .h-nav__bar {
-  height: 56px; margin: 8px auto 0; max-width: 1216px; padding: 0 12px 0 20px;
-  background: rgba(255,255,255,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--l1);
-}
-.h-nav__link { display: inline-flex; align-items: center; gap: 8px; min-height: 56px; white-space: nowrap; font: 600 16px/1 var(--g-font-head); color: var(--g-ink); text-decoration: none; }
-@media (min-width: 768px) { .h-nav__link { font-size: 18px; } }
-.h-nav__link:hover span { text-decoration: underline; text-underline-offset: 4px; }
+/* ---------- navbar: just the centred logo ---------- */
+.h-nav { position: absolute; inset: 0 0 auto; z-index: 40; height: 60px; display: flex; align-items: center; justify-content: center; }
+@media (min-width: 768px) { .h-nav { height: 72px; } }
 
 /* ---------- shared ---------- */
 .h-reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1); }
 .h-reveal.is-in { opacity: 1; transform: none; }
 .landing h1, .landing h2 { font-family: var(--g-font-head); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
 
-/* ---------- hero: the headline is the ground, Kai stands on it ---------- */
+/* ---------- hero: Kai in her outfits, then the line, then two buttons ---------- */
 .h-hero {
-  --nav: 64px; --kai: 150px;
+  --nav: 60px;
   position: relative; overflow: hidden; display: flex; min-height: 100svh;
-  padding: calc(var(--nav) + var(--kai) + 20px) 16px 112px;
+  padding: var(--nav) 16px 68px;
   background: #E3F7EC;
 }
-@media (min-width: 768px) { .h-hero { --nav: 72px; --kai: 210px; padding-inline: 48px; } }
-@media (min-width: 1200px) { .h-hero { --kai: 340px; padding-inline: 64px; } }
+@media (min-width: 768px) { .h-hero { --nav: 72px; padding-inline: 48px; } }
+@media (min-width: 1200px) { .h-hero { padding-inline: 64px; } }
 .h-hero__bg {
   position: absolute; inset: 0;
   background:
-    radial-gradient(46% 42% at 22% 14%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 100%),
+    radial-gradient(48% 44% at 50% 30%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 100%),
     radial-gradient(60% 55% at 96% 104%, #A9E4C2 0%, rgba(169,228,194,0) 100%),
-    radial-gradient(40% 50% at 100% 0%, rgba(255,246,219,.75) 0%, rgba(255,246,219,0) 100%),
+    radial-gradient(40% 50% at 0% 0%, rgba(255,246,219,.8) 0%, rgba(255,246,219,0) 100%),
     linear-gradient(165deg, #EBFAF1 0%, #D4F2E1 100%);
 }
-.h-hero__inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; align-content: start; }
-@media (min-width: 900px) {
-  .h-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 56px; align-items: end; align-content: end; }
+.h-hero__inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.h-hero__text { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.h-hero h1 {
+  margin: 0; max-width: 24ch; color: #026B33; text-wrap: balance;
+  font: 600 clamp(21px, min(6vw, 3.9svh), 26px)/1.25 var(--g-font-head); letter-spacing: -0.015em;
 }
-.h-hero__stack { position: relative; min-width: 0; }
-.h-hero__h1 { margin: 0; line-height: 1; color: var(--g-ink); }
-.h-fit { position: relative; display: block; }
-.h-fit__line { display: block; width: max-content; line-height: .88; letter-spacing: -0.03em; white-space: nowrap; font-weight: 600; font-family: var(--g-font-head); }
-.h-hero__kai {
-  position: absolute; left: 56%; bottom: 100%; z-index: 2;
-  height: var(--kai); width: calc(var(--kai) * .68); margin-bottom: calc(var(--kai) * -.085); transform: translateX(-50%);
+.h-hero__btns { width: 100%; max-width: 420px; margin-top: 16px; display: grid; gap: 12px; }
+.h-hero__btns .g-btn { width: 100%; }
+@media (max-height: 700px) { .h-hero__btns .g-btn { min-height: 52px; } .h-hero__btns { margin-top: 12px; } }
+@media (min-width: 768px) {
+  .h-hero__inner { gap: 20px; }
+  .h-hero h1 { font-size: clamp(28px, 3.6vw, 36px); max-width: 26ch; }
+  .h-hero__btns { margin-top: 24px; }
 }
-.h-hero__sub { margin: 0; font-size: 18px; line-height: 28px; max-width: 34ch; color: var(--g-ink); }
-@media (min-width: 768px) { .h-hero__sub { font-size: 20px; line-height: 30px; } }
-.h-hero__cta { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.h-hero__cta .g-btn { width: 100%; }
-@media (min-width: 560px) { .h-hero__cta .g-btn { width: auto; } }
-.h-hero__grades { margin: 0; font-size: 16px; line-height: 24px; color: var(--g-ink-70); }
+@media (min-width: 1100px) {
+  .h-hero__inner { flex-direction: row; justify-content: space-between; gap: 48px; }
+  .h-hero__text { flex: 0 0 440px; }
+  .h-hero h1 { font-size: 36px; line-height: 1.22; max-width: none; }
+}
+
+/* the cluster: live Kai in the middle, four outfit Kais around her */
+.h-cl { --h: clamp(190px, min(41svh, calc((100vw - 40px) / 1.5)), 300px); position: relative; flex: none; width: calc(var(--h) * 1.5); height: var(--h); }
+@media (min-width: 768px) { .h-cl { --h: clamp(260px, 38svh, 360px); } }
+@media (min-width: 1100px) { .h-cl { --h: min(500px, 58svh); width: calc(var(--h) * 1.62); } }
+.h-cl__live { position: absolute; left: 50%; bottom: 0; z-index: 5; width: calc(var(--h) * .68); height: var(--h); transform: translateX(-50%); }
+.h-cl__fig {
+  --r: 0deg; position: absolute; bottom: 0; width: auto; aspect-ratio: 540 / 1000; user-select: none; pointer-events: none;
+  transform-origin: 50% 100%; opacity: 0; animation: h-pop .6s cubic-bezier(.3,1.5,.5,1) forwards;
+}
+.h-cl__fig--near-l, .h-cl__fig--near-r { height: calc(var(--h) * .78); z-index: 4; }
+.h-cl__fig--far-l, .h-cl__fig--far-r { height: calc(var(--h) * .6); bottom: calc(var(--h) * .1); z-index: 2; filter: saturate(.95) brightness(.98); }
+.h-cl__fig--near-l { left: 8%; --r: -5deg; animation-delay: .35s; }
+.h-cl__fig--near-r { right: 8%; --r: 5deg; animation-delay: .5s; }
+.h-cl__fig--far-l { left: 0; --r: -8deg; animation-delay: .2s; }
+.h-cl__fig--far-r { right: 0; --r: 8deg; animation-delay: .65s; }
+@keyframes h-pop { from { opacity: 0; transform: translateY(28px) scale(.85) rotate(var(--r)); } to { opacity: 1; transform: rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .h-cl__fig { opacity: 1; animation: none; transform: rotate(var(--r)); } }
 
 /* ---------- try a step: a raised sheet that slides over the hero ---------- */
 .h-try {
