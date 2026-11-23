@@ -13,7 +13,7 @@ export const Signup = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [grade, setGrade] = useState('')
+  const [grade, setGrade] = useState(() => new URLSearchParams(window.location.search).get('grade') ?? '')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)

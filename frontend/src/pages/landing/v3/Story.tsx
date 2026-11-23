@@ -1,13 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { GoLink } from '../ui/GoButton'
 import { Kai, type KaiHandle, type KaiState } from '../ui/Kai'
 import { Reveal } from '../sections/Reveal'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const H1 = 'Learning that fits your child.'.split(' ')
 const STEPS = ['Your child does a short lesson.', 'Gradia picks the next step.', 'You see how they are doing.']
 const STEP_KAI: KaiState[] = ['happy', 'thinking', 'proud']
 const QUOTE = "Not quite yet. Let's look again.".split(' ')
@@ -22,7 +20,7 @@ export const Story = () => {
   const root = useRef<HTMLElement>(null)
   const kai = useRef<KaiHandle>(null)
   const quoteRef = useRef<HTMLDivElement>(null)
-  const [tone, setTone] = useState<'mint' | 'cream'>('mint')
+  const [tone, setTone] = useState<'mint' | 'cream'>('cream')
   const [count, setCount] = useState(0)
 
   // ---- liquid drop along the rail (scroll-linked) ----
@@ -88,9 +86,7 @@ export const Story = () => {
         settle = gsap.delayedCall(0.18, () => { gsap.to(drop, { scaleX: 1, scaleY: 1, duration: 0.4, overwrite: 'auto' }) })
       },
     })
-    // tone back to mint above the first step
-    const top = ScrollTrigger.create({ trigger: layer, start: 'top 45%', onLeaveBack: () => setTone('mint') })
-    return () => { st.kill(); top.kill(); gsap.killTweensOf([drop, bar, ...fills]) }
+    return () => { st.kill(); gsap.killTweensOf([drop, bar, ...fills]) }
   }, [])
 
   // ---- quote types in; Kai thinks, then encourages ----
@@ -127,24 +123,10 @@ export const Story = () => {
       <div className="relative mx-auto max-w-[1200px] px-4 md:px-16 lg:grid lg:grid-cols-[5fr_7fr] lg:gap-12">
         {/* Kai: sticky companion */}
         <div className="g-story__kai sticky top-16 lg:top-0 z-30 lg:h-svh flex items-end justify-center -mx-4 px-4 lg:mx-0 lg:px-0">
-          <Kai ref={kai} title="Kai" initial="greeting" delay={600} className="h-[150px] w-[102px] lg:h-[min(560px,78svh)] lg:w-[min(380px,53svh)] lg:mb-[7svh]" />
+          <Kai ref={kai} title="Kai" initial="idle" className="h-[150px] w-[102px] lg:h-[min(560px,78svh)] lg:w-[min(380px,53svh)] lg:mb-[7svh]" />
         </div>
 
-        <div className="relative lg:pt-[72px]">
-          {/* 1. promise */}
-          <div className="min-h-[calc(100svh-64px-150px)] lg:min-h-svh flex flex-col justify-center py-8 lg:py-0">
-            <h1 className="text-[color:var(--g-ink)] [font-size:var(--h1-size)] [line-height:var(--h1-lh)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }} aria-label="Learning that fits your child.">
-              {H1.map((w, i) => (<span key={i} aria-hidden="true"><span className="g-word" style={{ ['--i' as string]: i }}>{w}</span>{' '}</span>))}
-            </h1>
-            <p className="g-after mt-5 md:mt-6 max-w-[30em] text-[18px] leading-[28px] md:text-[20px] md:leading-[30px] text-[color:var(--g-ink)]/85" style={{ ['--d' as string]: '420ms' }}>
-              Short, hands-on lessons. Gradia watches each answer and picks the next step. You see how your child grows.
-            </p>
-            <div className="g-after mt-7 md:mt-9 flex flex-col items-stretch lg:items-start" style={{ ['--d' as string]: '560ms' }}>
-              <GoLink to="/signup" className="lg:min-w-[240px] lg:self-start">Get started</GoLink>
-              <p className="mt-3 text-[16px] leading-[24px] text-[color:var(--g-ink-70)] text-center lg:text-left">Now for Grades 1 to 3.</p>
-            </div>
-          </div>
-
+        <div className="relative">
           {/* 2. how it works: a rail with a liquid drop */}
           <div className="relative pt-6">
             <p className="text-[16px] leading-[24px] font-semibold uppercase tracking-[0.12em] text-[color:var(--g-deep)]">How it works</p>
