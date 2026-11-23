@@ -1,43 +1,85 @@
-import { Gauge, Timer, Heart, MessageSquareText } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Reveal } from './Reveal'
+import { Kai, type KaiHandle } from '../ui/Kai'
+
+const QUOTE = "Not quite yet. Let's look again.".split(' ')
 
 const points = [
-  { Icon: Gauge, tile: '#FFF4CF', title: "Goes at your child's pace", text: 'Easy steps first, harder ones only when your child is ready.' },
-  { Icon: Timer, tile: '#FFE6DE', title: 'Short and friendly', text: 'Quick lessons that fit into a busy day.' },
-  { Icon: Heart, tile: '#FFFFFF', title: 'Kind about mistakes', text: '"Not quite yet. Let\'s look again." No scolding, ever.' },
-  { Icon: MessageSquareText, tile: '#E3F6F1', title: 'Clear for parents', text: 'You see what is going well and what helps next, in plain words.' },
+  { title: "Goes at your child's pace.", text: 'Harder steps come when they are ready.' },
+  { title: 'Clear for parents.', text: 'You see what helps next.' },
 ]
 
-export const WhyGradia = () => (
-  <section
-    className="relative overflow-hidden py-16 md:py-24"
-    style={{ background: 'linear-gradient(160deg, #CFF1DC 0%, #E3F6F1 100%)' }}
-  >
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.08]" style={{ backgroundImage: 'url(/brand/gradia/grain.png)' }} />
-    <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[color:var(--g-green)] opacity-15 blur-3xl" />
+export const WhyGradia = () => {
+  const ref = useRef<HTMLDivElement>(null)
+  const kai = useRef<KaiHandle>(null)
+  const [count, setCount] = useState(0)
 
-    <div className="relative mx-auto max-w-[1200px] px-4 md:px-16">
-      <Reveal>
-        <h2 className="max-w-[16em] text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600, letterSpacing: '-0.025em' }}>
-          Made for how children really learn
-        </h2>
-      </Reveal>
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduce || typeof IntersectionObserver === 'undefined') { setCount(QUOTE.length); return }
+    let timer: number
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return
+      io.disconnect()
+      kai.current?.play('thinking')
+      let n = 0
+      const tick = () => {
+        n += 1
+        setCount(n)
+        if (n < QUOTE.length) timer = window.setTimeout(tick, 70 + 120)
+        else timer = window.setTimeout(() => kai.current?.play('encouraging'), 350)
+      }
+      timer = window.setTimeout(tick, 400)
+    }, { threshold: 0.45 })
+    io.observe(el)
+    return () => { io.disconnect(); window.clearTimeout(timer) }
+  }, [])
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-        {points.map(({ Icon, tile, title, text }, i) => (
-          <Reveal key={title} delay={(i % 2) * 120}>
-            <div className="flex h-full items-start gap-5 rounded-3xl bg-white/70 p-6 md:p-8" style={{ boxShadow: '0 10px 28px rgba(3,138,67,0.10)' }}>
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full" style={{ background: tile, boxShadow: tile === '#FFFFFF' ? '0 0 0 2px #CFF1DC' : undefined }}>
-                <Icon size={32} strokeWidth={2} color="#14111F" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="text-[24px] leading-[30px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }}>{title}</h3>
-                <p className="mt-2 text-[18px] leading-[28px] text-[color:var(--g-ink)]/80">{text}</p>
-              </div>
-            </div>
-          </Reveal>
-        ))}
+  return (
+    <section
+      className="relative z-10 pt-24 pb-28 md:pt-32 md:pb-36"
+      style={{ background: 'radial-gradient(120% 100% at 15% 0%, #FFFFFF 0%, #FBFEFC 50%, #F1F9F4 100%)' }}
+    >
+      <div aria-hidden="true" className="g-grain g-grain--soft" />
+      <div className="relative mx-auto max-w-[1200px] px-4 md:px-16 grid gap-10 md:gap-16 lg:grid-cols-12 items-center">
+        <div
+          ref={ref}
+          className="g-l1 relative lg:col-span-5 overflow-hidden rounded-[32px] px-6 pt-8 pb-0 md:px-10 md:pt-10"
+          style={{ background: 'radial-gradient(120% 90% at 20% 10%, #F3FCF6 0%, #E7F9EE 50%, #D6F3E2 100%)' }}
+        >
+          <div aria-hidden="true" className="g-grain" />
+          <blockquote className="relative m-0">
+            <p
+              className="text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] text-[color:var(--g-ink)] [text-wrap:balance]"
+              style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600, letterSpacing: '-0.025em' }}
+              aria-label="Not quite yet. Let's look again."
+            >
+              {QUOTE.map((w, i) => (
+                <span key={i} aria-hidden="true" style={{ opacity: i < count ? 1 : 0, transition: 'opacity .25s ease-out' }}>{w}{' '}</span>
+              ))}
+            </p>
+            <p className="mt-3 text-[16px] leading-[24px] text-[color:var(--g-ink-70)]">What Kai says after a mistake.</p>
+          </blockquote>
+          <div className="relative flex justify-center">
+            <Kai ref={kai} title="Kai thinking" waitForPlay className="mt-2 h-[220px] w-[150px] md:h-[280px] md:w-[190px] -mb-1" />
+          </div>
+        </div>
+
+        <ul className="lg:col-span-7 m-0 list-none p-0 lg:pl-6">
+          {points.map((p, i) => (
+            <li key={p.title} className={i === 0 ? '' : 'border-t border-[color:var(--g-ink)]/10'}>
+              <Reveal delay={i * 80}>
+                <div className="py-8 md:py-10">
+                  <h3 className="text-[26px] leading-[32px] md:text-[32px] md:leading-[38px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600, letterSpacing: '-0.02em' }}>{p.title}</h3>
+                  <p className="mt-2 text-[18px] leading-[28px] md:text-[20px] md:leading-[30px] text-[color:var(--g-ink)]/80">{p.text}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  </section>
-)
+    </section>
+  )
+}

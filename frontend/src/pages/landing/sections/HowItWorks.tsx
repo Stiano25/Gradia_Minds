@@ -1,69 +1,124 @@
-import { Fragment } from 'react'
-import { BookOpen, Route, ChartLine, ChevronRight } from 'lucide-react'
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Reveal } from './Reveal'
 
-const steps = [
-  { n: 1, Icon: BookOpen, tile: '#DDF6E7', title: 'Your child plays a short lesson', text: 'A few minutes of maths, with Kai guiding every step.' },
-  { n: 2, Icon: Route, tile: '#FFF4CF', title: 'Gradia picks the next step', text: 'It sees what your child knows and what needs more practice.' },
-  { n: 3, Icon: ChartLine, tile: '#FFE6DE', title: 'You see how they are doing', text: 'Plain words and real numbers, so you know how to help.' },
-]
+gsap.registerPlugin(ScrollTrigger)
 
-export const HowItWorks = () => (
-  <section
-    className="relative overflow-hidden py-16 md:py-24"
-    style={{ background: 'linear-gradient(180deg, #F6FCF9 0%, #E3F6F1 100%)' }}
-  >
-    <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-32 h-[26rem] w-[26rem] rounded-full bg-[color:var(--g-green)] opacity-15 blur-3xl" />
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -right-24 h-[24rem] w-[24rem] rounded-full bg-[color:var(--g-yellow)] opacity-20 blur-3xl" />
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'url(/brand/gradia/grain.png)' }} />
+const steps = ['Your child does a short lesson.', 'Gradia picks the next step.', 'You see how they are doing.']
 
-    <div className="relative mx-auto max-w-[1200px] px-4 md:px-16">
-      <Reveal className="text-center">
-        <h2 className="text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600, letterSpacing: '-0.025em' }}>
-          How Gradia works
-        </h2>
-        <p className="mt-2 text-[18px] leading-[28px] text-[color:var(--g-ink)]/80">Three simple steps, every day.</p>
-      </Reveal>
+export const HowItWorks = () => {
+  const root = useRef<HTMLDivElement>(null)
 
-      <div className="mt-10 md:mt-16 flex flex-col items-stretch gap-6 md:flex-row md:items-stretch md:gap-0">
-        {steps.map(({ n, Icon, tile, title, text }, i) => (
-          <Fragment key={n}>
-            <Reveal delay={i * 120} className="md:flex-1">
-              <div
-                className="h-full rounded-3xl bg-white p-6 md:p-8 flex flex-col items-start gap-4"
-                style={{ boxShadow: '0 12px 32px rgba(3,138,67,0.12)', marginTop: undefined }}
-              >
-                <div className="flex w-full items-start justify-between">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full" style={{ background: tile }}>
-                    <Icon size={32} strokeWidth={2} color="#14111F" aria-hidden="true" />
-                  </div>
-                  <div
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[color:var(--g-green)] text-[20px] text-[color:var(--g-ink)]"
-                    style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }}
-                    aria-label={`Step ${n}`}
-                  >
-                    {n}
-                  </div>
+  useLayoutEffect(() => {
+    const el = root.current
+    if (!el) return
+    const q = <T extends Element>(s: string) => Array.from(el.querySelectorAll<T>(s))
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fills = q<HTMLElement>('[data-fill]')
+    const panels = q<HTMLElement>('[data-panel]')
+    const bar = el.querySelector<HTMLElement>('[data-bar]')!
+    const drop = el.querySelector<HTMLElement>('[data-drop]')!
+    const layer = el.querySelector<HTMLElement>('[data-layer]')!
+
+    if (reduce) {
+      // no scroll motion: circles fill in turn once the section is on screen
+      gsap.set(drop, { autoAlpha: 0 })
+      gsap.set(bar, { scaleX: 1 })
+      const io = new IntersectionObserver((e) => {
+        if (e[0].isIntersecting) { fills.forEach((f, i) => gsap.to(f, { scale: 1, duration: 0.01, delay: i * 0.4 })); io.disconnect() }
+      })
+      io.observe(el)
+      return () => io.disconnect()
+    }
+
+    let pts: { x: number; y: number }[] = []
+    let L = 1, angle = 0, fr = [0, 0.5, 1]
+    const R = 32 // circle radius
+    const measure = () => {
+      const lr = layer.getBoundingClientRect()
+      pts = q<HTMLElement>('[data-circle]').map((c) => {
+        const r = c.getBoundingClientRect()
+        return { x: r.left - lr.left + r.width / 2, y: r.top - lr.top + r.height / 2 }
+      })
+      const dx = pts[2].x - pts[0].x, dy = pts[2].y - pts[0].y
+      L = Math.hypot(dx, dy); angle = (Math.atan2(dy, dx) * 180) / Math.PI
+      fr = pts.map((p) => Math.hypot(p.x - pts[0].x, p.y - pts[0].y) / L)
+      fills.forEach((f, i) => gsap.set(f, { x: pts[i].x - R, y: pts[i].y - R }))
+      gsap.set(bar, { x: pts[0].x, y: pts[0].y - 3, width: L, rotation: angle, transformOrigin: '0 50%' })
+    }
+
+    let lit = -1
+    const set = (p: number, v = 0) => {
+      const x = pts[0].x + (pts[2].x - pts[0].x) * p
+      const y = pts[0].y + (pts[2].y - pts[0].y) * p
+      const st = 1 + Math.min(Math.abs(v) / 1800, 0.9)
+      gsap.to(drop, { x: x - 15, y: y - 15, rotation: angle, scaleX: st, scaleY: 1 / Math.sqrt(st), duration: 0.25, overwrite: 'auto' })
+      gsap.set(bar, { scaleX: p })
+      fills.forEach((f, i) => {
+        const s = i === 0 ? 1 : Math.min(Math.max((p - (fr[i] - 0.08)) / 0.1, 0), 1)
+        gsap.set(f, { scale: s })
+      })
+      let cur = 0
+      fr.forEach((f, i) => { if (p >= f - 0.04) cur = i })
+      if (cur !== lit) { lit = cur; panels.forEach((pn, i) => pn.classList.toggle('g-lit', i === cur)) }
+    }
+
+    let settle: gsap.core.Tween | undefined
+    measure()
+    set(0)
+    const st = ScrollTrigger.create({
+      trigger: layer, start: 'top 72%', end: 'bottom 58%', scrub: 0.6, invalidateOnRefresh: true,
+      onRefresh: (self) => { measure(); set(self.progress) },
+      onUpdate: (self) => {
+        set(self.progress, self.getVelocity())
+        settle?.kill()
+        settle = gsap.delayedCall(0.18, () => { gsap.to(drop, { scaleX: 1, scaleY: 1, duration: 0.4, overwrite: 'auto' }) })
+      },
+    })
+    return () => { st.kill(); gsap.killTweensOf([drop, bar, ...fills]) }
+  }, [])
+
+  return (
+    <section
+      ref={root}
+      className="relative pt-28 md:pt-40 pb-20 md:pb-28"
+      style={{ background: 'radial-gradient(120% 90% at 20% 0%, #FFFDF4 0%, #FFF8E3 45%, #FFF1CC 100%)' }}
+    >
+      <div aria-hidden="true" className="g-grain" />
+      <div className="relative mx-auto max-w-[1200px] px-4 md:px-16">
+        <Reveal>
+          <h2 className="text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }}>
+            How it works
+          </h2>
+        </Reveal>
+
+        <div className="relative mt-10 md:mt-16">
+          {/* liquid layer: line, drop and number fills share one goo filter so they melt together */}
+          <div data-layer aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ filter: 'url(#g-goo)' }}>
+            <div className="absolute left-0 top-0 h-[6px] w-0 rounded-full bg-[color:var(--g-green)]" data-bar style={{ transformOrigin: '0 50%' }} />
+            {steps.map((_, i) => (
+              <div key={i} data-fill className="absolute left-0 top-0 h-16 w-16 rounded-full bg-[color:var(--g-green)]" style={{ transform: i === 0 ? undefined : 'scale(0)' }} />
+            ))}
+            <div data-drop className="absolute left-0 top-0 h-[30px] w-[30px] rounded-full bg-[color:var(--g-green)]" />
+          </div>
+          {/* guide track under the liquid */}
+          <ol className="relative grid gap-6 md:grid-cols-3 md:gap-10 list-none p-0 m-0">
+            {steps.map((text, i) => (
+              <li key={i} className="grid grid-cols-[64px_1fr] gap-x-5 md:block">
+                <div data-circle className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[color:var(--g-deep)]/35">
+                  <span className="text-[32px] leading-none text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }}>{i + 1}</span>
                 </div>
-                <h3 className="text-[24px] leading-[30px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }}>{title}</h3>
-                <p className="text-[18px] leading-[28px] text-[color:var(--g-ink)]/80">{text}</p>
-              </div>
-            </Reveal>
-            {i < steps.length - 1 && (
-              <div
-                aria-hidden="true"
-                className="hidden md:flex w-16 shrink-0 items-center justify-center"
-                style={{ marginTop: i === 0 ? '-24px' : '24px' }}
-              >
-                <div className="flex items-center text-[color:var(--g-deep)]">
-                  <div className="w-6 border-t-2 border-dashed border-[color:var(--g-deep)]" />
-                  <ChevronRight size={24} strokeWidth={2} />
-                </div>
-              </div>
-            )}
-          </Fragment>
-        ))}
+                <Reveal delay={i * 80} className="md:mt-6">
+                  <div data-panel className="g-lift rounded-3xl bg-white/85 px-6 py-6 md:py-8 md:min-h-[132px] flex items-center">
+                    <h3 className="text-[22px] leading-[28px] md:text-[26px] md:leading-[32px] text-[color:var(--g-ink)]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600 }}>{text}</h3>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
-    </div>
-  </section>
-)
+    </section>
+  )
+}

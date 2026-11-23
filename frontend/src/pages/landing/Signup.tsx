@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
+import { AuthShell } from './ui/AuthShell'
+import { GoSubmit } from './ui/GoButton'
 
 export const Signup = () => {
   const navigate = useNavigate()
@@ -14,6 +16,7 @@ export const Signup = () => {
   const [grade, setGrade] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [done, setDone] = useState(false)
 
   const [isParentRole, setIsParentRole] = useState(false)
 
@@ -55,6 +58,8 @@ export const Signup = () => {
       )
 
       const targetPath = response.user.role === 'admin' ? '/admin' : response.user.role === 'parent' ? '/parent' : '/learner'
+      setDone(true)
+      await new Promise((r) => setTimeout(r, 650))
       navigate(targetPath)
     } catch (err: any) {
       console.error('Registration error:', err)
@@ -67,89 +72,60 @@ export const Signup = () => {
   }
 
   return (
-    <div className="font-lexend min-h-screen bg-white text-[#14111F] flex flex-col md:flex-row">
-      {/* Brand panel */}
-      <aside className="relative overflow-hidden bg-[#05BE55] text-white px-6 py-6 md:w-[45.4545%] md:shrink-0 md:px-12 md:py-11 md:min-h-screen">
-        <Link to="/" aria-label="Gradia home" className="inline-block">
-          <img src="/brand/gradia-horizontal-white.svg" alt="Gradia" className="h-8 md:h-[34px]" />
-        </Link>
-        <div className="hidden md:block" aria-hidden="true">
-          <div className="absolute w-[210px] h-[210px] rounded-[28px] bg-[#038A43] -right-[50px] bottom-[60px] -rotate-[14deg]" />
-          <div className="absolute w-16 h-16 rounded-full bg-[#FFC81E] right-24 bottom-[300px]" />
-        </div>
-        <div className="hidden md:block mt-36 relative">
-          <h2 className="font-encode font-semibold text-[46px] leading-[1.02] tracking-[-0.025em] max-w-[340px]">
-            Learning that fits your child.
-          </h2>
-          <p className="text-lg leading-relaxed mt-4 max-w-[330px]">
-            Make a parent account. Add your child next.
-          </p>
-        </div>
-      </aside>
-
-      {/* Form panel */}
-      <main className="flex-1 flex items-center justify-center px-6 py-10 md:px-16">
-        <div className="w-full max-w-[480px]">
-          <h1 className="font-encode font-semibold text-[40px] leading-[1.05] tracking-[-0.025em]">
-            Create your account
-          </h1>
-          <p className="text-lg text-[#4b4658] mt-2.5 mb-4">
-            Takes less than 30 seconds.
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
+    <AuthShell line="Make your account." kai="happy">
+      <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="name" className="block text-[15px] font-semibold mb-1.5">Full name</label>
+              <label htmlFor="name" className="g-label">Full name</label>
               <input
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Mary Wanjiku"
-                className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors"
+                className="g-input"
                 required
               />
             </div>
             <div>
-              <label htmlFor="email" className="block text-[15px] font-semibold mb-1.5">Email</label>
+              <label htmlFor="email" className="g-label">Email</label>
               <input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. mary@example.com"
-                className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors"
+                className="g-input"
                 required
               />
             </div>
-            <div className="grid sm:grid-cols-2 gap-3.5">
+            <div className="grid sm:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="password" className="block text-[15px] font-semibold mb-1.5">Password</label>
+                <label htmlFor="password" className="g-label">Password</label>
                 <input
                   id="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a password"
-                  className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors"
+                  className="g-input"
                   required
                 />
               </div>
               <div>
-                <label htmlFor="confirm" className="block text-[15px] font-semibold mb-1.5">Confirm</label>
+                <label htmlFor="confirm" className="g-label">Confirm</label>
                 <input
                   id="confirm"
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repeat password"
-                  className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors"
+                  className="g-input"
                   required
                 />
               </div>
             </div>
 
             {/* Role Switcher */}
-            <label className="flex items-center gap-3 rounded-[14px] bg-[#E7F9EE] px-4 py-3.5 cursor-pointer">
+            <label className="flex items-center gap-3 min-h-14 rounded-2xl bg-[#E7F9EE] px-4 py-3 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isParentRole}
@@ -163,14 +139,14 @@ export const Signup = () => {
             </label>
 
             <div>
-              <label htmlFor="grade" className="block text-[15px] font-semibold mb-1.5">
+              <label htmlFor="grade" className="g-label">
                 {isParentRole ? "Child's Primary Grade (Optional)" : 'Grade *'}
               </label>
               <select
                 id="grade"
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                className="w-full h-14 px-4 rounded-[14px] border-2 border-[#C9C6D6] bg-white text-lg text-[#14111F] placeholder:text-[#8a8697] focus:outline-none focus:border-[#05BE55] focus:ring-4 focus:ring-[#D2F0DF] transition-colors"
+                className="g-input"
                 required={!isParentRole}
               >
                 <option value="">{isParentRole ? "Select your child's grade (optional)" : 'Select your grade'}</option>
@@ -184,33 +160,17 @@ export const Signup = () => {
             </div>
 
             {error && (
-              <div className="p-4 rounded-[14px] border-2 border-red-200 bg-red-50 text-red-700 text-base">
+              <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-red-200 bg-red-50 text-red-700 text-base">
                 {error}
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full h-[60px] mt-2 rounded-2xl bg-[#05BE55] text-[#14111F] font-encode font-semibold text-xl shadow-[0_5px_0_#038A43] active:translate-y-[3px] active:shadow-[0_2px_0_#038A43] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? 'Creating...' : 'Create account'}
-            </button>
+            <GoSubmit loading={loading} done={done}>Make my account</GoSubmit>
           </form>
 
-          <p className="mt-6 text-base text-[#4b4658]">
-            Already have an account?{' '}
-            <Link to="/login" className="text-[#038A43] font-semibold hover:underline">
-              Sign in
-            </Link>
-          </p>
-          <p className="mt-3 text-base">
-            <Link to="/" className="text-[#038A43] font-semibold hover:underline">
-              Back to home
-            </Link>
-          </p>
-        </div>
-      </main>
-    </div>
+      <p className="mt-6 text-base">
+        <Link to="/login" className="text-[#038A43] font-semibold underline-offset-4 hover:underline">I have an account</Link>
+      </p>
+    </AuthShell>
   )
 }
