@@ -111,3 +111,17 @@ select.g-input { appearance: none; background-image: url("data:image/svg+xml,%3C
   .g-word, .g-after { opacity: 1; transform: none; animation: none; }
   .g-blobs i { animation: none !important; }
 }
+
+/* steps: the number circle lifts when the drop reaches it */
+.g-step__c { transition: box-shadow .25s ease-out, transform .25s ease-out; }
+.g-step__t { opacity: .55; transition: opacity .25s; }
+.g-step.is-on .g-step__c { box-shadow: var(--l2); transform: translateY(-3px); }
+.g-step.is-on .g-step__t { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .g-step__t { opacity: 1; } }
+/* phone: Kai strip stays under the navbar and fades the text sliding beneath it */
+@media (max-width: 1023px) {
+  .g-story__kai { height: 168px; }
+  .g-story[data-tone="mint"] .g-story__kai { background-color: #E6F8EC; }
+  .g-story[data-tone="cream"] .g-story__kai { background-color: #FFF6DB; }
+  .g-story__kai { transition: background-color .7s; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+}
