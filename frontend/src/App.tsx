@@ -74,6 +74,15 @@ const LearnerProgress = lazy(() =>
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 )
+const ParentSettings = lazy(() =>
+  import('@/pages/parent/ParentSettings').then((m) => ({ default: m.ParentSettings }))
+)
+const ProfilePicker = lazy(() =>
+  import('@/pages/profiles/ProfilePicker').then((m) => ({ default: m.ProfilePicker }))
+)
+const Privacy = lazy(() =>
+  import('@/pages/legal/Privacy').then((m) => ({ default: m.Privacy }))
+)
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
@@ -90,15 +99,18 @@ const ProtectedRoute = ({
   requiredRole?: 'admin' | 'learner' | 'parent'
   allowedRoles?: ('admin' | 'learner' | 'parent')[]
 }) => {
-  const { isAuthenticated, user } = useAuthStore()
+  const { isAuthenticated, user, hasAccountSession } = useAuthStore()
 
   if (!isAuthenticated) {
+    if (hasAccountSession) {
+      return <Navigate to="/profiles" replace />
+    }
     return <Navigate to="/login" replace />
   }
 
   const effectiveAllowed = allowedRoles || (requiredRole ? [requiredRole] : undefined)
 
-  if (effectiveAllowed && (!user?.role || !effectiveAllowed.includes(user.role))) {
+  if (effectiveAllowed && (!user?.role || !(effectiveAllowed as readonly string[]).includes(user.role))) {
     const fallback =
       user?.role === 'admin'
         ? '/admin'
@@ -115,6 +127,16 @@ const ProtectedRoute = ({
   )
 }
 
+const AccountRoute = ({ children }: { children: ReactNode }) => {
+  const { hasAccountSession } = useAuthStore()
+
+  if (!hasAccountSession) {
+    return <Navigate to="/login" replace />
+  }
+
+  return <Suspense fallback={<PageFallback />}>{children}</Suspense>
+}
+
 function App() {
   const { initializeAuth } = useAuthStore()
 
@@ -129,6 +151,22 @@ function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/privacy"
+          element={
+            <Suspense fallback={<PageFallback />}>
+              <Privacy />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/profiles"
+          element={
+            <AccountRoute>
+              <ProfilePicker />
+            </AccountRoute>
+          }
+        />
 
         <Route
           path="/admin"
@@ -296,6 +334,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="parent">
               <ParentDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/settings"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentSettings />
             </ProtectedRoute>
           }
         />

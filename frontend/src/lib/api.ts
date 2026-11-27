@@ -35,6 +35,7 @@ import type {
   LearnerProgressReport,
   ParentChild,
   ParentChildProgress,
+  FamilyProfile,
 } from '@/types'
 
 // API Client for backend communication
@@ -58,7 +59,21 @@ class ApiClient {
 
     let token: string | null = null;
     if (typeof window !== 'undefined') {
-      token = sessionStorage.getItem('token');
+      const profileToken = sessionStorage.getItem('profileToken');
+      const accountToken = localStorage.getItem('accountToken') || sessionStorage.getItem('accountToken');
+      const fallbackToken = sessionStorage.getItem('token') || localStorage.getItem('token');
+
+      // Profile listing, PIN enter, setup, or account deletion endpoints require accountToken
+      if (
+        endpoint.startsWith('/profiles') &&
+        !endpoint.startsWith('/profiles/children') &&
+        !endpoint.includes('/reset-pin')
+      ) {
+        token = accountToken || profileToken || fallbackToken;
+      } else {
+        // Learning endpoints, child management, and parent endpoints use profileToken
+        token = profileToken || accountToken || fallbackToken;
+      }
     }
 
     const headers: Record<string, string> = {
@@ -462,7 +477,16 @@ class ApiClient {
   // Learner API methods
   learner = {
     // Auth
-    register: (data: { name: string; email: string; password: string; grade?: string; role?: string }) =>
+    register: (data: {
+      name: string
+      email: string
+      password: string
+      phone?: string
+      is_adult?: boolean
+      privacy_version?: string
+      grade?: string
+      role?: string
+    }) =>
       this.request<AuthResponse>('/learner/register', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -572,6 +596,77 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+  };
+
+  profiles = {
+    getProfiles: () =>
+      this.request<{
+        parent: FamilyProfile;
+        children: FamilyProfile[];
+        profiles: FamilyProfile[];
+      }>('/profiles'),
+
+    setupParentPin: (pin: string) =>
+      this.request<{ message: string }>('/profiles/setup-parent-pin', {
+        method: 'POST',
+        body: JSON.stringify({ pin }),
+      }),
+
+    enterProfile: (profileId: string, pin: string) =>
+      this.request<{
+        success: boolean;
+        profileToken?: string;
+        token?: string;
+        user?: User;
+        locked?: boolean;
+        lockedUntil?: string;
+        remainingAttempts?: number;
+        message?: string;
+      }>(`/profiles/${profileId}/enter`, {
+        method: 'POST',
+        body: JSON.stringify({ pin }),
+      }),
+
+    createChild: (data: {
+      name: string;
+      grade: number;
+      birthMonth?: number;
+      birthYear?: number;
+      avatar?: string;
+      pin: string;
+      consent: boolean;
+    }) =>
+      this.request<{ message: string; child: FamilyProfile }>('/profiles/children', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+    updateChild: (
+      childId: string,
+      data: { name?: string; avatar?: string; grade?: number }
+    ) =>
+      this.request<{ message: string; child: FamilyProfile }>(`/profiles/children/${childId}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      }),
+
+    resetPin: (targetProfileId: string, data: { password: string; newPin: string }) =>
+      this.request<{ message: string }>(`/profiles/${targetProfileId}/reset-pin`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+    deleteChild: (childId: string, pin: string) =>
+      this.request<{ message: string }>(`/profiles/children/${childId}`, {
+        method: 'DELETE',
+        body: JSON.stringify({ pin }),
+      }),
+
+    deleteAccount: (password: string) =>
+      this.request<{ message: string }>('/profiles/account', {
+        method: 'DELETE',
+        body: JSON.stringify({ password }),
+      }),
   };
 }
 

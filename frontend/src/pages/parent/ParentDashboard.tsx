@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { AlertCircle, Clock3, Link2, Loader2, Printer } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AlertCircle, Clock3, Link2, Loader2, Printer, Settings } from 'lucide-react'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { ParentChild, ParentChildProgress } from '@/types'
@@ -86,9 +87,17 @@ export const ParentDashboard = () => {
           <h1 className="text-2xl font-black text-slate-900">Welcome back, {user?.name || 'Parent'}</h1>
           <p className="mt-1 text-sm text-slate-500">Real learning progress from your child&apos;s sessions.</p>
         </div>
-        <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 print:hidden">
-          <Printer className="h-4 w-4" /> Print
-        </button>
+        <div className="flex items-center gap-2 print:hidden">
+          <Link
+            to="/parent/settings"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-50 border-2 border-indigo-200 px-4 py-2 text-sm font-bold text-indigo-700 hover:bg-indigo-100/80 transition-all cursor-pointer"
+          >
+            <Settings className="h-4 w-4" /> Family Settings
+          </Link>
+          <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-bold text-slate-700">
+            <Printer className="h-4 w-4" /> Print
+          </button>
+        </div>
       </header>
 
       <section className="rounded-3xl border-2 border-indigo-100 bg-indigo-50 p-5">

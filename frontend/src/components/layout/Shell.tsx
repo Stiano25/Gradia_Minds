@@ -353,6 +353,10 @@ export const Shell = ({ children }: ShellProps) => {
           <div className="flex items-center gap-3 text-[11px] text-slate-400">
             <span>© {new Date().getFullYear()} EduVibe</span>
             <span>•</span>
+            <Link to="/privacy" className="hover:text-indigo-600 transition-colors">
+              Privacy Notice
+            </Link>
+            <span>•</span>
             <Link
               to={isAdmin ? '/admin/curriculum' : isParent ? '/parent' : '/learner/lessons'}
               className="hover:text-indigo-600 transition-colors"

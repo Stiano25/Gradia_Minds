@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'learner' | 'parent'
+export type UserRole = 'admin' | 'learner' | 'parent' | 'account'
 
 export interface User {
   id: string
@@ -7,6 +7,23 @@ export interface User {
   role: UserRole
   avatar?: string
   grade?: Grade
+  phone?: string
+  hasPin?: boolean
+}
+
+export interface FamilyProfile {
+  id: string
+  name: string
+  role: 'parent' | 'learner'
+  grade?: number | string | null
+  avatar?: string | null
+  parentId?: string | null
+  gradeYear?: number
+  birthMonth?: number | null
+  birthYear?: number | null
+  hasPin: boolean
+  isLocked: boolean
+  lockedUntil?: string | null
 }
 
 export interface ParentChild {

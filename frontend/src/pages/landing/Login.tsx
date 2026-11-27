@@ -10,7 +10,7 @@ export const Login = () => {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-  const { login, isAuthenticated, user, initializeAuth } = useAuthStore()
+  const { login, isAuthenticated, user, hasAccountSession, accountUser, initializeAuth } = useAuthStore()
   const navigate = useNavigate()
 
   // Initialize auth state on mount
@@ -18,17 +18,23 @@ export const Login = () => {
     initializeAuth()
   }, [initializeAuth])
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated with profile or account session
   useEffect(() => {
     if (isAuthenticated && user) {
       const targetPath = user.role === 'admin' ? '/admin' : user.role === 'parent' ? '/parent' : '/learner'
       navigate(targetPath, { replace: true })
+    } else if (hasAccountSession && accountUser) {
+      if (accountUser.role === 'admin') {
+        navigate('/admin', { replace: true })
+      } else {
+        navigate('/profiles', { replace: true })
+      }
     }
-  }, [isAuthenticated, user, navigate])
+  }, [isAuthenticated, user, hasAccountSession, accountUser, navigate])
 
   // Don't show login form if already authenticated
-  if (isAuthenticated && user) {
-    return null // Will redirect via useEffect
+  if ((isAuthenticated && user) || (hasAccountSession && accountUser)) {
+    return null
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -37,18 +43,14 @@ export const Login = () => {
     setLoading(true)
 
     try {
-      const success = await login(email, password)
+      const result = await login(email, password)
       
-      if (success) {
-        // Get the user from store after login
-        const currentUser = useAuthStore.getState().user
-        if (currentUser) {
-          // Use replace to prevent back button issues
-          const targetPath = currentUser.role === 'admin' ? '/admin' : currentUser.role === 'parent' ? '/parent' : '/learner'
-          navigate(targetPath, { replace: true })
+      if (result.success) {
+        const currentUser = result.user || useAuthStore.getState().accountUser
+        if (currentUser?.role === 'admin') {
+          navigate('/admin', { replace: true })
         } else {
-          setError('Login successful but user data not found. Please try again.')
-          setLoading(false)
+          navigate('/profiles', { replace: true })
         }
       } else {
         setError('Invalid email or password. Please check your credentials and try again.')
