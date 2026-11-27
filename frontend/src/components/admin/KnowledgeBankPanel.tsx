@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Subject, Grade } from '@/types'
 import { api } from '@/lib/api'
-import { Upload, Trash2, Loader2, Library } from 'lucide-react'
+import { UploadSimple, Trash, CircleNotch, Books } from '@phosphor-icons/react'
 import { toast } from '@/store/useToastStore'
 
 const grades: Grade[] = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
@@ -94,23 +94,22 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
 
   return (
     <div
-      className={`bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 ${
+      className={`bg-white rounded-xl border border-adm-line ${
         compact ? 'p-4' : 'p-4 sm:p-6'
       } space-y-4`}
     >
       {!compact && (
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shrink-0">
-            <Library className="w-5 h-5 text-white" />
+          <div className="w-10 h-10 rounded-full bg-gradia-deep flex items-center justify-center shrink-0">
+            <Books className="w-5 h-5 text-white" />
           </div>
           <div>
             <h2
-              className="text-base sm:text-lg font-bold text-[#0F172A]"
-              style={{ fontFamily: 'Manrope, sans-serif' }}
+              className="text-base sm:text-lg font-semibold text-brand-ink"
             >
               Upload past papers
             </h2>
-            <p className="text-xs text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+            <p className="text-xs text-adm-muted">
               Tag by grade and subject so lesson generation can match real exam difficulty. We
               paraphrase — we never copy questions verbatim.
             </p>
@@ -124,14 +123,12 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
           placeholder="Title (optional)"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="px-3 py-2 rounded-[16px] bg-white border-2 border-slate-200 text-sm outline-none focus:border-teal-400"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
         />
         <select
           value={grade}
           onChange={(e) => setGrade(e.target.value as Grade | '')}
-          className="px-3 py-2 rounded-[16px] bg-white border-2 border-slate-200 text-sm outline-none focus:border-teal-400"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
         >
           <option value="">Grade (optional)</option>
           {grades.map((g) => (
@@ -143,8 +140,7 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
         <select
           value={subjectId}
           onChange={(e) => setSubjectId(e.target.value)}
-          className="px-3 py-2 rounded-[16px] bg-white border-2 border-slate-200 text-sm outline-none focus:border-teal-400"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
         >
           <option value="">Link subject (optional)</option>
           {subjects.map((s) => (
@@ -156,8 +152,7 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
         <select
           value={sourceType}
           onChange={(e) => setSourceType(e.target.value as 'exam' | 'past_paper' | 'notes')}
-          className="px-3 py-2 rounded-[16px] bg-white border-2 border-slate-200 text-sm outline-none focus:border-teal-400"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="px-3 py-2 rounded-xl bg-white border border-adm-line text-sm outline-none focus:border-teal-400"
         >
           <option value="exam">Exam</option>
           <option value="past_paper">Past paper</option>
@@ -168,23 +163,21 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
           accept="application/pdf"
           onChange={(e) => setFile(e.target.files?.[0] || null)}
           className="text-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-teal-100 file:text-teal-800"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
         />
         <button
           type="button"
           onClick={handleUpload}
           disabled={uploading || !file}
-          className="px-4 py-2 rounded-full bg-gradient-to-r from-teal-600 to-cyan-600 text-white font-semibold text-sm disabled:opacity-50 flex items-center justify-center gap-2"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="px-4 py-2 rounded-full bg-gradia-deep text-white font-semibold text-sm disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {uploading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <CircleNotch className="w-4 h-4 animate-spin" />
               Ingesting…
             </>
           ) : (
             <>
-              <Upload className="w-4 h-4" />
+              <UploadSimple className="w-4 h-4" />
               Upload &amp; embed
             </>
           )}
@@ -193,17 +186,16 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
 
       <div>
         <h3
-          className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2"
-          style={{ fontFamily: 'Manrope, sans-serif' }}
+          className="text-xs font-semibold uppercase tracking-wide text-adm-muted mb-2"
         >
           In bank ({docs.length})
         </h3>
         {loading ? (
-          <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+          <p className="text-sm text-adm-muted">
             Loading…
           </p>
         ) : docs.length === 0 ? (
-          <p className="text-sm text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+          <p className="text-sm text-adm-muted">
             No documents yet. Upload a PDF to improve quiz style and difficulty.
           </p>
         ) : (
@@ -211,16 +203,15 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
             {docs.map((d) => (
               <li
                 key={d.id}
-                className="flex items-center justify-between gap-3 px-3 py-2 rounded-[14px] bg-slate-50 border border-slate-200"
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-[14px] bg-adm-surface border border-adm-line"
               >
                 <div className="min-w-0">
                   <p
-                    className="text-sm font-semibold text-[#0F172A] truncate"
-                    style={{ fontFamily: 'Manrope, sans-serif' }}
+                    className="text-sm font-semibold text-brand-ink truncate"
                   >
                     {d.title}
                   </p>
-                  <p className="text-[11px] text-slate-500" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                  <p className="text-[12px] text-adm-muted">
                     {d.source_type || 'exam'}
                     {d.grade ? ` · G${d.grade}` : ''}
                     {d.subject_name ? ` · ${d.subject_name}` : ''}
@@ -245,7 +236,7 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
                   className="w-8 h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center shrink-0"
                   aria-label="Delete knowledge document"
                 >
-                  <Trash2 className="w-4 h-4 text-red-600" />
+                  <Trash className="w-4 h-4 text-red-600" />
                 </button>
               </li>
             ))}

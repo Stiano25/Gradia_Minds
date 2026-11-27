@@ -194,7 +194,8 @@ export const enterProfile = async (accountId, targetProfileId, pin) => {
 export const createChildProfile = async (
   parentId,
   { name, grade, birthMonth, birthYear, avatar, pin, consent },
-  reqContext = {}
+  reqContext = {},
+  { recordConsentFn = recordConsent, db = getDbClient() } = {}
 ) => {
   if (!consent) {
     const error = new Error('Parental consent is required to create a child profile under the Data Protection Act');
@@ -245,7 +246,7 @@ export const createChildProfile = async (
 
   // Record consent record (Kenya Data Protection Act)
   try {
-    await recordConsent({
+    await recordConsentFn({
       parentId,
       childId: child.id,
       type: 'child_data',
@@ -254,19 +255,26 @@ export const createChildProfile = async (
       userAgent: reqContext.userAgent
     });
   } catch (err) {
-    console.warn('Consent record logging warning:', err.message);
+    try {
+      await User.deleteById(child.id);
+    } catch (rollbackError) {
+      console.error('Failed to remove child profile after consent recording failed:', rollbackError);
+    }
+    const error = new Error('Unable to record required child data consent. Profile was not created.');
+    error.status = 500;
+    throw error;
   }
 
   // Auto-populate parent_child_links for backwards compatibility with parent report service
-  try {
-    await getDbClient()
-      .from('parent_child_links')
-      .upsert(
-        { parent_id: parentId, child_id: child.id },
-        { onConflict: 'parent_id,child_id' }
-      );
-  } catch (err) {
-    console.warn('Could not populate parent_child_links (non-fatal):', err.message);
+  const { error: linkError } = await db
+    .from('parent_child_links')
+    .upsert(
+      { parent_id: parentId, child_id: child.id },
+      { onConflict: 'parent_id,child_id' }
+    );
+  if (linkError) {
+    await User.deleteById(child.id);
+    throw linkError;
   }
 
   return publicProfileUser(child);
@@ -357,7 +365,13 @@ export const resetProfilePin = async (parentId, targetProfileId, { password, new
 /**
  * Delete a child profile and purge all learning data per KDPA requirements.
  */
-export const deleteChildProfile = async (parentId, childId, { pin }, reqContext = {}) => {
+export const deleteChildProfile = async (
+  parentId,
+  childId,
+  { pin },
+  reqContext = {},
+  { recordConsentFn = recordConsent, db = getDbClient() } = {}
+) => {
   if (!pin || !PIN_REGEX.test(String(pin))) {
     const error = new Error('Parent 4-digit PIN is required to authorize deletion');
     error.status = 400;
@@ -386,7 +400,7 @@ export const deleteChildProfile = async (parentId, childId, { pin }, reqContext 
   }
 
   // 1. Record withdrawal of consent
-  await recordConsent({
+  await recordConsentFn({
     parentId,
     childId,
     type: 'withdrawn',
@@ -396,7 +410,6 @@ export const deleteChildProfile = async (parentId, childId, { pin }, reqContext 
   });
 
   // 2. Explicitly purge learning records across all tables
-  const db = getDbClient();
   const tablesWithUserId = [
     'skill_attempts',
     'skill_mastery',
@@ -407,19 +420,13 @@ export const deleteChildProfile = async (parentId, childId, { pin }, reqContext 
   ];
 
   for (const table of tablesWithUserId) {
-    try {
-      await db.from(table).delete().eq('user_id', childId);
-    } catch (err) {
-      console.warn(`Purge table ${table} warning:`, err.message);
-    }
+    const { error } = await db.from(table).delete().eq('user_id', childId);
+    if (error) throw error;
   }
 
   // 3. Remove parent_child_links
-  try {
-    await db.from('parent_child_links').delete().eq('child_id', childId);
-  } catch (err) {
-    console.warn('Remove link warning:', err.message);
-  }
+  const { error: linkError } = await db.from('parent_child_links').delete().eq('child_id', childId);
+  if (linkError) throw linkError;
 
   // 4. Delete the child user record
   await User.deleteById(childId);

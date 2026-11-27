@@ -55,7 +55,7 @@ export const ModalityPreferencePrompt = () => {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[180] flex items-center justify-center p-4 bg-slate-900/50">
+    <div data-modal-prompt className="fixed inset-0 z-[180] flex items-center justify-center p-4 bg-slate-900/50">
       <div className="w-full max-w-md bg-white rounded-ev-lg border-2 border-ev-line  p-6">
         <h2 className="text-xl font-bold text-ev-ink mb-1">
           How do you like to learn?

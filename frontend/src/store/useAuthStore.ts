@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import type { User } from '@/types'
 import { api } from '@/lib/api'
+import { clearAuthSessionStorage, clearLearnerLocalState } from './authSession.js'
 
 interface AuthState {
   user: User | null
@@ -16,6 +17,7 @@ interface AuthState {
     password: string
     phone?: string
     is_adult?: boolean
+    privacy_accepted?: boolean
     privacy_version?: string
   }) => Promise<{ success: boolean; user?: User }>
   enterProfile: (
@@ -71,22 +73,6 @@ const getStoredUser = (): User | null => {
   } catch {
     return null
   }
-}
-
-const clearQuizLocalStorage = () => {
-  if (typeof window === 'undefined') return
-  Object.keys(localStorage).forEach((key) => {
-    if (
-      key.startsWith('quiz_answers_') ||
-      key.startsWith('quiz_results_') ||
-      key.startsWith('quiz_show_results_') ||
-      key.startsWith('failed_lesson_id') ||
-      key.startsWith('failed_lesson_title') ||
-      key.startsWith('failed_lesson_subject_id')
-    ) {
-      localStorage.removeItem(key)
-    }
-  })
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -203,7 +189,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const result = await api.profiles.enterProfile(profileId, pin)
 
       if (result.success && result.profileToken && result.user) {
-        clearQuizLocalStorage()
+        clearLearnerLocalState(localStorage)
         const profileUser = result.user
 
         // Store profile session (12 hours) in sessionStorage
@@ -232,16 +218,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   logout: () => {
-    localStorage.removeItem(ACCOUNT_TOKEN_KEY)
-    localStorage.removeItem(ACCOUNT_USER_KEY)
-    localStorage.removeItem(LEGACY_TOKEN_KEY)
-
-    sessionStorage.removeItem(PROFILE_TOKEN_KEY)
-    sessionStorage.removeItem(USER_KEY)
-    sessionStorage.removeItem('userId')
-    sessionStorage.removeItem(LEGACY_TOKEN_KEY)
-
-    clearQuizLocalStorage()
+    if (typeof window !== 'undefined') {
+      clearAuthSessionStorage(localStorage, sessionStorage)
+    }
 
     set({
       user: null,

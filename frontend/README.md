@@ -1,4 +1,4 @@
-# EduVibe Frontend
+# Gradia Minds Frontend
 
 Educational platform with admin and learner dashboards.
 

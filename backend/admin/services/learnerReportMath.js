@@ -1,5 +1,8 @@
 import { lessonIsDone, lessonIsFullyCompleted } from '../../utils/lessonUnlock.js';
 import { computePracticeScore } from '../../utils/practiceScore.js';
+import { parseGradeNumber } from '../../utils/complexityBands.js';
+import { buildMap } from '../../learner/services/stepPathService.js';
+import { getStep } from '../../engine/skillMap/index.js';
 
 export const MAX_REPORT_LEARNERS = 50;
 
@@ -38,8 +41,17 @@ export const emptyBloomBreakdown = () =>
     return acc;
   }, {});
 
+/** Readable name for a skill key: `step:<id>` shows the step summary (or outcome), `step:<id>:why` shows "Knows why: ...". Other keys keep the fallback. */
+export const skillDisplayName = (key, fallback) => {
+  const m = /^step:(.+?)(:why)?$/.exec(String(key || ''));
+  const step = m ? getStep(m[1]) : null;
+  const text = step && (step.summary || step.outcome);
+  if (!text) return fallback;
+  return m[2] ? `Knows why: ${text}` : text;
+};
+
 export const mapSkill = (row) => ({
-  skillFocus: row.skillFocus || row.learningOutcomeKey || 'Skill',
+  skillFocus: skillDisplayName(row.learningOutcomeKey, row.skillFocus || row.learningOutcomeKey || 'Skill'),
   learningOutcomeKey: row.learningOutcomeKey,
   status: row.status || 'unknown',
   bktPKnow: row.bktPKnow == null ? null : Number(row.bktPKnow),
@@ -301,11 +313,30 @@ export const classifyLessons = (lessons = []) => {
   return { strengths, weaknesses, steady };
 };
 
+/** Finished steps for a learner from learner_step_state rows ({ stepId: state }), counted like the journey map. Missing/odd grade gives zeros. */
+export const summarizeSteps = (stepStates = {}, grade = null, now = Date.now()) => {
+  const empty = { finished: 0, total: 0, sections: [] };
+  const g = parseGradeNumber(typeof grade === 'string' ? grade.replace(/^\s*grade\s*/i, '') : grade);
+  if (!Number.isFinite(g)) return empty;
+  try {
+    const map = buildMap(stepStates || {}, g, now);
+    const sections = map.sections.map(({ key, title, done, total }) => ({ key, title, done, total }));
+    return {
+      finished: sections.reduce((n, x) => n + x.done, 0),
+      total: sections.reduce((n, x) => n + x.total, 0),
+      sections
+    };
+  } catch {
+    return empty;
+  }
+};
+
 export const buildReportPayload = ({
   learner,
   masteryRows = [],
   progressRows = [],
   attempts = [],
+  stepStates = {},
   titleById = new Map(),
   generatedAt = new Date().toISOString()
 }) => {
@@ -317,11 +348,14 @@ export const buildReportPayload = ({
   const recentLessons = mapLessonProgress(progressRows, titleById, attempts, masteryRows);
   const { strengths, weaknesses, steady } = classifyLessons(recentLessons);
   const scored = recentLessons.filter((row) => row.scorePercentage != null);
+  const stepProgress = summarizeSteps(stepStates, learner?.grade);
 
   return {
     learner,
     generatedAt,
     summary: {
+      stepsFinished: stepProgress.finished,
+      stepsTotal: stepProgress.total,
       lessonsTracked: recentLessons.length,
       completed: recentLessons.filter((row) => row.completed).length,
       fullyCompleted: recentLessons.filter((row) => row.fullyCompleted).length,
@@ -336,6 +370,7 @@ export const buildReportPayload = ({
       attemptCount: attemptStats.attemptCount,
       accuracyPercent: attemptStats.accuracyPercent
     },
+    stepProgress,
     masteryCounts,
     strengths,
     weaknesses,

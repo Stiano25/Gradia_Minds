@@ -1,0 +1,5 @@
+# Handoff: lesson UI update, slice 2
+Goal: child lesson UI matches agreed design. Branch claude/project-thread-hls3qe (built on teaching-ways PR 18 branch + PR 16 Vibe rig merged in).
+Done (slice 1): VibeBubble (frontend/src/components/learner/player/VibeBubble.tsx); engine tools show say lines through it; celebrations only when engine reports done; teachingWay {way, support} read in LearnPath (support => intro hint up front); red wrong-answer colour in NumberLineTool replaced with sun.
+Left: (1) guided path for Grades 1-3: lessons play on Next, skills = stops that light up, units = stretches with badge, chapters hidden. PathMap type (frontend/src/types/index.ts ~401) only has sections/steps; needs unit data, likely a backend change in stepPathService. (2) "Guess my rule" asked by Vibe interactively. (3) Old LessonView/quiz review components still use red (components/learner/quiz/*Review.tsx, NumericEntryLive.tsx:236). (4) Red art left: WordPicture crosses, ColumnBoard.tsx:409 x, IsItAHalfTool.tsx:67.
+Open: tsc cannot run fully (vite types missing, no lint/test script); needs npm install on the PC via Remote Control. Not browser-tested.

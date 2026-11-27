@@ -55,6 +55,23 @@ const fetchProgressByUserIds = async (userIds) => {
   return rows;
 };
 
+const fetchStepStatesByLearnerIds = async (learnerIds) => {
+  const db = getDbClient();
+  const byLearner = new Map();
+  for (const ids of chunk(learnerIds)) {
+    const { data, error } = await db.from('learner_step_state').select('learner_id, step_id, state').in('learner_id', ids);
+    if (error) throw error;
+    for (const row of data || []) {
+      let state = row.state;
+      if (typeof state === 'string') { try { state = JSON.parse(state); } catch { continue; } }
+      if (!state || typeof state !== 'object') continue;
+      if (!byLearner.has(row.learner_id)) byLearner.set(row.learner_id, {});
+      byLearner.get(row.learner_id)[row.step_id] = state;
+    }
+  }
+  return byLearner;
+};
+
 const groupByUserId = (rows, key = 'userId') => {
   const map = new Map();
   for (const row of rows) {
@@ -84,10 +101,11 @@ export const generateLearnerReports = async (userIds = []) => {
   }
 
   const learnerIds = learners.map((user) => user.id);
-  const [masteryRows, progressRows, attempts] = await Promise.all([
+  const [masteryRows, progressRows, attempts, stepStatesByLearner] = await Promise.all([
     SkillMastery.findByUserIds(learnerIds),
     fetchProgressByUserIds(learnerIds),
-    SkillAttempt.listByUserIds(learnerIds, { limitPerUser: 200 })
+    SkillAttempt.listByUserIds(learnerIds, { limitPerUser: 200 }),
+    fetchStepStatesByLearnerIds(learnerIds)
   ]);
 
   const titleById = await Lesson.findTitlesByIds(
@@ -105,6 +123,7 @@ export const generateLearnerReports = async (userIds = []) => {
       masteryRows: masteryByUser.get(learner.id) || [],
       progressRows: progressByUser.get(learner.id) || [],
       attempts: attemptsByUser.get(learner.id) || [],
+      stepStates: stepStatesByLearner.get(learner.id) || {},
       titleById,
       generatedAt
     })

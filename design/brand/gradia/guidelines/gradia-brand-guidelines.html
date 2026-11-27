@@ -1,0 +1,459 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Gradia Brand Guidelines</title><style>
+@font-face{font-family:Encode;font-weight:600;src:url(fonts/encode-sans-latin-600-normal.woff2)}
+@font-face{font-family:Encode;font-weight:700;src:url(fonts/encode-sans-latin-700-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:400;src:url(fonts/lexend-latin-400-normal.woff2)}
+@font-face{font-family:Lexend;font-weight:600;src:url(fonts/lexend-latin-600-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2)}
+@page{size:1600px 900px;margin:0}
+:root{--mark:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAuMDAgMC4wMCA4NC4wMCA2MC4wMCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMTAgLTEyKSI+PHJlY3QgeD0iMzMiIHk9IjQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIHJ4PSI4IiB0cmFuc2Zvcm09InJvdGF0ZSgtMTQgNDQgNTYpIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE5LjAyIDY0Ljg5IEwxOC43NiA2NC4zOSBMMTguNTIgNjMuOTAgTDE4LjI5IDYzLjQwIEwxOC4wNiA2Mi44OCBMMTUuMzEgNjQuMTAgTDE1LjU2IDY0LjY0IEwxNS44MiA2NS4xOSBMMTYuMDggNjUuNzQgTDE2LjM2IDY2LjI3WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xOC41MyA2My45MSBMMTguMjkgNjMuNDAgTDE4LjA3IDYyLjkwIEwxNy44NiA2Mi4zOSBMMTcuNjYgNjEuODcgTDE3LjQ2IDYxLjMzIEwxNC42MyA2Mi4zOCBMMTQuODQgNjIuOTQgTDE1LjA3IDYzLjUxIEwxNS4zMSA2NC4wOCBMMTUuNTYgNjQuNjQgTDE1LjgxIDY1LjE4WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xNy44NiA2Mi40MCBMMTcuNjYgNjEuODcgTDE3LjQ3IDYxLjM1IEwxNy4yOSA2MC44MiBMMTcuMTEgNjAuMjggTDE0LjIzIDYxLjIwIEwxNC40MiA2MS43OCBMMTQuNjMgNjIuMzYgTDE0Ljg0IDYyLjk0IEwxNS4wNiA2My41MFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMTcuNDcgNjEuMzYgTDE3LjI5IDYwLjgyIEwxNy4xMiA2MC4yOSBMMTYuOTYgNTkuNzUgTDE2LjgxIDU5LjIxIEwxNi42NyA1OC42NSBMMTMuNzIgNTkuNDAgTDEzLjg4IDU5Ljk5IEwxNC4wNSA2MC41OSBMMTQuMjMgNjEuMTkgTDE0LjQyIDYxLjc4IEwxNC42MiA2Mi4zNVoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMTYuOTYgNTkuNzcgTDE2LjgxIDU5LjIxIEwxNi42OCA1OC42NyBMMTYuNTYgNTguMTIgTDE2LjQ0IDU3LjU0IEwxMy40NCA1OC4xOCBMMTMuNTcgNTguNzggTDEzLjcyIDU5LjM5IEwxMy44OCA1OS45OSBMMTQuMDQgNjAuNThaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE2LjY4IDU4LjY4IEwxNi41NiA1OC4xMiBMMTYuNDQgNTcuNTYgTDE2LjM0IDU3LjAwIEwxNi4yNSA1Ni40NCBMMTYuMTggNTUuODYgTDEzLjEwIDU2LjMxIEwxMy4yMCA1Ni45MiBMMTMuMzEgNTcuNTUgTDEzLjQ0IDU4LjE2IEwxMy41NyA1OC43OCBMMTMuNzEgNTkuMzdaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE2LjM1IDU3LjAyIEwxNi4yNSA1Ni40NCBMMTYuMTggNTUuODggTDE2LjExIDU1LjMxIEwxNi4wNiA1NC43MiBMMTIuOTQgNTUuMDUgTDEzLjAyIDU1LjY3IEwxMy4xMCA1Ni4zMCBMMTMuMjAgNTYuOTIgTDEzLjMxIDU3LjUzWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xNi4xOCA1NS44OSBMMTYuMTEgNTUuMzEgTDE2LjA2IDU0Ljc0IEwxNi4wMiA1NC4xNiBMMTUuOTkgNTMuNTkgTDE1Ljk4IDUyLjk5IEwxMi43OSA1My4xMyBMMTIuODMgNTMuNzYgTDEyLjg4IDU0LjM5IEwxMi45NCA1NS4wMyBMMTMuMDIgNTUuNjcgTDEzLjEwIDU2LjI4WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xNi4wMiA1NC4xOCBMMTUuOTkgNTMuNTkgTDE1Ljk4IDUzLjAxIEwxNS45NyA1Mi40MyBMMTUuOTggNTEuODMgTDEyLjc2IDUxLjg0IEwxMi43NyA1Mi40NyBMMTIuNzkgNTMuMTEgTDEyLjgzIDUzLjc2IEwxMi44OCA1NC4zOFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMTUuOTggNTMuMDMgTDE1Ljk3IDUyLjQzIEwxNS45OCA1MS44NSBMMTYuMDEgNTEuMjcgTDE2LjA0IDUwLjY5IEwxNi4wOSA1MC4wOSBMMTIuODAgNDkuODkgTDEyLjc3IDUwLjUyIEwxMi43NiA1MS4xNyBMMTIuNzYgNTEuODIgTDEyLjc3IDUyLjQ3IEwxMi43OSA1My4xMFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMTYuMDEgNTEuMjkgTDE2LjA0IDUwLjY5IEwxNi4wOSA1MC4xMCBMMTYuMTUgNDkuNTIgTDE2LjIyIDQ4LjkyIEwxMi44OSA0OC41OCBMMTIuODQgNDkuMjIgTDEyLjgwIDQ5Ljg3IEwxMi43NyA1MC41MiBMMTIuNzYgNTEuMTZaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE2LjA5IDUwLjEyIEwxNi4xNSA0OS41MiBMMTYuMjIgNDguOTQgTDE2LjMxIDQ4LjM2IEwxNi40MSA0Ny43NyBMMTYuNTIgNDcuMTggTDEzLjEzIDQ2LjYxIEwxMy4wNCA0Ny4yNSBMMTIuOTYgNDcuOTEgTDEyLjkwIDQ4LjU2IEwxMi44NCA0OS4yMiBMMTIuODAgNDkuODVaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE2LjMxIDQ4LjM3IEwxNi40MSA0Ny43NyBMMTYuNTIgNDcuMTkgTDE2LjY0IDQ2LjYxIEwxNi43OSA0Ni4wMiBMMTMuMzYgNDUuMzAgTDEzLjI0IDQ1Ljk0IEwxMy4xNCA0Ni42MCBMMTMuMDQgNDcuMjUgTDEyLjk3IDQ3Ljg5WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xNi41MiA0Ny4yMSBMMTYuNjQgNDYuNjEgTDE2Ljc4IDQ2LjA0IEwxNi45MyA0NS40NiBMMTcuMDkgNDQuODkgTDE3LjI4IDQ0LjMwIEwxMy44MCA0My4zNCBMMTMuNjQgNDMuOTggTDEzLjUwIDQ0LjYzIEwxMy4zNiA0NS4yOSBMMTMuMjQgNDUuOTQgTDEzLjE0IDQ2LjU4WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xNi45MyA0NS40OCBMMTcuMDkgNDQuODkgTDE3LjI3IDQ0LjMyIEwxNy40NiA0My43NSBMMTcuNjcgNDMuMTYgTDE0LjE2IDQyLjA0IEwxMy45OCA0Mi42NyBMMTMuODAgNDMuMzIgTDEzLjY0IDQzLjk4IEwxMy41MCA0NC42MVoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMTcuMjcgNDQuMzMgTDE3LjQ2IDQzLjc1IEwxNy42NiA0My4xOCBMMTcuODggNDIuNjIgTDE4LjEwIDQyLjA2IEwxOC4zNSA0MS40OSBMMTQuNzkgNDAuMTAgTDE0LjU3IDQwLjczIEwxNC4zNiA0MS4zOCBMMTQuMTYgNDIuMDIgTDEzLjk4IDQyLjY3IEwxMy44MSA0My4zMVoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMTcuODcgNDIuNjQgTDE4LjEwIDQyLjA2IEwxOC4zNCA0MS41MSBMMTguNTkgNDAuOTYgTDE4Ljg3IDQwLjM5IEwxNS4yOSAzOC44MyBMMTUuMDQgMzkuNDUgTDE0LjgwIDQwLjA5IEwxNC41NyA0MC43MyBMMTQuMzcgNDEuMzZaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE4LjMzIDQxLjUyIEwxOC41OSA0MC45NiBMMTguODYgNDAuNDEgTDE5LjE0IDM5Ljg3IEwxOS40MiAzOS4zMyBMMTkuNzQgMzguNzkgTDE2LjEzIDM2LjkzIEwxNS44NCAzNy41NCBMMTUuNTYgMzguMTcgTDE1LjMwIDM4LjgxIEwxNS4wNCAzOS40NSBMMTQuODEgNDAuMDdaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTE5LjEzIDM5Ljg5IEwxOS40MiAzOS4zMyBMMTkuNzMgMzguODAgTDIwLjA0IDM4LjI4IEwyMC4zOCAzNy43NCBMMTYuNzUgMzUuNjkgTDE2LjQ0IDM2LjI5IEwxNi4xNCAzNi45MSBMMTUuODQgMzcuNTQgTDE1LjU3IDM4LjE1WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0xOS43MiAzOC44MiBMMjAuMDQgMzguMjggTDIwLjM3IDM3Ljc2IEwyMC43MCAzNy4yNSBMMjEuMDUgMzYuNzUgTDIxLjQyIDM2LjIzIEwxNy43OSAzMy44NiBMMTcuNDQgMzQuNDQgTDE3LjA5IDM1LjA1IEwxNi43NiAzNS42NyBMMTYuNDQgMzYuMjkgTDE2LjE1IDM2Ljg5WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0yMC42OSAzNy4yNyBMMjEuMDUgMzYuNzUgTDIxLjQxIDM2LjI1IEwyMS43OCAzNS43NiBMMjIuMTggMzUuMjUgTDE4LjU0IDMyLjY2IEwxOC4xNyAzMy4yNCBMMTcuODAgMzMuODQgTDE3LjQ0IDM0LjQ0IEwxNy4xMSAzNS4wNFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMjEuNDAgMzYuMjcgTDIxLjc4IDM1Ljc2IEwyMi4xNyAzNS4yNyBMMjIuNTYgMzQuODAgTDIyLjk3IDM0LjMzIEwyMy40MCAzMy44NSBMMTkuNzcgMzAuOTEgTDE5LjM3IDMxLjQ3IEwxOC45NiAzMi4wNSBMMTguNTYgMzIuNjQgTDE4LjE3IDMzLjI0IEwxNy44MSAzMy44MloiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMjIuNTUgMzQuODIgTDIyLjk3IDM0LjMzIEwyMy4zOCAzMy44NyBMMjMuODEgMzMuNDIgTDI0LjI3IDMyLjk2IEwyMC42NiAyOS43OCBMMjAuMjMgMzAuMzIgTDE5Ljc5IDMwLjg5IEwxOS4zNyAzMS40NyBMMTguOTcgMzIuMDRaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTIzLjM3IDMzLjg5IEwyMy44MSAzMy40MiBMMjQuMjUgMzIuOTggTDI0LjcwIDMyLjU0IEwyNS4xNSAzMi4xMiBMMjUuNjQgMzEuNjkgTDIyLjA4IDI4LjEzIEwyMS42MSAyOC42NSBMMjEuMTQgMjkuMjAgTDIwLjY4IDI5Ljc2IEwyMC4yMyAzMC4zMiBMMTkuODEgMzAuODhaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTI0LjY4IDMyLjU2IEwyNS4xNSAzMi4xMiBMMjUuNjIgMzEuNzEgTDI2LjEwIDMxLjMwIEwyNi42MSAzMC44OSBMMjMuMDkgMjcuMDcgTDIyLjU5IDI3LjU4IEwyMi4xMCAyOC4xMSBMMjEuNjEgMjguNjUgTDIxLjE1IDI5LjE5WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0yNS42MCAzMS43MiBMMjYuMTAgMzEuMzAgTDI2LjU5IDMwLjkxIEwyNy4wOCAzMC41MiBMMjcuNTkgMzAuMTUgTDI4LjEyIDI5Ljc3IEwyNC42OSAyNS41NSBMMjQuMTYgMjYuMDMgTDIzLjYzIDI2LjU0IEwyMy4xMSAyNy4wNSBMMjIuNTkgMjcuNTggTDIyLjEyIDI4LjEwWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0yNy4wNiAzMC41NCBMMjcuNTkgMzAuMTUgTDI4LjEwIDI5Ljc5IEwyOC42MiAyOS40NCBMMjkuMTggMjkuMDggTDI1LjgxIDI0LjU3IEwyNS4yNiAyNS4wNCBMMjQuNzEgMjUuNTMgTDI0LjE2IDI2LjAzIEwyMy42NSAyNi41MloiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMjguMDggMjkuODAgTDI4LjYyIDI5LjQ0IEwyOS4xNSAyOS4xMCBMMjkuNjkgMjguNzcgTDMwLjI0IDI4LjQ1IEwzMC44MiAyOC4xMyBMMjcuNTggMjMuMTkgTDI3LjAxIDIzLjYyIEwyNi40MSAyNC4wOCBMMjUuODMgMjQuNTYgTDI1LjI2IDI1LjA0IEwyNC43MyAyNS41MVoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMjkuNjcgMjguNzggTDMwLjI0IDI4LjQ1IEwzMC43OSAyOC4xNCBMMzEuMzUgMjcuODUgTDMxLjk1IDI3LjU1IEwyOC44MiAyMi4zMSBMMjguMjIgMjIuNzMgTDI3LjYxIDIzLjE3IEwyNy4wMSAyMy42MiBMMjYuNDQgMjQuMDdaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTMwLjc3IDI4LjE2IEwzMS4zNSAyNy44NSBMMzEuOTIgMjcuNTcgTDMyLjUwIDI3LjMwIEwzMy4wOCAyNy4wNCBMMzMuNzAgMjYuNzggTDMwLjc1IDIxLjA4IEwzMC4xMyAyMS40NyBMMjkuNDggMjEuODggTDI4Ljg1IDIyLjMwIEwyOC4yMiAyMi43MyBMMjcuNjMgMjMuMTVaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTMyLjQ3IDI3LjMyIEwzMy4wOCAyNy4wNCBMMzMuNjcgMjYuODAgTDM0LjI2IDI2LjU3IEwzNC44OSAyNi4zNCBMMzIuMDkgMjAuMzIgTDMxLjQ1IDIwLjY4IEwzMC43OCAyMS4wNyBMMzAuMTMgMjEuNDcgTDI5LjUxIDIxLjg2WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0zMy42NCAyNi44MSBMMzQuMjYgMjYuNTcgTDM0Ljg2IDI2LjM1IEwzNS40NiAyNi4xNSBMMzYuMDcgMjUuOTYgTDM2LjcyIDI1Ljc2IEwzNC4xNyAxOS4yNyBMMzMuNTAgMTkuNTkgTDMyLjgxIDE5Ljk0IEwzMi4xMiAyMC4zMSBMMzEuNDUgMjAuNjggTDMwLjgxIDIxLjA1WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik0zNS40MyAyNi4xNiBMMzYuMDcgMjUuOTYgTDM2LjY4IDI1Ljc4IEwzNy4zMCAyNS42MSBMMzcuOTYgMjUuNDUgTDM1LjYwIDE4LjYzIEwzNC45MiAxOC45MyBMMzQuMjAgMTkuMjUgTDMzLjUwIDE5LjU5IEwzMi44NCAxOS45M1oiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMzYuNjUgMjUuNzkgTDM3LjMwIDI1LjYxIEwzNy45MiAyNS40NiBMMzguNTUgMjUuMzMgTDM5LjE4IDI1LjIwIEwzOS44NSAyNS4wOCBMMzcuODIgMTcuNzYgTDM3LjExIDE4LjAzIEwzNi4zNyAxOC4zMiBMMzUuNjQgMTguNjIgTDM0LjkyIDE4LjkzIEwzNC4yNCAxOS4yNFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNMzguNTEgMjUuMzQgTDM5LjE4IDI1LjIwIEwzOS44MSAyNS4wOSBMNDAuNDQgMjUuMDAgTDQxLjEyIDI0LjkxIEwzOS4zMyAxNy4yNiBMMzguNjEgMTcuNDkgTDM3Ljg2IDE3Ljc1IEwzNy4xMSAxOC4wMyBMMzYuNDEgMTguMzBaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTM5Ljc3IDI1LjEwIEw0MC40NCAyNS4wMCBMNDEuMDggMjQuOTIgTDQxLjcyIDI0Ljg1IEw0Mi4zNiAyNC44MCBMNDMuMDQgMjQuNzUgTDQxLjY3IDE2LjYwIEw0MC45MiAxNi44MCBMNDAuMTQgMTcuMDIgTDM5LjM3IDE3LjI1IEwzOC42MSAxNy40OSBMMzcuODkgMTcuNzRaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTQxLjY4IDI0Ljg2IEw0Mi4zNiAyNC44MCBMNDMuMDAgMjQuNzYgTDQzLjY0IDI0Ljc0IEw0NC4zMyAyNC43MiBMNDMuMjUgMTYuMjQgTDQyLjUwIDE2LjQxIEw0MS43MSAxNi42MCBMNDAuOTIgMTYuODAgTDQwLjE4IDE3LjAxWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik00Mi45NiAyNC43NyBMNDMuNjQgMjQuNzQgTDQ0LjI5IDI0LjczIEw0NC45MyAyNC43MyBMNDUuNTggMjQuNzUgTDQ2LjI3IDI0Ljc4IEw0NS42OSAxNS44MCBMNDQuOTEgMTUuOTMgTDQ0LjEwIDE2LjA3IEw0My4zMCAxNi4yMyBMNDIuNTAgMTYuNDEgTDQxLjc1IDE2LjU5WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik00NC44OSAyNC43NCBMNDUuNTggMjQuNzUgTDQ2LjIyIDI0Ljc5IEw0Ni44NiAyNC44NCBMNDcuNTUgMjQuOTAgTDQ3LjMzIDE1LjU5IEw0Ni41NSAxNS42OSBMNDUuNzMgMTUuODAgTDQ0LjkxIDE1LjkzIEw0NC4xNSAxNi4wN1oiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNDYuMTcgMjQuNzkgTDQ2Ljg2IDI0Ljg0IEw0Ny41MCAyNC45MCBMNDguMTQgMjQuOTggTDQ4Ljc4IDI1LjA3IEw0OS40NyAyNS4xOCBMNDkuODUgMTUuMzkgTDQ5LjA1IDE1LjQ0IEw0OC4yMiAxNS41MSBMNDcuMzggMTUuNTkgTDQ2LjU1IDE1LjY5IEw0NS43OCAxNS44MFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNDguMDkgMjQuOTggTDQ4Ljc4IDI1LjA3IEw0OS40MiAyNS4xOCBMNTAuMDUgMjUuMzAgTDUwLjczIDI1LjQ0IEw1MS41NCAxNS4zNCBMNTAuNzQgMTUuMzYgTDQ5LjkwIDE1LjQwIEw0OS4wNSAxNS40NCBMNDguMjYgMTUuNTFaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTQ5LjM3IDI1LjE3IEw1MC4wNSAyNS4zMCBMNTAuNjggMjUuNDMgTDUxLjMxIDI1LjU4IEw1MS45MyAyNS43NCBMNTIuNjEgMjUuOTMgTDU0LjExIDE1LjM5IEw1My4zMCAxNS4zNiBMNTIuNDUgMTUuMzUgTDUxLjU5IDE1LjM1IEw1MC43NCAxNS4zNiBMNDkuOTUgMTUuNDBaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTUxLjI2IDI1LjU3IEw1MS45MyAyNS43NCBMNTIuNTUgMjUuOTIgTDUzLjE3IDI2LjExIEw1My44NCAyNi4zMyBMNTUuODQgMTUuNTAgTDU1LjAzIDE1LjQ1IEw1NC4xNyAxNS40MCBMNTMuMzAgMTUuMzYgTDUyLjUwIDE1LjM1WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik01Mi41MCAyNS45MSBMNTMuMTcgMjYuMTEgTDUzLjc4IDI2LjMyIEw1NC4zOSAyNi41NCBMNTQuOTkgMjYuNzcgTDU1LjY0IDI3LjAzIEw1OC40NCAxNS44MCBMNTcuNjMgMTUuNzAgTDU2Ljc2IDE1LjYwIEw1NS44OSAxNS41MSBMNTUuMDMgMTUuNDUgTDU0LjIyIDE1LjQwWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik01NC4zMyAyNi41MyBMNTQuOTkgMjYuNzcgTDU1LjU5IDI3LjAyIEw1Ni4xOCAyNy4yOCBMNTYuODIgMjcuNTcgTDYwLjE5IDE2LjA5IEw1OS4zNyAxNS45NiBMNTguNTAgMTUuODIgTDU3LjYzIDE1LjcwIEw1Ni44MiAxNS42MVoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNTUuNTMgMjcuMDAgTDU2LjE4IDI3LjI4IEw1Ni43NiAyNy41NSBMNTcuMzQgMjcuODQgTDU3LjkxIDI4LjE0IEw1OC41MyAyOC40NyBMNjIuODEgMTYuNjYgTDYyLjAwIDE2LjQ3IEw2MS4xMiAxNi4yOCBMNjAuMjUgMTYuMTEgTDU5LjM3IDE1Ljk2IEw1OC41NiAxNS44M1oiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNTcuMjggMjcuODIgTDU3LjkxIDI4LjE0IEw1OC40NyAyOC40NSBMNTkuMDMgMjguNzcgTDU5LjY0IDI5LjE0IEw2NC41NSAxNy4xMyBMNjMuNzQgMTYuOTEgTDYyLjg3IDE2LjY4IEw2Mi4wMCAxNi40NyBMNjEuMTggMTYuMzBaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTU4LjQxIDI4LjQzIEw1OS4wMyAyOC43NyBMNTkuNTcgMjkuMTEgTDYwLjExIDI5LjQ2IEw2MC42NSAyOS44MiBMNjEuMjMgMzAuMjMgTDY3LjE2IDE3Ljk2IEw2Ni4zNiAxNy42OSBMNjUuNDkgMTcuNDEgTDY0LjYxIDE3LjE1IEw2My43NCAxNi45MSBMNjIuOTMgMTYuNzBaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTYwLjA1IDI5LjQzIEw2MC42NSAyOS44MiBMNjEuMTcgMzAuMjAgTDYxLjY4IDMwLjU4IEw2Mi4yNSAzMS4wMSBMNjguODkgMTguNjEgTDY4LjA5IDE4LjMxIEw2Ny4yMiAxNy45OSBMNjYuMzYgMTcuNjkgTDY1LjU1IDE3LjQ0WiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik02MS4xMCAzMC4xNyBMNjEuNjggMzAuNTggTDYyLjE5IDMwLjk4IEw2Mi42OCAzMS4zOSBMNjMuMTYgMzEuODEgTDYzLjcwIDMyLjI4IEw3MS40NiAxOS43MiBMNzAuNjcgMTkuMzcgTDY5LjgxIDE5LjAwIEw2OC45NSAxOC42NCBMNjguMDkgMTguMzEgTDY3LjI5IDE4LjAyWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik02Mi42MiAzMS4zNSBMNjMuMTYgMzEuODEgTDYzLjY0IDMyLjI0IEw2NC4xMCAzMi42OCBMNjQuNjIgMzMuMTcgTDczLjE1IDIwLjU1IEw3Mi4zNyAyMC4xNyBMNzEuNTIgMTkuNzYgTDcwLjY3IDE5LjM3IEw2OS44OCAxOS4wM1oiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNjMuNTggMzIuMjAgTDY0LjEwIDMyLjY4IEw2NC41NiAzMy4xMyBMNjUuMDAgMzMuNTkgTDY1LjQzIDM0LjA2IEw2NS45MSAzNC41OSBMNzUuNjYgMjEuOTQgTDc0Ljg5IDIxLjUwIEw3NC4wNiAyMS4wNCBMNzMuMjIgMjAuNTkgTDcyLjM3IDIwLjE3IEw3MS41OSAxOS44MFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNjQuOTMgMzMuNTQgTDY1LjQzIDM0LjA2IEw2NS44NSAzNC41NCBMNjYuMjYgMzUuMDMgTDY2LjcyIDM1LjU4IEw3Ny4zMCAyMi45NSBMNzYuNTUgMjIuNDkgTDc1LjcyIDIxLjk5IEw3NC44OSAyMS41MCBMNzQuMTIgMjEuMDlaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTY1Ljc5IDM0LjQ5IEw2Ni4yNiAzNS4wMyBMNjYuNjUgMzUuNTMgTDY3LjA0IDM2LjAzIEw2Ny40MSAzNi41NSBMNjcuODMgMzcuMTMgTDc5LjcxIDI0LjYxIEw3OC45OCAyNC4xMCBMNzguMTcgMjMuNTQgTDc3LjM2IDIzLjAwIEw3Ni41NSAyMi40OSBMNzUuNzkgMjIuMDRaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTY2Ljk3IDM1Ljk4IEw2Ny40MSAzNi41NSBMNjcuNzcgMzcuMDcgTDY4LjEyIDM3LjYwIEw2OC41MSAzOC4yMCBMODEuMjggMjUuODEgTDgwLjU2IDI1LjI2IEw3OS43OCAyNC42NyBMNzguOTggMjQuMTAgTDc4LjI0IDIzLjYwWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik02Ny43MSAzNy4wMSBMNjguMTIgMzcuNjAgTDY4LjQ1IDM4LjE0IEw2OC43NyAzOC42OCBMNjkuMDggMzkuMjMgTDY5LjQzIDM5Ljg3IEw4My41NyAyNy43NCBMODIuODggMjcuMTUgTDgyLjEyIDI2LjUwIEw4MS4zNCAyNS44NyBMODAuNTYgMjUuMjYgTDc5Ljg0IDI0LjczWiIgZmlsbD0iIzE0MTExRiIvPjxwYXRoIGQ9Ik02OC43MSAzOC42MSBMNjkuMDggMzkuMjMgTDY5LjM3IDM5Ljc5IEw2OS42NSA0MC4zNiBMNjkuOTggNDEuMDAgTDg1LjA1IDI5LjExIEw4NC4zOCAyOC40OSBMODMuNjMgMjcuODEgTDgyLjg4IDI3LjE1IEw4Mi4xOCAyNi41N1oiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNjkuMzEgMzkuNzIgTDY5LjY1IDQwLjM2IEw2OS45MiA0MC45MyBMNzAuMTcgNDEuNTAgTDcwLjQxIDQyLjA4IEw3MC42OSA0Mi43NSBMODcuMjAgMzEuMzEgTDg2LjU1IDMwLjY0IEw4NS44NCAyOS45MSBMODUuMTEgMjkuMTkgTDg0LjM4IDI4LjQ5IEw4My43MCAyNy44OFoiIGZpbGw9IiMxNDExMUYiLz48cGF0aCBkPSJNNzAuMTEgNDEuNDIgTDcwLjQxIDQyLjA4IEw3MC42MyA0Mi42NiBMNzAuODQgNDMuMjUgTDcxLjA5IDQzLjk0IEw4OC41NyAzMi44NiBMODcuOTQgMzIuMTYgTDg3LjI1IDMxLjM5IEw4Ni41NSAzMC42NCBMODUuOTAgMjkuOTlaIiBmaWxsPSIjMTQxMTFGIi8+PHBhdGggZD0iTTcwLjU3IDQyLjU4IEw3MC44NCA0My4yNSBMNzEuMDMgNDMuODUgTDcxLjI3IDQ0LjUzIEw4OS4yMyAzMy42NiBMODguNjIgMzIuOTUgTDg3Ljk0IDMyLjE2IEw4Ny4zMSAzMS40OFoiIGZpbGw9IiMxNDExMUYiLz48Y2lyY2xlIGN4PSIxNy42OSIgY3k9IjY1LjU4IiByPSIxLjUiIGZpbGw9IiMxNDExMUYiLz48Y2lyY2xlIGN4PSI4MC4yNSIgY3k9IjM5LjEwIiByPSIxMC41IiBmaWxsPSIjMTQxMTFGIi8+PC9nPjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUbzFaV05tTkdSaU1DMHhPR016TFRSak5EY3RZVE5tWXkwd01ETXlNRGhtWmpZM1lUUUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphRDRzV00yNk1sVW90U3d5T2g3VHI1WUFBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEb3pPVEV3WkdFeFl5MWpaR1prTFRReU5ESXRZalV6TWkxa05qSm1ZV1ZqTmpGbVl6TnNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5Ob1UrWWpVc1IzbHl4NTZ1N3prcXQvMlFBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2dvaE4vWG5Wb3R1MWl2QllqdUo3aHYzcERHRUFNcXpObnh6QmZGYXpJYkNLa1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphSUtweTJ6bXEwQWU5aXlDSGhjdDhNa0FBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTUFBQUFBQUFBQUFBQUFBQUFaR2hoYzJoWUlIL2M4TjNqRHhVYVhJOEp5eUJIYkN2SXd0eVF4Y1ZkTzRkRnNuYzhQR0NSWkc1aGJXVnVhblZ0WW1ZZ2JXRnVhV1psYzNScVpYaGpiSFZ6YVc5dWM0R2laWE4wWVhKMEdTa2VabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9qVmxZMlkwWkdJd0xURTRZek10TkdNME55MWhNMlpqTFRBd016SXdPR1ptTmpkaE5DOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09tSXdOREppWTJGaExUQTJZbVl0TkdWbVlTMWhNelV3TFRFd01ERXlZekJsWldOaFpISmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NDaUUzOWVkV2kyN1dLOEZpTzRudUcvZWtNWVFBeXJNMmZITUY4VnJNaHNJcUpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnS1NGNitPWEkwdlVRNHltbURJNXI0Q1pIQUJSTzcvZkR4OVZYK004a2RtdWlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2dHd25BODU2Y29LWmlZbjl4TUxrVVV0Q3JiWXNSenhBZVE0d1VuZENRanZCMFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRTjhxdWpJMXJuMmFwam5Jdi9FOEo0cGhSSVlhckVMamNQQU5QNmZ5eElac2xGd0s2ekpLWHY4bHlxdEFLN3NWRGY0ajczWlh2cWVXdDhlZkV5OGpFU3M9PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PC9zdmc+");--g:#05BE55;--gd:#04A84B;--dg:#038A43;--mint:#E7F9EE;--md:#D2F0DF;--ink:#14111F;--ink2:#221D35}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Lexend,sans-serif;color:var(--ink)}
+.p{width:1600px;height:900px;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.p::after{content:"";position:absolute;inset:0;background:url(assets/grain.png);pointer-events:none;z-index:50}
+.a{position:absolute}
+.h{font-family:Encode;font-weight:600;letter-spacing:-.025em;line-height:1}
+.bal{font-family:Baloo;font-weight:800;line-height:.8}
+.green{background:var(--g)}.mint{background:var(--mint)}.ink{background:var(--ink);color:#fff}
+.wm{position:absolute;aspect-ratio:84/60;-webkit-mask:var(--mark) no-repeat center/contain;mask:var(--mark) no-repeat center/contain;background:var(--c)}
+.dot{position:absolute;border-radius:50%;background:#FFC81E}
+.foot{position:absolute;bottom:32px;left:64px;right:64px;display:flex;justify-content:space-between;font-size:15px;letter-spacing:.05em;opacity:.75;z-index:5}
+.ink .foot{color:#fff}
+.kicker{font-size:15px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--lc,var(--g))}
+.ink .kicker::before,.green .kicker::before{background:currentColor}
+p.b{font-size:21px;line-height:1.55}
+.cap{font-size:16px;line-height:1.4}
+.tile{border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden}.tile:not(.a){position:relative}.tile.ok,.tile.no{position:relative}
+.ok:after,.no:after{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;color:#fff;z-index:2}
+.ok:after{content:'✓';background:var(--dg)}.no:after{content:'✕';background:var(--ink)}
+.say{border-radius:16px;padding:16px 20px;font-size:22px;line-height:1.35}
+.sh{box-shadow:0 30px 70px rgba(20,17,31,.18),0 4px 12px rgba(20,17,31,.08)}
+</style></head><body>
+
+<!-- 1 COVER -->
+<div class="p green">
+  <div class="wm" style="--c:var(--gd);width:1900px;left:-150px;top:-250px"></div>
+  <img class="a" src="assets/stacked-gradia-one-colour-white.svg" style="left:650px;top:110px;width:300px">
+  <div class="a h" style="left:0;right:0;top:400px;text-align:center;font-size:170px;line-height:.95;letter-spacing:-.04em">Brand<br>Guidelines</div>
+  <div class="a" style="left:0;right:0;bottom:90px;text-align:center;font-size:22px;letter-spacing:.04em">Gradia Minds</div>
+</div>
+
+<!-- 2 WELCOME -->
+<div class="p mint">
+  <div class="wm" style="--c:var(--md);width:1250px;left:620px;top:330px"></div>
+  <div class="a" style="left:100px;top:100px;width:1250px"><div class="kicker">Welcome</div>
+    <div class="h" style="font-size:132px;margin-top:36px;letter-spacing:-.035em;line-height:.98">Every child <span style="color:var(--dg)">climbs</span> at their own pace.</div></div>
+  <p class="b a" style="left:100px;bottom:96px;width:520px;font-size:22px">Gradia is an adaptive learning platform for Kenyan learners aged 6 to 18. It watches how each child learns and gives them the next step that is right for them. This book shows how Gradia looks, sounds and feels, so it is the same friendly guide everywhere.</p>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Welcome · 2</span></div>
+</div>
+
+<!-- 3 DIVIDER 01 -->
+<div class="p green">
+  <div class="wm" style="--c:var(--gd);width:1500px;left:-500px;top:-380px"></div>
+  <div class="a h" style="left:100px;top:90px;font-size:150px;letter-spacing:-.04em;color:var(--ink)">01</div>
+  <div class="a" style="left:104px;top:270px;font-size:25px;color:var(--ink);width:420px;line-height:1.4">The mark, the lockups and how to treat them</div>
+  <div class="a h" style="right:-60px;bottom:-12px;font-size:480px;letter-spacing:-.06em;line-height:.86;color:var(--ink)">Logo</div>
+</div>
+
+<!-- 4 LOGO + CONSTRUCTION -->
+<div class="p">
+  <div class="a mint" style="left:0;top:0;width:900px;height:900px"></div>
+  <div class="wm" style="--c:var(--md);width:760px;left:-190px;top:560px"></div>
+  <div class="a" style="left:70px;top:150px;width:760px;height:543px">
+    <img src="assets/mark-colour.svg" style="width:760px;display:block">
+    <svg class="a" style="left:0;top:0" width="760" height="543" viewBox="0 0 84 60" font-family="Lexend">
+      <g stroke="#038A43" stroke-width=".12" opacity=".45" fill="none">
+        <path d="M0 6H84M0 16.5H84M0 27H84M0 37.5H84M0 48H84M0 58.5H84M10.5 0V60M31.5 0V60M52.5 0V60M73.5 0V60M21 0V60M42 0V60M63 0V60"/>
+      </g>
+      <g fill="none" stroke="#14111F" stroke-width=".28" stroke-dasharray=".9 .7">
+        <circle cx="70.25" cy="27.1" r="10.5"/>
+        <rect x="23" y="33" width="22" height="22" rx="8" transform="rotate(-14 34 44)"/>
+        <path d="M34 44L70.25 27.1"/>
+      </g>
+      <circle cx="34" cy="44" r=".7" fill="#14111F"/><circle cx="70.25" cy="27.1" r=".7" fill="#14111F"/>
+      <g font-size="1.9" fill="#14111F" font-weight="600">
+        <text x="62" y="43.2">The dot · x</text><text x="24" y="58.6">The mind</text>
+      </g>
+    </svg>
+  </div>
+  <div class="a" style="left:70px;top:732px;width:760px" ><div class="cap" style="font-weight:600">Construction. Everything is built from the dot: x is its diameter, and the grid steps in half-x.</div></div>
+  <div class="a" style="left:960px;top:84px;width:580px"><div class="kicker">01 · Logo</div>
+    <div class="h" style="font-size:60px;margin:22px 0 22px;line-height:1.02">One mark, a path that becomes a learner.</div>
+    <p class="b" style="font-size:20px">The rising green path thickens into the yellow dot. The dot is the learner. The rounded square is the mind. Use the path and dot together, always.</p>
+    <p class="cap" style="margin-top:18px;font-size:17px"><b>The name.</b> “Gradia” is the main name and wordmark. “Gradia Minds” is the formal name for legal text and formal documents.</p></div>
+  <div class="a sh" style="left:960px;top:520px;width:400px;height:200px;background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center"><img src="assets/horizontal-gradia-colour-light.svg" style="width:290px"></div>
+  <div class="a sh" style="left:1310px;top:660px;width:240px;height:170px;background:var(--ink);border-radius:20px;display:flex;align-items:center;justify-content:center"><img src="assets/stacked-gradia-colour-dark.svg" style="width:128px"></div>
+  <div class="a cap" style="left:960px;top:760px;width:320px">Horizontal lockup for headers and documents. Stacked lockup, shown reversed on Ink.</div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Logo · 4</span></div>
+</div>
+
+<!-- N0 MEANING -->
+<div class="p mint">
+  <div class="wm" style="--c:var(--md);width:1300px;left:560px;top:-420px"></div>
+  <img class="a" src="assets/mark-colour.svg" style="left:64px;top:200px;width:680px">
+  <div class="a" style="left:64px;top:76px"><div class="kicker">01 · Logo</div></div>
+  <div class="a h" style="left:820px;top:76px;width:720px;font-size:72px;line-height:1;letter-spacing:-.035em">What the logo means.</div>
+  <div class="a" style="left:820px;top:290px;width:720px">
+    <div style="display:flex;gap:30px;padding:26px 0;border-top:2px solid var(--ink)"><div class="h" style="font-size:64px;width:160px;color:var(--dg)">Path</div><p class="b" style="font-size:21px;flex:1">The rising green path is the learning journey. It starts thin and grows stronger as the child climbs.</p></div>
+    <div style="display:flex;gap:30px;padding:26px 0;border-top:1px solid #9CCDB0"><div class="h" style="font-size:64px;width:160px;color:var(--ink)">Dot</div><p class="b" style="font-size:21px;flex:1">The path thickens into the yellow dot. The dot is the learner, arriving at the next step.</p></div>
+    <div style="display:flex;gap:30px;padding:26px 0;border-top:1px solid #9CCDB0;border-bottom:1px solid #9CCDB0"><div class="h" style="font-size:64px;width:160px;color:var(--dg)">Mind</div><p class="b" style="font-size:21px;flex:1">The rounded square is the mind: where the learning lands and grows. Always use the path and dot together.</p></div></div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Logo · 5</span></div>
+</div>
+
+<!-- N1 LOGO SYSTEM -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:1000px;left:-420px;top:430px"></div>
+  <div class="a" style="left:64px;top:90px;width:400px"><div class="kicker">01 · Logo</div>
+    <div class="h" style="font-size:84px;margin-top:26px;line-height:.98;letter-spacing:-.035em">The full logo system.</div>
+    <p class="b" style="font-size:19px;margin-top:28px">Eight versions cover every use. Start with the horizontal logo. Reach for the others only when the space or the background asks for them.</p></div>
+  <style>.lg{position:absolute;left:520px;top:90px;width:1030px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,340px);border-top:2px solid var(--ink)}
+  .lc{position:relative;border-left:1px solid #C9C6D6;border-bottom:1px solid #C9C6D6}.lc:nth-child(4n+1){border-left:0}
+  .lc .im{position:absolute;left:0;right:0;top:0;height:238px;display:flex;align-items:center;justify-content:center}
+  .lc .tx{position:absolute;left:22px;right:18px;bottom:20px}.lc .tx b{font-family:Encode;font-weight:600;font-size:22px;display:block;letter-spacing:-.01em}.lc .tx span{font-size:14px;line-height:1.35;display:block;margin-top:5px}
+  .lc .n{position:absolute;left:22px;top:18px;font-size:13px;letter-spacing:.14em;font-weight:600}
+  .lc.dk{background:var(--ink);color:#fff;border-left:0}</style>
+  <div class="lg">
+    <div class="lc"><span class="n">01</span><div class="im"><img src="assets/horizontal-gradia-colour-light.svg" style="width:190px"></div><div class="tx"><b>Primary</b><span>Horizontal. The default.</span></div></div>
+    <div class="lc"><span class="n">02</span><div class="im"><img src="assets/stacked-gradia-colour-light.svg" style="width:112px"></div><div class="tx"><b>Stacked</b><span>Square and tall spaces.</span></div></div>
+    <div class="lc"><span class="n">03</span><div class="im"><img src="assets/mark-colour.svg" style="width:150px"></div><div class="tx"><b>Mark only</b><span>Where the name is already clear.</span></div></div>
+    <div class="lc"><span class="n">04</span><div class="im"><img src="assets/wordmark-gradia-green.svg" style="width:160px"></div><div class="tx"><b>Wordmark only</b><span>Text lines and tight headers.</span></div></div>
+    <div class="lc"><span class="n">05</span><div class="im"><img src="assets/horizontal-gradia-minds-colour-light.svg" style="width:206px"></div><div class="tx"><b>Gradia Minds</b><span>Formal lockup, for legal and company documents.</span></div></div>
+    <div class="lc"><span class="n">06</span><div class="im"><img src="assets/horizontal-gradia-one-colour-ink.svg" style="width:190px"></div><div class="tx"><b>One-colour Ink</b><span>Print in one colour, stamps, fax.</span></div></div>
+    <div class="lc dk"><span class="n">07</span><div class="im"><img src="assets/horizontal-gradia-colour-dark.svg" style="width:190px"></div><div class="tx"><b>Reversed</b><span>On Ink and other dark fields.</span></div></div>
+    <div class="lc"><span class="n">08</span><div class="im" style="gap:22px;align-items:flex-end;padding-bottom:62px"><img src="assets/mark-small-colour.svg" style="width:64px"><img src="assets/mark-small-colour.svg" style="width:32px"><img src="assets/mark-small-colour.svg" style="width:16px"></div><div class="tx"><b>Small mark</b><span>Under 24px: favicons and tiny UI.</span></div></div>
+  </div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Logo · 6</span></div>
+</div>
+
+<!-- N2 BACKGROUNDS -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:900px;left:640px;top:-300px"></div>
+  <div class="a" style="left:64px;top:70px;width:900px"><div class="kicker">01 · Logo</div>
+    <div class="h" style="font-size:64px;margin-top:22px;line-height:1;letter-spacing:-.035em;white-space:nowrap">Four approved backgrounds.</div></div>
+  <p class="b a" style="left:1010px;top:84px;width:530px;font-size:18px">The logo only sits on these four. On each one, use the version shown. Never place it on a photo, a busy pattern or any other colour.</p>
+  <style>.bg{position:absolute;top:250px;height:650px;width:400px;padding:0 48px}.bg .im{position:absolute;left:0;right:0;top:110px;display:flex;flex-direction:column;align-items:center;gap:70px}
+  .bg .tx{position:absolute;left:48px;right:40px;bottom:76px}.bg .tx b{font-family:Encode;font-weight:600;font-size:34px;letter-spacing:-.02em;display:block}.bg .tx span{font-size:16px;line-height:1.4;display:block;margin-top:6px}</style>
+  <div class="bg" style="left:0;background:#fff;border-top:1px solid #C9C6D6;border-right:1px solid #E2E0EC"><div class="im"><img src="assets/horizontal-gradia-colour-light.svg" style="width:250px"><img src="assets/stacked-gradia-colour-light.svg" style="width:112px"></div><div class="tx"><b>White</b><span>Colour logo</span></div></div>
+  <div class="bg" style="left:400px;background:var(--mint)"><div class="im"><img src="assets/horizontal-gradia-colour-light.svg" style="width:250px"><img src="assets/stacked-gradia-colour-light.svg" style="width:112px"></div><div class="tx"><b>Mint</b><span>Colour logo</span></div></div>
+  <div class="bg" style="left:800px;background:var(--g)"><div class="im"><img src="assets/horizontal-gradia-one-colour-ink.svg" style="width:250px"><img src="assets/stacked-gradia-one-colour-ink.svg" style="width:112px"></div><div class="tx"><b>Gradia Green</b><span>One-colour Ink logo. The dot stays Ink.</span></div></div>
+  <div class="bg ink" style="left:1200px"><div class="im"><img src="assets/horizontal-gradia-colour-dark.svg" style="width:250px"><img src="assets/stacked-gradia-colour-dark.svg" style="width:112px"></div><div class="tx"><b>Ink</b><span>Reversed colour logo</span></div></div>
+  <div class="foot" style="left:64px;right:64px"><span>Gradia Brand Guidelines</span><span style="color:#fff">Logo · 7</span></div>
+</div>
+
+<!-- 5 CLEAR SPACE -->
+<div class="p ink">
+  <div class="wm" style="--c:var(--ink2);width:1300px;left:-420px;top:380px"></div>
+  <div class="a" style="left:96px;top:96px;width:520px"><div class="kicker">01 · Logo</div>
+    <div class="h" style="font-size:78px;margin-top:24px;line-height:1">Give it room to breathe.</div>
+    <p class="b" style="font-size:20px;margin-top:26px;color:#fff">Keep a margin equal to the yellow dot’s diameter, <b>x</b>, free of text, images and edges.</p></div>
+  <div class="a" style="left:96px;top:600px;width:520px"><div class="kicker" style="font-size:14px">Minimum size</div>
+    <div style="display:flex;gap:36px;align-items:flex-end;margin-top:20px">
+      <div><img src="assets/horizontal-gradia-colour-dark.svg" style="width:121px;display:block"><div class="cap" style="margin-top:10px;font-size:14px">Horizontal<br>24px tall</div></div>
+      <div><img src="assets/mark-colour-on-dark.svg" style="width:24px;display:block"><div class="cap" style="margin-top:10px;font-size:14px">Full mark<br>24px wide</div></div>
+      <div><img src="assets/mark-small-colour.svg" style="width:24px;display:block"><div class="cap" style="margin-top:10px;font-size:14px">Smaller: use<br>the small mark</div></div>
+    </div></div>
+  <!-- clear space diagram: box 840x680 at (660,110) ; mark 560x400 centred ; x=140 -->
+  <div class="a" style="left:660px;top:110px;width:840px;height:680px;border:2px dashed var(--g);border-radius:10px"></div>
+  
+  <img class="a" src="assets/mark-colour-on-dark.svg" style="left:800px;top:250px;width:560px">
+  <div class="a" style="left:1010px;top:110px;width:140px;height:140px;border-radius:50%;border:2px solid var(--g);background:rgba(5,190,85,.18)"></div>
+  <div class="a" style="left:1010px;top:650px;width:140px;height:140px;border-radius:50%;border:2px solid var(--g);background:rgba(5,190,85,.18)"></div>
+  <div class="a" style="left:660px;top:380px;width:140px;height:140px;border-radius:50%;border:2px solid var(--g);background:rgba(5,190,85,.18)"></div>
+  <div class="a" style="left:1360px;top:380px;width:140px;height:140px;border-radius:50%;border:2px solid var(--g);background:rgba(5,190,85,.18)"></div>
+  <div class="a h" style="left:1010px;top:162px;width:140px;text-align:center;font-size:44px;color:var(--g);font-style:italic">x</div>
+  <div class="a h" style="left:1010px;top:702px;width:140px;text-align:center;font-size:44px;color:var(--g);font-style:italic">x</div>
+  <div class="a h" style="left:660px;top:432px;width:140px;text-align:center;font-size:44px;color:var(--g);font-style:italic">x</div>
+  <div class="a h" style="left:1360px;top:432px;width:140px;text-align:center;font-size:44px;color:var(--g);font-style:italic">x</div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Logo · 8</span></div>
+</div>
+
+<!-- 6 DO DONT -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:900px;left:-300px;top:420px"></div>
+  <div class="a" style="left:64px;top:90px;width:400px"><div class="kicker">01 · Logo</div>
+    <div class="h" style="font-size:100px;margin-top:26px;line-height:.98;letter-spacing:-.035em">Do<br>and<br>don’t.</div>
+    <p class="cap" style="margin-top:28px;font-size:18px;line-height:1.5">Four ways to get it right, four ways to get it wrong.</p></div>
+  <div class="a h" style="left:520px;top:84px;font-size:22px;color:var(--dg);letter-spacing:.02em">Do</div>
+  <div class="a" style="left:520px;top:124px;width:1030px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+    <div><div class="tile ok sh" style="height:300px;background:#fff"><img src="assets/horizontal-gradia-colour-light.svg" style="width:190px"></div><div class="cap" style="margin-top:12px">On white or Mint, use the colour logo.</div></div>
+    <div><div class="tile ok sh" style="height:300px;background:var(--ink)"><img src="assets/horizontal-gradia-colour-dark.svg" style="width:190px"></div><div class="cap" style="margin-top:12px">On Ink, use the reversed colour logo.</div></div>
+    <div><div class="tile ok sh" style="height:300px;background:var(--g)"><img src="assets/horizontal-gradia-one-colour-ink.svg" style="width:190px"></div><div class="cap" style="margin-top:12px">On Gradia Green, use the one-colour Ink logo.</div></div>
+    <div><div class="tile ok sh" style="height:300px;background:var(--mint)"><img src="assets/horizontal-gradia-one-colour-ink.svg" style="width:190px"></div><div class="cap" style="margin-top:12px">One colour? Use Ink on light backgrounds.</div></div>
+  </div>
+  <div class="a h" style="left:520px;top:520px;font-size:22px;color:var(--ink);letter-spacing:.02em">Don’t</div>
+  <div class="a" style="left:520px;top:558px;width:1030px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+    <div><div class="tile no" style="height:170px;background:#fff;border:2px solid #E2E0EC"><img src="assets/horizontal-gradia-colour-light.svg" style="width:170px;transform:scaleX(1.5)"></div><div class="cap" style="margin-top:10px">Don’t stretch or squash it.</div></div>
+    <div><div class="tile no" style="height:170px;background:#FFC81E"><img src="assets/horizontal-gradia-colour-light.svg" style="width:170px"></div><div class="cap" style="margin-top:10px">Don’t put green on yellow. The dot disappears.</div></div>
+    <div><div class="tile no" style="height:170px;background:#fff;border:2px solid #E2E0EC"><img src="assets/horizontal-gradia-colour-light.svg" style="width:170px;transform:rotate(-12deg)"></div><div class="cap" style="margin-top:10px">Don’t tilt or rotate it.</div></div>
+    <div><div class="tile no" style="height:170px;background:linear-gradient(135deg,#7a2cff,#ff3d9a)"><img src="assets/horizontal-gradia-colour-light.svg" style="width:170px;filter:hue-rotate(250deg)"></div><div class="cap" style="margin-top:10px">Don’t recolour it or use gradients.</div></div>
+  </div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Logo · 9</span></div>
+</div>
+
+<!-- N3 APP ICON -->
+<div class="p">
+  <div class="a mint" style="left:480px;top:0;width:1120px;height:900px;overflow:hidden"><div class="wm" style="--c:var(--md);width:1100px;left:300px;top:380px"></div></div>
+  <div class="a" style="left:64px;top:90px;width:360px"><div class="kicker">01 · Logo</div>
+    <div class="h" style="font-size:78px;margin-top:26px;line-height:.98;letter-spacing:-.035em">App icon and favicon.</div>
+    <p class="b" style="font-size:19px;margin-top:28px">The mark alone, on a plain square. No name, no extra shapes. Export from the master files and let each system cut the corners.</p></div>
+  <style>.ic{position:absolute;top:110px}.ic .t{position:absolute;left:0;right:0;font-size:16px;line-height:1.45}.ic .t b{font-family:Encode;font-weight:600;font-size:28px;display:block;letter-spacing:-.02em;margin-bottom:6px}
+  .sq{position:absolute;overflow:hidden}.sq img{position:absolute;inset:0;width:100%;height:100%}</style>
+  <!-- iOS -->
+  <div class="ic" style="left:540px;width:320px">
+    <div class="sq sh" style="left:0;top:0;width:300px;height:300px;border-radius:67px"><img src="assets/app-icon-ios-light.svg"></div>
+    <div class="sq sh" style="left:0;top:340px;width:120px;height:120px;border-radius:27px"><img src="assets/app-icon-ios-dark.svg"></div>
+    <div class="t" style="top:500px"><b>iOS</b>1024 × 1024 px, full square, no transparency. The system rounds the corners, so never pre-round. Light for the default, dark for dark mode.</div></div>
+  <!-- Android -->
+  <div class="ic" style="left:910px;width:320px;border-left:1px solid #B5D8C4;padding-left:36px;height:700px">
+    <div class="sq sh" style="left:36px;top:0;width:300px;height:300px;border-radius:50%;background:#fff"><img src="assets/app-icon-android-bg-light.svg"><img src="assets/app-icon-android-fg-light.svg"></div>
+    <div class="sq sh" style="left:36px;top:340px;width:120px;height:120px;border-radius:50%;background:var(--ink)"><img src="assets/app-icon-android-bg-dark.svg"><img src="assets/app-icon-android-fg-dark.svg"></div>
+    <div class="t" style="top:500px;left:36px"><b>Android</b>Adaptive icon: a background layer and a mark layer, 108 dp each. Keep the mark inside the centre 66 dp so every shape mask keeps it whole.</div></div>
+  <!-- favicon -->
+  <style>.fv{position:absolute;display:flex;align-items:center;justify-content:center}.fv img{width:78%}</style>
+  <div class="ic" style="left:1290px;width:260px;border-left:1px solid #B5D8C4;padding-left:36px;height:700px">
+    <div class="a" style="left:36px;top:0;width:210px;height:44px;background:#fff;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px"><img src="assets/mark-colour.svg" style="width:18px">Gradia</div>
+    <div class="fv" style="left:36px;top:70px;width:16px;height:16px;background:#fff"><img src="assets/mark-colour.svg" style="width:100%"></div>
+    <div class="fv" style="left:72px;top:70px;width:32px;height:32px;background:#fff"><img src="assets/mark-colour.svg"></div>
+    <div class="fv" style="left:124px;top:70px;width:48px;height:48px;background:#fff"><img src="assets/mark-colour.svg"></div>
+    <div class="fv" style="left:184px;top:70px;width:48px;height:48px;background:var(--ink)"><img src="assets/mark-colour-on-dark.svg"></div>
+    <div class="fv" style="left:36px;top:170px;width:190px;height:190px;background:#fff"><img src="assets/mark-colour.svg"></div>
+    <div class="t" style="top:500px;left:36px"><b>Favicon</b>The real logo mark, centred on a plain square. SVG first, with 16, 32 and 48 px PNG and an .ico fallback. White square by default, Ink for dark mode.</div></div>
+  <div class="foot" style="left:64px;right:64px"><span>Gradia Brand Guidelines</span><span>Logo · 10</span></div>
+</div>
+
+<!-- 7 DIVIDER 02 -->
+<div class="p" style="background:#FFC81E">
+  <div class="wm" style="--c:#F7B90A;width:1500px;left:-500px;top:-380px"></div>
+  <div class="a h" style="left:100px;top:90px;font-size:150px;letter-spacing:-.04em;color:var(--ink)">02</div>
+  <div class="a" style="left:104px;top:270px;font-size:25px;color:var(--ink);width:420px;line-height:1.4">Green leads. Yellow adds one bright spark.</div>
+  <div class="a h" style="right:-60px;bottom:-12px;font-size:480px;letter-spacing:-.06em;line-height:.86;color:var(--ink)">Colour</div>
+</div>
+
+<!-- 8 COLOUR -->
+<div class="p">
+  <!-- the page is the proportion: widths = share of the page -->
+  <div class="a" style="left:0;top:0;width:608px;height:900px;background:#fff"></div>
+  <div class="a" style="left:608px;top:0;width:352px;height:900px;background:var(--mint)"></div>
+  <div class="a" style="left:960px;top:0;width:448px;height:900px;background:var(--g);overflow:hidden"><div class="wm" style="--c:var(--gd);width:900px;left:-250px;top:420px"></div></div>
+  <div class="a" style="left:1408px;top:0;width:96px;height:900px;background:var(--ink)"></div>
+  <div class="a" style="left:1504px;top:0;width:64px;height:900px;background:var(--dg)"></div>
+  <div class="a" style="left:1568px;top:0;width:32px;height:900px;background:#FFC81E"></div>
+  <!-- white field -->
+  <div class="a" style="left:64px;top:70px;width:500px"><div class="kicker">02 · Colour</div>
+    <div class="h" style="font-size:70px;margin-top:22px;line-height:1.0;letter-spacing:-.035em">Six colours. Green does the talking.</div>
+    <p class="b" style="font-size:17px;margin-top:20px">Mostly white and Mint, a clear block of green, and 5 to 10% yellow. Yellow has one job per piece, always with Ink on it. Never yellow text on white.</p></div>
+  <div class="a" style="left:64px;top:490px;width:500px;font-size:17px">
+    <div class="kicker" style="font-size:13px;margin-bottom:10px">Approved pairings</div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #C9C6D6"><span>Ink on White</span><b>18.6:1</b></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #C9C6D6"><span>Ink on Green</span><b>7.5:1</b></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #C9C6D6"><span>Ink on Yellow</span><b>12.0:1</b></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #C9C6D6"><span>White on Ink</span><b>18.6:1</b></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #C9C6D6;border-bottom:1px solid #C9C6D6"><span>White on Green</span><b>2.5:1 · never</b></div></div>
+  <div class="a" style="left:64px;bottom:90px;width:500px"><div class="h" style="font-size:34px">White</div><div style="font-size:16px;margin-top:4px">#FFFFFF · Page and card backgrounds</div></div>
+  <!-- mint -->
+  <div class="a h" style="left:630px;top:90px;font-size:240px;color:var(--dg);letter-spacing:-.06em">Aa</div>
+  <div class="a" style="left:644px;top:380px;width:290px;font-size:16px;line-height:1.45">Deep Green on Mint is for large headings only (4.1:1).</div>
+  <div class="a" style="left:644px;bottom:60px;width:290px"><div class="h" style="font-size:34px">Mint</div><div style="font-size:16px;margin-top:4px">#E7F9EE · Soft panels</div></div>
+  <!-- green -->
+  <div class="a" style="left:996px;top:70px;width:380px"><div class="bal" style="font-size:250px;color:var(--ink)">Aa</div>
+    <div style="font-size:18px;margin-top:40px;line-height:1.45">Gradia Green is for graphics and large display, never small text. Always set Ink on it.</div>
+    <div class="h" style="font-size:44px;margin-top:26px;color:#fff;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--ink)">White text</div></div>
+  <div class="a" style="left:996px;bottom:60px;width:380px"><div class="h" style="font-size:44px">Gradia Green</div><div style="font-size:17px;margin-top:6px">#05BE55 · RGB 5 190 85 · Primary</div></div>
+  <!-- narrow fields: labels set vertically -->
+  <div class="a" style="left:1408px;bottom:60px;width:96px;height:300px;color:#fff;font-size:17px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;padding-right:0;display:flex;justify-content:center"><span><b class="h" style="font-size:28px">Ink</b> &nbsp;#14111F</span></div>
+  <div class="a" style="left:1504px;bottom:60px;width:64px;height:420px;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:center;font-size:15px"><span><b class="h" style="font-size:24px">Deep Green</b> &nbsp;#038A43</span></div>
+  <div class="a" style="left:1568px;bottom:60px;width:32px;height:420px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:center;font-size:13px"><span><b class="h" style="font-size:18px">Yellow</b> #FFC81E</span></div>
+  <div class="foot" style="right:auto;width:480px"><span>Gradia Brand Guidelines</span><span>Colour · 12</span></div>
+</div>
+
+<!-- N4 COLOUR SPECS -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:900px;left:900px;top:-340px"></div>
+  <div class="a" style="left:64px;top:56px;width:900px"><div class="kicker">02 · Colour</div>
+    <div class="h" style="font-size:64px;margin-top:18px;letter-spacing:-.035em">Every colour, every format.</div></div>
+  <p class="cap a" style="left:1080px;top:82px;width:460px;font-size:16px;line-height:1.5">Use HEX and RGB on screen, CMYK in print. CMYK values are converted from the screen colours, so check a printed proof before a full run.</p>
+  <style>.cr{position:absolute;left:0;width:1600px;height:100px;display:flex;align-items:center;border-top:1px solid #C9C6D6}.cr .sw{width:460px;height:100px;padding-left:64px;display:flex;align-items:center;font-family:Encode;font-weight:600;font-size:36px;letter-spacing:-.02em}
+  .cr .c{position:absolute;top:0;height:100px;display:flex;flex-direction:column;justify-content:center}.cr .c small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.7;margin-bottom:4px}.cr .c b{font-family:Encode;font-weight:600;font-size:30px;letter-spacing:-.01em}.cr .c span{font-size:18px}</style>
+  <div class="a" style="left:500px;top:190px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Role</div>
+  <div class="a" style="left:900px;top:190px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">HEX</div>
+  <div class="a" style="left:1090px;top:190px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">RGB</div>
+  <div class="a" style="left:1300px;top:190px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">CMYK</div>
+  <div class="cr" style="top:218px"><div class="sw" style="background:#fff;color:var(--ink)">White</div><div class="c" style="left:500px;width:360px"><span>Pages and cards</span></div><div class="c" style="left:900px"><b>#FFFFFF</b></div><div class="c" style="left:1090px"><b>255 255 255</b></div><div class="c" style="left:1300px"><b>0 0 0 0</b></div></div>
+  <div class="cr" style="top:318px"><div class="sw" style="background:var(--mint);color:var(--ink)">Mint</div><div class="c" style="left:500px;width:360px"><span>Soft panels and backgrounds</span></div><div class="c" style="left:900px"><b>#E7F9EE</b></div><div class="c" style="left:1090px"><b>231 249 238</b></div><div class="c" style="left:1300px"><b>7 0 4 2</b></div></div>
+  <div class="cr" style="top:418px"><div class="sw" style="background:var(--g);color:var(--ink)">Gradia Green</div><div class="c" style="left:500px;width:360px"><span>Primary. Graphics and large display</span></div><div class="c" style="left:900px"><b>#05BE55</b></div><div class="c" style="left:1090px"><b>5 190 85</b></div><div class="c" style="left:1300px"><b>97 0 55 25</b></div></div>
+  <div class="cr" style="top:518px"><div class="sw" style="background:var(--dg);color:#fff">Deep Green</div><div class="c" style="left:500px;width:360px"><span>Large headings only</span></div><div class="c" style="left:900px"><b>#038A43</b></div><div class="c" style="left:1090px"><b>3 138 67</b></div><div class="c" style="left:1300px"><b>98 0 51 46</b></div></div>
+  <div class="cr" style="top:618px"><div class="sw" style="background:var(--ink);color:#fff">Ink</div><div class="c" style="left:500px;width:360px"><span>Text, dark fields, one-colour logo</span></div><div class="c" style="left:900px"><b>#14111F</b></div><div class="c" style="left:1090px"><b>20 17 31</b></div><div class="c" style="left:1300px"><b>35 45 0 88</b></div></div>
+  <div class="cr" style="top:718px;border-bottom:1px solid #C9C6D6"><div class="sw" style="background:#FFC81E;color:var(--ink)">Yellow</div><div class="c" style="left:500px;width:360px"><span>The dot, plus one accent job per piece. Never text on white.</span></div><div class="c" style="left:900px"><b>#FFC81E</b></div><div class="c" style="left:1090px"><b>255 200 30</b></div><div class="c" style="left:1300px"><b>0 22 88 0</b></div></div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Colour · 13</span></div>
+</div>
+
+<!-- 9 DIVIDER 03 -->
+<div class="p ink">
+  <div class="wm" style="--c:var(--ink2);width:1500px;left:-500px;top:-380px"></div>
+  <div class="a h" style="left:100px;top:90px;font-size:150px;letter-spacing:-.04em;color:var(--g)">03</div>
+  <div class="a" style="left:104px;top:270px;font-size:25px;color:#fff;width:420px;line-height:1.4">Three fonts, three jobs</div>
+  <div class="a h" style="right:-60px;bottom:-12px;font-size:480px;letter-spacing:-.06em;line-height:.86;color:#fff">Type</div>
+</div>
+
+<!-- 10 TYPE -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:1100px;left:500px;top:520px"></div>
+  <div class="a" style="left:64px;top:60px"><div class="kicker">03 · Typography</div>
+    <div class="h" style="font-size:60px;margin-top:18px">Three fonts, three jobs.</div></div>
+  <div class="a" style="left:64px;top:200px;width:460px">
+    <div class="kicker" style="font-size:13px">Primary · headings and logo</div>
+    <div class="h" style="font-size:320px;letter-spacing:-.05em;line-height:1;margin:6px 0 0 -10px">Aa</div>
+    <div class="h" style="font-size:34px;margin-top:6px">Encode Sans SemiBold</div>
+    <p class="cap" style="font-size:16px;margin-top:8px;line-height:1.45">Logo, headings and titles. Always SemiBold (600), tight tracking at large sizes.</p>
+    <div style="border-top:2px solid var(--ink);margin-top:22px;padding-top:14px"><div class="h" style="font-size:52px;white-space:nowrap">Climb one step</div></div></div>
+  <div class="a" style="left:570px;top:200px;width:460px;border-left:1px solid #C9C6D6;padding-left:40px">
+    <div class="kicker" style="font-size:13px">Secondary · body and lessons</div>
+    <div style="font-family:Lexend;font-weight:600;font-size:300px;letter-spacing:-.04em;line-height:1.07;margin:6px 0 0 -8px">Aa</div>
+    <div style="font-family:Lexend;font-weight:600;font-size:32px;margin-top:6px">Lexend</div>
+    <p class="cap" style="font-size:16px;margin-top:8px;line-height:1.45">Body text, lessons and reports. Regular 400, Semi-bold 600 for emphasis. 18px minimum on screens.</p>
+    <div style="border-top:2px solid var(--ink);margin-top:22px;padding-top:14px;font-size:21px;line-height:1.5">You finished 3 lessons. Tomorrow we will practise adding with tens.</div></div>
+  <div class="a" style="left:1110px;top:200px;width:430px;border-left:1px solid #C9C6D6;padding-left:40px">
+    <div class="kicker" style="font-size:13px">Third · playful accent, sparingly</div>
+    <div class="bal" style="font-size:300px;line-height:1.05;margin:6px 0 0 -6px;color:var(--g)">Aa</div>
+    <div class="bal" style="font-size:34px;line-height:1.2;margin-top:6px">Baloo 2 Bold</div>
+    <p class="cap" style="font-size:16px;margin-top:8px;line-height:1.45">Badges, big numbers and rewards on kids’ screens. One use per screen, never body text.</p>
+    <div style="border-top:2px solid var(--ink);margin-top:22px;padding-top:14px"><div class="bal" style="font-size:64px;color:var(--g);line-height:1">3 stars!</div></div></div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Typography · 15</span></div>
+</div>
+
+<!-- N5 TYPE HIERARCHY -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:1000px;left:620px;top:420px"></div>
+  <div class="a" style="left:64px;top:56px"><div class="kicker">03 · Typography</div>
+    <div class="h" style="font-size:60px;margin-top:18px">Five levels, no more.</div></div>
+  <p class="cap a" style="left:1000px;top:84px;width:540px;font-size:16px;line-height:1.5">Shown at true web size on desktop. On phones, scale H1 and H2 down by one step: H1 40 / 44 px, H2 28 / 34 px. Body, caption and button stay the same.</p>
+  <style>.tr{position:absolute;left:64px;width:1472px;border-top:1px solid #C9C6D6;display:flex;align-items:center}.tr .l{width:150px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}.tr .s{width:760px;overflow:hidden;white-space:nowrap}.tr .d{flex:1;font-size:16px;line-height:1.45}.tr .d b{font-family:Encode;font-weight:600;font-size:20px;display:block}</style>
+  <div class="tr" style="top:176px;height:130px;border-top:2px solid var(--ink)"><div class="l">H1</div><div class="s h" style="font-size:56px;line-height:60px">Climb one step</div><div class="d"><b>Encode Sans SemiBold 600</b>56 / 60 px · tracking −2.5%</div></div>
+  <div class="tr" style="top:306px;height:104px"><div class="l">H2</div><div class="s h" style="font-size:36px;line-height:42px">Today’s adding practice</div><div class="d"><b>Encode Sans SemiBold 600</b>36 / 42 px · tracking −2.5%</div></div>
+  <div class="tr" style="top:410px;height:110px"><div class="l">Body</div><div class="s" style="font-size:20px;line-height:32px;white-space:normal">You finished 3 lessons. Tomorrow we will practise adding with tens.</div><div class="d"><b>Lexend Regular 400</b>20 / 32 px · 18 px is the floor</div></div>
+  <div class="tr" style="top:520px;height:84px"><div class="l">Caption</div><div class="s" style="font-size:16px;line-height:24px">Updated after your last quiz</div><div class="d"><b>Lexend Regular 400</b>16 / 24 px · never smaller</div></div>
+  <div class="tr" style="top:604px;height:104px;border-bottom:1px solid #C9C6D6"><div class="l">Button</div><div class="s"><span class="h" style="display:inline-flex;align-items:center;height:56px;padding:0 36px;border-radius:14px;background:var(--g);color:var(--ink);font-size:20px">Start learning</span></div><div class="d"><b>Encode Sans SemiBold 600</b>20 / 24 px · 56 px tall · Ink on Gradia Green</div></div>
+  <div class="a" style="left:64px;top:742px;width:1472px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+    <div><div class="kicker" style="font-size:12px">Web fallback · headings</div><div class="h" style="font-size:26px;margin-top:10px">Encode Sans</div><div style="font-family:Consolas,monospace;font-size:14px;margin-top:6px">“Segoe UI”, Arial, sans-serif</div></div>
+    <div><div class="kicker" style="font-size:12px">Web fallback · body</div><div style="font-family:Lexend;font-weight:600;font-size:26px;margin-top:10px">Lexend</div><div style="font-family:Consolas,monospace;font-size:14px;margin-top:6px">Verdana, “Trebuchet MS”, sans-serif</div></div>
+    <div><div class="kicker" style="font-size:12px">Web fallback · accent</div><div class="bal" style="font-size:26px;line-height:1.1;margin-top:10px">Baloo 2</div><div style="font-family:Consolas,monospace;font-size:14px;margin-top:6px">“Trebuchet MS”, Arial, sans-serif</div></div></div>
+  <div class="foot"><span>Gradia Brand Guidelines</span><span>Typography · 16</span></div>
+</div>
+
+<!-- 11 DIVIDER 04 -->
+<div class="p green">
+  <div class="wm" style="--c:var(--gd);width:1500px;left:-500px;top:-380px"></div>
+  <div class="a h" style="left:100px;top:90px;font-size:150px;letter-spacing:-.04em;color:var(--ink)">04</div>
+  <div class="a" style="left:104px;top:270px;font-size:25px;color:var(--ink);width:420px;line-height:1.4">How Gradia sounds</div>
+  <div class="a h" style="right:-60px;bottom:-12px;font-size:480px;letter-spacing:-.06em;line-height:.86;color:var(--ink)">Voice</div>
+</div>
+
+<!-- 12 VOICE -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:1000px;left:-340px;top:430px"></div>
+  <div class="a" style="left:64px;top:86px;width:560px"><div class="kicker">04 · Tone of voice</div>
+    <div class="h" style="font-size:80px;margin-top:26px;line-height:1.0;letter-spacing:-.035em">We sound like a patient older sibling.</div>
+    <p class="b" style="font-size:21px;margin-top:30px">Warm, encouraging and simple. Never bossy, never babyish, never shouting. We stay beside the child, not above them.</p></div>
+  <div class="a" style="left:700px;top:84px;width:840px">
+    <div style="display:flex;gap:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:10px"><div style="width:190px"></div><div style="width:340px">We say</div><div style="flex:1">We don’t say</div></div>
+    <div style="display:flex;gap:16px;align-items:center;height:140px;border-top:2px solid var(--ink)"><div class="h" style="width:190px;font-size:36px;color:var(--dg)">Warm</div><div class="say" style="width:340px;background:var(--mint)">“Let’s try this together.”</div><div class="say" style="flex:1;background:#F2F1F6;color:#4A465C;text-decoration:line-through;text-decoration-color:#B5B1C7">“Task assigned.”</div></div>
+    <div style="display:flex;gap:16px;align-items:center;height:140px;border-top:1px solid #C9C6D6"><div class="h" style="width:190px;font-size:36px;color:var(--dg)">Encouraging</div><div class="say" style="width:340px;background:var(--mint)">“You kept going, and it worked!”</div><div class="say" style="flex:1;background:#F2F1F6;color:#4A465C;text-decoration:line-through;text-decoration-color:#B5B1C7">“You’re so smart!”</div></div>
+    <div style="display:flex;gap:16px;align-items:center;height:140px;border-top:1px solid #C9C6D6"><div class="h" style="width:190px;font-size:36px;color:var(--dg)">Simple</div><div class="say" style="width:340px;background:var(--mint)">“Add the tens first.”</div><div class="say" style="flex:1;background:#F2F1F6;color:#4A465C;text-decoration:line-through;text-decoration-color:#B5B1C7">“Use place value decomposition.”</div></div>
+    <div style="display:flex;gap:16px;align-items:center;height:140px;border-top:1px solid #C9C6D6"><div class="h" style="width:190px;font-size:36px;color:var(--dg);line-height:1.05">Never shaming</div><div class="say" style="width:340px;background:var(--mint)">“Not quite yet. Let’s look again.”</div><div class="say" style="flex:1;background:#F2F1F6;color:#4A465C;text-decoration:line-through;text-decoration-color:#B5B1C7">“Wrong.”</div></div>
+    <div style="display:flex;gap:16px;align-items:center;height:140px;border-top:1px solid #C9C6D6"><div class="h" style="width:190px;font-size:36px;color:var(--dg)">Calm</div><div class="say" style="width:340px;background:var(--mint)">“Nice work.”</div><div class="say" style="flex:1;background:#F2F1F6;color:#4A465C;text-decoration:line-through;text-decoration-color:#B5B1C7">“AMAZING!!! GENIUS!!!”</div></div>
+  </div>
+  <div class="foot" style="left:700px"><span>Gradia Brand Guidelines</span><span>Voice · 18</span></div>
+</div>
+
+<!-- 13 THREE VOICES -->
+<div class="p mint">
+  <div class="wm" style="--c:var(--md);width:1100px;left:-250px;top:-260px"></div>
+  <div class="a" style="left:64px;top:70px;width:800px"><div class="kicker">04 · Tone of voice</div>
+    <div class="h" style="font-size:84px;margin-top:24px;line-height:1.0;letter-spacing:-.035em">One personality,<br>three voices.</div></div>
+  <div class="a" style="left:64px;top:520px;width:480px;height:380px;background:#fff;border-radius:28px 28px 0 0;padding:34px 36px">
+    <div class="bal" style="font-size:120px;color:var(--dg)">6–8</div>
+    <div class="h" style="font-size:30px;margin:18px 0 10px">Young learners</div>
+    <p style="font-size:19px;line-height:1.45">Very few words, short and playful. In Grade 1, show instead of tell: pictures, sound and Vibe.</p>
+    <div class="say" style="background:var(--mint);font-size:21px;margin-top:16px">“Tap the bigger group.” “You did it!”</div></div>
+  <div class="a" style="left:564px;top:380px;width:480px;height:520px;background:var(--g);border-radius:28px 28px 0 0;padding:34px 36px">
+    <div class="bal" style="font-size:120px;color:var(--ink)">9–18</div>
+    <div class="h" style="font-size:30px;margin:18px 0 10px">Older learners</div>
+    <p style="font-size:20px;line-height:1.5">Friendly and respectful, never babyish. Talk to them as capable people who are getting stronger.</p>
+    <div class="say" style="background:#fff;font-size:22px;margin-top:22px">“Fractions are clicking. Ready for the next level?”</div></div>
+  <div class="a" style="left:1064px;top:240px;width:480px;height:660px;background:var(--ink);color:#fff;border-radius:28px 28px 0 0;padding:34px 36px">
+    <div class="bal" style="font-size:120px;color:var(--g)">Adults</div>
+    <div class="h" style="font-size:30px;margin:18px 0 10px">Parents and teachers</div>
+    <p style="font-size:20px;line-height:1.5">Warm and clear. Real numbers, plain words, no jargon. Say what is going well and what helps next.</p>
+    <div class="say" style="background:rgba(255,255,255,.1);font-size:22px;margin-top:22px">“Amina is getting stronger at fractions. Two more practice rounds will help.”</div></div>
+</div>
+
+<!-- N6 DIVIDER 05 -->
+<div class="p mint">
+  <div class="wm" style="--c:var(--md);width:1500px;left:-500px;top:-380px"></div>
+  <div class="a h" style="left:100px;top:90px;font-size:150px;letter-spacing:-.04em;color:var(--dg)">05</div>
+  <div class="a" style="left:104px;top:270px;font-size:25px;color:var(--ink);width:420px;line-height:1.4">Accessibility, layout and files</div>
+  <div class="a h" style="right:-60px;bottom:-12px;font-size:480px;letter-spacing:-.06em;line-height:.86;color:var(--ink)">Rules</div>
+</div>
+
+<!-- N7 ACCESSIBILITY -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:900px;left:-300px;top:480px"></div>
+  <div class="a" style="left:64px;top:76px;width:500px"><div class="kicker">05 · Accessibility</div>
+    <div class="h" style="font-size:76px;margin-top:24px;line-height:1;letter-spacing:-.035em">Easy to read for every child.</div>
+    <p class="b" style="font-size:19px;margin-top:26px">Text needs a contrast ratio of at least 4.5 to 1. Large text and icons need 3 to 1. Large means 24 px, or 19 px bold.</p></div>
+  <div class="a" style="left:64px;top:520px;width:500px;font-size:17px;line-height:1.4">
+    <div style="padding:12px 0;border-top:2px solid var(--ink)"><b>Tap targets</b> are 56 × 56 px at the least, with 8 px between them.</div>
+    <div style="padding:12px 0;border-top:1px solid #C9C6D6"><b>Never colour alone.</b> Pair it with a shape, icon or sound.</div>
+    <div style="padding:12px 0;border-top:1px solid #C9C6D6"><b>Line height</b> is 1.5 for reading text.</div>
+    <div style="padding:12px 0;border-top:1px solid #C9C6D6;border-bottom:1px solid #C9C6D6"><b>Grade 1:</b> pictures, sound and Vibe, not words, except where the skill is words.</div></div>
+  <style>.ct{position:absolute;left:640px;width:960px;height:62px;display:flex;align-items:center;padding:0 40px 0 36px;font-family:Encode;font-weight:600}.ct .a1{font-size:32px;width:430px;letter-spacing:-.02em;white-space:nowrap}.ct .a2{font-size:30px;width:130px}.ct .a3{font-family:Lexend;font-weight:400;font-size:15px;letter-spacing:.06em}
+  .sz{position:absolute;top:640px;width:300px}.sz .n{font-family:Encode;font-weight:600;font-size:96px;letter-spacing:-.05em;line-height:1}.sz .n small{font-size:30px;letter-spacing:0;margin-left:4px}.sz div.c{font-size:16px;line-height:1.4;margin-top:8px}</style>
+  <div class="ct" style="top:90px;background:#fff;color:var(--ink);border-top:1px solid #C9C6D6"><span class="a1">Ink on White</span><span class="a2">18.6:1</span><span class="a3">PASSES AAA</span></div>
+  <div class="ct" style="top:152px;background:var(--mint);color:var(--ink)"><span class="a1">Ink on Mint</span><span class="a2">17.0:1</span><span class="a3">PASSES AAA</span></div>
+  <div class="ct" style="top:214px;background:var(--g);color:var(--ink)"><span class="a1">Ink on Gradia Green</span><span class="a2">7.5:1</span><span class="a3">PASSES AAA</span></div>
+  <div class="ct" style="top:276px;background:#FFC81E;color:var(--ink)"><span class="a1">Ink on Yellow</span><span class="a2">12.0:1</span><span class="a3">PASSES AAA</span></div>
+  <div class="ct" style="top:338px;background:var(--ink);color:#fff"><span class="a1">White on Ink</span><span class="a2">18.6:1</span><span class="a3">PASSES AAA</span></div>
+  <div class="ct" style="top:400px;background:var(--mint);color:var(--dg)"><span class="a1">Deep Green on Mint</span><span class="a2">4.1:1</span><span class="a3" style="color:var(--ink)">LARGE TEXT ONLY</span></div>
+  <div class="ct" style="top:462px;background:var(--g);color:#fff"><span class="a1" style="text-decoration:line-through;text-decoration-color:var(--ink);text-decoration-thickness:3px">White on Gradia Green</span><span class="a2" style="color:var(--ink)">2.5:1</span><span class="a3" style="color:var(--ink)">NEVER</span></div>
+  <div class="a" style="left:640px;top:600px;width:900px"><div class="kicker" style="font-size:13px">Minimum reading text size on screen</div></div>
+  <div class="sz" style="left:640px"><div class="n">28<small>px</small></div><div class="c"><b>Ages 6 to 8.</b> Few words, large and spaced.</div></div>
+  <div class="sz" style="left:980px"><div class="n">22<small>px</small></div><div class="c"><b>Ages 9 to 12.</b> Lesson and quiz text.</div></div>
+  <div class="sz" style="left:1320px"><div class="n">18<small>px</small></div><div class="c"><b>Teens and adults.</b> Captions never under 16 px.</div></div>
+  <div class="foot" style="left:64px;right:64px"><span>Gradia Brand Guidelines</span><span>Accessibility · 21</span></div>
+</div>
+
+<!-- N8 GRID -->
+<div class="p">
+  <div class="wm" style="--c:#EDF8F1;width:1000px;left:-340px;top:420px"></div>
+  <div class="a" style="left:64px;top:76px;width:390px"><div class="kicker">05 · Layout</div>
+    <div class="h" style="font-size:76px;margin-top:24px;line-height:1;letter-spacing:-.035em">Grid and margins.</div>
+    <p class="b" style="font-size:19px;margin-top:26px">One idea for everything: generous outer margins, equal columns, and spacing in steps of 8. Content stays on the columns. Backgrounds and the watermark may bleed off the edge.</p></div>
+  <style>.fr{position:absolute;background:#fff;border:1px solid #14111F}.fr .g{position:absolute;display:grid;gap:var(--gt)}.fr .g i{background:rgba(5,190,85,.28);display:block}
+  .fl{position:absolute;font-size:15px;line-height:1.45}.fl b{font-family:Encode;font-weight:600;font-size:24px;display:block;letter-spacing:-.01em}</style>
+  <!-- A4 portrait 210x297 scaled 1.714: 360x509 -->
+  <div class="fr" style="left:520px;top:80px;width:360px;height:509px"><div class="g" style="--gt:9px;left:34px;right:34px;top:34px;bottom:34px;grid-template-columns:repeat(6,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" style="left:520px;top:610px;width:360px"><b>Print · A4</b>20 mm margins. 6 columns, 5 mm gutters. Keep text 10 mm clear of the trim.</div>
+  <!-- desktop 1440 scaled .4167: 600x375 -->
+  <div class="fr" style="left:960px;top:80px;width:600px;height:375px"><div class="g" style="--gt:10px;left:27px;right:27px;top:0;bottom:0;grid-template-columns:repeat(12,1fr)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" style="left:960px;top:474px;width:600px"><b>Desktop · 1440 px</b>64 px margins. 12 columns, 24 px gutters. Content stops at 1200 px wide.</div>
+  <!-- mobile 360x640 scaled .444: 160x284 -->
+  <div class="fr" style="left:960px;top:568px;width:160px;height:284px"><div class="g" style="--gt:7px;left:7px;right:7px;top:0;bottom:0;grid-template-columns:repeat(4,1fr)"><i></i><i></i><i></i><i></i></div></div>
+  <div class="fl" style="left:1160px;top:568px;width:400px"><b>Phone · 360 px</b>16 px margins. 4 columns, 16 px gutters.<br><br><b style="font-size:24px">Spacing</b>Steps of 8 px: 8, 16, 24, 32, 48, 64. Learner screens add a 56 px tap target in every row.</div>
+  <div class="foot" style="left:64px;right:64px"><span>Gradia Brand Guidelines</span><span>Layout · 22</span></div>
+</div>
+
+<!-- 15 CLOSING -->
+<div class="p green">
+  <div class="a" style="left:0;top:0;width:560px;height:900px;background:var(--ink);overflow:hidden">
+    <div class="wm" style="--c:var(--ink2);width:1100px;left:-420px;top:200px"></div>
+    <img class="a" src="assets/horizontal-gradia-colour-dark.svg" style="left:60px;bottom:70px;width:260px"></div>
+  <div class="a" style="left:640px;top:100px;width:900px"><div class="kicker">Contact</div>
+    <div class="h" style="font-size:190px;letter-spacing:-.05em;line-height:.9;margin-top:30px">Get in<br>touch.</div></div>
+  <div class="a" style="left:640px;bottom:90px;width:900px">
+    <div style="display:flex;gap:30px;align-items:baseline;border-top:2px solid var(--ink);padding:14px 0"><span style="width:140px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Website</span><span class="h" style="font-size:42px">gradiaminds.co.ke</span></div>
+    <div style="display:flex;gap:30px;align-items:baseline;border-top:1px solid rgba(20,17,31,.4);padding:14px 0"><span style="width:140px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Email</span><span class="h" style="font-size:42px">info@gradiaminds.co.ke</span></div>
+    <div style="display:flex;gap:30px;align-items:baseline;border-top:1px solid rgba(20,17,31,.4);padding:14px 0"><span style="width:140px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Phone</span><span class="h" style="font-size:42px">0769972540</span></div></div>
+</div>
+
+</body></html>

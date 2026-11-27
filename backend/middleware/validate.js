@@ -81,6 +81,10 @@ export function validateRegister(req, res, next) {
   if (isAdultVal !== undefined && isAdultVal !== true && isAdultVal !== 'true') {
     errors.push('Registration requires confirmation that you are 18 years or older.');
   }
+  const privacyAccepted = req.body?.privacy_accepted ?? req.body?.privacyAccepted;
+  if (privacyAccepted !== true && privacyAccepted !== 'true') {
+    errors.push('Registration requires acceptance of the Privacy Notice.');
+  }
 
   if (errors.length > 0) {
     return res.status(400).json({

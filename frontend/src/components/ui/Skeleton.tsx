@@ -22,7 +22,7 @@ export const Skeleton = ({ className = '', variant = 'rounded', ...props }: Skel
 }
 
 /**
- * Pre-styled Card Skeleton matching the EduVibe bento card layout
+ * Pre-styled Card Skeleton matching the Gradia Minds bento card layout
  */
 export const CardSkeleton = ({ count = 1 }: { count?: number }) => {
   return (
@@ -62,7 +62,7 @@ export const CardSkeleton = ({ count = 1 }: { count?: number }) => {
 }
 
 /**
- * Pre-styled Stat Skeleton matching the EduVibe dashboard summary stats
+ * Pre-styled Stat Skeleton matching the Gradia Minds dashboard summary stats
  */
 export const StatCardSkeleton = ({ count = 4 }: { count?: number }) => {
   return (

@@ -1,8 +1,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useQuizStore } from '@/store/useQuizStore'
 import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { ArrowLeft, Plus, Edit, Trash2, HelpCircle, Search } from 'lucide-react'
+import { ArrowLeft, Plus, PencilSimple, Trash, Question, MagnifyingGlass } from '@phosphor-icons/react'
 import { DeleteModal } from '@/components/modals/DeleteModal'
 import { QuizFormModal } from '@/components/modals/QuizFormModal'
 import { Quiz } from '@/types'
@@ -85,29 +84,29 @@ export const AdminQuizzes = () => {
   }
 
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px] pt-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-          <StaggeredEntry>
+    <div className="adm-rise">
+      <div>
+        <div>
+          <>
             <div className="space-y-4">
               {/* Header */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <Link
                     to="/admin"
-                    className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                   >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-lg">
-                      <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
+                      <Question className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                         Manage Quizzes
                       </h1>
-                      <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <p className="text-xs text-adm-muted hidden sm:block">
                         Create, edit, and organize assessment quizzes
                       </p>
                     </div>
@@ -115,8 +114,7 @@ export const AdminQuizzes = () => {
                 </div>
                 <button
                   onClick={handleAddClick}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-gradia-deep text-white font-semibold hover:bg-[#026B34] transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
                 >
                   <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span className="hidden sm:inline">Add Quiz</span>
@@ -125,25 +123,23 @@ export const AdminQuizzes = () => {
               </div>
 
               {/* Search & Filters */}
-              <div className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4">
+              <div>
                 <div className="space-y-3">
                   <div className="relative">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-secondary" />
+                    <MagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-adm-muted" />
                     <input
                       type="text"
                       placeholder="Search quizzes..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3 rounded-[20px] bg-white/70 backdrop-blur-md border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green/50 focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     />
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <select
                       value={filterGrade}
                       onChange={(e) => setFilterGrade(e.target.value)}
-                      className="px-4 py-2.5 rounded-[20px] bg-white/70 backdrop-blur-md border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green/50 focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     >
                       <option value="all">All Grades</option>
                       <option value="K">Kindergarten</option>
@@ -158,8 +154,7 @@ export const AdminQuizzes = () => {
                     <select
                       value={filterDifficulty}
                       onChange={(e) => setFilterDifficulty(e.target.value)}
-                      className="px-4 py-2.5 rounded-[20px] bg-white/70 backdrop-blur-md border-2 border-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all outline-none text-sm"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
+                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green/50 focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     >
                       <option value="all">All Difficulties</option>
                       <option value="beginner">Beginner</option>
@@ -172,17 +167,17 @@ export const AdminQuizzes = () => {
 
               {/* Quizzes Grid */}
               {isLoading && filteredQuizzes.length === 0 ? (
-                <div className="bg-white/80 backdrop-blur-md rounded-[24px] border-2 border-slate-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="bg-white rounded-xl border border-adm-line p-12 text-center">
+                  <p className="text-lg font-semibold text-brand-ink">
                     Loading quizzes...
                   </p>
                 </div>
               ) : error && quizzes.length === 0 ? (
-                <div className="bg-red-50 backdrop-blur-md rounded-[24px] border-2 border-red-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-red-700 mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="bg-red-50 rounded-xl border border-red-200 p-12 text-center">
+                  <p className="text-lg font-semibold text-red-700 mb-2">
                     Failed to load quizzes
                   </p>
-                  <p className="text-sm text-red-600" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                  <p className="text-sm text-red-600">
                     {error}
                   </p>
                 </div>
@@ -191,59 +186,59 @@ export const AdminQuizzes = () => {
                   {filteredQuizzes.map((quiz) => (
                     <div
                       key={quiz.id}
-                      className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4 hover:border-purple-300 transition-all"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-gradia-green/30 transition-all"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-lg">
-                          <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
+                          <Question className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                         </div>
                         <div className="flex gap-1.5">
                           <button
                             onClick={() => handleEditClick(quiz)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 flex items-center justify-center transition-all"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark flex items-center justify-center transition-all"
                           >
-                            <Edit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600" />
+                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gradia-deep" />
                           </button>
                           <button
                             onClick={() => handleDeleteClick(quiz)}
                             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
                           >
-                            <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
+                            <Trash className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
                           </button>
                         </div>
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-1.5 line-clamp-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-1.5 line-clamp-2">
                         {quiz.title}
                       </h3>
-                      <p className="text-xs text-text-secondary mb-3 line-clamp-2 hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <p className="text-xs text-adm-muted mb-3 line-clamp-2 hidden sm:block">
                         {quiz.description || 'No description'}
                       </p>
                       <div className="flex flex-wrap gap-1.5 mb-2">
-                        <span className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 rounded-full" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-gradia-deep text-gradia-deep rounded-full">
                           G{quiz.grade}
                         </span>
-                        <span className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-700 rounded-full capitalize" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-gradia-deep text-emerald-700 rounded-full capitalize">
                           {quiz.difficulty?.slice(0, 3) || 'n/a'}
                         </span>
                       </div>
-                      <div className="text-xs text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <div className="text-xs text-adm-muted">
                         {quiz.questions?.length || 0} question{(quiz.questions?.length || 0) !== 1 ? 's' : ''}
                       </div>
                     </div>
                   ))}
                 </div>
               ) : !isLoading ? (
-                <div className="bg-white/80 backdrop-blur-md rounded-[24px] border-2 border-slate-200 p-12 text-center">
-                  <p className="text-lg font-semibold text-[#0F172A] mb-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <div className="bg-white rounded-xl border border-adm-line p-12 text-center">
+                  <p className="text-lg font-semibold text-brand-ink mb-2">
                     No quizzes found
                   </p>
-                  <p className="text-sm text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                  <p className="text-sm text-adm-muted">
                     Create your first quiz or adjust your search filters
                   </p>
                 </div>
               ) : null}
             </div>
-          </StaggeredEntry>
+          </>
         </div>
       </div>
 

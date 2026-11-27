@@ -4,23 +4,24 @@ import { Download, BookOpen, CheckCircle2, TrendingUp } from 'lucide-react'
 import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { WelcomeHeader } from '@/components/learner/WelcomeHeader'
-import { SearchBar } from '@/components/learner/SearchBar'
 import { SubjectNavigation } from '@/components/learner/SubjectNavigation'
 import { DailyExerciseCard } from '@/components/learner/DailyExerciseCard'
 import { QuestNextCard, type NextTaskResponse } from '@/components/learner/QuestNextCard'
 import { LearnerPathBoard } from '@/components/learner/LearnerPath'
 import { UnitCompleteCelebration } from '@/components/learner/UnitCompleteCelebration'
 import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
-import { useLessonStore } from '@/store/useLessonStore'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import { flattenPathLessons, useLearnerPath } from '@/hooks/useLearnerPath'
-import { usesQuestNavigation } from '@/lib/complexityBands'
+import { isGrade1to3, usesQuestNavigation } from '@/lib/complexityBands'
+import { JourneyHome } from '@/components/learner/journey/JourneyHome'
 
 type ProgressReport = {
   learner: { name?: string | null; grade?: string | null; email?: string | null }
   generatedAt: string
   summary: {
+    stepsFinished?: number
+    stepsTotal?: number
     lessonsTracked: number
     completed: number
     inProgress: number
@@ -43,16 +44,16 @@ type ProgressReport = {
 }
 
 export const LearnerDashboard = () => {
-  const { lessons } = useLessonStore()
   const user = useAuthStore((s) => s.user)
   const questNav = usesQuestNavigation(user?.grade)
-  const [searchQuery, setSearchQuery] = useState('')
+  const journeyMap = isGrade1to3(user?.grade)
   const [report, setReport] = useState<ProgressReport | null>(null)
   const [reportError, setReportError] = useState<string | null>(null)
   const [loadingReport, setLoadingReport] = useState(true)
   const [nextTask, setNextTask] = useState<NextTaskResponse | null>(null)
-  const [loadingNextTask, setLoadingNextTask] = useState(questNav)
-  const { path, loading: loadingPath } = useLearnerPath({ enabled: questNav })
+  const [loadingNextTask, setLoadingNextTask] = useState(questNav && !journeyMap)
+  // Grades 1-3 use the engine (path/next + path/map); the legacy road is Grade 4+ only.
+  const { path, loading: loadingPath } = useLearnerPath({ enabled: questNav && !journeyMap })
   const pathLessons = flattenPathLessons(path.subjects)
   const hasOpenLessons = pathLessons.some(({ lesson }) => lesson.isUnlocked && !lesson.isDone)
 
@@ -83,7 +84,7 @@ export const LearnerDashboard = () => {
   }, [])
 
   useEffect(() => {
-    if (!questNav) return
+    if (!questNav || journeyMap) return
     let cancelled = false
     const load = async () => {
       setLoadingNextTask(true)
@@ -100,16 +101,7 @@ export const LearnerDashboard = () => {
     return () => {
       cancelled = true
     }
-  }, [questNav])
-
-  const filteredLessons = lessons.filter((lesson) => {
-    const matchesSearch =
-      !searchQuery ||
-      lesson.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      lesson.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      lesson.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()))
-    return matchesSearch
-  })
+  }, [questNav, journeyMap])
 
   const handlePrintReport = () => {
     window.print()
@@ -117,10 +109,10 @@ export const LearnerDashboard = () => {
 
   return (
     <LearnerPage>
-      <StaggeredEntry>
+      <StaggeredEntry instant={questNav}>
             <div className="print:hidden">
               {questNav ? (
-                <div className="space-y-5">
+                <div className="space-y-3 sm:space-y-[calc(16_*_var(--ev-s))]">
                   <QuestNextCard
                     data={nextTask}
                     loading={loadingNextTask}
@@ -128,19 +120,20 @@ export const LearnerDashboard = () => {
                     hasOpenLessons={hasOpenLessons}
                     showGreeting
                   />
-                  {path.subjects.length > 0 || loadingPath ? (
+                  {journeyMap ? (
+                    <JourneyHome />
+                  ) : path.subjects.length > 0 || loadingPath ? (
                     <LearnerPathBoard
                       subjects={path.subjects}
                       currentLessonId={path.currentLessonId}
                       loading={loadingPath}
                     />
                   ) : null}
-                  <UnitCompleteCelebration subjects={path.subjects} />
+                  {!journeyMap ? <UnitCompleteCelebration subjects={path.subjects} /> : null}
                 </div>
               ) : (
                 <>
                   <WelcomeHeader />
-                  <SearchBar value={searchQuery} onChange={setSearchQuery} />
                   <SubjectNavigation />
                   <DailyExerciseCard />
                 </>
@@ -171,7 +164,7 @@ export const LearnerDashboard = () => {
                 <button
                   type="button"
                   onClick={handlePrintReport}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ev-blue text-white text-sm font-semibold hover:brightness-105 print:hidden"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ev-blue text-gradia-ink text-sm font-semibold hover:brightness-105 print:hidden"
                   style={{ fontFamily: 'Manrope, sans-serif' }}
                 >
                   <Download className="w-4 h-4" />
@@ -189,8 +182,13 @@ export const LearnerDashboard = () => {
                 </p>
               ) : report ? (
                 <div className="space-y-5">
+                  {(report.summary.stepsTotal ?? 0) > 0 && (
+                    <p className="text-sm font-bold text-ev-ink">
+                      Steps finished: {report.summary.stepsFinished ?? 0} of {report.summary.stepsTotal}
+                    </p>
+                  )}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="rounded-ev-sm bg-ev-blue-soft border border-indigo-100 p-3">
+                    <div className="rounded-ev-sm bg-ev-blue-soft border border-gradia-mint-dark p-3">
                       <div className="flex items-center gap-2 text-ev-blue-edge mb-1">
                         <BookOpen className="w-4 h-4" />
                         <span className="text-[10px] font-bold uppercase tracking-wide">Tracked</span>
@@ -211,8 +209,8 @@ export const LearnerDashboard = () => {
                       </div>
                       <p className="text-2xl font-black text-ev-ink">{report.summary.inProgress}</p>
                     </div>
-                    <div className="rounded-ev-sm bg-violet-50 border border-violet-100 p-3">
-                      <div className="flex items-center gap-2 text-violet-700 mb-1">
+                    <div className="rounded-ev-sm bg-gradia-mint border border-gradia-mint-dark p-3">
+                      <div className="flex items-center gap-2 text-gradia-deep mb-1">
                         <span className="text-[10px] font-bold uppercase tracking-wide">Avg score</span>
                       </div>
                       <p className="text-2xl font-black text-ev-ink">
@@ -294,28 +292,6 @@ export const LearnerDashboard = () => {
       <div className="print:hidden">
         <ModalityPreferencePrompt />
       </div>
-
-      {searchQuery && filteredLessons.length === 0 && (
-        <div className="fixed inset-0 z-[100] bg-white/95 p-8 overflow-y-auto animate-fade-in print:hidden">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-center justify-between mb-8">
-              <h2
-                className="text-2xl font-black tracking-tight text-ev-ink"
-               
-              >
-                No lessons found for "<span className="text-gradient">{searchQuery}</span>"
-              </h2>
-              <button
-                onClick={() => setSearchQuery('')}
-                className="p-3 rounded-3xl bg-white border-2 border-ev-line hover:bg-white transition-all font-black text-sm"
-               
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </LearnerPage>
   )
 }

@@ -74,6 +74,21 @@ Test the API:
 - Health: http://localhost:3000/api/health
 - Dashboard: http://localhost:3000/api/admin/dashboard/metrics
 
+## M-Pesa Payments
+
+Apply `migration_family_profiles.sql` before `migration_payments.sql` in the
+Supabase SQL Editor. The payment migration adds the plan, subscription, and
+payment tables, callback settlement functions, and the one-time free-trial
+activation function.
+
+Set the Daraja sandbox credentials in `backend/.env` using the
+`MPESA_*` variables in `.env.example`. For local callbacks, expose the backend
+with ngrok and set `MPESA_CALLBACK_URL` to the public HTTPS callback endpoint:
+`/api/payments/mpesa/callback`.
+
+The learner subscription gate is off by default. Enable it by setting
+`SUBSCRIPTION_GATE_ENABLED=true` only when payment enforcement should begin;
+pilot families continue to be allowed according to `is_pilot` and `pilot_until`.
 
 
 

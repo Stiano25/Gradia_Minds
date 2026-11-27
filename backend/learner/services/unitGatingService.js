@@ -1,7 +1,8 @@
 import { SubStrand } from '../../models/SubStrand.js';
 import { Unit } from '../../models/CurriculumGraph.js';
 import { getDbClient } from '../../config/supabase.js';
-import { unlockFlagsForSequence } from '../../utils/lessonUnlock.js';
+import { unlockFlagsForSequence, overlayKnownLessons } from '../../utils/lessonUnlock.js';
+import { SkillMastery } from '../../models/SkillAttempt.js';
 import { sortSubStrandsByCbc, sortLessonsByCbc } from '../../utils/cbcOrdering.js';
 
 export const loadStrandUnitUnlock = async (userId, strandId) => {
@@ -15,6 +16,7 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
       flagsById: new Map(),
       lessonsBySub: new Map(),
       progressByLessonId: new Map(),
+      unlockProgress: new Map(),
       units,
       unitsBySubStrandId
     };
@@ -63,7 +65,17 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
     }
   }
 
-  const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progressByLessonId);
+  const masteryRows = userId ? await SkillMastery.findByUser(userId) : [];
+  const unlockProgress = overlayKnownLessons(lessonsBySub, progressByLessonId, masteryRows);
+  const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
   const flagsById = new Map(subStrands.map((ss, i) => [ss.id, flags[i]]));
-  return { subStrands, flagsById, lessonsBySub, progressByLessonId, units, unitsBySubStrandId };
+  return {
+    subStrands,
+    flagsById,
+    lessonsBySub,
+    progressByLessonId,
+    unlockProgress,
+    units,
+    unitsBySubStrandId
+  };
 };

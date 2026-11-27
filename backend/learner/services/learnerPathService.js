@@ -9,12 +9,14 @@
  */
 import { Subject } from '../../models/Subject.js';
 import { Strand } from '../../models/Strand.js';
+import { SkillMastery } from '../../models/SkillAttempt.js';
 import { loadStrandUnitUnlock } from './unitGatingService.js';
 import { resolveNextTask } from './nextTaskService.js';
 import {
   progressMeetsUnlock,
   lessonIsDone,
   unitIsFullyCompleted,
+  unitBadgeEarned,
   unlockFlagsForSequence
 } from '../../utils/lessonUnlock.js';
 import {
@@ -68,6 +70,7 @@ export const listLearnerPath = async (userId, grade) => {
   if (subjects.length === 0) {
     return { grade, currentLessonId, subjects: [] };
   }
+  const masteryRows = await SkillMastery.findByUser(userId);
 
   const subjectIdsWithStrands = await Strand.findSubjectIdsHavingAny(subjects.map((s) => s.id));
   const orderedSubjects = subjects.filter((s) => subjectIdsWithStrands.has(s.id));
@@ -81,9 +84,9 @@ export const listLearnerPath = async (userId, grade) => {
 
     for (let si = 0; si < strands.length; si++) {
       const strand = strands[si];
-      const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
+      const { subStrands, lessonsBySub, progressByLessonId, unlockProgress, unitsBySubStrandId } =
         await loadStrandUnitUnlock(userId, strand.id);
-      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, progressByLessonId);
+      const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
       const units = [];
 
       for (let i = 0; i < subStrands.length; i++) {
@@ -95,10 +98,11 @@ export const listLearnerPath = async (userId, grade) => {
         const unitUnlocked = flags[i] !== false;
         // Strict rule against every approved lesson in the unit, not a UI subset.
         const isFullyCompleted = unitIsFullyCompleted(approved, progressByLessonId);
+        const badgeEarned = unitBadgeEarned(approved, progressByLessonId, masteryRows);
         const labelled = disambiguateLessonTitles(approved);
 
         const lessons = labelled.map((row, li) => {
-          const prev = li > 0 ? progressByLessonId.get(approved[li - 1].id) : null;
+          const prev = li > 0 ? unlockProgress.get(approved[li - 1].id) : null;
           const p = progressByLessonId.get(row.id);
           return {
             lessonId: row.id,
@@ -119,6 +123,7 @@ export const listLearnerPath = async (userId, grade) => {
           lessonsAllocated: unitRow?.lessonsAllocated ?? ss.lessonsAllocated ?? null,
           isUnlocked: unitUnlocked,
           isFullyCompleted,
+          badgeEarned,
           lessons
         });
       }
