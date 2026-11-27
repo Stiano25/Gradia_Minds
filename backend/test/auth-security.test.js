@@ -98,7 +98,8 @@ test('registerLearner ignores any passed role and always registers as parent', a
         name: 'Hacker Admin',
         email: 'hacker@example.com',
         password: 'password123',
-        role: 'admin' // Attempt privilege escalation!
+        role: 'admin', // Attempt privilege escalation!
+        is_adult: true
       }
     };
 

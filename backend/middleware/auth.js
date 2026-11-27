@@ -21,13 +21,48 @@ export const authenticate = (req, res, next) => {
       id: payload.id,
       role: payload.role,
       grade: payload.grade ?? null,
-      email: payload.email,
-      name: payload.name
+      email: payload.email || null,
+      name: payload.name || null,
+      parentId: payload.parentId || null
     };
+    req.tokenType = payload.tokenType || 'access';
     next();
   } catch {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
+};
+
+/**
+ * Require an account token (held by family account holder / parent).
+ * Used for profile listing, profile unlocking, and account-level settings.
+ */
+export const requireAccountToken = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+
+  // Account token has role 'account' or tokenType 'account'
+  if (req.tokenType !== 'account' && req.user.role !== 'account') {
+    return res.status(403).json({ error: 'Account token required for this action' });
+  }
+
+  next();
+};
+
+/**
+ * Require a profile token (unlocked via PIN) or legacy access token.
+ * Prevents account-level tokens from accessing learning or role-specific endpoints without PIN.
+ */
+export const requireProfileToken = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+
+  if (req.tokenType !== 'profile' && req.tokenType !== 'access') {
+    return res.status(403).json({ error: 'Profile token required. Please select a profile and enter PIN.' });
+  }
+
+  next();
 };
 
 /**
@@ -39,9 +74,21 @@ export const requireRole = (...roles) => (req, res, next) => {
     return res.status(401).json({ error: 'Authentication required' });
   }
 
+  // Account tokens should never directly access role-specific endpoints
+  if (req.user.role === 'account' && !roles.includes('account')) {
+    return res.status(403).json({ error: 'Profile must be selected before accessing this feature' });
+  }
+
   if (!roles.includes(req.user.role)) {
     return res.status(403).json({ error: 'Access denied' });
   }
 
   next();
+};
+
+export default {
+  authenticate,
+  requireAccountToken,
+  requireProfileToken,
+  requireRole
 };

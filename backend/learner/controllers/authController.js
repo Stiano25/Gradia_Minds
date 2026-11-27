@@ -1,6 +1,12 @@
 import { User } from '../../models/User.js';
 import bcrypt from 'bcrypt';
-import { signToken, signRefreshToken, verifyRefreshToken } from '../../utils/jwt.js';
+import {
+  signToken,
+  signAccountToken,
+  signRefreshToken,
+  verifyRefreshToken
+} from '../../utils/jwt.js';
+import { recordConsent } from '../../family/services/consentService.js';
 import logger from '../../utils/logger.js';
 
 // Pre-computed bcrypt hash of a random string used to prevent timing enumeration attacks
@@ -13,14 +19,18 @@ export const publicUser = (user) => {
     email: user.email,
     role: user.role,
     grade: user.grade,
-    avatar: user.avatar
+    avatar: user.avatar,
+    phone: user.phone || null,
+    hasPin: user.hasPin ?? Boolean(user.pin_hash || user.pinHash)
   };
 };
 
 const authResponse = (user, message) => {
+  const accountToken = signAccountToken(user);
   return {
     message,
-    token: signToken(user),
+    accountToken,
+    token: accountToken, // compatibility with existing clients expecting 'token'
     refreshToken: signRefreshToken(user),
     user: publicUser(user)
   };
@@ -29,10 +39,16 @@ const authResponse = (user, message) => {
 // Register a new parent (public registration ALWAYS creates a parent account; roles in body are ignored)
 export const registerLearner = async (req, res) => {
   try {
-    const { name, email, password, grade } = req.body;
+    const { name, email, password, grade, phone } = req.body;
+    const isAdult = req.body?.is_adult ?? req.body?.isAdult;
+    const privacyVersion = req.body?.privacy_version || req.body?.privacyVersion || '2026-11-27';
 
     if (!name || !email || !password) {
       return res.status(400).json({ error: 'Name, email, and password are required' });
+    }
+
+    if (isAdult !== true && isAdult !== 'true') {
+      return res.status(400).json({ error: 'Parent or guardian must be 18 years or older to register' });
     }
 
     if (password.length < 6) {
@@ -52,9 +68,23 @@ export const registerLearner = async (req, res) => {
       name: displayName,
       email: email.trim().toLowerCase(),
       role: 'parent',
+      phone: phone ? String(phone).trim() : null,
       grade: grade !== undefined && grade !== null ? grade : null,
       passwordHash
     });
+
+    // Record consent record per Kenya Data Protection Act 2019
+    try {
+      await recordConsent({
+        parentId: user.id,
+        type: 'parent_terms',
+        noticeVersion: privacyVersion,
+        ip: req.ip || null,
+        userAgent: req.headers?.['user-agent'] || null
+      });
+    } catch (consentErr) {
+      logger.warn(`Consent record creation warning: ${consentErr.message}`);
+    }
 
     logger.info(`Parent registered successfully: ${user.id} (${user.email}) [role: parent]`);
     res.status(201).json(authResponse(user, 'User registered successfully'));

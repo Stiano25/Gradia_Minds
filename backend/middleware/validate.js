@@ -76,6 +76,12 @@ export function validateRegister(req, res, next) {
     }
   }
 
+  // Adult verification check for parent registration
+  const isAdultVal = req.body?.is_adult ?? req.body?.isAdult;
+  if (isAdultVal !== undefined && isAdultVal !== true && isAdultVal !== 'true') {
+    errors.push('Registration requires confirmation that you are 18 years or older.');
+  }
+
   if (errors.length > 0) {
     return res.status(400).json({
       error: 'Validation Error',
