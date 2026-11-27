@@ -44,7 +44,7 @@ const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
 
-interface PaymentPlan {
+export interface PaymentPlan {
   id: string;
   code: string;
   name: string;
@@ -52,6 +52,25 @@ interface PaymentPlan {
   per_child: boolean;
   amount_kes: number;
   active: boolean;
+}
+
+export interface PaymentRecord {
+  id: string;
+  amount_kes: number;
+  phone: string;
+  mpesa_receipt: string | null;
+  status: 'pending' | 'success' | 'failed' | 'cancelled' | 'timeout';
+  created_at: string;
+}
+
+export interface SubscriptionStatus {
+  id: string;
+  status: 'pending' | 'active' | 'expired' | 'cancelled';
+  starts_at: string;
+  ends_at: string;
+  children_count: number;
+  is_trial: boolean;
+  plan: { name: string } | null;
 }
 
 class ApiClient {
@@ -106,6 +125,13 @@ class ApiClient {
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({ error: 'Request failed' }));
+      if (
+        response.status === 402 &&
+        endpoint.startsWith('/learner/') &&
+        typeof window !== 'undefined'
+      ) {
+        window.dispatchEvent(new Event('subscription:required'));
+      }
       const message =
         error.message ||
         error.error ||
@@ -682,6 +708,25 @@ class ApiClient {
       this.request<{ message: string }>('/profiles/account', {
         method: 'DELETE',
         body: JSON.stringify({ password }),
+      }),
+  };
+
+  payments = {
+    getPlans: () => this.request<PaymentPlan[]>('/plans'),
+    startStk: (data: { plan_id: string; phone: string }) =>
+      this.request<{ payment_id: string; status: 'pending' }>('/payments/stk', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    getStatus: (id: string) =>
+      this.request<PaymentRecord>(`/payments/status/${encodeURIComponent(id)}`),
+    getHistory: () => this.request<PaymentRecord[]>('/payments/history'),
+    getSubscription: () =>
+      this.request<{ subscription: SubscriptionStatus | null }>('/payments/subscription'),
+    activateTrial: () =>
+      this.request<{ subscription_id: string; ends_at: string }>('/payments/trial', {
+        method: 'POST',
+        body: JSON.stringify({}),
       }),
   };
 }

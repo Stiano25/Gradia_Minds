@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { useEffect, Suspense, lazy, type ReactNode } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Shell } from '@/components/layout/Shell'
@@ -80,6 +80,12 @@ const ParentDashboard = lazy(() =>
 const ParentSettings = lazy(() =>
   import('@/pages/parent/ParentSettings').then((m) => ({ default: m.ParentSettings }))
 )
+const ParentPlans = lazy(() =>
+  import('@/pages/parent/Plans').then((m) => ({ default: m.Plans }))
+)
+const SubscriptionRequired = lazy(() =>
+  import('@/pages/learner/SubscriptionRequired').then((m) => ({ default: m.SubscriptionRequired }))
+)
 const ProfilePicker = lazy(() =>
   import('@/pages/profiles/ProfilePicker').then((m) => ({ default: m.ProfilePicker }))
 )
@@ -140,6 +146,21 @@ const AccountRoute = ({ children }: { children: ReactNode }) => {
   return <Suspense fallback={<PageFallback />}>{children}</Suspense>
 }
 
+const SubscriptionRedirectHandler = () => {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const handleSubscriptionRequired = () => {
+      navigate('/subscription-required', { replace: true })
+    }
+
+    window.addEventListener('subscription:required', handleSubscriptionRequired)
+    return () => window.removeEventListener('subscription:required', handleSubscriptionRequired)
+  }, [navigate])
+
+  return null
+}
+
 function App() {
   const { initializeAuth } = useAuthStore()
 
@@ -149,6 +170,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <SubscriptionRedirectHandler />
       <ToastContainer />
       <Routes>
         <Route path="/" element={<Landing />} />
@@ -353,6 +375,22 @@ function App() {
           element={
             <ProtectedRoute requiredRole="parent">
               <ParentSettings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/plans"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentPlans />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/subscription-required"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <SubscriptionRequired />
             </ProtectedRoute>
           }
         />

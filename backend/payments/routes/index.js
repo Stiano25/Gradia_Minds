@@ -1,6 +1,7 @@
 import express from 'express';
 import {
   activateFreeTrial,
+  getCurrentSubscription,
   getPaymentHistory,
   getPaymentStatus,
   listPlans,
@@ -27,6 +28,13 @@ router.post(
   requireProfileToken,
   requireRole('parent'),
   activateFreeTrial
+);
+router.get(
+  '/payments/subscription',
+  authenticate,
+  requireProfileToken,
+  requireRole('parent', 'learner'),
+  getCurrentSubscription
 );
 router.get(
   '/payments/status/:id',

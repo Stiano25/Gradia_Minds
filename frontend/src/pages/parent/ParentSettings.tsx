@@ -9,11 +9,14 @@ import {
   Plus,
   ShieldAlert,
   Edit2,
-  AlertCircle
+  AlertCircle,
+  CreditCard,
+  Clock3
 } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
+import type { PaymentRecord, SubscriptionStatus } from '@/lib/api'
 import { AvatarPicker, getAvatarEmoji } from '@/components/auth/AvatarPicker'
 
 export const ParentSettings = () => {
@@ -24,6 +27,10 @@ export const ParentSettings = () => {
   const [parent, setParent] = useState<FamilyProfile | null>(null)
   const [loading, setLoading] = useState(true)
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
+  const [paymentHistory, setPaymentHistory] = useState<PaymentRecord[]>([])
+  const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
+  const [billingLoading, setBillingLoading] = useState(true)
+  const [billingError, setBillingError] = useState('')
 
   // Edit Child State
   const [editingChild, setEditingChild] = useState<FamilyProfile | null>(null)
@@ -50,6 +57,7 @@ export const ParentSettings = () => {
 
   useEffect(() => {
     loadFamilyData()
+    loadBillingData()
   }, [])
 
   const loadFamilyData = async () => {
@@ -63,6 +71,23 @@ export const ParentSettings = () => {
       setStatusMessage({ type: 'error', text: err.message || 'Failed to load family data' })
     } finally {
       setLoading(false)
+    }
+  }
+
+  const loadBillingData = async () => {
+    setBillingLoading(true)
+    setBillingError('')
+    try {
+      const [history, current] = await Promise.all([
+        api.payments.getHistory(),
+        api.payments.getSubscription(),
+      ])
+      setPaymentHistory(history)
+      setSubscription(current.subscription)
+    } catch (err) {
+      setBillingError(err instanceof Error ? err.message : 'Failed to load payment information')
+    } finally {
+      setBillingLoading(false)
     }
   }
 
@@ -284,6 +309,73 @@ export const ParentSettings = () => {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Section 2: Subscription & Payment History */}
+        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <CreditCard className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">Subscription & payments</h2>
+                {subscription ? (
+                  <p className="text-xs text-slate-500">
+                    {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')} · {subscription.status}
+                    {' · '}{subscription.status === 'active' ? 'expires' : 'ended'}{' '}
+                    {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
+                  </p>
+                ) : (
+                  <p className="text-xs text-slate-500">No subscription is currently recorded.</p>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/parent/plans')}
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all"
+            >
+              {subscription?.status === 'active' ? 'Manage plan' : 'Choose a plan'}
+            </button>
+          </div>
+
+          {billingError && (
+            <p role="alert" className="text-sm text-rose-700">{billingError}</p>
+          )}
+          {billingLoading ? (
+            <p className="text-xs text-slate-400 py-2">Loading payments…</p>
+          ) : paymentHistory.length === 0 ? (
+            <p className="text-sm text-slate-500">No payments yet.</p>
+          ) : (
+            <div className="divide-y divide-slate-100">
+              {paymentHistory.map((payment) => (
+                <div key={payment.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div className="flex items-center gap-3">
+                    <Clock3 className="w-4 h-4 text-slate-400" />
+                    <div>
+                      <p className="text-sm font-bold text-slate-800">
+                        KSh {payment.amount_kes.toLocaleString('en-KE')}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {new Date(payment.created_at).toLocaleString('en-KE')}
+                        {payment.mpesa_receipt ? ` · Receipt ${payment.mpesa_receipt}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold capitalize ${
+                    payment.status === 'success'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : payment.status === 'pending'
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-rose-100 text-rose-800'
+                  }`}>
+                    {payment.status}
+                  </span>
                 </div>
               ))}
             </div>

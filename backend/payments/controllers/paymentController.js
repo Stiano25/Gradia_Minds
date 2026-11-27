@@ -326,6 +326,31 @@ export const getPaymentHistory = async (req, res) => {
   }
 };
 
+export const getCurrentSubscription = async (req, res) => {
+  const parentId = req.user.role === 'parent' ? req.user.id : req.user.parentId;
+  if (!parentId) return res.status(404).json({ subscription: null });
+
+  try {
+    const { data, error } = await getDbClient()
+      .from('subscriptions')
+      .select('id, status, starts_at, ends_at, children_count, is_trial, plan:plans(name)')
+      .eq('parent_id', parentId)
+      .order('ends_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!data) return res.json({ subscription: null });
+
+    const status = data.status === 'active' && new Date(data.ends_at) <= new Date()
+      ? 'expired'
+      : data.status;
+    return res.json({ subscription: { ...data, status } });
+  } catch (error) {
+    return sendError(res, error, 'Unable to load subscription status');
+  }
+};
+
 export const activateFreeTrial = async (req, res) => {
   try {
     const { data, error } = await getDbClient().rpc('activate_family_free_trial', {

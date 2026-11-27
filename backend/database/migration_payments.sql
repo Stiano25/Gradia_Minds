@@ -167,7 +167,11 @@ BEGIN
 
     v_status := 'success';
   ELSE
-    v_status := CASE WHEN p_result_code = 1032 THEN 'cancelled' ELSE 'failed' END;
+    v_status := CASE
+      WHEN p_result_code = 1032 THEN 'cancelled'
+      WHEN p_result_code = 1037 THEN 'timeout'
+      ELSE 'failed'
+    END;
   END IF;
 
   UPDATE payments
