@@ -116,19 +116,13 @@ Evidence:
 - `frontend/src/pages/learner/Dashboard.tsx:76-78`
 - `frontend/src/config/adminNav.ts:21-61`
 
-### C07 — Parent demo credentials
+### C07 — Parent demo credentials (resolved)
 
 **Claim:** `john@eduvibe.com` is labeled “Parents demo.”
 
-**Verdict:** Misleading
+**Verdict:** Removed from the landing page. Demo account hints and the unused mock-user fixture have been removed.
 
-The corresponding mock user is a learner, and `parent` is not a valid role.
-
-Evidence:
-
-- `frontend/src/pages/landing/Landing.tsx:408-414`
-- `frontend/src/data/mockUsers.ts:10-15`
-- `frontend/src/types/index.ts:1`
+This is retained as a historical audit finding; the former mock user and public-facing credentials are no longer present.
 
 ### C08 — AI recommendations based on learning progress
 

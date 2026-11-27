@@ -1,34 +1,12 @@
 /**
- * Seed minimal CBC curriculum + admin for end-to-end lesson generation tests.
- * Safe to re-run: skips creating duplicates by name/email where practical.
+ * Seed minimal CBC curriculum for end-to-end lesson generation tests.
+ * Safe to re-run: skips creating duplicates by name where practical.
  */
 import 'dotenv/config';
-import bcrypt from 'bcrypt';
 import { getDbClient } from '../config/supabase.js';
-import { User } from '../models/User.js';
 import { Subject } from '../models/Subject.js';
 import { Strand } from '../models/Strand.js';
 import { SubStrand } from '../models/SubStrand.js';
-
-const ADMIN_EMAIL = 'admin@eduvibe.com';
-const ADMIN_PASSWORD = 'password';
-
-async function ensureAdmin() {
-  const existing = await User.findByEmail(ADMIN_EMAIL, true);
-  if (existing) {
-    console.log('Admin exists:', existing.email, existing.role);
-    return existing;
-  }
-  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
-  const user = await User.create({
-    name: 'Test Admin',
-    email: ADMIN_EMAIL,
-    role: 'admin',
-    passwordHash
-  });
-  console.log('Created admin:', user.email);
-  return user;
-}
 
 async function ensureCurriculum() {
   const db = getDbClient();
@@ -120,10 +98,8 @@ async function ensureCurriculum() {
 }
 
 const { subStrand } = await (async () => {
-  await ensureAdmin();
   return ensureCurriculum();
 })();
 
 console.log('\nSeed complete.');
-console.log('Admin login: admin@eduvibe.com / password');
 console.log('subStrandId for generation:', subStrand.id);

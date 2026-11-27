@@ -29,11 +29,6 @@ npm run dev
 npm run build
 ```
 
-## Demo Accounts
-
-- **Admin**: admin@eduvibe.com / password: `password`
-- **Learner**: john@eduvibe.com / password: `password`
-
 ## Project Structure
 
 ```
@@ -70,4 +65,3 @@ frontend/
 - Background: Pure White (#FFFFFF)
 - Style: Minimalist, typography-driven, fluid layouts
 - Spacing: 48px+ whitespace as primary separator
-

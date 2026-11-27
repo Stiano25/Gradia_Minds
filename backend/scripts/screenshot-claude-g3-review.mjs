@@ -17,14 +17,20 @@ fs.mkdirSync(docsDir, { recursive: true });
 const BASE = process.env.FRONTEND_URL || 'http://localhost:5173';
 const LESSON_TITLE = process.env.LESSON_TITLE || 'Parts of a Plant and Their Jobs';
 const OUT = path.join(docsDir, 'first-claude-generation-g3-science-review.png');
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD to an authorized admin account before running this screenshot script.');
+}
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
 
 try {
   await page.goto(`${BASE}/login`, { waitUntil: 'networkidle', timeout: 60000 });
-  await page.fill('#email, input[type="email"]', 'admin@eduvibe.com');
-  await page.fill('#password, input[type="password"]', 'password');
+  await page.fill('#email, input[type="email"]', ADMIN_EMAIL);
+  await page.fill('#password, input[type="password"]', ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
   await page.waitForURL(/\/admin/, { timeout: 30000 });
 

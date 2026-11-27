@@ -127,26 +127,6 @@ export const Login = () => {
         <GoSubmit loading={loading} done={done}>Continue</GoSubmit>
       </form>
 
-      <div className="mt-8 border-t-2 border-gradia-mint pt-6">
-        <p className="mb-3 text-center text-base font-semibold text-gradia-grey-700">Quick demo accounts</p>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => { setEmail('admin@eduvibe.com'); setPassword('Admin@123456') }}
-            className="min-h-14 rounded-full bg-gradia-mint px-3 text-center text-base font-semibold text-gradia-deep transition-colors hover:bg-gradia-mint-dark"
-          >
-            Admin Account
-          </button>
-          <button
-            type="button"
-            onClick={() => { setEmail('parent@eduvibe.com'); setPassword('Parent@123456') }}
-            className="min-h-14 rounded-full bg-gradia-mint px-3 text-center text-base font-semibold text-gradia-deep transition-colors hover:bg-gradia-mint-dark"
-          >
-            Parent Account
-          </button>
-        </div>
-      </div>
-
       <p className="mt-6 text-base text-gradia-grey-700">
         New to Gradia?{' '}
         <Link to="/signup" className="text-gradia-deep font-semibold underline-offset-4 hover:underline">

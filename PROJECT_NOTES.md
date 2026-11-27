@@ -75,7 +75,7 @@ Open product decisions:
 `backend/engine/skillMap/waysGrade1.js` holds the three ways, hard ladder, step-back list and wrong-answer meanings for the 35 Grade 1 steps (1C0 has none: not in the doc). Not wired into `ways` on steps yet: the lesson UI must report a `way` per round first, or steps could never finish. Grades 2 and 3 loaded the same way in `waysGrade2.js` (32 steps) and `waysGrade3.js` (28 steps); `waysForStep` in the skill map index looks across all three. Template and mode per way were picked by keyword from the doc text, so skim them when the templates thread lands. `ways` is still off on steps.
 
 ## Landing page rebuild (23 Nov 2026, branch claude/project-thread-dnoi3s)
-- All old landing sections deleted and rebuilt (`frontend/src/pages/landing/sections/`, styles in `home.css`). Login, sign-up and demo accounts untouched.
+- All old landing sections deleted and rebuilt (`frontend/src/pages/landing/sections/`, styles in `home.css`). Login and sign-up were not redesigned; public demo-account shortcuts have since been removed.
 - Hero (revised after Duolingo comparison): Kai cluster (live Kai plus four outfit Kais from the locked outfit set in public/kai/outfits), the subline as the main centred text, stacked 3D "Get started" and outlined "I have an account". Navbar is just the centred logo. Phone budget at 385x629: logo 60, cluster about 240, text about 120, buttons 52+12+52. Other sections: see below.
 - Hero H1 goes well above the 72px spec on purpose (up to 168px fitted). "I have an account" appears once (navbar), per the coordinator's note, not in the footer.
 - Not checked on a real phone. Screenshots were taken in a headless browser at 1440, 768 and 390.
