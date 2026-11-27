@@ -30,11 +30,10 @@ Work on a branch and open one PR per task (or per two small tasks), so Stiano ca
 ## Task 1. Close the security holes (do first, about half a day)
 
 Steps:
-1. `frontend/src/pages/landing/Login.tsx:173-193`: delete the "Quick Demo Accounts" block. It shows `admin@eduvibe.com / Admin@123456` and `parent@eduvibe.com / Parent@123456` to anyone.
-2. Change the passwords of those two accounts in the live database (they were public).
-3. `backend/create-admin.js:9-10`: remove the hardcoded password. Read `ADMIN_EMAIL` and `ADMIN_PASSWORD` from env and refuse to run without them.
-4. `authController.js`: remove the role guessing from email or name (`:9-17`, `:46`). Public register always creates a **parent** account (see Task 2). Ignore any `role` in the request body. Admins are only made by the script.
-5. Check that no endpoint returns `password_hash` (search for `select('*')` on `users`).
+1. Change the passwords of those two accounts in the live database (they were public).
+2. `backend/create-admin.js:9-10`: remove the hardcoded password. Read `ADMIN_EMAIL` and `ADMIN_PASSWORD` from env and refuse to run without them.
+3. `authController.js`: remove the role guessing from email or name (`:9-17`, `:46`). Public register always creates a **parent** account (see Task 2). Ignore any `role` in the request body. Admins are only made by the script.
+4. Check that no endpoint returns `password_hash` (search for `select('*')` on `users`).
 
 Done when: the login page has no demo buttons; sending `role: 'admin'` or `'learner'` to register still creates a parent; a test covers this.
 
