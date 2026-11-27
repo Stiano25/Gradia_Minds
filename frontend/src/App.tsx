@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { useEffect, Suspense, lazy, type ReactNode } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Shell } from '@/components/layout/Shell'
@@ -21,6 +21,9 @@ const PathMapPage = lazy(() =>
 )
 const AdminUsers = lazy(() =>
   import('@/pages/admin/Users').then((m) => ({ default: m.AdminUsers }))
+)
+const AdminPlans = lazy(() =>
+  import('@/pages/admin/Plans').then((m) => ({ default: m.AdminPlans }))
 )
 const AdminAnalytics = lazy(() =>
   import('@/pages/admin/Analytics').then((m) => ({ default: m.AdminAnalytics }))
@@ -76,6 +79,21 @@ const LearnPath = lazy(() =>
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 )
+const ParentSettings = lazy(() =>
+  import('@/pages/parent/ParentSettings').then((m) => ({ default: m.ParentSettings }))
+)
+const ParentPlans = lazy(() =>
+  import('@/pages/parent/Plans').then((m) => ({ default: m.Plans }))
+)
+const SubscriptionRequired = lazy(() =>
+  import('@/pages/learner/SubscriptionRequired').then((m) => ({ default: m.SubscriptionRequired }))
+)
+const ProfilePicker = lazy(() =>
+  import('@/pages/profiles/ProfilePicker').then((m) => ({ default: m.ProfilePicker }))
+)
+const Privacy = lazy(() =>
+  import('@/pages/legal/Privacy').then((m) => ({ default: m.Privacy }))
+)
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
@@ -92,15 +110,18 @@ const ProtectedRoute = ({
   requiredRole?: 'admin' | 'learner' | 'parent'
   allowedRoles?: ('admin' | 'learner' | 'parent')[]
 }) => {
-  const { isAuthenticated, user } = useAuthStore()
+  const { isAuthenticated, user, hasAccountSession } = useAuthStore()
 
   if (!isAuthenticated) {
+    if (hasAccountSession) {
+      return <Navigate to="/profiles" replace />
+    }
     return <Navigate to="/login" replace />
   }
 
   const effectiveAllowed = allowedRoles || (requiredRole ? [requiredRole] : undefined)
 
-  if (effectiveAllowed && (!user?.role || !effectiveAllowed.includes(user.role))) {
+  if (effectiveAllowed && (!user?.role || !(effectiveAllowed as readonly string[]).includes(user.role))) {
     const fallback =
       user?.role === 'admin'
         ? '/admin'
@@ -118,6 +139,31 @@ const ProtectedRoute = ({
   )
 }
 
+const AccountRoute = ({ children }: { children: ReactNode }) => {
+  const { hasAccountSession } = useAuthStore()
+
+  if (!hasAccountSession) {
+    return <Navigate to="/login" replace />
+  }
+
+  return <Suspense fallback={<PageFallback />}>{children}</Suspense>
+}
+
+const SubscriptionRedirectHandler = () => {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    const handleSubscriptionRequired = () => {
+      navigate('/subscription-required', { replace: true })
+    }
+
+    window.addEventListener('subscription:required', handleSubscriptionRequired)
+    return () => window.removeEventListener('subscription:required', handleSubscriptionRequired)
+  }, [navigate])
+
+  return null
+}
+
 function App() {
   const { initializeAuth } = useAuthStore()
 
@@ -127,11 +173,28 @@ function App() {
 
   return (
     <BrowserRouter>
+      <SubscriptionRedirectHandler />
       <ToastContainer />
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/privacy"
+          element={
+            <Suspense fallback={<PageFallback />}>
+              <Privacy />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/profiles"
+          element={
+            <AccountRoute>
+              <ProfilePicker />
+            </AccountRoute>
+          }
+        />
 
         <Route
           path="/admin"
@@ -146,6 +209,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <AdminUsers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/plans"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminPlans />
             </ProtectedRoute>
           }
         />
@@ -301,6 +372,30 @@ function App() {
           element={
             <ProtectedRoute requiredRole="parent">
               <ParentDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/settings"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentSettings />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/plans"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentPlans />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/subscription-required"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <SubscriptionRequired />
             </ProtectedRoute>
           }
         />

@@ -1,6 +1,7 @@
 import {
   SquaresFour,
   GraduationCap,
+  CreditCard,
   Exam,
   UsersThree,
   ChartLineUp,
@@ -92,6 +93,12 @@ export const adminNavGroups: AdminNavGroup[] = [
         path: '/admin/analytics',
         icon: ChartLineUp,
         description: 'Usage and engagement',
+      },
+      {
+        label: 'Plans',
+        path: '/admin/plans',
+        icon: CreditCard,
+        description: 'Manage subscription plan prices and availability',
       },
     ],
   },

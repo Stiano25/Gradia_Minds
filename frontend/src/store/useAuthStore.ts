@@ -1,129 +1,256 @@
 import { create } from 'zustand'
 import type { User } from '@/types'
 import { api } from '@/lib/api'
+import { clearAuthSessionStorage, clearLearnerLocalState } from './authSession.js'
 
 interface AuthState {
   user: User | null
+  accountUser: User | null
+  accountToken: string | null
+  profileToken: string | null
   isAuthenticated: boolean
-  login: (email: string, password: string) => Promise<boolean>
+  hasAccountSession: boolean
+  login: (email: string, password: string) => Promise<{ success: boolean; user?: User }>
+  register: (data: {
+    name: string
+    email: string
+    password: string
+    phone?: string
+    is_adult?: boolean
+    privacy_accepted?: boolean
+    privacy_version?: string
+  }) => Promise<{ success: boolean; user?: User }>
+  enterProfile: (
+    profileId: string,
+    pin: string
+  ) => Promise<{
+    success: boolean
+    profileToken?: string
+    user?: User
+    locked?: boolean
+    lockedUntil?: string
+    remainingAttempts?: number
+    message?: string
+  }>
   logout: () => void
+  switchProfile: () => void
   setSession: (user: User, token: string) => void
   setUser: (user: User | null) => void
   initializeAuth: () => void
 }
 
-const TOKEN_KEY = 'token'
+const ACCOUNT_TOKEN_KEY = 'accountToken'
+const ACCOUNT_USER_KEY = 'accountUser'
+const PROFILE_TOKEN_KEY = 'profileToken'
 const USER_KEY = 'user'
+const LEGACY_TOKEN_KEY = 'token'
 
-const getStoredToken = (): string | null => {
+const getStoredAccountToken = (): string | null => {
   if (typeof window === 'undefined') return null
-  return sessionStorage.getItem(TOKEN_KEY)
+  return localStorage.getItem(ACCOUNT_TOKEN_KEY) || sessionStorage.getItem(ACCOUNT_TOKEN_KEY)
 }
 
-const getStoredUser = (): User | null => {
+const getStoredProfileToken = (): string | null => {
   if (typeof window === 'undefined') return null
+  return sessionStorage.getItem(PROFILE_TOKEN_KEY) || sessionStorage.getItem(LEGACY_TOKEN_KEY)
+}
 
+const getStoredAccountUser = (): User | null => {
+  if (typeof window === 'undefined') return null
   try {
-    const userStr = sessionStorage.getItem(USER_KEY)
-    return userStr ? JSON.parse(userStr) : null
+    const raw = localStorage.getItem(ACCOUNT_USER_KEY) || sessionStorage.getItem(ACCOUNT_USER_KEY)
+    return raw ? JSON.parse(raw) : null
   } catch {
     return null
   }
 }
 
-const clearQuizLocalStorage = () => {
-  if (typeof window === 'undefined') return
-
-  Object.keys(localStorage).forEach((key) => {
-    if (
-      key.startsWith('quiz_answers_') ||
-      key.startsWith('quiz_results_') ||
-      key.startsWith('quiz_show_results_') ||
-      key.startsWith('failed_lesson_id') ||
-      key.startsWith('failed_lesson_title') ||
-      key.startsWith('failed_lesson_subject_id')
-    ) {
-      localStorage.removeItem(key)
-    }
-  })
-}
-
-const persistSession = (user: User | null, token: string | null) => {
-  if (typeof window === 'undefined') return
-
-  if (user?.id && token) {
-    clearQuizLocalStorage()
-    sessionStorage.setItem(TOKEN_KEY, token)
-    sessionStorage.setItem(USER_KEY, JSON.stringify(user))
-    sessionStorage.setItem('userId', user.id)
-  } else {
-    sessionStorage.removeItem(TOKEN_KEY)
-    sessionStorage.removeItem(USER_KEY)
-    sessionStorage.removeItem('userId')
+const getStoredUser = (): User | null => {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = sessionStorage.getItem(USER_KEY)
+    return raw ? JSON.parse(raw) : null
+  } catch {
+    return null
   }
 }
 
-const storedUser = getStoredUser()
-const storedToken = getStoredToken()
-const hasValidSession = !!(storedUser && storedToken)
-
-export const useAuthStore = create<AuthState>((set) => ({
-  user: hasValidSession ? storedUser : null,
-  isAuthenticated: hasValidSession,
+export const useAuthStore = create<AuthState>((set, get) => ({
+  user: getStoredUser(),
+  accountUser: getStoredAccountUser(),
+  accountToken: getStoredAccountToken(),
+  profileToken: getStoredProfileToken(),
+  isAuthenticated: Boolean(getStoredUser() && getStoredProfileToken()),
+  hasAccountSession: Boolean(getStoredAccountToken()),
 
   initializeAuth: () => {
+    const accountToken = getStoredAccountToken()
+    const accountUser = getStoredAccountUser()
+    const profileToken = getStoredProfileToken()
     const user = getStoredUser()
-    const token = getStoredToken()
-    const valid = !!(user && token)
-    set({ user: valid ? user : null, isAuthenticated: valid })
-    if (!valid) persistSession(null, null)
+
+    const hasAccountSession = Boolean(accountToken)
+    const isAuthenticated = Boolean(user && profileToken)
+
+    set({
+      accountToken,
+      accountUser,
+      profileToken,
+      user,
+      hasAccountSession,
+      isAuthenticated,
+    })
   },
 
   login: async (email: string, password: string) => {
     try {
       const response = await api.learner.login({ email, password })
+      if (!response?.user || (!response.accountToken && !response.token)) {
+        return { success: false }
+      }
 
-      if (!response?.user || !response?.token) return false
-
-      const user: User = {
+      const accountToken = response.accountToken || response.token
+      const accountUser: User = {
         id: response.user.id,
         name: response.user.name,
         email: response.user.email,
         role: response.user.role,
-        grade: response.user.grade,
         avatar: response.user.avatar,
+        phone: response.user.phone,
+        hasPin: response.user.hasPin,
       }
 
-      set({ user, isAuthenticated: true })
-      persistSession(user, response.token)
-      return true
+      // Store 30-day account token in localStorage
+      localStorage.setItem(ACCOUNT_TOKEN_KEY, accountToken)
+      localStorage.setItem(ACCOUNT_USER_KEY, JSON.stringify(accountUser))
+      localStorage.setItem(LEGACY_TOKEN_KEY, accountToken)
+
+      // Clear any previous profile tokens
+      sessionStorage.removeItem(PROFILE_TOKEN_KEY)
+      sessionStorage.removeItem(USER_KEY)
+
+      set({
+        accountToken,
+        accountUser,
+        profileToken: null,
+        user: null,
+        hasAccountSession: true,
+        isAuthenticated: false, // User still needs to select a profile and enter PIN!
+      })
+
+      return { success: true, user: accountUser }
     } catch (error: any) {
-      throw new Error(error.message || error.error || 'Failed to login. Please check your credentials.')
+      throw new Error(error.message || error.error || 'Failed to login. Please check credentials.')
+    }
+  },
+
+  register: async (data) => {
+    try {
+      const response = await api.learner.register(data)
+      if (!response?.user || (!response.accountToken && !response.token)) {
+        return { success: false }
+      }
+
+      const accountToken = response.accountToken || response.token
+      const accountUser: User = {
+        id: response.user.id,
+        name: response.user.name,
+        email: response.user.email,
+        role: 'parent',
+        avatar: response.user.avatar,
+        phone: data.phone,
+        hasPin: false,
+      }
+
+      localStorage.setItem(ACCOUNT_TOKEN_KEY, accountToken)
+      localStorage.setItem(ACCOUNT_USER_KEY, JSON.stringify(accountUser))
+      localStorage.setItem(LEGACY_TOKEN_KEY, accountToken)
+
+      sessionStorage.removeItem(PROFILE_TOKEN_KEY)
+      sessionStorage.removeItem(USER_KEY)
+
+      set({
+        accountToken,
+        accountUser,
+        profileToken: null,
+        user: null,
+        hasAccountSession: true,
+        isAuthenticated: false,
+      })
+
+      return { success: true, user: accountUser }
+    } catch (error: any) {
+      throw new Error(error.message || error.error || 'Failed to register.')
+    }
+  },
+
+  enterProfile: async (profileId: string, pin: string) => {
+    try {
+      const result = await api.profiles.enterProfile(profileId, pin)
+
+      if (result.success && result.profileToken && result.user) {
+        clearLearnerLocalState(localStorage)
+        const profileUser = result.user
+
+        // Store profile session (12 hours) in sessionStorage
+        sessionStorage.setItem(PROFILE_TOKEN_KEY, result.profileToken)
+        sessionStorage.setItem(USER_KEY, JSON.stringify(profileUser))
+        sessionStorage.setItem('userId', profileUser.id)
+        sessionStorage.setItem(LEGACY_TOKEN_KEY, result.profileToken)
+
+        set({
+          profileToken: result.profileToken,
+          user: profileUser,
+          isAuthenticated: true,
+        })
+      }
+
+      return result
+    } catch (error: any) {
+      return {
+        success: false,
+        message: error.message || 'Failed to unlock profile',
+        remainingAttempts: error.remainingAttempts,
+        locked: error.status === 423 || error.locked,
+        lockedUntil: error.lockedUntil,
+      }
     }
   },
 
   logout: () => {
-    set({ user: null, isAuthenticated: false })
-    persistSession(null, null)
+    if (typeof window !== 'undefined') {
+      clearAuthSessionStorage(localStorage, sessionStorage)
+    }
+
+    set({
+      user: null,
+      accountUser: null,
+      accountToken: null,
+      profileToken: null,
+      isAuthenticated: false,
+      hasAccountSession: false,
+    })
+  },
+
+  switchProfile: () => {
+    // As decided in answered.md Q6: fully logout
+    get().logout()
   },
 
   setSession: (user, token) => {
-    set({ user, isAuthenticated: true })
-    persistSession(user, token)
+    sessionStorage.setItem(PROFILE_TOKEN_KEY, token)
+    sessionStorage.setItem(USER_KEY, JSON.stringify(user))
+    sessionStorage.setItem(LEGACY_TOKEN_KEY, token)
+    set({ user, profileToken: token, isAuthenticated: true })
   },
 
   setUser: (user) => {
     if (!user) {
+      sessionStorage.removeItem(USER_KEY)
       set({ user: null, isAuthenticated: false })
-      persistSession(null, null)
       return
     }
-    const token = getStoredToken()
-    if (!token) {
-      set({ user, isAuthenticated: false })
-      return
-    }
-    set({ user, isAuthenticated: true })
-    persistSession(user, token)
+    sessionStorage.setItem(USER_KEY, JSON.stringify(user))
+    set({ user })
   },
 }))

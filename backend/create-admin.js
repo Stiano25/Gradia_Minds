@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './config/loadEnv.js';
 import { User } from './models/User.js';
 import bcrypt from 'bcrypt';
 import { supabaseAdmin } from './config/supabase.js';
@@ -6,15 +6,24 @@ import { supabaseAdmin } from './config/supabase.js';
 async function createOrResetAdmin() {
   try {
     const args = process.argv.slice(2);
-    const targetEmail = args[0] || 'admin@eduvibe.com';
-    const targetPassword = args[1] || 'Admin@123456';
-    const targetName = args[2] || 'System Admin';
+    const targetEmail = args[0] || process.env.ADMIN_EMAIL;
+    const targetPassword = args[1] || process.env.ADMIN_PASSWORD;
+    const targetName = args[2] || process.env.ADMIN_NAME || 'System Admin';
+
+    if (!targetEmail || !targetPassword) {
+      console.error('\n❌ Error: ADMIN_EMAIL and ADMIN_PASSWORD are required.');
+      console.error('Provide them via environment variables:');
+      console.error('  ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=StrongPassword123! npm run create-admin');
+      console.error('Or as CLI arguments:');
+      console.error('  node create-admin.js <email> <password> [name]\n');
+      process.exit(1);
+    }
 
     console.log('==============================================');
     console.log('🔐 Gradia Minds Admin Password Reset / Provisioning');
     console.log('==============================================');
     console.log(`📧 Target Email:    ${targetEmail}`);
-    console.log(`🔑 Target Password: ${targetPassword}`);
+    console.log(`🔑 Target Password: ${'*'.repeat(Math.min(targetPassword.length, 12))}`);
 
     if (!supabaseAdmin) {
       throw new Error('Supabase admin client not initialized. Check SUPABASE_SERVICE_ROLE_KEY in .env');
@@ -69,7 +78,7 @@ async function createOrResetAdmin() {
     console.log('🎉 YOU CAN NOW LOG IN WITH:');
     console.log(`   URL:      http://localhost:5173/login`);
     console.log(`   Email:    ${targetEmail}`);
-    console.log(`   Password: ${targetPassword}`);
+    console.log('   Password: [CONFIGURED]');
     console.log('   Role:     admin (Redirects to /admin)');
     console.log('==============================================\n');
 

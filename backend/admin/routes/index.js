@@ -15,6 +15,11 @@ import learnerReportRoutes from './learnerReport.js';
 import stepContentRoutes from './stepContent.js';
 import skillMapRoutes from './skillMap.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
+import {
+  listAllPlans,
+  updatePilotAccess,
+  updatePlan
+} from '../../payments/controllers/paymentController.js';
 
 const router = express.Router();
 
@@ -35,6 +40,8 @@ router.use('/prerequisite-edges', layer2PrerequisiteRoutes);
 router.use('/reports', learnerReportRoutes);
 router.use('/step-content', stepContentRoutes);
 router.use('/skill-map', skillMapRoutes);
+router.get('/plans', listAllPlans);
+router.patch('/plans/:id', updatePlan);
+router.patch('/users/:id/pilot', updatePilotAccess);
 
 export default router;
-

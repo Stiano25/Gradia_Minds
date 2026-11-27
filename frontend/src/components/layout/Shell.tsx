@@ -261,10 +261,35 @@ const StaffShell = ({ children }: ShellProps) => {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="w-full border-t border-slate-200 bg-white/80 px-4 py-4 text-xs text-slate-500 sm:px-6 print:hidden">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-          <span className="font-heading font-semibold text-slate-800">Gradia Minds</span>
-          <span>© {new Date().getFullYear()} Gradia Minds</span>
+      <footer className="w-full bg-white/80 backdrop-blur-md border-t border-slate-200 py-4 px-4 sm:px-6 print:hidden mt-auto">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-slate-800" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+              EduVibe Kenya
+            </span>
+            <span className="text-slate-300">•</span>
+            <span className="hidden sm:inline">CBC Interactive Learning Platform</span>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 font-semibold text-[11px]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>KICD Curriculum Compliant</span>
+          </div>
+
+          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+            <span>© {new Date().getFullYear()} EduVibe</span>
+            <span>•</span>
+            <Link to="/privacy" className="hover:text-indigo-600 transition-colors">
+              Privacy Notice
+            </Link>
+            <span>•</span>
+            <Link
+              to={isAdmin ? '/admin/curriculum' : isParent ? '/parent' : '/learner/lessons'}
+              className="hover:text-indigo-600 transition-colors"
+            >
+              {isAdmin ? 'Curriculum Designs' : isParent ? 'Parent Portal' : 'Browse Lessons'}
+            </Link>
+          </div>
         </div>
       </footer>
       <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />

@@ -30,6 +30,7 @@ import type {
   LearnerProgressReport,
   ParentChild,
   ParentChildProgress,
+  FamilyProfile,
 } from '@/types'
 
 // API Client for backend communication
@@ -37,6 +38,35 @@ import type {
 const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
+
+export interface PaymentPlan {
+  id: string;
+  code: string;
+  name: string;
+  period_days: number;
+  per_child: boolean;
+  amount_kes: number;
+  active: boolean;
+}
+
+export interface PaymentRecord {
+  id: string;
+  amount_kes: number;
+  phone: string;
+  mpesa_receipt: string | null;
+  status: 'pending' | 'success' | 'failed' | 'cancelled' | 'timeout';
+  created_at: string;
+}
+
+export interface SubscriptionStatus {
+  id: string;
+  status: 'pending' | 'active' | 'expired' | 'cancelled';
+  starts_at: string;
+  ends_at: string;
+  children_count: number;
+  is_trial: boolean;
+  plan: { name: string } | null;
+}
 
 export type SkillMapStep = {
   id: string
@@ -89,7 +119,21 @@ class ApiClient {
 
     let token: string | null = null;
     if (typeof window !== 'undefined') {
-      token = sessionStorage.getItem('token');
+      const profileToken = sessionStorage.getItem('profileToken');
+      const accountToken = localStorage.getItem('accountToken') || sessionStorage.getItem('accountToken');
+      const fallbackToken = sessionStorage.getItem('token') || localStorage.getItem('token');
+
+      // Profile listing, PIN enter, setup, or account deletion endpoints require accountToken
+      if (
+        endpoint.startsWith('/profiles') &&
+        !endpoint.startsWith('/profiles/children') &&
+        !endpoint.includes('/reset-pin')
+      ) {
+        token = accountToken || profileToken || fallbackToken;
+      } else {
+        // Learning endpoints, child management, and parent endpoints use profileToken
+        token = profileToken || accountToken || fallbackToken;
+      }
     }
 
     const headers: Record<string, string> = {
@@ -112,6 +156,13 @@ class ApiClient {
 
     if (!response.ok) {
       const error = await response.json().catch(() => ({ error: 'Request failed' }));
+      if (
+        response.status === 402 &&
+        endpoint.startsWith('/learner/') &&
+        typeof window !== 'undefined'
+      ) {
+        window.dispatchEvent(new Event('subscription:required'));
+      }
       const message =
         error.message ||
         error.error ||
@@ -140,6 +191,12 @@ class ApiClient {
   admin = {
     // Dashboard
     getDashboardMetrics: () => this.request<AdminDashboardMetrics>('/admin/dashboard/metrics'),
+    getPlans: () => this.request<PaymentPlan[]>('/admin/plans'),
+    updatePlan: (id: string, data: { amount_kes?: number; active?: boolean }) =>
+      this.request<PaymentPlan>(`/admin/plans/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      }),
 
     // Curriculum
     getCurriculumDesigns: () => this.request<CurriculumDesign[]>('/admin/curriculum'),
@@ -332,7 +389,17 @@ class ApiClient {
   // Learner API methods
   learner = {
     // Auth
-    register: (data: { name: string; email: string; password: string; grade?: string; role?: string }) =>
+    register: (data: {
+      name: string
+      email: string
+      password: string
+      phone?: string
+      is_adult?: boolean
+      privacy_accepted?: boolean
+      privacy_version?: string
+      grade?: string
+      role?: string
+    }) =>
       this.request<AuthResponse>('/learner/register', {
         method: 'POST',
         body: JSON.stringify(data),
@@ -400,6 +467,96 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+  };
+
+  profiles = {
+    getProfiles: () =>
+      this.request<{
+        parent: FamilyProfile;
+        children: FamilyProfile[];
+        profiles: FamilyProfile[];
+      }>('/profiles'),
+
+    setupParentPin: (pin: string) =>
+      this.request<{ message: string }>('/profiles/setup-parent-pin', {
+        method: 'POST',
+        body: JSON.stringify({ pin }),
+      }),
+
+    enterProfile: (profileId: string, pin: string) =>
+      this.request<{
+        success: boolean;
+        profileToken?: string;
+        token?: string;
+        user?: User;
+        locked?: boolean;
+        lockedUntil?: string;
+        remainingAttempts?: number;
+        message?: string;
+      }>(`/profiles/${profileId}/enter`, {
+        method: 'POST',
+        body: JSON.stringify({ pin }),
+      }),
+
+    createChild: (data: {
+      name: string;
+      grade: number;
+      birthMonth?: number;
+      birthYear?: number;
+      avatar?: string;
+      pin: string;
+      consent: boolean;
+    }) =>
+      this.request<{ message: string; child: FamilyProfile }>('/profiles/children', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+    updateChild: (
+      childId: string,
+      data: { name?: string; avatar?: string; grade?: number }
+    ) =>
+      this.request<{ message: string; child: FamilyProfile }>(`/profiles/children/${childId}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      }),
+
+    resetPin: (targetProfileId: string, data: { password: string; newPin: string }) =>
+      this.request<{ message: string }>(`/profiles/${targetProfileId}/reset-pin`, {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+
+    deleteChild: (childId: string, pin: string) =>
+      this.request<{ message: string }>(`/profiles/children/${childId}`, {
+        method: 'DELETE',
+        body: JSON.stringify({ pin }),
+      }),
+
+    deleteAccount: (password: string) =>
+      this.request<{ message: string }>('/profiles/account', {
+        method: 'DELETE',
+        body: JSON.stringify({ password }),
+      }),
+  };
+
+  payments = {
+    getPlans: () => this.request<PaymentPlan[]>('/plans'),
+    startStk: (data: { plan_id: string; phone: string }) =>
+      this.request<{ payment_id: string; status: 'pending' }>('/payments/stk', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    getStatus: (id: string) =>
+      this.request<PaymentRecord>(`/payments/status/${encodeURIComponent(id)}`),
+    getHistory: () => this.request<PaymentRecord[]>('/payments/history'),
+    getSubscription: () =>
+      this.request<{ subscription: SubscriptionStatus | null }>('/payments/subscription'),
+    activateTrial: () =>
+      this.request<{ subscription_id: string; ends_at: string }>('/payments/trial', {
+        method: 'POST',
+        body: JSON.stringify({}),
+      }),
   };
 }
 

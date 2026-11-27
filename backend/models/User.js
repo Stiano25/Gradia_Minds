@@ -4,7 +4,7 @@ import { oneOrNull } from '../utils/dbResult.js';
 export class User {
   static tableName = 'users';
 
-  static async findById(id, useAdmin = true) {
+  static async findById(id, useAdmin = true, { includePasswordHash = false, includePinHash = false } = {}) {
     // Server-side lookups use service role by default (anon has no JWT → RLS blocks)
     const client = useAdmin ? getDbClient() : supabase;
 
@@ -14,12 +14,11 @@ export class User {
       .eq('id', id)
       .maybeSingle();
 
-    return oneOrNull(data, error, (row) => this.mapToModel(row));
+    return oneOrNull(data, error, (row) => this.mapToModel(row, { includePasswordHash, includePinHash }));
   }
 
-  static async findByEmail(email, useAdmin = true) {
+  static async findByEmail(email, useAdmin = true, { includePasswordHash = useAdmin, includePinHash = false } = {}) {
     // Server-side lookups use service role by default (anon has no JWT → RLS blocks).
-    // Pass useAdmin=false only for rare client-side-like contexts.
     const client = useAdmin ? getDbClient() : supabase;
     
     const { data, error } = await client
@@ -28,9 +27,8 @@ export class User {
       .ilike('email', (email || '').trim())
       .maybeSingle();
 
-    // Include password hash only when admin fetch is used (login)
     return oneOrNull(data, error, (row) =>
-      this.mapToModel(row, { includePasswordHash: useAdmin })
+      this.mapToModel(row, { includePasswordHash, includePinHash })
     );
   }
 
@@ -71,22 +69,62 @@ export class User {
     return data.map(item => this.mapToModel(item));
   }
 
+  static async findChildrenByParentId(parentId, { includePinHash = false } = {}) {
+    const { data, error } = await getDbClient()
+      .from(this.tableName)
+      .select('*')
+      .eq('parent_id', parentId)
+      .order('created_at', { ascending: true });
+
+    if (error) throw error;
+    return (data || []).map(item => this.mapToModel(item, { includePinHash }));
+  }
+
+  static async countChildrenByParentId(parentId) {
+    const { count, error } = await getDbClient()
+      .from(this.tableName)
+      .select('id', { count: 'exact', head: true })
+      .eq('parent_id', parentId);
+
+    if (error) throw error;
+    return count || 0;
+  }
+
   static async getActiveLearners() {
-    // This would need to check last login or activity
-    // For now, return all learners
     return this.findByRole('learner');
   }
 
   static async create(data) {
-    const { name, email, role, avatar, grade, passwordHash } = data;
+    const {
+      name,
+      email,
+      role,
+      avatar,
+      grade,
+      passwordHash,
+      parentId,
+      pinHash,
+      birthMonth,
+      birthYear,
+      phone,
+      gradeYear,
+      isPilot
+    } = data;
 
     const insertData = {
       name,
-      email,
+      email: email ? email.trim().toLowerCase() : null,
       role: role || 'learner',
       avatar: avatar || null,
-      grade: grade || null,
-      password_hash: passwordHash || null
+      grade: grade !== undefined && grade !== null ? grade : null,
+      password_hash: passwordHash || null,
+      parent_id: parentId || null,
+      pin_hash: pinHash || null,
+      birth_month: birthMonth || null,
+      birth_year: birthYear || null,
+      phone: phone ? phone.trim() : null,
+      grade_year: gradeYear || 2027,
+      is_pilot: isPilot ?? false
     };
 
     const client = getDbClient();
@@ -96,7 +134,7 @@ export class User {
       .select();
 
     if (error) {
-      if (error.code === 'PGRST116' || error.message?.includes('coerce')) {
+      if (email && (error.code === 'PGRST116' || error.message?.includes('coerce'))) {
         await new Promise((resolve) => setTimeout(resolve, 200));
         const { data: fetchedUser } = await client
           .from(this.tableName)
@@ -110,35 +148,80 @@ export class User {
     }
 
     if (!users?.length) {
-      await new Promise((resolve) => setTimeout(resolve, 200));
-      const { data: fetchedUser } = await client
-        .from(this.tableName)
-        .select('*')
-        .eq('email', email)
-        .maybeSingle();
-      if (fetchedUser) return this.mapToModel(fetchedUser);
-      throw new Error('User was not created - no data returned and could not fetch by email');
+      if (email) {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        const { data: fetchedUser } = await client
+          .from(this.tableName)
+          .select('*')
+          .eq('email', email)
+          .maybeSingle();
+        if (fetchedUser) return this.mapToModel(fetchedUser);
+      }
+      throw new Error('User was not created - no data returned');
     }
 
     return this.mapToModel(users[0]);
   }
 
-  static mapToModel(data, { includePasswordHash = false } = {}) {
+  static async updateById(id, updates) {
+    const client = getDbClient();
+    const { data, error } = await client
+      .from(this.tableName)
+      .update({
+        ...updates,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', id)
+      .select()
+      .maybeSingle();
+
+    if (error) throw error;
+    return data ? this.mapToModel(data) : null;
+  }
+
+  static async deleteById(id) {
+    const client = getDbClient();
+    const { error } = await client
+      .from(this.tableName)
+      .delete()
+      .eq('id', id);
+
+    if (error) throw error;
+    return true;
+  }
+
+  static mapToModel(data, { includePasswordHash = false, includePinHash = false } = {}) {
     const user = {
       id: data.id,
       name: data.name,
-      email: data.email,
+      email: data.email || null,
       role: data.role,
-      avatar: data.avatar,
-      grade: data.grade,
-      createdAt: data.created_at,
-      updatedAt: data.updated_at
+      avatar: data.avatar || null,
+      grade: data.grade ?? null,
+      parentId: data.parent_id || data.parentId || null,
+      birthMonth: data.birth_month || data.birthMonth || null,
+      birthYear: data.birth_year || data.birthYear || null,
+      phone: data.phone || null,
+      gradeYear: data.grade_year || data.gradeYear || 2027,
+      profileFailedPins: data.profile_failed_pins ?? data.profileFailedPins ?? 0,
+      profileLockedUntil: data.profile_locked_until || data.profileLockedUntil || null,
+      isPilot: data.is_pilot ?? data.isPilot ?? false,
+      hasUsedTrial: data.has_used_trial ?? data.hasUsedTrial ?? false,
+      hasPin: Boolean(data.pin_hash || data.pinHash),
+      createdAt: data.created_at || data.createdAt,
+      updatedAt: data.updated_at || data.updatedAt
     };
-    // Only attach hash for login verification — never for list/get APIs
+
+    // Sensitive hashes only attached when explicitly requested for internal verification
     if (includePasswordHash) {
-      user.passwordHash = data.password_hash;
+      user.passwordHash = data.password_hash || data.passwordHash;
     }
+    if (includePinHash) {
+      user.pinHash = data.pin_hash || data.pinHash;
+    }
+
     return user;
   }
 }
 
+export default User;

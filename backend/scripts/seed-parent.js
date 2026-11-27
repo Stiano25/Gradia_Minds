@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../config/loadEnv.js';
 import { User } from '../models/User.js';
 import bcrypt from 'bcrypt';
 import { supabaseAdmin } from '../config/supabase.js';
@@ -6,15 +6,22 @@ import { supabaseAdmin } from '../config/supabase.js';
 async function seedParent() {
   try {
     const args = process.argv.slice(2);
-    const email = args[0] || 'parent@eduvibe.com';
-    const password = args[1] || 'Parent@123456';
-    const name = args[2] || 'Grace Cherono (Parent)';
+    const email = args[0] || process.env.PARENT_EMAIL;
+    const password = args[1] || process.env.PARENT_PASSWORD;
+    const name = args[2] || process.env.PARENT_NAME || 'Pilot Parent';
+
+    if (!email || !password) {
+      console.error('\n❌ Error: PARENT_EMAIL and PARENT_PASSWORD are required.');
+      console.error('Provide them via environment variables or CLI arguments:');
+      console.error('  PARENT_EMAIL=parent@example.com PARENT_PASSWORD=Secret123! npm run seed-parent\n');
+      process.exit(1);
+    }
 
     console.log('==============================================');
     console.log('👨‍👩‍👧 Gradia Minds Parent Account Provisioning');
     console.log('==============================================');
     console.log(`📧 Target Email:    ${email}`);
-    console.log(`🔑 Target Password: ${password}`);
+    console.log(`🔑 Target Password: ${'*'.repeat(Math.min(password.length, 12))}`);
     console.log(`👤 Target Name:     ${name}`);
 
     if (!supabaseAdmin) {
@@ -34,6 +41,7 @@ async function seedParent() {
         .from('users')
         .update({
           name,
+          role: 'parent',
           password_hash: passwordHash,
           updated_at: new Date().toISOString()
         })
@@ -53,7 +61,7 @@ async function seedParent() {
         .insert({
           name,
           email,
-          role: 'learner', // satisfies check constraint while resolved as 'parent' via name/email
+          role: 'parent',
           password_hash: passwordHash
         })
         .select();

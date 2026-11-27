@@ -65,13 +65,25 @@ export function validateRegister(req, res, next) {
     errors.push('Password must not exceed 128 characters.');
   }
 
-  if (grade === undefined || grade === null || String(grade).trim() === '') {
-    errors.push('Grade is required.');
-  } else {
+  // Grade is optional for parent registrations (public registration creates parents)
+  let normalizedGrade = null;
+  if (grade !== undefined && grade !== null && String(grade).trim() !== '') {
     const gradeNum = Number(grade);
     if (!Number.isFinite(gradeNum) || gradeNum < 0 || gradeNum > 12) {
       errors.push('Grade must be a valid grade number (0 to 12).');
+    } else {
+      normalizedGrade = gradeNum;
     }
+  }
+
+  // Adult verification check for parent registration
+  const isAdultVal = req.body?.is_adult ?? req.body?.isAdult;
+  if (isAdultVal !== undefined && isAdultVal !== true && isAdultVal !== 'true') {
+    errors.push('Registration requires confirmation that you are 18 years or older.');
+  }
+  const privacyAccepted = req.body?.privacy_accepted ?? req.body?.privacyAccepted;
+  if (privacyAccepted !== true && privacyAccepted !== 'true') {
+    errors.push('Registration requires acceptance of the Privacy Notice.');
   }
 
   if (errors.length > 0) {
@@ -85,7 +97,7 @@ export function validateRegister(req, res, next) {
   // Normalize email to lowercase and trim name
   req.body.email = email.trim().toLowerCase();
   req.body.name = name.trim();
-  req.body.grade = Number(grade);
+  req.body.grade = normalizedGrade;
 
   next();
 }
