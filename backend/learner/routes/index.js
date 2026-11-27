@@ -28,6 +28,7 @@ import { getLessonChoices, getNextTask } from '../controllers/nextTaskController
 import { getLearnerPath } from '../controllers/pathController.js';
 import { registerLearner, loginLearner, refreshToken } from '../controllers/authController.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
+import { subscriptionGate } from '../../middleware/subscriptionGate.js';
 import { authLimiter } from '../../middleware/rateLimiter.js';
 import { validateRegister, validateLogin, sanitizeBody } from '../../middleware/validate.js';
 
@@ -42,7 +43,7 @@ router.get('/health', (req, res) => {
 });
 
 // Authenticated learner routes
-router.use(authenticate, requireRole('learner'));
+router.use(authenticate, requireRole('learner'), subscriptionGate);
 
 // Learner model / adaptive
 router.get('/profile', getLearnerProfile);

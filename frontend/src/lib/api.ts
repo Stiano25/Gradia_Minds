@@ -44,6 +44,16 @@ const API_BASE_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.PROD ? '/api' : 'http://localhost:3000/api');
 
+interface PaymentPlan {
+  id: string;
+  code: string;
+  name: string;
+  period_days: number;
+  per_child: boolean;
+  amount_kes: number;
+  active: boolean;
+}
+
 class ApiClient {
   private baseUrl: string;
 
@@ -122,6 +132,12 @@ class ApiClient {
   admin = {
     // Dashboard
     getDashboardMetrics: () => this.request<AdminDashboardMetrics>('/admin/dashboard/metrics'),
+    getPlans: () => this.request<PaymentPlan[]>('/admin/plans'),
+    updatePlan: (id: string, data: { amount_kes?: number; active?: boolean }) =>
+      this.request<PaymentPlan>(`/admin/plans/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(data),
+      }),
 
     // Curriculum
     getCurriculumDesigns: () => this.request<CurriculumDesign[]>('/admin/curriculum'),

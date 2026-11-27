@@ -6,6 +6,7 @@ import {
   Users,
   BarChart3,
   ClipboardList,
+  CreditCard,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -52,6 +53,12 @@ export const adminNavItems: AdminNavItem[] = [
     path: '/admin/users',
     icon: Users,
     description: 'Learners and admins',
+  },
+  {
+    label: 'Plans',
+    path: '/admin/plans',
+    icon: CreditCard,
+    description: 'Manage subscription plan prices and availability',
   },
   {
     label: 'Reports',

@@ -1,7 +1,3 @@
--- Migration: Family Accounts & Profiles
--- Version: 2026-11-27
--- Description: Adds family profile support, PIN hashes, age metadata, and nullable email for child profiles.
-
 -- 1. Add family profile columns to users
 ALTER TABLE users
   ADD COLUMN IF NOT EXISTS parent_id UUID REFERENCES users(id) ON DELETE CASCADE,

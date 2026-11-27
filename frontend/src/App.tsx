@@ -23,6 +23,9 @@ const LessonForm = lazy(() =>
 const AdminUsers = lazy(() =>
   import('@/pages/admin/Users').then((m) => ({ default: m.AdminUsers }))
 )
+const AdminPlans = lazy(() =>
+  import('@/pages/admin/Plans').then((m) => ({ default: m.AdminPlans }))
+)
 const AdminAnalytics = lazy(() =>
   import('@/pages/admin/Analytics').then((m) => ({ default: m.AdminAnalytics }))
 )
@@ -205,6 +208,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <AdminUsers />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/plans"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminPlans />
             </ProtectedRoute>
           }
         />

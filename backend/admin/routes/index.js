@@ -15,6 +15,11 @@ import questionBankRoutes from './questionBank.js';
 import layer2PrerequisiteRoutes from './layer2Prerequisite.js';
 import learnerReportRoutes from './learnerReport.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
+import {
+  listAllPlans,
+  updatePilotAccess,
+  updatePlan
+} from '../../payments/controllers/paymentController.js';
 
 const router = express.Router();
 
@@ -35,6 +40,8 @@ router.use('/knowledge', knowledgeRoutes);
 router.use('/question-bank', questionBankRoutes);
 router.use('/prerequisite-edges', layer2PrerequisiteRoutes);
 router.use('/reports', learnerReportRoutes);
+router.get('/plans', listAllPlans);
+router.patch('/plans/:id', updatePlan);
+router.patch('/users/:id/pilot', updatePilotAccess);
 
 export default router;
-
