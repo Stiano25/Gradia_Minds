@@ -1,7 +1,3 @@
--- Migration: Consent Records (Kenya Data Protection Act 2019)
--- Version: 2026-11-27
--- Description: Records parental consent, child profile data processing agreement, and consent withdrawals.
-
 CREATE TABLE IF NOT EXISTS consent_records (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   parent_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
