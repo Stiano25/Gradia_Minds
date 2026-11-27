@@ -38,7 +38,7 @@ export const ShareOrGroupTool = ({ task = 'decide_model', n, b, grade = 2, seed 
   return (
     <div className="space-y-3">
       <ToolTitle title={title} say={run.S.sayNow} />
-      <p className="rounded-2xl border-2 border-brand-purple bg-white px-4 py-3 font-brand-body text-lg font-bold text-brand-ink">{scene.situation}</p>
+      <p className="rounded-2xl border-2 border-gradia-deep bg-white px-4 py-3 font-body text-lg font-bold text-gradia-ink">{scene.situation}</p>
       <WordsLine>{words}.</WordsLine>
       <ShareBoard kind={share ? 'plates' : 'bags'} n={scene.n} b={scene.b} total={scene.total} thing={scene.thing} placed={placed} bags={bagsFilled} run={run} target={target} showGroups={run.idx >= idOf('sg_model')} />
       {known && <SumLine>{`${scene.total} ÷ ${scene.divisor} = ${answered ? scene.answer : '?'}`}</SumLine>}

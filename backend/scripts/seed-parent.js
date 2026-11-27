@@ -11,7 +11,7 @@ async function seedParent() {
     const name = args[2] || 'Grace Cherono (Parent)';
 
     console.log('==============================================');
-    console.log('👨‍👩‍👧 EduVibe Parent Account Provisioning');
+    console.log('👨‍👩‍👧 Gradia Minds Parent Account Provisioning');
     console.log('==============================================');
     console.log(`📧 Target Email:    ${email}`);
     console.log(`🔑 Target Password: ${password}`);

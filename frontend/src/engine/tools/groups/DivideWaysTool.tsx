@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { ALL_MODES } from '../../core/modes'
 import { divideScene } from '../../packs/maths/groups/divideWays'
 import { gpLevelOf } from '../../packs/maths/groups/items'
-import { GROUP_COLOURS, INK, PURPLE, Stage, SUN, ThingAt } from '../numberSense/art'
+import { GROUP_COLOURS, INK, GREEN, Stage, SUN, ThingAt } from '../numberSense/art'
 import { nextTarget, useSeed } from '../numberSense/parts'
 import { NsFooter, ToolTitle, type NsToolProps } from '../numberSense/Shell'
 import { useNsRun } from '../numberSense/useNsRun'
@@ -65,20 +65,20 @@ export const DivideWaysTool = ({ task = 'divide_say', n, b, grade = 2, seed = 1,
           <line x1={BAR_X0} y1={11} x2={BAR_X1} y2={11} stroke={INK} strokeWidth={0.8} />
           <line x1={BAR_X0} y1={9} x2={BAR_X0} y2={13} stroke={INK} strokeWidth={0.8} />
           <line x1={BAR_X1} y1={9} x2={BAR_X1} y2={13} stroke={INK} strokeWidth={0.8} />
-          <text x={BAR_W / 2} y={8} textAnchor="middle" fontSize={6} fontWeight={700} fill={INK} className="font-brand">
+          <text x={BAR_W / 2} y={8} textAnchor="middle" fontSize={6} fontWeight={700} fill={INK} className="font-heading">
             {total}
           </text>
-          <rect x={BAR_X0} y={BAR_Y} width={BAR_X1 - BAR_X0} height={BAR_HEIGHT} rx={2} fill="#F3EEFC" stroke={PURPLE} strokeWidth={1} />
+          <rect x={BAR_X0} y={BAR_Y} width={BAR_X1 - BAR_X0} height={BAR_HEIGHT} rx={2} fill="#E7F9EE" stroke={GREEN} strokeWidth={1} />
           {started &&
             Array.from({ length: groups }, (_, i) => (
               <g key={i}>
-                {i > 0 && <line x1={BAR_X0 + i * partW} y1={BAR_Y} x2={BAR_X0 + i * partW} y2={BAR_Y + BAR_HEIGHT} stroke={PURPLE} strokeWidth={1} />}
-                <text x={BAR_X0 + (i + 0.5) * partW} y={BAR_Y + BAR_HEIGHT / 2 + 2.2} textAnchor="middle" fontSize={6.4} fontWeight={700} fill={answered ? INK : SUN} className="font-brand">
+                {i > 0 && <line x1={BAR_X0 + i * partW} y1={BAR_Y} x2={BAR_X0 + i * partW} y2={BAR_Y + BAR_HEIGHT} stroke={GREEN} strokeWidth={1} />}
+                <text x={BAR_X0 + (i + 0.5) * partW} y={BAR_Y + BAR_HEIGHT / 2 + 2.2} textAnchor="middle" fontSize={6.4} fontWeight={700} fill={answered ? INK : SUN} className="font-heading">
                   {answered ? each : '?'}
                 </text>
               </g>
             ))}
-          {started && <text x={BAR_W / 2} y={BAR_Y + BAR_HEIGHT + 6} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={PURPLE} className="font-brand">{`${groups} equal parts`}</text>}
+          {started && <text x={BAR_W / 2} y={BAR_Y + BAR_HEIGHT + 6} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={GREEN} className="font-heading">{`${groups} equal parts`}</text>}
         </Stage>
       )}
 
@@ -90,7 +90,7 @@ export const DivideWaysTool = ({ task = 'divide_say', n, b, grade = 2, seed = 1,
               return (
                 <span
                   key={k}
-                  className={`flex min-h-14 min-w-12 items-center justify-center rounded-xl border-2 px-2 font-brand text-3xl font-bold ${placed ? 'border-brand-purple bg-white text-brand-purple' : 'border-dashed border-slate-300 bg-white/60 text-slate-300'}`}
+                  className={`flex min-h-14 min-w-12 items-center justify-center rounded-xl border-2 px-2 font-heading text-3xl font-bold ${placed ? 'border-gradia-deep bg-white text-gradia-deep' : 'border-dashed border-slate-300 bg-white/60 text-slate-300'}`}
                 >
                   {placed ? labelOf(placed) : ''}
                 </span>
@@ -108,7 +108,7 @@ export const DivideWaysTool = ({ task = 'divide_say', n, b, grade = 2, seed = 1,
                   aria-label={`Tile ${t.label}`}
                   aria-disabled={!run.tapping}
                   onClick={() => run.onTap(t.id)}
-                  className={`min-h-14 min-w-14 rounded-xl border-2 font-brand text-3xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${target === t.id ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-4 ring-brand-sun/60' : 'border-brand-purple bg-white text-brand-purple hover:bg-brand-purple-soft'}`}
+                  className={`min-h-14 min-w-14 rounded-xl border-2 font-heading text-3xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${target === t.id ? 'border-gradia-yellow bg-gradia-warning-soft text-gradia-ink ring-4 ring-gradia-yellow/60' : 'border-gradia-deep bg-white text-gradia-deep hover:bg-gradia-mint'}`}
                 >
                   {t.label}
                 </button>

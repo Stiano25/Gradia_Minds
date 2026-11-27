@@ -100,8 +100,8 @@ export const FractionStripsTool = ({ task = 'strips_quarters', grade = 2, seed =
         {scene.rows.map((n) =>
           n === 1 ? (
             <g key={n} aria-hidden>
-              <rect x={X} y={rowY(1)} width={SW} height={RH} fill="#EEE9F8" stroke="#5B3FA8" strokeWidth={0.6} />
-              <text x={X + SW / 2} y={rowY(1) + RH / 2 + 1.7} textAnchor="middle" fontSize={5} fontWeight={700} fill="#1E1B2E" className="font-brand">
+              <rect x={X} y={rowY(1)} width={SW} height={RH} fill="#E2E0EC" stroke="#038A43" strokeWidth={0.6} />
+              <text x={X + SW / 2} y={rowY(1) + RH / 2 + 1.7} textAnchor="middle" fontSize={5} fontWeight={700} fill="#14111F" className="font-heading">
                 1 whole
               </text>
             </g>
@@ -111,15 +111,15 @@ export const FractionStripsTool = ({ task = 'strips_quarters', grade = 2, seed =
         )}
       </Stage>
       {equation && (
-        <div className="flex flex-wrap items-center gap-2 font-brand text-2xl font-bold text-brand-ink" aria-label="The fractions that are the same length">
+        <div className="flex flex-wrap items-center gap-2 font-heading text-2xl font-bold text-gradia-ink" aria-label="The fractions that are the same length">
           {equation[0].map((d, i) => (
             <Fragment key={i}>
               {i > 0 && <span>+</span>}
-              <FracStack num={1} den={d} tone="purple" className="text-2xl" />
+              <FracStack num={1} den={d} tone="green" className="text-2xl" />
             </Fragment>
           ))}
           <span>=</span>
-          <FracStack num={1} den={equation[1][0]} tone="purple" className="text-2xl" />
+          <FracStack num={1} den={equation[1][0]} tone="green" className="text-2xl" />
         </div>
       )}
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} renderPicture={fracPicture} />

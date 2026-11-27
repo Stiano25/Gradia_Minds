@@ -5,8 +5,8 @@ import { useToastStore, type ToastType } from '@/store/useToastStore'
 const toastTypeStyles: Record<ToastType, { bgIcon: string; Icon: Icon }> = {
   success: { bgIcon: 'bg-[#E3F5F3] text-[#13766C]', Icon: CheckCircle },
   error: { bgIcon: 'bg-[#FBE6EC] text-[#A11D3C]', Icon: WarningCircle },
-  warning: { bgIcon: 'bg-brand-sun-20 text-[#8A5A00]', Icon: Warning },
-  info: { bgIcon: 'bg-brand-purple-10 text-brand-purple', Icon: Info },
+  warning: { bgIcon: 'bg-gradia-warning-soft text-[#8A5A00]', Icon: Warning },
+  info: { bgIcon: 'bg-gradia-mint text-gradia-deep', Icon: Info },
 }
 
 export const ToastContainer = () => {
@@ -30,7 +30,7 @@ export const ToastContainer = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="adm pointer-events-auto relative flex items-start gap-3 rounded-[18px] bg-white shadow-adm-card p-4 shadow-[0_8px_24px_rgba(30,27,46,0.12)]"
+              className="adm pointer-events-auto relative flex items-start gap-3 rounded-[18px] bg-white shadow-adm-card p-4 shadow-[0_8px_24px_rgba(20,17,31,0.12)]"
               role="alert"
             >
               <div className={`shrink-0 rounded-lg p-1.5 ${style.bgIcon}`}>
@@ -43,7 +43,7 @@ export const ToastContainer = () => {
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="absolute right-3 top-3 cursor-pointer rounded-lg p-1 text-adm-muted transition-colors hover:bg-brand-purple-10 hover:text-brand-ink"
+                className="absolute right-3 top-3 cursor-pointer rounded-lg p-1 text-adm-muted transition-colors hover:bg-gradia-mint hover:text-brand-ink"
                 aria-label="Close notification"
               >
                 <X size={16} />

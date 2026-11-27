@@ -37,7 +37,7 @@ export type StoryTemplateProps = TemplateBase & {
  * An exercise inside a real-life scene (a fridge, a drawer, plates). The scene is passed as a render prop and drawn behind
  * the objects on the 1000 x 600 board, so the same code can show a different story. Mode drag uses the DragTemplate board
  * (things go to places); mode tap uses the TapTemplate board (tap the right things). Both give the demo finger, the
- * centre question and Vibe's reactions.
+ * centre question and the lesson's reactions.
  */
 export const StoryTemplate = (props: StoryTemplateProps) => {
   const { template: _t, mode, rounds, scene, dragMode = 'sort', tapMode = 'pick', validate, onPlace, onTap, doneSay, wrongSay, ...shell } = props

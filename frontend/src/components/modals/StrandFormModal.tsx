@@ -12,12 +12,12 @@ interface StrandFormModalProps {
 }
 
 const colorOptions = [
-  { value: 'from-brand-purple-80 to-brand-purple', label: 'Indigo-Purple' },
-  { value: 'from-brand-purple-80 to-brand-purple', label: 'Purple-Pink' },
-  { value: 'from-emerald-500 to-teal-600', label: 'Emerald-Teal' },
-  { value: 'from-brand-purple-80 to-brand-purple', label: 'Cyan-Blue' },
-  { value: 'from-orange-500 to-red-600', label: 'Orange-Red' },
-  { value: 'from-yellow-500 to-amber-600', label: 'Yellow-Amber' },
+  { value: 'from-gradia-green-hover to-gradia-deep', label: 'Green' },
+  { value: 'from-gradia-green to-gradia-deep', label: 'Bright green' },
+  { value: 'from-gradia-yellow to-gradia-green', label: 'Yellow-Green' },
+  { value: 'from-gradia-ink-2 to-gradia-ink', label: 'Ink' },
+  { value: 'from-gradia-deep to-gradia-ink', label: 'Deep-Ink' },
+  { value: 'from-gradia-yellow to-gradia-warning-text', label: 'Yellow-Gold' },
 ]
 
 export const StrandFormModal = ({
@@ -28,7 +28,7 @@ export const StrandFormModal = ({
   isLoading = false,
 }: StrandFormModalProps) => {
   const [name, setName] = useState('')
-  const [color, setColor] = useState('from-brand-purple-80 to-brand-purple')
+  const [color, setColor] = useState('from-gradia-green-hover to-gradia-deep')
 
   useEffect(() => {
     if (strand) {
@@ -36,7 +36,7 @@ export const StrandFormModal = ({
       setColor(strand.color)
     } else {
       setName('')
-      setColor('from-brand-purple-80 to-brand-purple')
+      setColor('from-gradia-green-hover to-gradia-deep')
     }
   }, [strand, isOpen])
 
@@ -65,7 +65,7 @@ export const StrandFormModal = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Applied Sciences"
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
             required
           />
         </div>
@@ -83,7 +83,7 @@ export const StrandFormModal = ({
                 onClick={() => setColor(option.value)}
                 className={`p-3 rounded-[12px] border transition-all ${
                   color === option.value
-                    ? 'border-brand-purple-80 bg-brand-purple-10'
+                    ? 'border-gradia-green-hover bg-gradia-mint'
                     : 'border-adm-line hover:border-adm-line-strong'
                 }`}
               >
@@ -110,7 +110,7 @@ export const StrandFormModal = ({
           <button
             type="submit"
             disabled={isLoading || !name.trim()}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            className="flex-1 px-4 py-2.5 rounded-lg bg-gradia-green text-gradia-ink hover:bg-gradia-green-hover transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
           >
             {isLoading ? (
               <>

@@ -3,7 +3,7 @@ import { ALL_MODES } from '../../core/modes'
 import { FLASH_MS, quickScene } from '../../packs/maths/numberSense/quickLooks'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
 import { toolButtonQuiet } from '../events'
-import { GROUP_COLOURS, INK, PURPLE, Stage } from './art'
+import { GROUP_COLOURS, INK, GREEN, Stage } from './art'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
 
@@ -47,7 +47,7 @@ export const QuickLooksTool = ({ task = 'look_dice', n, grade = 1, seed = 1, too
   const visible = revealed || flashing || again
   const askOpen = run.idx === 1 && !!S.decision.active && !again && run.mode !== 'show'
   const { w, h } = scene
-  const colour = (g: number) => (revealed ? GROUP_COLOURS[g % GROUP_COLOURS.length] : PURPLE)
+  const colour = (g: number) => (revealed ? GROUP_COLOURS[g % GROUP_COLOURS.length] : GREEN)
 
   return (
     <div className="space-y-3">
@@ -59,14 +59,14 @@ export const QuickLooksTool = ({ task = 'look_dice', n, grade = 1, seed = 1, too
           ))}
         {!visible && scene.layout !== 'frame' && (
           <g>
-            <rect x={20} y={5} width={60} height={40} rx={6} fill="#EEE9F8" stroke={PURPLE} strokeWidth={0.9} strokeDasharray="3 2" />
-            <text x={50} y={33} textAnchor="middle" fontSize={22} fontWeight={700} fill={PURPLE} className="font-brand">
+            <rect x={20} y={5} width={60} height={40} rx={6} fill="#E2E0EC" stroke={GREEN} strokeWidth={0.9} strokeDasharray="3 2" />
+            <text x={50} y={33} textAnchor="middle" fontSize={22} fontWeight={700} fill={GREEN} className="font-heading">
               ?
             </text>
           </g>
         )}
         {!visible && scene.layout === 'frame' && (
-          <text x={50} y={32} textAnchor="middle" fontSize={20} fontWeight={700} fill={PURPLE} className="font-brand">
+          <text x={50} y={32} textAnchor="middle" fontSize={20} fontWeight={700} fill={GREEN} className="font-heading">
             ?
           </text>
         )}

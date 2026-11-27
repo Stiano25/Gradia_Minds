@@ -79,7 +79,7 @@ const ParentDashboard = lazy(() =>
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
-    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-purple" />
+    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-gradia-deep" />
   </div>
 )
 

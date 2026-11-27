@@ -94,13 +94,13 @@ const HopsStrip = ({ stages, from, to }: { stages: ChartStage[]; from: number; t
   })
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-2">
-      <p className="font-brand-body text-sm font-bold text-brand-purple">The same hops on a number line: tens first, then ones.</p>
+      <p className="font-body text-sm font-bold text-gradia-deep">The same hops on a number line: tens first, then ones.</p>
       <svg viewBox={`0 0 ${W} 82`} className="block h-auto w-full" role="img" aria-label={`Hops from ${from} to ${to}`}>
         <line x1={pad - 10} x2={W - pad + 10} y1={48} y2={48} stroke="#1E293B" strokeWidth={2.5} strokeLinecap="round" />
         {arcs.map(({ x1, x2, s }, i) => (
           <g key={i}>
-            <path d={`M${x1} 44 Q ${(x1 + x2) / 2} 0 ${x2} 44`} fill="none" stroke="#6D28D9" strokeWidth={3} strokeLinecap="round" />
-            <text x={(x1 + x2) / 2} y={14} textAnchor="middle" fontSize={11} fontWeight={800} fill="#6D28D9">
+            <path d={`M${x1} 44 Q ${(x1 + x2) / 2} 0 ${x2} 44`} fill="none" stroke="#038A43" strokeWidth={3} strokeLinecap="round" />
+            <text x={(x1 + x2) / 2} y={14} textAnchor="middle" fontSize={11} fontWeight={800} fill="#038A43">
               {stageName(s)}
             </text>
           </g>
@@ -692,15 +692,15 @@ const ChartGrid = ({
   return (
     <div className="space-y-3">
       <ToolTitle title={title} say={S.sayNow} />
-      {phase !== 'none' && showRule && <p className="font-brand-body text-sm font-bold text-brand-purple">{CHART_RULE}</p>}
+      {phase !== 'none' && showRule && <p className="font-body text-sm font-bold text-gradia-deep">{CHART_RULE}</p>}
       <div className="space-y-2 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-2 sm:p-3">
         {grade >= 3 && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-brand text-base font-bold text-brand-ink">Page {chartPageLabel(page)}</span>
+            <span className="font-heading text-base font-bold text-gradia-ink">Page {chartPageLabel(page)}</span>
             {needPage && childTurn && mode === 'alone' && phase === 'work' && !pageAsked && page !== chartPageStart(a) && (
               <div className="flex flex-wrap gap-1" role="group" aria-label="Pick a page">
                 {Array.from({ length: 10 }, (_, i) => 1 + i * 100).map((p) => (
-                  <button key={p} type="button" onClick={() => pickPage(p)} className="min-h-9 rounded-full border-2 border-brand-purple bg-white px-2 font-brand text-xs font-bold text-brand-purple hover:bg-brand-purple-soft">
+                  <button key={p} type="button" onClick={() => pickPage(p)} className="min-h-9 rounded-full border-2 border-gradia-deep bg-white px-2 font-heading text-xs font-bold text-gradia-deep hover:bg-gradia-mint">
                     {p}
                   </button>
                 ))}
@@ -718,20 +718,20 @@ const ChartGrid = ({
             const blank = hide(v)
             const open = blankOpen === v
             const cls = isMarker
-              ? 'border-brand-purple bg-brand-purple text-white'
+              ? 'border-gradia-deep bg-gradia-deep text-white'
               : flash === v
-                ? 'border-brand-sun bg-brand-sun-20 text-brand-ink'
+                ? 'border-gradia-yellow bg-gradia-warning-soft text-gradia-ink'
                 : open
-                  ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-2 ring-brand-sun/70'
+                  ? 'border-gradia-yellow bg-gradia-warning-soft text-gradia-ink ring-2 ring-gradia-yellow/70'
                   : on
-                    ? 'border-brand-sun bg-brand-sun-soft text-brand-ink'
+                    ? 'border-gradia-yellow bg-gradia-warning-soft text-gradia-ink'
                     : inLit
-                      ? 'border-brand-purple bg-brand-purple-soft text-brand-purple'
+                      ? 'border-gradia-deep bg-gradia-mint text-gradia-deep'
                       : inRow
-                        ? 'border-brand-sun/60 bg-brand-sun-soft/60 text-brand-ink'
+                        ? 'border-gradia-yellow/60 bg-gradia-warning-soft/60 text-gradia-ink'
                         : blank
                           ? 'border-dashed border-slate-400 bg-white text-slate-400'
-                          : 'border-slate-200 bg-white text-brand-ink'
+                          : 'border-slate-200 bg-white text-gradia-ink'
             return (
               <button
                 key={v}
@@ -743,7 +743,7 @@ const ChartGrid = ({
                 aria-label={blank ? 'Missing number' : String(v)}
                 aria-disabled={!(childTurn && phase === 'work')}
                 onClick={() => onCell(v)}
-                className={`flex aspect-square min-w-0 items-center justify-center rounded border font-brand text-[10px] font-bold leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sun/80 sm:rounded-md sm:text-sm ${out ? 'opacity-35' : ''} ${cls}`}
+                className={`flex aspect-square min-w-0 items-center justify-center rounded border font-heading text-[10px] font-bold leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gradia-yellow/80 sm:rounded-md sm:text-sm ${out ? 'opacity-35' : ''} ${cls}`}
               >
                 {blank ? '?' : v}
               </button>

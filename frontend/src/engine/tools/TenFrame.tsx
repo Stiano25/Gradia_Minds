@@ -1,4 +1,4 @@
-import { VibeBubble } from '@/components/learner/player/VibeBubble'
+import { FeedbackBubble } from '@/components/learner/player/FeedbackBubble'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { ThingArt } from '../components/ThingArt'
@@ -37,7 +37,7 @@ import { ModeControls } from '../core/SystemDriven'
 type Loc = { frame: 0 | 1 | 2; cell: number }
 
 /** Each group keeps its own colour (a third group only in add three). */
-const GROUP_LOOK = ['bg-brand-purple-soft ring-brand-purple/50', 'bg-brand-sun-soft ring-brand-sun', 'bg-emerald-50 ring-emerald-500']
+const GROUP_LOOK = ['bg-gradia-mint ring-gradia-deep/50', 'bg-gradia-warning-soft ring-gradia-yellow', 'bg-emerald-50 ring-emerald-500']
 type Phase = 'none' | 'fill' | 'answer' | 'done'
 
 type TenFrameProps = {
@@ -461,12 +461,12 @@ export const TenFrame = ({
 
   return (
     <div className="space-y-3">
-      <div className="font-brand text-3xl sm:text-4xl font-bold text-brand-ink" aria-live="polite">
+      <div className="font-heading text-3xl sm:text-4xl font-bold text-gradia-ink" aria-live="polite">
         {title.before}
-        <span className="text-brand-purple">{solved ? answer : '?'}</span>
+        <span className="text-gradia-deep">{solved ? answer : '?'}</span>
         {title.after}
       </div>
-      <VibeBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
+      <FeedbackBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
       <div
         ref={stageRef}
         className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100"
@@ -477,21 +477,21 @@ export const TenFrame = ({
             key={`${f}-${c}`}
             aria-hidden
             className={`absolute rounded-md border-2 ${
-              hint && f === 0 && c >= filled && c < goal ? 'border-brand-sun bg-brand-sun-soft' : 'border-brand-purple/40 bg-white'
+              hint && f === 0 && c >= filled && c < goal ? 'border-gradia-yellow bg-gradia-warning-soft' : 'border-gradia-deep/40 bg-white'
             }`}
             style={{ left: x + 1, top: y + 1, width: s - 2, height: s - 2 }}
           />
         ))}
         {started && (
           <>
-            <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[0], top: Y0 + 2 * s + 8 }}>
+            <span className="absolute text-sm font-bold text-gradia-ink" style={{ left: fx[0], top: Y0 + 2 * s + 8 }}>
               {goal > 0 && filled >= goal ? full : countHint && goal > 0 ? `${goal - filled} more to make ${goal === 5 ? 'five' : 'ten'}` : `${filled} in the frame`}
             </span>
-            <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[1], top: Y0 + 2 * s + 8 }}>
+            <span className="absolute text-sm font-bold text-gradia-ink" style={{ left: fx[1], top: Y0 + 2 * s + 8 }}>
               {!three && filled >= 10 ? `${rest} more` : 'Second frame'}
             </span>
             {three && (
-              <span className="absolute text-sm font-bold text-brand-ink" style={{ left: fx[2], top: Y0 + 2 * s + 8 }}>
+              <span className="absolute text-sm font-bold text-gradia-ink" style={{ left: fx[2], top: Y0 + 2 * s + 8 }}>
                 {goal > 0 && filled >= goal ? `${rest} more` : 'Third frame'}
               </span>
             )}
@@ -516,7 +516,7 @@ export const TenFrame = ({
               aria-disabled={!isChildTurn(mode) || phase !== 'fill' || locs.current[i]?.frame !== 1}
               onClick={() => onThing(i)}
               aria-label={`${thingName(thingId, 1)} ${i + 1}`}
-              className={`block h-full w-full rounded-md p-0.5 ring-2 ${GROUP_LOOK[groupOf(i)]} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
+              className={`block h-full w-full rounded-md p-0.5 ring-2 ${GROUP_LOOK[groupOf(i)]} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60`}
             >
               <ThingArt id={thingId} decorative className="block h-full w-full" />
             </button>

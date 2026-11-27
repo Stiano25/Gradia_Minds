@@ -79,7 +79,7 @@ export const AdminUsers = () => {
 
   return (
     <div className="adm-rise">
-      <PageHeader title="Users" description="Everyone with an account on EduVibe." />
+      <PageHeader title="Users" description="Everyone with an account on Gradia Minds." />
       {error && (
         <div className="mb-6">
           <Notice tone="danger">{error}</Notice>

@@ -3,7 +3,7 @@ import { ALL_MODES } from '../../core/modes'
 import { gpLevelOf } from '../../packs/maths/groups/items'
 import { repeatedSum } from '../../packs/maths/groups/shared'
 import { skipScene } from '../../packs/maths/groups/skipLine'
-import { INK, PURPLE, Stage, SUN } from '../numberSense/art'
+import { INK, GREEN, Stage, SUN } from '../numberSense/art'
 import { useSeed } from '../numberSense/parts'
 import { NsFooter, ToolTitle, type NsToolProps } from '../numberSense/Shell'
 import { useNsRun } from '../numberSense/useNsRun'
@@ -53,7 +53,7 @@ export const SkipLineTool = ({ task = 'skip_count', n, b, grade = 1, seed = 1, t
         <line x1={X0 - 4} y1={Y} x2={X1 + 4} y2={Y} stroke={INK} strokeWidth={0.8} />
         <g>
           <line x1={pos(0)} y1={Y - 2} x2={pos(0)} y2={Y + 2} stroke={INK} strokeWidth={0.8} />
-          <text x={pos(0)} y={Y + 8} textAnchor="middle" fontSize={5} fontWeight={700} fill={INK} className="font-brand">
+          <text x={pos(0)} y={Y + 8} textAnchor="middle" fontSize={5} fontWeight={700} fill={INK} className="font-heading">
             0
           </text>
         </g>
@@ -64,13 +64,13 @@ export const SkipLineTool = ({ task = 'skip_count', n, b, grade = 1, seed = 1, t
           const mid = (from + to) / 2
           return (
             <g key={k}>
-              <path d={`M ${from} ${Y} Q ${mid} ${Y - 22} ${to} ${Y}`} fill="none" stroke={PURPLE} strokeWidth={1.1} />
-              <path d={`M ${to} ${Y} l -1.7 -2.4 l 3.4 0 z`} fill={PURPLE} aria-hidden />
-              <text x={mid} y={Y - 12.5} textAnchor="middle" fontSize={4.4} fontWeight={700} fill={PURPLE} className="font-brand">
+              <path d={`M ${from} ${Y} Q ${mid} ${Y - 22} ${to} ${Y}`} fill="none" stroke={GREEN} strokeWidth={1.1} />
+              <path d={`M ${to} ${Y} l -1.7 -2.4 l 3.4 0 z`} fill={GREEN} aria-hidden />
+              <text x={mid} y={Y - 12.5} textAnchor="middle" fontSize={4.4} fontWeight={700} fill={GREEN} className="font-heading">
                 +{step}
               </text>
               <line x1={to} y1={Y - 2} x2={to} y2={Y + 2} stroke={INK} strokeWidth={0.8} />
-              <text x={to} y={Y + 8} textAnchor="middle" fontSize={5} fontWeight={700} fill={done ? INK : SUN} className="font-brand">
+              <text x={to} y={Y + 8} textAnchor="middle" fontSize={5} fontWeight={700} fill={done ? INK : SUN} className="font-heading">
                 {done ? (k + 1) * step : '?'}
               </text>
             </g>
@@ -81,7 +81,7 @@ export const SkipLineTool = ({ task = 'skip_count', n, b, grade = 1, seed = 1, t
       {counts.length > 0 && (
         <div className="flex flex-wrap gap-2" aria-label="The counts so far">
           {counts.map((c) => (
-            <span key={c} className="rounded-full border-2 border-brand-purple bg-white px-3 py-1 font-brand text-base font-bold text-brand-purple">
+            <span key={c} className="rounded-full border-2 border-gradia-deep bg-white px-3 py-1 font-heading text-base font-bold text-gradia-deep">
               {c}
             </span>
           ))}

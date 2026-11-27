@@ -13,7 +13,7 @@ import { ExerciseShell, type TurnCtx } from "../../templates/ExerciseShell";
 import type { ToolEvent } from "../events";
 import { ladderLevelOf } from "../../packs/maths/numberSense/items";
 import { numberToWords } from "../../packs/maths/placeValue/numbers";
-import { GROUP_COLOURS, Hit, INK, PURPLE, SUN, Stage, ThingAt } from "./art";
+import { GROUP_COLOURS, Hit, INK, GREEN, SUN, Stage, ThingAt } from "./art";
 import { Ring, Tally, nextTarget, useSeed } from "./parts";
 import { NsFooter, ToolTitle, type NsToolProps } from "./Shell";
 import { useNsRun } from "./useNsRun";
@@ -59,7 +59,7 @@ const wrongLine = (picked: string, s: CompareScene) => (picked === "same" ? "Som
 
 /**
  * The pick at the end of an alone turn: the child taps the set that has more (the sets themselves, no answer buttons), or the one
- * "same" sign when the two sets can be equal (a matching game can always give two equal sets). Vibe reacts in the centre.
+ * "same" sign when the two sets can be equal (a matching game can always give two equal sets). the lesson reacts in the centre.
  */
 const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: CompareScene; ctx: TurnCtx; report: (e: ToolEvent) => void; itemKey: string; seed: number; level: number; }) => {
   const step = scene.steps.find((s) => s.id === "compare_which_more");
@@ -78,7 +78,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
     if (r.state.resolved) ctx.finishTurn();
   };
   const cls = (id: string) =>
-    `flex min-h-16 flex-1 items-center justify-center rounded-2xl border-2 p-2 ${state.resolved && id === d.correct ? "border-[#F5A524] bg-[#FFF4DC]" : state.wrong.includes(id) ? "border-[#F5A524]/40 bg-[#FFF9EC] opacity-60" : "border-[#DED9EE] bg-white"}`;
+    `flex min-h-16 flex-1 items-center justify-center rounded-2xl border-2 p-2 ${state.resolved && id === d.correct ? "border-[#FFC81E] bg-[#FFF4DC]" : state.wrong.includes(id) ? "border-[#FFC81E]/40 bg-[#FFF9EC] opacity-60" : "border-[#E2E0EC] bg-white"}`;
   const set = (id: "a" | "b") => {
     const count = id === "a" ? scene.a : scene.b;
     const thing = id === "a" ? scene.thingA : scene.thingB;
@@ -96,7 +96,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
     <div className="flex flex-wrap items-stretch justify-center gap-3 px-2">
       {set("a")}
       {set("b")}
-      <button type="button" aria-label="The same" disabled={state.resolved || state.wrong.includes("same")} onClick={() => pick("same")} className={`${cls("same")} min-w-16 flex-none font-brand text-3xl font-bold text-[#5B3FA8]`}>
+      <button type="button" aria-label="The same" disabled={state.resolved || state.wrong.includes("same")} onClick={() => pick("same")} className={`${cls("same")} min-w-16 flex-none font-heading text-3xl font-bold text-[#038A43]`}>
         =
       </button>
     </div>
@@ -104,7 +104,7 @@ const MorePick = ({ scene, ctx, report, itemKey, seed, level }: { scene: Compare
 };
 
 /**
- * Compare by matching on the exercise shell: Vibe matches one set to the other (demo), the child and Vibe do one, then the child
+ * Compare by matching on the exercise shell: the lesson matches one set to the other (demo), the child and the lesson do one, then the child
  * does three alone, dragging each thing to a partner. What is left over glows, and in the alone turns the child says which has more.
  * Reports the same step_result events as before (the match drop, then the "which has more" decision).
  */
@@ -248,7 +248,7 @@ const CompareRows = ({
             fontSize={5}
             fontWeight={700}
             fill={INK}
-            className="font-brand"
+            className="font-heading"
           >
             {capital(scene.thingA.many)}
             {showA ? ` · ${a}` : ""}
@@ -259,7 +259,7 @@ const CompareRows = ({
             fontSize={5}
             fontWeight={700}
             fill={INK}
-            className="font-brand"
+            className="font-heading"
           >
             {capital(scene.thingB.many)}
             {showB ? ` · ${bb}` : ""}
@@ -275,7 +275,7 @@ const CompareRows = ({
                     y1={p.y + size * 0.55}
                     x2={posB[i].x}
                     y2={posB[i].y - size * 0.55}
-                    stroke={PURPLE}
+                    stroke={GREEN}
                     strokeWidth={0.8}
                   />
                 ) : null,
@@ -346,7 +346,7 @@ const CompareRows = ({
         say={run.S.sayNow}
       />
       {finished && (
-        <p className="font-brand-body text-lg font-bold text-brand-purple">
+        <p className="font-body text-lg font-bold text-gradia-deep">
           {capital(words)}.
         </p>
       )}

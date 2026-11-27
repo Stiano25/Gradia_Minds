@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan, type ItemResult } from '@/engine'
-import { FocusShell, ModePill, ProgressDots, PurpleButton, SunButton, focusText } from '@/components/learner/FocusShell'
+import { FocusShell, ModePill, ProgressDots, GreenButton, SunButton, focusText } from '@/components/learner/FocusShell'
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
 import type { PathMap, PathMapSection, TeachingWay } from '@/types'
 import { BrainBreak } from '@/engine/templates/BrainBreak'
-import { VibeBubble } from '@/components/learner/player/VibeBubble'
 import { parseGradeNumber } from '@/lib/complexityBands'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useRewardsStore } from '@/store/useRewardsStore'
@@ -84,7 +83,7 @@ const WhyQuestion = ({
     <FocusShell
       title={header}
       center={<ProgressDots index={Math.max(1, total)} total={Math.max(1, total)} />}
-      right={<ModePill label="Think why" tone="purple" />}
+      right={<ModePill label="Think why" tone="green" />}
       footer={
         <>
           <span />
@@ -95,7 +94,7 @@ const WhyQuestion = ({
       }
     >
       <div className="flex w-full flex-1 flex-col justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto [@media(min-height:800px)]:gap-[calc(32_*_var(--ev-s))]">
-        <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#1E1B2E]">
+        <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#14111F]">
           {why.childPrompt || (decision ? decision.prompt : why.text || 'Think about how you solved it. Why did it work?')}
         </p>
         {decision ? (
@@ -107,31 +106,31 @@ const WhyQuestion = ({
                   type="button"
                   onClick={() => setPicked(o.id)}
                   aria-pressed={picked === o.id}
-                  className={`flex min-h-[calc(180_*_var(--ev-s))] items-center justify-center rounded-[calc(28_*_var(--ev-s))] p-[calc(24_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 ${
-                    picked === o.id ? 'border-[3px] border-[#5B3FA8] bg-[#F7F5FB] shadow-[0_5px_0_#5B3FA8]' : 'border-2 border-[#DED9EE] bg-white shadow-[0_5px_0_#DED9EE]'
+                  className={`flex min-h-[calc(180_*_var(--ev-s))] items-center justify-center rounded-[calc(28_*_var(--ev-s))] p-[calc(24_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#14111F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#038A43]/40 ${
+                    picked === o.id ? 'border-[3px] border-[#038A43] bg-[#F2F1F6] shadow-[0_5px_0_#038A43]' : 'border-2 border-[#E2E0EC] bg-white shadow-[0_5px_0_#E2E0EC]'
                   }`}
                 >
                   {o.label}
                 </button>
               ))}
             </div>
-            {feedback ? <VibeBubble className="w-full" tone="soft" text={feedback} /> : null}
-            {answered && !why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{decision.rule}</p> : null}
+            {feedback ? <p className="w-full rounded-[20px] bg-[#E7F9EE] p-4 font-lexend text-[18px] font-semibold text-[#14111F]">{feedback}</p> : null}
+            {answered && !why.explanation ? <p className={`font-lexend font-semibold text-[#038A43] ${text}`}>{decision.rule}</p> : null}
           </>
         ) : !thought ? (
           <div>
             <button
               type="button"
               onClick={() => setThought(true)}
-              className="min-h-[calc(64_*_var(--ev-s))] w-full rounded-[calc(28_*_var(--ev-s))] border-2 border-[#DED9EE] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#1E1B2E] shadow-[0_5px_0_#DED9EE] sm:w-auto"
+              className="min-h-[calc(64_*_var(--ev-s))] w-full rounded-[calc(28_*_var(--ev-s))] border-2 border-[#E2E0EC] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#14111F] shadow-[0_5px_0_#E2E0EC] sm:w-auto"
             >
               I thought about it
             </button>
           </div>
         ) : (
-          <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>Great thinking!</p>
+          <p className={`font-lexend font-semibold text-[#038A43] ${text}`}>Great thinking!</p>
         )}
-        {answered && why.explanation ? <p className={`font-lexend font-semibold text-[#5B3FA8] ${text}`}>{why.explanation}</p> : null}
+        {answered && why.explanation ? <p className={`font-lexend font-semibold text-[#038A43] ${text}`}>{why.explanation}</p> : null}
       </div>
     </FocusShell>
   )
@@ -355,23 +354,23 @@ export const LearnPath = () => {
     <FocusShell>
       <div className="flex w-full flex-1 flex-col items-center justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(24_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto">
         {phase === 'loading' || phase === 'saving' ? (
-          <p className="py-[calc(64_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#5F5C6E]" role="status">
+          <p className="py-[calc(64_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#4A465C]" role="status">
             {phase === 'loading' ? 'Getting your next activity...' : 'Saving...'}
           </p>
         ) : null}
 
         {phase === 'error' ? (
-          <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#EFECF6] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
-            <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#1E1B2E]">Oops, let's try that again.</p>
-            <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#5F5C6E]">{error}</p>
-            <PurpleButton onClick={() => void (saveFailed ? finishItems() : load())}>Try again</PurpleButton>
+          <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#F2F1F6] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
+            <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#14111F]">Oops, let's try that again.</p>
+            <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#4A465C]">{error}</p>
+            <GreenButton onClick={() => void (saveFailed ? finishItems() : load())}>Try again</GreenButton>
           </div>
         ) : null}
 
         {phase === 'none' ? (
-          <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#F7F5FB] p-[calc(40_*_var(--ev-s))] text-center">
-            <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E]">You've finished everything for now</p>
-            <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">Great work! Come back soon for more.</p>
+          <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#F2F1F6] p-[calc(40_*_var(--ev-s))] text-center">
+            <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#14111F]">You've finished everything for now</p>
+            <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#4A465C]">Great work! Come back soon for more.</p>
           </div>
         ) : null}
 
@@ -381,10 +380,10 @@ export const LearnPath = () => {
 
         {phase === 'result' && result?.done && !result.section ? (
           <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
-            <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F7F5FB]" />
-            <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#1E1B2E] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
-            <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#5F5C6E]">{result.title || result.detail}</p>
-            {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#5F5C6E]">Next up: {result.nextUp}</p> : null}
+            <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F2F1F6]" />
+            <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#14111F] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
+            <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#4A465C]">{result.title || result.detail}</p>
+            {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#4A465C]">Next up: {result.nextUp}</p> : null}
             <div className="relative pt-[calc(16_*_var(--ev-s))]">
               <SunButton young={false} onClick={goNext}>
                 Next
@@ -395,7 +394,7 @@ export const LearnPath = () => {
 
         {phase === 'result' && result && !result.done ? (
           <div className="flex w-full flex-col items-center gap-[calc(24_*_var(--ev-s))] text-center" role="status">
-            <VibeBubble className="w-full" tone={result.tone ?? 'soft'} text={`${result.headline} ${result.detail}`} />
+            <p className="w-full rounded-[20px] bg-[#E7F9EE] p-4 font-lexend text-[18px] font-semibold text-[#14111F]">{`${result.headline} ${result.detail}`}</p>
             <SunButton young={false} onClick={goNext}>
               Next
             </SunButton>

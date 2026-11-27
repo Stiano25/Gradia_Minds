@@ -22,7 +22,7 @@ export const MultipleChoiceLive = ({
   <div className={`${LEARNER_PANEL} p-5 space-y-3`}>
     <div className="flex flex-wrap gap-2">
       {question.modality && (
-        <span className="px-2 py-0.5 text-[10px] font-semibold bg-violet-100 text-violet-800 rounded-full">
+        <span className="px-2 py-0.5 text-[10px] font-semibold bg-gradia-mint text-gradia-deep rounded-full">
           {modalityLabel(question.modality)}
         </span>
       )}
@@ -50,7 +50,7 @@ export const MultipleChoiceLive = ({
         <img
           src={diagramUrl}
           alt={`Picture for the question: ${question.question}`}
-          className="max-h-52 mx-auto rounded-ev-sm border border-violet-100"
+          className="max-h-52 mx-auto rounded-ev-sm border border-gradia-mint"
         />
       ) : inferObjectKind(question.question) ? (
         <ObjectMentionVisual text={question.question} />

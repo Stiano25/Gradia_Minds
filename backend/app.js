@@ -58,7 +58,7 @@ export function createApp() {
 
   // Health check
   app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', message: 'EduVibe API is running' });
+    res.json({ status: 'ok', message: 'Gradia Minds API is running' });
   });
 
   // Error handling middleware

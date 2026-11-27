@@ -47,7 +47,7 @@ export const IsItAHalfTool = ({ task = 'half_or_not', grade = 2, seed = 1, toolL
       <ToolTitle title={task === 'quarter_or_not' ? 'Is it a quarter?' : 'Is it a half?'} say={run.S.sayNow} />
       <div className="flex flex-wrap items-center gap-3">
         <WordsLine>{words}.</WordsLine>
-        {decided && <FracStack num={1} den={n} tone="purple" className="text-3xl" />}
+        {decided && <FracStack num={1} den={n} tone="green" className="text-3xl" />}
       </div>
       <Stage
         w={W}
@@ -61,10 +61,10 @@ export const IsItAHalfTool = ({ task = 'half_or_not', grade = 2, seed = 1, toolL
         <WholeArt kind={scene.whole} cut={scene.equalSide === 'right' ? scene.equal : scene.unequal} shaded={[0]} ring={unequalSide === 'right' ? ring : null} cx={RIGHT} cy={CY} r={R} />
         {decided && (
           <>
-            <text x={x(scene.equalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#16A34A" className="font-brand">
+            <text x={x(scene.equalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#16A34A" className="font-heading">
               equal parts
             </text>
-            <text x={x(unequalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#B45309" className="font-brand">
+            <text x={x(unequalSide)} y={55} textAnchor="middle" fontSize={4.6} fontWeight={700} fill="#7A5C07" className="font-heading">
               not the same size
             </text>
           </>

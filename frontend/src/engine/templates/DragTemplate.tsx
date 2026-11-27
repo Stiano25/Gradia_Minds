@@ -26,7 +26,7 @@ export type DragTemplateProps = TemplateBase & {
   glowLeftover?: boolean
   /** Every drop on a target, right or wrong (the caller reports it). */
   onPlace?: (e: PlaceEvent, ctx: TurnCtx) => void
-  /** Said by Vibe when a demo or together turn is complete. */
+  /** Said by the lesson when a demo or together turn is complete. */
   doneSay?: (round: DragRound) => string
   /** Said after a drop that does not fit. */
   wrongSay?: string
@@ -220,7 +220,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     drop(it, t)
   }
 
-  // Vibe's demo: the finger takes the first two items to their places, the rest follow quickly
+  // the lesson's demo: the finger takes the first two items to their places, the rest follow quickly
   const [finger, setFinger] = useState<FingerAt | null>(null)
   useEffect(() => {
     if (phase !== 'demo') return
@@ -256,7 +256,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // everything is placed: Vibe says what happened, or the child answers
+  // everything is placed: the lesson says what happened, or the child answers
   const waits = phase === 'alone' && !!answer
   useEffect(() => {
     if (!complete || need === 0 || waits) return
@@ -274,7 +274,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
   const hintTarget = hintItem ? targets.find((t) => isOk(hintItem, t)) : undefined
   const leftItems = complete && glowLeftover && mode === 'match' ? items.filter((m) => !placed[m.id]) : []
   const leftTargets = complete && glowLeftover && mode === 'match' ? targets.filter((t) => !occupied(t.id)) : []
-  const ring = (r: number) => <circle r={r} fill="none" stroke="#F5A524" strokeWidth={8} strokeDasharray="22 14" className="animate-pulse" />
+  const ring = (r: number) => <circle r={r} fill="none" stroke="#FFC81E" strokeWidth={8} strokeDasharray="22 14" className="animate-pulse" />
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -286,7 +286,7 @@ const DragBoard = ({ round, ctx, props }: { round: DragRound; ctx: TurnCtx; prop
           const b = boxes[i]
           return (
             <g key={t.id} transform={`translate(${b.x} ${b.y})`} tabIndex={0} role="button" aria-label={t.label ?? `spot ${i + 1}`} onClick={() => pickTarget(t)} onKeyDown={(e) => key(e, () => pickTarget(t))}>
-              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={b.h * 0.2} fill="#FFFFFF" fillOpacity={0.7} stroke="#DED9EE" strokeWidth={4} />
+              <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h} rx={b.h * 0.2} fill="#FFFFFF" fillOpacity={0.7} stroke="#E2E0EC" strokeWidth={4} />
               {t.art(Math.min(b.w, b.h) * 0.8)}
               {hintTarget === t || leftTargets.includes(t) ? ring(Math.max(b.w, b.h) * 0.62) : null}
             </g>

@@ -94,7 +94,7 @@ export const NS_TASK_LABELS: Record<NsTask, { label: string; short: string }> = 
   words_match: { label: 'Match word, numeral and set', short: 'The word, the numeral and the things say the same number' },
   words_build: { label: 'Build the word', short: 'fourteen = four + teen = 10 + 4' },
   words_tricky: { label: 'Tricky words', short: 'eleven, twelve, fifteen; thirteen against thirty' },
-  rule_guess: { label: 'Guess my rule', short: 'Vibe shows in and out pairs; the child picks the rule, then gives the next output' },
+  rule_guess: { label: 'Guess my rule', short: 'the lesson shows in and out pairs; the child picks the rule, then gives the next output' },
 }
 
 // ---- Tool ladders ------------------------------------------------------------------------------------------

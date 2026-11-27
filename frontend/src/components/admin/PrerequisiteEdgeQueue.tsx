@@ -122,7 +122,7 @@ export const PrerequisiteEdgeQueue = () => {
   }
 
   return (
-    <div className="rounded-xl border border-brand-purple-10 bg-white p-4 space-y-4">
+    <div className="rounded-xl border border-gradia-mint bg-white p-4 space-y-4">
       <div>
         <h2 className="text-base font-semibold text-brand-ink">
           Cross-strand prerequisites
@@ -142,7 +142,7 @@ export const PrerequisiteEdgeQueue = () => {
             onClick={() => setStatus(key)}
             className={`px-3 py-1 rounded-full text-xs font-semibold border ${
               status === key
-                ? 'bg-brand-purple text-white border-brand-purple'
+                ? 'bg-gradia-deep text-white border-gradia-deep'
                 : 'bg-white text-brand-ink border-adm-line'
             }`}
           >
@@ -215,7 +215,7 @@ export const PrerequisiteEdgeQueue = () => {
                       type="button"
                       onClick={() => saveEdit(edge)}
                       disabled={busyId === edge.id}
-                      className="px-3 py-1 rounded-full bg-brand-purple text-white text-xs font-semibold"
+                      className="px-3 py-1 rounded-full bg-gradia-deep text-white text-xs font-semibold"
                     >
                       {busyId === edge.id ? <CircleNotch className="w-3 h-3 animate-spin" /> : 'Save edit'}
                     </button>

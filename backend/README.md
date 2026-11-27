@@ -1,6 +1,6 @@
-# EduVibe Backend API
+# Gradia Minds Backend API
 
-Backend API for the EduVibe educational platform built with Node.js, Express, Supabase, and Gemini AI.
+Backend API for the Gradia Minds educational platform built with Node.js, Express, Supabase, and Gemini AI.
 
 ## Project Structure
 

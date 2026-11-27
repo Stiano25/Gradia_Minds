@@ -100,7 +100,7 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
     >
       {!compact && (
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-full bg-brand-purple flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-full bg-gradia-deep flex items-center justify-center shrink-0">
             <Books className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -168,7 +168,7 @@ export const KnowledgeBankPanel = ({ subjects, compact = false }: Props) => {
           type="button"
           onClick={handleUpload}
           disabled={uploading || !file}
-          className="px-4 py-2 rounded-full bg-brand-purple text-white font-semibold text-sm disabled:opacity-50 flex items-center justify-center gap-2"
+          className="px-4 py-2 rounded-full bg-gradia-deep text-white font-semibold text-sm disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {uploading ? (
             <>

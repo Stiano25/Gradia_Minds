@@ -59,9 +59,9 @@ export const LEARNER_PANEL = 'rounded-ev-md bg-white shadow-ev-sm'
 
 /** Solid accent fill for hero cards and thumbnails. */
 export const ACCENT_BG: Record<LearnerAccent, string> = {
-  blue: 'bg-ev-blue',
+  blue: 'bg-ev-blue text-gradia-ink',
   pink: 'bg-ev-pink',
-  green: 'bg-ev-green',
+  green: 'bg-ev-green text-gradia-ink',
 }
 
 /** Pale accent tint, for thumbnails and status chips. */

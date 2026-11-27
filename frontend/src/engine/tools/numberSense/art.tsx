@@ -7,10 +7,10 @@ import { COLOUR_HEX, type NsPiece } from '../../packs/maths/numberSense/shared'
  * tappable things are real buttons laid over the picture (so they can be reached with a keyboard and pulsed).
  * Everything is drawn in code (things from the thing catalog, discs, flags): no emoji, no icon packs.
  */
-export const PURPLE = '#5B3FA8'
-export const SUN = '#F5A524'
-export const INK = '#1E1B2E'
-export const GROUP_COLOURS = ['#5B3FA8', '#F5A524', '#16A34A']
+export const GREEN = '#038A43'
+export const SUN = '#FFC81E'
+export const INK = '#14111F'
+export const GROUP_COLOURS = ['#038A43', '#FFC81E', '#16A34A']
 
 /** A thing from the thing catalog, centred on x, y. */
 export const ThingAt = ({ id, x, y, size, opacity = 1, colour }: { id: string; x: number; y: number; size: number; opacity?: number; colour?: ThingColour }) => {
@@ -46,11 +46,11 @@ export const PieceChip = ({ piece, className = 'h-8 w-8' }: { piece: NsPiece; cl
   </svg>
 )
 
-/** The number a touched thing gets (a small purple badge). */
-export const Badge = ({ x, y, text, tone = 'purple' }: { x: number; y: number; text: string; tone?: 'purple' | 'sun' }) => (
+/** The number a touched thing gets (a small green badge). */
+export const Badge = ({ x, y, text, tone = 'green' }: { x: number; y: number; text: string; tone?: 'green' | 'sun' }) => (
   <g>
-    <circle cx={x} cy={y} r={3.6} fill={tone === 'sun' ? SUN : PURPLE} stroke="#fff" strokeWidth={0.7} />
-    <text x={x} y={y + 1.7} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={tone === 'sun' ? INK : '#fff'} className="font-brand">
+    <circle cx={x} cy={y} r={3.6} fill={tone === 'sun' ? SUN : GREEN} stroke="#fff" strokeWidth={0.7} />
+    <text x={x} y={y + 1.7} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={tone === 'sun' ? INK : '#fff'} className="font-heading">
       {text}
     </text>
   </g>
@@ -94,7 +94,7 @@ export const Hit = ({
     aria-label={label}
     aria-disabled={disabled}
     onClick={onClick}
-    className="absolute min-h-11 min-w-11 rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+    className="absolute min-h-11 min-w-11 rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
     style={{ left: `${((x - size / 2) / w) * 100}%`, top: `${((y - size / 2) / h) * 100}%`, width: `${(size / w) * 100}%`, height: `${(size / h) * 100}%` }}
   />
 )

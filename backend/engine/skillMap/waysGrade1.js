@@ -12,8 +12,8 @@ const W = (template, mode, idea) => ({ template, mode, idea });
 export const WAYS_GRADE_1 = {
   "1C1": {
     ways: {
-      A: W("drag", "sort", "Drag a mixed pile into 2 to 3 containers; Vibe shows one sample. Items differ in more than the rule. Rule changes each round."),
-      B: W("tap", "pick", "Shelves already sorted; tap the shelf for a new item, tap the odd one out, tap the picture of Vibe's rule."),
+      A: W("drag", "sort", "Drag a mixed pile into 2 to 3 containers; the app shows one sample. Items differ in more than the rule. Rule changes each round."),
+      B: W("tap", "pick", "Shelves already sorted; tap the shelf for a new item, tap the odd one out, tap the picture of the rule."),
       C: W("story", "drag", "Tidy-up jobs: books left and pencils right in a school bag, cups with cups, bottles and mandazi on separate shelves."),
     },
     hard: ["2 groups to 3 to 4", "5 items to 12", "sample removed so the rule must be seen", "rule not stated; work it out from two examples", "sort the same pile again by a new rule"],
@@ -26,9 +26,9 @@ export const WAYS_GRADE_1 = {
   },
   "1C2": {
     ways: {
-      A: W("drag", "match", "Drag one hen to each nest, one spoon into each cup. Left-overs glow and Vibe asks who has no partner. Tap-and-string version."),
+      A: W("drag", "match", "Drag one hen to each nest, one spoon into each cup. Left-overs glow and the app asks who has no partner. Tap-and-string version."),
       B: W("tap", "pick", "Two rows with joining lines, some missing: tap the one without a partner. Two rows of dots on a ten frame show the same pairing."),
-      C: W("story", "drag", "One cup for each child, one shoe for each foot, one seat for each friend at Vibe's birthday: is there a slice for everyone?"),
+      C: W("story", "drag", "One cup for each child, one shoe for each foot, one seat for each friend at a friend's birthday: is there a slice for everyone?"),
     },
     hard: ["sets grow from 3 to 10", "rows scattered, not lined up", "one row spread out so it looks longer but has fewer", "child must say which set has extra, not only pair them"],
     stepBack: ["1C0"],
@@ -40,8 +40,8 @@ export const WAYS_GRADE_1 = {
   "1C3": {
     ways: {
       A: W("drag", "sort", "Drag 3 to 7 sticks, pencils or cups into a staircase. Each snaps to a shared baseline so only size decides."),
-      B: W("tap", "pick", "A bar staircase with one bar missing: drop in the right one. Two ladders, one up and one down: tap the one that matches Vibe's words."),
-      C: W("story", "drag", "Family queue from shortest to tallest, cups of juice least to most, Vibe stacking a tower from the widest block up."),
+      B: W("tap", "pick", "A bar staircase with one bar missing: drop in the right one. Two ladders, one up and one down: tap the one that matches the spoken words."),
+      C: W("story", "drag", "Family queue from shortest to tallest, cups of juice least to most, a child stacking a tower from the widest block up."),
     },
     hard: ["more items", "sizes closer together", "direction swapped between rounds (now biggest first)", "items unaligned or rotated so only the one dimension counts"],
     stepBack: ["1C1"],
@@ -53,11 +53,11 @@ export const WAYS_GRADE_1 = {
   },
   "1C4": {
     ways: {
-      A: W("drag", "build", "Thread beads onto a string: Vibe starts, child places the next beads (AB, AAB, ABB, ABC). Hopping version: tap where Vibe lands next."),
+      A: W("drag", "build", "Thread beads onto a string: the app starts, child places the next beads (AB, AAB, ABB, ABC). Hopping version: tap where the marker lands next."),
       B: W("tap", "build", "A pattern strip with the repeating part bracketed. Fill a blank at the end, then in the middle, then pick which bracket is the repeating part."),
       C: W("story", "drag", "A fence of posts, a skirt border, a tile floor, a necklace for mama. Patterns of shape and size, not only colour."),
     },
-    hard: ["AB to AAB, ABB, ABC", "continue 2 beads to 4", "blank in the middle", "pattern on shape or size", "child invents a pattern from a rule Vibe names"],
+    hard: ["AB to AAB, ABB, ABC", "continue 2 beads to 4", "blank in the middle", "pattern on shape or size", "child invents a pattern from a rule the app names"],
     stepBack: ["1C1", "1C0"],
     wrong: [
       { when: "only the last item repeated", means: "the child sees one step, not the unit" },
@@ -69,7 +69,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("tap", "count", "Hens flash in the yard for about 2 seconds, then hide. Tap how many. Scattered layouts, not only dice faces."),
       B: W("tap", "pick", "Dot patterns on a frame, dice faces and domino splits. Match the flashed pattern to the number."),
-      C: W("story", "tap", "Vibe rolls a die and hops that many times. Finger patterns as drawn hands. Sheep leaping a gate three at a time."),
+      C: W("story", "tap", "A child rolls a die and hops that many times. Finger patterns as drawn hands. Sheep leaping a gate three at a time."),
     },
     hard: ["flash shortens from 3 seconds to 1", "scatter replaces dice layouts", "numbers up to 6", "mixed colours so the group must be seen as one"],
     stepBack: ["1C2"],
@@ -98,7 +98,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("tap", "pick", "A frog hops on stones across a river. Each stone lights up as reached; tap the next stone in order."),
       B: W("draw", "line", "The hundred chart, first 50 only, with some cells hidden: tap the hidden number that comes next. A number strip with a blank."),
-      C: W("story", "tap", "Hide-and-seek counting: Vibe counts to 20 with eyes closed and stops: what do I say next? Skipping-rope jumps, steps to the market."),
+      C: W("story", "tap", "Hide-and-seek counting: a child counts to 20 with eyes closed and stops: what do I say next? Skipping-rope jumps, steps to the market."),
     },
     hard: ["start from 17 instead of 1", "count across the tens (29 to 30, 39 to 40)", "two missing numbers", "a longer stretch with the next number hidden"],
     stepBack: ["1C6"],
@@ -112,7 +112,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Drag exactly 17 mangoes into a crate. For larger numbers, tie 10 loose sticks into a bundle, then show the leftover ones."),
       B: W("draw", "ring", "Fill ten frames: 17 is one full frame and 7 in the next. Five-frames for smaller numbers."),
-      C: W("story", "drag", "'Give me 17 eggs' at a stall where eggs come in trays of 10; 24 chairs for Vibe's party; coins of one shilling."),
+      C: W("story", "drag", "'Give me 17 eggs' at a stall where eggs come in trays of 10; 24 chairs for the party; coins of one shilling."),
     },
     hard: ["numbers up to 30", "the pile has extras to ignore", "bundles or trays only, no loose counting", "no counter display, so the child checks themselves"],
     stepBack: ["1C6"],
@@ -124,9 +124,9 @@ export const WAYS_GRADE_1 = {
   },
   "1C9": {
     ways: {
-      A: W("tap", "count", "Count 6 bottle tops. Vibe spreads them wide, then squeezes them into a ring: how many now? Tap the answer, then check by tapping again."),
+      A: W("tap", "count", "Count 6 bottle tops. the app spreads them wide, then squeezes them into a ring: how many now? Tap the answer, then check by tapping again."),
       B: W("tap", "pick", "The same count drawn four ways side by side (dice, ten frame, line, ring). Tap the pictures that have the same number as the first."),
-      C: W("story", "tap", "Vibe's sweets in a jar or on a plate. Hens moving around the yard: still 4 hens."),
+      C: W("story", "tap", "the sweets in a jar or on a plate. Hens moving around the yard: still 4 hens."),
     },
     hard: ["more items", "bigger changes in layout", "a trick round where the long row has fewer", "'did anything change?' with a secret add or take-away"],
     stepBack: ["1C6", "1C2"],
@@ -137,8 +137,8 @@ export const WAYS_GRADE_1 = {
   },
   "1W1": {
     ways: {
-      A: W("tap", "build", "Vibe climbs a hill of 100 steps. Tap the next step and the number lights up. Every 10 steps a flag marks the stretch."),
-      B: W("draw", "line", "A number line with tens marked, then the hundred chart. Tap the next cell or drag Vibe's marker forward."),
+      A: W("tap", "build", "The app climbs a hill of 100 steps. Tap the next step and the number lights up. Every 10 steps a flag marks the stretch."),
+      B: W("draw", "line", "A number line with tens marked, then the hundred chart. Tap the next cell or drag the marker forward."),
       C: W("story", "tap", "Cows coming home counted at the gate, days to a birthday on a calendar strip, a long bead string of 100 counted in tens."),
     },
     hard: ["start from any number (47, not 1)", "cross the tens (39 to 40, 99 to 100)", "'count on 3 from 47'", "a line with only the ends labelled"],
@@ -151,7 +151,7 @@ export const WAYS_GRADE_1 = {
   },
   "1W2": {
     ways: {
-      A: W("tap", "build", "A rocket countdown: Vibe's rocket launches when the child taps the numbers down in order. Or stepping down a staircase."),
+      A: W("tap", "build", "A rocket countdown: the rocket launches when the child taps the numbers down in order. Or stepping down a staircase."),
       B: W("draw", "line", "The hundred chart moving up and left; a number line with a marker moving left."),
       C: W("story", "tap", "Hide-and-seek countdown, floors in a lift going down, stock in a crate shrinking by one with each sale."),
     },
@@ -179,7 +179,7 @@ export const WAYS_GRADE_1 = {
   },
   "1W4": {
     ways: {
-      A: W("drag", "group", "A ten frame is already full. Drag extra counters beside it to make 13. Vibe says 'Ten and how many more?'"),
+      A: W("drag", "group", "A ten frame is already full. Drag extra counters beside it to make 13. the app says 'Ten and how many more?'"),
       B: W("draw", "ring", "Place-value cards: slide the 3 over the zero of 10 to see 13 appear. A ten frame with the 10 grouped in a loop."),
       C: W("story", "drag", "One full egg tray and 3 loose eggs. Ten fingers and 3 more."),
     },
@@ -208,7 +208,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "build", "A group of objects appears; build the numeral from digit cards dropped into a tens spot and a ones spot."),
       B: W("tap", "pick", "Tens-and-ones blocks: pick the matching numeral. Tap the cell on a hundred chart."),
-      C: W("story", "tap", "Price tags, bus numbers, house numbers, an age badge: which sign shows Vibe's age?"),
+      C: W("story", "tap", "Price tags, bus numbers, house numbers, an age badge: which sign shows a child's age?"),
     },
     hard: ["bigger range", "close choices (23, 32, 22, 33)", "writing on a digit pad", "no objects, only a described quantity"],
     stepBack: ["1W5"],
@@ -222,7 +222,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "build", "Drag letter tiles to build 'seven' under 7 dots. Early rounds supply only the needed letters; later rounds add spares."),
       B: W("drag", "match", "Memory cards matching numeral, dots and word."),
-      C: W("story", "tap", "A market sign ('TWO mandazi'), a note from Vibe ('I have three hens'), a recipe card."),
+      C: W("story", "tap", "A market sign ('TWO mandazi'), a note from the app ('I have three hens'), a recipe card."),
     },
     hard: ["all numbers mixed", "spare letters", "close spellings (sevn, seven)", "word to numeral and numeral to word"],
     stepBack: ["1W6"],
@@ -236,7 +236,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "match", "Two crates. Pair the fruit one by one; what is left over tells which has more. Tap the bigger."),
       B: W("draw", "line", "Two bars or ten frames side by side. Numbers placed on a number line: further right is more."),
-      C: W("story", "tap", "Who has more sweets, Vibe or the friend? Which of two shops has more eggs? Prices of two items."),
+      C: W("story", "tap", "Who has more sweets, a child or the friend? Which of two shops has more eggs? Prices of two items."),
     },
     hard: ["closer numbers", "both teens", "same tens, different ones", "the bigger number is spread out so it looks smaller", "'which is less'", "order three numbers"],
     stepBack: ["1C9", "1C2"],
@@ -264,7 +264,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Split 5 mangoes between two baskets by dragging. Hidden version: some mangoes sit under a cup and the child says how many hide."),
       B: W("draw", "ring", "A bond picture (one whole, two parts) and a two-coloured ten frame. Tap to colour the parts."),
-      C: W("story", "drag", "One hand, some fingers up and some down. Vibe shares 10 sweets between two friends."),
+      C: W("story", "drag", "One hand, some fingers up and some down. A child shares 10 sweets between two friends."),
     },
     hard: ["whole goes from 5 to 10", "one part missing", "find every way to split a number", "the whole is unseen", "less thinking time"],
     stepBack: ["1C5", "1C6"],
@@ -278,7 +278,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Two groups of hens, each in its own pen. Drag both into one yard and count them all."),
       B: W("draw", "ring", "A part-whole picture: two small boxes join into one big box. Two ten-frame rows combine."),
-      C: W("story", "drag", "Vibe has 2 oranges and gets 3 more. Show the story as a picture strip, then 'how many now?'"),
+      C: W("story", "drag", "A child has 2 oranges and gets 3 more. Show the story as a picture strip, then 'how many now?'"),
     },
     hard: ["larger groups, total up to 10", "the first group is hidden after joining", "groups join in the opposite order", "three groups described but only two shown"],
     stepBack: ["1C6"],
@@ -292,7 +292,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "build", "Under the join picture, drag tiles 2, +, 3, =, 5 into place to write the sentence."),
       B: W("tap", "pick", "A bar picture with its sentence beside it. Match a sentence to its picture from three options."),
-      C: W("story", "tap", "Vibe tells a short story with a picture; the child picks the sentence that goes with it."),
+      C: W("story", "tap", "The app tells a short story with a picture; the child picks the sentence that goes with it."),
     },
     hard: ["answer left blank", "the sentence is given and the child makes the picture", "blank in the first place", "order flipped (3 + 2)", "a story with 0"],
     stepBack: ["1A2"],
@@ -306,7 +306,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("tap", "count", "Count all (put both groups together and count from 1), then count on (the first group sits in a closed box with its number on it; the child counts the added ones)."),
       B: W("draw", "line", "A number line with jumps from the first number. A ten frame with the second group added in."),
-      C: W("story", "tap", "Vibe at the market buys 3 mandazi and then 4 more. A word problem as a picture strip."),
+      C: W("story", "tap", "A child at the market buys 3 mandazi and then 4 more. A word problem as a picture strip."),
     },
     hard: ["larger sums", "bigger number first and smaller number first", "no objects, plain sums", "a word problem with no picture", "both addends similar (4 + 5)"],
     stepBack: ["1A2", "1A1"],
@@ -333,7 +333,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Bundles of ten plus loose ones. Add the extra ones to the loose ones; the bundles stay."),
       B: W("draw", "line", "Hundred chart: start on 34 and jump 5 to the right. Column board: ones with ones, tens with tens."),
-      C: W("story", "drag", "Vibe has 32 shillings in coins and receives 5 one-shilling coins."),
+      C: W("story", "drag", "A child has 32 shillings in coins and receives 5 one-shilling coins."),
     },
     hard: ["bigger tens", "the 1-digit number first (5 + 34)", "a word problem", "an unseen starting amount", "the ones sum reaches 9 but never crosses 10"],
     stepBack: ["1A4", "1W5"],
@@ -357,9 +357,9 @@ export const WAYS_GRADE_1 = {
   },
   "1A8": {
     ways: {
-      A: W("drag", "match", "Vibe hops along stones in equal jumps. A stone is missing: drag the right number."),
+      A: W("drag", "match", "A child hops along stones in equal jumps. A stone is missing: drag the right number."),
       B: W("draw", "line", "Hundred chart with highlighted cells and arcs showing the jump size. A number line with the same jump repeated."),
-      C: W("story", "drag", "Vibe saves 10 shillings every week: what is in the jar in week 3? A plant grows 2 cm every day."),
+      C: W("story", "drag", "A child saves 10 shillings every week: what is in the jar in week 3? A plant grows 2 cm every day."),
     },
     hard: ["jumps other than 10 (2, 5, 20)", "the gap at the start", "two gaps", "the child must find the jump size, not be given it"],
     stepBack: ["1A7", "1W9"],
@@ -387,7 +387,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Hens in a yard. Drag some out through the gate and count what is left."),
       B: W("draw", "ring", "A row of 5 with 2 crossed out. A ten frame where counters are lifted off."),
-      C: W("story", "drag", "Vibe eats 2 of 5 mandazi. Balloons pop. Birds fly away from a branch."),
+      C: W("story", "drag", "A child eats 2 of 5 mandazi. Balloons pop. Birds fly away from a branch."),
     },
     hard: ["start grows toward 10", "the taken group is hidden once it leaves", "a story with no picture", "count what is left without seeing the start again"],
     stepBack: ["1C6"],
@@ -401,7 +401,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "build", "Under the take-away picture, drag tiles 5, −, 2, =, 3 into place."),
       B: W("tap", "pick", "Match a picture to its sentence from three options. A bar picture with the sentence beside it."),
-      C: W("story", "tap", "Vibe tells a short story; the child picks the sentence."),
+      C: W("story", "tap", "The app tells a short story; the child picks the sentence."),
     },
     hard: ["answer blank", "sentence given and the child shows it with objects", "start blank", "a picture where the child must choose + or −"],
     stepBack: ["1S1"],
@@ -414,7 +414,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Take counters away one at a time, then count back from the start without the objects (first with objects, then the objects fade)."),
       B: W("draw", "line", "Number line: jump back. Ten frame: lift counters off."),
-      C: W("story", "drag", "Vibe has 9 oranges and gives 4 to a friend."),
+      C: W("story", "drag", "A child has 9 oranges and gives 4 to a friend."),
     },
     hard: ["start up to 9", "a zero in the question", "larger take-aways (7 − 5)", "no picture", "a word problem"],
     stepBack: ["1S1", "1C7"],
@@ -428,7 +428,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "A full ten frame plus 4 counters (14). Take away 6: lift the 4 loose ones first, then 2 from the frame."),
       B: W("draw", "line", "Number line: jump back to 10, then the rest. A fact triangle shows 6 + 8 = 14, so 14 − 6 = 8."),
-      C: W("story", "drag", "An egg tray full of 10 and 4 loose eggs. Vibe sells 6."),
+      C: W("story", "drag", "An egg tray full of 10 and 4 loose eggs. A child sells 6."),
     },
     hard: ["11 to 20", "bigger take-aways", "no picture", "a word problem", "the addition fact shown first, then the subtraction asked"],
     stepBack: ["1S3", "1A1"],
@@ -440,7 +440,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "group", "Drop 3 balls into a jar, then take 3 out. Back to the start. Repeat with a different number."),
       B: W("tap", "pick", "A fact triangle with 3 numbers: pick which sentences it makes. A bond picture with two parts and a whole."),
-      C: W("story", "tap", "Vibe puts coins in the jar and takes them out. 'I added 3, so how many must I take to be back where I started?'"),
+      C: W("story", "tap", "A child puts coins in the jar and takes them out. 'I added 3, so how many must I take to be back where I started?'"),
     },
     hard: ["missing-number form (? + 4 = 9, so 9 − 4 = ?)", "bigger numbers", "choose which sentences belong to one family", "no picture"],
     stepBack: ["1A4", "1S3"],
@@ -453,7 +453,7 @@ export const WAYS_GRADE_1 = {
     ways: {
       A: W("drag", "match", "Two lines of oranges. Pair them one by one and count the unpaired ones."),
       B: W("draw", "ring", "Two bars with a bracket on the gap. Two ten frames, one fuller than the other."),
-      C: W("story", "tap", "Vibe has 7 oranges and a friend has 4: how many more does Vibe have? A race: how far ahead is the runner?"),
+      C: W("story", "tap", "A child has 7 oranges and a friend has 4: how many more does a child have? A race: how far ahead is the runner?"),
     },
     hard: ["bigger numbers", "'how many fewer'", "pairing hidden", "no picture", "a word problem"],
     stepBack: ["1W8", "1C2"],

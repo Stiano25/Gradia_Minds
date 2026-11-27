@@ -1,2 +1,2 @@
-# EduVibe-Ke
+# Gradia Minds
 

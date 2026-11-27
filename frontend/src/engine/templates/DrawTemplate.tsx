@@ -30,7 +30,7 @@ export type DrawTemplateProps = TemplateBase & {
 
 const W = 1000
 const H0 = 600
-const INK = '#5B3FA8'
+const INK = '#038A43'
 
 const inside = (p: Pt, poly: Pt[]) => {
   let c = false
@@ -198,7 +198,7 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
     connect(id, t)
   }
 
-  // Vibe's demo: the finger draws
+  // the lesson's demo: the finger draws
   useEffect(() => {
     if (phase !== 'demo') return
     let t = 800
@@ -259,7 +259,7 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // done: Vibe reacts, the summary shows, the turn ends
+  // done: the lesson reacts, the summary shows, the turn ends
   useEffect(() => {
     if (!done) return
     const c = ctxRef.current
@@ -303,7 +303,7 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
         : null}
       {targets.map((t, i) => (
         <g key={t.id} transform={`translate(${tpts[i].x} ${tpts[i].y})`} role="button" tabIndex={0} aria-label={t.label ?? `partner ${i + 1}`} onClick={() => pick(t)} onKeyDown={(e) => onKey(e, () => pick(t))}>
-          <circle r={size * 0.6} fill="#FFFFFF" fillOpacity={0.7} stroke="#DED9EE" strokeWidth={4} />
+          <circle r={size * 0.6} fill="#FFFFFF" fillOpacity={0.7} stroke="#E2E0EC" strokeWidth={4} />
           {t.art(size)}
         </g>
       ))}
@@ -331,7 +331,7 @@ const DrawBoard = ({ round, ctx, props }: { round: DrawRound; ctx: TurnCtx; prop
 
 /**
  * A drawing exercise on the ExerciseShell: the child draws on the picture with a finger, pen or mouse (pointer events, an SVG
- * overlay). Modes: ring (draw a loop round the right objects; a loop that is one object off makes Vibe anticipate) and line
+ * overlay). Modes: ring (draw a loop round the right objects; a loop that is one object off makes the lesson anticipate) and line
  * (draw from each object to its partner; or tap an object then its partner by keyboard). A wrong drawing fades away.
  * The demo shows the finger drawing. The board is 1000 x 600 units and scales to fit the stage.
  */

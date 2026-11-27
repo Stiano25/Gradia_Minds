@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { adminNavGroups, isAdminNavActive } from '@/config/adminNav'
 import { GlobalSearchModal } from '@/components/layout/GlobalSearchModal'
 import { motionTokens, popMotion } from './primitives'
+import { Logo } from '@/components/brand/Logo'
 
 const initials = (name?: string | null) =>
   (name || 'A')
@@ -120,9 +121,9 @@ const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail
     <LayoutGroup id={group}>
     <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3.5 pb-4" onMouseLeave={() => setHover(null)}>
       {adminNavGroups.map((group, gi) => (
-        <div key={group.label ?? gi} className={gi === 0 ? '' : rail ? 'mt-4 border-t border-[#F0EEF5] pt-4' : 'mt-5'}>
+        <div key={group.label ?? gi} className={gi === 0 ? '' : rail ? 'mt-4 border-t border-[#E2E0EC] pt-4' : 'mt-5'}>
           {group.label && !rail && (
-            <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-[#9A95A8]">
+            <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A465C]">
               {group.label}
             </p>
           )}
@@ -137,7 +138,7 @@ const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail
                       layoutId="adm-nav-hover"
                       aria-hidden
                       transition={pillT}
-                      className="absolute inset-0 rounded-xl bg-[#F4F2FA]"
+                      className="absolute inset-0 rounded-xl bg-[#F2F1F6]"
                     />
                   )}
                   {active && (
@@ -145,7 +146,7 @@ const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail
                       layoutId="adm-nav-active"
                       aria-hidden
                       transition={pillT}
-                      className="absolute inset-0 rounded-xl bg-[#EBE6F7] shadow-[inset_0_1px_0_rgba(255,255,255,.8)]"
+                      className="absolute inset-0 rounded-xl bg-[#E7F9EE] shadow-[inset_0_1px_0_rgba(255,255,255,.8)]"
                     />
                   )}
                   <NavLink
@@ -162,7 +163,7 @@ const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail
                     aria-describedby={rail && tooltip.activeKey === item.path ? 'adm-rail-tip' : undefined}
                     aria-current={active ? 'page' : undefined}
                     className={`press relative z-10 flex h-[42px] items-center gap-3 overflow-hidden rounded-xl pl-3.5 text-[14px] !shadow-none ${
-                      active ? 'font-medium text-brand-purple' : 'text-[#5A566B] hover:text-brand-ink'
+                      active ? 'font-medium text-gradia-deep' : 'text-[#4A465C] hover:text-brand-ink'
                     }`}
                   >
                     <motion.span
@@ -196,8 +197,8 @@ const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail
 
 /** Brand for the mobile drawer. */
 const SidebarBrand = () => (
-  <Link to="/admin" className="block px-6 pb-6 pt-6" aria-label="EduVibe admin home">
-    <img src="/brand/eduvibe-horizontal-colour.svg" alt="EduVibe" className="h-11 w-auto" />
+  <Link to="/admin" className="block px-6 pb-6 pt-6" aria-label="Gradia Minds admin home">
+    <Logo variant="horizontal" className="h-11 w-auto" />
   </Link>
 )
 
@@ -208,15 +209,15 @@ const DesktopBrand = ({ rail, isXl, collapsed, onToggle }: { rail: boolean; isXl
       isXl && collapsed ? 'h-[116px]' : 'h-[84px]'
     }`}
   >
-    <Link to="/admin" className="absolute left-0 top-0 block h-[84px] w-[190px]" aria-label="EduVibe admin home">
-      <img
-        src="/brand/eduvibe-horizontal-colour.svg"
-        alt={rail ? '' : 'EduVibe'}
+    <Link to="/admin" className="absolute left-0 top-0 block h-[84px] w-[190px]" aria-label="Gradia Minds admin home">
+      <Logo
+        variant="horizontal"
+        alt={rail ? '' : 'Gradia Minds'}
         className={`absolute left-6 top-6 h-11 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-0' : 'opacity-100'}`}
       />
-      <img
-        src="/brand/eduvibe-mark-colour.svg"
-        alt={rail ? 'EduVibe' : ''}
+      <Logo
+        variant="mark"
+        alt={rail ? 'Gradia Minds' : ''}
         className={`absolute left-5 top-6 h-9 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-100' : 'opacity-0'}`}
       />
     </Link>
@@ -226,7 +227,7 @@ const DesktopBrand = ({ rail, isXl, collapsed, onToggle }: { rail: boolean; isXl
         onClick={onToggle}
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         aria-expanded={!collapsed}
-        className="press absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted transition-transform duration-200 ease-out hover:bg-brand-purple-10 hover:text-brand-ink"
+        className="press absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted transition-transform duration-200 ease-out hover:bg-gradia-mint hover:text-brand-ink"
         style={{ transform: collapsed ? 'translate(20px, 68px)' : 'translate(192px, 26px)' }}
       >
         <SidebarSimple size={20} aria-hidden />
@@ -281,9 +282,9 @@ const ProfileMenu = () => {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
-        className="press flex h-11 items-center gap-2.5 rounded-[14px] bg-white p-1 pr-3 shadow-adm-card hover:bg-brand-purple-10"
+        className="press flex h-11 items-center gap-2.5 rounded-[14px] bg-white p-1 pr-3 shadow-adm-card hover:bg-gradia-mint"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-brand-purple font-display text-[13px] font-semibold text-white">
+        <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradia-deep font-display text-[13px] font-semibold text-white">
           {initials(user?.name)}
         </span>
         <span className="hidden text-left sm:block">
@@ -304,7 +305,7 @@ const ProfileMenu = () => {
               <p className="truncate text-[14px] font-medium">{user?.name}</p>
               <p className="truncate text-[12px] text-adm-muted">{user?.email}</p>
             </div>
-            <div className="my-1 h-px bg-[#F0EEF5]" />
+            <div className="my-1 h-px bg-[#E2E0EC]" />
             <button
               type="button"
               role="menuitem"
@@ -312,7 +313,7 @@ const ProfileMenu = () => {
                 logout()
                 navigate('/login')
               }}
-              className="press flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] hover:bg-brand-purple-10"
+              className="press flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] hover:bg-gradia-mint"
             >
               <SignOut size={18} aria-hidden />
               Log out
@@ -378,7 +379,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
         initial={false}
         animate={{ width: rail ? 76 : 240 }}
         transition={reduce ? { duration: 0 } : motionTokens.spring}
-        className="relative z-30 hidden shrink-0 bg-white shadow-[1px_0_0_#ECEAF2] lg:block print:hidden"
+        className="relative z-30 hidden shrink-0 bg-white shadow-[1px_0_0_#E2E0EC] lg:block print:hidden"
       >
         <aside className="sticky top-0 flex h-screen flex-col overflow-hidden">
           <DesktopBrand rail={rail} isXl={isXl} collapsed={collapsed} onToggle={toggleSidebar} />
@@ -400,7 +401,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
             type="button"
             onClick={() => setDrawer(false)}
             aria-label="Close menu"
-            className="press absolute right-3 top-4 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-brand-purple-10"
+            className="press absolute right-3 top-4 flex h-11 w-11 items-center justify-center rounded-xl hover:bg-gradia-mint"
           >
             <X size={20} />
           </button>

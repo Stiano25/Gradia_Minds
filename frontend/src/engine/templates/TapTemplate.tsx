@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ExerciseShell, type TurnCtx, type TurnPhase } from './ExerciseShell'
 import { Finger, Ring, fitGrid, onKey, useBoxSize, useLater, useRounds, type FingerAt, type Pt, type RoundExtras, type TemplateBase } from './shared'
 
-/** count: tap each object once and Vibe counts. pick: tap the right ones. build: make a number, by tapping objects or with big + buttons. */
+/** count: tap each object once and the lesson counts. pick: tap the right ones. build: make a number, by tapping objects or with big + buttons. */
 export type TapMode = 'count' | 'pick' | 'build'
 
 export type TapItem = { id: string; /** Draws it centred on 0, 0, `size` across. */ art: (size: number) => ReactNode; label?: string; /** Pick: tap these. */ correct?: boolean; /** A fixed place on the 1000 x 600 story board. */ at?: Pt }
@@ -35,7 +35,7 @@ export type TapTemplateProps = TemplateBase & {
   scene?: (o: { ctx: TurnCtx; round: TapRound }) => ReactNode
 }
 
-const GREEN = '#7CCBA5'
+const GREEN = '#05BE55'
 
 export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx; props: TapTemplateProps }) => {
   const { mode, onTap, doneSay, wrongSay = 'Not that one.', scene } = props
@@ -134,7 +134,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
     setPieces((p) => p.filter((_, k) => k !== i))
   }
 
-  // the next right thing: Vibe's hint in the turn together, and the demo's script
+  // the next right thing: the lesson's hint in the turn together, and the demo's script
   const nextDisp = (rem: number) => disp?.filter((d) => d.value <= rem).sort((a, b) => b.value - a.value)[0]
   const dispPos = (id: string): Pt => {
     const k = disp!.findIndex((d) => d.id === id)
@@ -148,7 +148,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
     return (mode === 'pick' ? items.find((i) => i.correct && !taps.includes(i.id)) : items.find((i) => !taps.includes(i.id)))?.id
   })()
 
-  // Vibe's demo: the finger taps, one object after another
+  // the lesson's demo: the finger taps, one object after another
   useEffect(() => {
     if (phase !== 'demo' || W === 0) return
     let t = 800
@@ -188,7 +188,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [W > 0])
 
-  // done: Vibe reacts, the summary shows, the turn ends
+  // done: the lesson reacts, the summary shows, the turn ends
   useEffect(() => {
     if (!done) return
     const c = ctxRef.current
@@ -222,7 +222,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
         {tapped && mode !== 'count' ? <circle r={size * 0.58} fill="none" stroke={GREEN} strokeWidth={6} /> : null}
         {num ? (
           <g transform={`translate(${size * 0.32} ${-size * 0.32})`}>
-            <circle r={Math.max(13, size * 0.2)} fill="#5B3FA8" />
+            <circle r={Math.max(13, size * 0.2)} fill="#038A43" />
             <text textAnchor="middle" dy="0.35em" fontSize={Math.max(14, size * 0.22)} fontWeight={700} fill="#FFFFFF">
               {num}
             </text>
@@ -261,13 +261,13 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
                     onKeyDown={(e) => onKey(e, () => add(d))}
                     style={{ transform: `translate(${p.x}px, ${p.y}px)`, cursor: open ? 'pointer' : 'default' }}
                   >
-                    <rect x={-bs * 0.7} y={-bs / 2} width={bs * 1.4} height={bs} rx={bs * 0.22} fill="#FFFFFF" stroke="#5B3FA8" strokeWidth={4} />
+                    <rect x={-bs * 0.7} y={-bs / 2} width={bs * 1.4} height={bs} rx={bs * 0.22} fill="#FFFFFF" stroke="#038A43" strokeWidth={4} />
                     <g transform={`translate(${bs * 0.12} 0)`}>{d.art(bs * 0.62)}</g>
                     <g transform={`translate(${-bs * 0.45} ${-bs * 0.05})`}>
-                      <circle r={bs * 0.2} fill="#F5A524" />
-                      <path d={`M${-bs * 0.1} 0 H${bs * 0.1} M0 ${-bs * 0.1} V${bs * 0.1}`} stroke="#1E1B2E" strokeWidth={5} strokeLinecap="round" />
+                      <circle r={bs * 0.2} fill="#FFC81E" />
+                      <path d={`M${-bs * 0.1} 0 H${bs * 0.1} M0 ${-bs * 0.1} V${bs * 0.1}`} stroke="#14111F" strokeWidth={5} strokeLinecap="round" />
                     </g>
-                    {hintId === d.id ? <rect x={-bs * 0.76} y={-bs * 0.56} width={bs * 1.52} height={bs * 1.12} rx={bs * 0.26} fill="none" stroke="#F5A524" strokeWidth={6} strokeDasharray="16 10" className="animate-pulse" /> : null}
+                    {hintId === d.id ? <rect x={-bs * 0.76} y={-bs * 0.56} width={bs * 1.52} height={bs * 1.12} rx={bs * 0.26} fill="none" stroke="#FFC81E" strokeWidth={6} strokeDasharray="16 10" className="animate-pulse" /> : null}
                   </g>
                 )
               })
@@ -281,7 +281,7 @@ export const TapBoard = ({ round, ctx, props }: { round: TapRound; ctx: TurnCtx;
 
 /**
  * A tap exercise on the ExerciseShell: the child taps the objects themselves, so there are no answer buttons.
- * Modes: count (tap each once, Vibe counts), pick (tap the right ones), build (make a number: tap objects, or press big
+ * Modes: count (tap each once, the lesson counts), pick (tap the right ones), build (make a number: tap objects, or press big
  * + buttons that add a rod or a cube; tap a piece to take it back). The board fills the stage at real pixel sizes, so many
  * objects wrap into rows and shrink to fit with no scrolling. The demo shows the finger tapping.
  */

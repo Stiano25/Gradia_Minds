@@ -165,7 +165,7 @@ export const thingName = (id: string, count = 1, lang: EngineLang = 'en') => {
 export const countPhrase = (id: string, count: number, lang: EngineLang = 'en') =>
   lang === 'sw' ? `${thingName(id, count, lang)} ${count}` : `${count} ${thingName(id, count, lang)}`
 
-export type ThingArtSource = 'fluent' | 'eduvibe'
+export type ThingArtSource = 'fluent' | 'gradia'
 
 /**
  * Drawing for a thing. Common things use Fluent Emoji (Microsoft, MIT); things the
@@ -173,10 +173,10 @@ export type ThingArtSource = 'fluent' | 'eduvibe'
  */
 export const thingArtSvg = (id: string, opts?: { colour?: ThingColour }): { viewBox: string; inner: string; source: ThingArtSource } => {
   // a colour is only honoured for colourable things (the ball); everything else keeps its own drawing
-  if (opts?.colour && isColourable(id)) return { viewBox: '0 0 100 100', inner: COLOURABLE_ART[id](THING_COLOURS[opts.colour] ?? THING_COLOURS[DEFAULT_THING_COLOUR]), source: 'eduvibe' }
+  if (opts?.colour && isColourable(id)) return { viewBox: '0 0 100 100', inner: COLOURABLE_ART[id](THING_COLOURS[opts.colour] ?? THING_COLOURS[DEFAULT_THING_COLOUR]), source: 'gradia' }
   const fluent = FLUENT_ART[id]
   if (fluent) return { viewBox: fluent.viewBox, inner: fluent.inner, source: 'fluent' }
-  return { viewBox: '0 0 48 48', inner: THING_ART[id] ?? THING_ART.bead, source: 'eduvibe' }
+  return { viewBox: '0 0 48 48', inner: THING_ART[id] ?? THING_ART.bead, source: 'gradia' }
 }
 
 /** Inner SVG markup scaled into a 48 × 48 box, for embedding inside other SVGs. */

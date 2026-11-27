@@ -344,7 +344,7 @@ const ChartBoard = ({
     const value = has ? columnValueText(digits[pl], pl) : ''
     return (
       <div key={pl} className="min-w-0 space-y-1 text-center">
-        <p className="rounded-t-xl bg-brand-purple px-1 py-1 font-brand text-xs font-bold text-white sm:text-base">
+        <p className="rounded-t-xl bg-gradia-deep px-1 py-1 font-heading text-xs font-bold text-white sm:text-base">
           {PLACE_WORD[pl].label} <span className="hidden opacity-70 sm:inline">({PLACE_WORD[pl].letter})</span>
         </p>
         <button
@@ -355,20 +355,20 @@ const ChartBoard = ({
           aria-disabled={!(childTurn && phase === 'work' && mode === 'alone')}
           aria-label={`${PLACE_WORD[pl].label} column${has ? `: ${digits[pl]}` : ''}`}
           onClick={() => onSlot(pl)}
-          className={`flex min-h-20 w-full items-center justify-center rounded-xl border-2 ${has ? 'border-brand-purple bg-white' : 'border-dashed border-slate-300 bg-white/60'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
+          className={`flex min-h-20 w-full items-center justify-center rounded-xl border-2 ${has ? 'border-gradia-deep bg-white' : 'border-dashed border-slate-300 bg-white/60'} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60`}
         >
           {has && (
             <span
               ref={(el) => {
                 refs.current[`digit-${pl}`] = el
               }}
-              className="font-brand text-5xl font-bold text-brand-ink"
+              className="font-heading text-5xl font-bold text-gradia-ink"
             >
               {digits[pl]}
             </span>
           )}
         </button>
-        <p className="min-h-10 font-brand-body text-xs font-bold text-brand-purple sm:text-sm">{has && valuesOn ? value : ''}</p>
+        <p className="min-h-10 font-body text-xs font-bold text-gradia-deep sm:text-sm">{has && valuesOn ? value : ''}</p>
       </div>
     )
   })
@@ -380,10 +380,10 @@ const ChartBoard = ({
         {isBuild && (
           <div className="flex flex-wrap items-center gap-3">
             <MiniBlocks thousands={k ? digits.thousands : 0} hundreds={digits.hundreds} tens={digits.tens} ones={digits.ones} />
-            <p className="font-brand-body text-base font-bold text-brand-ink">In words: {words}</p>
+            <p className="font-body text-base font-bold text-gradia-ink">In words: {words}</p>
           </div>
         )}
-        {!isBuild && phase !== 'none' && <p className="font-brand-body text-base font-bold text-brand-ink">In words: {S.solved || phase === 'done' || mode !== 'alone' ? words : '(say it, then pick the number)'}</p>}
+        {!isBuild && phase !== 'none' && <p className="font-body text-base font-bold text-gradia-ink">In words: {S.solved || phase === 'done' || mode !== 'alone' ? words : '(say it, then pick the number)'}</p>}
         {phase === 'none' && mode !== 'show' ? (
           <p className="p-3 text-slate-600">Press Show me, Let me try or On my own to start.</p>
         ) : (
@@ -403,7 +403,7 @@ const ChartBoard = ({
                   aria-pressed={active === pl}
                   aria-label={`Digit ${digits[pl]}`}
                   onClick={() => onTile(pl)}
-                  className={`min-h-14 min-w-14 rounded-xl border-2 font-brand text-3xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${active === pl ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-4 ring-brand-sun/60' : 'border-brand-purple bg-white text-brand-purple hover:bg-brand-purple-soft'}`}
+                  className={`min-h-14 min-w-14 rounded-xl border-2 font-heading text-3xl font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${active === pl ? 'border-gradia-yellow bg-gradia-warning-soft text-gradia-ink ring-4 ring-gradia-yellow/60' : 'border-gradia-deep bg-white text-gradia-deep hover:bg-gradia-mint'}`}
                 >
                   {digits[pl]}
                 </button>
@@ -411,7 +411,7 @@ const ChartBoard = ({
             )}
           </div>
         )}
-        {(S.solved || phase === 'done') && zero && <p className="rounded-xl bg-brand-sun-soft px-3 py-2 font-brand-body text-base font-bold text-brand-ink">{zero}</p>}
+        {(S.solved || phase === 'done') && zero && <p className="rounded-xl bg-gradia-warning-soft px-3 py-2 font-body text-base font-bold text-gradia-ink">{zero}</p>}
       </div>
       {decision.active && <DecisionCard active={decision.active} onPick={decision.pick} showRule={mode !== 'alone' || guide.missed} />}
       {phase === 'answer' && !isExpanded && (

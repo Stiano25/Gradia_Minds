@@ -27,7 +27,7 @@ export const WAYS_GRADE_2 = {
       B: W("draw", "line", "Blocks on a tens-and-ones chart, pick the numeral. The hundred chart with the child tapping the matching cell."),
       C: W("story", "drag", "Bus numbers, page numbers, price tags, a shirt number on a football team."),
     },
-    hard: ["close choices (67, 76, 66, 77)", "100 itself", "no objects, only a quantity in words from Vibe's bubble", "larger range of numbers mixed"],
+    hard: ["close choices (67, 76, 66, 77)", "100 itself", "no objects, only a quantity in words from the text bubble", "larger range of numbers mixed"],
     stepBack: ["1W6", "2C1"],
     wrong: [
       { when: "76 for 67", means: "digit order is reversed" },
@@ -37,7 +37,7 @@ export const WAYS_GRADE_2 = {
   },
   "2W1": {
     ways: {
-      A: W("drag", "group", "Vibe climbs up and down a hill of 100 steps. The child taps the next or previous step."),
+      A: W("drag", "group", "The app climbs up and down a hill of 100 steps. The child taps the next or previous step."),
       B: W("draw", "line", "Number line and hundred chart with a marker that moves forward or backward."),
       C: W("story", "drag", "Counting up the days of a school term, counting down the days to a holiday."),
     },
@@ -94,7 +94,7 @@ export const WAYS_GRADE_2 = {
     ways: {
       A: W("drag", "build", "Drag letter tiles to spell the word under a quantity. Early rounds give only the needed letters."),
       B: W("tap", "pick", "Match cards: numeral, dots, word. Words on a ten frame."),
-      C: W("story", "drag", "A recipe card, a market sign, a note from Vibe."),
+      C: W("story", "drag", "A recipe card, a market sign, a note from the app."),
     },
     hard: ["spare letters", "tricky words (thirteen, fifteen, eighteen, twelve)", "word to numeral", "close spellings"],
     stepBack: ["1W7", "1W4"],
@@ -106,11 +106,11 @@ export const WAYS_GRADE_2 = {
   },
   "2W6": {
     ways: {
-      A: W("drag", "match", "Vibe hops along a path, landing every 2, 5 or 10. Each landing lights up. Real groups: shoes in pairs, fingers in fives, coins of 10."),
+      A: W("drag", "match", "A child hops along a path, landing every 2, 5 or 10. Each landing lights up. Real groups: shoes in pairs, fingers in fives, coins of 10."),
       B: W("draw", "line", "Number line with jump arcs. Hundred chart with landing cells highlighted so the pattern shows."),
       C: W("story", "drag", "Counting shoes of a family, fingers on a group of children, 10-shilling coins in a jar."),
     },
-    hard: ["start away from zero", "backward", "\"will Vibe land on 17?\"", "the sixth landing", "mix of 2 and 5 patterns"],
+    hard: ["start away from zero", "backward", "\"will the hopper land on 17?\"", "the sixth landing", "mix of 2 and 5 patterns"],
     stepBack: ["1W1"],
     wrong: [
       { when: "counting by ones", means: "the jump is not held" },
@@ -134,7 +134,7 @@ export const WAYS_GRADE_2 = {
   },
   "2F1": {
     ways: {
-      A: W("drag", "group", "Draw a cut across a chapati. Only a cut that makes equal parts is kept; an unequal cut wobbles and Vibe asks the child to try again. Then hand the parts to friends so each gets the same."),
+      A: W("drag", "group", "Draw a cut across a chapati. Only a cut that makes equal parts is kept; an unequal cut wobbles and the app asks the child to try again. Then hand the parts to friends so each gets the same."),
       B: W("tap", "pick", "Shapes already cut into parts: tap the ones where the parts are equal. Strips of paper split in different ways."),
       C: W("story", "drag", "Share a mango, a field or a cake between friends. \"Is it fair?\""),
     },
@@ -202,7 +202,7 @@ export const WAYS_GRADE_2 = {
     ways: {
       A: W("drag", "group", "Ten loose ones snap into a new bundle. 38 + 5: join the ones, ten of them become a bundle, count the bundles."),
       B: W("draw", "line", "Number line: 38 to 40 to 43. Column board with the carried ten shown above the tens."),
-      C: W("story", "drag", "Vibe has 38 shillings and gets 5 more. Ten 1-shilling coins can be swapped for one 10-shilling coin."),
+      C: W("story", "drag", "A child has 38 shillings and gets 5 more. Ten 1-shilling coins can be swapped for one 10-shilling coin."),
     },
     hard: ["the ones make exactly 10 (38 + 2)", "the sum crosses to 100 (93 + 7)", "the 1-digit number comes first", "no picture", "word problem"],
     stepBack: ["2A2", "2A1"],
@@ -270,7 +270,7 @@ export const WAYS_GRADE_2 = {
     ways: {
       A: W("drag", "group", "Bundles and singles. Drag away tens from tens and ones from ones; count what is left."),
       B: W("draw", "line", "Column board with tens above tens and ones above ones. Count back on a hundred chart."),
-      C: W("story", "drag", "Vibe has 47 shillings and spends 23. A crate of 58 mangoes loses 31."),
+      C: W("story", "drag", "A child has 47 shillings and spends 23. A crate of 58 mangoes loses 31."),
     },
     hard: ["larger numbers", "a 1-digit number taken from a 2-digit one", "word problem", "no picture", "the ones digit on top never smaller"],
     stepBack: ["1S4", "2W2"],
@@ -286,7 +286,7 @@ export const WAYS_GRADE_2 = {
       B: W("tap", "pick", "A fact triangle with three 2-digit numbers. The child picks the sentences it can make."),
       C: W("story", "drag", "Checking change at a shop: if I paid 100 and got 35 back, I spent 65 because 65 + 35 = 100."),
     },
-    hard: ["check a given answer by adding (\"Vibe says 47 − 20 = 27, is it right?\")", "missing-number forms", "larger numbers", "no picture"],
+    hard: ["check a given answer by adding (\"The app says 47 − 20 = 27, is it right?\")", "missing-number forms", "larger numbers", "no picture"],
     stepBack: ["1S5", "2A5"],
     wrong: [
       { when: "repeating the same subtraction to check", means: "the add-back idea is missing" },
@@ -334,7 +334,7 @@ export const WAYS_GRADE_2 = {
   },
   "2M1": {
     ways: {
-      A: W("drag", "group", "Drag sweets onto plates so every plate gets the same. Vibe asks \"Are all the plates the same?\" for a trap round."),
+      A: W("drag", "group", "Drag sweets onto plates so every plate gets the same. the app asks \"Are all the plates the same?\" for a trap round."),
       B: W("tap", "pick", "Pictures of groups in rows. Tap the ones with equal groups."),
       C: W("story", "drag", "Bags of sweets, wheels on bicycles, fingers on hands."),
     },
@@ -387,7 +387,7 @@ export const WAYS_GRADE_2 = {
   },
   "2D1": {
     ways: {
-      A: W("drag", "group", "Deal mandazi one at a time onto plates until none are left. Vibe asks \"Is it fair?\""),
+      A: W("drag", "group", "Deal mandazi one at a time onto plates until none are left. the app asks \"Is it fair?\""),
       B: W("tap", "pick", "Plates drawn with part of the dealing shown. The child finishes it or taps the plate that is short."),
       C: W("story", "drag", "Sharing sweets between children, a field between two farmers."),
     },

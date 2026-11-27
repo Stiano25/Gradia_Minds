@@ -2,8 +2,7 @@ import { useMemo } from 'react'
 import { ALL_MODES } from '../../core/modes'
 import { sortScene, type SortScene } from '../../packs/maths/numberSense/sorting'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
-import { BallSort } from './BallSort'
-import { Hit, INK, PURPLE, PieceAt, Stage } from './art'
+import { Hit, INK, GREEN, PieceAt, Stage } from './art'
 import { Glow, Ring, nextTarget, useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun, type NsRun } from './useNsRun'
@@ -36,14 +35,14 @@ const OrderBody = ({ scene, run, modes, allowNew, onNew, target }: { scene: Sort
           return <Hit key={p.id} w={W} h={H} x={x} y={y} size={Math.max(8, sizeOf(p.id) * 1.2)} label={`${p.name} ${p.scale && p.scale < 0.6 ? 'small' : p.scale && p.scale > 0.9 ? 'big' : ''}`.trim()} onClick={() => run.onTap(p.id)} refCb={run.refFor(p.id)} disabled={!run.tapping} />
         })}
       >
-        <text x={50} y={31} textAnchor="middle" fontSize={4.4} fontWeight={700} fill={PURPLE} className="font-brand">
+        <text x={50} y={31} textAnchor="middle" fontSize={4.4} fontWeight={700} fill={GREEN} className="font-heading">
           Smallest to biggest
         </text>
-        <line x1={6} y1={34} x2={94} y2={34} stroke={PURPLE} strokeWidth={0.5} strokeDasharray="2 1.6" />
-        <text x={50} y={61} textAnchor="middle" fontSize={4.4} fontWeight={700} fill={PURPLE} className="font-brand">
+        <line x1={6} y1={34} x2={94} y2={34} stroke={GREEN} strokeWidth={0.5} strokeDasharray="2 1.6" />
+        <text x={50} y={61} textAnchor="middle" fontSize={4.4} fontWeight={700} fill={GREEN} className="font-heading">
           Biggest to smallest
         </text>
-        <line x1={6} y1={64} x2={94} y2={64} stroke={PURPLE} strokeWidth={0.5} strokeDasharray="2 1.6" />
+        <line x1={6} y1={64} x2={94} y2={64} stroke={GREEN} strokeWidth={0.5} strokeDasharray="2 1.6" />
         {scene.pieces.map((p, i) => {
           const { x, y } = place(p.id, i)
           const lit = target === p.id
@@ -75,10 +74,8 @@ export const SortingTool = ({ task = 'sort_rule', grade = 1, seed = 1, toolLevel
   const level = toolLevel ?? ladderLevelOf('sorting', task as never)
   const scene = useMemo(() => sortScene({ task, grade, level, seed: sd }), [task, grade, level, sd])
   const key = `sorting|${scene.task}|${grade}|${sd}|${scene.attr}`
-  const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'concrete', toolLevel: level, methodId: `sorting_${scene.task}`, modes, autoStart: autoStart && !scene.balls, onEvent })
+  const run = useNsRun({ steps: scene.steps, itemKey: key, seed: sd, representation: 'concrete', toolLevel: level, methodId: `sorting_${scene.task}`, modes, autoStart, onEvent })
   const target = nextTarget(run)
-  // Grade 1 colour sorting is the ball game: it plays itself (demo, guided turn, three alone, ending) and brings its own Vibe
-  if (scene.balls) return <BallSort scene={scene} itemKey={key} seed={sd} toolLevel={level} onEvent={onEvent} replay={allowNew && !autoStart} />
   if (scene.task === 'order_size') return <OrderBody scene={scene} run={run} modes={modes} allowNew={allowNew} onNew={next} target={target} />
   const odd = scene.task === 'sort_odd'
   const count = scene.pieces.length
@@ -132,8 +129,8 @@ export const SortingTool = ({ task = 'sort_rule', grade = 1, seed = 1, toolLevel
             const bx = b.id === 'x' ? 4 : 52
             return (
               <g key={b.id}>
-                <rect x={bx} y={28} width={44} height={44} rx={4} fill="#fff" stroke={PURPLE} strokeWidth={0.9} />
-                <text x={bx + 22} y={37} textAnchor="middle" fontSize={5.4} fontWeight={700} fill={PURPLE} className="font-brand">
+                <rect x={bx} y={28} width={44} height={44} rx={4} fill="#fff" stroke={GREEN} strokeWidth={0.9} />
+                <text x={bx + 22} y={37} textAnchor="middle" fontSize={5.4} fontWeight={700} fill={GREEN} className="font-heading">
                   {b.label}
                 </text>
               </g>
@@ -154,7 +151,7 @@ export const SortingTool = ({ task = 'sort_rule', grade = 1, seed = 1, toolLevel
           return i >= 0 ? <Ring x={oddX(i)} y={24} r={size * 0.72} /> : null
         })()}
         {odd && run.hist.length > 0 && (
-          <text x={50} y={46} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={INK} className="font-brand">
+          <text x={50} y={46} textAnchor="middle" fontSize={4.6} fontWeight={700} fill={INK} className="font-heading">
             The odd one out
           </text>
         )}

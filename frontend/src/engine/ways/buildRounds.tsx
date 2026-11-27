@@ -29,9 +29,9 @@ export type Made = {
 export type Template = 'drag' | 'tap' | 'draw' | 'story'
 export type Way = 'A' | 'B' | 'C'
 
-const INK = '#1E1B2E'
-const PURPLE = '#5B3FA8'
-const SUN = '#F5A524'
+const INK = '#14111F'
+const GREEN = '#038A43'
+const SUN = '#FFC81E'
 
 const nameOf = (id: string) => NS_THINGS.find((t) => t.id === id) ?? { id, one: id, many: id }
 const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -44,14 +44,14 @@ const crossed =
   (size) => (
     <g>
       <ThingAt id={id} x={0} y={0} size={size} opacity={0.4} />
-      <path d={`M${-size * 0.32} ${-size * 0.32} L${size * 0.32} ${size * 0.32} M${size * 0.32} ${-size * 0.32} L${-size * 0.32} ${size * 0.32}`} stroke={PURPLE} strokeWidth={Math.max(6, size * 0.09)} strokeLinecap="round" />
+      <path d={`M${-size * 0.32} ${-size * 0.32} L${size * 0.32} ${size * 0.32} M${size * 0.32} ${-size * 0.32} L${-size * 0.32} ${size * 0.32}`} stroke={GREEN} strokeWidth={Math.max(6, size * 0.09)} strokeLinecap="round" />
     </g>
   )
 const tile =
   (text: string | number): Art =>
   (size) => (
     <g>
-      <rect x={-size * 0.45} y={-size * 0.45} width={size * 0.9} height={size * 0.9} rx={size * 0.18} fill="#FFFFFF" stroke={PURPLE} strokeWidth={4} />
+      <rect x={-size * 0.45} y={-size * 0.45} width={size * 0.9} height={size * 0.9} rx={size * 0.18} fill="#FFFFFF" stroke={GREEN} strokeWidth={4} />
       <text textAnchor="middle" dy="0.35em" fontSize={size * (String(text).length > 2 ? 0.34 : 0.46)} fontWeight={700} fill={INK}>
         {text}
       </text>
@@ -66,7 +66,7 @@ export const stripArt =
       <g>
         {cells.map((v, i) => (
           <g key={i} transform={`translate(${(i - (cells.length - 1) / 2) * c} 0)`}>
-            <rect x={-c * 0.46} y={-c * 0.46} width={c * 0.92} height={c * 0.92} rx={c * 0.16} fill={v === null ? '#FEF3DC' : '#FFFFFF'} stroke={v === null ? SUN : '#DED9EE'} strokeWidth={3} strokeDasharray={v === null ? '8 6' : undefined} />
+            <rect x={-c * 0.46} y={-c * 0.46} width={c * 0.92} height={c * 0.92} rx={c * 0.16} fill={v === null ? '#FFF4CF' : '#FFFFFF'} stroke={v === null ? SUN : '#E2E0EC'} strokeWidth={3} strokeDasharray={v === null ? '8 6' : undefined} />
             {v === null ? null : (
               <text textAnchor="middle" dy="0.35em" fontSize={c * (String(v).length > 2 ? 0.3 : 0.4)} fontWeight={700} fill={INK}>
                 {v}
@@ -83,7 +83,7 @@ const crate: Art = (s) => (
     <path d={`M${-s * 0.5} ${-s * 0.1} H${s * 0.5} M${-s * 0.5} ${s * 0.12} H${s * 0.5}`} stroke={SUN} strokeWidth={4} />
   </g>
 )
-const spot: Art = (s) => <rect x={-s * 0.5} y={-s * 0.32} width={s} height={s * 0.64} rx={s * 0.08} fill="none" stroke="#DED9EE" strokeWidth={5} strokeDasharray="14 10" />
+const spot: Art = (s) => <rect x={-s * 0.5} y={-s * 0.32} width={s} height={s * 0.64} rx={s * 0.08} fill="none" stroke="#E2E0EC" strokeWidth={5} strokeDasharray="14 10" />
 
 /** What the board does for each template and mode: drag/tap/draw modes the templates know. */
 export const resolveMode = (form: StepSpec['form'], template: Template, wayMode: string): string => {

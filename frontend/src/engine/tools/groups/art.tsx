@@ -69,7 +69,7 @@ export const pileLayout = (total: number) => {
 /** A plate: a round plate with a rim, centred on x, y. */
 export const PlateArt = ({ x, y, r, colour, lit = false }: { x: number; y: number; r: number; colour: string; lit?: boolean }) => (
   <g aria-hidden>
-    <circle cx={x} cy={y} r={r} fill={lit ? '#FFF3D6' : '#fff'} stroke={colour} strokeWidth={1.2} />
+    <circle cx={x} cy={y} r={r} fill={lit ? '#FFF4CF' : '#fff'} stroke={colour} strokeWidth={1.2} />
     <circle cx={x} cy={y} r={r * 0.82} fill="none" stroke={colour} strokeWidth={0.4} opacity={0.6} />
   </g>
 )
@@ -79,7 +79,7 @@ export const BagArt = ({ x, y, w, h, colour }: { x: number; y: number; w: number
   <g aria-hidden>
     <path
       d={`M ${x - w * 0.5} ${y + h * 0.5} Q ${x - w * 0.66} ${y + h * 0.02} ${x - w * 0.2} ${y - h * 0.3} L ${x + w * 0.2} ${y - h * 0.3} Q ${x + w * 0.66} ${y + h * 0.02} ${x + w * 0.5} ${y + h * 0.5} Z`}
-      fill="#FFF3D6"
+      fill="#FFF4CF"
       stroke={colour}
       strokeWidth={1}
       strokeLinejoin="round"
@@ -126,13 +126,13 @@ export const RectHit = ({
     aria-label={label}
     aria-disabled={disabled}
     onClick={onClick}
-    className="absolute rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+    className="absolute rounded-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
     style={{ left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%`, width: `${(width / w) * 100}%`, height: `${(height / h) * 100}%` }}
   />
 )
 
 /** A line of words under the picture (groups of, in each group, altogether). */
-export const WordsLine = ({ children }: { children: ReactNode }) => <p className="font-brand-body text-lg font-bold text-brand-purple">{children}</p>
+export const WordsLine = ({ children }: { children: ReactNode }) => <p className="font-body text-lg font-bold text-gradia-deep">{children}</p>
 
 /** The sum line under the picture. */
-export const SumLine = ({ children }: { children: ReactNode }) => <p className="font-brand text-2xl font-bold text-brand-ink">{children}</p>
+export const SumLine = ({ children }: { children: ReactNode }) => <p className="font-heading text-2xl font-bold text-gradia-ink">{children}</p>

@@ -1,47 +1,78 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Lexend:wght@400;500;600&family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@font-face { font-family: 'Encode Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/encode-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Encode Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/encode-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lexend'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Lexend'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/lexend-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/baloo-2-latin-700-normal.woff2') format('woff2'); }
 
 @theme {
-  --color-primary-50: #F3E8FF;
-  --color-primary-100: #E9D5FF;
-  --color-primary-200: #D8B4FE;
-  --color-primary-300: #C4A0FF;
-  --color-primary-400: #A855F7;
-  --color-primary-500: #7C3AED;
-  --color-primary-600: #6D28D9;
-  --color-primary-700: #5B21B6;
-  --color-primary-800: #4C1D95;
-  --color-primary-900: #3B0764;
+  --color-primary-50: #E7F9EE;
+  --color-primary-100: #D2F0DF;
+  --color-primary-200: #A6E3BF;
+  --color-primary-300: #6FD49A;
+  --color-primary-400: #2FC678;
+  --color-primary-500: #05BE55;
+  --color-primary-600: #04A84B;
+  --color-primary-700: #038A43;
+  --color-primary-800: #026B34;
+  --color-primary-900: #014A24;
 
-  --color-secondary-50: #FFF0EB;
-  --color-secondary-100: #FFE1D6;
-  --color-secondary-200: #FFC3AD;
-  --color-secondary-300: #FFA585;
-  --color-secondary-400: #FF875C;
-  --color-secondary-500: #FF6B35;
-  --color-secondary-600: #CC5629;
-  --color-secondary-700: #994020;
-  --color-secondary-800: #662B14;
-  --color-secondary-900: #331508;
+  --color-secondary-50: #FFF8E1;
+  --color-secondary-100: #FFEFB8;
+  --color-secondary-200: #FFE48A;
+  --color-secondary-300: #FFD959;
+  --color-secondary-400: #FFCF3A;
+  --color-secondary-500: #FFC81E;
+  --color-secondary-600: #D6A410;
+  --color-secondary-700: #A8800A;
+  --color-secondary-800: #7A5C07;
+  --color-secondary-900: #4D3A04;
 
-  --color-success-50: #E6F7F6;
-  --color-success-100: #CCEFED;
-  --color-success-200: #99DFDB;
-  --color-success-300: #66CFC9;
-  --color-success-400: #33BFB7;
-  --color-success-500: #4ECDC4;
-  --color-success-600: #3EA49D;
-  --color-success-700: #2F7B76;
-  --color-success-800: #1F524E;
-  --color-success-900: #102927;
+  --color-success-50: #EAF8EE;
+  --color-success-100: #CFEFD9;
+  --color-success-200: #A0DFB5;
+  --color-success-300: #6FCF90;
+  --color-success-400: #3FBF6C;
+  --color-success-500: #1E9E4F;
+  --color-success-600: #17803F;
+  --color-success-700: #126332;
+  --color-success-800: #0D4A25;
+  --color-success-900: #073016;
 
-  --color-text-primary: #1E293B;
-  --color-text-secondary: #64748B;
-  --color-text-tertiary: #94A3B8;
+  --color-text-primary: #14111F;
+  --color-text-secondary: #4A465C;
+  --color-text-tertiary: #6E6A82;
 
-  /* Two families only: Fredoka for display, Manrope for reading. */
-  --font-sans: 'Fredoka', system-ui, sans-serif;
-  --font-body: 'Manrope', system-ui, sans-serif;
+  /* Gradia Minds type: Encode Sans headings, Lexend body, Baloo 2 accent (one use per screen). */
+  --font-sans: 'Lexend', system-ui, sans-serif;
+  --font-body: 'Lexend', system-ui, sans-serif;
+  --font-heading: 'Encode Sans', 'Lexend', system-ui, sans-serif;
+  --font-accent: 'Baloo 2', 'Lexend', system-ui, sans-serif;
+
+  /* Gradia Minds brand tokens (brand guidelines). */
+  --color-gradia-green: #05BE55;
+  --color-gradia-green-hover: #04A84B;
+  --color-gradia-deep: #038A43;
+  --color-gradia-mint: #E7F9EE;
+  --color-gradia-mint-dark: #D2F0DF;
+  --color-gradia-ink: #14111F;
+  --color-gradia-ink-2: #221D35;
+  --color-gradia-yellow: #FFC81E;
+  --color-gradia-grey-100: #F2F1F6;
+  --color-gradia-grey-200: #E2E0EC;
+  --color-gradia-grey-300: #C9C6D6;
+  --color-gradia-grey-400: #B5B1C7;
+  --color-gradia-grey-700: #4A465C;
+  /* States (added, not in the kit): harmonious with green/ink. Text uses -text on -soft. */
+  --color-gradia-error: #D93B4A;       --color-gradia-error-text: #A8232F;   --color-gradia-error-soft: #FDE8EA;
+  --color-gradia-success: #05BE55;     --color-gradia-success-text: #026B34; --color-gradia-success-soft: #E7F9EE;
+  --color-gradia-warning: #FFC81E;     --color-gradia-warning-text: #7A5C07; --color-gradia-warning-soft: #FFF4CF;
+  /* Radii and sizes */
+  --radius-gradia-lg: 20px;
+  --radius-gradia-md: 16px;
+  --radius-gradia-sm: 10px;
+  --radius-gradia-sheet: 28px;
+  --spacing-gradia-btn: 56px;
 
   --radius-bento: 24px;
   --radius-bento-lg: 32px;
@@ -65,28 +96,28 @@
   /* Three accents, each with a deeper tone for text on tints and a soft */
   /* tint for thumbnails and chips.                                      */
   /* ------------------------------------------------------------------ */
-  --color-ev-green: #7ED957;
-  --color-ev-green-edge: #5FB93B;
-  --color-ev-green-soft: #E9FBDE;
+  --color-ev-green: #05BE55;
+  --color-ev-green-edge: #038A43;
+  --color-ev-green-soft: #E7F9EE;
 
-  --color-ev-blue: #2BB3F3;
-  --color-ev-blue-edge: #1A93CE;
-  --color-ev-blue-soft: #E0F5FE;
+  --color-ev-blue: #FFC81E;
+  --color-ev-blue-edge: #7A5C07;
+  --color-ev-blue-soft: #FFF4CF;
 
-  --color-ev-pink: #FF5CA8;
-  --color-ev-pink-edge: #DB3B87;
-  --color-ev-pink-soft: #FFE7F2;
+  --color-ev-pink: #221D35;
+  --color-ev-pink-edge: #14111F;
+  --color-ev-pink-soft: #F2F1F6;
 
-  --color-ev-red: #FF4B4B;
-  --color-ev-red-edge: #E63F3F;
-  --color-ev-red-soft: #FFE3E3;
+  --color-ev-red: #D93B4A;
+  --color-ev-red-edge: #A8232F;
+  --color-ev-red-soft: #FDE8EA;
 
-  --color-ev-ink: #23303C;
-  --color-ev-muted: #8A97A3;
-  --color-ev-line: #EDF0F4;
-  --color-ev-line-edge: #DDE3EA;
+  --color-ev-ink: #14111F;
+  --color-ev-muted: #4A465C;
+  --color-ev-line: #E2E0EC;
+  --color-ev-line-edge: #C9C6D6;
   /* Not white: cards need something to lift off. */
-  --color-ev-page: #F7F9FC;
+  --color-ev-page: #F2F1F6;
 }
 
 @layer base {
@@ -101,11 +132,15 @@
   }
   
   body {
-    @apply bg-[#F0F7FF] text-text-primary font-sans antialiased;
+    @apply bg-[#F2F1F6] text-text-primary font-body antialiased;
   }
   
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
   h1 {
-    @apply font-black;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -138,38 +173,38 @@
   .glassmorphic-card:hover {
     background: rgba(255, 255, 255, 0.8);
     transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 20px 50px -15px rgba(124, 58, 237, 0.1);
-    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 20px 50px -15px rgba(5, 190, 85, 0.12);
+    border-color: rgba(5, 190, 85, 0.3);
   }
 
   .premium-mesh {
-    background-color: #F0F7FF;
+    background-color: #F2F1F6;
     background-image: 
-      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(251, 146, 60, 0.08) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.08) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(99, 102, 241, 0.02) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, rgba(5, 190, 85, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(255, 200, 30, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(5, 190, 85, 0.08) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(231, 249, 238, 0.4) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(5, 190, 85, 0.02) 0px, transparent 50%);
     background-attachment: fixed;
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #6366F1 0%, #818CF8 50%, #A5B4FC 100%);
+    background: linear-gradient(135deg, #038A43 0%, #05BE55 50%, #6FD49A 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .glow-primary {
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 0 20px rgba(5, 190, 85, 0.2);
   }
 
   .shadow-glow {
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.25);
+    box-shadow: 0 0 20px rgba(5, 190, 85, 0.25);
   }
 
   .shadow-glow-primary {
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+    box-shadow: 0 0 20px rgba(5, 190, 85, 0.4);
   }
 
   .floating {
@@ -194,11 +229,11 @@
   .ac-gradient-border {
     background: conic-gradient(
       from 180deg at 50% 50%,
-      rgba(124, 58, 237, 0.85),
+      rgba(5, 190, 85, 0.85),
       rgba(255, 107, 53, 0.75),
       rgba(78, 205, 196, 0.75),
       rgba(167, 139, 250, 0.85),
-      rgba(124, 58, 237, 0.85)
+      rgba(5, 190, 85, 0.85)
     );
     animation: ac-spin 6s linear infinite;
   }
@@ -209,8 +244,8 @@
 
   .bg-ac-grid {
     background-image:
-      linear-gradient(to right, rgba(124, 58, 237, 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(5, 190, 85, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(5, 190, 85, 0.08) 1px, transparent 1px);
     background-size: 36px 36px;
     background-position: center;
   }
@@ -218,12 +253,12 @@
   .bg-ac-beams {
     background-image:
       linear-gradient(90deg,
-        rgba(124, 58, 237, 0) 0%,
-        rgba(124, 58, 237, 0.10) 14%,
+        rgba(5, 190, 85, 0) 0%,
+        rgba(5, 190, 85, 0.10) 14%,
         rgba(255, 107, 53, 0.12) 30%,
         rgba(78, 205, 196, 0.10) 52%,
         rgba(167, 139, 250, 0.12) 74%,
-        rgba(124, 58, 237, 0) 100%
+        rgba(5, 190, 85, 0) 100%
       );
   }
 
@@ -232,7 +267,7 @@
       linear-gradient(90deg,
         rgba(255, 107, 53, 0) 0%,
         rgba(255, 107, 53, 0.10) 18%,
-        rgba(124, 58, 237, 0.12) 40%,
+        rgba(5, 190, 85, 0.12) 40%,
         rgba(78, 205, 196, 0.10) 62%,
         rgba(255, 107, 53, 0.12) 84%,
         rgba(255, 107, 53, 0) 100%
@@ -455,15 +490,15 @@
   }
 
   .ev-banner-wash-green {
-    background: linear-gradient(145deg, #8ee36a 0%, #7ed957 46%, #5fb93b 100%);
+    background: linear-gradient(145deg, #2fd072 0%, #05be55 46%, #038a43 100%);
   }
 
   .ev-banner-wash-blue {
-    background: linear-gradient(145deg, #5cc8f7 0%, #2bb3f3 48%, #1a93ce 100%);
+    background: linear-gradient(145deg, #ffdb5c 0%, #ffc81e 48%, #d6a410 100%);
   }
 
   .ev-banner-wash-pink {
-    background: linear-gradient(145deg, #ff86c0 0%, #ff5ca8 48%, #db3b87 100%);
+    background: linear-gradient(145deg, #3a3354 0%, #221d35 48%, #14111f 100%);
   }
 
   .ev-banner-dots {
@@ -559,78 +594,68 @@
 
 
 /* ====================================================================== */
-/* EduVibe brand tokens (brand guidelines v1.0) + admin scope.             */
+/* Legacy brand token names (brand-ink etc.) remapped to Gradia Minds. */
 /* ====================================================================== */
 @theme {
-  --color-brand-purple: #5B3FA8;
-  --color-brand-purple-80: #7C65B9;
-  --color-brand-purple-60: #9D8CCB;
-  --color-brand-purple-40: #BDB2DC;
-  --color-brand-purple-20: #DED9EE;
-  --color-brand-purple-10: #EFECF6;
-  --color-brand-sun: #F5A524;
-  --color-brand-sun-20: #FDEDD3;
-  --color-brand-sun-10: #FEF6E9;
-  --color-brand-ink: #1E1B2E;
-  --color-brand-sky: #3D8BDB;
-  --color-brand-mint: #1FA79A;
-  --color-brand-berry: #C23A7B;
-  --color-brand-coral: #FF7A59;
+  --color-brand-ink: #14111F;
+  --color-brand-mint: #05BE55;
+  --color-brand-berry: #D93B4A;
+  --color-brand-coral: #FFC81E;
 
   /* Neutral ramp derived from Ink, for borders and quiet text. */
-  --color-adm-line: #E6E3EE;
-  --color-adm-line-strong: #D3CEE0;
-  --color-adm-muted: #6B6780;
-  --color-adm-surface: #F4F3F8;
+  --color-adm-line: #E2E0EC;
+  --color-adm-line-strong: #C9C6D6;
+  --color-adm-muted: #4A465C;
+  --color-adm-surface: #F2F1F6;
 
   /* Tints (backgrounds for tiles and chips) and deeper tones (text on tints). */
-  --color-tint-sun: #FEF1D9;   --color-deep-sun: #8A5208;
-  --color-tint-sky: #E3EFFB;   --color-deep-sky: #2B6CB0;
-  --color-tint-mint: #DDF3F0;  --color-deep-mint: #0F6B5E;
-  --color-tint-berry: #F7E1EC; --color-deep-berry: #A52C66;
-  --color-tint-coral: #FFE8E1; --color-deep-coral: #B83A16; /* 4.9:1 on tint-coral (was #C2441E, 4.3:1) */
+  --color-tint-sun: #FFF4CF;   --color-deep-sun: #7A5C07;
+  --color-tint-sky: #F2F1F6;   --color-deep-sky: #221D35;
+  --color-tint-mint: #E7F9EE;  --color-deep-mint: #026B34;
+  --color-tint-berry: #FDE8EA; --color-deep-berry: #A8232F;
+  --color-tint-coral: #FFF4CF; --color-deep-coral: #7A5C07; /* 4.9:1 on tint-coral (was #C2441E, 4.3:1) */
 
-  /* EduVibe Porcelain rest shadow (same value as --adm-shadow-rest below; literal because theme vars resolve at :root). */
-  --shadow-adm-card: 0 0 0 1px rgba(30,27,46,.04), 0 1px 1px rgba(30,27,46,.04), 0 10px 24px -12px rgba(30,27,46,.16), inset 0 1px 0 #fff;
-  --shadow-adm-hero: 0 14px 30px -16px rgba(30,27,46,.45);
+  /* Gradia Porcelain rest shadow (same value as --adm-shadow-rest below; literal because theme vars resolve at :root). */
+  --shadow-adm-card: 0 0 0 1px rgba(20,17,31,.04), 0 1px 1px rgba(20,17,31,.04), 0 10px 24px -12px rgba(20,17,31,.16), inset 0 1px 0 #fff;
+  --shadow-adm-hero: 0 14px 30px -16px rgba(20,17,31,.45);
 
-  --font-outfit: 'Outfit', system-ui, sans-serif;
+  --font-outfit: 'Encode Sans', 'Lexend', system-ui, sans-serif;
   --font-lexend: 'Lexend', system-ui, sans-serif;
-  --font-brand: 'Outfit', system-ui, sans-serif;
-  --font-caveat: 'Caveat', cursive;
+  --font-brand: 'Encode Sans', 'Lexend', system-ui, sans-serif;
+  --font-caveat: 'Baloo 2', 'Lexend', system-ui, sans-serif;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ---------------------------------------------------------------------- */
-/* EduVibe Porcelain: Attend's Porcelain material mapped to the brand.     */
+/* Gradia Porcelain: Attend's Porcelain material mapped to the brand.     */
 /* Tokens + physics are scoped to .adm. Contrast (checked):                */
 /*   inkMuted on surface 5.4:1, on page 4.9:1; done 5.5, waiting 5.7,      */
 /*   refused 4.9 (each on its soft background).                            */
 /* ---------------------------------------------------------------------- */
 .adm {
-  --adm-page: #F5F3FA;
+  --adm-page: #F2F1F6;
   --adm-surface: #FFFFFF;
-  --adm-surface-sunken: #EEEBF6;
-  --adm-ink: #1E1B2E;
-  --adm-ink-muted: #6B6780;
-  --adm-line: #E6E3EE;
-  --adm-action: #5B3FA8;
+  --adm-surface-sunken: #E2E0EC;
+  --adm-ink: #14111F;
+  --adm-ink-muted: #4A465C;
+  --adm-line: #E2E0EC;
+  --adm-action: #038A43;
   --adm-action-ink: #FFFFFF;
-  --adm-focus: #5B3FA8;
-  --adm-done: #0F6B5E;     --adm-done-soft: #DDF3F0;
-  --adm-waiting: #8A5208;  --adm-waiting-soft: #FEF1D9;
-  --adm-refused: #B83A16;  --adm-refused-soft: #FFE8E1;
+  --adm-focus: #038A43;
+  --adm-done: #026B34;     --adm-done-soft: #E7F9EE;
+  --adm-waiting: #7A5C07;  --adm-waiting-soft: #FFF4CF;
+  --adm-refused: #A8232F;  --adm-refused-soft: #FDE8EA;
 
   --adm-radius-control: 12px;
   --adm-radius-card: 18px;
   --adm-radius-pill: 999px;
 
-  --adm-shadow-rest: 0 0 0 1px rgba(30,27,46,.04), 0 1px 1px rgba(30,27,46,.04), 0 10px 24px -12px rgba(30,27,46,.16), inset 0 1px 0 #fff;
-  --adm-shadow-raised: 0 0 0 1px rgba(91,63,168,.08), 0 2px 3px rgba(30,27,46,.05), 0 18px 32px -14px rgba(91,63,168,.34), inset 0 1px 0 #fff;
-  --adm-shadow-pressed: inset 0 2px 5px rgba(30,27,46,.16), inset 0 0 0 1px rgba(30,27,46,.06);
-  --adm-shadow-btn: inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(30,27,46,.22), 0 8px 16px -8px rgba(91,63,168,.55);
-  --adm-shadow-btn-sun: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(138,82,8,.35), 0 10px 18px -8px rgba(245,165,36,.75);
+  --adm-shadow-rest: 0 0 0 1px rgba(20,17,31,.04), 0 1px 1px rgba(20,17,31,.04), 0 10px 24px -12px rgba(20,17,31,.16), inset 0 1px 0 #fff;
+  --adm-shadow-raised: 0 0 0 1px rgba(3,138,67,.08), 0 2px 3px rgba(20,17,31,.05), 0 18px 32px -14px rgba(3,138,67,.34), inset 0 1px 0 #fff;
+  --adm-shadow-pressed: inset 0 2px 5px rgba(20,17,31,.16), inset 0 0 0 1px rgba(20,17,31,.06);
+  --adm-shadow-btn: inset 0 1px 0 rgba(255,255,255,.28), 0 1px 2px rgba(20,17,31,.22), 0 8px 16px -8px rgba(3,138,67,.55);
+  --adm-shadow-btn-sun: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(122,92,7,.35), 0 10px 18px -8px rgba(255,200,30,.75);
 
   --adm-duration-reflex: 120ms;
   --adm-duration-action: 240ms;
@@ -646,10 +671,10 @@
   background: var(--adm-page);
   -webkit-font-smoothing: antialiased;
 }
-/* Page: warm lavender with a faint brand-purple wash behind the top of the content. */
+/* Page: light grey with a faint green wash behind the top of the content. */
 .adm-page {
   background:
-    radial-gradient(ellipse 70% 340px at 50% 0, rgba(91,63,168,.085), transparent 72%),
+    radial-gradient(ellipse 70% 340px at 50% 0, rgba(5,190,85,.085), transparent 72%),
     var(--adm-page);
 }
 .adm h1, .adm h2, .adm h3, .adm .font-display {
@@ -707,7 +732,7 @@
 .adm-fade { animation: adm-fade 160ms ease-out; }
 .adm-rise { animation: adm-rise 220ms var(--ease-out-strong); }
 @keyframes adm-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-.adm-skel { background: linear-gradient(90deg, #EFECF6 25%, #F7F5FB 50%, #EFECF6 75%); background-size: 200% 100%; animation: adm-shimmer 1.4s linear infinite; border-radius: 6px; }
+.adm-skel { background: linear-gradient(90deg, #E2E0EC 25%, #F2F1F6 50%, #E2E0EC 75%); background-size: 200% 100%; animation: adm-shimmer 1.4s linear infinite; border-radius: 6px; }
 
 /* Native selects still used on a few screens: match the custom dropdown. */
 .adm select {
@@ -719,8 +744,8 @@
   padding: 0 2.25rem 0 0.875rem;
   font-size: 14px;
 }
-.adm select:hover { background-color: #EEECF4; }
-.adm select:focus { outline: none; border-color: var(--color-brand-purple); box-shadow: 0 0 0 4px rgba(91,63,168,.1); }
+.adm select:hover { background-color: #E2E0EC; }
+.adm select:focus { outline: none; border-color: var(--color-gradia-deep); box-shadow: 0 0 0 4px rgba(5,190,85,.14); }
 
 /* ===== Learner: welcome banner decoration ===== */
 @keyframes ev-bob {
@@ -844,3 +869,37 @@
 @media (prefers-reduced-motion: reduce) {
   .ev-platinum-text { animation: none; background: none; color: #8A8F98; -webkit-text-fill-color: #8A8F98; }
 }
+
+/* Gradia landing tokens (scoped) */
+.landing {
+  --g-green: #05BE55;
+  --g-deep: #038A43;
+  --g-ink: #14111F;
+  --g-yellow: #FFC81E;
+  --g-mint: #E7F9EE;
+  --g-mint-wash: #DDF6E7;
+  --g-cream: #FFF4CF;
+  --g-peach: #FFE6DE;
+  --g-sky-mint: #E3F6F1;
+  --g-font-head: 'Encode Sans', 'Lexend', system-ui, sans-serif;
+  --g-font-body: 'Lexend', system-ui, sans-serif;
+  font-family: var(--g-font-body);
+  font-size: 18px;
+  color: var(--g-ink);
+}
+.landing h1, .landing h2, .landing h3 { font-family: var(--g-font-head); font-weight: 600; letter-spacing: -0.02em; }
+
+/* Gradia brand helpers */
+:root {
+  --gradia-green: #05BE55;
+  --gradia-deep: #038A43;
+  --gradia-mint: #E7F9EE;
+  --gradia-mint-dark: #D2F0DF;
+  --gradia-ink: #14111F;
+  --gradia-yellow: #FFC81E;
+}
+.font-encode { font-family: 'Encode Sans', sans-serif; }
+.font-lexend { font-family: 'Lexend', sans-serif; }
+
+.font-accent { font-family: var(--font-accent); font-weight: 700; }
+.font-heading { font-family: var(--font-heading); font-weight: 600; }

@@ -9,7 +9,7 @@ const W = (template, mode, idea) => ({ template, mode, idea });
 export const WAYS_GRADE_3 = {
   "3C1": {
     ways: {
-      A: W("drag", "sort", "A queue at a bus stop. Drag Vibe to stand 4th. Tap the 3rd hen in a race. Items differ in look so position is the only clue."),
+      A: W("drag", "sort", "A queue at a bus stop. Drag a child to stand 4th. Tap the 3rd hen in a race. Items differ in look so position is the only clue."),
       B: W("tap", "pick", "A row of boxes with the first and last marked. Tap the box in a given position. A strip showing \"between\" positions."),
       C: W("story", "drag", "Finishing places in a race, floors of a building, seats in a matatu, the line at school assembly."),
     },
@@ -23,7 +23,7 @@ export const WAYS_GRADE_3 = {
   },
   "3W1": {
     ways: {
-      A: W("drag", "group", "Vibe walks a long trail. Counting jumps by hundreds, then tens, then ones near the target, so a long count never takes forever."),
+      A: W("drag", "group", "A child walks a long trail. Counting jumps by hundreds, then tens, then ones near the target, so a long count never takes forever."),
       B: W("draw", "line", "A number line that zooms from hundreds to tens to ones. The hundred chart extended across several pages."),
       C: W("story", "drag", "Counting beans in sacks of 100, a bus fare meter, pages of a thick book."),
     },
@@ -92,7 +92,7 @@ export const WAYS_GRADE_3 = {
     ways: {
       A: W("drag", "build", "Drag word tiles to build \"forty-seven\" from \"forty\" and \"seven\". Then build from letters."),
       B: W("tap", "pick", "A chart of tens words (twenty to ninety) and ones words. Match numeral, blocks and word."),
-      C: W("story", "drag", "A receipt, a recipe, a sign, a note from Vibe."),
+      C: W("story", "drag", "A receipt, a recipe, a sign, a note from the app."),
     },
     hard: ["tricky spellings (forty, fifty)", "fourteen against forty", "seventeen against seventy", "word to numeral and numeral to word"],
     stepBack: ["2W5"],
@@ -103,7 +103,7 @@ export const WAYS_GRADE_3 = {
   },
   "3W7": {
     ways: {
-      A: W("drag", "build", "Vibe leaps from hundred-stone to hundred-stone. Each landing lights up and the digit that changes glows."),
+      A: W("drag", "build", "A child leaps from hundred-stone to hundred-stone. Each landing lights up and the digit that changes glows."),
       B: W("draw", "line", "A zoomed-out number line to 1,000. Jump arcs of 100 on the extended chart."),
       C: W("story", "drag", "Sacks of 100, stickers in bundles of 100."),
     },
@@ -171,7 +171,7 @@ export const WAYS_GRADE_3 = {
     ways: {
       A: W("drag", "group", "Stack strips of halves, quarters and eighths over each other. Tap the longer piece."),
       B: W("tap", "pick", "Fraction strips side by side with the same whole. Order three pieces from smallest to biggest."),
-      C: W("story", "drag", "Vibe gets a quarter of a cake and a friend gets an eighth. Who has more?"),
+      C: W("story", "drag", "A child gets a quarter of a cake and a friend gets an eighth. Who has more?"),
     },
     hard: ["three pieces to order", "fractions of different shaped wholes drawn the same size", "one piece against two smaller pieces (1/4 against two 1/8)"],
     stepBack: ["3F1"],
@@ -258,7 +258,7 @@ export const WAYS_GRADE_3 = {
   },
   "3A7": {
     ways: {
-      A: W("drag", "group", "Vibe sets a rule (start 100, add 50). The child extends it on stepping stones. Later the child picks the start and the jump."),
+      A: W("drag", "group", "A child sets a rule (start 100, add 50). The child extends it on stepping stones. Later the child picks the start and the jump."),
       B: W("draw", "line", "A table of terms and a number line. The child fills in and checks it against the rule."),
       C: W("story", "drag", "A saving plan: start with 100, add 50 each week. Rows of bricks growing by the same amount."),
     },
@@ -338,7 +338,7 @@ export const WAYS_GRADE_3 = {
   },
   "3M2": {
     ways: {
-      A: W("drag", "build", "Vibe tells a story and the child builds it: 7 plates of 4 sweets, dragging groups into place, then counts all."),
+      A: W("drag", "build", "The app tells a story and the child builds it: 7 plates of 4 sweets, dragging groups into place, then counts all."),
       B: W("tap", "pick", "A bar of equal parts and an array drawn from the story. Tap the sentence that matches."),
       C: W("story", "drag", "Days in 4 weeks, wheels on 6 bikes, 5 shelves of 8 books."),
     },

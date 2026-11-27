@@ -5,9 +5,9 @@
 const WOOD = '#C58A3C'
 const WOOD_DARK = '#8A5A1E'
 const BAND = '#DC2626'
-const PURPLE = '#5B3FA8'
-const PURPLE_DEEP = '#46308A'
-const SUN = '#F5A524'
+const GREEN = '#038A43'
+const GREEN_DEEP = '#026B34'
+const SUN = '#FFC81E'
 
 /** One loose stick. */
 export const StickArt = ({ className = '' }: { className?: string }) => (
@@ -61,7 +61,7 @@ export const CubeArt = ({ className = '' }: { className?: string }) => (
 export const RodArt = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 24 100" className={className} aria-hidden>
     {Array.from({ length: 10 }, (_, i) => (
-      <rect key={i} x="2" y={2 + i * 9.6} width="20" height="9" rx="1.5" fill={PURPLE} stroke="#fff" strokeWidth="1.2" />
+      <rect key={i} x="2" y={2 + i * 9.6} width="20" height="9" rx="1.5" fill={GREEN} stroke="#fff" strokeWidth="1.2" />
     ))}
   </svg>
 )
@@ -69,7 +69,7 @@ export const RodArt = ({ className = '' }: { className?: string }) => (
 /** A flat: ten rods side by side (a 10 by 10 square), a hundred. */
 export const FlatArt = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 100 100" className={className} aria-hidden>
-    <rect x="1" y="1" width="98" height="98" rx="4" fill={PURPLE_DEEP} />
+    <rect x="1" y="1" width="98" height="98" rx="4" fill={GREEN_DEEP} />
     {Array.from({ length: 10 }, (_, r) =>
       Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={3 + c * 9.5} y={3 + r * 9.5} width="8.3" height="8.3" rx="1" fill="#8E73D6" />)
     )}
@@ -77,7 +77,7 @@ export const FlatArt = ({ className = '' }: { className?: string }) => (
 )
 
 /**
- * A thousand cube: ten flats stacked, a big 10 by 10 by 10 block (a thousand). Same purple and squares as the flat, drawn as a
+ * A thousand cube: ten flats stacked, a big 10 by 10 by 10 block (a thousand). Same green and squares as the flat, drawn as a
  * cube so it looks bigger than a hundred: you can see the front, the top and the side.
  */
 export const ThousandArt = ({ className = '' }: { className?: string }) => (
@@ -93,7 +93,7 @@ export const ThousandArt = ({ className = '' }: { className?: string }) => (
       <line key={`s${i}`} x1="98" y1={22 + (i + 1) * 9} x2="112" y2={6 + (i + 1) * 9} stroke="#8E73D6" strokeWidth="0.7" opacity="0.8" />
     ))}
     {/* front */}
-    <rect x="8" y="22" width="90" height="90" rx="2" fill={PURPLE_DEEP} />
+    <rect x="8" y="22" width="90" height="90" rx="2" fill={GREEN_DEEP} />
     {Array.from({ length: 10 }, (_, r) =>
       Array.from({ length: 10 }, (_, c) => <rect key={`${r}-${c}`} x={9 + c * 9} y={23 + r * 9} width="7.6" height="7.6" rx="1" fill="#8E73D6" />)
     )}

@@ -20,7 +20,7 @@ export type SubjectTheme = {
 }
 
 const families: Record<string, Omit<SubjectTheme, 'icon'>> = {
-  purple: { solid: '#5B3FA8', tint: '#EFECF6', deep: '#5B3FA8' },
+  green: { solid: '#05BE55', tint: '#E7F9EE', deep: '#038A43' },
   sky: { solid: '#3D8BDB', tint: '#E3EFFB', deep: '#2B6CB0' },
   sun: { solid: '#F5A524', tint: '#FEF1D9', deep: '#8A5208' },
   mint: { solid: '#1FA79A', tint: '#DDF3F0', deep: '#0F6B5E' },
@@ -29,7 +29,7 @@ const families: Record<string, Omit<SubjectTheme, 'icon'>> = {
 }
 
 const rules: { match: RegExp; icon: Icon; family: keyof typeof families }[] = [
-  { match: /math|numer|arith/i, icon: Calculator, family: 'purple' },
+  { match: /math|numer|arith/i, icon: Calculator, family: 'green' },
   { match: /english|literacy|reading|writing/i, icon: BookOpen, family: 'sky' },
   { match: /kiswahili|kiswa|language|translate/i, icon: Translate, family: 'sun' },
   { match: /environment|nature|agri|social/i, icon: Leaf, family: 'mint' },

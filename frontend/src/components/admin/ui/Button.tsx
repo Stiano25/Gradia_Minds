@@ -7,13 +7,13 @@ type Size = 'sm' | 'md'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-brand-purple text-white shadow-[var(--adm-shadow-btn)] hover:bg-[#4E3593] disabled:bg-brand-purple-40 disabled:shadow-none',
+    'bg-gradia-deep text-white shadow-[var(--adm-shadow-btn)] hover:bg-[#026B34] disabled:bg-gradia-green/30 disabled:shadow-none',
   /** The most clickable thing on a page: sun with ink text (8.2:1). */
-  sun: 'bg-brand-sun text-brand-ink shadow-[var(--adm-shadow-btn-sun)] hover:bg-[#FFB43A] disabled:opacity-50 disabled:shadow-none',
+  sun: 'bg-gradia-yellow text-brand-ink shadow-[var(--adm-shadow-btn-sun)] hover:bg-[#FFB43A] disabled:opacity-50 disabled:shadow-none',
   secondary:
-    'bg-white text-brand-ink shadow-adm-card hover:bg-brand-purple-10 disabled:text-adm-muted',
-  ghost: 'text-brand-ink hover:bg-brand-purple-10 disabled:text-adm-muted',
-  danger: 'bg-[#B4233C] text-white shadow-[var(--adm-shadow-btn)] hover:bg-[#9B1D33] disabled:opacity-50 disabled:shadow-none',
+    'bg-white text-brand-ink shadow-adm-card hover:bg-gradia-mint disabled:text-adm-muted',
+  ghost: 'text-brand-ink hover:bg-gradia-mint disabled:text-adm-muted',
+  danger: 'bg-gradia-error text-white shadow-[var(--adm-shadow-btn)] hover:bg-gradia-error-text disabled:opacity-50 disabled:shadow-none',
 }
 const sizes: Record<Size, string> = {
   sm: 'h-8 px-3 text-[13px] gap-1.5',

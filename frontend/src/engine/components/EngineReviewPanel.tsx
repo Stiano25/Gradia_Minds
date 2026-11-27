@@ -10,13 +10,13 @@ export const EngineReviewPanel = ({ plan }: { plan: EngineLessonPlan }) => {
   const [open, setOpen] = useState<number | null>(groups.length ? 0 : null)
 
   return (
-    <div className="space-y-3 rounded-[16px] border-2 border-violet-200 bg-violet-50/60 p-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <p className="text-xs font-bold uppercase tracking-wide text-violet-800">Teaching engine</p>
+    <div className="space-y-3 rounded-[16px] border-2 border-gradia-mint-dark bg-gradia-mint p-4" style={{ fontFamily: 'Manrope, sans-serif' }}>
+      <p className="text-xs font-bold uppercase tracking-wide text-gradia-deep">Teaching engine</p>
       {groups.length === 0 ? (
         <p className="text-sm text-slate-700">The engine had no method for this lesson's outcomes. It uses AI questions only.</p>
       ) : (
         groups.map((g, i) => (
-          <div key={i} className="rounded-xl border border-violet-200 bg-white p-3 space-y-2">
+          <div key={i} className="rounded-xl border border-gradia-mint-dark bg-white p-3 space-y-2">
             <button
               type="button"
               onClick={() => setOpen(open === i ? null : i)}
@@ -24,7 +24,7 @@ export const EngineReviewPanel = ({ plan }: { plan: EngineLessonPlan }) => {
               aria-expanded={open === i}
             >
               <span className="text-sm font-semibold text-slate-900">{g.outcome}</span>
-              <span className="shrink-0 text-xs font-bold text-violet-700">{open === i ? 'Hide' : 'Play'}</span>
+              <span className="shrink-0 text-xs font-bold text-gradia-deep">{open === i ? 'Hide' : 'Play'}</span>
             </button>
             <p className="text-xs text-slate-600">
               {g.show ? `Watch me: ${itemSum(g.show)}` : ''}

@@ -1,4 +1,4 @@
-import { VibeBubble } from '@/components/learner/player/VibeBubble'
+import { FeedbackBubble } from '@/components/learner/player/FeedbackBubble'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ALONE_LINE, MODE_LABELS, ALL_MODES, isChildTurn, type OfferedMode } from '../core/modes'
 import { usePulse, useGuide } from '../core/guide'
@@ -465,8 +465,8 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
         type="button"
         ref={reg(`num:${ref}`)}
         onClick={() => onNumberTap(tok)}
-        className={`${tight ? 'ml-0.5 pl-1.5' : 'mx-0.5 px-1.5'} inline-block rounded-lg font-brand font-bold underline decoration-dotted underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
-          isHot ? 'bg-brand-sun text-brand-ink' : found ? 'bg-brand-purple-soft text-brand-purple ring-2 ring-brand-purple' : 'text-brand-purple'
+        className={`${tight ? 'ml-0.5 pl-1.5' : 'mx-0.5 px-1.5'} inline-block rounded-lg font-heading font-bold underline decoration-dotted underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${
+          isHot ? 'bg-gradia-yellow text-gradia-ink' : found ? 'bg-gradia-mint text-gradia-deep ring-2 ring-gradia-deep' : 'text-gradia-deep'
         }`}
       >
         {tok.text}
@@ -480,7 +480,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     return (
       <p
         key={si}
-        className={`font-brand-body text-xl font-semibold leading-relaxed text-brand-ink sm:text-2xl ${glowQ && si === qIdx ? 'rounded-xl bg-brand-sun-soft px-2 ring-4 ring-brand-sun/60' : ''}`}
+        className={`font-body text-xl font-semibold leading-relaxed text-gradia-ink sm:text-2xl ${glowQ && si === qIdx ? 'rounded-xl bg-gradia-warning-soft px-2 ring-4 ring-gradia-yellow/60' : ''}`}
       >
         {s.tokens.map((tok, ti) => {
           const key = `${si}.${ti}`
@@ -496,7 +496,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                 type="button"
                 ref={askable ? reg('ask') : undefined}
                 onClick={() => (childStep === 'what_asked' ? (onWordTap(tok), onAskTap(si, tok)) : onWordTap(tok))}
-                className={`${tight ? 'ml-0.5 pl-1' : 'mx-0.5 px-1'} inline-block rounded-lg font-bold text-brand-purple underline decoration-brand-sun decoration-4 underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}
+                className={`${tight ? 'ml-0.5 pl-1' : 'mx-0.5 px-1'} inline-block rounded-lg font-bold text-gradia-deep underline decoration-gradia-yellow decoration-4 underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60`}
               >
                 {tok.text}
               </button>
@@ -508,7 +508,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                 type="button"
                 ref={askable ? reg('ask') : undefined}
                 onClick={() => onAskTap(si, tok)}
-                className="inline rounded-md hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                className="inline rounded-md hover:bg-gradia-mint focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
               >
                 {tok.text}
               </button>
@@ -526,11 +526,11 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
     const shown = isUnknown ? revealed : level <= 1 || level >= 6 || (showSum ? prog.built.includes(role) || revealed : false)
     const value = shown ? String(story.numbers[role]) : '?'
     const canTap = childStep === 'build' && level <= 1 && !isUnknown
-    const cls = `inline-flex min-h-14 min-w-14 items-center justify-center rounded-xl border-2 px-2 font-brand text-3xl font-bold ${
-      hot.roles.includes(role) ? 'border-brand-sun bg-brand-sun ring-4 ring-brand-sun/60 text-brand-ink' : isUnknown && shown ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : shown ? 'border-brand-purple/40 bg-white text-brand-ink' : 'border-dashed border-slate-300 bg-white text-slate-400'
-    } ${level <= 1 && !isUnknown && prog.built.includes(role) ? 'ring-4 ring-brand-purple/40' : ''}`
+    const cls = `inline-flex min-h-14 min-w-14 items-center justify-center rounded-xl border-2 px-2 font-heading text-3xl font-bold ${
+      hot.roles.includes(role) ? 'border-gradia-yellow bg-gradia-yellow ring-4 ring-gradia-yellow/60 text-gradia-ink' : isUnknown && shown ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : shown ? 'border-gradia-deep/40 bg-white text-gradia-ink' : 'border-dashed border-slate-300 bg-white text-slate-400'
+    } ${level <= 1 && !isUnknown && prog.built.includes(role) ? 'ring-4 ring-gradia-deep/40' : ''}`
     return canTap ? (
-      <button key={role} type="button" ref={reg(`sum:${role}`)} onClick={() => onSumSlot(role)} className={`${cls} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60`}>
+      <button key={role} type="button" ref={reg(`sum:${role}`)} onClick={() => onSumSlot(role)} className={`${cls} focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60`}>
         {value}
       </button>
     ) : (
@@ -545,10 +545,10 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   const frames = level >= 6 ? buildFrames(story, thingWord, order) : []
   const showChips = childStep === 'build' && level >= 2
   const wordCard = card ? (
-    <div className="flex items-center gap-3 rounded-2xl border-2 border-brand-purple bg-white p-3" role="status">
+    <div className="flex items-center gap-3 rounded-2xl border-2 border-gradia-deep bg-white p-3" role="status">
       <CueIcon cue={card.pictureCue} />
       <div className="min-w-0 flex-1">
-        <p className="font-brand text-xl font-bold text-brand-ink">{card.word}</p>
+        <p className="font-heading text-xl font-bold text-gradia-ink">{card.word}</p>
         <p className="text-base text-slate-700">{card.meaning}</p>
         {card.caution ? <p className="text-sm text-slate-500">{card.caution}</p> : null}
       </div>
@@ -561,7 +561,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
   return (
     <div className="space-y-3">
       <RoutineRow steps={steps} current={mode === 'idle' || finished ? -1 : stepIdx} done={finished || (mode === 'show' && walk.finished) ? steps.length : mode === 'idle' ? 0 : stepIdx} />
-      <VibeBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
+      <FeedbackBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
 
       {level >= 2 && (
         <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
@@ -569,7 +569,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
             <p className="text-sm font-extrabold uppercase tracking-wider text-slate-500">{storyContext.setting}</p>
           ) : null}
           {shownSentences.map((_, si) => sentenceView(si))}
-          {level === 2 && <p className="font-brand-body text-xl font-semibold text-brand-ink sm:text-2xl">{story.question}</p>}
+          {level === 2 && <p className="font-body text-xl font-semibold text-gradia-ink sm:text-2xl">{story.question}</p>}
           {level >= 2 && level <= 5 && story.wordChips.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1" aria-label="Words to know">
               <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Words</span>
@@ -581,7 +581,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                     setCard(WORD_BANK_BY_ID.get(c.id) ?? null)
                     flash(hotForWord(story.storyType, c.id, unknownRole))
                   }}
-                  className="min-h-9 rounded-full border-2 border-brand-sun bg-brand-sun-soft px-3 text-base font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+                  className="min-h-9 rounded-full border-2 border-gradia-yellow bg-gradia-warning-soft px-3 text-base font-bold text-gradia-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
                 >
                   {c.word}
                 </button>
@@ -595,7 +595,7 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
       <div className="flex flex-wrap items-start justify-center gap-2 rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100 p-3" aria-label="The sum">
         {slotView(order[0])}
         <span className="flex min-w-12 flex-col items-center gap-1">
-          <span className={`flex h-14 items-center font-brand text-3xl font-bold ${hot.sign ? 'rounded-xl bg-brand-sun px-2 ring-4 ring-brand-sun/60' : 'text-brand-purple'}`}>{signShown ? signChar : '?'}</span>
+          <span className={`flex h-14 items-center font-heading text-3xl font-bold ${hot.sign ? 'rounded-xl bg-gradia-yellow px-2 ring-4 ring-gradia-yellow/60' : 'text-gradia-deep'}`}>{signShown ? signChar : '?'}</span>
           {chip1 ? (
             <button
               type="button"
@@ -603,14 +603,14 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
                 setCard(WORD_BANK_BY_ID.get(chip1.id) ?? null)
                 flash(hotForWord(story.storyType, chip1.id, unknownRole))
               }}
-              className="min-h-9 rounded-full border-2 border-brand-sun bg-brand-sun-soft px-3 text-base font-bold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+              className="min-h-9 rounded-full border-2 border-gradia-yellow bg-gradia-warning-soft px-3 text-base font-bold text-gradia-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
             >
               {chip1.word}
             </button>
           ) : null}
         </span>
         {slotView(order[1])}
-        <span className="flex h-14 items-center font-brand text-3xl font-bold text-brand-purple">=</span>
+        <span className="flex h-14 items-center font-heading text-3xl font-bold text-gradia-deep">=</span>
         {slotView(order[2])}
       </div>
 
@@ -625,9 +625,9 @@ export const WordProblem = ({ item, modes = ALL_MODES, representation, allowNew 
           {frames.map((f) => {
             const filled = prog.blanks.includes(f.role)
             return (
-              <p key={f.role} className="font-brand-body text-xl font-semibold text-brand-ink sm:text-2xl">
+              <p key={f.role} className="font-body text-xl font-semibold text-gradia-ink sm:text-2xl">
                 {f.before}
-                <span className={`${/^[.,?!;:]/.test(f.after) ? 'ml-1' : 'mx-1'} inline-block min-w-12 rounded-lg border-2 px-2 text-center font-brand font-bold ${filled ? 'border-brand-purple bg-brand-purple-soft text-brand-purple' : 'border-dashed border-slate-300 text-slate-300'}`}>
+                <span className={`${/^[.,?!;:]/.test(f.after) ? 'ml-1' : 'mx-1'} inline-block min-w-12 rounded-lg border-2 px-2 text-center font-heading font-bold ${filled ? 'border-gradia-deep bg-gradia-mint text-gradia-deep' : 'border-dashed border-slate-300 text-slate-300'}`}>
                   {filled ? story.numbers[f.role] : '__'}
                 </span>
                 {f.after}

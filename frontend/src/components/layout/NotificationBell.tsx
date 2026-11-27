@@ -85,9 +85,9 @@ export const NotificationBell = () => {
   const getIcon = (type: AppNotification['type']) => {
     switch (type) {
       case 'curriculum':
-        return <BookOpen className="w-4 h-4 text-indigo-600" />
+        return <BookOpen className="w-4 h-4 text-gradia-deep" />
       case 'lesson':
-        return <Notebook className="w-4 h-4 text-purple-600" />
+        return <Notebook className="w-4 h-4 text-gradia-deep" />
       case 'badge':
         return <Award className="w-4 h-4 text-amber-600" />
       case 'quiz':
@@ -133,7 +133,7 @@ export const NotificationBell = () => {
                   Notifications
                 </h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 text-indigo-700">
+                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradia-mint-dark text-gradia-deep">
                     {unreadCount} new
                   </span>
                 )}
@@ -144,7 +144,7 @@ export const NotificationBell = () => {
                   <button
                     type="button"
                     onClick={markAllAsRead}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 px-2 py-1 rounded-lg hover:bg-indigo-50 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gradia-deep hover:text-gradia-deep px-2 py-1 rounded-lg hover:bg-gradia-mint transition-colors cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     Mark read
@@ -179,7 +179,7 @@ export const NotificationBell = () => {
                     key={item.id}
                     onClick={() => toggleRead(item.id)}
                     className={`p-3.5 sm:p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
-                      !item.read ? 'bg-indigo-50/40' : ''
+                      !item.read ? 'bg-gradia-mint/40' : ''
                     }`}
                   >
                     <div className="p-2 rounded-xl bg-white border border-slate-200 shrink-0 shadow-xs">
@@ -203,7 +203,7 @@ export const NotificationBell = () => {
                       </p>
                     </div>
                     {!item.read && (
-                      <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0 mt-1.5" />
+                      <span className="w-2 h-2 rounded-full bg-gradia-green shrink-0 mt-1.5" />
                     )}
                   </div>
                 ))
@@ -213,7 +213,7 @@ export const NotificationBell = () => {
             {/* Footer */}
             <div className="p-2.5 bg-slate-50/80 border-t border-slate-100 text-center">
               <span className="text-[10px] text-slate-400 font-medium">
-                EduVibe Activity Feed • Updated in real-time
+                Gradia Minds Activity Feed • Updated in real-time
               </span>
             </div>
           </motion.div>

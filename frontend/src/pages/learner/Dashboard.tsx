@@ -164,7 +164,7 @@ export const LearnerDashboard = () => {
                 <button
                   type="button"
                   onClick={handlePrintReport}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ev-blue text-white text-sm font-semibold hover:brightness-105 print:hidden"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ev-blue text-gradia-ink text-sm font-semibold hover:brightness-105 print:hidden"
                   style={{ fontFamily: 'Manrope, sans-serif' }}
                 >
                   <Download className="w-4 h-4" />
@@ -188,7 +188,7 @@ export const LearnerDashboard = () => {
                     </p>
                   )}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="rounded-ev-sm bg-ev-blue-soft border border-indigo-100 p-3">
+                    <div className="rounded-ev-sm bg-ev-blue-soft border border-gradia-mint-dark p-3">
                       <div className="flex items-center gap-2 text-ev-blue-edge mb-1">
                         <BookOpen className="w-4 h-4" />
                         <span className="text-[10px] font-bold uppercase tracking-wide">Tracked</span>
@@ -209,8 +209,8 @@ export const LearnerDashboard = () => {
                       </div>
                       <p className="text-2xl font-black text-ev-ink">{report.summary.inProgress}</p>
                     </div>
-                    <div className="rounded-ev-sm bg-violet-50 border border-violet-100 p-3">
-                      <div className="flex items-center gap-2 text-violet-700 mb-1">
+                    <div className="rounded-ev-sm bg-gradia-mint border border-gradia-mint-dark p-3">
+                      <div className="flex items-center gap-2 text-gradia-deep mb-1">
                         <span className="text-[10px] font-bold uppercase tracking-wide">Avg score</span>
                       </div>
                       <p className="text-2xl font-black text-ev-ink">

@@ -1,7 +1,7 @@
 import { useRef, useState, type ComponentProps } from 'react'
 import { FocusShell, ModePill, PlayShell, ProgressDots, Stage, SunButton, focusText } from '@/components/learner/FocusShell'
 import { EngineTool } from './EngineTool'
-import { VibeBubble } from '@/components/learner/player/VibeBubble'
+import { FeedbackBubble } from '@/components/learner/player/FeedbackBubble'
 import type { StepResult } from '../core/types'
 import { MODE_LABELS } from '../core/modes'
 import { pickLine } from '../core/shortLine'
@@ -14,7 +14,7 @@ import { hasWaysSpec } from '../ways/WaysTool'
 import { ActivityBar, ActivityProgressContext } from '../core/ActivityProgress'
 import { SectionCelebration } from './SectionCelebration'
 
-/** A 10-question activity: 3 sections of 4, 4 and 2 questions; Vibe celebrates after question 4 and 8. */
+/** A 10-question activity: 3 sections of 4, 4 and 2 questions; the lesson celebrates after question 4 and 8. */
 const CELEBRATE_MARKS = [4, 8]
 const SECTION_CELEBRATION_MS = 1800
 const FINAL_CELEBRATION_MS = 2600
@@ -168,7 +168,7 @@ export const EngineLessonBlock = ({
       if (breakAtEnd) setBreaking(true)
       else onDone?.()
     } else if (sectioned && !step.ball && step.section !== undefined && steps[index + 1].section !== step.section) {
-      // a section just ended: Vibe celebrates in the centre for a moment, then the next section starts
+      // a section just ended: the lesson celebrates in the centre for a moment, then the next section starts
       setCelebrating(true)
       window.setTimeout(() => {
         setCelebrating(false)
@@ -208,8 +208,8 @@ export const EngineLessonBlock = ({
 
   if (focus) {
     const text = focusText(focus.young)
-    // extra support: a turn gets Vibe's hint (the worked intro line) up front instead of waiting for a miss
-    // a 'watch' step is a "do it together" turn here: the tool runs in try mode (target pointed out), Vibe says one short line
+    // extra support: a turn gets the lesson's hint (the worked intro line) up front instead of waiting for a miss
+    // a 'watch' step is a "do it together" turn here: the tool runs in try mode (target pointed out), the lesson says one short line
     const together = step.kind === 'watch'
     const nar = step.item.narration
     const bubbleText = together
@@ -238,12 +238,12 @@ export const EngineLessonBlock = ({
             {hasSide ? (
               <div className="flex flex-col gap-[10px] max-md:order-2 max-md:mt-[10px] md:gap-3 lg:min-h-0 lg:w-[clamp(280px,28%,420px)] lg:shrink-0 lg:overflow-y-auto [@media(min-height:800px)]:gap-5">
                 {step.rescue ? (
-                  <p className={`font-lexend font-semibold text-[#5B3FA8] ${text} [@media(max-height:799px)]:lg:!text-[20px]`} data-engine-rescue>
+                  <p className={`font-body font-semibold text-[#038A43] ${text} [@media(max-height:799px)]:lg:!text-[20px]`} data-engine-rescue>
                     Let's look at an easier one together.
                   </p>
                 ) : null}
-                {bubbleText ? <VibeBubble text={bubbleText} tone="hint" /> : null}
-                {story ? <p className={`font-lexend font-semibold text-[#1E1B2E] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
+                {bubbleText ? <FeedbackBubble text={bubbleText} tone="hint" /> : null}
+                {story ? <p className={`font-body font-semibold text-[#14111F] ${text} [@media(max-height:799px)]:lg:!text-[20px]`}>{story}</p> : null}
               </div>
             ) : null}
             <div className="flex min-w-0 flex-1 flex-col max-md:order-1 max-md:min-h-[max(100%,300px)] max-md:shrink-0 md:min-h-0">
@@ -268,23 +268,23 @@ export const EngineLessonBlock = ({
     <SystemDrivenContext.Provider value={systemDriven}>
     <div className="space-y-4" data-engine-step={step.kind}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-800">
+        <span className="rounded-full bg-gradia-mint px-3 py-1 text-sm font-bold text-gradia-deep">
           {systemDriven ? (step.kind === 'watch' ? 'Watch' : 'Your turn') : step.kind === 'watch' ? MODE_LABELS.show : step.kind === 'solo' ? MODE_LABELS.alone : MODE_LABELS.try} · {index + 1} of {steps.length}
         </span>
       </div>
       {step.rescue ? (
-        <p className="text-base font-semibold text-violet-700" data-engine-rescue>
+        <p className="text-base font-semibold text-gradia-deep" data-engine-rescue>
           Let's look at an easier one together.
         </p>
       ) : null}
       {story ? <p className="text-lg font-semibold text-slate-800">{story}</p> : null}
       {step.kind === 'watch' && step.item.narration ? (
-        <div className="space-y-2 rounded-2xl bg-violet-50 p-4" data-engine-narration>
-          {step.item.narration.intro ? <p className="font-brand text-xl font-bold text-ev-ink sm:text-2xl">{step.item.narration.intro}</p> : null}
+        <div className="space-y-2 rounded-2xl bg-gradia-mint p-4" data-engine-narration>
+          {step.item.narration.intro ? <p className="font-heading text-xl font-bold text-ev-ink sm:text-2xl">{step.item.narration.intro}</p> : null}
           {step.item.narration.lines.length > 0 ? (
             <ul className="space-y-1">
               {step.item.narration.lines.map((line, i) => (
-                <li key={i} className="text-lg font-semibold text-violet-800 sm:text-xl">
+                <li key={i} className="text-lg font-semibold text-gradia-deep sm:text-xl">
                   {line}
                 </li>
               ))}

@@ -1,14 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
-import { Button } from '@/components/ui/Button'
-import { Input } from '@/components/ui/Input'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { BackgroundBeams } from '@/components/aceternity/BackgroundBeams'
-import { Spotlight } from '@/components/aceternity/Spotlight'
-import { InfiniteMovingCards, type MovingCard } from '@/components/aceternity/InfiniteMovingCards'
-import { GraduationCap, Lock, ShieldCheck } from 'lucide-react'
+import { AuthShell } from './ui/AuthShell'
+import { GoSubmit } from './ui/GoButton'
 
 export const Signup = () => {
   const navigate = useNavigate()
@@ -18,32 +13,12 @@ export const Signup = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [grade, setGrade] = useState('')
+  const [grade, setGrade] = useState(() => new URLSearchParams(window.location.search).get('grade') ?? '')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [done, setDone] = useState(false)
 
   const [isParentRole, setIsParentRole] = useState(false)
-
-  const testimonials = useMemo<MovingCard[]>(
-    () => [
-      {
-        quote: 'It’s the first time parents actually understand the progress report without a meeting.',
-        name: 'Head of Academics',
-        role: 'Private School • Nairobi',
-      },
-      {
-        quote: 'The dashboard is calm, fast, and makes follow‑ups feel obvious.',
-        name: 'Class Teacher',
-        role: 'Upper Primary',
-      },
-      {
-        quote: 'Weekly highlights changed how we support at home. It’s simple and actionable.',
-        name: 'Parent',
-        role: 'Grade 6',
-      },
-    ],
-    []
-  )
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -83,6 +58,8 @@ export const Signup = () => {
       )
 
       const targetPath = response.user.role === 'admin' ? '/admin' : response.user.role === 'parent' ? '/parent' : '/learner'
+      setDone(true)
+      await new Promise((r) => setTimeout(r, 650))
       navigate(targetPath)
     } catch (err: any) {
       console.error('Registration error:', err)
@@ -95,184 +72,105 @@ export const Signup = () => {
   }
 
   return (
-    <div className="min-h-screen premium-mesh text-text-primary relative overflow-hidden">
-      <BackgroundBeams />
-      <Spotlight />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
-        <div className="flex items-center justify-between gap-3">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl gradient-primary flex items-center justify-center shadow-glow">
-              <GraduationCap className="w-6 h-6 text-white" />
+    <AuthShell line="Make your account.">
+      <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="name" className="g-label">Full name</label>
+              <input
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Mary Wanjiku"
+                className="g-input"
+                required
+              />
             </div>
             <div>
-              <p className="text-sm font-extrabold tracking-tight text-gradient leading-none">EduVibe</p>
-              <p className="text-[11px] text-text-tertiary">School ↔ Home, beautifully connected</p>
+              <label htmlFor="email" className="g-label">Email</label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="e.g. mary@example.com"
+                className="g-input"
+                required
+              />
             </div>
-          </Link>
-
-          <Link to="/login" className="text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors">
-            Already have an account? <span className="text-primary-600">Sign in</span>
-          </Link>
-        </div>
-
-        <div className="mt-8 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
-          {/* Left: brand & social proof */}
-          <StaggeredEntry className="space-y-4">
-            <div className="glassmorphic-card p-5 sm:p-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary-100 bg-white/70 px-3 py-1 text-[11px] font-semibold text-text-secondary">
-                <GraduationCap className="w-3.5 h-3.5 text-primary-500" />
-                Create your EduVibe account
-              </div>
-              <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-text-primary">
-                Start seeing progress as a <span className="text-gradient">story</span>, not a spreadsheet.
-              </h1>
-              <p className="mt-2 text-sm text-text-secondary max-w-md">
-                Demo signup logs you in instantly. You can explore the learner dashboard right away.
-              </p>
-
-              <div className="mt-5 grid grid-cols-2 gap-3 text-[12px] text-text-secondary">
-                <div className="rounded-2xl border border-white/60 bg-white/70 px-4 py-3">
-                  <p className="font-semibold text-text-primary">Fast</p>
-                  <p className="text-[11px] text-text-tertiary mt-0.5">Takes under 30 seconds</p>
-                </div>
-                <div className="rounded-2xl border border-white/60 bg-white/70 px-4 py-3">
-                  <p className="font-semibold text-text-primary">Private</p>
-                  <p className="text-[11px] text-text-tertiary mt-0.5">Clear, minimal data</p>
-                </div>
-              </div>
-
-              <div className="mt-5 flex items-center gap-2 text-[11px] text-text-tertiary">
-                <ShieldCheck className="w-4 h-4 text-success-600" />
-                Your demo account is stored in session only (logout clears it).
-              </div>
-            </div>
-
-            <div className="hidden lg:block">
-              <InfiniteMovingCards items={testimonials} />
-            </div>
-          </StaggeredEntry>
-
-          {/* Right: form */}
-          <StaggeredEntry>
-            <div className="glassmorphic-card p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4 mb-5">
-                <div>
-                  <p className="text-xs font-semibold text-text-tertiary uppercase tracking-[0.18em]">Sign up</p>
-                  <p className="mt-1 text-lg font-bold text-text-primary">Create your account</p>
-                </div>
-                <div className="h-10 w-10 rounded-2xl bg-primary-50 border border-primary-100 flex items-center justify-center">
-                  <Lock className="w-5 h-5 text-primary-600" />
-                </div>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <Input
-                  label="Full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Mary Wanjiku"
-                  className="px-4 py-3 text-sm"
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="password" className="g-label">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a password"
+                  className="g-input"
                   required
                 />
-                <Input
-                  label="Email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="e.g. mary@example.com"
-                  className="px-4 py-3 text-sm"
+              </div>
+              <div>
+                <label htmlFor="confirm" className="g-label">Confirm</label>
+                <input
+                  id="confirm"
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Repeat password"
+                  className="g-input"
                   required
                 />
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <Input
-                    label="Password"
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Create a password"
-                    className="px-4 py-3 text-sm"
-                    required
-                  />
-                  <Input
-                    label="Confirm"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repeat password"
-                    className="px-4 py-3 text-sm"
-                    required
-                  />
-                </div>
-
-                {/* Role Switcher */}
-                <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-xl">👨‍👩‍👧</span>
-                    <div>
-                      <p className="text-xs font-bold text-slate-800">Register as a Parent / Guardian</p>
-                      <p className="text-[11px] text-slate-500">Access children's progress reports and teacher tips</p>
-                    </div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={isParentRole}
-                    onChange={(e) => setIsParentRole(e.target.checked)}
-                    className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-text-primary mb-2">
-                    {isParentRole ? "Child's Primary Grade (Optional)" : 'Grade *'}
-                  </label>
-                  <select
-                    value={grade}
-                    onChange={(e) => setGrade(e.target.value)}
-                    className="w-full px-4 py-3 rounded-2xl bg-white border-2 border-primary-100 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all outline-none text-sm"
-                    required={!isParentRole}
-                  >
-                    <option value="">{isParentRole ? "Select your child's grade (optional)" : 'Select your grade'}</option>
-                    <option value="K">Kindergarten</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
-                      <option key={g} value={String(g)}>
-                        Grade {g}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {error && (
-                  <div className="p-3 rounded-2xl border border-red-100 bg-red-50 text-red-700 text-[12px]">
-                    {error}
-                  </div>
-                )}
-
-                <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? 'Creating...' : 'Create account'}
-                </Button>
-
-                <p className="text-[11px] text-text-tertiary leading-relaxed">
-                  By signing up, you agree to use this demo responsibly. This project is in development.
-                </p>
-              </form>
-
-              <div className="mt-5 pt-4 border-t border-primary-50 flex items-center justify-between text-[12px]">
-                <Link to="/" className="text-text-secondary hover:text-text-primary transition-colors">
-                  Back to landing
-                </Link>
-                <Link to="/login" className="font-semibold text-primary-600 hover:text-primary-700 transition-colors">
-                  Sign in instead
-                </Link>
               </div>
             </div>
-          </StaggeredEntry>
-        </div>
-      </div>
-    </div>
+
+            {/* Role Switcher */}
+            <label className="flex items-center gap-3 min-h-14 rounded-2xl bg-gradia-mint px-4 py-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isParentRole}
+                onChange={(e) => setIsParentRole(e.target.checked)}
+                className="w-[26px] h-[26px] shrink-0 rounded-lg accent-gradia-green cursor-pointer"
+              />
+              <span className="text-base">
+                <span className="block font-encode font-semibold text-[17px]">Register as a Parent / Guardian</span>
+                See your child’s progress and tips.
+              </span>
+            </label>
+
+            <div>
+              <label htmlFor="grade" className="g-label">
+                {isParentRole ? "Child's Primary Grade (Optional)" : 'Grade *'}
+              </label>
+              <select
+                id="grade"
+                value={grade}
+                onChange={(e) => setGrade(e.target.value)}
+                className="g-input"
+                required={!isParentRole}
+              >
+                <option value="">{isParentRole ? "Select your child's grade (optional)" : 'Select your grade'}</option>
+                <option value="K">Kindergarten</option>
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
+                  <option key={g} value={String(g)}>
+                    Grade {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {error && (
+              <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-gradia-error bg-gradia-error-soft text-gradia-error-text text-base">
+                {error}
+              </div>
+            )}
+
+            <GoSubmit loading={loading} done={done}>Make my account</GoSubmit>
+          </form>
+
+      <p className="mt-6 text-base">
+        <Link to="/login" className="text-gradia-deep font-semibold underline-offset-4 hover:underline">I have an account</Link>
+      </p>
+    </AuthShell>
   )
 }
-
-
-
-

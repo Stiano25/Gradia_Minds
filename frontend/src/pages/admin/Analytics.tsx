@@ -21,15 +21,15 @@ type AnalyticsPayload = {
   quizzes: { total: number }
 }
 
-/** Brand palette for charts: purple leads, sun warms, accents follow. */
-const CHART = ['#5B3FA8', '#F5A524', '#3D8BDB', '#1FA79A', '#C23A7B']
-const AXIS = { fill: '#6B6780', fontSize: 12, fontFamily: 'Lexend, sans-serif' }
+/** Brand palette for charts: green leads, yellow warms, ink and greys follow. */
+const CHART = ['#05BE55', '#FFC81E', '#14111F', '#B5B1C7', '#038A43']
+const AXIS = { fill: '#4A465C', fontSize: 12, fontFamily: 'Lexend, sans-serif' }
 const tooltipStyle = {
   borderRadius: 12,
   border: 'none',
-  background: '#1E1B2E',
+  background: '#14111F',
   color: '#FFFFFF',
-  boxShadow: '0 16px 40px -12px rgba(30,27,46,0.4)',
+  boxShadow: '0 16px 40px -12px rgba(20,17,31,0.4)',
   fontFamily: 'Lexend, sans-serif',
   fontSize: 13,
 }
@@ -70,7 +70,7 @@ export const AdminAnalytics = () => {
   const status = data
     ? [
         { name: 'Approved', n: data.lessons.approved, bar: 'bg-brand-mint' },
-        { name: 'Needs review', n: data.lessons.pending, bar: 'bg-brand-sun' },
+        { name: 'Needs review', n: data.lessons.pending, bar: 'bg-gradia-yellow' },
         { name: 'Rejected', n: data.lessons.rejected, bar: 'bg-brand-berry' },
       ]
     : []
@@ -86,10 +86,10 @@ export const AdminAnalytics = () => {
           Array.from({ length: 4 }).map((_, i) => <Skel key={i} className="h-[94px] rounded-[18px]" />)
         ) : (
           <>
-            <StatCard label="Learners" value={data.users.learners} note={`${data.users.total} users in total`} icon={UsersThree} tint="#E3EFFB" deep="#2B6CB0" />
-            <StatCard label="Lessons" value={data.lessons.total} note={`${data.lessons.aiGenerated} made by AI, ${data.lessons.manual} by hand`} icon={Books} tint="#EFECF6" deep="#5B3FA8" />
-            <StatCard label="Approved lessons" value={data.lessons.approved} note={`of ${data.lessons.total}`} icon={CheckCircle} tint="#DDF3F0" deep="#0F6B5E" />
-            <StatCard label="Quizzes" value={data.quizzes.total} note={`${data.notes.total} notes`} icon={Exam} tint="#FEF1D9" deep="#8A5208" />
+            <StatCard label="Learners" value={data.users.learners} note={`${data.users.total} users in total`} icon={UsersThree} tint="#F2F1F6" deep="#14111F" />
+            <StatCard label="Lessons" value={data.lessons.total} note={`${data.lessons.aiGenerated} made by AI, ${data.lessons.manual} by hand`} icon={Books} tint="#E7F9EE" deep="#038A43" />
+            <StatCard label="Approved lessons" value={data.lessons.approved} note={`of ${data.lessons.total}`} icon={CheckCircle} tint="#D2F0DF" deep="#026B34" />
+            <StatCard label="Quizzes" value={data.quizzes.total} note={`${data.notes.total} notes`} icon={Exam} tint="#FFF4CF" deep="#7A5C07" />
           </>
         )}
       </div>
@@ -105,10 +105,10 @@ export const AdminAnalytics = () => {
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={byGrade} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-                      <CartesianGrid vertical={false} stroke="#F0EEF5" />
+                      <CartesianGrid vertical={false} stroke="#F2F1F6" />
                       <XAxis dataKey="grade" axisLine={false} tickLine={false} tick={AXIS} dy={8} />
                       <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={AXIS} />
-                      <Tooltip cursor={{ fill: '#F4F1FB' }} contentStyle={tooltipStyle} />
+                      <Tooltip cursor={{ fill: '#E7F9EE' }} contentStyle={tooltipStyle} />
                       <Bar dataKey="count" name="Lessons" radius={[8, 8, 0, 0]} maxBarSize={40}>
                         {byGrade.map((_, i) => (
                           <Cell key={i} fill={CHART[i % CHART.length]} />
@@ -169,7 +169,7 @@ export const AdminAnalytics = () => {
                       {s.n} <span className="text-[12px]">of {total}</span>
                     </span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-brand-purple-10">
+                  <div className="h-2 overflow-hidden rounded-full bg-gradia-mint">
                     <div
                       className={`h-full rounded-full ${s.bar} transition-[width] duration-500 ease-out`}
                       style={{ width: `${total ? (s.n / total) * 100 : 0}%` }}

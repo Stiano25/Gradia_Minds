@@ -5,6 +5,6 @@ export const StepButton = ({ className = '', ...props }: ButtonHTMLAttributes<HT
   <button
     type="button"
     {...props}
-    className={`inline-flex min-h-14 items-center justify-center rounded-full bg-brand-purple px-8 font-outfit text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${className}`}
+    className={`inline-flex min-h-14 items-center justify-center rounded-full bg-gradia-deep px-8 font-heading text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${className}`}
   />
 )

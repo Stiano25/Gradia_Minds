@@ -74,7 +74,7 @@ export const ShareBoard = ({
                 const p = L.slot(i, k)
                 return <ThingAt key={k} id={thing.id} x={p.x} y={p.y + off} size={L.size} />
               })}
-              {label !== undefined && <Badge x={c.x + L.r * 0.78} y={c.y - L.r * 0.78 + off} text={label} tone="purple" />}
+              {label !== undefined && <Badge x={c.x + L.r * 0.78} y={c.y - L.r * 0.78 + off} text={label} tone="green" />}
             </g>
           )
         })}
@@ -89,7 +89,7 @@ export const ShareBoard = ({
                 const p = L.slot(i, k)
                 return <ThingAt key={k} id={thing.id} x={p.x} y={p.y + off + L.r * 0.1} size={L.size * 0.9} />
               })}
-              <Badge x={c.x + L.r * 0.78} y={c.y - L.r * 0.78 + off} text={String(i + 1)} tone={i === bags - 1 ? 'sun' : 'purple'} />
+              <Badge x={c.x + L.r * 0.78} y={c.y - L.r * 0.78 + off} text={String(i + 1)} tone={i === bags - 1 ? 'sun' : 'green'} />
             </g>
           )
         })}

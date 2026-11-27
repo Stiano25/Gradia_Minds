@@ -25,7 +25,7 @@ const plain = (s: string) => s.replace(/\*/g, '')
 
 /**
  * A Grade 1 step on the exercise templates. The step's teaching way (item.way) picks the template and mode (item.template,
- * item.wayMode, from backend/engine/skillMap/waysGrade1.js); the step spec says what is on the board. Plays Start, Vibe's
+ * item.wayMode, from backend/engine/skillMap/waysGrade1.js); the step spec says what is on the board. Plays Start, the lesson's
  * demo, one turn together and three alone, and reports a step_result for every try, so mastery works as before. The way
  * travels on the item; LearnPath posts it with the round.
  */

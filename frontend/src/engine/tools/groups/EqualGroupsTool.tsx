@@ -88,11 +88,11 @@ export const EqualGroupsTool = ({ task = 'groups_equal', n, b, grade = 1, seed =
           const colour = GROUP_COLOURS[i % GROUP_COLOURS.length]
           return (
             <g key={groupId(i)}>
-              <circle cx={c.x} cy={c.y} r={L.r} fill={lit ? '#FFF3D6' : '#fff'} stroke={colour} strokeWidth={1.2} />
+              <circle cx={c.x} cy={c.y} r={L.r} fill={lit ? '#FFF4CF' : '#fff'} stroke={colour} strokeWidth={1.2} />
               {target === groupId(i) && <Ring x={c.x} y={c.y} r={L.r + 1.6} />}
-              {run.labels[groupId(i)] !== undefined && <Badge x={c.x + L.r * 0.78} y={c.y - L.r * 0.78} text={run.labels[groupId(i)]} tone={count && i === scene.n - 1 ? 'sun' : 'purple'} />}
+              {run.labels[groupId(i)] !== undefined && <Badge x={c.x + L.r * 0.78} y={c.y - L.r * 0.78} text={run.labels[groupId(i)]} tone={count && i === scene.n - 1 ? 'sun' : 'green'} />}
               {make && (
-                <text x={c.x} y={c.y + L.r + 6} textAnchor="middle" fontSize={5.4} fontWeight={700} fill={INK} className="font-brand">
+                <text x={c.x} y={c.y + L.r + 6} textAnchor="middle" fontSize={5.4} fontWeight={700} fill={INK} className="font-heading">
                   {moved ? scene.b : scene.sizes[i]}
                 </text>
               )}
@@ -108,7 +108,7 @@ export const EqualGroupsTool = ({ task = 'groups_equal', n, b, grade = 1, seed =
             return (
               <g key={id}>
                 {target === id && <Ring x={p.x} y={p.y} r={L.size * 0.7} />}
-                {isMoving && picked && <circle cx={p.x} cy={p.y} r={L.size * 0.66} fill="#FFF3D6" stroke="#F5A524" strokeWidth={0.8} aria-hidden />}
+                {isMoving && picked && <circle cx={p.x} cy={p.y} r={L.size * 0.66} fill="#FFF4CF" stroke="#FFC81E" strokeWidth={0.8} aria-hidden />}
                 <Glide id={scene.thing.id} x={p.x} y={p.y} size={L.size} dx={dst.x - p.x} dy={dst.y - p.y} moved={isMoving && moved} />
               </g>
             )

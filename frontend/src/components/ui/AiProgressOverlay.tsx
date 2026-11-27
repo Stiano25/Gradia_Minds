@@ -58,17 +58,17 @@ export const AiProgressOverlay = ({
   return (
     <div className="adm fixed inset-0 z-[200] flex items-center justify-center p-4" role="alertdialog" aria-busy="true" aria-live="polite">
       <div className="adm-fade absolute inset-0 bg-brand-ink/55" />
-      <div className="adm-pop relative w-full max-w-md rounded-2xl bg-white p-8 shadow-[0_24px_64px_rgba(30,27,46,0.25)]">
+      <div className="adm-pop relative w-full max-w-md rounded-2xl bg-white p-8 shadow-[0_24px_64px_rgba(20,17,31,0.25)]">
         <h2 className="text-[20px] font-semibold">{title}</h2>
         {subtitle && <p className="mt-1 text-[14px] text-adm-muted">{subtitle}</p>}
 
         <div className="mt-6 flex items-baseline justify-between">
           <p className="text-[14px]">{message}</p>
-          <p className="tnum font-display text-[20px] font-semibold text-brand-purple">{displayPercent}%</p>
+          <p className="tnum font-display text-[20px] font-semibold text-gradia-deep">{displayPercent}%</p>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-brand-purple-10">
+        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-gradia-mint">
           <div
-            className="h-full rounded-full bg-brand-purple transition-[width] duration-500 ease-out"
+            className="h-full rounded-full bg-gradia-deep transition-[width] duration-500 ease-out"
             style={{ width: `${displayPercent}%` }}
           />
         </div>

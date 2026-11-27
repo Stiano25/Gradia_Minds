@@ -2,7 +2,7 @@ import { MODE_LABELS, type OfferedMode, type ToolMode } from '../../core/modes'
 import type { PlaceValueNumbers, PlaceValueTask } from '../../packs/maths/placeValue/items'
 import { toolButtonMain, toolButtonQuiet, toolButtonSide, type ToolEvent, type ToolSay } from '../events'
 import { ModeControls } from '../../core/SystemDriven'
-import { VibeBubble } from '@/components/learner/player/VibeBubble'
+import { FeedbackBubble } from '@/components/learner/player/FeedbackBubble'
 
 /** What every place value tool takes. */
 export type PlaceValueToolProps = {
@@ -23,10 +23,10 @@ export type PlaceValueToolProps = {
 /** The title line and the sentence under it. */
 export const ToolTitle = ({ title, say }: { title: React.ReactNode; say: ToolSay }) => (
   <>
-    <div className="font-brand text-3xl font-bold text-brand-ink sm:text-4xl" aria-live="polite">
+    <div className="font-heading text-3xl font-bold text-gradia-ink sm:text-4xl" aria-live="polite">
       {title}
     </div>
-    <VibeBubble text={say.text} tone={say.tone === 'good' ? 'praise' : say.tone === 'bad' ? 'soft' : 'ask'} />
+    <FeedbackBubble text={say.text} tone={say.tone === 'good' ? 'praise' : say.tone === 'bad' ? 'soft' : 'ask'} />
   </>
 )
 
@@ -74,4 +74,4 @@ export const ModeButtons = ({
 
 /** Words for the answer buttons: a number, with its words under it when asked. */
 export const answerButtonClass =
-  'min-h-12 min-w-16 rounded-full border-2 border-brand-purple bg-white px-4 font-brand text-2xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white'
+  'min-h-12 min-w-16 rounded-full border-2 border-gradia-deep bg-white px-4 font-heading text-2xl font-bold text-gradia-deep hover:bg-gradia-mint focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 disabled:border-slate-200 disabled:text-slate-300 disabled:hover:bg-white'
