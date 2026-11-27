@@ -1,14 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  TrendingUp,
-  CheckCircle2,
-  Printer,
-  ArrowRight,
-  Flame,
-  Star,
-  AlertCircle,
-} from 'lucide-react'
+import { TrendUp as TrendingUp, CheckCircle as CheckCircle2, Printer, ArrowRight, Star, WarningCircle as AlertCircle } from '@phosphor-icons/react'
 import {
   ResponsiveContainer,
   LineChart,
@@ -27,13 +19,16 @@ import {
 } from 'recharts'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
-import { useGamificationStore } from '@/store/useGamificationStore'
+import { useRewardsStore } from '@/store/useRewardsStore'
 import { StatCardSkeleton } from '@/components/ui/Skeleton'
 import type { LearnerProgressReport } from '@/types/api'
 
 export const LearnerProgress = () => {
   const { user } = useAuthStore()
-  const { xp, streakDays, level, levelTitle } = useGamificationStore()
+  const { totalStars, weekLessons, weeklyGoal, loaded: rewardsLoaded, load: loadRewards } = useRewardsStore()
+  useEffect(() => {
+    if (!rewardsLoaded) void loadRewards()
+  }, [rewardsLoaded, loadRewards])
   const [report, setReport] = useState<LearnerProgressReport | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -65,7 +60,7 @@ export const LearnerProgress = () => {
     { lesson: 'Word Problems', score: 95 },
   ]
 
-  // CBC Core Competencies Radar Data
+  // Core Competencies Radar Data
   const competencyRadarData = [
     { subject: 'Critical Thinking', value: 85, fullMark: 100 },
     { subject: 'Communication', value: 90, fullMark: 100 },
@@ -75,7 +70,7 @@ export const LearnerProgress = () => {
     { subject: 'Collaboration', value: 80, fullMark: 100 },
   ]
 
-  // CBC Performance Levels Distribution
+  // Performance Levels Distribution
   const performanceLevelsData = [
     { level: 'Exceeding (EE)', count: 6, color: '#10B981' },
     { level: 'Meeting (ME)', count: 9, color: '#6366F1' },
@@ -92,7 +87,7 @@ export const LearnerProgress = () => {
       {/* Header Banner */}
       <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 via-blue-500 to-cyan-400 flex items-center justify-center text-white font-extrabold text-2xl shadow-md border-b-4 border-indigo-700">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-gradia-green to-gradia-green flex items-center justify-center text-gradia-ink font-extrabold text-2xl shadow-md border-b-4 border-gradia-deep">
             {user?.name?.charAt(0) || 'L'}
           </div>
           <div>
@@ -103,12 +98,12 @@ export const LearnerProgress = () => {
               >
                 {user?.name || 'Learner'}&apos;s Learning Journey
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gradia-mint-dark text-gradia-deep">
                 Grade {user?.grade || '4'}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-              CBC Competency & Mastery Tracking • Level {level} {levelTitle}
+              Competency & Mastery Tracking
             </p>
           </div>
         </div>
@@ -137,13 +132,13 @@ export const LearnerProgress = () => {
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {/* Card 1: Mastery */}
-          <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-indigo-200 p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-gradia-mint-dark p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-gradia-mint-dark text-gradia-green flex items-center justify-center shrink-0">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
               <p className="text-xs text-slate-500 font-semibold">Average Mastery</p>
-              <h3 className="text-xl sm:text-2xl font-black text-indigo-950">{avgScore}%</h3>
+              <h3 className="text-xl sm:text-2xl font-black text-gradia-ink">{avgScore}%</h3>
             </div>
           </div>
 
@@ -160,27 +155,27 @@ export const LearnerProgress = () => {
             </div>
           </div>
 
-          {/* Card 3: Active Streak */}
+          {/* Card 3: Weekly goal */}
           <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-orange-200 p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
-              <Flame className="w-6 h-6 fill-orange-500" />
+              <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 font-semibold">Study Streak</p>
+              <p className="text-xs text-slate-500 font-semibold">Lessons this week</p>
               <h3 className="text-xl sm:text-2xl font-black text-orange-950">
-                {streakDays} Days
+                {Math.min(weekLessons, weeklyGoal)}/{weeklyGoal}
               </h3>
             </div>
           </div>
 
-          {/* Card 4: Total XP */}
+          {/* Card 4: Stars */}
           <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-amber-200 p-4 sm:p-5 shadow-xs flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-              <Star className="w-6 h-6 fill-amber-400" />
+              <Star className="w-6 h-6 text-amber-400" weight="fill" />
             </div>
             <div>
-              <p className="text-xs text-slate-500 font-semibold">Learner Points</p>
-              <h3 className="text-xl sm:text-2xl font-black text-amber-950">{xp} XP</h3>
+              <p className="text-xs text-slate-500 font-semibold">Stars</p>
+              <h3 className="text-xl sm:text-2xl font-black text-amber-950">{totalStars}</h3>
             </div>
           </div>
         </div>
@@ -240,11 +235,11 @@ export const LearnerProgress = () => {
                 className="text-base font-bold text-slate-800"
                 style={{ fontFamily: 'Manrope, sans-serif' }}
               >
-                CBC Core Competency Radar
+                Core Competency Radar
               </h3>
               <p className="text-xs text-slate-500">Holistic performance across the 7 national pillars</p>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-gradia-mint-dark text-gradia-deep">
               Balanced
             </span>
           </div>
@@ -270,13 +265,13 @@ export const LearnerProgress = () => {
 
       {/* Performance Levels & Focus Areas */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-        {/* CBC Rubric Breakdown */}
+        {/* Rubric Breakdown */}
         <div className="bg-white/80 backdrop-blur-md rounded-3xl border-2 border-slate-200 p-5 shadow-xs lg:col-span-1">
           <h3
             className="text-base font-bold text-slate-800 mb-1"
             style={{ fontFamily: 'Manrope, sans-serif' }}
           >
-            CBC Rubric Levels
+            Performance Levels
           </h3>
           <p className="text-xs text-slate-500 mb-4">Competency evaluation distribution</p>
 
@@ -317,7 +312,7 @@ export const LearnerProgress = () => {
             </div>
             <Link
               to="/learner/recommendations"
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1"
+              className="text-xs font-semibold text-gradia-green hover:text-gradia-deep inline-flex items-center gap-1"
             >
               View all
               <ArrowRight className="w-3.5 h-3.5" />
@@ -342,7 +337,7 @@ export const LearnerProgress = () => {
                 strand: 'English Language',
                 topic: 'Past perfect continuous tense in narrative writing',
                 priority: 'Review',
-                color: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                color: 'bg-gradia-mint text-gradia-deep border-gradia-mint-dark',
               },
             ].map((item, idx) => (
               <div
@@ -363,7 +358,7 @@ export const LearnerProgress = () => {
                   </span>
                   <Link
                     to="/learner/lessons"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs shadow-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradia-green hover:bg-gradia-green-hover text-gradia-ink font-semibold text-xs shadow-xs transition-colors"
                   >
                     <span>Practice</span>
                     <ArrowRight className="w-3.5 h-3.5" />

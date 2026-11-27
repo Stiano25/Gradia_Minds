@@ -102,3 +102,25 @@ test('status: early wrong answers read as struggling, early correct as developin
   assert.equal(statusFromBkt({ correct: false, consecutiveFails: 1, pKnow: 0.1, observations: 1 }), 'struggling');
   assert.equal(statusFromBkt({ correct: true, consecutiveFails: 0, pKnow: 0.45, observations: 1 }), 'developing');
 });
+
+test('twin after a wrong answer counts as two separate observations', () => {
+  const rows = [
+    { id: 'o', correct: false, twinPairId: 'p', twinRole: 'original', twinTriggerReason: 'incorrect' },
+    { id: 't', correct: true, twinPairId: 'p', twinRole: 'twist', twinTriggerReason: 'incorrect' }
+  ];
+  const r = replayBkt(rows);
+  assert.equal(r.observations, 2);
+  const singles = replayBkt([
+    { id: 'o', correct: false },
+    { id: 't', correct: true }
+  ]);
+  assert.equal(r.pKnow, singles.pKnow);
+});
+
+test('twin after a fast correct answer is still one joint observation', () => {
+  const r = replayBkt([
+    { id: 'o', correct: true, twinPairId: 'p', twinRole: 'original', twinTriggerReason: 'fast_correct' },
+    { id: 't', correct: true, twinPairId: 'p', twinRole: 'twist', twinTriggerReason: 'fast_correct' }
+  ]);
+  assert.equal(r.observations, 1);
+});

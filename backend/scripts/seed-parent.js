@@ -18,7 +18,7 @@ async function seedParent() {
     }
 
     console.log('==============================================');
-    console.log('👨‍👩‍👧 EduVibe Parent Account Provisioning');
+    console.log('👨‍👩‍👧 Gradia Minds Parent Account Provisioning');
     console.log('==============================================');
     console.log(`📧 Target Email:    ${email}`);
     console.log(`🔑 Target Password: ${'*'.repeat(Math.min(password.length, 12))}`);

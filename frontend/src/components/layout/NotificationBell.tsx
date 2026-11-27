@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Bell, Check, Sparkles, BookOpen, Award, CheckCircle2, Trash2 } from 'lucide-react'
+import { Bell, Check, Notebook, BookOpen, Medal as Award, CheckCircle as CheckCircle2, Trash as Trash2 } from '@phosphor-icons/react'
 
 export interface AppNotification {
   id: string
@@ -15,7 +15,7 @@ const DEFAULT_ADMIN_NOTIFICATIONS: AppNotification[] = [
   {
     id: 'n-1',
     title: 'Curriculum Framework Loaded',
-    message: 'KICD Term 2 competency strands and performance indicators are active.',
+    message: 'Competency strands and performance indicators are active.',
     time: '10m ago',
     read: false,
     type: 'curriculum',
@@ -38,37 +38,11 @@ const DEFAULT_ADMIN_NOTIFICATIONS: AppNotification[] = [
   },
 ]
 
-const DEFAULT_LEARNER_NOTIFICATIONS: AppNotification[] = [
-  {
-    id: 'l-1',
-    title: 'Learning Streak Active! 🔥',
-    message: 'You have logged in 3 days in a row. Complete 1 more lesson to earn 50 XP!',
-    time: '5m ago',
-    read: false,
-    type: 'badge',
-  },
-  {
-    id: 'l-2',
-    title: 'New Practice Quiz Available',
-    message: 'Test your understanding on "Multiplication & Division" with 5 quick questions.',
-    time: '2h ago',
-    read: false,
-    type: 'quiz',
-  },
-  {
-    id: 'l-3',
-    title: 'Badge Unlocked 🏆',
-    message: 'Congratulations! You earned the "Quick Thinker" badge in Mathematics.',
-    time: '1d ago',
-    read: true,
-    type: 'badge',
-  },
-]
-
-export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
+/** Admin only. Children get no bell, and parents hear through push notifications later. */
+export const NotificationBell = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState<AppNotification[]>(() =>
-    isAdmin ? DEFAULT_ADMIN_NOTIFICATIONS : DEFAULT_LEARNER_NOTIFICATIONS
+    DEFAULT_ADMIN_NOTIFICATIONS
   )
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -111,9 +85,9 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
   const getIcon = (type: AppNotification['type']) => {
     switch (type) {
       case 'curriculum':
-        return <BookOpen className="w-4 h-4 text-indigo-600" />
+        return <BookOpen className="w-4 h-4 text-gradia-deep" />
       case 'lesson':
-        return <Sparkles className="w-4 h-4 text-purple-600" />
+        return <Notebook className="w-4 h-4 text-gradia-deep" />
       case 'badge':
         return <Award className="w-4 h-4 text-amber-600" />
       case 'quiz':
@@ -159,7 +133,7 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
                   Notifications
                 </h3>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 text-indigo-700">
+                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradia-mint-dark text-gradia-deep">
                     {unreadCount} new
                   </span>
                 )}
@@ -170,7 +144,7 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
                   <button
                     type="button"
                     onClick={markAllAsRead}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 px-2 py-1 rounded-lg hover:bg-indigo-50 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gradia-deep hover:text-gradia-deep px-2 py-1 rounded-lg hover:bg-gradia-mint transition-colors cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     Mark read
@@ -194,7 +168,7 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
               {notifications.length === 0 ? (
                 <div className="p-8 text-center flex flex-col items-center justify-center gap-2 text-slate-400">
                   <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center">
-                    <Sparkles className="w-6 h-6 text-slate-400" />
+                    <CheckCircle2 className="w-6 h-6 text-slate-400" />
                   </div>
                   <p className="text-xs font-semibold text-slate-600">All caught up!</p>
                   <p className="text-[11px]">No notifications right now.</p>
@@ -205,7 +179,7 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
                     key={item.id}
                     onClick={() => toggleRead(item.id)}
                     className={`p-3.5 sm:p-4 flex items-start gap-3 hover:bg-slate-50 transition-colors cursor-pointer ${
-                      !item.read ? 'bg-indigo-50/40' : ''
+                      !item.read ? 'bg-gradia-mint/40' : ''
                     }`}
                   >
                     <div className="p-2 rounded-xl bg-white border border-slate-200 shrink-0 shadow-xs">
@@ -229,7 +203,7 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
                       </p>
                     </div>
                     {!item.read && (
-                      <span className="w-2 h-2 rounded-full bg-indigo-600 shrink-0 mt-1.5" />
+                      <span className="w-2 h-2 rounded-full bg-gradia-green shrink-0 mt-1.5" />
                     )}
                   </div>
                 ))
@@ -239,7 +213,7 @@ export const NotificationBell = ({ isAdmin }: { isAdmin: boolean }) => {
             {/* Footer */}
             <div className="p-2.5 bg-slate-50/80 border-t border-slate-100 text-center">
               <span className="text-[10px] text-slate-400 font-medium">
-                EduVibe Activity Feed • Updated in real-time
+                Gradia Minds Activity Feed • Updated in real-time
               </span>
             </div>
           </motion.div>

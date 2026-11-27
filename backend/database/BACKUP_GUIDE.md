@@ -1,6 +1,6 @@
 # Database Backup Guide
 
-This guide covers multiple methods to backup your Supabase PostgreSQL database for EduVibe.
+This guide covers multiple methods to backup your Supabase PostgreSQL database for Gradia Minds.
 
 ## Table of Contents
 1. [Supabase Built-in Backups](#supabase-built-in-backups)
@@ -118,7 +118,7 @@ Create a backup script that can be run manually or scheduled.
 Create `backend/database/backup.ps1`:
 
 ```powershell
-# EduVibe Database Backup Script
+# Gradia Minds Database Backup Script
 # Usage: .\backup.ps1
 
 param(
@@ -189,7 +189,7 @@ Create `backend/database/backup.sh`:
 
 ```bash
 #!/bin/bash
-# EduVibe Database Backup Script
+# Gradia Minds Database Backup Script
 # Usage: ./backup.sh
 
 set -e
@@ -471,6 +471,6 @@ psql "$SUPABASE_DB_URL" -c "SELECT pg_size_pretty(pg_database_size('postgres'));
 ---
 
 **Last Updated**: 2024
-**Maintained by**: EduVibe Development Team
+**Maintained by**: Gradia Minds Development Team
 
 

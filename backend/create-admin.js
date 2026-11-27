@@ -20,7 +20,7 @@ async function createOrResetAdmin() {
     }
 
     console.log('==============================================');
-    console.log('🔐 EduVibe Admin Password Reset / Provisioning');
+    console.log('🔐 Gradia Minds Admin Password Reset / Provisioning');
     console.log('==============================================');
     console.log(`📧 Target Email:    ${targetEmail}`);
     console.log(`🔑 Target Password: ${'*'.repeat(Math.min(targetPassword.length, 12))}`);

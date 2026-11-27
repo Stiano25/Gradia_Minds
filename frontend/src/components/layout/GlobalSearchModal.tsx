@@ -1,20 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import {
-  Search,
-  BookOpen,
-  LayoutDashboard,
-  Award,
-  Sparkles,
-  BarChart3,
-  Layers,
-  FileText,
-  HelpCircle,
-  Users,
-  Library,
-  CornerDownLeft,
-} from 'lucide-react'
+import { MagnifyingGlass as Search, SquaresFour as LayoutDashboard, Medal as Award, Lightbulb, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 interface SearchItem {
@@ -39,18 +26,9 @@ const SEARCH_ITEMS: SearchItem[] = [
     role: 'learner',
   },
   {
-    id: 'l-lessons',
-    title: 'CBC Lessons',
-    subtitle: 'Interactive competency-based lessons and activities',
-    path: '/learner/lessons',
-    category: 'Curriculum',
-    icon: BookOpen,
-    role: 'learner',
-  },
-  {
     id: 'l-progress',
     title: 'Learning Analytics & Progress',
-    subtitle: 'Track mastery, study streaks and performance trajectory',
+    subtitle: 'Track mastery, stars and performance trajectory',
     path: '/learner/progress',
     category: 'Navigation',
     icon: BarChart3,
@@ -71,7 +49,7 @@ const SEARCH_ITEMS: SearchItem[] = [
     subtitle: 'AI-tailored next lessons and practice topics',
     path: '/learner/recommendations',
     category: 'Action',
-    icon: Sparkles,
+    icon: Lightbulb,
     role: 'learner',
   },
 
@@ -87,7 +65,7 @@ const SEARCH_ITEMS: SearchItem[] = [
   },
   {
     id: 'a-subjects',
-    title: 'Subjects & CBC Designs',
+    title: 'Subjects & curriculum designs',
     subtitle: 'Manage subjects, upload curriculum PDFs, and extract strands',
     path: '/admin/subjects',
     category: 'Curriculum',
@@ -95,18 +73,9 @@ const SEARCH_ITEMS: SearchItem[] = [
     role: 'admin',
   },
   {
-    id: 'a-lessons',
-    title: 'Lesson Management & AI Generator',
-    subtitle: 'Generate lessons with AI, review and approve drafts',
-    path: '/admin/lessons',
-    category: 'Curriculum',
-    icon: BookOpen,
-    role: 'admin',
-  },
-  {
     id: 'a-strands',
     title: 'Strands & Sub-strands',
-    subtitle: 'CBC competency framework structure by grade',
+    subtitle: 'Curriculum structure by grade',
     path: '/admin/strands',
     category: 'Curriculum',
     icon: Layers,
@@ -245,7 +214,7 @@ export const GlobalSearchModal = ({
           >
             {/* Search Input Bar */}
             <div className="p-4 border-b border-slate-100 flex items-center gap-3 bg-white">
-              <Search className="w-5 h-5 text-indigo-600 shrink-0" />
+              <Search className="w-5 h-5 text-gradia-deep shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -279,7 +248,7 @@ export const GlobalSearchModal = ({
                       onMouseEnter={() => setSelectedIndex(index)}
                       className={`p-3 rounded-2xl flex items-center justify-between gap-3 cursor-pointer transition-colors ${
                         isSelected
-                          ? 'bg-indigo-50 border border-indigo-200/80 text-indigo-950'
+                          ? 'bg-gradia-mint border border-gradia-mint-dark text-gradia-ink'
                           : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
@@ -287,7 +256,7 @@ export const GlobalSearchModal = ({
                         <div
                           className={`p-2 rounded-xl shrink-0 ${
                             isSelected
-                              ? 'bg-indigo-600 text-white'
+                              ? 'bg-gradia-green text-gradia-ink'
                               : 'bg-slate-100 text-slate-500'
                           }`}
                         >
@@ -311,7 +280,7 @@ export const GlobalSearchModal = ({
                           {item.category}
                         </span>
                         {isSelected && (
-                          <CornerDownLeft className="w-3.5 h-3.5 text-indigo-600 hidden sm:block" />
+                          <CornerDownLeft className="w-3.5 h-3.5 text-gradia-deep hidden sm:block" />
                         )}
                       </div>
                     </div>
@@ -323,7 +292,7 @@ export const GlobalSearchModal = ({
             {/* Footer */}
             <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
               <span className="hidden sm:inline">Use ↑ ↓ arrows to navigate, Enter to select</span>
-              <span className="text-indigo-600 font-semibold">EduVibe Quick Navigation</span>
+              <span className="text-gradia-deep font-semibold">Gradia Minds Quick Navigation</span>
             </div>
           </motion.div>
         </div>

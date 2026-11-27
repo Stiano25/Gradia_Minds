@@ -1,7 +1,7 @@
 import { useAuthStore } from '@/store/useAuthStore'
 import { LazyLottie } from '@/components/ui/LazyLottie'
 
-const greetingForNow = () => {
+export const greetingForNow = () => {
   const hour = new Date().getHours()
   if (hour >= 5 && hour < 12) return 'Good morning'
   if (hour >= 12 && hour < 17) return 'Good afternoon'
@@ -9,7 +9,7 @@ const greetingForNow = () => {
 }
 
 /** First given name, keeping hyphenated / double-barrelled tokens intact. */
-const givenName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] || ''
+export const givenName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] || ''
 
 type StripTone = 'page' | 'onColor'
 

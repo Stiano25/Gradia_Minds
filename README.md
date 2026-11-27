@@ -1,4 +1,6 @@
-# Brief for Frank: accounts, consent, payments and parent report for the pilot
+# Gradia Minds
+
+## Pilot brief: accounts, consent, payments and parent reports
 
 Version 2, 27 Nov 2026. From Stiano. Repo: github.com/Stiano25/EduVibe-Ke, branch `main`.
 

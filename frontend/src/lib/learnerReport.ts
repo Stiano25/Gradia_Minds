@@ -34,6 +34,8 @@ export type LearnerReport = {
   learner: { id: string; name?: string | null; email?: string | null; grade?: string | null }
   generatedAt: string
   summary: {
+    stepsFinished?: number
+    stepsTotal?: number
     lessonsTracked: number
     completed: number
     fullyCompleted?: number
@@ -44,6 +46,11 @@ export type LearnerReport = {
     weaknessesCount: number
     attemptCount: number
     accuracyPercent: number | null
+  }
+  stepProgress?: {
+    finished: number
+    total: number
+    sections: Array<{ key: string; title: string; done: number; total: number }>
   }
   masteryCounts: Record<MasteryStatus, number>
   strengths: LearnerReportLesson[]

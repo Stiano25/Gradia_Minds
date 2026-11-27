@@ -1,0 +1,406 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan, type ItemResult } from '@/engine'
+import { FocusShell, ModePill, ProgressDots, GreenButton, SunButton, focusText } from '@/components/learner/FocusShell'
+import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
+import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
+import type { PathMap, PathMapSection, TeachingWay } from '@/types'
+import { BrainBreak } from '@/engine/templates/BrainBreak'
+import { parseGradeNumber } from '@/lib/complexityBands'
+import { useAuthStore } from '@/store/useAuthStore'
+import { useRewardsStore } from '@/store/useRewardsStore'
+import { api } from '@/lib/api'
+import { getPathNextCached, getPathMapCached, invalidateEngine } from '@/lib/learnerEngineCache'
+
+/**
+ * The lesson player where the system decides everything: it fetches one activity at a time from the step path,
+ * plays it, reports how it went and moves on. The child never picks a mode.
+ */
+
+type Why = { decision?: string; text?: string; childPrompt?: string; explanation?: string; correct?: string; reasons?: Record<string, string> }
+type Activity = {
+  stepId: string
+  stageIndex: number
+  showMe: boolean
+  review?: boolean
+  items: EngineLessonItem[]
+  why?: Why
+  title?: string
+  childTitle?: string
+  summary?: string
+}
+type NextResponse = { type: 'none' | 'step' | 'review'; stepId?: string; showMe?: boolean; title?: string; childTitle?: string; summary?: string; showReason?: 'new' | 'struggle' | null; teachingWay?: TeachingWay; activity?: Activity | null }
+type Phase = 'loading' | 'error' | 'none' | 'playing' | 'saving' | 'why' | 'result' | 'break'
+type Result = { done?: boolean; tone?: 'soft' | 'praise'; headline: string; detail: string; title?: string; nextUp?: string; section?: PathMapSection }
+
+const decisionFor = (id?: string) => {
+  if (!id) return null
+  const found = registry.catalog().decisions.find((d) => d.id === id)
+  return found ? { prompt: found.prompt, options: found.options ?? [], rule: found.rule } : null
+}
+
+const WhyQuestion = ({
+  why,
+  onDone,
+  busy,
+  young,
+  header,
+  total,
+}: {
+  why: Why
+  onDone: () => void
+  busy: boolean
+  young: boolean
+  header: string
+  total: number
+}) => {
+  const decision = useMemo(() => decisionFor(why.decision), [why.decision])
+  const [picked, setPicked] = useState<string | null>(null)
+  const [thought, setThought] = useState(false)
+  // a wrong pick gets one gentle try again; after a second wrong pick the right answer is shown and the child moves on
+  const [attempts, setAttempts] = useState(0)
+  const [feedback, setFeedback] = useState('')
+  const answered = decision ? picked !== null : thought
+  const text = focusText(young)
+  const onContinue = () => {
+    if (decision && why.correct && picked !== null && picked !== why.correct) {
+      const tries = attempts + 1
+      setAttempts(tries)
+      if (tries < 2) {
+        setFeedback(why.reasons?.[picked] || 'Not quite. Have another think.')
+        setPicked(null)
+      } else {
+        setPicked(why.correct)
+        setFeedback(`Here is the answer. ${why.reasons?.[why.correct] || decision.rule}`)
+      }
+      return
+    }
+    onDone()
+  }
+  // Engine "tap the picture" decisions carry placeholder options (ids right/other) that mean nothing as cards.
+  // Detected only so it can be reported; the cards are shown exactly as the engine sent them.
+  const placeholderOptions = !!decision && decision.options.length === 2 && decision.options[0].id === 'right' && decision.options[1].id === 'other'
+  return (
+    <FocusShell
+      title={header}
+      center={<ProgressDots index={Math.max(1, total)} total={Math.max(1, total)} />}
+      right={<ModePill label="Think why" tone="green" />}
+      footer={
+        <>
+          <span />
+          <SunButton young={young} onClick={onContinue} disabled={busy || !answered}>
+            Continue
+          </SunButton>
+        </>
+      }
+    >
+      <div className="flex w-full flex-1 flex-col justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(8_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto [@media(min-height:800px)]:gap-[calc(32_*_var(--ev-s))]">
+        <p className="font-lexend text-[max(15px,calc(32_*_var(--ev-s)))] font-semibold leading-tight text-[#14111F]">
+          {why.childPrompt || (decision ? decision.prompt : why.text || 'Think about how you solved it. Why did it work?')}
+        </p>
+        {decision ? (
+          <>
+            <div className="grid gap-[calc(24_*_var(--ev-s))] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]" data-why-placeholder-options={placeholderOptions ? 'true' : undefined}>
+              {decision.options.map((o) => (
+                <button
+                  key={o.id}
+                  type="button"
+                  onClick={() => setPicked(o.id)}
+                  aria-pressed={picked === o.id}
+                  className={`flex min-h-[calc(180_*_var(--ev-s))] items-center justify-center rounded-[calc(28_*_var(--ev-s))] p-[calc(24_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#14111F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#038A43]/40 ${
+                    picked === o.id ? 'border-[3px] border-[#038A43] bg-[#F2F1F6] shadow-[0_5px_0_#038A43]' : 'border-2 border-[#E2E0EC] bg-white shadow-[0_5px_0_#E2E0EC]'
+                  }`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            {feedback ? <p className="w-full rounded-[20px] bg-[#E7F9EE] p-4 font-lexend text-[18px] font-semibold text-[#14111F]">{feedback}</p> : null}
+            {answered && !why.explanation ? <p className={`font-lexend font-semibold text-[#038A43] ${text}`}>{decision.rule}</p> : null}
+          </>
+        ) : !thought ? (
+          <div>
+            <button
+              type="button"
+              onClick={() => setThought(true)}
+              className="min-h-[calc(64_*_var(--ev-s))] w-full rounded-[calc(28_*_var(--ev-s))] border-2 border-[#E2E0EC] bg-white px-[calc(24_*_var(--ev-s))] font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#14111F] shadow-[0_5px_0_#E2E0EC] sm:w-auto"
+            >
+              I thought about it
+            </button>
+          </div>
+        ) : (
+          <p className={`font-lexend font-semibold text-[#038A43] ${text}`}>Great thinking!</p>
+        )}
+        {answered && why.explanation ? <p className={`font-lexend font-semibold text-[#038A43] ${text}`}>{why.explanation}</p> : null}
+      </div>
+    </FocusShell>
+  )
+}
+
+export const LearnPath = () => {
+  const userGrade = useAuthStore((s) => s.user?.grade)
+  const gradeNum = parseGradeNumber(userGrade)
+  const young = !(gradeNum >= 3)
+  const [phase, setPhase] = useState<Phase>('loading')
+  const [error, setError] = useState('')
+  const [activity, setActivity] = useState<Activity | null>(null)
+  const [round, setRound] = useState(0)
+  const [result, setResult] = useState<Result | null>(null)
+  const [retrying, setRetrying] = useState(false)
+  const [teachingWay, setTeachingWay] = useState<TeachingWay | null>(null)
+  const results = useRef<ItemResult[]>([])
+  const itemMeta = useRef<{ mode?: string; way?: 'A' | 'B' | 'C'; tool?: string }[]>([])
+  const lastMissed = useRef<string | null>(null)
+  // activities done since the last brain break: after 2 in a row the next one waits for a break
+  const sitting = useRef(0)
+  // the journey map as it was before the round, to spot a section that has just been finished
+  const prevMap = useRef<PathMap | null>(null)
+  const userId = useAuthStore((s) => s.user?.id)
+  // set when saving a round failed, so "Try again" re-sends it instead of skipping it
+  const [saveFailed, setSaveFailed] = useState(false)
+
+  const load = useCallback(async () => {
+    setPhase('loading')
+    setError('')
+    try {
+      const next = (await getPathNextCached()) as NextResponse
+      if (next.type === 'none' || !next.activity) {
+        setActivity(null)
+        setPhase('none')
+        return
+      }
+      results.current = []
+      itemMeta.current = []
+      if (!prevMap.current) {
+        getPathMapCached()
+          .then((m) => {
+            if (!prevMap.current) prevMap.current = m
+          })
+          .catch(() => {})
+      }
+      setActivity({ ...next.activity, title: next.title ?? next.activity.title, childTitle: next.childTitle ?? next.activity.childTitle, summary: next.summary ?? next.activity.summary })
+      setRetrying(next.showReason ? next.showReason === 'struggle' : !!next.activity.showMe && lastMissed.current === next.activity.stepId)
+      setTeachingWay(next.teachingWay ?? null)
+      setRound((r) => r + 1)
+      setPhase('playing')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong.')
+      setPhase('error')
+    }
+  }, [])
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  // a new card (activity, why question or result) always starts at the top
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [phase])
+
+  const plan = useMemo<EngineLessonPlan | null>(() => {
+    if (!activity) return null
+    return {
+      version: 1,
+      items: activity.items.map((i) => ({ ...i, outcomeIndex: 0, outcome: activity.title || '' })),
+      notEngine: [],
+    }
+    // a new activity always comes with a new round number
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round])
+
+  const finishItems = async () => {
+    if (!activity) return
+    setPhase('saving')
+    const rs = results.current
+    // Whether the step is finished is decided by the server (BKT state, res.finished). This only marks the round clean for stage
+    // progress: a 10-question activity is clean with at most 1 miss and fewer than 3 hinted questions; a short activity (a review) needs every question right.
+    const missed = rs.filter((r) => !r.correct).length
+    const correct = rs.length > 0 && (rs.length >= 8 && !activity.review ? missed <= 1 : missed === 0)
+    // "Nice trying" only when most of the round was wrong; one slip in an otherwise good round is still "Well done"
+    const mostlyRight = rs.length > 0 && rs.filter((r) => r.correct).length / rs.length >= 0.6
+    const hinted = rs.length >= 8 && !activity.review ? rs.filter((r) => r.hinted).length >= 3 : rs.some((r) => r.hinted)
+    const ms = rs.reduce((n, r) => n + (r.ms || 0), 0)
+    const mistakes = rs.flatMap((r) => r.mistakes || [])
+    const way = activity.items.find((i) => i.way)?.way
+    setSaveFailed(false)
+    try {
+      if (activity.review) {
+        await api.learner.postPathReview({ stepId: activity.stepId, correct, hinted, ms, mistakes })
+        invalidateEngine()
+        setResult(
+          correct
+            ? { tone: 'praise', headline: 'You remembered it!', detail: 'Well done.' }
+            : mostlyRight
+              ? { tone: 'praise', headline: 'Well done!', detail: "We'll practise the tricky part again soon." }
+              : { tone: 'soft', headline: 'Good try!', detail: "We'll practise this again soon." }
+        )
+      } else {
+        const items = rs.map((r, i) => {
+          const it = itemMeta.current[i]
+          return {
+            mode: (it?.mode === 'alone' ? 'youDo' : 'weDo') as 'youDo' | 'weDo',
+            ...(it?.way ? { way: it.way } : {}),
+            correct: r.correct,
+            hinted: r.hinted,
+            ...(it?.tool ? { interactionType: it.tool } : {}),
+            ...(r.ms !== undefined ? { ms: r.ms } : {}),
+          }
+        })
+        const res = await api.learner.postPathRound({ stepId: activity.stepId, ...(way ? { way } : {}), correct, hinted, ms, mistakes, items })
+        invalidateEngine()
+        void useRewardsStore.getState().load()
+        lastMissed.current = correct && !hinted ? null : activity.stepId
+        if (res?.steppedBackTo) {
+          setResult({ tone: 'soft', headline: "Let's practise something that helps first", detail: 'Then we will come back to this.' })
+        } else if (res?.finished) {
+          let section: PathMapSection | undefined
+          try {
+            const after = await getPathMapCached(true)
+            const done = newlyCompletedSection(prevMap.current, after)
+            prevMap.current = after
+            if (done && !readCelebrated(userId).includes(done.key)) section = done
+          } catch {
+            // the map is only needed for the section celebration; the normal result still shows
+          }
+          setResult({
+            done: true,
+            headline: 'You did it!',
+            detail: 'You have learned this one. Well done!',
+            title: activity.childTitle || activity.title,
+            nextUp: res?.next?.type && res.next.type !== 'none' ? res.next.childTitle || res.next.title : undefined,
+            section,
+          })
+        } else if (correct && !hinted) {
+          setResult({ tone: 'praise', headline: 'Great job!', detail: 'You got them all right.' })
+        } else if (mostlyRight) {
+          setResult({ tone: 'praise', headline: 'Well done!', detail: "Nearly all right. Let's keep going." })
+        } else {
+          setResult({ tone: 'soft', headline: 'Nice trying!', detail: "Let's keep going, you are getting there." })
+        }
+      }
+      sitting.current += 1
+      setPhase(activity.why && !activity.review ? 'why' : 'result')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save your answers.')
+      setSaveFailed(true)
+      setPhase('error')
+    }
+  }
+
+  const finishWhy = async () => {
+    if (!activity) return
+    setPhase('saving')
+    try {
+      await api.learner.postPathWhy(activity.stepId)
+      invalidateEngine()
+    } catch (err) {
+      console.warn('Could not save the why question:', err)
+    }
+    setPhase('result')
+  }
+
+  // Next: after 2 activities in one sitting a short brain break comes first
+  const goNext = () => {
+    if (sitting.current >= 2) {
+      sitting.current = 0
+      setPhase('break')
+    } else void load()
+  }
+
+  // a finished section is celebrated once, wherever it is seen first
+  useEffect(() => {
+    if (phase === 'result' && result?.section) markSectionCelebrated(userId, result.section.key)
+  }, [phase, result, userId])
+
+  const header = !activity
+    ? ''
+    : activity.review
+      ? 'Quick check'
+      : activity.showMe && retrying
+        ? "Let's try again together"
+        : activity.summary || "Let's play"
+
+  if (phase === 'playing' && activity && plan) {
+    return (
+      <EngineLessonBlock
+        key={`${activity.stepId}-${round}`}
+        plan={plan}
+        systemDriven
+        focus={{ title: header, young }}
+        support={!!teachingWay?.support}
+        breakAtEnd={false}
+        onItemResult={(item, r) => {
+          itemMeta.current.push({ mode: item.mode, way: item.way, tool: item.tool })
+          results.current.push(r)
+        }}
+        onDone={() => void finishItems()}
+      />
+    )
+  }
+
+  if (phase === 'why' && activity?.why) {
+    return <WhyQuestion why={activity.why} onDone={() => void finishWhy()} busy={false} young={young} header={header} total={activity.items.length} />
+  }
+
+  if (phase === 'break') {
+    return (
+      <div className="fixed inset-0 z-50">
+        <BrainBreak onDone={() => void load()} />
+      </div>
+    )
+  }
+
+  return (
+    <FocusShell>
+      <div className="flex w-full flex-1 flex-col items-center justify-center gap-[calc(24_*_var(--ev-s))] py-[calc(24_*_var(--ev-s))] md:min-h-0 md:overflow-y-auto">
+        {phase === 'loading' || phase === 'saving' ? (
+          <p className="py-[calc(64_*_var(--ev-s))] text-center font-lexend text-[max(15px,calc(24_*_var(--ev-s)))] font-semibold text-[#4A465C]" role="status">
+            {phase === 'loading' ? 'Getting your next activity...' : 'Saving...'}
+          </p>
+        ) : null}
+
+        {phase === 'error' ? (
+          <div className="w-full space-y-[calc(20_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] border-[1.5px] border-[#F2F1F6] bg-white p-[calc(32_*_var(--ev-s))] text-center" role="alert">
+            <p className="font-brand text-[max(15px,calc(32_*_var(--ev-s)))] font-extrabold text-[#14111F]">Oops, let's try that again.</p>
+            <p className="font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] text-[#4A465C]">{error}</p>
+            <GreenButton onClick={() => void (saveFailed ? finishItems() : load())}>Try again</GreenButton>
+          </div>
+        ) : null}
+
+        {phase === 'none' ? (
+          <div className="w-full space-y-[calc(12_*_var(--ev-s))] rounded-[calc(28_*_var(--ev-s))] bg-[#F2F1F6] p-[calc(40_*_var(--ev-s))] text-center">
+            <p className="font-brand text-[max(15px,calc(44_*_var(--ev-s)))] font-extrabold leading-tight text-[#14111F]">You've finished everything for now</p>
+            <p className="font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#4A465C]">Great work! Come back soon for more.</p>
+          </div>
+        ) : null}
+
+        {phase === 'result' && result?.done && result.section ? (
+          <SectionCelebrationCard section={result.section} onNext={goNext} />
+        ) : null}
+
+        {phase === 'result' && result?.done && !result.section ? (
+          <div className="relative flex w-full flex-col items-center space-y-[calc(16_*_var(--ev-s))] text-center" role="status">
+            <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(360_*_var(--ev-s))] w-[calc(360_*_var(--ev-s))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F2F1F6]" />
+            <p className="sc-pop relative font-brand text-[max(15px,calc(40_*_var(--ev-s)))] font-extrabold leading-tight text-[#14111F] sm:text-[max(15px,calc(56_*_var(--ev-s)))]">{result.headline}</p>
+            <p className="relative font-lexend text-[max(15px,calc(22_*_var(--ev-s)))] text-[#4A465C]">{result.title || result.detail}</p>
+            {result.nextUp ? <p className="relative font-lexend text-[max(15px,calc(16_*_var(--ev-s)))] text-[#4A465C]">Next up: {result.nextUp}</p> : null}
+            <div className="relative pt-[calc(16_*_var(--ev-s))]">
+              <SunButton young={false} onClick={goNext}>
+                Next
+              </SunButton>
+            </div>
+          </div>
+        ) : null}
+
+        {phase === 'result' && result && !result.done ? (
+          <div className="flex w-full flex-col items-center gap-[calc(24_*_var(--ev-s))] text-center" role="status">
+            <p className="w-full rounded-[20px] bg-[#E7F9EE] p-4 font-lexend text-[18px] font-semibold text-[#14111F]">{`${result.headline} ${result.detail}`}</p>
+            <SunButton young={false} onClick={goNext}>
+              Next
+            </SunButton>
+          </div>
+        ) : null}
+      </div>
+    </FocusShell>
+  )
+}

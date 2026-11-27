@@ -1,4 +1,5 @@
 import type {
+  PathMap,
   User,
   CurriculumDesign,
   Subject,
@@ -6,7 +7,6 @@ import type {
   SubStrand,
   Unit,
   Lesson,
-  LessonVisualBrief,
   Note,
   Quiz,
   LearnerProfile,
@@ -19,17 +19,12 @@ import type {
   UpdateStrandInput,
   CreateSubStrandInput,
   UpdateSubStrandInput,
-  CreateLessonInput,
-  UpdateLessonInput,
   CreateNoteInput,
   UpdateNoteInput,
   CreateQuizInput,
   UpdateQuizInput,
   AuthResponse,
-  QuestionBankEntry,
   PrerequisiteEdge,
-  LessonWithUnlock,
-  NextLessonsResponse,
   SkillMasteryItem,
   ParsePdfResponse,
   LearnerProgressReport,
@@ -71,6 +66,42 @@ export interface SubscriptionStatus {
   children_count: number;
   is_trial: boolean;
   plan: { name: string } | null;
+}
+
+export type SkillMapStep = {
+  id: string
+  grade: number
+  subStrand: string
+  title: string
+  kind: 'core' | 'added' | 'stretch'
+  gap?: string | null
+  stages: { kind: string; tool?: string; storyType?: string }[]
+  why?: { decision?: string; text?: string } | null
+  buildsOn?: string[]
+  outcome?: string
+}
+export type StepContent = {
+  /** Old drafts may still carry showMe and why; the engine now writes those itself and ignores them. Only stories are edited. */
+  showMe?: { stages: { stageIndex: number; intro: string; lines: string[] }[] } | { intro: string; lines: string[] }
+  stories?: { setting: string; names: string[]; thing: string; sentence: string }[]
+  why?: { childPrompt: string; explanation: string }
+}
+export type StepContentRow = {
+  id: string
+  step_id: string
+  version: number
+  status: 'draft' | 'approved' | 'rejected'
+  content: StepContent
+  provider?: string | null
+}
+export type StepContentItem = { stepId: string; latest: StepContentRow | null; approved: StepContentRow | null }
+export type StepContentGenerateResult = { stepId: string; ok: boolean; skipped?: boolean; message?: string; row?: StepContentRow; problems?: string[] }
+/** What the engine writes itself for a step: a sample Show me narration per stage and the why words (read only). */
+export type StepPreview = {
+  stepId: string
+  needsStories: boolean
+  stages: { stageIndex: number; kind: string; tool: string | null; storyType: string | null; narration: { intro: string; lines: string[] } | null; problems: string[] }[]
+  why: { childPrompt: string; explanation: string } | null
 }
 
 class ApiClient {
@@ -142,11 +173,13 @@ class ApiClient {
         code?: string;
         error?: string;
         status?: number;
+        problems?: string[];
       };
       if (error.details) errorObj.details = error.details;
       if (error.hint) errorObj.hint = error.hint;
       if (error.code) errorObj.code = error.code;
       if (error.error) errorObj.error = error.error;
+      if (Array.isArray(error.problems)) errorObj.problems = error.problems;
       errorObj.status = response.status;
       throw errorObj;
     }
@@ -227,41 +260,31 @@ class ApiClient {
     deleteKnowledge: (id: string) =>
       this.request<{ message: string }>(`/admin/knowledge/${id}`, { method: 'DELETE' }),
 
-    listQuestionBank: (params?: {
-      status?: string
-      subStrandId?: string
-      grade?: string
-      subjectId?: string
-      strandId?: string
-      limit?: number
-    }) => {
+
+    // Step content (words for skill-map steps)
+    getSkillMap: () => this.request<{ steps: SkillMapStep[] }>('/admin/skill-map'),
+    getStepPreview: (stepId: string) => this.request<StepPreview>(`/admin/skill-map/${encodeURIComponent(stepId)}/preview`),
+    listStepContent: (params?: { grade?: number | string; subStrand?: string }) => {
       const qs = new URLSearchParams()
-      if (params?.status) qs.set('status', params.status)
-      if (params?.subStrandId) qs.set('subStrandId', params.subStrandId)
-      if (params?.grade) qs.set('grade', params.grade)
-      if (params?.subjectId) qs.set('subjectId', params.subjectId)
-      if (params?.strandId) qs.set('strandId', params.strandId)
-      if (params?.limit) qs.set('limit', String(params.limit))
+      if (params?.grade) qs.set('grade', String(params.grade))
+      if (params?.subStrand) qs.set('subStrand', params.subStrand)
       const suffix = qs.toString() ? `?${qs.toString()}` : ''
-      return this.request<QuestionBankEntry[]>(`/admin/question-bank${suffix}`)
+      return this.request<{ items: StepContentItem[] }>(`/admin/step-content${suffix}`)
     },
-    generateQuestionBank: (subStrandId: string, count?: number) =>
-      this.request<{ generated: number; items: unknown[] }>('/admin/question-bank/generate', {
+    generateStepContent: (body: { stepId: string } | { grade: number; subStrand: string }) =>
+      this.request<{ results: StepContentGenerateResult[] }>('/admin/step-content/generate', {
         method: 'POST',
-        body: JSON.stringify({ subStrandId, count }),
+        body: JSON.stringify(body),
       }),
-    approveQuestionBankEntry: (id: string) =>
-      this.request<QuestionBankEntry>(`/admin/question-bank/${id}/approve`, { method: 'PATCH' }),
-    rejectQuestionBankEntry: (id: string, rejectReason?: string) =>
-      this.request<QuestionBankEntry>(`/admin/question-bank/${id}/reject`, {
-        method: 'PATCH',
-        body: JSON.stringify({ rejectReason }),
+    updateStepContent: (id: string, content: StepContent) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ content }),
       }),
-    editQuestionBankEntry: (id: string, question: Record<string, unknown>) =>
-      this.request<QuestionBankEntry>(`/admin/question-bank/${id}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ question }),
-      }),
+    approveStepContent: (id: string) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}/approve`, { method: 'POST' }),
+    rejectStepContent: (id: string) =>
+      this.request<{ row: StepContentRow }>(`/admin/step-content/${id}/reject`, { method: 'POST' }),
 
     listPrerequisiteEdges: (params?: { status?: string; limit?: number }) => {
       const qs = new URLSearchParams()
@@ -316,159 +339,6 @@ class ApiClient {
 
     // Lessons
     getLessons: () => this.request<Lesson[]>('/admin/lessons'),
-    getLesson: (id: string) => this.request<Lesson>(`/admin/lessons/${id}`),
-    getLessonsByStrand: (strandId: string) => 
-      this.request<Lesson[]>(`/admin/lessons/strand/${strandId}`),
-    getLessonsBySubStrand: (subStrandId: string) => 
-      this.request<Lesson[]>(`/admin/lessons/sub-strand/${subStrandId}`),
-    getLessonsBySubject: (subjectId: string) => 
-      this.request<Lesson[]>(`/admin/lessons/subject/${subjectId}`),
-    getLessonsByStatus: (status: string) => 
-      this.request<Lesson[]>(`/admin/lessons/status/${status}`),
-    createLesson: (data: CreateLessonInput | Omit<Lesson, 'id' | 'createdAt' | 'updatedAt'>) => 
-      this.request<Lesson>('/admin/lessons', { method: 'POST', body: JSON.stringify(data) }),
-    createAIGeneratedLessons: (data: { subStrandId: string; numberOfLessons?: number }) =>
-      this.request<Lesson[]>('/admin/lessons/ai-generate', { method: 'POST', body: JSON.stringify(data) }),
-    createAIGeneratedLessonsStream: async (
-      data: { subStrandId: string; numberOfLessons?: number },
-      onProgress?: (info: { percent: number; message: string }) => void
-    ) => {
-      const token =
-        typeof window !== 'undefined' ? sessionStorage.getItem('token') : null
-      const response = await fetch(
-        `${this.baseUrl}/admin/lessons/ai-generate?stream=1`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'text/event-stream',
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          body: JSON.stringify(data),
-        }
-      )
-
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({ error: 'Request failed' }))
-        throw new Error(error.message || error.error || `HTTP ${response.status}`)
-      }
-
-      if (!response.body) {
-        throw new Error('No response stream from server')
-      }
-
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let buffer = ''
-      let lessons: unknown[] | null = null
-      let lastError: string | null = null
-
-      while (true) {
-        const { done, value } = await reader.read()
-        if (done) break
-        buffer += decoder.decode(value, { stream: true })
-        const parts = buffer.split('\n\n')
-        buffer = parts.pop() || ''
-
-        for (const chunk of parts) {
-          const line = chunk
-            .split('\n')
-            .find((l) => l.startsWith('data:'))
-          if (!line) continue
-          try {
-            const payload = JSON.parse(line.slice(5).trim()) as {
-              type?: string
-              percent?: number
-              message?: string
-              lessons?: unknown[]
-              usage?: {
-                calls?: number
-                inputTokens?: number
-                outputTokens?: number
-              }
-            }
-            if (payload.type === 'progress' || payload.percent != null) {
-              onProgress?.({
-                percent: payload.percent ?? 0,
-                message: payload.message || 'Working…',
-              })
-            }
-            if (payload.type === 'done') {
-              lessons = payload.lessons || []
-              const usage = payload.usage
-              const totalTokens =
-                Number(usage?.inputTokens || 0) + Number(usage?.outputTokens || 0)
-              const usageSummary =
-                usage?.calls != null
-                  ? ` · ${usage.calls} AI calls · ${totalTokens.toLocaleString()} tokens`
-                  : ''
-              onProgress?.({
-                percent: 100,
-                message: `${payload.message || 'Done'}${usageSummary}`,
-              })
-            }
-            if (payload.type === 'error') {
-              lastError = payload.message || 'Generation failed'
-            }
-          } catch {
-            /* ignore malformed SSE chunks */
-          }
-        }
-      }
-
-      if (lastError) throw new Error(lastError)
-      if (!lessons) throw new Error('Generation finished without lessons')
-      return lessons
-    },
-    updateLesson: (id: string, data: UpdateLessonInput | Partial<Lesson>) => 
-      this.request<Lesson>(`/admin/lessons/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-    topUpQuizBank: (id: string) =>
-      this.request<{
-        lesson: Lesson
-        added: number
-        bankSize: number
-        bankStats: Record<string, unknown>
-        reason?: string | null
-        pendingEnqueued?: number
-      }>(`/admin/lessons/${id}/quiz/top-up`, { method: 'POST' }),
-    previewDiagram: (brief: Record<string, unknown>) =>
-      this.request<{ svg: string; diagramType: string }>('/admin/lessons/preview-diagram', {
-        method: 'POST',
-        body: JSON.stringify(brief),
-      }),
-    updateLessonVisuals: (
-      id: string,
-      data: { visualBriefs?: unknown[]; contentBlocks?: unknown[] }
-    ) =>
-      this.request<Lesson>(`/admin/lessons/${id}/visuals`, {
-        method: 'PUT',
-        body: JSON.stringify(data),
-      }),
-    regenerateLessonVisual: (
-      lessonId: string,
-      briefId: string,
-      data?: { instruction?: string; preferredType?: string }
-    ) =>
-      this.request<unknown>(`/admin/lessons/${lessonId}/visuals/${briefId}/regenerate`, {
-        method: 'POST',
-        body: JSON.stringify(data || {}),
-      }),
-    uploadLessonVisual: async (lessonId: string, briefId: string, file: File) => {
-      const form = new FormData()
-      form.append('file', file)
-      return this.request<{ lesson: Lesson; brief: LessonVisualBrief; url: string }>(`/admin/lessons/${lessonId}/visuals/${briefId}/upload`, {
-        method: 'POST',
-        body: form,
-      })
-    },
-    approveLesson: (id: string) => 
-      this.request<Lesson>(`/admin/lessons/${id}/approve`, { 
-        method: 'PATCH'
-      }),
-    rejectLesson: (id: string) => 
-      this.request<Lesson>(`/admin/lessons/${id}/reject`, { method: 'PATCH' }),
-    deleteLesson: (id: string) => 
-      this.request<{ message: string }>(`/admin/lessons/${id}`, { method: 'DELETE' }),
 
     // Notes
     getNotes: () => this.request<Note[]>('/admin/notes'),
@@ -559,27 +429,6 @@ class ApiClient {
       this.request<SubStrand[]>(`/learner/substrands/${strandId}`),
     getSubStrand: (id: string) => this.request<SubStrand>(`/learner/substrand/${id}`),
 
-    // Lessons - approved lessons for a substrand with unlock status
-    getLessons: (substrandId: string) =>
-      this.request<LessonWithUnlock[]>(`/learner/lessons/by-substrand/${substrandId}`),
-    getLesson: (id: string) => this.request<Lesson>(`/learner/lesson/${id}`),
-    // Progress tracking
-    completeLesson: (lessonId: string) => 
-      this.request<{ message: string; completed: boolean }>(`/learner/lessons/${lessonId}/complete`, { method: 'POST' }),
-    
-    updateLessonProgress: (lessonId: string, progress: number) => 
-      this.request<{ message: string; progress: number }>(`/learner/lessons/${lessonId}/progress`, { 
-        method: 'PATCH',
-        body: JSON.stringify({ progress })
-      }),
-    
-    // Get similar lessons from lower grades
-    getSimilarLessons: (lessonId: string) => 
-      this.request<Lesson[]>(`/learner/lessons/${lessonId}/similar`),
-    
-    // Get next lessons in same sub-strand
-    getNextLessons: (lessonId: string) => 
-      this.request<NextLessonsResponse>(`/learner/lessons/${lessonId}/next`),
 
     getProfile: () => this.request<LearnerProfile>('/learner/profile'),
     updateProfile: (data: {
@@ -590,44 +439,23 @@ class ApiClient {
         method: 'PATCH',
         body: JSON.stringify(data),
       }),
-    submitSkillAttempts: (data: {
-      lessonId: string
-      modalityShown?: string
-      answers: { questionId: string; selectedOptionIndex: number }[]
-    }) =>
-      this.request<{ message: string; results?: unknown }>('/learner/skill-attempts', {
-        method: 'POST',
-        body: JSON.stringify(data),
-      }),
-    getScaffold: (lessonId: string) =>
-      this.request<unknown>(`/learner/lessons/${lessonId}/scaffold`),
-    startAdaptiveQuiz: (lessonId: string, retake = false) =>
-      this.request<unknown>(
-        `/learner/lessons/${lessonId}/adaptive-start${retake ? '?retake=1' : ''}`,
-        { method: 'POST' }
-      ),
-    nextAdaptiveQuiz: (
-      lessonId: string,
-      data: {
-        session: Record<string, unknown>
-        selectedOptionIndex: number
-        placedCount?: number
-        submittedValue?: string | number
-        submittedPairs?: number[][]
-        responseTimeMs: number
-      }
-    ) =>
-      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-next`, {
-        method: 'POST',
-        body: JSON.stringify(data),
-      }),
-    getAdaptiveReview: (lessonId: string) =>
-      this.request<unknown>(`/learner/lessons/${lessonId}/adaptive-review`),
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
     getNextTask: () => this.request<unknown>('/learner/next-task'),
-    getLessonChoices: () => this.request<unknown>('/learner/lesson-choices'),
     getPath: () => this.request<any>('/learner/path'),
+    // System-driven lesson player (step path)
+    getPathNext: () => this.request<any>('/learner/path/next'),
+    getPathMap: () => this.request<PathMap>('/learner/path/map'),
+    postPathRound: (body: { stepId: string; way?: 'A' | 'B' | 'C'; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number; mistake?: string }[]; items?: { mode: 'demo' | 'weDo' | 'youDo' | 'correction' | 'review' | 'why'; way?: 'A' | 'B' | 'C'; correct: boolean; hinted: boolean; options?: number; interactionType?: string; ms?: number }[] }) =>
+      this.request<any>('/learner/path/round', { method: 'POST', body: JSON.stringify(body) }),
+    postPathReview: (body: { stepId: string; correct: boolean; hinted: boolean; ms?: number; mistakes?: { kind: string; itemId?: string; value?: number; mistake?: string }[] }) =>
+      this.request<any>('/learner/path/review', { method: 'POST', body: JSON.stringify(body) }),
+    postPathWhy: (stepId: string) =>
+      this.request<any>('/learner/path/why', { method: 'POST', body: JSON.stringify({ stepId }) }),
     getSkillMastery: () => this.request<SkillMasteryItem[]>('/learner/skill-mastery'),
+    getRewards: () =>
+      this.request<{ totalStars: number; weekLessons: number; weeklyGoal: number; weekStart: string }>(
+        '/learner/rewards'
+      ),
   };
 
   parent = {

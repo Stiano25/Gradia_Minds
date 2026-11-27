@@ -27,6 +27,7 @@ const preprocessAsciiMath = (raw: string): string => {
   // Division word / ÷ symbol already fine; normalize "div" mid expression
   s = s.replace(/\s+div\s+/gi, ' $\\div$ ')
   s = s.replace(/\s+×\s+/g, ' $\\times$ ')
+  s = s.replace(/\s+÷\s+/g, ' $\\div$ ')
   return s
 }
 

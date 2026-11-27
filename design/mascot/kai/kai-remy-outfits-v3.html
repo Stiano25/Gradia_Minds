@@ -1,0 +1,264 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff;font-family:'Segoe UI',Arial,sans-serif">
+<svg id="s" width="1560" height="1200" viewBox="0 0 1560 1200" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const C={G:'#05BE55',GD:'#038A43',GDD:'#026B33',Y:'#FFC81E',YD:'#D49A00',INK:'#14111F',DEN:'#2E3848',DEND:'#1E2632',SH:'#F4F4EE',SHD:'#C5CBC4',MOUTH:'#2A100C',CORAL:'#E8715A'}
+let uid=0
+const f=n=>Math.round(n*10)/10
+function shaded(d,base,dark,mode,dx=-6,dy=-8){
+ if(mode==='sil')return `<path d="${d}" fill="#000"/>`
+ const id='c'+(uid++)
+ return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${dark}"/><g clip-path="url(#${id})"><path d="${d}" fill="${base}" transform="translate(${dx} ${dy})"/></g>`}
+function flat(d,col,mode){return `<path d="${d}" fill="${mode==='sil'?'#000':col}"/>`}
+function poly(p){return 'M'+p.map(q=>f(q[0])+' '+f(q[1])).join(' L')+'Z'}
+function ell(cx,cy,rx,ry,rot=0,n=28){const r=rot*Math.PI/180,P=[];for(let i=0;i<n;i++){const a=2*Math.PI*i/n,x=rx*Math.cos(a),y=ry*Math.sin(a);P.push([cx+x*Math.cos(r)-y*Math.sin(r),cy+x*Math.sin(r)+y*Math.cos(r)])}return poly(P)}
+function tube(pts,ws,N=14){
+ const P=[pts[0],...pts,pts[pts.length-1]],S=[]
+ for(let i=0;i<pts.length-1;i++){const p0=P[i],p1=P[i+1],p2=P[i+2],p3=P[i+3]
+  for(let k=0;k<N;k++){const t=k/N,t2=t*t,t3=t2*t
+   const c=j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)
+   S.push([c(0),c(1),ws[i]+(ws[i+1]-ws[i])*t])}}
+ const e=pts[pts.length-1];S.push([e[0],e[1],ws[ws.length-1]])
+ const nrm=i=>{const a=S[Math.max(0,i-1)],b=S[Math.min(S.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;return [-dy/l,dx/l,dx/l,dy/l]}
+ const L=[],R=[]
+ S.forEach((s,i)=>{const[nx,ny]=nrm(i);L.push([s[0]+nx*s[2]/2,s[1]+ny*s[2]/2]);R.push([s[0]-nx*s[2]/2,s[1]-ny*s[2]/2])})
+ const cap=(i,sign)=>{const s=S[i],[nx,ny,dx,dy]=nrm(i),r=s[2]/2,Q=[];for(let j=1;j<8;j++){const th=Math.PI*j/8;Q.push([s[0]+sign*(nx*r*Math.cos(th)+dx*r*Math.sin(th)),s[1]+sign*(ny*r*Math.cos(th)+dy*r*Math.sin(th))])}return Q}
+ const end=cap(S.length-1,1)
+ const st=cap(0,-1).map(q=>q) // start cap: from R0 to L0
+ const stp=[];{const s=S[0],[nx,ny,dx,dy]=nrm(0),r=s[2]/2;for(let j=1;j<8;j++){const th=Math.PI*j/8;stp.push([s[0]-(nx*r*Math.cos(th)) - dx*r*Math.sin(th),s[1]-(ny*r*Math.cos(th))-dy*r*Math.sin(th)])}}
+ return poly([...L,...end,...R.reverse(),...stp])}
+
+
+const SK={girl:['#A66B45','#835030','#BC7F55'],boy:['#7C4B2E','#5E3720','#925A38']}
+const LIP={girl:['#7A3E2E','#8F4E3A'],boy:['#58291F','#6D382A']}
+const HAIR=['#1B120E','#0A0605']
+const DK='#1B120E'
+
+function eye(cx,cy,o,lx,ly,sk,skd,mode){
+ const w=13,h=8.2*o
+ const up=`M${cx-w} ${cy+1} C${cx-w/2} ${f(cy-h*1.6-1)} ${cx+w/2} ${f(cy-h*1.6-1)} ${cx+w} ${cy+1}`
+ const lo=`C${cx+w/2} ${f(cy+h*1.1+1)} ${cx-w/2} ${f(cy+h*1.1+1)} ${cx-w} ${cy+1}Z`
+ const id='e'+(uid++)
+ return `<clipPath id="${id}"><path d="${up} ${lo}"/></clipPath><path d="${up} ${lo}" fill="#fff"/>
+ <g clip-path="url(#${id})"><circle cx="${cx+lx}" cy="${cy+ly+.5}" r="7.8" fill="#4A2C1A"/><circle cx="${cx+lx}" cy="${cy+ly+.5}" r="7.8" fill="none" stroke="#2A170D" stroke-width="1.6"/><circle cx="${cx+lx}" cy="${cy+ly+.5}" r="3.7" fill="#140C08"/><circle cx="${cx+lx+2.6}" cy="${cy+ly-2.6}" r="2.3" fill="#fff"/><circle cx="${cx+lx-2.4}" cy="${cy+ly+3}" r="1" fill="#fff" opacity=".8"/>
+ <path d="M${cx-w} ${cy-h*2} H${cx+w} V${cy-h*0.35} C${cx+4} ${cy-h*0.9} ${cx-4} ${cy-h*0.9} ${cx-w} ${cy-h*0.35}Z" fill="#000" opacity=".16"/></g>
+ <path d="${up}" fill="none" stroke="${DK}" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M${cx-w+2} ${cy-3} C${cx-w/2} ${f(cy-h*1.6-6)} ${cx+w/2} ${f(cy-h*1.6-6)} ${cx+w-2} ${cy-3}" fill="none" stroke="${skd}" stroke-width="1.8" opacity=".75" stroke-linecap="round"/>
+ <path d="M${cx-w+1} ${cy+3} C${cx-w/2} ${f(cy+h*1.1+3)} ${cx+w/2} ${f(cy+h*1.1+3)} ${cx+w-1} ${cy+3}" fill="none" stroke="${skd}" stroke-width="1.6" opacity=".4"/>`}
+function squeeze(cx,cy,skd,sk3){return `<path d="${ell(cx,cy+9,14,6)}" fill="${sk3}" opacity=".6"/><path d="M${cx-12} ${cy+3} C${cx-6} ${cy-9} ${cx+6} ${cy-9} ${cx+12} ${cy+3}" fill="none" stroke="${DK}" stroke-width="4.6" stroke-linecap="round"/>`}
+function nose(skd,sk3){return `<path d="M146 128 C144 138 143 146 144 152" fill="none" stroke="${skd}" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+ <path d="${ell(150,152,9.5,7.5)}" fill="${sk3}" opacity=".9"/><path d="${ell(141.5,156,5.5,4.5,-20)}" fill="${skd}" opacity=".95"/><path d="${ell(158.5,156,5.5,4.5,20)}" fill="${skd}" opacity=".95"/>
+ <ellipse cx="145.5" cy="159" rx="2.4" ry="1.7" fill="#2A1209"/><ellipse cx="154.5" cy="159" rx="2.4" ry="1.7" fill="#2A1209"/><path d="M143 162 C148 165 152 165 157 162" fill="none" stroke="${skd}" stroke-width="2" opacity=".6"/>`}
+
+function head(v,face,mode){
+ const [sk,skd,sk3]=SK[v],[lu,ll]=LIP[v];let s=''
+ const HEAD='M90 118 C88 80 114 60 150 60 C186 60 212 80 210 118 C210 138 206 150 198 162 C188 178 172 190 150 190 C128 190 112 178 102 162 C94 150 90 138 90 118Z'
+ const ear=(cx,sg)=>shaded(ell(cx,136,10,15,sg*8),sk,skd,mode,-2,-3)+(mode==='sil'?'':`<path d="${ell(cx-sg*1,137,5,9,sg*8)}" fill="${skd}" opacity=".7"/>`)
+ s+=ear(88,-1)+ear(212,1)
+ if(v==='girl'){const pf=ell(150,70,82,50,0,40)+' '+ell(84,98,28,34,-10)+' '+ell(216,98,28,34,10)+' '+ell(150,46,42,30);s+=shaded(pf,HAIR[0],HAIR[1],mode,-6,-8)}
+ // chin shadow on neck is drawn outside
+ s+=shaded(HEAD,sk,skd,mode,-3,-5)
+ const hairD=v==='girl'?'M88 128 C78 82 108 48 150 46 C192 48 222 82 212 128 C208 110 202 100 196 96 C180 90 120 90 104 96 C98 100 92 110 88 128Z':'M89 130 C80 82 106 50 150 48 C194 50 220 82 211 130 C208 112 202 100 194 94 C176 82 124 82 106 94 C98 100 92 112 89 130Z'
+ s+=shaded(hairD,HAIR[0],HAIR[1],mode,-5,-7)
+ if(mode==='sil')return s
+ // cheeks
+ s+=`<path d="${ell(113,163,12,8)}" fill="${C.CORAL}" opacity=".2"/><path d="${ell(187,163,12,8)}" fill="${C.CORAL}" opacity=".2"/>`
+ const B=(a,b,c,w)=>`<path d="${tube([a,b,c],w)}" fill="${HAIR[0]}"/>`
+ const fold=(a,b,c)=>`<path d="M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}" fill="none" stroke="${skd}" stroke-width="2.6" opacity=".55" stroke-linecap="round"/>`
+ let F=nose(skd,sk3)
+ if(face==='hero'){
+  F+=eye(122,138,.72,3,1,sk,skd,mode)+eye(178,138,.72,3,1,sk,skd,mode)
+  F+=B([103,126],[121,117],[141,122],[3.5,8,6.5])+B([160,119],[180,108],[198,116],[6.5,8,3.5])
+  F+=`<path d="M129 169 C138 163 146 162 150 164 C154 162 164 162 172 160 C164 170 140 173 129 169Z" fill="${lu}"/><path d="M131 170 C142 174 160 174 171 162 C170 181 143 184 131 170Z" fill="${ll}"/><path d="M143 176 C148 178 154 178 158 175" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/><path d="M129 169 C142 173 160 173 172 160" fill="none" stroke="#2A100C" stroke-width="2.4" stroke-linecap="round"/>`}
+ if(face==='think'){
+  F+=eye(122,138,.92,-5,-5,sk,skd,mode)+eye(178,138,.92,-5,-5,sk,skd,mode)
+  F+=B([103,113],[121,100],[141,109],[3.5,8,6.5])+B([160,124],[180,120],[198,128],[6.5,8,3.5])
+  F+=`<path d="M131 168 C140 165 147 164 151 166 C155 164 164 160 174 156 C166 168 142 172 131 168Z" fill="${lu}"/><path d="M133 169 C144 172 160 172 173 158 C172 178 146 182 133 169Z" fill="${ll}"/><path d="M131 168 C144 171 162 170 174 156" fill="none" stroke="#2A100C" stroke-width="2.4" stroke-linecap="round"/>`}
+ if(face==='pump'){
+  F+=squeeze(122,138,skd,sk3)+squeeze(178,138,skd,sk3)
+  F+=B([103,114],[121,103],[141,108],[3.5,8,6.5])+B([160,108],[179,103],[198,114],[6.5,8,3.5])
+  const id='m'+(uid++),d='M121 160 C136 157 164 157 179 160 C177 187 165 196 150 196 C135 196 123 187 121 160Z'
+  F+=`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${C.MOUTH}"/><g clip-path="url(#${id})"><path d="M118 164 H182 V174 C162 170 138 170 118 174Z" fill="#fff"/><path d="M118 172 C138 168 162 168 182 172" fill="none" stroke="#D8D2C8" stroke-width="1.5"/><path d="${ell(150,194,16,9)}" fill="${C.CORAL}"/></g>
+  <path d="M120 162 C127 153 141 152 150 157 C159 152 173 153 180 162 C170 166 160 165 150 166 C140 165 130 166 120 162Z" fill="${lu}"/><path d="M122 170 C126 192 140 200 150 200 C160 200 174 192 178 170 C170 188 160 192 150 192 C140 192 130 188 122 170Z" fill="${ll}"/>`}
+ if(face==='shrug'){
+  F+=eye(122,138,.82,0,1.5,sk,skd,mode)+eye(178,138,.82,0,1.5,sk,skd,mode)
+  F+=B([103,122],[121,113],[141,114],[3.5,8,6.5])+B([160,114],[179,113],[198,122],[6.5,8,3.5])
+  F+=`<path d="M131 169 C140 164 147 163 151 165 C155 163 163 164 171 165 C162 172 142 174 131 169Z" fill="${lu}"/><path d="M132 170 C143 176 160 176 170 166 C169 183 144 186 132 170Z" fill="${ll}"/><path d="M143 177 C148 179 154 179 158 176" fill="none" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/><path d="M130 169 C142 175 160 175 172 164" fill="none" stroke="#2A100C" stroke-width="2.4" stroke-linecap="round"/>`}
+ return s+F}
+
+const WH=['#F6F6F2','#D9DCD6'],DKP=['#2E3848','#1E2632']
+const Q=(d,c)=>shaded(d,c[0],c[1],'col',-6,-7)
+const FL=(d,c)=>`<path d="${d}" fill="${c}"/>`
+const mir=p=>p.map(q=>[300-q[0],q[1]])
+const lerp=(a,b,t)=>a+(b-a)*t
+const MET={
+ girl:{cx:150,sY:200,hipY:318,sw:58,hw:60,knee:388,ank:436,s:1,
+  arm:[[98,222],[56,252],[90,294]],aw:[26,32,28],hand:[92,300],
+  leg:[[130,318],[127,380],[123,436]],lw:[46,36,30],foot:[[110,442],[190,442]],fw:[28,10]},
+ boy:{cx:150,sY:148,hipY:280,sw:48,hw:46,knee:366,ank:442,s:.9,
+  arm:[[106,172],[96,216],[112,262],[128,284]],aw:[20,26,22,24],hand:[130,288],
+  leg:[[134,280],[132,366],[128,446]],lw:[38,28,22],foot:[[116,450],[184,450]],fw:[26,9]}}
+const Td=(M,len,flare,ease=4,top=8)=>{const cx=M.cx,sx=M.sw+ease,y0=M.sY+top,y1=M.hipY+len,hx=M.hw+ease+flare
+ return `M${cx-sx} ${y0} C${cx-sx-2} ${y0+30} ${cx-hx+4} ${y1-40} ${cx-hx} ${y1} Q${cx} ${y1+8} ${cx+hx} ${y1} C${cx+hx-4} ${y1-40} ${cx+sx+2} ${y0+30} ${cx+sx} ${y0} C${cx+sx-14} ${y0-10} ${cx-sx+14} ${y0-10} ${cx-sx} ${y0}Z`}
+const armP=(M,side,upto)=>{let p=M.arm.slice(0,upto);return side==='R'?mir(p):p}
+const slvD=(M,side,upto,ease)=>tube(armP(M,side,upto),M.aw.slice(0,upto).map(x=>x+ease))
+const legSeg=(M,side,y0,y1,e)=>{const L=M.leg.map(q=>side==='R'?[300-q[0],q[1]]:q),W=M.lw
+ const at=y=>{if(y<=M.knee){const t=(y-M.hipY)/(M.knee-M.hipY);return [[lerp(L[0][0],L[1][0],t),y],lerp(W[0],W[1],t)]}else{const t=(y-M.knee)/(M.ank-M.knee);return [[lerp(L[1][0],L[2][0],t),y],lerp(W[1],W[2],t)]}}
+ const a=at(y0),b=at(y1);const pts=[a[0]];if(y0<M.knee&&y1>M.knee)pts.push(L[1]);pts.push(b[0])
+ const ws=[a[1]+e];if(y0<M.knee&&y1>M.knee)ws.push(W[1]+e);ws.push(b[1]+e);return tube(pts,ws)}
+const legTo=(M,side,toY,e)=>legSeg(M,side,M.hipY,toY,e)
+const skirtD=(M,toY,fl,up=24)=>`M${M.cx-M.hw-4} ${M.hipY-up} L${M.cx+M.hw+4} ${M.hipY-up} L${M.cx+M.hw+fl} ${toY} Q${M.cx} ${toY+10} ${M.cx-M.hw-fl} ${toY}Z`
+const clipD=(d,inner)=>{const id='k'+(uid++);return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`}
+const GT=v=>v==='girl'?'translate(-27 -17) scale(1.18)':''
+const GOGs=()=>{const fr='#05BE55',L=cx=>`<path d="${ell(cx,138,21,17)} ${ell(cx,138,16,12)}" fill="${fr}" fill-rule="evenodd"/><path d="${ell(cx,138,16,12)}" fill="#BFE9F5" opacity=".28"/><path d="M${cx-11} 135 C${cx-8} 131 ${cx-3} 130 ${cx} 130" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>`
+ return `<path d="M95 134 L103 137 M205 134 L197 137" stroke="#14111F" stroke-width="10" stroke-linecap="round"/><path d="M141 136 H159" stroke="${fr}" stroke-width="6" stroke-linecap="round"/>`+L(122)+L(178)}
+const tieD=(M,c,d,y=M.sY+22,len=76)=>{const x=M.cx,s=M.s;return `<path d="M${x-5*s} ${y} L${x+5*s} ${y} L${x+7*s} ${y+8} L${x+3*s} ${y+14} L${x+6*s} ${y+len-10} L${x} ${y+len} L${x-6*s} ${y+len-10} L${x-3*s} ${y+14} L${x-7*s} ${y+8}Z" fill="${c}"/><path d="M${x} ${y+14} L${x+3*s} ${y+14} L${x+6*s} ${y+len-10} L${x} ${y+len}Z" fill="${d}" opacity=".45"/>`}
+const HATS={
+ hard:c=>Q('M98 90 C96 44 120 26 150 26 C180 26 204 44 202 90Z',c[0])+`<path d="M138 26 H162 L164 90 H136Z" fill="${c[0][1]}"/>`+Q(ell(150,91,68,8),c[0])+Q('M110 90 C130 102 170 102 190 90 L198 96 C170 112 130 112 102 96Z',c[1]),
+ toque:c=>Q(ell(112,56,22,20)+' '+ell(150,40,30,26)+' '+ell(188,56,22,20)+' M108 54 H192 V86 H108Z',WH)+Q('M106 90 C106 78 194 78 194 90 L194 76 L106 76Z',WH)+`<path d="M106 84 H194" stroke="${c[1][0]}" stroke-width="4"/>`,
+ straw:c=>Q(ell(150,86,100,17),['#C99A58','#A47A3E'])+Q('M104 86 C102 44 124 34 150 34 C176 34 198 44 196 86Z',['#E0B66A','#C99A58'])+FL('M103 76 C130 86 170 86 197 76 L197 86 C170 96 130 96 103 86Z',c[1][0])+`<path d="M118 52 L132 78 M150 40 L152 80 M182 52 L168 78" stroke="#C99A58" stroke-width="2.5" opacity=".7" fill="none"/>`,
+ cap:c=>Q('M104 92 C104 58 122 52 150 52 C178 52 196 58 196 92Z',['#2B2F3A','#1B1E26'])+Q('M58 54 L150 32 L242 54 L150 76Z',['#2B2F3A','#14161C'])+FL('M58 54 L150 76 L242 54 L242 60 L150 82 L58 60Z','#14161C')+`<circle cx="150" cy="54" r="5" fill="${C.Y}"/><path d="M150 54 L224 58 L226 100" fill="none" stroke="${C.Y}" stroke-width="3.5" stroke-linecap="round"/><path d="M226 98 L220 118 H232Z" fill="${C.Y}" stroke="${C.YD}" stroke-width="2"/>`,
+ santa:c=>Q('M100 86 C100 44 130 22 164 24 C196 26 218 46 224 78 C210 62 196 58 186 74 C170 66 120 62 100 86Z',c[0])+Q('M96 84 C100 66 200 66 204 84 C206 98 94 98 96 84Z',WH)+Q(ell(226,80,13,13),WH),
+ party:c=>FL('M118 82 L150 -14 L184 80Z',c[0][0])+FL('M118 82 L150 -14 L150 86Z',c[0][1]).replace('/>',' opacity=".4"/>')+FL('M130 54 L172 52 L176 64 L126 66Z M122 74 L180 72 L184 82 L118 84Z',c[1][0])+`<circle cx="150" cy="-14" r="11" fill="#fff"/><path d="M122 84 H184" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`}
+const hoodRing=(c)=>`<path d="${ell(150,100,76,68)} ${ell(150,130,50,58)}" fill="${c[0]}" fill-rule="evenodd"/><path d="${ell(150,130,50,58)} ${ell(150,130,45,53)}" fill="${c[1]}" fill-rule="evenodd"/><path d="M96 56 C120 40 180 40 204 56" fill="none" stroke="${c[1]}" stroke-width="3" opacity=".6"/>`
+const hoodBack=c=>FL(ell(150,108,78,72),c[1])
+
+// outfit specs: per char {main,len,flare,ease,top,sl:[upto,ease,col|null(skin)],pants,shoe,base,under,over,extra,hat,hc,gog,short(sleeve skin),cuff}
+const dots=(M,pts,cols,r=4)=>pts.map((p,i)=>`<circle cx="${M.cx+p[0]}" cy="${M.hipY+p[1]}" r="${r}" fill="${cols[i%cols.length]}"/>`).join('')
+const OUTS=[
+ {n:'School uniform',
+  girl:{main:['#8A2F45','#6B2335'],len:-14,flare:2,ease:4,sl:[3,5,WH],pants:null,shoe:['#2B2F38','#1B1E24','#14161C'],base:WH,
+   under:M=>Q(skirtD(M,M.knee-12,30),['#3B4D7A','#2A3858'])+clipD(skirtD(M,M.knee-12,30),[-40,-20,0,20,40].map(x=>`<path d="M${M.cx+x*1.6} ${M.hipY-24} L${M.cx+x*2.3} ${M.knee}" stroke="#22304F" stroke-width="3" opacity=".6"/>`).join('')),
+   legsOver:M=>['L','R'].map(s=>Q(legSeg(M,s,M.knee-18,M.ank-14,5),WH)).join(''),
+   over:M=>FL(`M${M.cx-30} ${M.sY+8} L${M.cx} ${M.sY+78} L${M.cx+30} ${M.sY+8}Z`,'#F6F6F2'),extra:M=>tieD(M,'#05BE55','#038A43',M.sY+22,70)},
+  boy:{main:['#1F4D8F','#173B6E'],len:-8,flare:0,ease:3,sl:[4,4,WH],pants:null,shoe:['#2B2F38','#1B1E24','#14161C'],base:WH,
+   legsOver:M=>['L','R'].map(s=>Q(legTo(M,s,M.knee-22,10),['#8B93A0','#6C7482'])+Q(legSeg(M,s,M.knee-24,M.ank-12,0),WH)).join(''),
+   over:M=>FL(`M${M.cx-26} ${M.sY+8} L${M.cx} ${M.sY+68} L${M.cx+26} ${M.sY+8}Z`,'#F6F6F2'),extra:M=>tieD(M,'#05BE55','#038A43',M.sY+22,62)}},
+ {n:'Lab coat (knee-length)',gog:true,
+  girl:{main:WH,len:'knee-12',flare:26,ease:6,sl:[3,7,WH],pants:DKP,shoe:[WH[0],WH[1],'#05BE55'],base:['#2FB5A3','#1F8C7D'],
+   over:M=>FL(`M${M.cx-13} ${M.sY+8} L${M.cx+13} ${M.sY+8} L${M.cx+9} ${M.hipY+20} L${M.cx-9} ${M.hipY+20}Z`,'#2FB5A3')+`<path d="M${M.cx-14} ${M.sY+8} L${M.cx-9} ${M.knee-8} M${M.cx+14} ${M.sY+8} L${M.cx+9} ${M.knee-8}" stroke="#B4BBB6" stroke-width="3"/><rect x="${M.cx-58}" y="${M.hipY+4}" width="30" height="30" rx="4" fill="none" stroke="#B4BBB6" stroke-width="3"/><rect x="${M.cx+28}" y="${M.hipY+4}" width="30" height="30" rx="4" fill="none" stroke="#B4BBB6" stroke-width="3"/>`},
+  boy:{main:WH,len:'knee+22',flare:12,ease:6,sl:[4,6,WH],pants:DKP,shoe:[WH[0],WH[1],'#05BE55'],base:['#7B5BD6','#5A3FAE'],
+   over:M=>FL(`M${M.cx-11} ${M.sY+8} L${M.cx+11} ${M.sY+8} L${M.cx+8} ${M.hipY+30} L${M.cx-8} ${M.hipY+30}Z`,'#7B5BD6')+`<path d="M${M.cx-12} ${M.sY+8} L${M.cx-8} ${M.knee+10} M${M.cx+12} ${M.sY+8} L${M.cx+8} ${M.knee+10}" stroke="#B4BBB6" stroke-width="3"/><rect x="${M.cx-48}" y="${M.hipY+20}" width="26" height="30" rx="4" fill="none" stroke="#B4BBB6" stroke-width="3"/><rect x="${M.cx+22}" y="${M.hipY+20}" width="26" height="30" rx="4" fill="none" stroke="#B4BBB6" stroke-width="3"/>`}},
+ {n:'Builder (vest / long coat)',hat:'hard',
+  girl:{main:['#F47B20','#CF5E0A'],len:-4,flare:6,ease:8,sl:[3,3,['#4A78B5','#365A8C']],pants:['#34415C','#232D44'],shoe:['#8A5A3A','#6B432A','#F6F6F2'],base:['#4A78B5','#365A8C'],hc:[WH,['#05BE55','#038A43']],
+   over:M=>clipD(Td(M,-4,6,8),`<rect x="${M.cx-50}" y="${M.sY}" width="14" height="150" fill="#E9ECEE"/><rect x="${M.cx+36}" y="${M.sY}" width="14" height="150" fill="#E9ECEE"/><rect x="${M.cx-90}" y="${M.hipY-26}" width="180" height="12" fill="#E9ECEE"/>`),
+   extra:M=>Q(`M${M.cx-M.hw-18} ${M.hipY-6} h18 v28 h-18Z`,['#8A5A3A','#6B432A'])+Q(`M${M.cx+M.hw} ${M.hipY-6} h18 v28 h-18Z`,['#8A5A3A','#6B432A'])+`<path d="M${M.cx-M.hw-2} ${M.hipY-4} H${M.cx+M.hw+2}" stroke="#6B432A" stroke-width="8"/>`},
+  boy:{main:['#26324F','#18203A'],len:36,flare:4,ease:6,sl:[4,4,['#26324F','#18203A']],pants:['#3A3F4C','#272B36'],shoe:['#8A5A3A','#6B432A','#F6F6F2'],base:WH,hc:[['#F47B20','#CF5E0A'],['#26324F','#18203A']],
+   over:M=>clipD(Td(M,36,4,6),`<rect x="${M.cx-44}" y="${M.sY}" width="12" height="190" fill="#E9ECEE" opacity=".95"/><rect x="${M.cx+32}" y="${M.sY}" width="12" height="190" fill="#E9ECEE" opacity=".95"/><rect x="${M.cx-90}" y="${M.hipY+4}" width="180" height="10" fill="#F47B20"/><path d="M${M.cx} ${M.sY+8} V${M.hipY+60}" stroke="#0F172E" stroke-width="3"/>`)}},
+ {n:'Chef (long apron / waist apron)',hat:'toque',
+  girl:{main:['#2FA7A0','#1F807B'],len:-8,flare:0,ease:3,sl:[3,3,['#2FA7A0','#1F807B']],pants:DKP,shoe:[WH[0],WH[1],'#05BE55'],base:['#2FA7A0','#1F807B'],hc:[WH,['#05BE55']],
+   extra:M=>Q(Td(M,M.ank-M.hipY-44,18,4,26),WH)+`<path d="${Td(M,M.ank-M.hipY-44,18,4,26)}" fill="none" stroke="#05BE55" stroke-width="4"/><rect x="${M.cx-26}" y="${M.hipY+30}" width="52" height="30" rx="5" fill="none" stroke="#C5CBC4" stroke-width="3"/><path d="M${M.cx-M.hw-6} ${M.hipY-28} H${M.cx+M.hw+6}" stroke="#E1E5E0" stroke-width="6"/>`+Q(ell(M.cx+M.hw+18,M.hipY-28,17,10),WH)},
+  boy:{main:['#9B2F47','#771F34'],len:10,flare:0,ease:3,sl:[4,3,['#9B2F47','#771F34']],pants:DKP,shoe:[WH[0],WH[1],'#05BE55'],base:['#9B2F47','#771F34'],hc:[WH,['#05BE55']],
+   extra:M=>Q(skirtD(M,M.knee+14,6,16),['#2B2F3A','#1B1E26'])+`<path d="M${M.cx-M.hw-6} ${M.hipY-12} H${M.cx+M.hw+6}" stroke="#14161C" stroke-width="5"/>`+Q(ell(M.cx-M.hw-10,M.hipY-8,12,7),['#2B2F3A','#1B1E26'])+`<rect x="${M.cx-24}" y="${M.hipY+22}" width="48" height="24" rx="4" fill="none" stroke="#05BE55" stroke-width="3"/>`}},
+ {n:'Farmer (pinafore / overalls)',hat:'straw',
+  girl:{main:['#3E6AA8','#2D4F80'],len:'knee-14',flare:26,ease:3,top:6,sl:[3,4,['#E8DCC4','#C9BA9C']],pants:null,shoe:['#7A4E2E','#5B3A22',WH[0]],base:['#E8DCC4','#C9BA9C'],hc:[null,['#05BE55']],
+   over:M=>`<rect x="${M.cx-30}" y="${M.hipY-30}" width="60" height="38" rx="5" fill="none" stroke="#2D4F80" stroke-width="3"/>`,
+   extra:M=>`<circle cx="${M.cx-34}" cy="${M.sY+34}" r="4.5" fill="${C.Y}"/><circle cx="${M.cx+34}" cy="${M.sY+34}" r="4.5" fill="${C.Y}"/>`},
+  boy:{main:['#8FB07A','#6D8F5A'],len:6,flare:2,ease:4,sl:[4,4,['#8FB07A','#6D8F5A']],pants:['#B09060','#8A6E45'],shoe:['#7A4E2E','#5B3A22',WH[0]],base:['#8FB07A','#6D8F5A'],hc:[null,['#05BE55']],
+   legsOver:M=>['L','R'].map(s=>Q(legTo(M,s,M.ank-4,14),['#B09060','#8A6E45'])).join('')+`<ellipse cx="${M.leg[2][0]-2}" cy="${M.ank-2}" rx="20" ry="8" fill="#8A6E45"/><ellipse cx="${300-M.leg[2][0]+2}" cy="${M.ank-2}" rx="20" ry="8" fill="#8A6E45"/>`,
+   extra:M=>Q(`M${M.cx-34} ${M.hipY-70} L${M.cx+34} ${M.hipY-70} L${M.cx+40} ${M.hipY+4} L${M.cx-40} ${M.hipY+4}Z`,['#B09060','#8A6E45'])+Q(`M${M.cx-32} ${M.hipY-70} l10 0 l-4 -50 l-14 4Z M${M.cx+32} ${M.hipY-70} l-10 0 l4 -50 l14 4Z`,['#B09060','#8A6E45'])+`<rect x="${M.cx-20}" y="${M.hipY-48}" width="40" height="26" rx="3" fill="none" stroke="#8A6E45" stroke-width="3"/><circle cx="${M.cx-28}" cy="${M.hipY-66}" r="4" fill="${C.Y}"/><circle cx="${M.cx+28}" cy="${M.hipY-66}" r="4" fill="${C.Y}"/>`}},
+ {n:'Graduation gown',hat:'cap',
+  girl:{main:['#5B3A8C','#43296B'],len:'ank-6',flare:40,ease:8,sl:[3,20,['#5B3A8C','#43296B']],pants:DKP,shoe:['#2B2F38','#1B1E24',WH[0]],base:WH,
+   over:M=>`<path d="M${M.cx-30} ${M.sY+8} L${M.cx} ${M.sY+60} L${M.cx+30} ${M.sY+8}Z" fill="#F6F6F2"/>`+clipD(Td(M,M.ank-M.hipY-6,40,8),`<path d="M${M.cx-40} ${M.sY} L${M.cx-14} ${M.sY} L${M.cx-30} ${M.ank} L${M.cx-70} ${M.ank}Z M${M.cx+40} ${M.sY} L${M.cx+14} ${M.sY} L${M.cx+30} ${M.ank} L${M.cx+70} ${M.ank}Z" fill="#05BE55"/><path d="M${M.cx-28} ${M.sY} L${M.cx-48} ${M.ank} M${M.cx+28} ${M.sY} L${M.cx+48} ${M.ank}" stroke="${C.Y}" stroke-width="3"/>`)},
+  boy:{main:['#27407A','#1B2E5A'],len:'knee+56',flare:24,ease:8,sl:[4,14,['#27407A','#1B2E5A']],pants:DKP,shoe:['#2B2F38','#1B1E24',WH[0]],base:WH,
+   over:M=>`<path d="M${M.cx-26} ${M.sY+8} L${M.cx} ${M.sY+52} L${M.cx+26} ${M.sY+8}Z" fill="#F6F6F2"/>`+clipD(Td(M,M.knee-M.hipY+56,24,8),`<path d="M${M.cx-34} ${M.sY} L${M.cx-12} ${M.sY} L${M.cx-24} ${M.ank} L${M.cx-56} ${M.ank}Z M${M.cx+34} ${M.sY} L${M.cx+12} ${M.sY} L${M.cx+24} ${M.ank} L${M.cx+56} ${M.ank}Z" fill="#05BE55"/><path d="M${M.cx-24} ${M.sY} L${M.cx-40} ${M.ank} M${M.cx+24} ${M.sY} L${M.cx+40} ${M.ank}" stroke="${C.Y}" stroke-width="3"/>`)}},
+ {n:'Kenya jersey',
+  girl:{main:['#D62F3A','#AD2029'],len:-24,flare:0,ease:3,sl:[2,6,['#D62F3A','#AD2029']],cuff:'#14111F',pants:null,shoe:[WH[0],WH[1],'#05BE55'],base:['#D62F3A','#AD2029'],
+   legsOver:M=>['L','R'].map(s=>Q(legTo(M,s,M.knee-32,8),['#14111F','#0A0A10'])+Q(legSeg(M,s,M.knee-6,M.ank-12,2),['#D62F3A','#AD2029'])+`<path d="${legSeg(M,s,M.knee+8,M.knee+16,3)}" fill="#05BE55"/>`).join(''),
+   over:M=>clipD(Td(M,-24,0,3),`<rect x="${M.cx-80}" y="${M.sY+30}" width="16" height="150" fill="#14111F"/><rect x="${M.cx+64}" y="${M.sY+30}" width="16" height="150" fill="#14111F"/><rect x="${M.cx-64}" y="${M.sY+30}" width="5" height="150" fill="#05BE55"/><rect x="${M.cx+59}" y="${M.sY+30}" width="5" height="150" fill="#05BE55"/><rect x="${M.cx-90}" y="${M.hipY-28}" width="180" height="6" fill="#05BE55"/>`)+`<path d="M${M.cx-30} ${M.sY+6} L${M.cx} ${M.sY+34} L${M.cx+30} ${M.sY+6} L${M.cx+22} ${M.sY+4} L${M.cx} ${M.sY+22} L${M.cx-22} ${M.sY+4}Z" fill="#14111F"/>`},
+  boy:{main:['#1E1F26','#101116'],len:46,flare:10,ease:8,sl:[2,8,['#1E1F26','#101116']],cuff:'#D62F3A',pants:null,shoe:[WH[0],WH[1],'#05BE55'],base:['#1E1F26','#101116'],
+   legsOver:M=>['L','R'].map(s=>Q(legTo(M,s,M.knee+8,14),['#D62F3A','#AD2029'])+`<path d="${legSeg(M,s,M.knee+4,M.knee+14,15)}" fill="#14111F"/>`+Q(legSeg(M,s,M.knee+24,M.ank-12,2),['#05BE55','#038A43'])).join(''),
+   over:M=>clipD(Td(M,46,10,8),`<rect x="${M.cx-90}" y="${M.sY+10}" width="180" height="8" fill="#D62F3A"/><rect x="${M.cx-90}" y="${M.sY+22}" width="180" height="4" fill="#05BE55"/><rect x="${M.cx-90}" y="${M.hipY+30}" width="180" height="8" fill="#D62F3A"/>`)+`<path d="M${M.cx-28} ${M.sY+6} L${M.cx} ${M.sY+34} L${M.cx+28} ${M.sY+6} L${M.cx+20} ${M.sY+4} L${M.cx} ${M.sY+22} L${M.cx-20} ${M.sY+4}Z" fill="#D62F3A"/>`}},
+ {n:'Rain (poncho / parka)',hat:'hood',
+  girl:{main:['#1FA6B8','#15818F'],custom:'poncho',pants:['#2C3E66','#1F2D4D'],shoe:['#05BE55','#038A43',WH[0]],base:['#1FA6B8','#15818F'],hc:[['#1FA6B8','#0F5F6B']],
+   poncho:M=>{const d=`M${M.cx-24} ${M.sY+2} L${M.cx-100} ${M.hipY+56} Q${M.cx} ${M.hipY+68} ${M.cx+100} ${M.hipY+56} L${M.cx+24} ${M.sY+2}Z`;return Q(d,['#1FA6B8','#15818F'])+clipD(d,`<rect x="${M.cx-110}" y="${M.hipY-10}" width="220" height="9" fill="#E9ECEE"/><path d="M${M.cx} ${M.sY} V${M.hipY+70}" stroke="#0F5F6B" stroke-width="3"/>`)},hoodUp:true},
+  boy:{main:['#5B5FD6','#4146B0'],len:52,flare:18,ease:10,sl:[4,8,['#5B5FD6','#4146B0']],pants:['#2C3E66','#1F2D4D'],shoe:['#05BE55','#038A43',WH[0]],base:['#5B5FD6','#4146B0'],hc:[['#5B5FD6','#2F3382']],
+   over:M=>`<path d="M${M.cx} ${M.sY+8} V${M.hipY+60}" stroke="#2F3382" stroke-width="4"/>`+clipD(Td(M,52,18,10),`<rect x="${M.cx-90}" y="${M.hipY-6}" width="180" height="8" fill="#E9ECEE"/>`)+`<path d="M${M.cx-58} ${M.hipY+10} L${M.cx-22} ${M.hipY+6} L${M.cx-20} ${M.hipY+30} L${M.cx-58} ${M.hipY+34}Z M${M.cx+58} ${M.hipY+10} L${M.cx+22} ${M.hipY+6} L${M.cx+20} ${M.hipY+30} L${M.cx+58} ${M.hipY+34}Z" fill="#4146B0" stroke="#2F3382" stroke-width="2.5"/>`}},
+ {n:'Festive: Santa hat + sweater',hat:'santa',
+  girl:{main:['#C8323C','#9E2530'],len:40,flare:16,ease:12,sl:[3,12,['#C8323C','#9E2530']],pants:['#3B5B8A','#29415F'],shoe:['#2B2F38','#1B1E24',WH[0]],base:['#C8323C','#9E2530'],hc:[['#D62F3A','#AD2029']],
+   over:M=>clipD(Td(M,40,16,12),`<rect x="${M.cx-100}" y="${M.hipY+4}" width="200" height="16" fill="#fff"/>`+[-70,-45,-20,5,30,55,80].map(x=>`<circle cx="${M.cx+x}" cy="${M.sY+40+(x%2?0:14)}" r="3" fill="#fff"/>`).join(''))},
+  boy:{main:['#1F8A4C','#17693A'],len:-4,flare:2,ease:6,sl:[4,5,['#1F8A4C','#17693A']],pants:['#3B5B8A','#29415F'],shoe:['#2B2F38','#1B1E24',WH[0]],base:WH,hc:[['#D62F3A','#AD2029']],
+   over:M=>clipD(Td(M,-4,2,6),`<rect x="${M.cx-90}" y="${M.hipY-22}" width="180" height="14" fill="#fff"/><rect x="${M.cx-90}" y="${M.sY+30}" width="180" height="5" fill="#C8323C"/>`)}},
+ {n:'Festive: party hat',hat:'party',
+  girl:{main:['#7B5BD6','#5A3FAE'],len:'knee-40',flare:38,ease:3,top:6,sl:[2,4,null],pants:['#F6F6F2','#D9DCD6'],shoe:['#E8715A','#C94E37',WH[0]],base:['#7B5BD6','#5A3FAE'],hc:[['#05BE55','#038A43'],[[C.Y]]],
+   over:M=>dots(M,[[-60,-70],[40,-90],[-30,-20],[60,-30],[-70,-10],[20,10],[0,-60]],['#fff','#FFC81E','#05BE55','#fff'],4.5)},
+  boy:{main:['#E8715A','#C94E37'],len:14,flare:2,ease:5,sl:[4,6,['#E8715A','#C94E37']],pants:['#2E3848','#1E2632'],shoe:[WH[0],WH[1],'#05BE55'],base:WH,hc:[['#7B5BD6','#5A3FAE'],[[C.Y]]],
+   over:M=>clipD(Td(M,14,2,5),`<rect x="${M.cx-90}" y="${M.hipY-2}" width="180" height="18" fill="#A93C29"/><rect x="${M.cx-90}" y="${M.sY+24}" width="180" height="4" fill="#fff" opacity=".8"/>`)+`<path d="M${M.cx} ${M.sY+8} V${M.hipY+10}" stroke="#A93C29" stroke-width="3"/>`+dots(M,[[-40,-70],[30,-40],[-20,-100]],['#fff','#05BE55'],3.5)}},
+ {n:'Official suit',
+  girl:{main:['#2E3B4A','#1E2833'],len:10,flare:6,ease:4,sl:[3,4,['#2E3B4A','#1E2833']],pants:['#2E3B4A','#1E2833'],shoe:['#3A2418','#24150D','#24150D'],base:WH,
+   over:M=>`<path d="M${M.cx-24} ${M.sY+8} L${M.cx} ${M.sY+50} L${M.cx+24} ${M.sY+8}Z" fill="#F6F6F2"/><path d="M${M.cx-24} ${M.sY+8} L${M.cx-4} ${M.sY+64} M${M.cx+24} ${M.sY+8} L${M.cx+4} ${M.sY+64}" stroke="#141C24" stroke-width="4"/><circle cx="${M.cx}" cy="${M.hipY-20}" r="3.5" fill="#141C24"/><circle cx="${M.cx}" cy="${M.hipY-2}" r="3.5" fill="#141C24"/>`,extra:M=>tieD(M,'#05BE55','#038A43',M.sY+20,70)},
+  boy:{main:['#26324F','#18203A'],len:26,flare:2,ease:5,sl:[4,4,['#26324F','#18203A']],pants:['#26324F','#18203A'],shoe:['#3A2418','#24150D','#24150D'],base:WH,
+   over:M=>`<path d="M${M.cx-22} ${M.sY+8} L${M.cx} ${M.sY+46} L${M.cx+22} ${M.sY+8}Z" fill="#F6F6F2"/><path d="M${M.cx-22} ${M.sY+8} L${M.cx-4} ${M.sY+60} M${M.cx+22} ${M.sY+8} L${M.cx+4} ${M.sY+60}" stroke="#0F172E" stroke-width="4"/><circle cx="${M.cx}" cy="${M.hipY-6}" r="3.2" fill="#0F172E"/><circle cx="${M.cx}" cy="${M.hipY+12}" r="3.2" fill="#0F172E"/><path d="M${M.cx+26} ${M.sY+66} h12 v8 h-12Z" fill="#fff"/>`,extra:M=>tieD(M,'#05BE55','#038A43',M.sY+20,64)}},
+ {n:'Everyday (cropped denim / long hoodie)',
+  girl:{main:['#4A78B5','#365A8C'],len:-20,flare:0,ease:4,sl:[3,4,['#4A78B5','#365A8C']],pants:['#2E3848','#1E2632'],shoe:[WH[0],WH[1],'#05BE55'],base:WH,
+   under:M=>clipD(Td(M,6,0,3),[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${M.cx-80}" y="${M.sY+10+i*16}" width="160" height="7" fill="#E8715A"/>`).join('')+`<rect x="${M.cx-80}" y="${M.sY}" width="160" height="14" fill="#F4F4EE"/>`),
+   over:M=>`<path d="M${M.cx-20} ${M.sY+8} L${M.cx-20} ${M.hipY-2}" stroke="#2B4468" stroke-width="3"/>`,
+   cover:M=>`` },
+  boy:{main:['#5E7B4B','#475E37'],len:34,flare:6,ease:8,sl:[4,8,['#5E7B4B','#475E37']],pants:['#B09060','#8A6E45'],shoe:[WH[0],WH[1],'#05BE55'],base:['#5E7B4B','#475E37'],
+   over:M=>`<path d="M${M.cx-40} ${M.hipY-4} L${M.cx+40} ${M.hipY-4} L${M.cx+46} ${M.hipY+30} L${M.cx-46} ${M.hipY+30}Z" fill="${'#475E37'}" opacity=".55"/><path d="M${M.cx-8} ${M.sY+10} V${M.sY+58} M${M.cx+8} ${M.sY+10} V${M.sY+58}" stroke="#F4F4EE" stroke-width="3" stroke-linecap="round"/>`,
+   extra:M=>Q(ell(M.cx,M.sY+4,38,14),['#5E7B4B','#3C5030'])}}]
+
+function fig(v,o){
+ const M=MET[v],S=o?o[v]:null,[sk,skd,sk3]=SK[v],SKN=[sk,skd],s0=M.s
+ const len=x=>typeof x==='string'?(x.startsWith('knee')?M.knee-M.hipY+(+x.slice(4)||0):M.ank-M.hipY+(+x.slice(3)||0)):x
+ let s=`<ellipse cx="150" cy="${M.foot[0][1]+8}" rx="110" ry="9" fill="#14111F" opacity=".1"/>`
+ const L0=M.leg,L1=mir(M.leg)
+ const pants=S?S.pants:null
+ s+=Q(tube(L0,M.lw),pants||SKN)+Q(tube(L1,M.lw),pants||SKN)
+ if(S&&S.legsOver)s+=S.legsOver(M)
+ const sh=S?S.shoe:[WH[0],WH[1],'#05BE55']
+ const shoeD=(x,y,rx,ry)=>Q(ell(x,y,rx,ry),[sh[0],sh[1]])+FL(`M${x-rx} ${y+ry*.45} Q${x} ${y+ry+3} ${x+rx} ${y+ry*.45} L${x+rx-1} ${y+ry} Q${x} ${y+ry+4} ${x-rx+1} ${y+ry}Z`,sh[2])
+ s+=shoeD(M.foot[0][0],M.foot[0][1],M.fw[0],M.fw[1])+shoeD(M.foot[1][0],M.foot[1][1],M.fw[0],M.fw[1])
+ const rot=v==='boy'?'rotate(4 150 280)':''
+ let u=''
+ u+=Q(tube(M.arm,M.aw),SKN)+Q(tube(mir(M.arm),M.aw),SKN)
+ if(S){
+  const main=S.main,ln=len(S.len),ease=S.ease||4,top=S.top??8,fl=S.flare||0
+  const base=S.base||main
+  u+=Q(Td(M,-6,0,-2,10),base)
+  if(S.under)u+=S.under(M)
+  if(S.custom==='poncho'){u+=S.poncho(M)}
+  else{const gd=Td(M,ln,fl,ease,top);u+=Q(gd,main);if(S.over)u+=S.over(M)}
+  if(S.sl){const [up,es,col]=S.sl,cc=col||SKN
+   if(S.custom!=='poncho'){
+   ;['L','R'].forEach(sd=>{u+=Q(slvD(M,sd,up,es),cc);const p=armP(M,sd,up),a=p[p.length-2],b=p[p.length-1],ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI,w=M.aw[up-1]+es
+    if(col)u+=`<path d="${ell(b[0],b[1],7,(w+4)/2,ang)}" fill="${S.cuff||cc[1]}"/>`;else u+=''})}}
+ }
+ u+=Q(tube([[150,M.sY-26],[150,M.sY+6]],[34,40]),SKN)
+ if(S&&S.extra)u+=S.extra(M)
+ // headphones
+ const k=s0,cy=M.sY+54,cord=sg=>tube([[150+sg*28*k,M.sY+42*k],[150+sg*40*k,M.sY+18*k],[150+sg*28*k,M.sY],[150+sg*10*k,M.sY-6]],[11*k,11*k,11*k,11*k])
+ 
+ // head
+ const o2=o||{}
+ let hg=''
+ const hc=S&&S.hc?S.hc:[]
+ if(S&&S.hoodUp===undefined&&o2.hat==='hood'){}
+ if(o2.hat==='hood')hg+=`<g transform="${GT(v)}">${hoodBack(hc[0]||['#1FA6B8','#0F5F6B'])}</g>`
+ hg+=head(v,'hero','col')
+ if(o2.hat)hg+=`<g transform="${GT(v)}">${o2.hat==='hood'?hoodRing(hc[0]||['#1FA6B8','#0F5F6B']):HATS[o2.hat]([hc[0]||[WH,['#05BE55']][0],hc[1]||['#05BE55']].length?[hc[0]||WH,hc[1]||['#05BE55','#038A43']]:null)}</g>`
+ if(o2.gog)hg+=GOGs()
+ const ht=v==='girl'?`translate(150 190) rotate(-8) translate(-150 -190)`:`translate(158 128) scale(.92) rotate(6) translate(-150 -190)`
+ u+=`<g transform="${ht}">${hg}</g>`
+ const cup=cx=>{const rot=cx<150?10:-10;return Q(ell(cx,cy,22*k,28*k,rot),[C.Y,C.YD])+`<path d="${ell(cx,cy+1,15*k,21*k,rot)}" fill="${C.YD}"/><path d="${ell(cx+(cx<150?1:-1),cy-1,11*k,17*k,rot)}" fill="${C.Y}"/><path d="${ell(cx-4,cy-8,3*k,6*k,rot)}" fill="#fff" opacity=".5"/>`}
+ 
+ if(v==='girl'){u+=Q(ell(M.hand[0],M.hand[1],14,13),SKN)+Q(ell(300-M.hand[0],M.hand[1],14,13),SKN)}
+ else{u+=Q(ell(M.hand[0]+2,M.hand[1]-2,12,11),SKN)+Q(ell(300-M.hand[0]-2,M.hand[1]-2,12,11),SKN)}
+ s+=`<g transform="${rot}">${u}</g>`
+ return s}
+const KEEP=['School uniform','Lab coat (knee-length)','Graduation gown','Official suit'];const OL=OUTS.filter(o=>KEEP.includes(o.n));OL.push(OL.splice(OL.findIndex(o=>o.n==='Official suit'),1)[0]);
+const svg=document.getElementById('s')
+const W=1560,CW=760,CH=520
+const H=120+2*CH+20
+svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`)
+let h=`<rect width="${W}" height="${H}" fill="#fff"/>`
+h+=`<text x="40" y="52" font-size="32" font-weight="800" fill="${C.GD}">Kai and Remy · outfit set v3 (no headphones, four outfits)</text>`
+h+=`<text x="40" y="82" font-size="16" fill="${C.INK}">Left Kai, right Remy in every cell. Headphones removed. School uniform, lab coat, graduation gown, official suit.</text>`
+const fv=(x,y,hgt,inner)=>`<svg x="${x}" y="${y}" width="${hgt*300/500}" height="${hgt}" viewBox="0 -30 300 500">${inner}</svg>`
+OL.forEach((o,i)=>{
+ const x=30+(i%2)*CW,y=110+Math.floor(i/2)*CH
+ h+=`<rect x="${x}" y="${y}" width="${CW-10}" height="${CH-10}" rx="18" fill="#B4D3C2"/>`
+ const oo=Object.assign({},o)
+ h+=fv(x+110,y+6,440,fig('girl',oo))+fv(x+400,y+6,440,fig('boy',oo))
+ h+=`<text x="${x+(CW-10)/2}" y="${y+CH-26}" text-anchor="middle" font-size="15" font-weight="700" fill="${C.INK}">${o.n}</text>`})
+svg.innerHTML=h
+</script>

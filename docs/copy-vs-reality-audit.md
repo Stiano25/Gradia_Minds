@@ -14,7 +14,7 @@ Twenty material claims were checked:
 - 3 are misleading
 - 1 is stale
 
-The largest trust risk is the landing page. It presents EduVibe as a teacher-and-parent classroom analytics product, while the current application has only `admin` and `learner` roles and primarily supports curriculum administration plus learner lessons and adaptive quizzes. The next largest risks are learner features presented as personalized despite using mock or inert UI, and scoring language that does not explain that the displayed adaptive-session percentage is based on first attempts only.
+The largest trust risk is the landing page. It presents Gradia Minds as a teacher-and-parent classroom analytics product, while the current application has only `admin` and `learner` roles and primarily supports curriculum administration plus learner lessons and adaptive quizzes. The next largest risks are learner features presented as personalized despite using mock or inert UI, and scoring language that does not explain that the displayed adaptive-session percentage is based on first attempts only.
 
 Priority meanings:
 
@@ -34,7 +34,7 @@ Verdicts:
 
 ### C01 — Classroom activity becomes teacher and parent insights
 
-**Claim:** “EduVibe turns everyday classroom activity into clear insights for teachers and parents.”
+**Claim:** “Gradia Minds turns everyday classroom activity into clear insights for teachers and parents.”
 
 **Verdict:** Missing
 
@@ -178,7 +178,7 @@ Evidence:
 
 **Verdict:** Partial
 
-The button calls `window.print()`. A user may choose “Save as PDF” in a browser print dialog, but EduVibe does not create or download a PDF itself. The label omits that dependency.
+The button calls `window.print()`. A user may choose “Save as PDF” in a browser print dialog, but Gradia Minds does not create or download a PDF itself. The label omits that dependency.
 
 Evidence:
 

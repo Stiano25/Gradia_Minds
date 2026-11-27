@@ -1,7 +1,7 @@
 {
-  "name": "eduvibe-backend",
+  "name": "gradia-minds-backend",
   "version": "1.0.0",
-  "description": "EduVibe Backend API",
+  "description": "Gradia Minds Backend API",
   "main": "server.js",
   "type": "module",
   "scripts": {
@@ -13,7 +13,8 @@
     "reset-admin": "node create-admin.js",
     "seed-parent": "node scripts/seed-parent.js",
     "backup": "node database/backup.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "gen:engine": "node scripts/gen-engine-mirror.js"
   },
   "keywords": [],
   "author": "",

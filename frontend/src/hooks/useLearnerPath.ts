@@ -19,6 +19,8 @@ export type PathUnit = {
   lessonsAllocated: number | null
   isUnlocked: boolean
   isFullyCompleted: boolean
+  /** Every lesson done and every skill mastered. */
+  badgeEarned?: boolean
   lessons: PathLesson[]
 }
 
@@ -68,7 +70,7 @@ export const earnedUnitBadges = (subjects: PathSubject[]) => {
   for (const subject of subjects) {
     for (const strand of subject.strands) {
       for (const unit of strand.units) {
-        if (!unit.isFullyCompleted) continue
+        if (!unit.badgeEarned) continue
         badges.push({
           key: unitBadgeKey(unit),
           unitName: unit.unitName,

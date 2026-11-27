@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Agent(general-purpose)",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Read(./tmp-playwright/**)",
+      "Read(./tmp-ui-review/**)",
+      "Read(./frontend/src/animations/**)",
+      "Read(./docs/measurements/**)",
+      "Read(./**/node_modules/**)"
+    ]
+  }
+}

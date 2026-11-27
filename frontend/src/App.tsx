@@ -2,23 +2,22 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-route
 import { useEffect, Suspense, lazy, type ReactNode } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Shell } from '@/components/layout/Shell'
+import { AdminShell } from '@/components/admin/ui'
 
 // Keep entry/auth screens eager for fast first paint
 import { Login } from '@/pages/landing/Login'
 import { Landing } from '@/pages/landing/Landing'
 import { Signup } from '@/pages/landing/Signup'
 import { NotFound } from '@/pages/NotFound'
+import { LearnerPage } from '@/components/layout/LearnerPage'
 import { ToastContainer } from '@/components/ui/ToastContainer'
 
 // Heavy admin/learner pages load only when navigated to
 const AdminDashboard = lazy(() =>
   import('@/pages/admin/Dashboard').then((m) => ({ default: m.AdminDashboard }))
 )
-const AdminLessons = lazy(() =>
-  import('@/pages/admin/Lessons').then((m) => ({ default: m.AdminLessons }))
-)
-const LessonForm = lazy(() =>
-  import('@/pages/admin/LessonForm').then((m) => ({ default: m.LessonForm }))
+const PathMapPage = lazy(() =>
+  import('@/components/learner/journey/PathMapPage').then((m) => ({ default: m.PathMapPage }))
 )
 const AdminUsers = lazy(() =>
   import('@/pages/admin/Users').then((m) => ({ default: m.AdminUsers }))
@@ -53,15 +52,15 @@ const AdminKnowledgeBank = lazy(() =>
 const AdminLearnerReports = lazy(() =>
   import('@/pages/admin/LearnerReports').then((m) => ({ default: m.AdminLearnerReports }))
 )
+const AdminEnginePlayground = lazy(() =>
+  import('@/pages/admin/EnginePlayground').then((m) => ({ default: m.AdminEnginePlayground }))
+)
+const AdminStepContent = lazy(() =>
+  import('@/pages/admin/StepContent').then((m) => ({ default: m.AdminStepContent }))
+)
 
 const LearnerDashboard = lazy(() =>
   import('@/pages/learner/Dashboard').then((m) => ({ default: m.LearnerDashboard }))
-)
-const LearnerLessons = lazy(() =>
-  import('@/pages/learner/Lessons').then((m) => ({ default: m.LearnerLessons }))
-)
-const LessonView = lazy(() =>
-  import('@/pages/learner/LessonView').then((m) => ({ default: m.LessonView }))
 )
 const LearnerRecommendations = lazy(() =>
   import('@/pages/learner/Recommendations').then((m) => ({
@@ -73,6 +72,9 @@ const LearnerBadges = lazy(() =>
 )
 const LearnerProgress = lazy(() =>
   import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
+)
+const LearnPath = lazy(() =>
+  import('@/pages/learner/LearnPath').then((m) => ({ default: m.LearnPath }))
 )
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
@@ -95,7 +97,7 @@ const Privacy = lazy(() =>
 
 const PageFallback = () => (
   <div className="min-h-[40vh] flex items-center justify-center">
-    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600" />
+    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-gradia-deep" />
   </div>
 )
 
@@ -129,10 +131,11 @@ const ProtectedRoute = ({
     return <Navigate to={fallback} replace />
   }
 
+  const Frame = user?.role === 'admin' ? AdminShell : Shell
   return (
-    <Shell>
+    <Frame>
       <Suspense fallback={<PageFallback />}>{children}</Suspense>
-    </Shell>
+    </Frame>
   )
 }
 
@@ -202,30 +205,6 @@ function App() {
           }
         />
         <Route
-          path="/admin/lessons"
-          element={
-            <ProtectedRoute requiredRole="admin">
-              <AdminLessons />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/lessons/new"
-          element={
-            <ProtectedRoute requiredRole="admin">
-              <LessonForm />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/lessons/:id/edit"
-          element={
-            <ProtectedRoute requiredRole="admin">
-              <LessonForm />
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/admin/users"
           element={
             <ProtectedRoute requiredRole="admin">
@@ -282,6 +261,22 @@ function App() {
           }
         />
         <Route
+          path="/admin/engine"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminEnginePlayground />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/step-content"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AdminStepContent />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/admin/knowledge"
           element={
             <ProtectedRoute requiredRole="admin">
@@ -326,7 +321,9 @@ function App() {
           path="/learner/lessons"
           element={
             <ProtectedRoute requiredRole="learner">
-              <LearnerLessons />
+              <LearnerPage width="wide">
+                <PathMapPage />
+              </LearnerPage>
             </ProtectedRoute>
           }
         />
@@ -334,7 +331,15 @@ function App() {
           path="/learner/lessons/:id"
           element={
             <ProtectedRoute requiredRole="learner">
-              <LessonView />
+              <Navigate to="/learner/learn" replace />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/learner/learn"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <LearnPath />
             </ProtectedRoute>
           }
         />

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { ArrowLeft, Plus, Edit, Trash2, BarChart3, ChevronRight } from 'lucide-react'
+import { ArrowLeft, Plus, PencilSimple, Trash, ChartBar, CaretRight } from '@phosphor-icons/react'
 import { curriculumData, MainSubject, CurriculumSubject } from '@/data/curriculumData'
 
 export const AdminSubStrands = () => {
@@ -15,23 +14,23 @@ export const AdminSubStrands = () => {
 
   if (selectedCurriculum && selectedStrand) {
     return (
-      <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-        <div className="p-[5px] pt-[5px]">
-          <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-            <StaggeredEntry>
+      <div className="adm-rise">
+        <div>
+          <div>
+            <>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setSelectedCurriculum(null)}
-                    className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                   >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </button>
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                       {selectedCurriculum.name}
                     </h1>
-                    <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <p className="text-xs text-adm-muted hidden sm:block">
                       {selectedStrand.name}
                     </p>
                   </div>
@@ -41,40 +40,40 @@ export const AdminSubStrands = () => {
                   {selectedCurriculum.subStrands.map((substrand) => (
                     <div
                       key={substrand.id}
-                      className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4 hover:border-emerald-300 transition-all"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-emerald-300 transition-all"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${selectedCurriculum.color} flex items-center justify-center shadow-lg`}>
+                        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           {(() => {
                             const Icon = selectedCurriculum.icon
                             return <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={2.5} />
                           })()}
                         </div>
                         <div className="flex gap-1.5">
-                          <button className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 flex items-center justify-center transition-all">
-                            <Edit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600" />
+                          <button className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark flex items-center justify-center transition-all">
+                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gradia-deep" />
                           </button>
                           <button
                             onClick={() => handleDelete(selectedStrand.id, selectedCurriculum.id, substrand.id)}
                             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
                           >
-                            <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
+                            <Trash className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
                           </button>
                         </div>
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink">
                         {substrand.name}
                       </h3>
                     </div>
                   ))}
                 </div>
 
-                <button className="w-full p-4 rounded-[16px] bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 hover:border-emerald-300 transition-all flex items-center justify-center gap-2" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <button className="w-full p-4 rounded-xl bg-gradia-deep border border-emerald-200 hover:border-emerald-300 transition-all flex items-center justify-center gap-2">
                   <Plus className="w-5 h-5 text-emerald-600" />
                   <span className="font-semibold text-emerald-700">Add Sub-strand</span>
                 </button>
               </div>
-            </StaggeredEntry>
+            </>
           </div>
         </div>
       </div>
@@ -83,23 +82,23 @@ export const AdminSubStrands = () => {
 
   if (selectedStrand) {
     return (
-      <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-        <div className="p-[5px] pt-[5px]">
-          <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-            <StaggeredEntry>
+      <div className="adm-rise">
+        <div>
+          <div>
+            <>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setSelectedStrand(null)}
-                    className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                   >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </button>
                   <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                       {selectedStrand.name}
                     </h1>
-                    <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                    <p className="text-xs text-adm-muted hidden sm:block">
                       Select a curriculum subject
                     </p>
                   </div>
@@ -112,18 +111,18 @@ export const AdminSubStrands = () => {
                     <button
                       key={curriculum.id}
                       onClick={() => setSelectedCurriculum(curriculum)}
-                      className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4 hover:border-emerald-300 transition-all text-left"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-emerald-300 transition-all text-left"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br ${curriculum.color} flex items-center justify-center shadow-lg`}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
                         </div>
-                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-text-secondary" />
+                        <CaretRight className="w-4 h-4 sm:w-5 sm:h-5 text-adm-muted" />
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-1.5" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-1.5">
                         {curriculum.name}
                       </h3>
-                      <div className="text-xs text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <div className="text-xs text-adm-muted">
                         {curriculum.subStrands.length} sub-strands
                       </div>
                     </button>
@@ -131,7 +130,7 @@ export const AdminSubStrands = () => {
                   })}
                 </div>
               </div>
-            </StaggeredEntry>
+            </>
           </div>
         </div>
       </div>
@@ -139,27 +138,27 @@ export const AdminSubStrands = () => {
   }
 
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px] pt-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-          <StaggeredEntry>
+    <div className="adm-rise">
+      <div>
+        <div>
+          <>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Link
                     to="/admin"
-                    className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                   >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg">
-                      <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
+                      <ChartBar className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                         Manage Sub-strands
                       </h1>
-                      <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <p className="text-xs text-adm-muted hidden sm:block">
                         Select a strand to manage sub-strands
                       </p>
                     </div>
@@ -173,18 +172,18 @@ export const AdminSubStrands = () => {
                     <button
                       key={strand.id}
                       onClick={() => setSelectedStrand(strand)}
-                      className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4 hover:border-emerald-300 transition-all text-left"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-emerald-300 transition-all text-left"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br ${strand.color} flex items-center justify-center shadow-lg`}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
                         </div>
-                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-text-secondary" />
+                        <CaretRight className="w-4 h-4 sm:w-5 sm:h-5 text-adm-muted" />
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-1.5" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-1.5">
                         {strand.name}
                       </h3>
-                      <div className="text-xs text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <div className="text-xs text-adm-muted">
                         {strand.curriculumSubjects.reduce((acc, curr) => acc + curr.subStrands.length, 0)} sub-strands
                       </div>
                     </button>
@@ -192,7 +191,7 @@ export const AdminSubStrands = () => {
                 })}
               </div>
             </div>
-          </StaggeredEntry>
+          </>
         </div>
       </div>
     </div>

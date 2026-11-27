@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
-import { ArrowLeft, Plus, Edit, Trash2, Layers } from 'lucide-react'
+import { ArrowLeft, Plus, PencilSimple, Trash, Stack } from '@phosphor-icons/react'
 import { curriculumData, MainSubject } from '@/data/curriculumData'
 import { DeleteModal } from '@/components/modals/DeleteModal'
 import { StrandFormModal } from '@/components/modals/StrandFormModal'
@@ -47,29 +46,29 @@ export const AdminStrands = () => {
   }
 
   return (
-    <div className="min-h-screen premium-mesh" style={{ fontFamily: 'Manrope, sans-serif' }}>
-      <div className="p-[5px] pt-[5px]">
-        <div className="bg-white/30 backdrop-blur-2xl rounded-[24px] md:rounded-[32px] lg:rounded-[40px] border-white/40 p-4 sm:p-5 md:p-6">
-          <StaggeredEntry>
+    <div className="adm-rise">
+      <div>
+        <div>
+          <>
             <div className="space-y-4">
               {/* Header */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <Link
                     to="/admin"
-                    className="p-1.5 sm:p-2 rounded-full bg-white/80 backdrop-blur-md border-2 border-slate-200 hover:bg-white transition-all"
+                    className="p-1.5 sm:p-2 rounded-full bg-white border border-adm-line hover:bg-white transition-all"
                   >
-                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
+                    <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
-                      <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
+                      <Stack className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
-                      <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h1 className="text-xl sm:text-2xl font-semibold text-brand-ink">
                         Manage Strands
                       </h1>
-                      <p className="text-xs text-text-secondary hidden sm:block" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <p className="text-xs text-adm-muted hidden sm:block">
                         Main curriculum subject areas
                       </p>
                     </div>
@@ -77,8 +76,7 @@ export const AdminStrands = () => {
                 </div>
                 <button
                   onClick={handleAddClick}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
+                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-gradia-deep text-white font-semibold hover:bg-[#026B34] transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
                 >
                   <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span className="hidden sm:inline">Add Strand</span>
@@ -93,31 +91,31 @@ export const AdminStrands = () => {
                   return (
                     <div
                       key={strand.id}
-                      className="bg-white/80 backdrop-blur-md rounded-[20px] border-2 border-slate-200 p-3 sm:p-4 hover:border-indigo-300 transition-all"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-gradia-green/30 transition-all"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br ${strand.color} flex items-center justify-center shadow-lg`}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
                         </div>
                         <div className="flex gap-1.5">
                           <button
                             onClick={() => handleEditClick(strand)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 flex items-center justify-center transition-all"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark flex items-center justify-center transition-all"
                           >
-                            <Edit className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600" />
+                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gradia-deep" />
                           </button>
                           <button
                             onClick={() => handleDeleteClick(strand)}
                             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-red-100 hover:bg-red-200 flex items-center justify-center transition-all"
                           >
-                            <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
+                            <Trash className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-600" />
                           </button>
                         </div>
                       </div>
-                      <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-1.5" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <h3 className="text-sm sm:text-base font-semibold text-brand-ink mb-1.5">
                         {strand.name}
                       </h3>
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs text-text-secondary" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs text-adm-muted">
                         <span>{strand.curriculumSubjects.length} subjects</span>
                         <span className="hidden sm:inline">•</span>
                         <span>{strand.curriculumSubjects.reduce((acc, curr) => acc + curr.subStrands.length, 0)} sub-strands</span>
@@ -127,7 +125,7 @@ export const AdminStrands = () => {
                 })}
               </div>
             </div>
-          </StaggeredEntry>
+          </>
         </div>
       </div>
 

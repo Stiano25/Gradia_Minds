@@ -1,0 +1,788 @@
+[
+  {
+    "phrase": "Hi, I'm Kai!",
+    "group": "start",
+    "grade": "1",
+    "file": "hi-im-kai.mp3"
+  },
+  {
+    "phrase": "Let's play!",
+    "group": "start",
+    "grade": "1",
+    "file": "lets-play.mp3"
+  },
+  {
+    "phrase": "Ready?",
+    "group": "start",
+    "grade": "1",
+    "file": "ready.mp3"
+  },
+  {
+    "phrase": "Let's go!",
+    "group": "start",
+    "grade": "1",
+    "file": "lets-go.mp3"
+  },
+  {
+    "phrase": "Tap to start.",
+    "group": "start",
+    "grade": "1",
+    "file": "tap-to-start.mp3"
+  },
+  {
+    "phrase": "Tap the big one.",
+    "group": "tap",
+    "grade": "1",
+    "file": "tap-the-big-one.mp3"
+  },
+  {
+    "phrase": "Tap the small one.",
+    "group": "tap",
+    "grade": "1",
+    "file": "tap-the-small-one.mp3"
+  },
+  {
+    "phrase": "Tap the odd one.",
+    "group": "tap",
+    "grade": "1",
+    "file": "tap-the-odd-one.mp3"
+  },
+  {
+    "phrase": "Tap the same one.",
+    "group": "tap",
+    "grade": "1",
+    "file": "tap-the-same-one.mp3"
+  },
+  {
+    "phrase": "Tap here.",
+    "group": "tap",
+    "grade": "1",
+    "file": "tap-here.mp3"
+  },
+  {
+    "phrase": "Tap the number.",
+    "group": "tap",
+    "grade": "1",
+    "file": "tap-the-number.mp3"
+  },
+  {
+    "phrase": "Drag it here.",
+    "group": "drag",
+    "grade": "1",
+    "file": "drag-it-here.mp3"
+  },
+  {
+    "phrase": "Drag it to the box.",
+    "group": "drag",
+    "grade": "1",
+    "file": "drag-it-to-the-box.mp3"
+  },
+  {
+    "phrase": "Drag it to the right place.",
+    "group": "drag",
+    "grade": "1",
+    "file": "drag-it-to-the-right-place.mp3"
+  },
+  {
+    "phrase": "Put it in the box.",
+    "group": "drag",
+    "grade": "1",
+    "file": "put-it-in-the-box.mp3"
+  },
+  {
+    "phrase": "Match the pairs.",
+    "group": "drag",
+    "grade": "1",
+    "file": "match-the-pairs.mp3"
+  },
+  {
+    "phrase": "Match it.",
+    "group": "drag",
+    "grade": "1",
+    "file": "match-it.mp3"
+  },
+  {
+    "phrase": "Sort them.",
+    "group": "drag",
+    "grade": "1",
+    "file": "sort-them.mp3"
+  },
+  {
+    "phrase": "Put them in order.",
+    "group": "drag",
+    "grade": "1",
+    "file": "put-them-in-order.mp3"
+  },
+  {
+    "phrase": "Hold and drag.",
+    "group": "drag",
+    "grade": "1",
+    "file": "hold-and-drag.mp3"
+  },
+  {
+    "phrase": "Count with me.",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "count-with-me.mp3"
+  },
+  {
+    "phrase": "Count them.",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "count-them.mp3"
+  },
+  {
+    "phrase": "How many?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "how-many.mp3"
+  },
+  {
+    "phrase": "Which has more?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "which-has-more.mp3"
+  },
+  {
+    "phrase": "Which is less?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "which-is-less.mp3"
+  },
+  {
+    "phrase": "Which is bigger?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "which-is-bigger.mp3"
+  },
+  {
+    "phrase": "Which is smaller?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "which-is-smaller.mp3"
+  },
+  {
+    "phrase": "Which is longer?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "which-is-longer.mp3"
+  },
+  {
+    "phrase": "Which is shorter?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "which-is-shorter.mp3"
+  },
+  {
+    "phrase": "What comes next?",
+    "group": "count-compare",
+    "grade": "1",
+    "file": "what-comes-next.mp3"
+  },
+  {
+    "phrase": "Add them up.",
+    "group": "add-subtract",
+    "grade": "1",
+    "file": "add-them-up.mp3"
+  },
+  {
+    "phrase": "Take some away.",
+    "group": "add-subtract",
+    "grade": "1",
+    "file": "take-some-away.mp3"
+  },
+  {
+    "phrase": "Make ten.",
+    "group": "add-subtract",
+    "grade": "1",
+    "file": "make-ten.mp3"
+  },
+  {
+    "phrase": "Share them out.",
+    "group": "add-subtract",
+    "grade": "1",
+    "file": "share-them-out.mp3"
+  },
+  {
+    "phrase": "Find the shape.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "find-the-shape.mp3"
+  },
+  {
+    "phrase": "Find the number.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "find-the-number.mp3"
+  },
+  {
+    "phrase": "Pick one.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "pick-one.mp3"
+  },
+  {
+    "phrase": "Pick two.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "pick-two.mp3"
+  },
+  {
+    "phrase": "Fill the gaps.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "fill-the-gaps.mp3"
+  },
+  {
+    "phrase": "Listen.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "listen.mp3"
+  },
+  {
+    "phrase": "Look.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "look.mp3"
+  },
+  {
+    "phrase": "Look closely.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "look-closely.mp3"
+  },
+  {
+    "phrase": "Think.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "think.mp3"
+  },
+  {
+    "phrase": "Your turn.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "your-turn.mp3"
+  },
+  {
+    "phrase": "Watch me.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "watch-me.mp3"
+  },
+  {
+    "phrase": "Now you try.",
+    "group": "tasks",
+    "grade": "1",
+    "file": "now-you-try.mp3"
+  },
+  {
+    "phrase": "Here's a hint.",
+    "group": "help",
+    "grade": "1",
+    "file": "heres-a-hint.mp3"
+  },
+  {
+    "phrase": "Use the blocks.",
+    "group": "help",
+    "grade": "1",
+    "file": "use-the-blocks.mp3"
+  },
+  {
+    "phrase": "Are you there?",
+    "group": "help",
+    "grade": "1",
+    "file": "are-you-there.mp3"
+  },
+  {
+    "phrase": "Tap me for help.",
+    "group": "help",
+    "grade": "1",
+    "file": "tap-me-for-help.mp3"
+  },
+  {
+    "phrase": "Yes!",
+    "group": "correct",
+    "grade": "1",
+    "file": "yes.mp3"
+  },
+  {
+    "phrase": "Great job!",
+    "group": "correct",
+    "grade": "1",
+    "file": "great-job.mp3"
+  },
+  {
+    "phrase": "Well done!",
+    "group": "correct",
+    "grade": "1",
+    "file": "well-done.mp3"
+  },
+  {
+    "phrase": "You did it!",
+    "group": "correct",
+    "grade": "1",
+    "file": "you-did-it.mp3"
+  },
+  {
+    "phrase": "Nice work!",
+    "group": "correct",
+    "grade": "1",
+    "file": "nice-work.mp3"
+  },
+  {
+    "phrase": "Super!",
+    "group": "correct",
+    "grade": "1",
+    "file": "super.mp3"
+  },
+  {
+    "phrase": "Brilliant!",
+    "group": "correct",
+    "grade": "1",
+    "file": "brilliant.mp3"
+  },
+  {
+    "phrase": "Correct!",
+    "group": "correct",
+    "grade": "1",
+    "file": "correct.mp3"
+  },
+  {
+    "phrase": "Keep going!",
+    "group": "correct",
+    "grade": "1",
+    "file": "keep-going.mp3"
+  },
+  {
+    "phrase": "You're getting it!",
+    "group": "correct",
+    "grade": "1",
+    "file": "youre-getting-it.mp3"
+  },
+  {
+    "phrase": "One more!",
+    "group": "correct",
+    "grade": "1",
+    "file": "one-more.mp3"
+  },
+  {
+    "phrase": "Last one!",
+    "group": "correct",
+    "grade": "1",
+    "file": "last-one.mp3"
+  },
+  {
+    "phrase": "Well done, you finished!",
+    "group": "correct",
+    "grade": "1",
+    "file": "well-done-you-finished.mp3"
+  },
+  {
+    "phrase": "See you next time!",
+    "group": "correct",
+    "grade": "1",
+    "file": "see-you-next-time.mp3"
+  },
+  {
+    "phrase": "Great try!",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "great-try.mp3"
+  },
+  {
+    "phrase": "Not quite. Try again.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "not-quite-try-again.mp3"
+  },
+  {
+    "phrase": "Almost! Have another go.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "almost-have-another-go.mp3"
+  },
+  {
+    "phrase": "That's okay. Let's try again.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "thats-okay-lets-try-again.mp3"
+  },
+  {
+    "phrase": "Look again.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "look-again.mp3"
+  },
+  {
+    "phrase": "Let's try an easy one.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "lets-try-an-easy-one.mp3"
+  },
+  {
+    "phrase": "Let me help you.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "let-me-help-you.mp3"
+  },
+  {
+    "phrase": "Try again.",
+    "group": "mistakes",
+    "grade": "1",
+    "file": "try-again.mp3"
+  },
+  {
+    "phrase": "Make a group of ten.",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "make-a-group-of-ten.mp3"
+  },
+  {
+    "phrase": "Count in tens.",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "count-in-tens.mp3"
+  },
+  {
+    "phrase": "Count in fives.",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "count-in-fives.mp3"
+  },
+  {
+    "phrase": "How many tens?",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "how-many-tens.mp3"
+  },
+  {
+    "phrase": "How many ones?",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "how-many-ones.mp3"
+  },
+  {
+    "phrase": "Carry the ten.",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "carry-the-ten.mp3"
+  },
+  {
+    "phrase": "Swap a ten for ones.",
+    "group": "place-value",
+    "grade": "2-3",
+    "file": "swap-a-ten-for-ones.mp3"
+  },
+  {
+    "phrase": "Make equal groups.",
+    "group": "times-sharing",
+    "grade": "2-3",
+    "file": "make-equal-groups.mp3"
+  },
+  {
+    "phrase": "Multiply them.",
+    "group": "times-sharing",
+    "grade": "2-3",
+    "file": "multiply-them.mp3"
+  },
+  {
+    "phrase": "Share them equally.",
+    "group": "times-sharing",
+    "grade": "2-3",
+    "file": "share-them-equally.mp3"
+  },
+  {
+    "phrase": "How many in each group?",
+    "group": "times-sharing",
+    "grade": "2-3",
+    "file": "how-many-in-each-group.mp3"
+  },
+  {
+    "phrase": "Show a half.",
+    "group": "fractions",
+    "grade": "2-3",
+    "file": "show-a-half.mp3"
+  },
+  {
+    "phrase": "Show a quarter.",
+    "group": "fractions",
+    "grade": "2-3",
+    "file": "show-a-quarter.mp3"
+  },
+  {
+    "phrase": "Which part is shaded?",
+    "group": "fractions",
+    "grade": "2-3",
+    "file": "which-part-is-shaded.mp3"
+  },
+  {
+    "phrase": "How much money?",
+    "group": "money",
+    "grade": "2-3",
+    "file": "how-much-money.mp3"
+  },
+  {
+    "phrase": "Pay the right amount.",
+    "group": "money",
+    "grade": "2-3",
+    "file": "pay-the-right-amount.mp3"
+  },
+  {
+    "phrase": "How much change?",
+    "group": "money",
+    "grade": "2-3",
+    "file": "how-much-change.mp3"
+  },
+  {
+    "phrase": "What time is it?",
+    "group": "time",
+    "grade": "2-3",
+    "file": "what-time-is-it.mp3"
+  },
+  {
+    "phrase": "Move the clock hands.",
+    "group": "time",
+    "grade": "2-3",
+    "file": "move-the-clock-hands.mp3"
+  },
+  {
+    "phrase": "Which comes first?",
+    "group": "time",
+    "grade": "2-3",
+    "file": "which-comes-first.mp3"
+  },
+  {
+    "phrase": "Measure it.",
+    "group": "measuring",
+    "grade": "2-3",
+    "file": "measure-it.mp3"
+  },
+  {
+    "phrase": "Which is heavier?",
+    "group": "measuring",
+    "grade": "2-3",
+    "file": "which-is-heavier.mp3"
+  },
+  {
+    "phrase": "Which is lighter?",
+    "group": "measuring",
+    "grade": "2-3",
+    "file": "which-is-lighter.mp3"
+  },
+  {
+    "phrase": "Which holds more?",
+    "group": "measuring",
+    "grade": "2-3",
+    "file": "which-holds-more.mp3"
+  },
+  {
+    "phrase": "Type the answer.",
+    "group": "working-out",
+    "grade": "2-3",
+    "file": "type-the-answer.mp3"
+  },
+  {
+    "phrase": "Check your answer.",
+    "group": "working-out",
+    "grade": "2-3",
+    "file": "check-your-answer.mp3"
+  },
+  {
+    "phrase": "Show your working.",
+    "group": "working-out",
+    "grade": "2-3",
+    "file": "show-your-working.mp3"
+  },
+  {
+    "phrase": "Use the number line.",
+    "group": "working-out",
+    "grade": "2-3",
+    "file": "use-the-number-line.mp3"
+  },
+  {
+    "phrase": "Break it into parts.",
+    "group": "working-out",
+    "grade": "2-3",
+    "file": "break-it-into-parts.mp3"
+  },
+  {
+    "phrase": "Find the pattern.",
+    "group": "working-out",
+    "grade": "2-3",
+    "file": "find-the-pattern.mp3"
+  },
+  {
+    "phrase": "zero",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-00.mp3"
+  },
+  {
+    "phrase": "one",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-01.mp3"
+  },
+  {
+    "phrase": "two",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-02.mp3"
+  },
+  {
+    "phrase": "three",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-03.mp3"
+  },
+  {
+    "phrase": "four",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-04.mp3"
+  },
+  {
+    "phrase": "five",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-05.mp3"
+  },
+  {
+    "phrase": "six",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-06.mp3"
+  },
+  {
+    "phrase": "seven",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-07.mp3"
+  },
+  {
+    "phrase": "eight",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-08.mp3"
+  },
+  {
+    "phrase": "nine",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-09.mp3"
+  },
+  {
+    "phrase": "ten",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-10.mp3"
+  },
+  {
+    "phrase": "eleven",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-11.mp3"
+  },
+  {
+    "phrase": "twelve",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-12.mp3"
+  },
+  {
+    "phrase": "thirteen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-13.mp3"
+  },
+  {
+    "phrase": "fourteen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-14.mp3"
+  },
+  {
+    "phrase": "fifteen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-15.mp3"
+  },
+  {
+    "phrase": "sixteen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-16.mp3"
+  },
+  {
+    "phrase": "seventeen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-17.mp3"
+  },
+  {
+    "phrase": "eighteen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-18.mp3"
+  },
+  {
+    "phrase": "nineteen",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-19.mp3"
+  },
+  {
+    "phrase": "twenty",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-20.mp3"
+  },
+  {
+    "phrase": "thirty",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-thirty.mp3"
+  },
+  {
+    "phrase": "forty",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-forty.mp3"
+  },
+  {
+    "phrase": "fifty",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-fifty.mp3"
+  },
+  {
+    "phrase": "sixty",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-sixty.mp3"
+  },
+  {
+    "phrase": "seventy",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-seventy.mp3"
+  },
+  {
+    "phrase": "eighty",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-eighty.mp3"
+  },
+  {
+    "phrase": "ninety",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-ninety.mp3"
+  },
+  {
+    "phrase": "one hundred",
+    "group": "numbers",
+    "grade": "1",
+    "file": "num-hundred.mp3"
+  }
+]

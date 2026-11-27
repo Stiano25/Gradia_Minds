@@ -1,0 +1,114 @@
+/* Gradia landing, login and sign-up: depth tokens, buttons, motion. Spec: docs/landing-spec.md */
+.landing {
+  --l1: 0 1px 2px rgba(20,17,31,.06), 0 8px 24px rgba(3,138,67,.08);
+  --l2: 0 2px 4px rgba(20,17,31,.08), 0 24px 48px rgba(3,138,67,.16);
+  --g-green-dark: #04A84B;
+  --g-ink-70: rgba(20,17,31,.7);
+  --mint-light: radial-gradient(120% 90% at 20% 10%, #F3FCF6 0%, #E7F9EE 45%, #D6F3E2 100%);
+  --h1-size: 44px; --h1-lh: 48px;
+  scroll-behavior: smooth;
+}
+@media (min-width: 768px) { .landing { --h1-size: 56px; --h1-lh: 60px; } }
+@media (min-width: 1200px) { .landing { --h1-size: 72px; --h1-lh: 76px; } }
+.landing h1, .landing h2 { text-wrap: balance; letter-spacing: -0.025em; }
+
+/* ---------- buttons: pill, 56px, liquid fill ---------- */
+.g-btn {
+  --fill: var(--g-green-dark);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 0 32px; border-radius: 999px; border: 0; cursor: pointer;
+  font: 600 20px/1 var(--g-font-head); letter-spacing: -0.01em; color: var(--g-ink); text-decoration: none;
+  background: var(--g-green);
+  box-shadow: 0 4px 0 #038A43;
+  transition: transform .1s ease-out, box-shadow .1s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-btn--yellow { --fill: #F0B000; background: var(--g-yellow); box-shadow: 0 4px 0 #C99400; }
+.g-btn--line { --fill: var(--g-mint); background: #fff; color: #027A3B; border: 2px solid #AEE0C4; box-shadow: 0 4px 0 #AEE0C4; }
+.g-btn--full { width: 100%; }
+.g-btn:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+.g-btn:focus-visible { outline: 3px solid var(--g-ink); outline-offset: 3px; }
+.g-btn:disabled { cursor: progress; }
+.g-btn__liquid { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: url(#g-goo); }
+.g-btn__liquid i {
+  position: absolute; top: 50%; width: 72px; height: 72px; margin-top: -36px; border-radius: 50%;
+  background: var(--fill); transform: scale(0); transition: transform .38s cubic-bezier(.4,0,.2,1);
+}
+.g-btn__liquid i:nth-child(1) { right: -26px; }
+.g-btn__liquid i:nth-child(2) { right: 26%; transition-delay: .06s; }
+.g-btn__liquid i:nth-child(3) { right: 56%; transition-delay: .12s; }
+.g-btn__arrow { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+@media (hover: hover) {
+  .g-btn:hover .g-btn__liquid i { transform: scale(2.7); }
+  .g-btn:hover .g-btn__arrow { transform: translateX(4px); }
+}
+.g-btn__label { transition: opacity .2s; display: inline-flex; align-items: center; gap: 10px; }
+/* loading: liquid runs left to right */
+.g-btn[data-loading="true"] .g-btn__liquid i { transform: scale(1.9); transition: none; animation: g-flow 1.2s cubic-bezier(.5,0,.5,1) infinite; right: auto; left: -80px; }
+.g-btn[data-loading="true"] .g-btn__liquid i:nth-child(2) { animation-delay: .12s; }
+.g-btn[data-loading="true"] .g-btn__liquid i:nth-child(3) { animation-delay: .24s; }
+.g-btn[data-loading="true"] .g-btn__label { opacity: .45; }
+@keyframes g-flow { from { transform: translateX(0) scale(1.9); } to { transform: translateX(var(--w, 420px)) scale(1.9); } }
+.g-btn__check { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.g-btn[data-done="true"] .g-btn__label { opacity: 0; }
+.g-btn[data-done="true"] .g-btn__liquid i { transform: scale(2.7); animation: none; left: auto; }
+.g-btn[data-done="true"] .g-btn__check { opacity: 1; }
+.g-btn__check path { stroke-dasharray: 30; stroke-dashoffset: 30; }
+.g-btn[data-done="true"] .g-btn__check path { animation: g-draw .4s .1s ease-out forwards; }
+@keyframes g-draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- elevation + hover lift ---------- */
+.g-l1 { box-shadow: var(--l1); }
+.g-l2 { box-shadow: var(--l2); }
+.g-lift { box-shadow: var(--l1); transition: transform .2s ease-out, box-shadow .2s ease-out; }
+@media (hover: hover) { .g-lift:hover { transform: translateY(-2px); box-shadow: var(--l2); } }
+.g-lit { transform: translateY(-2px); box-shadow: var(--l2) !important; }
+
+/* ---------- grain ---------- */
+.g-grain { position: absolute; inset: 0; pointer-events: none; background-image: url(/brand/gradia/grain.png); opacity: .07; mix-blend-mode: multiply; }
+.g-grain--soft { opacity: .06; }
+
+/* ---------- hero word rise ---------- */
+.g-word { display: inline-block; opacity: 0; transform: translateY(16px); animation: g-word .5s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 60ms + 120ms); }
+.g-after { opacity: 0; transform: translateY(16px); animation: g-word .5s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 500ms); }
+@keyframes g-word { to { opacity: 1; transform: none; } }
+
+/* ---------- Kai ground shadow + glow ---------- */
+.g-kai-stage { position: relative; }
+.g-kai-stage::before { content: ''; position: absolute; left: 50%; top: 46%; width: 125%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); pointer-events: none; }
+.g-kai-stage::after { content: ''; position: absolute; left: 50%; bottom: 1.5%; width: 62%; height: 7%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(20,17,31,.2), rgba(20,17,31,0)); pointer-events: none; }
+.g-kai-stage iframe { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border: 0; background: transparent; pointer-events: none; }
+
+/* ---------- final call to action blobs ---------- */
+.g-blobs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.g-blobs i { position: absolute; border-radius: 50%; will-change: transform; filter: blur(64px); opacity: .85; }
+.g-blobs i:nth-child(1) { width: 420px; height: 420px; left: 5%; top: -20%; background: #1FC766; animation: g-b1 26s ease-in-out infinite alternate; }
+.g-blobs i:nth-child(2) { width: 360px; height: 360px; right: 8%; bottom: -30%; background: #04A84B; animation: g-b2 22s ease-in-out infinite alternate; }
+.g-blobs i:nth-child(3) { width: 300px; height: 300px; left: 38%; top: 30%; background: #17C25F; animation: g-b3 30s ease-in-out infinite alternate; }
+@keyframes g-b1 { to { transform: translate(520px, 140px) scale(1.15); } }
+@keyframes g-b2 { to { transform: translate(-460px, -110px) scale(.9); } }
+@keyframes g-b3 { 0% { transform: translate(0,0); } 50% { transform: translate(-260px, 120px) scale(1.2); } 100% { transform: translate(200px, -90px) scale(.85); } }
+.g-paused .g-blobs i { animation-play-state: paused; }
+
+/* ---------- forms ---------- */
+.g-label { display: block; font-size: 16px; line-height: 24px; font-weight: 600; margin-bottom: 8px; color: var(--g-ink); }
+.g-input {
+  width: 100%; height: 56px; padding: 0 16px; border-radius: 16px; border: 2px solid #CFD6D2; background: #fff;
+  font: 400 18px/1 var(--g-font-body); color: var(--g-ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.g-input::placeholder { color: #7B8580; }
+.g-input:focus { outline: none; border-color: var(--g-green); box-shadow: 0 0 0 4px rgba(5,190,85,.18); }
+select.g-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2314111F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 48px; }
+.g-error { animation: g-shake .3s ease-in-out, g-fadein .25s ease-out; }
+@keyframes g-shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-4px); } 40%,80% { transform: translateX(4px); } }
+@keyframes g-fadein { from { opacity: 0; } }
+.g-eye { display: grid; place-items: center; width: 40px; height: 40px; }
+.g-eye svg { grid-area: 1/1; transition: opacity .15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .g-word, .g-after { opacity: 1; transform: none; animation: none; }
+  .g-blobs i { animation: none !important; }
+}

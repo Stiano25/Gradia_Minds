@@ -48,6 +48,23 @@ const evidenceAttemptFields = (row) => ({
   response_value: row.responseValue ?? null
 });
 
+const SHADOW_COLUMNS = /independent|hint_used|evidence_day/i;
+
+const isMissingShadowColumn = (error) =>
+  error &&
+  (error.code === '42703' || error.code === 'PGRST204') &&
+  SHADOW_COLUMNS.test(error.message || '');
+
+/** Needs migration_step_attempt_evidence.sql. Shadow-mode fields, only sent when the caller sets them (Learn path rounds). */
+const shadowAttemptFields = (row) =>
+  row.independent === undefined && row.hintUsed === undefined && !row.evidenceDay
+    ? {}
+    : {
+        independent: row.independent ?? null,
+        hint_used: row.hintUsed ?? null,
+        evidence_day: row.evidenceDay || null
+      };
+
 const diagnosticAttemptFields = (row) => ({
   response_time_ms: row.responseTimeMs ?? null,
   twin_pair_id: row.twinPairId || null,
@@ -67,11 +84,17 @@ export class SkillAttempt {
       ...diagnosticAttemptFields(row),
       ...evidenceAttemptFields(row)
     };
+    const shadow = shadowAttemptFields(row);
     let { data, error } = await db
       .from(this.tableName)
-      .insert(payload)
+      .insert({ ...payload, ...shadow })
       .select()
       .single();
+
+    if (error && Object.keys(shadow).length && isMissingShadowColumn(error)) {
+      console.warn('[step-attempt-evidence] migration missing; independent/hint/day not stored');
+      ({ data, error } = await db.from(this.tableName).insert(payload).select().single());
+    }
 
     if (error && isMissingEvidenceColumn(error)) {
       console.warn('[attempt-evidence] migration missing; phase/format not stored');
@@ -197,7 +220,7 @@ export class SkillAttempt {
   static async listByUserOutcomeAll(userId, learningOutcomeKey, { limit = 500, lean = false } = {}) {
     const db = getDbClient();
     const leanSelect =
-      'id, correct, created_at, grade_level, twin_role, twin_pair_id, modality_shown, phase, interaction_type, option_count';
+      'id, correct, created_at, grade_level, twin_role, twin_pair_id, twin_trigger_reason, modality_shown, phase, interaction_type, option_count';
     // Newest `limit` rows, returned oldest first (was: oldest `limit`, which
     // silently dropped the newest attempts once a learner passed the cap).
     const run = (select) =>
@@ -397,6 +420,9 @@ export class SkillAttempt {
       interactionType: data.interaction_type ?? null,
       optionCount: data.option_count ?? null,
       responseValue: data.response_value ?? null,
+      independent: data.independent ?? null,
+      hintUsed: data.hint_used ?? null,
+      evidenceDay: data.evidence_day ?? null,
       createdAt: data.created_at
     };
   }
