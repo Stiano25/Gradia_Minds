@@ -170,35 +170,6 @@ export const Login = () => {
               </motion.button>
             </form>
 
-            {/* Quick Demo Credentials */}
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 text-center">
-                Quick Demo Accounts (1-Click Fill)
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('admin@eduvibe.com')
-                    setPassword('Admin@123456')
-                  }}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 text-xs font-bold text-indigo-700 transition-all cursor-pointer active:scale-95 text-center"
-                >
-                  <span>👑</span> Admin Account
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('parent@eduvibe.com')
-                    setPassword('Parent@123456')
-                  }}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-pink-50 hover:bg-pink-100/80 border border-pink-200 text-xs font-bold text-pink-700 transition-all cursor-pointer active:scale-95 text-center"
-                >
-                  <span>👨‍👩‍👧</span> Parent Account
-                </button>
-              </div>
-            </div>
-
             {/* Sign up link */}
             <div className="mt-5 text-center">
               <p className="text-sm text-text-secondary">

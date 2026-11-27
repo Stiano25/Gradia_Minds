@@ -65,12 +65,14 @@ export function validateRegister(req, res, next) {
     errors.push('Password must not exceed 128 characters.');
   }
 
-  if (grade === undefined || grade === null || String(grade).trim() === '') {
-    errors.push('Grade is required.');
-  } else {
+  // Grade is optional for parent registrations (public registration creates parents)
+  let normalizedGrade = null;
+  if (grade !== undefined && grade !== null && String(grade).trim() !== '') {
     const gradeNum = Number(grade);
     if (!Number.isFinite(gradeNum) || gradeNum < 0 || gradeNum > 12) {
       errors.push('Grade must be a valid grade number (0 to 12).');
+    } else {
+      normalizedGrade = gradeNum;
     }
   }
 
@@ -85,7 +87,7 @@ export function validateRegister(req, res, next) {
   // Normalize email to lowercase and trim name
   req.body.email = email.trim().toLowerCase();
   req.body.name = name.trim();
-  req.body.grade = Number(grade);
+  req.body.grade = normalizedGrade;
 
   next();
 }
