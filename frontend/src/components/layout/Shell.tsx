@@ -1,13 +1,14 @@
 import { ReactNode, useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { GraduationCap, List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, Lightbulb, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart, Play } from '@phosphor-icons/react'
+import { List as Menu, X, SignOut as LogOut, SquaresFour as LayoutDashboard, Lightbulb, Medal as Award, TrendUp as TrendingUp, MagnifyingGlass as Search, Heart, Play } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { usesQuestNavigation } from '@/lib/complexityBands'
 import { NotificationBell } from './NotificationBell'
 import { RewardsChip } from './RewardsChip'
 import { GlobalSearchModal } from './GlobalSearchModal'
 import { LearnerFrame } from './LearnerFrame'
+import { Logo } from '@/components/brand/Logo'
 
 interface ShellProps {
   children: ReactNode
@@ -75,22 +76,17 @@ const StaffShell = ({ children }: ShellProps) => {
   const closeMobile = () => setIsMobileMenuOpen(false)
 
   return (
-    <div className="min-h-screen bg-[#F0F7FF] text-text-primary flex flex-col">
+    <div className="min-h-screen bg-[#F2F1F6] text-text-primary flex flex-col">
       <header className="w-full sticky top-0 z-20 bg-white border-b-2 border-ev-line print:hidden">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
           <Link
             to={isAdmin ? '/admin' : isParent ? '/parent' : '/learner'}
             className="flex items-center gap-2 sm:gap-3 shrink-0"
           >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border-2 border-ev-blue-edge bg-ev-blue flex items-center justify-center"
-            >
-              <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Logo variant="horizontal" className="h-8 sm:h-9 w-auto" />
             </motion.div>
             <div className="hidden xs:block sm:block">
-              <p className="text-sm font-bold tracking-tight text-[#0F172A]">EduVibe</p>
               <p className="hidden sm:block text-[11px] text-text-secondary">
                 {isAdmin ? 'Admin' : isParent ? 'Parent' : 'Learner'}
               </p>
@@ -179,7 +175,7 @@ const StaffShell = ({ children }: ShellProps) => {
                   {firstName(user?.name)}
                 </p>
               )}
-              <div className="w-9 h-9 rounded-2xl border-2 border-ev-blue-edge bg-ev-blue flex items-center justify-center text-white font-bold text-sm">
+              <div className="w-9 h-9 rounded-2xl border-2 border-ev-blue-edge bg-ev-blue flex items-center justify-center text-[#14111F] font-bold text-sm">
                 {user?.name?.charAt(0)}
               </div>
             </div>
@@ -215,7 +211,7 @@ const StaffShell = ({ children }: ShellProps) => {
           <div className="absolute inset-0 bg-black/40" onClick={closeMobile} />
           <div className="absolute right-0 top-0 bottom-0 w-[min(100%,20rem)] bg-white border-l border-slate-200 p-5 flex flex-col shadow-xl">
             <div className="flex items-center gap-3 mb-5 pb-5 border-b border-slate-200">
-              <div className="w-11 h-11 rounded-2xl border-2 border-ev-blue-edge bg-ev-blue flex items-center justify-center text-white font-bold text-lg">
+              <div className="w-11 h-11 rounded-2xl border-2 border-ev-blue-edge bg-ev-blue flex items-center justify-center text-[#14111F] font-bold text-lg">
                 {user?.name?.charAt(0)}
               </div>
               <div>
@@ -267,8 +263,8 @@ const StaffShell = ({ children }: ShellProps) => {
 
       <footer className="w-full border-t border-slate-200 bg-white/80 px-4 py-4 text-xs text-slate-500 sm:px-6 print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-          <span className="font-semibold text-slate-800" style={{ fontFamily: 'Outfit, sans-serif' }}>EduVibe</span>
-          <span>© {new Date().getFullYear()} EduVibe</span>
+          <span className="font-heading font-semibold text-slate-800">Gradia Minds</span>
+          <span>© {new Date().getFullYear()} Gradia Minds</span>
         </div>
       </footer>
       <GlobalSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />

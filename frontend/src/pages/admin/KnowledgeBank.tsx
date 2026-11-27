@@ -23,11 +23,11 @@ export const AdminKnowledgeBank = () => {
                 title="Exam / knowledge bank"
                 subtitle="Past papers ground AI quizzes — cheaper and more accurate than fine-tuning"
                 icon={Books}
-                iconClassName="from-teal-500 to-brand-purple"
+                iconClassName="from-gradia-green to-gradia-deep"
                 actions={
                   <Link
                     to="/admin/step-content"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold hover:bg-brand-purple"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradia-deep text-white text-sm font-semibold hover:bg-gradia-deep"
                   >
                     <BookOpen className="w-4 h-4" />
                     Generate lessons

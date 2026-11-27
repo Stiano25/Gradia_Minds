@@ -200,7 +200,7 @@ export const ThingCopies = ({ id, count, groupSize, layout, dropKey = 0, countKe
             ref={(el) => {
               boxRefs.current[k] = el
             }}
-            className={`absolute rounded-2xl border-2 border-dashed ${b.leftover ? 'border-amber-400' : 'border-violet-500'}`}
+            className={`absolute rounded-2xl border-2 border-dashed ${b.leftover ? 'border-amber-400' : 'border-gradia-mint0'}`}
             style={{ left: b.x, top: b.y, width: b.w, height: b.h, opacity: 0 }}
           />
         ))}

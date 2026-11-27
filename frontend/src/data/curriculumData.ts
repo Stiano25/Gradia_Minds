@@ -78,7 +78,7 @@ export const curriculumData: MainSubject[] = [
     id: 'arts-sports',
     name: 'Arts and Sports',
     icon: Palette,
-    color: 'from-purple-500 to-violet-600',
+    color: 'from-gradia-green-hover to-gradia-deep',
     curriculumSubjects: [
       {
         id: 'fine-art',
@@ -96,7 +96,7 @@ export const curriculumData: MainSubject[] = [
         id: 'music-dance',
         name: 'Music and Dance',
         icon: Music2,
-        color: 'from-purple-600 to-pink-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'music-theory', name: 'Music Theory' },
           { id: 'performance', name: 'Performance' },
@@ -130,7 +130,7 @@ export const curriculumData: MainSubject[] = [
         id: 'theatre-film',
         name: 'Theatre and Film',
         icon: Film,
-        color: 'from-indigo-600 to-purple-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'acting', name: 'Acting' },
           { id: 'directing', name: 'Directing' },
@@ -161,7 +161,7 @@ export const curriculumData: MainSubject[] = [
         id: 'french',
         name: 'French',
         icon: Languages,
-        color: 'from-blue-600 to-indigo-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'french-grammar', name: 'French Grammar' },
           { id: 'french-literature', name: 'French Literature' },
@@ -196,7 +196,7 @@ export const curriculumData: MainSubject[] = [
     id: 'humanities',
     name: 'Humanities',
     icon: GraduationCap,
-    color: 'from-indigo-500 to-blue-600',
+    color: 'from-gradia-green-hover to-gradia-deep',
     curriculumSubjects: [
       {
         id: 'business-studies',
@@ -255,7 +255,7 @@ export const curriculumData: MainSubject[] = [
         id: 'english',
         name: 'English',
         icon: BookText,
-        color: 'from-blue-600 to-indigo-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'english-grammar', name: 'English Grammar' },
           { id: 'english-literature', name: 'English Literature' },
@@ -301,7 +301,7 @@ export const curriculumData: MainSubject[] = [
         id: 'literature',
         name: 'Literature',
         icon: BookOpen,
-        color: 'from-purple-600 to-violet-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'prose', name: 'Prose' },
           { id: 'poetry', name: 'Poetry' },
@@ -346,7 +346,7 @@ export const curriculumData: MainSubject[] = [
         id: 'core-mathematics',
         name: 'Core Mathematics',
         icon: Calculator,
-        color: 'from-indigo-600 to-purple-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'algebra', name: 'Algebra' },
           { id: 'geometry', name: 'Geometry' },
@@ -359,7 +359,7 @@ export const curriculumData: MainSubject[] = [
         id: 'essential-mathematics',
         name: 'Essential Mathematics',
         icon: Calculator,
-        color: 'from-blue-600 to-indigo-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'basic-algebra', name: 'Basic Algebra' },
           { id: 'basic-geometry', name: 'Basic Geometry' },
@@ -401,7 +401,7 @@ export const curriculumData: MainSubject[] = [
         id: 'cre',
         name: 'CRE',
         icon: BookText,
-        color: 'from-blue-600 to-indigo-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'bible-studies', name: 'Bible Studies' },
           { id: 'christian-ethics', name: 'Christian Ethics' },
@@ -486,7 +486,7 @@ export const curriculumData: MainSubject[] = [
         id: 'media',
         name: 'Media',
         icon: Tv,
-        color: 'from-purple-600 to-pink-600',
+        color: 'from-gradia-green-hover to-gradia-deep',
         subStrands: [
           { id: 'journalism', name: 'Journalism' },
           { id: 'broadcasting', name: 'Broadcasting' },

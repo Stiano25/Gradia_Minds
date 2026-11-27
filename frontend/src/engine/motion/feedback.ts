@@ -25,14 +25,14 @@ export const celebrateAt = (host: HTMLElement | null, x: number, y: number, yay 
   if (yay) {
     const t = document.createElement('span')
     t.textContent = 'Yay!'
-    t.style.cssText = `position:absolute;left:0;top:0;font:800 28px Outfit,system-ui,sans-serif;color:#5B3FA8;text-shadow:0 2px 0 #fff;white-space:nowrap;animation:${reduced ? 'ev-fade' : 'ev-pop'} 1s ease-out forwards`
+    t.style.cssText = `position:absolute;left:0;top:0;font:800 28px Outfit,system-ui,sans-serif;color:#038A43;text-shadow:0 2px 0 #fff;white-space:nowrap;animation:${reduced ? 'ev-fade' : 'ev-pop'} 1s ease-out forwards`
     box.appendChild(t)
   } else {
     for (let i = 0; i < 6; i++) {
       const a = (Math.PI * 2 * i) / 6
       const s = document.createElement('span')
       s.textContent = '✦'
-      s.style.cssText = `position:absolute;left:0;top:0;font-size:${14 + (i % 2) * 6}px;color:${i % 2 ? '#F5A524' : '#5B3FA8'};--dx:${Math.round(Math.cos(a) * 34)}px;--dy:${Math.round(Math.sin(a) * 34)}px;animation:${reduced ? 'ev-fade .6s' : 'ev-spark .7s'} ease-out forwards`
+      s.style.cssText = `position:absolute;left:0;top:0;font-size:${14 + (i % 2) * 6}px;color:${i % 2 ? '#FFC81E' : '#038A43'};--dx:${Math.round(Math.cos(a) * 34)}px;--dy:${Math.round(Math.sin(a) * 34)}px;animation:${reduced ? 'ev-fade .6s' : 'ev-spark .7s'} ease-out forwards`
       box.appendChild(s)
     }
   }

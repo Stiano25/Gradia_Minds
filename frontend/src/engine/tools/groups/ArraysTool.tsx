@@ -76,8 +76,8 @@ export const ArraysTool = ({ task = 'array_read', n, b, grade = 2, seed = 1, too
             const lit = run.labels[rowId(r)] !== undefined
             return (
               <g key={rowId(r)}>
-                <rect x={left} y={top + r * cell} width={cols * cell} height={cell} rx={1.5} fill={lit ? '#FFF3D6' : '#fff'} stroke={target === rowId(r) ? SUN : '#CBD5E1'} strokeWidth={target === rowId(r) ? 1.2 : 0.4} strokeDasharray={target === rowId(r) ? '2.4 1.6' : undefined} />
-                {lit && <Badge x={left + cols * cell + 5} y={top + (r + 0.5) * cell} text={run.labels[rowId(r)]} tone={r === rows - 1 ? 'sun' : 'purple'} />}
+                <rect x={left} y={top + r * cell} width={cols * cell} height={cell} rx={1.5} fill={lit ? '#FFF4CF' : '#fff'} stroke={target === rowId(r) ? SUN : '#CBD5E1'} strokeWidth={target === rowId(r) ? 1.2 : 0.4} strokeDasharray={target === rowId(r) ? '2.4 1.6' : undefined} />
+                {lit && <Badge x={left + cols * cell + 5} y={top + (r + 0.5) * cell} text={run.labels[rowId(r)]} tone={r === rows - 1 ? 'sun' : 'green'} />}
               </g>
             )
           })}

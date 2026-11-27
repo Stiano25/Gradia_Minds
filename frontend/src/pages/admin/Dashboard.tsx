@@ -34,15 +34,15 @@ const gradeCompare = (a: string, b: string) =>
 
 const shortGrade = (g: string) => (g === 'K' ? 'K' : `G${g}`)
 
-/** Coverage scale by approved-lesson count. Darkest band takes white text (5.9:1); the others take ink. */
+/** Coverage scale by approved-lesson count. All bands take ink text. */
 const bandClass = (n: number) =>
   n >= 7
-    ? 'bg-[#6E55B0] font-medium text-white'
+    ? 'bg-gradia-green font-medium text-gradia-ink'
     : n >= 5
-      ? 'bg-brand-purple-60 text-brand-ink'
+      ? 'bg-gradia-green/50 text-brand-ink'
       : n >= 3
-        ? 'bg-brand-purple-40 text-brand-ink'
-        : 'bg-brand-purple-20 text-brand-ink'
+        ? 'bg-gradia-green/30 text-brand-ink'
+        : 'bg-gradia-mint-dark text-brand-ink'
 
 const MotionLink = motion.create(Link)
 
@@ -184,27 +184,27 @@ export const AdminDashboard = () => {
         </div>
       )}
 
-      {/* 1. Hero: the brand moment. Purple when something needs review, calm mint when nothing does. */}
+      {/* 1. Hero: the brand moment. Green when something needs review, calm mint when nothing does. */}
       <motion.section aria-label="Needs you today" {...section(0)}>
         {loading || !data ? (
           <Skel className="h-[148px] rounded-[22px]" />
         ) : pending > 0 ? (
           <div
-            className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 text-white shadow-[0_18px_36px_-18px_rgba(62,42,128,.75),inset_0_1px_0_rgba(255,255,255,.2)] sm:flex-row sm:items-center sm:justify-between sm:p-7"
-            style={{ background: 'linear-gradient(135deg, #5B3FA8 0%, #3E2A80 100%)' }}
+            className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 text-gradia-ink shadow-[0_18px_36px_-18px_rgba(3,138,67,.55),inset_0_1px_0_rgba(255,255,255,.2)] sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            style={{ background: 'linear-gradient(135deg, #05BE55 0%, #04A84B 100%)' }}
           >
             <span aria-hidden className="adm-orb-a pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/10" />
-            <span aria-hidden className="adm-orb-b pointer-events-none absolute -bottom-32 right-52 h-64 w-64 rounded-full bg-brand-sun/20" />
+            <span aria-hidden className="adm-orb-b pointer-events-none absolute -bottom-32 right-52 h-64 w-64 rounded-full bg-white/20" />
             <div className="relative min-w-0">
-              <p className="flex items-center gap-2 text-[13px] text-white/80">
-                <span aria-hidden className="h-2 w-2 rounded-full bg-brand-sun" />
+              <p className="flex items-center gap-2 text-[13px] text-gradia-ink/80">
+                <span aria-hidden className="h-2 w-2 rounded-full bg-gradia-ink" />
                 Needs you today
               </p>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <RollingNumber value={pending} className="tnum font-display text-[56px] font-bold leading-none text-white" />
+                <RollingNumber value={pending} className="tnum font-display text-[56px] font-bold leading-none text-gradia-ink" />
                 <span className="text-[16px]">{pending === 1 ? 'lesson' : 'lessons'} waiting for review</span>
               </div>
-              <p className="mt-2 text-[14px] text-white/80">
+              <p className="mt-2 text-[14px] text-gradia-ink/80">
                 Approve before learners see them. {data.lessons.aiGenerated} made by AI.
               </p>
             </div>
@@ -215,7 +215,7 @@ export const AdminDashboard = () => {
         ) : (
           <div
             className="relative flex flex-col gap-6 overflow-hidden rounded-[22px] p-6 shadow-adm-card sm:flex-row sm:items-center sm:justify-between sm:p-7"
-            style={{ background: 'linear-gradient(135deg, #DDF3F0 0%, #ECF9F6 100%)' }}
+            style={{ background: 'linear-gradient(135deg, #E7F9EE 0%, #D2F0DF 100%)' }}
           >
             <span aria-hidden className="adm-orb-a pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-white/60" />
             <div className="relative flex min-w-0 items-center gap-4">
@@ -285,7 +285,7 @@ export const AdminDashboard = () => {
                     onClick={() => setGradeFilter(t.id)}
                     className={`press relative -mb-px h-10 shrink-0 whitespace-nowrap px-3 text-[14px] ${
                       active
-                        ? 'font-medium text-brand-purple'
+                        ? 'font-medium text-gradia-deep'
                         : t.dim
                           ? 'text-adm-muted/60 hover:text-adm-muted'
                           : 'text-adm-muted hover:text-brand-ink'
@@ -297,7 +297,7 @@ export const AdminDashboard = () => {
                         layoutId="adm-grade-underline"
                         aria-hidden
                         transition={glide}
-                        className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-purple"
+                        className="absolute inset-x-0 bottom-0 h-0.5 bg-gradia-deep"
                       />
                     )}
                   </button>
@@ -324,7 +324,7 @@ export const AdminDashboard = () => {
                   aria-pressed={sort === s.id}
                   onClick={() => setSort(s.id)}
                   className={`press h-8 rounded-[9px] px-3 ${
-                    sort === s.id ? 'bg-brand-purple-10 font-medium text-brand-purple' : 'text-adm-muted'
+                    sort === s.id ? 'bg-gradia-mint font-medium text-gradia-deep' : 'text-adm-muted'
                   }`}
                 >
                   {s.label}
@@ -425,7 +425,7 @@ export const AdminDashboard = () => {
               })}
               {visibleRows.length > 8 && (
                 <li className="px-3 py-3 text-[13px]">
-                  <Link to="/admin/subjects" className="font-medium text-brand-purple">
+                  <Link to="/admin/subjects" className="font-medium text-gradia-deep">
                     View all {visibleRows.length} subjects
                   </Link>
                 </li>
@@ -480,7 +480,7 @@ export const AdminDashboard = () => {
                               key={g}
                               role="cell"
                               aria-label={`${name}, ${gradeLabel(g)}: not offered`}
-                              className="grid h-8 place-items-center text-[13px] text-[#CFCBDA]"
+                              className="grid h-8 place-items-center text-[13px] text-gradia-grey-300"
                             >
                               –
                             </span>
@@ -497,7 +497,7 @@ export const AdminDashboard = () => {
                             transition={motionTokens.spring}
                             className={`tnum adm-lift grid h-8 place-items-center rounded-lg text-[13px] hover:z-10 ${
                               n === 0
-                                ? 'border border-dashed border-brand-sun bg-tint-sun font-medium text-deep-sun'
+                                ? 'border border-dashed border-gradia-yellow bg-tint-sun font-medium text-deep-sun'
                                 : bandClass(n)
                             }`}
                           >
@@ -511,14 +511,14 @@ export const AdminDashboard = () => {
               </div>
               <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-adm-muted">
                 <span aria-hidden className="flex gap-0.5">
-                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-20" />
-                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-40" />
-                  <span className="h-3 w-3 rounded-[4px] bg-brand-purple-60" />
-                  <span className="h-3 w-3 rounded-[4px] bg-[#6E55B0]" />
+                  <span className="h-3 w-3 rounded-[4px] bg-gradia-mint-dark" />
+                  <span className="h-3 w-3 rounded-[4px] bg-gradia-green/30" />
+                  <span className="h-3 w-3 rounded-[4px] bg-gradia-green/50" />
+                  <span className="h-3 w-3 rounded-[4px] bg-[#05BE55]" />
                 </span>
                 More approved lessons
                 <span aria-hidden>·</span>
-                <span aria-hidden className="h-3 w-3 rounded-[4px] border border-dashed border-brand-sun bg-tint-sun" />
+                <span aria-hidden className="h-3 w-3 rounded-[4px] border border-dashed border-gradia-yellow bg-tint-sun" />
                 0 = gap to fill
               </p>
             </div>

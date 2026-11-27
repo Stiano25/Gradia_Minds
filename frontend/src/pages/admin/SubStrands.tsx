@@ -43,15 +43,15 @@ export const AdminSubStrands = () => {
                       className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-emerald-300 transition-all"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-purple flex items-center justify-center `}>
+                        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           {(() => {
                             const Icon = selectedCurriculum.icon
                             return <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={2.5} />
                           })()}
                         </div>
                         <div className="flex gap-1.5">
-                          <button className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-purple-10 hover:bg-brand-purple-20 flex items-center justify-center transition-all">
-                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-purple" />
+                          <button className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark flex items-center justify-center transition-all">
+                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gradia-deep" />
                           </button>
                           <button
                             onClick={() => handleDelete(selectedStrand.id, selectedCurriculum.id, substrand.id)}
@@ -68,7 +68,7 @@ export const AdminSubStrands = () => {
                   ))}
                 </div>
 
-                <button className="w-full p-4 rounded-xl bg-brand-purple border border-emerald-200 hover:border-emerald-300 transition-all flex items-center justify-center gap-2">
+                <button className="w-full p-4 rounded-xl bg-gradia-deep border border-emerald-200 hover:border-emerald-300 transition-all flex items-center justify-center gap-2">
                   <Plus className="w-5 h-5 text-emerald-600" />
                   <span className="font-semibold text-emerald-700">Add Sub-strand</span>
                 </button>
@@ -114,7 +114,7 @@ export const AdminSubStrands = () => {
                       className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-emerald-300 transition-all text-left"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center `}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
                         </div>
                         <CaretRight className="w-4 h-4 sm:w-5 sm:h-5 text-adm-muted" />
@@ -151,7 +151,7 @@ export const AdminSubStrands = () => {
                     <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
                       <ChartBar className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
@@ -175,7 +175,7 @@ export const AdminSubStrands = () => {
                       className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-emerald-300 transition-all text-left"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center `}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center `}>
                           <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" strokeWidth={2.5} />
                         </div>
                         <CaretRight className="w-4 h-4 sm:w-5 sm:h-5 text-adm-muted" />

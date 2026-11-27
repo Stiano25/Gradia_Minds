@@ -17,7 +17,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-
 import { MagnifyingGlass, X, CaretDown, Check, ArrowUpRight, type Icon } from '@phosphor-icons/react'
 import { Button } from './Button'
 
-/* ---------- EduVibe Porcelain physics (mirrors the --adm-* CSS tokens in globals.css) ---------- */
+/* ---------- Gradia Minds Porcelain physics (mirrors the --adm-* CSS tokens in globals.css) ---------- */
 type Bezier = [number, number, number, number]
 export const motionTokens = {
   /** seconds, named by how often they happen */
@@ -156,7 +156,7 @@ export const RollingNumber = ({ value, className = '' }: { value: string | numbe
 
 /* ---------- Stat tile: linked number tile with its own tint, lift and cursor-follow highlight ---------- */
 const tileTones = {
-  neutral: { bg: 'bg-white', chip: 'bg-brand-purple-10 text-brand-purple', num: 'text-brand-ink' },
+  neutral: { bg: 'bg-white', chip: 'bg-gradia-mint text-gradia-deep', num: 'text-brand-ink' },
   sky: { bg: 'bg-tint-sky', chip: 'bg-white/75 text-deep-sky', num: 'text-deep-sky' },
   mint: { bg: 'bg-tint-mint', chip: 'bg-white/75 text-deep-mint', num: 'text-deep-mint' },
   sun: { bg: 'bg-tint-sun', chip: 'bg-white/75 text-deep-sun', num: 'text-deep-sun' },
@@ -218,7 +218,7 @@ export const StatTile = ({
 
 /* ---------- Status pill ---------- */
 const tones = {
-  neutral: 'bg-brand-purple-10 text-brand-purple',
+  neutral: 'bg-gradia-mint text-gradia-deep',
   success: 'bg-tint-mint text-deep-mint',
   warning: 'bg-tint-sun text-deep-sun',
   danger: 'bg-tint-coral text-deep-coral',
@@ -243,7 +243,7 @@ export const StatusPill = ({
 
 /* ---------- Form controls ---------- */
 export const controlCls =
-  'h-11 w-full rounded-xl border border-transparent bg-adm-surface px-3.5 text-[14px] text-brand-ink placeholder:text-adm-muted/70 transition-colors hover:bg-[#EEECF4] focus:border-brand-purple focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-purple/10 disabled:opacity-60'
+  'h-11 w-full rounded-xl border border-transparent bg-adm-surface px-3.5 text-[14px] text-brand-ink placeholder:text-adm-muted/70 transition-colors hover:bg-[#EEECF4] focus:border-gradia-deep focus:bg-white focus:outline-none focus:ring-4 focus:ring-gradia-green/10 disabled:opacity-60'
 
 export const Field = ({
   label,
@@ -363,7 +363,7 @@ export const SelectInput = ({
                   disabled={o.disabled}
                   onClick={() => pick(o.value)}
                   className={`press flex w-full items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-left text-[14px] disabled:opacity-40 ${
-                    on ? 'bg-brand-purple-10 font-medium text-brand-purple' : 'hover:bg-[#F7F6FA]'
+                    on ? 'bg-gradia-mint font-medium text-gradia-deep' : 'hover:bg-[#F7F6FA]'
                   }`}
                 >
                   <span className="flex-1">{o.label}</span>
@@ -430,7 +430,7 @@ export const EmptyState = ({
   action?: ReactNode
 }) => (
   <div className="flex flex-col items-center px-6 py-16 text-center">
-    <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-purple-10 text-brand-purple">
+    <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradia-mint text-gradia-deep">
       <I size={28} weight="fill" aria-hidden />
     </span>
     <p className="font-display text-[18px] font-semibold">{title}</p>
@@ -450,7 +450,7 @@ export const Notice = ({
   <div
     role={tone === 'danger' ? 'alert' : 'status'}
     className={`rounded-2xl px-4 py-3 text-[14px] ${
-      tone === 'danger' ? 'bg-tint-coral text-deep-coral' : 'bg-brand-purple-10 text-brand-ink'
+      tone === 'danger' ? 'bg-tint-coral text-deep-coral' : 'bg-gradia-mint text-brand-ink'
     }`}
   >
     {children}
@@ -528,7 +528,7 @@ export const Dialog = ({
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="press -mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-xl bg-adm-surface text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+                    className="press -mr-2 -mt-1 flex h-10 w-10 items-center justify-center rounded-xl bg-adm-surface text-adm-muted hover:bg-gradia-mint hover:text-brand-ink"
                   >
                     <X size={20} />
                   </button>

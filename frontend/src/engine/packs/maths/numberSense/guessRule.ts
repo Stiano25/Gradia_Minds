@@ -1,5 +1,5 @@
 /**
- * Guess my rule: Vibe shows a few "in -> out" pairs made by one rule; the child picks the rule, then gives the next
+ * Guess my rule: the lesson shows a few "in -> out" pairs made by one rule; the child picks the rule, then gives the next
  * output. Pure logic, deterministic from the seed. Grades 1 to 3 (add, take away, double, skip-count, times).
  */
 import { pickInt } from '../../../core/random'

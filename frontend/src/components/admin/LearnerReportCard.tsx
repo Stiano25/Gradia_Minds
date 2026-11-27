@@ -27,7 +27,7 @@ const LessonList = ({
       tone === 'strength'
         ? 'border-emerald-100 bg-emerald-50/60'
         : tone === 'weakness'
-          ? 'border-brand-purple-10 bg-brand-purple-10/60'
+          ? 'border-gradia-mint bg-gradia-mint/60'
           : 'border-adm-line bg-slate-50/60'
     }`}
   >
@@ -243,7 +243,7 @@ export const LearnerReportCard = ({ report }: { report: LearnerReport }) => {
                   <p className="text-sm font-semibold text-brand-ink truncate">{lesson.title}</p>
                   <p className="text-[12px] text-adm-muted">{lessonProgressLabel(lesson)}</p>
                 </div>
-                <span className="text-sm font-semibold text-brand-purple shrink-0">
+                <span className="text-sm font-semibold text-gradia-deep shrink-0">
                   {lesson.scorePercentage != null ? `${lesson.scorePercentage}%` : '—'}
                 </span>
               </li>

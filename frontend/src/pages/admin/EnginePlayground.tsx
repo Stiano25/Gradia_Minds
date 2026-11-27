@@ -70,13 +70,13 @@ import {
 
 const chipBase =
   'inline-flex items-center gap-2 rounded-full border-2 px-3 min-h-10 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300'
-const chipOn = 'border-violet-600 bg-violet-50 text-violet-800'
+const chipOn = 'border-gradia-deep bg-gradia-mint text-gradia-deep'
 const chipOff = 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
 
 const Request = ({ value }: { value: unknown }) => (
   <div className="space-y-1">
     <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">What a lesson asks the engine for</p>
-    <pre className="overflow-x-auto rounded-xl bg-violet-50 px-3 py-2 text-xs text-slate-800">{JSON.stringify(value)}</pre>
+    <pre className="overflow-x-auto rounded-xl bg-gradia-mint px-3 py-2 text-xs text-slate-800">{JSON.stringify(value)}</pre>
   </div>
 )
 
@@ -293,7 +293,7 @@ export const AdminEnginePlayground = () => {
             title="Teaching engine"
             subtitle="Things, motions, methods and tools, each stored once. Lessons use them through the planning step."
             icon={Shapes}
-            iconClassName="from-amber-500 to-violet-600"
+            iconClassName="from-gradia-yellow to-gradia-green"
             showWorkflow={false}
             actions={
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Language">
@@ -303,7 +303,7 @@ export const AdminEnginePlayground = () => {
                     type="button"
                     aria-pressed={lang === l}
                     onClick={() => setLang(l)}
-                    className={`px-4 min-h-10 text-sm font-bold ${lang === l ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${lang === l ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}
                   >
                     {l === 'en' ? 'English' : 'Kiswahili'}
                   </button>
@@ -320,7 +320,7 @@ export const AdminEnginePlayground = () => {
             </div>
           )}
 
-          <Panel title={`Things (${THINGS.length})`} hint="Each thing is one drawing with its names, tags and feel. Common things use Fluent Emoji by Microsoft (MIT licence); the rest are EduVibe drawings. Pick one to use it in the demos below.">
+          <Panel title={`Things (${THINGS.length})`} hint="Each thing is one drawing with its names, tags and feel. Common things use Fluent Emoji by Microsoft (MIT licence); the rest are Gradia Minds drawings. Pick one to use it in the demos below.">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className={`${chipBase} ${category === 'all' ? chipOn : chipOff}`} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
                 All
@@ -355,7 +355,7 @@ export const AdminEnginePlayground = () => {
                   onClick={() => pickThing(t.id)}
                   aria-pressed={thingId === t.id}
                   className={`flex flex-col items-center gap-1 rounded-2xl border-2 p-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${
-                    thingId === t.id ? 'border-violet-600 bg-violet-50' : 'border-slate-200 bg-white hover:border-slate-300'
+                    thingId === t.id ? 'border-gradia-deep bg-gradia-mint' : 'border-slate-200 bg-white hover:border-slate-300'
                   }`}
                 >
                   <ThingArt id={t.id} lang={lang} className="h-12 w-12" />
@@ -383,7 +383,7 @@ export const AdminEnginePlayground = () => {
                 </div>
                 <p className="text-sm text-slate-700">
                   Drawing:{' '}
-                  <b>{thingArtSvg(thingId).source === 'fluent' ? 'Fluent Emoji (Microsoft, MIT licence)' : 'EduVibe code drawing'}</b>
+                  <b>{thingArtSvg(thingId).source === 'fluent' ? 'Fluent Emoji (Microsoft, MIT licence)' : 'Gradia Minds code drawing'}</b>
                 </p>
                 <p className="text-sm text-slate-700">
                   Feel: <b>{thing.feel.say}</b> (mass {thing.feel.mass}, spring {thing.feel.spring}, squash {thing.feel.soft})
@@ -417,7 +417,7 @@ export const AdminEnginePlayground = () => {
           <Panel title="One drawing, shown many times" hint="Only one drawing is stored. The engine shows it as many times as the question needs, then moves the copies to show the maths.">
             <div className="flex flex-wrap items-center gap-4">
               <label htmlFor="engine-count" className="text-sm font-bold text-slate-700">
-                How many: <span className="text-violet-700">{count}</span>
+                How many: <span className="text-gradia-deep">{count}</span>
               </label>
               <input
                 id="engine-count"
@@ -429,7 +429,7 @@ export const AdminEnginePlayground = () => {
                   setCount(Number(e.target.value))
                   setLayout('all')
                 }}
-                className="w-48 accent-violet-700"
+                className="w-48 accent-gradia-deep"
               />
               <span className="text-sm font-bold text-slate-700">Groups of</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Group size">
@@ -439,7 +439,7 @@ export const AdminEnginePlayground = () => {
                     type="button"
                     aria-pressed={groupSize === g}
                     onClick={() => setGroupSize(g)}
-                    className={`px-4 min-h-10 text-sm font-bold ${groupSize === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${groupSize === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}
                   >
                     {g}
                   </button>
@@ -454,14 +454,14 @@ export const AdminEnginePlayground = () => {
                   setLayout('all')
                   setDropKey((k) => k + 1)
                 }}
-                className="min-h-11 rounded-full bg-violet-700 px-5 font-bold text-white hover:bg-violet-800"
+                className="min-h-11 rounded-full bg-gradia-green px-5 font-bold text-gradia-ink hover:bg-gradia-green-hover"
               >
                 Show them
               </button>
-              <button type="button" onClick={() => setLayout('groups')} className="min-h-11 rounded-full border-2 border-violet-700 bg-white px-5 font-bold text-violet-700 hover:bg-violet-50">
+              <button type="button" onClick={() => setLayout('groups')} className="min-h-11 rounded-full border-2 border-gradia-deep bg-white px-5 font-bold text-gradia-deep hover:bg-gradia-mint">
                 Put into groups
               </button>
-              <button type="button" onClick={() => setCountKey((k) => k + 1)} className="min-h-11 rounded-full border-2 border-violet-700 bg-white px-5 font-bold text-violet-700 hover:bg-violet-50">
+              <button type="button" onClick={() => setCountKey((k) => k + 1)} className="min-h-11 rounded-full border-2 border-gradia-deep bg-white px-5 font-bold text-gradia-deep hover:bg-gradia-mint">
                 Count them
               </button>
             </div>
@@ -478,7 +478,7 @@ export const AdminEnginePlayground = () => {
                     type="button"
                     aria-pressed={grade === g}
                     onClick={() => pickGrade(g)}
-                    className={`px-4 min-h-10 text-sm font-bold ${grade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${grade === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}
                   >
                     Grade {g}
                   </button>
@@ -575,7 +575,7 @@ export const AdminEnginePlayground = () => {
                     type="button"
                     aria-pressed={pvGrade === g}
                     onClick={() => pvPickGrade(g)}
-                    className={`px-4 min-h-10 text-sm font-bold ${pvGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${pvGrade === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}
                   >
                     Grade {g}
                   </button>
@@ -656,7 +656,7 @@ export const AdminEnginePlayground = () => {
               <span className="text-sm font-bold text-slate-700">Grade</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Number concept grade">
                 {[1, 2, 3].map((g) => (
-                  <button key={g} type="button" aria-pressed={nsGrade === g} onClick={() => setNsGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${nsGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={g} type="button" aria-pressed={nsGrade === g} onClick={() => setNsGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${nsGrade === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}>
                     Grade {g}
                   </button>
                 ))}
@@ -664,7 +664,7 @@ export const AdminEnginePlayground = () => {
               <span className="text-sm font-bold text-slate-700">Mode</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Number concept mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={nsMode === m} onClick={() => setNsMode(m)} className={`px-3 min-h-10 text-sm font-bold ${nsMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={m} type="button" aria-pressed={nsMode === m} onClick={() => setNsMode(m)} className={`px-3 min-h-10 text-sm font-bold ${nsMode === m ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
                   </button>
                 ))}
@@ -721,7 +721,7 @@ export const AdminEnginePlayground = () => {
               <span className="text-sm font-bold text-slate-700">Grade</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing grade">
                 {[1, 2, 3].map((g) => (
-                  <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={g} type="button" aria-pressed={gpGrade === g} onClick={() => gpPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${gpGrade === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}>
                     Grade {g}
                   </button>
                 ))}
@@ -729,7 +729,7 @@ export const AdminEnginePlayground = () => {
               <span className="text-sm font-bold text-slate-700">Mode</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Equal groups and sharing mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={m} type="button" aria-pressed={gpMode === m} onClick={() => setGpMode(m)} className={`px-3 min-h-10 text-sm font-bold ${gpMode === m ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
                   </button>
                 ))}
@@ -796,7 +796,7 @@ export const AdminEnginePlayground = () => {
               <span className="text-sm font-bold text-slate-700">Grade</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Fractions grade">
                 {[1, 2, 3].map((g) => (
-                  <button key={g} type="button" aria-pressed={frGrade === g} onClick={() => frPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${frGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={g} type="button" aria-pressed={frGrade === g} onClick={() => frPickGrade(g)} className={`px-4 min-h-10 text-sm font-bold ${frGrade === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}>
                     Grade {g}
                   </button>
                 ))}
@@ -804,7 +804,7 @@ export const AdminEnginePlayground = () => {
               <span className="text-sm font-bold text-slate-700">Mode</span>
               <div className="inline-flex overflow-hidden rounded-full border-2 border-slate-200 bg-white" role="group" aria-label="Fractions mode">
                 {(['all', 'show', 'try', 'alone'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={frMode === m} onClick={() => setFrMode(m)} className={`px-3 min-h-10 text-sm font-bold ${frMode === m ? 'bg-violet-700 text-white' : 'text-slate-700'}`}>
+                  <button key={m} type="button" aria-pressed={frMode === m} onClick={() => setFrMode(m)} className={`px-3 min-h-10 text-sm font-bold ${frMode === m ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}>
                     {m === 'all' ? 'All three' : m === 'show' ? 'Show me' : m === 'try' ? 'Let me try' : 'On my own'}
                   </button>
                 ))}
@@ -879,7 +879,7 @@ export const AdminEnginePlayground = () => {
                       setWordGrade(g)
                       if (g === 1 && wordLevel === 6) setWordLevel(5)
                     }}
-                    className={`px-4 min-h-10 text-sm font-bold ${wordGrade === g ? 'bg-violet-700 text-white' : 'text-slate-700'}`}
+                    className={`px-4 min-h-10 text-sm font-bold ${wordGrade === g ? 'bg-gradia-green text-gradia-ink' : 'text-slate-700'}`}
                   >
                     Grade {g}
                   </button>

@@ -1,5 +1,5 @@
 /**
- * Picks one short idea for Vibe's speech bubble from longer lesson words, at render time.
+ * Picks one short idea for the lesson's speech bubble from longer lesson words, at render time.
  * Grade 1 gets about 5 words, Grades 2-3 up to 8. First idea only: cut at the first sentence, comma or dash.
  * Never cuts a word in half and never adds dots.
  */

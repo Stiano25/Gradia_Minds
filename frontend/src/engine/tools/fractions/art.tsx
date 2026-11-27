@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { FR_WHOLE, type FrWholeKind } from '../../packs/maths/fractions/shared'
-import { INK, PURPLE, SUN } from '../numberSense/art'
+import { INK, GREEN, SUN } from '../numberSense/art'
 
 /**
  * Drawing helpers for the fractions tools. Everything is drawn in code (no emoji, no icon packs): a chapati, an orange and a chocolate
@@ -8,7 +8,7 @@ import { INK, PURPLE, SUN } from '../numberSense/art'
  * A whole is cut by weights that add up to 24 (see packs/maths/fractions/shared.ts), so a part's size is its weight.
  */
 
-export const SHADE = PURPLE
+export const SHADE = GREEN
 
 const BASE: Record<FrWholeKind, { fill: string; edge: string }> = {
   chapati: { fill: '#F4DCAB', edge: '#B98A45' },
@@ -61,7 +61,7 @@ export const partShapes = (kind: FrWholeKind, cut: number[], cx: number, cy: num
 export const wholeBox = (kind: FrWholeKind, r: number) => (kind === 'bar' ? { w: r * 2.2, h: r * 1.1 } : { w: r * 2, h: r * 2 })
 
 /**
- * A whole (chapati, orange or chocolate bar), cut by `cut` and drawn centred on cx, cy. Shaded parts are purple. `ring` outlines a part
+ * A whole (chapati, orange or chocolate bar), cut by `cut` and drawn centred on cx, cy. Shaded parts are green. `ring` outlines a part
  * (the next one to touch); `lit` outlines parts that are the same length or amount (strips and equal parts).
  */
 export const WholeArt = ({
@@ -106,22 +106,22 @@ export const WholeArt = ({
 /** A fraction written in the picture: the top number, a bar, the bottom number. `x`, `y` is the middle of the bar. */
 export const SvgFrac = ({ x, y, num, den, size = 6, colour = INK }: { x: number; y: number; num: string | number; den: string | number; size?: number; colour?: string }) => (
   <g aria-hidden>
-    <text x={x} y={y - size * 0.18} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-brand">
+    <text x={x} y={y - size * 0.18} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-heading">
       {num}
     </text>
     <line x1={x - size * 0.42} y1={y} x2={x + size * 0.42} y2={y} stroke={colour} strokeWidth={size * 0.1} strokeLinecap="round" />
-    <text x={x} y={y + size * 0.92} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-brand">
+    <text x={x} y={y + size * 0.92} textAnchor="middle" fontSize={size} fontWeight={700} fill={colour} className="font-heading">
       {den}
     </text>
   </g>
 )
 
 /** A fraction written stacked, in the page (for answer buttons and the big fraction beside a picture). */
-export const FracStack = ({ num, den, className = 'text-2xl', tone = 'ink' }: { num: ReactNode; den: ReactNode; className?: string; tone?: 'ink' | 'purple' }) => (
+export const FracStack = ({ num, den, className = 'text-2xl', tone = 'ink' }: { num: ReactNode; den: ReactNode; className?: string; tone?: 'ink' | 'green' }) => (
   <span
     role="img"
     aria-label={`${num} over ${den}`}
-    className={`inline-flex flex-col items-center font-brand font-bold leading-none ${tone === 'purple' ? 'text-brand-purple' : 'text-brand-ink'} ${className}`}
+    className={`inline-flex flex-col items-center font-heading font-bold leading-none ${tone === 'green' ? 'text-gradia-deep' : 'text-gradia-ink'} ${className}`}
   >
     <span className="px-1">{num}</span>
     <span className="my-0.5 h-0.5 w-full rounded-full bg-current" />
@@ -140,7 +140,7 @@ export const StripRow = ({
   lit = [],
   ring = null,
   label,
-  fill = '#EEE9F8',
+  fill = '#E2E0EC',
 }: {
   n: number
   x: number
@@ -158,7 +158,7 @@ export const StripRow = ({
     <g aria-hidden>
       {Array.from({ length: n }, (_, i) => (
         <g key={i}>
-          <rect x={x + i * pw} y={y} width={pw} height={h} fill={shaded.includes(i) ? SHADE : lit.includes(i) ? '#FFE3A8' : fill} stroke={PURPLE} strokeWidth={0.6} opacity={shaded.includes(i) ? 0.9 : 1} />
+          <rect x={x + i * pw} y={y} width={pw} height={h} fill={shaded.includes(i) ? SHADE : lit.includes(i) ? '#FFE3A8' : fill} stroke={GREEN} strokeWidth={0.6} opacity={shaded.includes(i) ? 0.9 : 1} />
           {label && <SvgFrac x={x + i * pw + pw / 2} y={y + h / 2 - 0.4} num={1} den={n} size={Math.min(5, h * 0.42)} colour={shaded.includes(i) ? '#fff' : INK} />}
         </g>
       ))}

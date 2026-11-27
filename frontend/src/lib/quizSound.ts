@@ -7,7 +7,8 @@
  * autoplay policies never block it.
  */
 
-const STORAGE_KEY = 'eduvibe_quiz_sound'
+const STORAGE_KEY = 'gradia_quiz_sound'
+const OLD_STORAGE_KEY = 'eduvibe_quiz_sound'
 
 let context: AudioContext | null = null
 
@@ -24,7 +25,7 @@ const getContext = () => {
 
 export const isQuizSoundOn = () => {
   if (typeof localStorage === 'undefined') return true
-  return localStorage.getItem(STORAGE_KEY) !== 'off'
+  return (localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(OLD_STORAGE_KEY)) !== 'off'
 }
 
 export const setQuizSoundOn = (on: boolean) => {

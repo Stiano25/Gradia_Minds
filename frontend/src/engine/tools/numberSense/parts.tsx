@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SUN, INK, PURPLE, ThingAt } from './art'
+import { SUN, INK, GREEN, ThingAt } from './art'
 import type { NsRun } from './useNsRun'
 
 /** A new seed for "New": the page may own it (onNew) or the tool makes its own. */
@@ -24,10 +24,10 @@ export const Ring = ({ x, y, r, dashed = true }: { x: number; y: number; r: numb
 )
 
 /** A touched or chosen thing, lit. */
-export const Glow = ({ x, y, r }: { x: number; y: number; r: number }) => <circle cx={x} cy={y} r={r} fill="#FFF3D6" stroke={SUN} strokeWidth={0.8} aria-hidden />
+export const Glow = ({ x, y, r }: { x: number; y: number; r: number }) => <circle cx={x} cy={y} r={r} fill="#FFF4CF" stroke={SUN} strokeWidth={0.8} aria-hidden />
 
 /** Small dots, one for each thing counted so far (groups of five). Only what is counted is drawn, so it never gives the total away. */
-export const Tally = ({ filled, colour = PURPLE, label }: { filled: number; colour?: string; label?: string }) => (
+export const Tally = ({ filled, colour = GREEN, label }: { filled: number; colour?: string; label?: string }) => (
   <div className="flex min-h-5 flex-wrap items-center gap-x-3 gap-y-1" aria-label={label ?? `${filled} counted`}>
     {Array.from({ length: Math.ceil(filled / 5) }, (_, g) => (
       <span key={g} className="flex gap-1">
@@ -71,11 +71,11 @@ export const NumberBlocks = ({ n }: { n: number }) => {
         const y = 3 + Math.floor(i / 3) * 14
         return (
           <g key={`h${i}`}>
-            <rect x={x} y={y} width={12} height={12} rx={1} fill="#EEE9F8" stroke={PURPLE} strokeWidth={0.7} />
-            <line x1={x + 4} y1={y} x2={x + 4} y2={y + 12} stroke={PURPLE} strokeWidth={0.3} />
-            <line x1={x + 8} y1={y} x2={x + 8} y2={y + 12} stroke={PURPLE} strokeWidth={0.3} />
-            <line x1={x} y1={y + 4} x2={x + 12} y2={y + 4} stroke={PURPLE} strokeWidth={0.3} />
-            <line x1={x} y1={y + 8} x2={x + 12} y2={y + 8} stroke={PURPLE} strokeWidth={0.3} />
+            <rect x={x} y={y} width={12} height={12} rx={1} fill="#E2E0EC" stroke={GREEN} strokeWidth={0.7} />
+            <line x1={x + 4} y1={y} x2={x + 4} y2={y + 12} stroke={GREEN} strokeWidth={0.3} />
+            <line x1={x + 8} y1={y} x2={x + 8} y2={y + 12} stroke={GREEN} strokeWidth={0.3} />
+            <line x1={x} y1={y + 4} x2={x + 12} y2={y + 4} stroke={GREEN} strokeWidth={0.3} />
+            <line x1={x} y1={y + 8} x2={x + 12} y2={y + 8} stroke={GREEN} strokeWidth={0.3} />
           </g>
         )
       })}

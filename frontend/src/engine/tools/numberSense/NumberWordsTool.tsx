@@ -10,9 +10,9 @@ import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
 
 const Card = ({ label, shown, children }: { label: string; shown: boolean; children: ReactNode }) => (
-  <div className={`flex min-h-32 flex-col justify-between gap-2 rounded-2xl border-2 p-3 ${shown ? 'border-brand-purple bg-white' : 'border-dashed border-slate-300 bg-slate-50'}`}>
-    <p className="font-brand text-sm font-bold uppercase tracking-wide text-slate-500">{label}</p>
-    <div className="flex flex-1 items-center justify-center text-center">{shown ? children : <span className="font-brand text-4xl font-bold text-brand-purple">?</span>}</div>
+  <div className={`flex min-h-32 flex-col justify-between gap-2 rounded-2xl border-2 p-3 ${shown ? 'border-gradia-deep bg-white' : 'border-dashed border-slate-300 bg-slate-50'}`}>
+    <p className="font-heading text-sm font-bold uppercase tracking-wide text-slate-500">{label}</p>
+    <div className="flex flex-1 items-center justify-center text-center">{shown ? children : <span className="font-heading text-4xl font-bold text-gradia-deep">?</span>}</div>
   </div>
 )
 
@@ -50,25 +50,25 @@ export const NumberWordsTool = ({ task = 'words_match', n, grade = 1, seed = 1, 
         </Card>
         )}
         <Card label="Numeral" shown={showNumeral}>
-          <span className="font-brand text-6xl font-bold text-brand-purple">{scene.n}</span>
+          <span className="font-heading text-6xl font-bold text-gradia-deep">{scene.n}</span>
         </Card>
         <Card label="Word" shown={showWord}>
-          <span className="font-brand text-3xl font-bold text-brand-ink">{scene.word}</span>
+          <span className="font-heading text-3xl font-bold text-gradia-ink">{scene.word}</span>
         </Card>
       </div>
       {scene.mode === 'build' && (
         <div className="flex flex-wrap items-center gap-2" aria-label="The parts of the word">
           {scene.parts.map((p, i) => (
-            <div key={i} className="flex flex-col items-center rounded-2xl border-2 border-brand-purple bg-white px-4 py-2">
-              <span className="font-brand text-2xl font-bold text-brand-ink">{p.text}</span>
-              <span className="font-brand text-xl font-bold text-brand-purple">{run.done >= p.at ? p.value : '?'}</span>
+            <div key={i} className="flex flex-col items-center rounded-2xl border-2 border-gradia-deep bg-white px-4 py-2">
+              <span className="font-heading text-2xl font-bold text-gradia-ink">{p.text}</span>
+              <span className="font-heading text-xl font-bold text-gradia-deep">{run.done >= p.at ? p.value : '?'}</span>
             </div>
           ))}
         </div>
       )}
-      {scene.mode === 'build' && sentenceOn && <p className="font-brand text-xl font-bold text-brand-purple">{scene.sentence}</p>}
+      {scene.mode === 'build' && sentenceOn && <p className="font-heading text-xl font-bold text-gradia-deep">{scene.sentence}</p>}
       {otherOn && scene.other !== null && (
-        <p className="font-brand text-xl font-bold text-brand-ink">
+        <p className="font-heading text-xl font-bold text-gradia-ink">
           {scene.other} · {numberToWords(scene.other)}
         </p>
       )}

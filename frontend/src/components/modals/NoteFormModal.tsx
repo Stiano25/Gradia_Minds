@@ -152,7 +152,7 @@ export const NoteFormModal = ({
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
               required
             />
           </div>
@@ -165,7 +165,7 @@ export const NoteFormModal = ({
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               rows={3}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
               required
             />
           </div>
@@ -178,7 +178,7 @@ export const NoteFormModal = ({
               <select
                 value={formData.grade}
                 onChange={(e) => setFormData({ ...formData, grade: e.target.value as Grade })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 required
               >
                 {grades.map((g) => (
@@ -196,7 +196,7 @@ export const NoteFormModal = ({
               <select
                 value={formData.difficulty}
                 onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as Difficulty })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 required
               >
                 {difficulties.map((d) => (
@@ -216,7 +216,7 @@ export const NoteFormModal = ({
                 value={formData.duration}
                 onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                 min="1"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 required
               />
             </div>
@@ -231,7 +231,7 @@ export const NoteFormModal = ({
               value={formData.tags}
               onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
               placeholder="math, numbers, counting"
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
             />
           </div>
         </div>
@@ -239,7 +239,7 @@ export const NoteFormModal = ({
         {/* Content */}
         <div className="space-y-4 pt-4 border-t-2 border-adm-line">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-brand-purple" />
+            <FileText className="w-5 h-5 text-gradia-deep" />
             <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
               Content
             </h3>
@@ -253,7 +253,7 @@ export const NoteFormModal = ({
               onChange={(e) => setFormData({ ...formData, content: e.target.value })}
               rows={10}
               placeholder="Plain text with {{term:word}} and {{example:word}} for emphasis..."
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm font-mono resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm font-mono resize-none"
               required
             />
           </div>
@@ -262,7 +262,7 @@ export const NoteFormModal = ({
         {/* Images */}
         <div className="space-y-4 pt-4 border-t-2 border-adm-line">
           <div className="flex items-center gap-2">
-            <Image className="w-5 h-5 text-brand-purple" />
+            <Image className="w-5 h-5 text-gradia-deep" />
             <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
               Images
             </h3>
@@ -281,7 +281,7 @@ export const NoteFormModal = ({
             />
             <label
               htmlFor="image-upload"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-purple-10 border border-brand-purple-20 hover:bg-brand-purple-10 cursor-pointer transition-all text-sm font-semibold text-brand-purple"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradia-mint border border-gradia-mint-dark hover:bg-gradia-mint cursor-pointer transition-all text-sm font-semibold text-gradia-deep"
             >
               <UploadSimple className="w-4 h-4" />
               Choose Images
@@ -308,7 +308,7 @@ export const NoteFormModal = ({
         {/* Videos */}
         <div className="space-y-4 pt-4 border-t-2 border-adm-line">
           <div className="flex items-center gap-2">
-            <VideoCamera className="w-5 h-5 text-brand-purple" />
+            <VideoCamera className="w-5 h-5 text-gradia-deep" />
             <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
               Videos
             </h3>
@@ -321,7 +321,7 @@ export const NoteFormModal = ({
               <div className="flex gap-2">
                 <select
                   id="video-type"
-                  className="px-3 py-2.5 rounded-[12px] bg-white border border-adm-line-strong focus:border-brand-purple-60 outline-none text-sm"
+                  className="px-3 py-2.5 rounded-[12px] bg-white border border-adm-line-strong focus:border-gradia-green outline-none text-sm"
                 >
                   <option value="youtube">YouTube</option>
                   <option value="vimeo">Vimeo</option>
@@ -331,7 +331,7 @@ export const NoteFormModal = ({
                   type="text"
                   id="video-url"
                   placeholder="https://..."
-                  className="flex-1 px-4 py-2.5 rounded-[12px] bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                  className="flex-1 px-4 py-2.5 rounded-[12px] bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 />
                 <button
                   type="button"
@@ -341,7 +341,7 @@ export const NoteFormModal = ({
                     handleVideoAdd(type, url)
                     ;(document.getElementById('video-url') as HTMLInputElement).value = ''
                   }}
-                  className="px-4 py-2.5 rounded-[12px] bg-brand-purple text-white font-semibold hover:bg-brand-purple transition-all text-sm flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-[12px] bg-gradia-green text-gradia-ink font-semibold hover:bg-gradia-green-hover transition-all text-sm flex items-center gap-1.5"
                 >
                   <Plus className="w-4 h-4" />
                   Add
@@ -379,7 +379,7 @@ export const NoteFormModal = ({
             onChange={(e) => setFormData({ ...formData, learningObjectives: e.target.value })}
             rows={3}
             placeholder="Students will be able to..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
           />
         </div>
 
@@ -393,7 +393,7 @@ export const NoteFormModal = ({
             onChange={(e) => setFormData({ ...formData, keyConcepts: e.target.value })}
             rows={3}
             placeholder="Important terms and concepts..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
           />
         </div>
 
@@ -407,7 +407,7 @@ export const NoteFormModal = ({
             onChange={(e) => setFormData({ ...formData, examples: e.target.value })}
             rows={3}
             placeholder="Real-world examples..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
           />
         </div>
 
@@ -421,7 +421,7 @@ export const NoteFormModal = ({
             onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
             rows={3}
             placeholder="Brief summary of the lesson..."
-            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+            className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
           />
         </div>
 
@@ -439,7 +439,7 @@ export const NoteFormModal = ({
           <button
             type="submit"
             disabled={isLoading || !formData.title.trim()}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            className="flex-1 px-4 py-2.5 rounded-lg bg-gradia-green text-gradia-ink hover:bg-gradia-green-hover transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
           >
             {isLoading ? (
               <>

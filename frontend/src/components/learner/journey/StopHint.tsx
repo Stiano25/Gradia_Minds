@@ -11,7 +11,7 @@ export type HintInfo = {
   sectionTitle?: string
 }
 
-const COLOR = { done: '#5B3FA8', current: '#F5A524', locked: '#6C727F', badge: '#D98A0E' } as const
+const COLOR = { done: '#038A43', current: '#FFC81E', locked: '#6C727F', badge: '#A8800A' } as const
 
 const bodyText = (i: HintInfo) => {
   if (i.status === 'done') return 'Done ✓'
@@ -105,7 +105,7 @@ export const StopHint = ({
           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded" style={{ background: `${color}26` }}>
             <Icon size={12} color={color} strokeWidth={2.6} aria-hidden />
           </span>
-          <span className="text-[14px] font-semibold leading-tight text-[#1F2228]">{info.title}</span>
+          <span className="text-[14px] font-semibold leading-tight text-[#14111F]">{info.title}</span>
         </div>
         <p className="px-3 py-2 text-[13px] text-[#6C727F]">{bodyText(info)}</p>
         <span
@@ -149,7 +149,7 @@ export const StopHint = ({
             type="button"
             aria-label={`${info.title}. ${bodyText(info)}`}
             aria-describedby={open ? tipId : undefined}
-            className="pointer-events-auto absolute rounded-[50%] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/50"
+            className="pointer-events-auto absolute rounded-[50%] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#038A43]/50"
             style={{ left: x - boxW / 2, top, width: boxW, height: bottom - top }}
             onPointerDown={(e) => {
               downState.current = { type: e.pointerType, wasOpen: open }

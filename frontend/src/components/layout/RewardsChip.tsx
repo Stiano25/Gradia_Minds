@@ -11,11 +11,11 @@ export const RewardsChip = () => {
   const done = Math.min(weekLessons, weeklyGoal)
   return (
     <div
-      className="flex items-center gap-3 rounded-full border-2 border-brand-sun bg-brand-sun/10 px-3 py-1.5 font-outfit text-sm font-bold text-brand-ink"
+      className="flex items-center gap-3 rounded-full border-2 border-gradia-yellow bg-gradia-yellow/10 px-3 py-1.5 font-outfit text-sm font-bold text-brand-ink"
       aria-label={`${totalStars} stars. ${done} of ${weeklyGoal} lessons this week.`}
     >
       <span className="flex items-center gap-1">
-        <Star className="h-4 w-4 text-brand-sun" weight="fill" aria-hidden />
+        <Star className="h-4 w-4 text-gradia-yellow" weight="fill" aria-hidden />
         {totalStars}
       </span>
       <span className="hidden sm:inline text-brand-ink/70">

@@ -68,8 +68,8 @@ export const FairSharesTool = ({ task = 'cut_shade', n, grade = 2, seed = 1, too
         }
       >
         <WholeArt kind={scene.whole} cut={cut} shaded={cutShown ? shaded : []} ring={ring} cx={CX} cy={CY} r={r} />
-        {written ? <SvgFrac x={78} y={27} num={1} den={scene.n} size={17} colour="#5B3FA8" /> : <SvgFrac x={78} y={27} num="?" den="?" size={17} colour="#94A3B8" />}
-        {cutShown && <text x={78} y={52} textAnchor="middle" fontSize={4.4} fontWeight={700} fill="#5B3FA8" className="font-brand">{named ? frOne(scene.n) : ''}</text>}
+        {written ? <SvgFrac x={78} y={27} num={1} den={scene.n} size={17} colour="#038A43" /> : <SvgFrac x={78} y={27} num="?" den="?" size={17} colour="#94A3B8" />}
+        {cutShown && <text x={78} y={52} textAnchor="middle" fontSize={4.4} fontWeight={700} fill="#038A43" className="font-heading">{named ? frOne(scene.n) : ''}</text>}
       </Stage>
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} renderPicture={fracPicture} />
     </div>

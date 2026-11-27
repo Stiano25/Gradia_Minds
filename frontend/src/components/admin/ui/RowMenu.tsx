@@ -34,7 +34,7 @@ export const RowMenu = ({ items, label = 'Row actions' }: { items: RowMenuItem[]
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="press flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted hover:bg-brand-purple-10 hover:text-brand-ink"
+        className="press flex h-9 w-9 items-center justify-center rounded-xl text-adm-muted hover:bg-gradia-mint hover:text-brand-ink"
       >
         <DotsThree size={20} weight="bold" />
       </button>

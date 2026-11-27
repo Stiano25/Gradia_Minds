@@ -3,7 +3,7 @@ import { ALL_MODES } from '../../core/modes'
 import { patternScene } from '../../packs/maths/numberSense/patterns'
 import { ladderLevelOf } from '../../packs/maths/numberSense/items'
 import { numberToWords } from '../../packs/maths/placeValue/numbers'
-import { INK, PURPLE, PieceAt, PieceChip, SUN, Stage } from './art'
+import { INK, GREEN, PieceAt, PieceChip, SUN, Stage } from './art'
 import { useSeed } from './parts'
 import { NsFooter, ToolTitle, type NsToolProps } from './Shell'
 import { useNsRun } from './useNsRun'
@@ -68,14 +68,14 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
               {hidden ? (
                 <>
                   <rect x={x - size / 2} y={22 - size / 2} width={size} height={size} rx={2} fill="#fff" stroke={SUN} strokeWidth={0.9} strokeDasharray="2 1.5" />
-                  <text x={x} y={22 + 2.2} textAnchor="middle" fontSize={6} fontWeight={700} fill={PURPLE} className="font-brand">
+                  <text x={x} y={22 + 2.2} textAnchor="middle" fontSize={6} fontWeight={700} fill={GREEN} className="font-heading">
                     ?
                   </text>
                 </>
               ) : (
                 <>
                   <PieceAt piece={p} x={x} y={22} size={size} />
-                  <text x={x} y={40} textAnchor="middle" fontSize={5.5} fontWeight={700} fill={INK} className="font-brand">
+                  <text x={x} y={40} textAnchor="middle" fontSize={5.5} fontWeight={700} fill={INK} className="font-heading">
                     {scene.letters[i % len]}
                   </text>
                 </>
@@ -85,9 +85,9 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
         })}
         {unitDone && (
           <g aria-hidden>
-            <line x1={x0 - size / 2} y1={45} x2={x0 + (len - 1) * sp + size / 2} y2={45} stroke={PURPLE} strokeWidth={1.1} />
-            <line x1={x0 - size / 2} y1={43} x2={x0 - size / 2} y2={45} stroke={PURPLE} strokeWidth={1.1} />
-            <line x1={x0 + (len - 1) * sp + size / 2} y1={43} x2={x0 + (len - 1) * sp + size / 2} y2={45} stroke={PURPLE} strokeWidth={1.1} />
+            <line x1={x0 - size / 2} y1={45} x2={x0 + (len - 1) * sp + size / 2} y2={45} stroke={GREEN} strokeWidth={1.1} />
+            <line x1={x0 - size / 2} y1={43} x2={x0 - size / 2} y2={45} stroke={GREEN} strokeWidth={1.1} />
+            <line x1={x0 + (len - 1) * sp + size / 2} y1={43} x2={x0 + (len - 1) * sp + size / 2} y2={45} stroke={GREEN} strokeWidth={1.1} />
           </g>
         )}
       </>
@@ -110,18 +110,18 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
               {v === null ? (
                 <>
                   <rect x={x - 5} y={base - bs} width={10} height={bs} fill="#fff" stroke={SUN} strokeWidth={0.8} strokeDasharray="2 1.5" />
-                  <text x={x} y={base - bs - 2} textAnchor="middle" fontSize={6} fontWeight={700} fill={PURPLE} className="font-brand">
+                  <text x={x} y={base - bs - 2} textAnchor="middle" fontSize={6} fontWeight={700} fill={GREEN} className="font-heading">
                     ?
                   </text>
                 </>
               ) : (
-                Array.from({ length: v }, (_, k) => <rect key={k} x={x - 5} y={base - (k + 1) * bs} width={10} height={bs * 0.92} rx={0.6} fill={i % 2 ? '#8B73D1' : PURPLE} stroke="#fff" strokeWidth={0.3} />)
+                Array.from({ length: v }, (_, k) => <rect key={k} x={x - 5} y={base - (k + 1) * bs} width={10} height={bs * 0.92} rx={0.6} fill={i % 2 ? '#8B73D1' : GREEN} stroke="#fff" strokeWidth={0.3} />)
               )}
-              <text x={x} y={base + 9} textAnchor="middle" fontSize={6.5} fontWeight={700} fill={INK} className="font-brand">
+              <text x={x} y={base + 9} textAnchor="middle" fontSize={6.5} fontWeight={700} fill={INK} className="font-heading">
                 {v === null ? '?' : v}
               </text>
               {stepKnown && i > 0 && shown[i] !== null && (
-                <text x={x - 9} y={8} textAnchor="middle" fontSize={5} fontWeight={700} fill={PURPLE} className="font-brand">
+                <text x={x - 9} y={8} textAnchor="middle" fontSize={5} fontWeight={700} fill={GREEN} className="font-heading">
                   +{scene.step}
                 </text>
               )}
@@ -143,15 +143,15 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
           const v = shown[i]
           return (
             <g key={i}>
-              <circle cx={x} cy={46} r={1.3} fill={PURPLE} />
-              <rect x={x - 7.5} y={24} width={15} height={12} rx={3} fill={v === null ? '#fff' : '#EEE9F8'} stroke={v === null ? SUN : PURPLE} strokeWidth={0.9} strokeDasharray={v === null ? '2 1.5' : undefined} />
-              <text x={x} y={32.6} textAnchor="middle" fontSize={String(v ?? '?').length > 3 ? 4.8 : 6.2} fontWeight={700} fill={INK} className="font-brand">
+              <circle cx={x} cy={46} r={1.3} fill={GREEN} />
+              <rect x={x - 7.5} y={24} width={15} height={12} rx={3} fill={v === null ? '#fff' : '#E2E0EC'} stroke={v === null ? SUN : GREEN} strokeWidth={0.9} strokeDasharray={v === null ? '2 1.5' : undefined} />
+              <text x={x} y={32.6} textAnchor="middle" fontSize={String(v ?? '?').length > 3 ? 4.8 : 6.2} fontWeight={700} fill={INK} className="font-heading">
                 {v === null ? '?' : v}
               </text>
               {stepKnown && i > 0 && shown[i] !== null && (
                 <g aria-hidden>
                   <path d={`M ${x - 18} 22 Q ${x - 9} 8 ${x} 22`} fill="none" stroke={SUN} strokeWidth={0.9} />
-                  <text x={x - 9} y={11} textAnchor="middle" fontSize={5} fontWeight={700} fill={PURPLE} className="font-brand">
+                  <text x={x - 9} y={11} textAnchor="middle" fontSize={5} fontWeight={700} fill={GREEN} className="font-heading">
                     +{scene.step}
                   </text>
                 </g>
@@ -174,7 +174,7 @@ export const PatternsTool = ({ task = 'pattern_continue', n, grade = 1, seed = 1
       <Stage w={100} h={h} label={scene.kind === 'pieces' ? 'A pattern of pieces' : scene.kind === 'grow' ? 'Stacks of blocks that grow' : 'A number pattern'}>
         {picture}
       </Stage>
-      {line && <p className="font-brand-body text-lg font-bold text-brand-purple">{line.charAt(0).toUpperCase() + line.slice(1)}</p>}
+      {line && <p className="font-body text-lg font-bold text-gradia-deep">{line.charAt(0).toUpperCase() + line.slice(1)}</p>}
       <NsFooter run={run} modes={modes} allowNew={allowNew} onNew={next} renderPicture={renderPicture} />
     </div>
   )

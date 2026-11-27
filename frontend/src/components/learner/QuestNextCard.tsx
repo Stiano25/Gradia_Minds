@@ -46,7 +46,7 @@ type QuestNextCardProps = {
 }
 
 const BANNER_BG =
-  'radial-gradient(circle at 80% 125%, rgba(245,165,36,.55) 0%, rgba(245,165,36,0) 45%), radial-gradient(circle at 10% -20%, #7C65B9 0%, rgba(124,101,185,0) 55%), linear-gradient(120deg, #46308A 0%, #5B3FA8 55%, #7C65B9 100%)'
+  'radial-gradient(circle at 80% 125%, rgba(255,200,30,.55) 0%, rgba(255,200,30,0) 45%), radial-gradient(circle at 10% -20%, #05BE55 0%, rgba(5,190,85,0) 55%), linear-gradient(120deg, #026B34 0%, #038A43 55%, #05BE55 100%)'
 
 const Sparkle = ({ className, size, delay }: { className: string; size: number; delay: string }) => (
   <svg
@@ -57,12 +57,12 @@ const Sparkle = ({ className, size, delay }: { className: string; size: number; 
     className={`ev-twinkle pointer-events-none absolute ${className}`}
     style={{ animationDelay: delay }}
   >
-    <path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#F9C97C" />
+    <path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#FFD959" />
   </svg>
 )
 
 const sunButtonClass =
-  `inline-flex max-md:w-full max-md:justify-center h-12 md:h-[max(48px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#F5A524] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#1E1B2E] shadow-[0_5px_0_#D98A0E] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#D98A0E]`
+  `inline-flex max-md:w-full max-md:justify-center h-12 md:h-[max(48px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#FFC81E] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#14111F] shadow-[0_5px_0_#A8800A] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#A8800A]`
 
 const HeroShell = ({
   state,
@@ -112,10 +112,10 @@ const HeroShell = ({
       height={51}
       className="ev-balloon pointer-events-none absolute bottom-3 right-[26rem] hidden lg:block"
     >
-      <ellipse cx="20" cy="20" rx="16" ry="19" fill="#F5A524" />
-      <ellipse cx="14" cy="13" rx="4" ry="6" fill="#F9C97C" opacity=".8" />
-      <path d="M20 39 L16 44 H24 Z" fill="#D98A0E" />
-      <path d="M20 44 C15 50 25 54 20 60" stroke="#F9C97C" strokeWidth="1.5" fill="none" />
+      <ellipse cx="20" cy="20" rx="16" ry="19" fill="#FFC81E" />
+      <ellipse cx="14" cy="13" rx="4" ry="6" fill="#FFD959" opacity=".8" />
+      <path d="M20 39 L16 44 H24 Z" fill="#A8800A" />
+      <path d="M20 44 C15 50 25 54 20 60" stroke="#FFD959" strokeWidth="1.5" fill="none" />
     </svg>
   </div>
   )
@@ -123,7 +123,7 @@ const HeroShell = ({
 
 const Eyebrow = ({ grade }: { grade?: string | null }) => {
   return (
-  <p className={`text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F9C97C] md:text-[13px]`}>
+  <p className={`text-[12px] font-semibold uppercase tracking-[0.06em] text-[#FFD959] md:text-[13px]`}>
     {greetingForNow()}
     {grade ? ` · Grade ${grade}` : ''}
   </p>
@@ -218,7 +218,7 @@ export const QuestNextCard = ({
           {showPickerLink ? (
             <Link
               to="/learner/lessons"
-              className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#F9C97C]"
+              className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#FFD959]"
             >
               {QUEST_COPY.pick}
             </Link>
@@ -285,7 +285,7 @@ export const QuestNextCard = ({
         {showPickerLink ? (
           <Link
             to="/learner/lessons"
-            className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#F9C97C]"
+            className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#FFD959]"
           >
             {QUEST_COPY.pick}
           </Link>

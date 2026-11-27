@@ -11,7 +11,7 @@ async function createOrResetAdmin() {
     const targetName = args[2] || 'System Admin';
 
     console.log('==============================================');
-    console.log('🔐 EduVibe Admin Password Reset / Provisioning');
+    console.log('🔐 Gradia Minds Admin Password Reset / Provisioning');
     console.log('==============================================');
     console.log(`📧 Target Email:    ${targetEmail}`);
     console.log(`🔑 Target Password: ${targetPassword}`);

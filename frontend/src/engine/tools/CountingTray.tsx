@@ -1,4 +1,4 @@
-import { VibeBubble } from '@/components/learner/player/VibeBubble'
+import { FeedbackBubble } from '@/components/learner/player/FeedbackBubble'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from '@/lib/gsap'
 import { ThingArt } from '../components/ThingArt'
@@ -548,12 +548,12 @@ export const CountingTray = ({
 
   return (
     <div className="space-y-3">
-      <div className="font-brand text-3xl sm:text-4xl font-bold text-brand-ink" aria-live="polite">
+      <div className="font-heading text-3xl sm:text-4xl font-bold text-gradia-ink" aria-live="polite">
         {title.before}
-        <span className="text-brand-purple">{solved ? answer : '?'}</span>
+        <span className="text-gradia-deep">{solved ? answer : '?'}</span>
         {title.after}
       </div>
-      <VibeBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
+      <FeedbackBubble text={sayNow.text} tone={sayNow.tone === 'good' ? 'praise' : sayNow.tone === 'bad' ? 'soft' : 'ask'} />
       <div
         ref={stageRef}
         className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-100"
@@ -563,20 +563,20 @@ export const CountingTray = ({
           <>
             <div
               aria-hidden
-              className="absolute rounded-2xl bg-brand-purple-soft/70"
+              className="absolute rounded-2xl bg-gradia-mint/70"
               style={{ left: zoneA.x, top: 8, width: zoneA.w, height: height - 16 }}
             />
             {(adding ? showSign : true) && (
               <div
                 aria-hidden
-                className={`absolute rounded-2xl ${adding ? 'bg-brand-sun-soft' : 'border-2 border-dashed border-slate-300 bg-white/60'}`}
+                className={`absolute rounded-2xl ${adding ? 'bg-gradia-warning-soft' : 'border-2 border-dashed border-slate-300 bg-white/60'}`}
                 style={{ left: zoneB.x, top: 8, width: zoneB.w, height: height - 16 }}
               />
             )}
             {showSign && (
               <div
                 aria-hidden
-                className="absolute flex items-center justify-center font-brand text-5xl font-extrabold text-brand-purple"
+                className="absolute flex items-center justify-center font-heading text-5xl font-extrabold text-gradia-deep"
                 style={{ left: zoneW, top: 0, width: SIGN_W, height }}
               >
                 {adding ? '+' : '−'}
@@ -584,7 +584,7 @@ export const CountingTray = ({
             )}
             {labels.a !== undefined && (
               <span
-                className="absolute rounded-full bg-brand-purple px-3 py-0.5 font-brand text-lg font-extrabold text-white"
+                className="absolute rounded-full bg-gradia-deep px-3 py-0.5 font-heading text-lg font-extrabold text-white"
                 style={{ left: zoneA.x + zoneA.w / 2, bottom: 12, transform: 'translateX(-50%)' }}
               >
                 {labels.a}
@@ -592,7 +592,7 @@ export const CountingTray = ({
             )}
             {labels.b !== undefined && (
               <span
-                className={`absolute rounded-full px-3 py-0.5 font-brand text-lg font-extrabold ${adding ? 'bg-brand-sun text-brand-ink' : 'bg-slate-500 text-white'}`}
+                className={`absolute rounded-full px-3 py-0.5 font-heading text-lg font-extrabold ${adding ? 'bg-gradia-yellow text-gradia-ink' : 'bg-slate-500 text-white'}`}
                 style={{ left: zoneB.x + zoneB.w / 2, bottom: 12, transform: 'translateX(-50%)' }}
               >
                 {adding ? labels.b : `${labels.b} taken away`}
@@ -600,7 +600,7 @@ export const CountingTray = ({
             )}
             {!adding && labels.b === undefined && (
               <span
-                className="absolute font-brand-body text-sm font-bold text-slate-400"
+                className="absolute font-body text-sm font-bold text-slate-400"
                 style={{ left: zoneB.x + zoneB.w / 2, bottom: 14, transform: 'translateX(-50%)' }}
               >
                 Taken away
@@ -630,8 +630,8 @@ export const CountingTray = ({
                 aria-disabled={!canTap(i)}
                 onClick={() => onThing(i)}
                 aria-label={`${name(1)} ${i + 1}`}
-                className={`block h-full w-full rounded-xl p-0.5 ring-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
-                  isTaken ? 'opacity-45 grayscale ring-transparent' : second ? 'bg-brand-sun-soft ring-brand-sun' : adding ? 'bg-white ring-brand-purple/50' : 'ring-transparent'
+                className={`block h-full w-full rounded-xl p-0.5 ring-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${
+                  isTaken ? 'opacity-45 grayscale ring-transparent' : second ? 'bg-gradia-warning-soft ring-gradia-yellow' : adding ? 'bg-white ring-gradia-deep/50' : 'ring-transparent'
                 }`}
               >
                 <ThingArt id={thingId} decorative className="block h-full w-full" />
@@ -641,7 +641,7 @@ export const CountingTray = ({
                   ref={(el) => {
                     badgeRefs.current[i] = el
                   }}
-                  className={`rounded-full px-1.5 py-0.5 text-xs font-extrabold ${second && view === 'split' ? 'bg-brand-sun text-brand-ink' : 'bg-brand-purple text-white'}`}
+                  className={`rounded-full px-1.5 py-0.5 text-xs font-extrabold ${second && view === 'split' ? 'bg-gradia-yellow text-gradia-ink' : 'bg-gradia-deep text-white'}`}
                   style={{ opacity: nums[i] > 0 && !isTaken ? 1 : 0 }}
                 >
                   {nums[i] || ''}

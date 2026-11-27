@@ -185,7 +185,7 @@ export const QuizFormModal = ({
               type="text"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
               required
             />
           </div>
@@ -198,7 +198,7 @@ export const QuizFormModal = ({
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               rows={2}
-              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+              className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
             />
           </div>
 
@@ -210,7 +210,7 @@ export const QuizFormModal = ({
               <select
                 value={formData.grade}
                 onChange={(e) => setFormData({ ...formData, grade: e.target.value as Grade })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 required
               >
                 {grades.map((g) => (
@@ -228,7 +228,7 @@ export const QuizFormModal = ({
               <select
                 value={formData.difficulty}
                 onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as Difficulty })}
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 required
               >
                 {difficulties.map((d) => (
@@ -249,7 +249,7 @@ export const QuizFormModal = ({
                 onChange={(e) => setFormData({ ...formData, passingScore: parseInt(e.target.value) || 70 })}
                 min="0"
                 max="100"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                 required
               />
             </div>
@@ -264,7 +264,7 @@ export const QuizFormModal = ({
                 onChange={(e) => setFormData({ ...formData, timeLimit: e.target.value })}
                 min="0"
                 placeholder="No limit"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
               />
             </div>
           </div>
@@ -274,7 +274,7 @@ export const QuizFormModal = ({
         <div className="space-y-4 pt-4 border-t-2 border-adm-line">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Question className="w-5 h-5 text-brand-purple" />
+              <Question className="w-5 h-5 text-gradia-deep" />
               <h3 className="text-sm font-semibold text-brand-ink uppercase tracking-wide">
                 Questions ({questions.length})
               </h3>
@@ -282,7 +282,7 @@ export const QuizFormModal = ({
             <button
               type="button"
               onClick={addQuestion}
-              className="px-3 py-1.5 rounded-lg bg-brand-purple text-white text-xs font-semibold hover:bg-brand-purple transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-gradia-green text-gradia-ink text-xs font-semibold hover:bg-gradia-green-hover transition-all flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Question
@@ -300,7 +300,7 @@ export const QuizFormModal = ({
               {questions.map((question, qIndex) => (
                 <div key={question.id} className="p-4 bg-white rounded-[12px] border border-adm-line space-y-3">
                   <div className="flex items-start justify-between">
-                    <span className="text-xs font-semibold text-brand-purple">
+                    <span className="text-xs font-semibold text-gradia-deep">
                       Question {qIndex + 1}
                     </span>
                     <button
@@ -321,7 +321,7 @@ export const QuizFormModal = ({
                       value={question.question}
                       onChange={(e) => updateQuestion(question.id, { question: e.target.value })}
                       rows={2}
-                      className="w-full px-3 py-2 rounded-[10px] bg-adm-surface border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+                      className="w-full px-3 py-2 rounded-[10px] bg-adm-surface border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
                       required
                     />
                   </div>
@@ -336,7 +336,7 @@ export const QuizFormModal = ({
                         <button
                           type="button"
                           onClick={() => addOption(question.id)}
-                          className="text-xs text-brand-purple hover:text-brand-purple font-semibold"
+                          className="text-xs text-gradia-deep hover:text-gradia-deep font-semibold"
                         >
                           + Add Option
                         </button>
@@ -349,14 +349,14 @@ export const QuizFormModal = ({
                           name={`correct-${question.id}`}
                           checked={question.correctAnswerIndex === optIndex}
                           onChange={() => updateQuestion(question.id, { correctAnswerIndex: optIndex })}
-                          className="w-4 h-4 text-brand-purple border border-adm-line-strong focus:ring-2 focus:ring-brand-purple-10"
+                          className="w-4 h-4 text-gradia-deep border border-adm-line-strong focus:ring-2 focus:ring-gradia-mint"
                         />
                         <input
                           type="text"
                           value={typeof option === 'string' ? option : (option?.text || '')}
                           onChange={(e) => updateOption(question.id, optIndex, e.target.value)}
                           placeholder={`Option ${optIndex + 1}`}
-                          className="flex-1 px-3 py-1.5 rounded-[8px] bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                          className="flex-1 px-3 py-1.5 rounded-[8px] bg-white border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                           required
                         />
                         {question.options && question.options.length > 2 && (
@@ -382,7 +382,7 @@ export const QuizFormModal = ({
                       onChange={(e) => updateQuestion(question.id, { explanation: e.target.value })}
                       rows={2}
                       placeholder="Explain why this answer is correct..."
-                      className="w-full px-3 py-2 rounded-[10px] bg-adm-surface border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm resize-none"
+                      className="w-full px-3 py-2 rounded-[10px] bg-adm-surface border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm resize-none"
                       required
                     />
                   </div>
@@ -397,7 +397,7 @@ export const QuizFormModal = ({
                       value={question.points}
                       onChange={(e) => updateQuestion(question.id, { points: parseInt(e.target.value) || 1 })}
                       min="1"
-                      className="w-full px-3 py-1.5 rounded-[8px] bg-adm-surface border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                      className="w-full px-3 py-1.5 rounded-[8px] bg-adm-surface border border-adm-line-strong focus:border-gradia-green focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     />
                   </div>
                 </div>
@@ -420,7 +420,7 @@ export const QuizFormModal = ({
           <button
             type="submit"
             disabled={isLoading || !formData.title.trim() || questions.length === 0}
-            className="flex-1 px-4 py-2.5 rounded-lg bg-brand-purple text-white hover:bg-[#4E3593] transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            className="flex-1 px-4 py-2.5 rounded-lg bg-gradia-green text-gradia-ink hover:bg-gradia-green-hover transition-all text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
           >
             {isLoading ? (
               <>

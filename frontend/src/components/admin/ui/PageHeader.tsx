@@ -20,7 +20,7 @@ export const PageHeader = ({
           <span key={c.label} className="flex items-center gap-1.5">
             {i > 0 && <CaretRight size={12} aria-hidden />}
             {c.to ? (
-              <Link to={c.to} className="hover:text-brand-purple">
+              <Link to={c.to} className="hover:text-gradia-deep">
                 {c.label}
               </Link>
             ) : (

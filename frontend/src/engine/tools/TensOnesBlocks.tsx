@@ -14,8 +14,8 @@ const CUBE = 16
 const CUBE_STEP = 22
 const COLS = 3
 const STICK_X = 8
-const PURPLE = '#5B3FA8'
-const SUN = '#F5A524'
+const GREEN = '#038A43'
+const SUN = '#FFC81E'
 
 const plural = (k: number, one: string, many: string) => `${k} ${k === 1 ? one : many}`
 
@@ -73,7 +73,7 @@ export const TensOnesBlocks = ({
             }}>
             <g style={fade(i < usedTens)} className="motion-reduce:transition-none">
               {Array.from({ length: 10 }, (_, q) => (
-                <rect key={q} x={STICK_X + q * SQ} y={y} width={SQ} height={STICK_H} fill={PURPLE} stroke="#fff" strokeWidth={1.5} rx={2} />
+                <rect key={q} x={STICK_X + q * SQ} y={y} width={SQ} height={STICK_H} fill={GREEN} stroke="#fff" strokeWidth={1.5} rx={2} />
               ))}
             </g>
           </g>
@@ -92,7 +92,7 @@ export const TensOnesBlocks = ({
           </g>
         )
       })}
-      <text x={STICK_X} y={H - 6} fontSize={13} fontWeight={800} fill={PURPLE}>
+      <text x={STICK_X} y={H - 6} fontSize={13} fontWeight={800} fill={GREEN}>
         {plural(tens, 'ten', 'tens')}
       </text>
       {ones > 0 && (

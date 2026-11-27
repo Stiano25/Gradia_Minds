@@ -72,7 +72,7 @@ export const Signup = () => {
   }
 
   return (
-    <AuthShell line="Make your account." kai="happy">
+    <AuthShell line="Make your account.">
       <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="name" className="g-label">Full name</label>
@@ -125,12 +125,12 @@ export const Signup = () => {
             </div>
 
             {/* Role Switcher */}
-            <label className="flex items-center gap-3 min-h-14 rounded-2xl bg-[#E7F9EE] px-4 py-3 cursor-pointer">
+            <label className="flex items-center gap-3 min-h-14 rounded-2xl bg-gradia-mint px-4 py-3 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isParentRole}
                 onChange={(e) => setIsParentRole(e.target.checked)}
-                className="w-[26px] h-[26px] shrink-0 rounded-lg accent-[#05BE55] cursor-pointer"
+                className="w-[26px] h-[26px] shrink-0 rounded-lg accent-gradia-green cursor-pointer"
               />
               <span className="text-base">
                 <span className="block font-encode font-semibold text-[17px]">Register as a Parent / Guardian</span>
@@ -160,7 +160,7 @@ export const Signup = () => {
             </div>
 
             {error && (
-              <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-red-200 bg-red-50 text-red-700 text-base">
+              <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-gradia-error bg-gradia-error-soft text-gradia-error-text text-base">
                 {error}
               </div>
             )}
@@ -169,7 +169,7 @@ export const Signup = () => {
           </form>
 
       <p className="mt-6 text-base">
-        <Link to="/login" className="text-[#038A43] font-semibold underline-offset-4 hover:underline">I have an account</Link>
+        <Link to="/login" className="text-gradia-deep font-semibold underline-offset-4 hover:underline">I have an account</Link>
       </p>
     </AuthShell>
   )

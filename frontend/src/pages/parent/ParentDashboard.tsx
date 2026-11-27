@@ -91,20 +91,20 @@ export const ParentDashboard = () => {
         </button>
       </header>
 
-      <section className="rounded-3xl border-2 border-indigo-100 bg-indigo-50 p-5">
+      <section className="rounded-3xl border-2 border-gradia-mint-dark bg-gradia-mint p-5">
         <form onSubmit={handleLink} className="flex flex-col gap-3 sm:flex-row">
           <div className="flex-1">
-            <label htmlFor="child-email" className="text-sm font-bold text-indigo-950">Link a child account</label>
+            <label htmlFor="child-email" className="text-sm font-bold text-gradia-ink">Link a child account</label>
             <input
               id="child-email"
               type="email"
               value={linkValue}
               onChange={(event) => setLinkValue(event.target.value)}
               placeholder="Child email address"
-              className="mt-2 w-full rounded-xl border-2 border-indigo-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-indigo-500"
+              className="mt-2 w-full rounded-xl border-2 border-gradia-grey-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-gradia-green"
             />
           </div>
-          <button disabled={linking} className="self-end rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60">
+          <button disabled={linking} className="self-end rounded-xl bg-gradia-green px-5 py-2.5 text-sm font-bold text-gradia-ink disabled:opacity-60">
             {linking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
             <span className="ml-2">Link child</span>
           </button>
@@ -118,7 +118,7 @@ export const ParentDashboard = () => {
       )}
 
       {loading ? (
-        <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-indigo-600" /></div>
+        <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-gradia-deep" /></div>
       ) : children.length === 0 ? (
         <div className="rounded-3xl border-2 border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
           Link a child account above to view real progress.
@@ -145,7 +145,7 @@ export const ParentDashboard = () => {
           )}
 
           {loadingProgress ? (
-            <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-indigo-600" /></div>
+            <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-gradia-deep" /></div>
           ) : progress ? (
             <>
               <section className="grid grid-cols-2 gap-3 lg:grid-cols-6">

@@ -9,7 +9,7 @@ export const DragToTargetReview = ({ item, index }: MultipleChoiceReviewProps) =
   return (
     <div
       className={`p-5 rounded-ev-md border-2 ${
-        item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#F5A524] bg-[#FDECC8]/40'
+        item.correct ? 'border-ev-green bg-emerald-50/40' : 'border-[#FFC81E] bg-[#FFF4CF]/40'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -19,7 +19,7 @@ export const DragToTargetReview = ({ item, index }: MultipleChoiceReviewProps) =
             <CheckCircle className="w-3.5 h-3.5" /> Correct
           </span>
         ) : (
-          <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#B45309]">
+          <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[#7A5C07]">
             <XCircle className="w-3.5 h-3.5" /> Incorrect
           </span>
         )}

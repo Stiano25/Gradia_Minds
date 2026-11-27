@@ -1,9 +1,9 @@
-# EduVibe project notes
+# Gradia Minds project notes
 
 Short briefing for anyone (human or helper) starting work. Last updated: 11 Nov 2026.
 Items marked **Q:** are open questions for Stiano, not facts.
 
-## What EduVibe is
+## What Gradia Minds is
 
 An adaptive learning platform for Kenyan children, built around the CBC curriculum. Children do short lessons and quizzes; the app tracks how well they know each skill and adapts what comes next. Parents see a summary of their child's progress. Admins build the curriculum and generate lesson content with AI.
 
@@ -60,7 +60,7 @@ Open product decisions:
 
 ## New lesson model (13 Nov 2026, branch claude/project-thread-8e8cy0, not merged to main: Stiano said wait)
 
-- Design doc: "EduVibe lesson model (new)". Skill map approved: docs/skill-map-g1-3-numbers.md (96 steps, G1-3 Numbers).
+- Design doc: "Gradia Minds lesson model (new)". Skill map approved: docs/skill-map-g1-3-numbers.md (96 steps, G1-3 Numbers).
 - Show me = the lesson; the system (not the child) decides when it plays: new step or struggling. No mode buttons in the new player.
 - Code: backend/engine/skillMap (steps), backend/engine/rules/path.js (rules engine, no AI: next activity, step back after 3 misses, adaptive review intervals 1h-60d set by the engine, using a skill in a later step counts as practice), rules/activity.js (builds engine items), learner/services/stepPathService.js, routes /api/learner/path/*. Player: frontend /learner/learn (LearnPath.tsx).
 - Generation: DeepSeek writes only words per step (Show me intro/lines, Kenyan story settings, why explanation); engine owns numbers and validates; admin approves at /admin/step-content. Tables: learner_step_state, step_content (created in the evmvru Supabase project; the new SQL has no FK to users).
@@ -79,3 +79,9 @@ Open product decisions:
 - Hero (revised after Duolingo comparison): Kai cluster (live Kai plus four outfit Kais from the locked outfit set in public/kai/outfits), the subline as the main centred text, stacked 3D "Get started" and outlined "I have an account". Navbar is just the centred logo. Phone budget at 385x629: logo 60, cluster about 240, text about 120, buttons 52+12+52. Other sections: see below.
 - Hero H1 goes well above the 72px spec on purpose (up to 168px fitted). "I have an account" appears once (navbar), per the coordinator's note, not in the footer.
 - Not checked on a real phone. Screenshots were taken in a headless browser at 1440, 768 and 390.
+
+## Rebrand to Gradia Minds (Nov 2026)
+- The product is now **Gradia Minds** (was EduVibe). Palette: green `#05BE55`, deep `#038A43`, mint `#E7F9EE`, ink `#14111F`, yellow `#FFC81E`, greys (tokens `--color-gradia-*` in `frontend/src/styles/globals.css`). Fonts follow `design/brand/gradia/guidelines/gradia-brand-guidelines.html`.
+- Use `<Logo variant tone>` from `frontend/src/components/brand/Logo.tsx` for the logo; do not hard-code logo file paths.
+- Mascots (Vibe, Kai, Remy) are retired; remove mascot elements and speaker text when found.
+- Not renamed on purpose (could break running config): `admin@eduvibe.com` / `parent@eduvibe.com` / `john@eduvibe.com` accounts, `eduvibe_quiz_sound` localStorage key, `eduvibe_backup_*` backup file names, `eduvibe-session-signing` signing fallback, `'eduvibe'` art-source tag in `engine/things/catalog.ts`.

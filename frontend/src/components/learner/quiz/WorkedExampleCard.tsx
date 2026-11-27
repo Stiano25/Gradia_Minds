@@ -20,36 +20,36 @@ export const WorkedExampleCard = ({ example, onContinue }: WorkedExampleCardProp
   <div
     role="status"
     aria-live="polite"
-    className="rounded-ev-lg bg-brand-purple-10 p-5 sm:p-6 shadow-ev-card font-lexend text-brand-ink"
+    className="rounded-ev-lg bg-gradia-mint p-5 sm:p-6 shadow-ev-card font-body text-gradia-ink"
   >
     <div className="flex items-center gap-3">
-      <span className="grid place-items-center w-11 h-11 rounded-full bg-brand-sun text-brand-ink shrink-0">
+      <span className="grid place-items-center w-11 h-11 rounded-full bg-gradia-yellow text-gradia-ink shrink-0">
         <Lightbulb className="w-6 h-6" aria-hidden />
       </span>
       <div>
-        <h2 className="font-outfit text-xl sm:text-2xl font-bold text-brand-purple">
+        <h2 className="font-heading text-xl sm:text-2xl font-bold text-gradia-deep">
           Let&apos;s look at this one together
         </h2>
-        <p className="text-sm text-brand-ink/70">
+        <p className="text-sm text-gradia-ink/70">
           This one is tricky{example.skill ? ` (${example.skill})` : ''}. We&apos;ll come back to it another day.
         </p>
       </div>
     </div>
 
     <div className="mt-5 rounded-ev-md bg-white p-4 shadow-ev-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-brand-purple">The question</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-gradia-deep">The question</p>
       <p className="mt-1 text-lg font-semibold">{example.question}</p>
       {example.answer ? (
         <>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-purple">The answer</p>
-          <p className="mt-1 inline-block rounded-ev-sm bg-brand-sun-10 px-3 py-1 text-lg font-bold">
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gradia-deep">The answer</p>
+          <p className="mt-1 inline-block rounded-ev-sm bg-gradia-warning-soft px-3 py-1 text-lg font-bold">
             {example.answer}
           </p>
         </>
       ) : null}
       {example.explanation ? (
         <>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-purple">How it works</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gradia-deep">How it works</p>
           <p className="mt-1 text-base leading-relaxed">{example.explanation}</p>
         </>
       ) : null}
@@ -59,7 +59,7 @@ export const WorkedExampleCard = ({ example, onContinue }: WorkedExampleCardProp
       type="button"
       onClick={onContinue}
       autoFocus
-      className="mt-5 w-full sm:w-auto min-h-12 rounded-full bg-brand-purple px-6 font-outfit text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60"
+      className="mt-5 w-full sm:w-auto min-h-12 rounded-full bg-gradia-deep px-6 font-heading text-lg font-bold text-white shadow-ev-sm hover:bg-[#4E3593] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60"
     >
       Got it, keep going
     </button>

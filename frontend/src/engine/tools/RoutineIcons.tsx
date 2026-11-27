@@ -58,14 +58,14 @@ export const RoutineRow = ({ steps, current, done }: { steps: RoutineStepId[]; c
         <li key={id} className="flex w-14 flex-col items-center gap-1" aria-current={isNow ? 'step' : undefined}>
           <span
             className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${
-              isDone ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : isNow ? 'border-brand-purple bg-brand-purple text-white' : 'border-slate-300 bg-white text-slate-500'
+              isDone ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : isNow ? 'border-gradia-deep bg-gradia-deep text-white' : 'border-slate-300 bg-white text-slate-500'
             }`}
           >
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
               {ICONS[id]}
             </svg>
           </span>
-          <span className={`text-xs font-bold leading-tight ${isNow ? 'text-brand-purple' : 'text-slate-600'}`}>{meta?.short ?? id}</span>
+          <span className={`text-xs font-bold leading-tight ${isNow ? 'text-gradia-deep' : 'text-slate-600'}`}>{meta?.short ?? id}</span>
           <span className="sr-only">{meta?.label}</span>
         </li>
       )

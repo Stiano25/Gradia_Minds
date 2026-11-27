@@ -8,7 +8,7 @@ You are Claude, working in this repo for the front-end developer. Stiano, the fo
 
 - Users are children aged 6 to 8 (Grades 1 to 3 maths first). Most Grade 1 children cannot read. Everything you build must work for a child who reads nothing.
 - Stiano is a developer too, but on this project Stiano is the product manager. The developer decides how to build; Stiano decides what the child sees and learns. If it is a teaching or design choice, it is Stiano's.
-- The product name may change from **EduVibe to Gradia**. Do not hard-code it (section 3).
+- The product name is **Gradia Minds** (renamed from EduVibe). It may still be shortened to **Gradia**. Do not hard-code it (section 3).
 - The mascot is Vibe. Stiano is building Vibe in Rive personally. **You do not draw, animate or restyle Vibe.** You build the stage Stiano plugs the Rive file into (section 8).
 - The engine (backend rules, skill map, ways, BKT) decides what is taught, how hard it is and whether a step is done. The front end plays what it is given and reports results. It never decides what to teach.
 

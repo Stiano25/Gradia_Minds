@@ -442,9 +442,9 @@ const SubjectFormModal = ({ isOpen, onClose, onSave, subject, isLoading = false 
           <input type="file" accept=".pdf" onChange={handlePdfUpload} className="sr-only" id="pdf-upload" />
           <label
             htmlFor="pdf-upload"
-            className="press flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-brand-purple-60 bg-brand-purple-10/50 px-4 py-4 hover:bg-brand-purple-10"
+            className="press flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-gradia-green/50 bg-gradia-mint/50 px-4 py-4 hover:bg-gradia-mint"
           >
-            {pdfFileName ? <FilePdf size={24} className="text-brand-purple" /> : <FileArrowUp size={24} className="text-brand-purple" />}
+            {pdfFileName ? <FilePdf size={24} className="text-gradia-deep" /> : <FileArrowUp size={24} className="text-gradia-deep" />}
             <span className="min-w-0 text-[14px]">
               <span className="block truncate font-medium">{pdfFileName || 'Choose a PDF'}</span>
               <span className="block text-[12px] text-adm-muted">Optional. You can add it later.</span>

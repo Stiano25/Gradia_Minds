@@ -468,11 +468,11 @@ export const Bundles = ({
     const lit = heading === kind
     return (
       <div
-        className={`rounded-2xl border-2 p-2 transition-colors ${lit ? 'border-dashed border-brand-sun bg-brand-sun-soft shadow-[0_0_14px_3px_rgba(245,165,36,0.45)]' : 'border-slate-200 bg-white/70'}`}
+        className={`rounded-2xl border-2 p-2 transition-colors ${lit ? 'border-dashed border-gradia-yellow bg-gradia-warning-soft shadow-[0_0_14px_3px_rgba(245,165,36,0.45)]' : 'border-slate-200 bg-white/70'}`}
         aria-label={`${label}: ${count}`}
       >
         <p className="mb-1 text-sm font-bold text-slate-700">
-          {label}: <span className="font-brand text-lg text-brand-ink">{count}</span>
+          {label}: <span className="font-heading text-lg text-gradia-ink">{count}</span>
         </p>
         <div className="flex min-h-10 flex-wrap items-end gap-1.5">
           {Array.from({ length: count }, (_, i) => {
@@ -488,7 +488,7 @@ export const Bundles = ({
                 aria-disabled={!childTurn || phase !== 'work'}
                 onClick={() => onTap(kind, i)}
                 aria-label={`${kind === 'loose' ? 'Loose stick' : kind === 'bundles' ? 'Bundle of ten' : 'Big bundle'} ${i + 1}`}
-                className={`${size} min-h-11 min-w-11 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${picked ? 'bg-brand-sun-soft ring-4 ring-brand-sun' : 'ring-0'}`}
+                className={`${size} min-h-11 min-w-11 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${picked ? 'bg-gradia-warning-soft ring-4 ring-gradia-yellow' : 'ring-0'}`}
               >
                 {art}
               </button>
@@ -515,7 +515,7 @@ export const Bundles = ({
             {showBig && zone('big', 'Big bundles (ten bundles each)', p.hundreds, <BigBundleArt className="h-full w-full" />, 'h-20 w-28')}
             {zone('bundles', 'Bundles of ten', p.tens, <BundleArt className="h-full w-full" />, 'h-16 w-16')}
             {zone('loose', 'Loose sticks', p.ones, <StickArt className="h-full w-full" />, 'h-14 w-8')}
-            <p className="font-brand-body text-sm font-bold text-brand-purple">
+            <p className="font-body text-sm font-bold text-gradia-deep">
               {piecesValue(p) === n ? `${n} sticks in all.` : `${piecesValue(p)} sticks in all.`} {gatherText}
             </p>
           </>

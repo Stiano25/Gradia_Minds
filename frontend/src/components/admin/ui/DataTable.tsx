@@ -154,7 +154,7 @@ export function DataTable<T>({
               aria-label="Previous page"
               disabled={page === 0}
               onClick={() => setPage((p) => p - 1)}
-              className="press rounded-lg p-2 hover:bg-brand-purple-10 disabled:opacity-30"
+              className="press rounded-lg p-2 hover:bg-gradia-mint disabled:opacity-30"
             >
               <CaretLeft size={16} />
             </button>
@@ -166,7 +166,7 @@ export function DataTable<T>({
               aria-label="Next page"
               disabled={page >= pages - 1}
               onClick={() => setPage((p) => p + 1)}
-              className="press rounded-lg p-2 hover:bg-brand-purple-10 disabled:opacity-30"
+              className="press rounded-lg p-2 hover:bg-gradia-mint disabled:opacity-30"
             >
               <CaretRight size={16} />
             </button>

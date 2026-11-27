@@ -72,7 +72,7 @@ export const Login = () => {
   }
 
   return (
-    <AuthShell line="Welcome back." kai="greeting">
+    <AuthShell line="Welcome back.">
       <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
         <div>
           <label htmlFor="email" className="g-label">Email</label>
@@ -86,7 +86,7 @@ export const Login = () => {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="g-eye absolute right-2 top-1/2 -translate-y-1/2 rounded-full text-[#4b4658] hover:text-[#14111F] cursor-pointer"
+              className="g-eye absolute right-2 top-1/2 -translate-y-1/2 rounded-full text-gradia-grey-700 hover:text-gradia-ink cursor-pointer"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               tabIndex={-1}
             >
@@ -97,30 +97,30 @@ export const Login = () => {
         </div>
 
         {error && (
-          <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-red-200 bg-red-50 text-red-700 text-base">{error}</div>
+          <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-gradia-error bg-gradia-error-soft text-gradia-error-text text-base">{error}</div>
         )}
 
         <GoSubmit loading={loading} done={done}>Continue</GoSubmit>
       </form>
 
       {/* Quick demo accounts (kept for testing) */}
-      <div className="mt-8 pt-6 border-t-2 border-[#E7F9EE]">
-        <p className="text-base font-semibold text-[#4b4658] mb-3 text-center">Quick demo accounts</p>
+      <div className="mt-8 pt-6 border-t-2 border-gradia-mint">
+        <p className="text-base font-semibold text-gradia-grey-700 mb-3 text-center">Quick demo accounts</p>
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => { setEmail('admin@eduvibe.com'); setPassword('Admin@123456') }}
-            className="min-h-14 px-3 rounded-full bg-[#E7F9EE] hover:bg-[#D6F3E2] text-base font-semibold text-[#038A43] transition-colors cursor-pointer text-center">
+            className="min-h-14 px-3 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark text-base font-semibold text-gradia-deep transition-colors cursor-pointer text-center">
             Admin Account
           </button>
           <button type="button" onClick={() => { setEmail('parent@eduvibe.com'); setPassword('Parent@123456') }}
-            className="min-h-14 px-3 rounded-full bg-[#E7F9EE] hover:bg-[#D6F3E2] text-base font-semibold text-[#038A43] transition-colors cursor-pointer text-center">
+            className="min-h-14 px-3 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark text-base font-semibold text-gradia-deep transition-colors cursor-pointer text-center">
             Parent Account
           </button>
         </div>
       </div>
 
-      <p className="mt-6 text-base text-[#4b4658]">
+      <p className="mt-6 text-base text-gradia-grey-700">
         New to Gradia?{' '}
-        <Link to="/signup" className="text-[#038A43] font-semibold underline-offset-4 hover:underline">Get started</Link>
+        <Link to="/signup" className="text-gradia-deep font-semibold underline-offset-4 hover:underline">Get started</Link>
       </p>
     </AuthShell>
   )

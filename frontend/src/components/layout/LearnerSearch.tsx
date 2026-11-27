@@ -49,11 +49,11 @@ const buildRows = (map: PathMap | null, query: string): Row[] => {
 
 const StateIcon = ({ state }: { state: State }) =>
   state === 'done' ? (
-    <Check size={16} strokeWidth={3} className="text-[#5B3FA8]" aria-label="done" />
+    <Check size={16} strokeWidth={3} className="text-[#038A43]" aria-label="done" />
   ) : state === 'current' ? (
-    <Play size={16} className="fill-[#F5A524] text-[#F5A524]" aria-label="you are here" />
+    <Play size={16} className="fill-[#FFC81E] text-[#FFC81E]" aria-label="you are here" />
   ) : (
-    <Lock size={16} className="text-[#BDB2DC]" aria-label="not open yet" />
+    <Lock size={16} className="text-[#B5B1C7]" aria-label="not open yet" />
   )
 
 const EngineSearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
@@ -138,7 +138,7 @@ const EngineSearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
             aria-label="Search topics and lessons"
             className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-[#1F2228] placeholder:text-[#6C727F] focus:outline-none"
           />
-          <button type="button" onClick={onClose} aria-label="Close search" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#6C727F] hover:bg-[#F3F2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5B3FA8]/40">
+          <button type="button" onClick={onClose} aria-label="Close search" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#6C727F] hover:bg-[#F3F2F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#038A43]/40">
             <X size={16} aria-hidden />
           </button>
         </div>
@@ -157,7 +157,7 @@ const EngineSearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                   aria-selected={i === sel}
                   onClick={() => go(r)}
                   onMouseEnter={() => setSel(i)}
-                  className={`flex h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] text-[#1F2228] ${i === sel ? 'bg-[#F7F5FB]' : ''}`}
+                  className={`flex h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] text-[#1F2228] ${i === sel ? 'bg-[#F2F1F6]' : ''}`}
                 >
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center"><StateIcon state={r.state} /></span>
                   <span className="min-w-0 flex-1 truncate font-medium">{r.title}</span>
@@ -201,7 +201,7 @@ export const LearnerSearch = () => {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] text-[#6C727F] hover:bg-[rgba(148,163,184,0.10)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 md:hidden"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] text-[#6C727F] hover:bg-[rgba(148,163,184,0.10)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#038A43]/40 md:hidden"
       >
         <Search size={20} aria-hidden />
       </button>
@@ -209,7 +209,7 @@ export const LearnerSearch = () => {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search"
-        className="hidden h-9 w-[200px] shrink-0 items-center gap-2 rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-left hover:border-[#DDDBDA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5B3FA8]/40 md:flex lg:w-[240px]"
+        className="hidden h-9 w-[200px] shrink-0 items-center gap-2 rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-left hover:border-[#DDDBDA] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#038A43]/40 md:flex lg:w-[240px]"
       >
         <Search size={16} className="shrink-0 text-[#6C727F]" aria-hidden />
         <span className="flex-1 font-lexend text-[14px] text-[#6C727F]">Search</span>

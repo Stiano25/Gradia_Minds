@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { VibeBubble, type VibeBubbleTone } from '@/components/learner/player/VibeBubble'
+import { FeedbackBubble, type FeedbackTone } from '@/components/learner/player/FeedbackBubble'
 import { guessRuleScene } from '../../packs/maths/numberSense/guessRule'
 import { toolButtonMain, toolButtonQuiet } from '../events'
 import { useSeed } from './parts'
 import type { NsToolProps } from './Shell'
 
 type Stage = 'rule' | 'next' | 'done'
-type Say = { text: string; tone: VibeBubbleTone }
+type Say = { text: string; tone: FeedbackTone }
 
 const choiceButton =
-  'min-h-14 rounded-2xl border-2 border-brand-purple bg-white px-5 py-2 font-brand text-xl font-bold text-brand-purple hover:bg-brand-purple-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 disabled:opacity-60'
+  'min-h-14 rounded-2xl border-2 border-gradia-deep bg-white px-5 py-2 font-heading text-xl font-bold text-gradia-deep hover:bg-gradia-mint focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 disabled:opacity-60'
 
 /**
- * Guess my rule. Vibe shows a few "in, out" pairs made by one rule. The child picks the rule (step 1), then gives the
- * output for one more number (step 2). Right: Vibe praises. Wrong: a soft hint, never red. After two misses on a step
- * Vibe shows the answer and moves on.
+ * Guess my rule. the lesson shows a few "in, out" pairs made by one rule. The child picks the rule (step 1), then gives the
+ * output for one more number (step 2). Right: the lesson praises. Wrong: a soft hint, never red. After two misses on a step
+ * the lesson shows the answer and moves on.
  */
 export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onEvent }: NsToolProps) => {
   const { sd, next } = useSeed(seed, onNew)
@@ -101,19 +101,19 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
 
   return (
     <div className="space-y-3">
-      <VibeBubble text={say.text} tone={say.tone} />
+      <FeedbackBubble text={say.text} tone={say.tone} />
       <div className="flex flex-wrap items-center justify-center gap-3" aria-label="In and out pairs">
         {scene.pairs.map((p) => (
-          <div key={p.a} className="flex items-center gap-2 rounded-2xl border-2 border-[#DED9EE] bg-white px-4 py-2 font-brand text-2xl font-bold text-brand-ink">
+          <div key={p.a} className="flex items-center gap-2 rounded-2xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-2xl font-bold text-gradia-ink">
             <span>{p.a}</span>
-            <span aria-hidden="true" className="text-brand-purple">&rarr;</span>
+            <span aria-hidden="true" className="text-gradia-deep">&rarr;</span>
             <span className="sr-only">becomes</span>
             <span>{p.b}</span>
           </div>
         ))}
-        <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-[#F5A524] bg-[#FEF3DC] px-4 py-2 font-brand text-2xl font-bold text-brand-ink">
+        <div className="flex items-center gap-2 rounded-2xl border-2 border-dashed border-[#FFC81E] bg-[#FFF4CF] px-4 py-2 font-heading text-2xl font-bold text-gradia-ink">
           <span>{scene.nextIn}</span>
-          <span aria-hidden="true" className="text-brand-purple">&rarr;</span>
+          <span aria-hidden="true" className="text-gradia-deep">&rarr;</span>
           <span className="sr-only">becomes</span>
           <span>{stage === 'done' ? scene.nextOut : '?'}</span>
         </div>
@@ -136,7 +136,7 @@ export const GuessRuleTool = ({ grade = 1, seed = 1, allowNew = true, onNew, onE
           ))}
         </div>
       )}
-      {stage === 'done' && shownRule && <p className="text-center font-brand-body text-lg font-bold text-brand-ink">The rule was: {scene.rule.text}</p>}
+      {stage === 'done' && shownRule && <p className="text-center font-body text-lg font-bold text-gradia-ink">The rule was: {scene.rule.text}</p>}
       <div className="flex flex-wrap gap-2">
         {stage === 'done' && allowNew && (
           <button type="button" onClick={next} className={toolButtonMain}>

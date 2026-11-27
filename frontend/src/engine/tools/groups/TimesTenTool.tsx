@@ -43,11 +43,11 @@ export const TimesTenTool = ({ n, grade = 2, seed = 1, toolLevel, modes = ALL_MO
               aria-label={`Bundle ${i + 1}`}
               aria-disabled={!run.tapping}
               onClick={() => run.onTap(id)}
-              className={`relative flex h-20 w-20 items-center justify-center rounded-2xl border-2 p-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${lit ? 'border-brand-sun bg-amber-50' : 'border-slate-200 bg-white'} ${target === id ? 'ring-4 ring-brand-sun' : ''}`}
+              className={`relative flex h-20 w-20 items-center justify-center rounded-2xl border-2 p-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${lit ? 'border-gradia-yellow bg-amber-50' : 'border-slate-200 bg-white'} ${target === id ? 'ring-4 ring-gradia-yellow' : ''}`}
             >
               <BundleArt className="h-full w-full" />
               {lit && (
-                <span className="absolute -right-2 -top-2 rounded-full border-2 border-white bg-brand-purple px-2 py-0.5 font-brand text-sm font-bold text-white">{label}</span>
+                <span className="absolute -right-2 -top-2 rounded-full border-2 border-white bg-gradia-deep px-2 py-0.5 font-heading text-sm font-bold text-white">{label}</span>
               )}
             </button>
           )
@@ -60,9 +60,9 @@ export const TimesTenTool = ({ n, grade = 2, seed = 1, toolLevel, modes = ALL_MO
             { head: 'Tens', value: bundles },
             { head: 'Ones', value: 0 },
           ].map((c) => (
-            <div key={c.head} className="min-w-16 rounded-xl border-2 border-brand-purple bg-white px-3 py-1 text-center">
-              <div className="font-brand-body text-xs font-bold text-brand-purple">{c.head}</div>
-              <div className="font-brand text-2xl font-bold text-brand-ink">{c.value}</div>
+            <div key={c.head} className="min-w-16 rounded-xl border-2 border-gradia-deep bg-white px-3 py-1 text-center">
+              <div className="font-body text-xs font-bold text-gradia-deep">{c.head}</div>
+              <div className="font-heading text-2xl font-bold text-gradia-ink">{c.value}</div>
             </div>
           ))}
         </div>

@@ -14,7 +14,7 @@ export type ToolEvent =
 export type ToolSay = { text: string; tone?: 'good' | 'bad' }
 
 export const toolButton =
-  'min-h-11 rounded-full px-5 font-brand font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60'
-export const toolButtonMain = `${toolButton} bg-brand-purple text-white hover:bg-brand-purple-deep`
-export const toolButtonSide = `${toolButton} border-2 border-brand-purple bg-white text-brand-purple hover:bg-brand-purple-soft`
+  'min-h-11 rounded-full px-5 font-heading font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60'
+export const toolButtonMain = `${toolButton} bg-gradia-deep text-white hover:bg-gradia-deep`
+export const toolButtonSide = `${toolButton} border-2 border-gradia-deep bg-white text-gradia-deep hover:bg-gradia-mint`
 export const toolButtonQuiet = `${toolButton} border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50`

@@ -99,7 +99,7 @@ export const AdminQuizzes = () => {
                     <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-ink" />
                   </Link>
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
                       <Question className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                     </div>
                     <div>
@@ -114,7 +114,7 @@ export const AdminQuizzes = () => {
                 </div>
                 <button
                   onClick={handleAddClick}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-brand-purple text-white font-semibold hover:bg-[#4E3593] transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
+                  className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg bg-gradia-deep text-white font-semibold hover:bg-[#026B34] transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm"
                 >
                   <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span className="hidden sm:inline">Add Quiz</span>
@@ -132,14 +132,14 @@ export const AdminQuizzes = () => {
                       placeholder="Search quizzes..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                      className="w-full pl-12 pr-4 py-3 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green/50 focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     />
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <select
                       value={filterGrade}
                       onChange={(e) => setFilterGrade(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green/50 focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     >
                       <option value="all">All Grades</option>
                       <option value="K">Kindergarten</option>
@@ -154,7 +154,7 @@ export const AdminQuizzes = () => {
                     <select
                       value={filterDifficulty}
                       onChange={(e) => setFilterDifficulty(e.target.value)}
-                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-brand-purple-60 focus:ring-2 focus:ring-brand-purple-10 transition-all outline-none text-sm"
+                      className="px-4 py-2.5 rounded-xl bg-white border border-adm-line-strong focus:border-gradia-green/50 focus:ring-2 focus:ring-gradia-mint transition-all outline-none text-sm"
                     >
                       <option value="all">All Difficulties</option>
                       <option value="beginner">Beginner</option>
@@ -186,18 +186,18 @@ export const AdminQuizzes = () => {
                   {filteredQuizzes.map((quiz) => (
                     <div
                       key={quiz.id}
-                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-brand-purple-40 transition-all"
+                      className="bg-white rounded-xl border border-adm-line p-3 sm:p-4 hover:border-gradia-green/30 transition-all"
                     >
                       <div className="flex items-start justify-between mb-3">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-purple flex items-center justify-center ">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradia-deep flex items-center justify-center ">
                           <Question className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
                         </div>
                         <div className="flex gap-1.5">
                           <button
                             onClick={() => handleEditClick(quiz)}
-                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-purple-10 hover:bg-brand-purple-20 flex items-center justify-center transition-all"
+                            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradia-mint hover:bg-gradia-mint-dark flex items-center justify-center transition-all"
                           >
-                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-purple" />
+                            <PencilSimple className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gradia-deep" />
                           </button>
                           <button
                             onClick={() => handleDeleteClick(quiz)}
@@ -214,10 +214,10 @@ export const AdminQuizzes = () => {
                         {quiz.description || 'No description'}
                       </p>
                       <div className="flex flex-wrap gap-1.5 mb-2">
-                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-brand-purple text-brand-purple rounded-full">
+                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-gradia-deep text-gradia-deep rounded-full">
                           G{quiz.grade}
                         </span>
-                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-brand-purple text-emerald-700 rounded-full capitalize">
+                        <span className="px-2 py-0.5 text-[12px] sm:text-xs font-semibold bg-gradia-deep text-emerald-700 rounded-full capitalize">
                           {quiz.difficulty?.slice(0, 3) || 'n/a'}
                         </span>
                       </div>

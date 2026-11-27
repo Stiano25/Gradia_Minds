@@ -101,8 +101,8 @@ export const DecisionCard = ({
   const systemDriven = useContext(SystemDrivenContext)
   const askHere = !systemDriven || state.wrong.length > 0
   return (
-    <div className="space-y-2 rounded-2xl border-2 border-brand-purple bg-white p-3" role="group" aria-label={point.prompt}>
-      {askHere && <p className="font-brand text-xl font-bold text-brand-ink sm:text-2xl">{point.prompt}</p>}
+    <div className="space-y-2 rounded-2xl border-2 border-gradia-deep bg-white p-3" role="group" aria-label={point.prompt}>
+      {askHere && <p className="font-heading text-xl font-bold text-gradia-ink sm:text-2xl">{point.prompt}</p>}
       <div className="flex flex-wrap gap-2">
         {point.options.map((o) => {
           const lit = highlight === o.id
@@ -115,12 +115,12 @@ export const DecisionCard = ({
               aria-disabled={!interactive || out}
               disabled={out}
               onClick={() => onPick(o.id)}
-              className={`flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-brand text-lg font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-sun/60 ${
+              className={`flex min-h-12 items-center gap-2 rounded-full border-2 px-4 font-heading text-lg font-bold focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gradia-yellow/60 ${
                 lit
-                  ? 'border-brand-sun bg-brand-sun-soft text-brand-ink ring-4 ring-brand-sun/60'
+                  ? 'border-gradia-yellow bg-gradia-warning-soft text-gradia-ink ring-4 ring-gradia-yellow/60'
                   : out
                     ? 'border-slate-200 bg-white text-slate-300'
-                    : 'border-brand-purple bg-white text-brand-purple hover:bg-brand-purple-soft'
+                    : 'border-gradia-deep bg-white text-gradia-deep hover:bg-gradia-mint'
               }`}
             >
               {o.picture && renderPicture ? renderPicture(o.picture) : null}
@@ -129,7 +129,7 @@ export const DecisionCard = ({
           )
         })}
       </div>
-      {showRule && <p className="font-brand-body text-base font-bold text-brand-purple">{point.rule}</p>}
+      {showRule && <p className="font-body text-base font-bold text-gradia-deep">{point.rule}</p>}
     </div>
   )
 }

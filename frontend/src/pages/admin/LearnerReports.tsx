@@ -130,7 +130,7 @@ export const AdminLearnerReports = () => {
                 title="Learner reports"
                 subtitle="Generate strengths and weaknesses for one learner or a class"
                 icon={ClipboardText}
-                iconClassName="from-brand-purple-80 to-brand-purple"
+                iconClassName="from-gradia-green-hover to-gradia-deep"
                 showWorkflow={false}
               />
 
@@ -142,7 +142,7 @@ export const AdminLearnerReports = () => {
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                       placeholder="Search by name or email"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-adm-surface border border-adm-line text-sm focus:outline-none focus:ring-2 focus:ring-brand-purple-20"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-adm-surface border border-adm-line text-sm focus:outline-none focus:ring-2 focus:ring-gradia-mint-dark"
                     />
                   </label>
                   <select
@@ -179,7 +179,7 @@ export const AdminLearnerReports = () => {
                       type="button"
                       onClick={() => generate()}
                       disabled={generating || selectedIds.size === 0}
-                      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-brand-purple text-white text-xs font-semibold hover:bg-brand-purple disabled:opacity-50"
+                      className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-gradia-deep text-white text-xs font-semibold hover:bg-gradia-deep disabled:opacity-50"
                     >
                       {generating ? <CircleNotch className="w-4 h-4 animate-spin" /> : <ClipboardText className="w-4 h-4" />}
                       Generate report
@@ -205,7 +205,7 @@ export const AdminLearnerReports = () => {
                   <ul className="max-h-72 overflow-y-auto space-y-1.5 pr-1">
                     {filteredLearners.map((user) => (
                       <li key={user.id}>
-                        <label className="flex items-center gap-3 rounded-[18px] bg-white shadow-adm-card px-3 py-2 cursor-pointer hover:border-brand-purple-20">
+                        <label className="flex items-center gap-3 rounded-[18px] bg-white shadow-adm-card px-3 py-2 cursor-pointer hover:border-gradia-mint-dark">
                           <input
                             type="checkbox"
                             checked={selectedIds.has(user.id)}
@@ -239,7 +239,7 @@ export const AdminLearnerReports = () => {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-purple text-white text-sm font-semibold hover:bg-brand-purple print:hidden ml-auto"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradia-deep text-white text-sm font-semibold hover:bg-gradia-deep print:hidden ml-auto"
                     >
                       <DownloadSimple className="w-4 h-4" />
                       Save PDF
@@ -247,7 +247,7 @@ export const AdminLearnerReports = () => {
                   </div>
 
                   {insights && (
-                    <section className="bg-white border border-brand-purple-10 rounded-xl p-4 sm:p-5">
+                    <section className="bg-white border border-gradia-mint rounded-xl p-4 sm:p-5">
                       <h2 className="text-lg font-semibold text-brand-ink mb-3">Class snapshot</h2>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>

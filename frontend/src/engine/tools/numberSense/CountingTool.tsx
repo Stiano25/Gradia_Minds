@@ -48,7 +48,7 @@ export const CountingTool = ({ task = 'count_line', n, grade = 1, seed = 1, tool
             <g key={id}>
               {lit && <Glow x={x} y={y} r={size * 0.66} />}
               <ThingAt id={scene.thing.id} x={x} y={y} size={size} />
-              {lit && run.labels[id] && <Badge x={x + size * 0.46} y={y - size * 0.46} text={run.labels[id]} tone={counted && i === scene.n - 1 ? 'sun' : 'purple'} />}
+              {lit && run.labels[id] && <Badge x={x + size * 0.46} y={y - size * 0.46} text={run.labels[id]} tone={counted && i === scene.n - 1 ? 'sun' : 'green'} />}
               {target === id && <Ring x={x} y={y} r={size * 0.72} />}
             </g>
           )
