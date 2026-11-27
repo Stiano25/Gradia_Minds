@@ -66,6 +66,7 @@ export const Signup = () => {
         password,
         phone: phone.trim(),
         is_adult: true,
+        privacy_accepted: true,
         privacy_version: '2026-11-27',
       })
 

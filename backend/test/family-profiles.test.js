@@ -173,6 +173,7 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
 
   const originalCount = User.countChildrenByParentId;
   const originalCreate = User.create;
+  const originalDelete = User.deleteById;
 
   User.countChildrenByParentId = async () => 2;
   User.create = async (payload) => {
@@ -181,23 +182,32 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
       ...payload
     };
   };
+  User.deleteById = async () => true;
+  const deps = {
+    recordConsentFn: async () => ({ id: 'consent-child' }),
+    db: {
+      from: () => ({
+        upsert: async () => ({ error: null })
+      })
+    }
+  };
 
   try {
     // 1. Rejects if consent not granted
     await assert.rejects(
-      () => createChildProfile(parentId, { name: 'Bob', grade: 7, pin: '1234', consent: false }),
+      () => createChildProfile(parentId, { name: 'Bob', grade: 7, pin: '1234', consent: false }, {}, deps),
       /consent is required/i
     );
 
     // 2. Rejects if grade is not 7, 8, or 9
     await assert.rejects(
-      () => createChildProfile(parentId, { name: 'Bob', grade: 4, pin: '1234', consent: true }),
+      () => createChildProfile(parentId, { name: 'Bob', grade: 4, pin: '1234', consent: true }, {}, deps),
       /grade must be 7, 8, or 9/i
     );
 
     // 3. Rejects if PIN is not 4 digits
     await assert.rejects(
-      () => createChildProfile(parentId, { name: 'Bob', grade: 7, pin: '12', consent: true }),
+      () => createChildProfile(parentId, { name: 'Bob', grade: 7, pin: '12', consent: true }, {}, deps),
       /4-digit code/i
     );
 
@@ -205,13 +215,42 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     const child = await createChildProfile(
       parentId,
       { name: 'Bob', grade: 8, birthMonth: 5, birthYear: 2012, pin: '5678', consent: true },
-      { ip: '127.0.0.1', userAgent: 'TestRunner' }
+      { ip: '127.0.0.1', userAgent: 'TestRunner' },
+      deps
     );
 
     assert.equal(child.name, 'Bob');
     assert.equal(child.grade, 8);
     assert.equal(child.role, 'learner');
     assert.equal(child.hasPin, true);
+  } finally {
+    User.countChildrenByParentId = originalCount;
+    User.create = originalCreate;
+    User.deleteById = originalDelete;
+  }
+});
+
+test('Profile Service: a seventh child is rejected', async () => {
+  const originalCount = User.countChildrenByParentId;
+  const originalCreate = User.create;
+  let created = false;
+  User.countChildrenByParentId = async () => 6;
+  User.create = async () => {
+    created = true;
+    return { id: 'should-not-be-created' };
+  };
+
+  try {
+    await assert.rejects(
+      () => createChildProfile(
+        'parent-at-capacity',
+        { name: 'Seventh Child', grade: 7, pin: '1234', consent: true },
+        {},
+        { recordConsentFn: async () => ({ id: 'consent' }) }
+      ),
+      /maximum of 6 children/i
+    );
+    assert.equal(created, false);
   } finally {
     User.countChildrenByParentId = originalCount;
     User.create = originalCreate;

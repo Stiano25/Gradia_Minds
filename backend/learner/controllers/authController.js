@@ -37,10 +37,11 @@ const authResponse = (user, message) => {
 };
 
 // Register a new parent (public registration ALWAYS creates a parent account; roles in body are ignored)
-export const registerLearner = async (req, res) => {
+export const registerParent = async (req, res, { recordConsentFn = recordConsent } = {}) => {
   try {
     const { name, email, password, grade, phone } = req.body;
     const isAdult = req.body?.is_adult ?? req.body?.isAdult;
+    const privacyAccepted = req.body?.privacy_accepted ?? req.body?.privacyAccepted;
     const privacyVersion = req.body?.privacy_version || req.body?.privacyVersion || '2026-11-27';
 
     if (!name || !email || !password) {
@@ -49,6 +50,10 @@ export const registerLearner = async (req, res) => {
 
     if (isAdult !== true && isAdult !== 'true') {
       return res.status(400).json({ error: 'Parent or guardian must be 18 years or older to register' });
+    }
+
+    if (privacyAccepted !== true && privacyAccepted !== 'true') {
+      return res.status(400).json({ error: 'Acceptance of the Privacy Notice is required to register' });
     }
 
     if (password.length < 6) {
@@ -75,7 +80,7 @@ export const registerLearner = async (req, res) => {
 
     // Record consent record per Kenya Data Protection Act 2019
     try {
-      await recordConsent({
+      await recordConsentFn({
         parentId: user.id,
         type: 'parent_terms',
         noticeVersion: privacyVersion,
@@ -83,7 +88,14 @@ export const registerLearner = async (req, res) => {
         userAgent: req.headers?.['user-agent'] || null
       });
     } catch (consentErr) {
-      logger.warn(`Consent record creation warning: ${consentErr.message}`);
+      try {
+        await User.deleteById(user.id);
+      } catch (rollbackError) {
+        logger.error(`Failed to remove account after consent recording failed: ${rollbackError.message}`);
+      }
+      const error = new Error('Unable to record required consent. Registration was not completed.');
+      error.status = 500;
+      throw error;
     }
 
     logger.info(`Parent registered successfully: ${user.id} (${user.email}) [role: parent]`);
@@ -110,6 +122,8 @@ export const registerLearner = async (req, res) => {
     });
   }
 };
+
+export const registerLearner = (req, res) => registerParent(req, res);
 
 // Login (learner or admin — same endpoint, role comes from the user record)
 export const loginLearner = async (req, res) => {

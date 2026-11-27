@@ -1,6 +1,11 @@
 import '../config/loadEnv.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import request from 'supertest';
+import { createApp } from '../app.js';
+import { signAccountToken, signProfileToken } from '../utils/jwt.js';
 import {
   formatDarajaTimestamp,
   getAccessToken,
@@ -181,4 +186,37 @@ test('subscription gate returns 402 when enabled without a family account', asyn
     if (previous === undefined) delete process.env.SUBSCRIPTION_GATE_ENABLED;
     else process.env.SUBSCRIPTION_GATE_ENABLED = previous;
   }
+});
+
+test('payment routes reject account and learner tokens before payment handlers', async () => {
+  const app = createApp();
+  const accountToken = signAccountToken({ id: 'payment-parent', role: 'parent', name: 'Parent' });
+  const learnerToken = signProfileToken({
+    id: 'payment-child',
+    role: 'learner',
+    name: 'Learner',
+    parentId: 'payment-parent'
+  }, 'payment-parent');
+
+  const accountResponse = await request(app)
+    .post('/api/payments/stk')
+    .set('Authorization', `Bearer ${accountToken}`)
+    .send({ plan_id: 'plan-id', phone: '0712345678' });
+  assert.equal(accountResponse.status, 403);
+
+  const learnerResponse = await request(app)
+    .post('/api/payments/stk')
+    .set('Authorization', `Bearer ${learnerToken}`)
+    .send({ plan_id: 'plan-id', phone: '0712345678' });
+  assert.equal(learnerResponse.status, 403);
+});
+
+test('payment migration settlement is locked, amount-checked, idempotent and extends from the later end', async () => {
+  const migrationPath = fileURLToPath(new URL('../database/migration_payments.sql', import.meta.url));
+  const sql = await readFile(migrationPath, 'utf8');
+
+  assert.match(sql, /WHERE checkout_request_id = p_checkout_request_id\s+FOR UPDATE/i);
+  assert.match(sql, /IF v_payment\.status <> 'pending' THEN/i);
+  assert.match(sql, /p_amount <> v_payment\.amount_kes/i);
+  assert.match(sql, /GREATEST\(NOW\(\), v_subscription\.ends_at\)\s*\+\s*make_interval/i);
 });

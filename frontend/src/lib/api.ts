@@ -525,6 +525,7 @@ class ApiClient {
       password: string
       phone?: string
       is_adult?: boolean
+      privacy_accepted?: boolean
       privacy_version?: string
       grade?: string
       role?: string

@@ -2,15 +2,19 @@ import '../config/loadEnv.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateRegister } from '../middleware/validate.js';
-import { publicUser, registerLearner } from '../learner/controllers/authController.js';
+import { publicUser } from '../learner/controllers/authController.js';
 import { User } from '../models/User.js';
+import request from 'supertest';
+import { createApp } from '../app.js';
+import bcrypt from 'bcrypt';
 
 test('validateRegister allows parent registration without grade', () => {
   const req = {
     body: {
       name: 'John Doe',
       email: 'john@example.com',
-      password: 'password123'
+      password: 'password123',
+      privacy_accepted: true
     }
   };
   let calledNext = false;
@@ -75,6 +79,7 @@ test('publicUser removes sensitive password information and does NOT guess role'
 });
 
 test('registerLearner ignores any passed role and always registers as parent', async () => {
+  const { registerParent } = await import('../learner/controllers/authController.js');
   const originalCreate = User.create;
   const originalFindByEmail = User.findByEmail;
 
@@ -99,7 +104,8 @@ test('registerLearner ignores any passed role and always registers as parent', a
         email: 'hacker@example.com',
         password: 'password123',
         role: 'admin', // Attempt privilege escalation!
-        is_adult: true
+        is_adult: true,
+        privacy_accepted: true
       }
     };
 
@@ -114,7 +120,9 @@ test('registerLearner ignores any passed role and always registers as parent', a
       }
     };
 
-    await registerLearner(req, res);
+    await registerParent(req, res, {
+      recordConsentFn: async () => ({ id: 'consent-1' })
+    });
 
     // Verify created user role is strictly 'parent', not 'admin'
     assert.equal(statusCode, 201);
@@ -123,6 +131,60 @@ test('registerLearner ignores any passed role and always registers as parent', a
     assert.equal(responseBody.user.passwordHash, undefined);
   } finally {
     User.create = originalCreate;
+    User.findByEmail = originalFindByEmail;
+  }
+});
+
+test('HTTP signup rejects role escalation without accepted privacy consent', async () => {
+  const originalCreate = User.create;
+  let created = false;
+  User.create = async () => {
+    created = true;
+    throw new Error('User.create should not run without consent');
+  };
+
+  try {
+    const response = await request(createApp())
+      .post('/api/auth/register')
+      .send({
+        name: 'Test Parent',
+        email: 'test-parent@example.com',
+        password: 'password123',
+        role: 'admin',
+        is_adult: true,
+        privacy_accepted: false
+      });
+
+    assert.equal(response.status, 400);
+    assert.match(response.body.message, /privacy notice/i);
+    assert.equal(created, false);
+  } finally {
+    User.create = originalCreate;
+  }
+});
+
+test('HTTP login response never exposes a password hash', async () => {
+  const originalFindByEmail = User.findByEmail;
+  const passwordHash = await bcrypt.hash('password123', 4);
+  User.findByEmail = async () => ({
+    id: 'parent-login-test',
+    name: 'Test Parent',
+    email: 'parent@example.com',
+    role: 'parent',
+    passwordHash,
+    password_hash: passwordHash
+  });
+
+  try {
+    const response = await request(createApp())
+      .post('/api/auth/login')
+      .send({ email: 'parent@example.com', password: 'password123' });
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.user.passwordHash, undefined);
+    assert.equal(response.body.user.password_hash, undefined);
+    assert.equal(JSON.stringify(response.body).includes(passwordHash), false);
+  } finally {
     User.findByEmail = originalFindByEmail;
   }
 });
