@@ -12,3 +12,6 @@ Each line: decision, why.
 9. Recurring decimals are typed 0.(3); standard form 3.2 x 10^4 (x, × or * accepted). Why: needs a phone-friendly rule; flagged for Stiano in the DEC sample sheet.
 10. Lesson names the diagram templates it wants (factorRainbow, nestedSets, testGates, altSumStrip, factorTree, primeVenn, fractionBars...). None exist yet. Why: same as gold open question 6.
 11. questionGeneration fresh-instances test now skips pending modules (no pool yet). Why: they have no templates.
+12. Phone typing: the player gives on-screen keys for the recurring-dot bracket and "×10^", so learners type 0.(3) and 3.2×10^4 by tapping. Both "x" and "×" are accepted. Why: typing these on a phone keyboard is slow and error-prone (replaces the open question in decision 9).
+13. Step boxes must be real steps of that node's method; generic padding (e.g. "check your answer is on the right side of the number" in a prime test) is not allowed. WHL-7.07/s4 and WHL-7.08/s4 were rewritten. Why: coordinator review.
+14. INT, POW and RATIO batches written (35 lessons), including the Innodems-unchecked POW-9.07 to 9.10. Open: POW-8.01 assumes a four-figure table layout (check against the real Kenyan tables); RATIO-8.03 check answer is an ordered list of three ratios (the player must accept a row of answers).

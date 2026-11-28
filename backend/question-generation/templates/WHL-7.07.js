@@ -27,7 +27,7 @@ export default {
     },
     {
       "id": "WHL-7.07/s4",
-      "text": "Check that your answer is on the right side of the number the question gives (bigger than, smaller than, between).",
+      "text": "For \"smallest prime bigger than n\": start at n + 1, move up one number at a time, test each with the steps above, and stop at the first prime.",
       "stepDown": "stay (WHL-7.07)"
     }
   ],

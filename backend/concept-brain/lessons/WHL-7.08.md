@@ -8,7 +8,7 @@ Family: Whole numbers and factors (WHL) · Level 7.08 · Hard prerequisites: WHL
 | WHL-7.08/s1 | Look at the ones digit only. | WHL-7.06 |
 | WHL-7.08/s2 | Divisible by 2: the ones digit is 0, 2, 4, 6 or 8. | WHL-7.06 |
 | WHL-7.08/s3 | Divisible by 5: the ones digit is 0 or 5. Divisible by 10: the ones digit is 0. | stay (WHL-7.08) |
-| WHL-7.08/s4 | For "smallest bigger than" or "largest smaller than", step in the right direction and check your answer with the test. | stay (WHL-7.08) |
+| WHL-7.08/s4 | For "smallest number bigger than n" start at n + 1 and move up (for "largest smaller than" start at n - 1 and move down), and stop at the first number that passes the test. | stay (WHL-7.08) |
 
 ## I do
 **Example A (plain): Is 4 725 divisible by 2? by 5? by 10?**

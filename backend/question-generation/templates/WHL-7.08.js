@@ -27,7 +27,7 @@ export default {
     },
     {
       "id": "WHL-7.08/s4",
-      "text": "For \"smallest bigger than\" or \"largest smaller than\", step in the right direction and check your answer with the test.",
+      "text": "For \"smallest number bigger than n\" start at n + 1 and move up (for \"largest smaller than\" start at n - 1 and move down), and stop at the first number that passes the test.",
       "stepDown": "stay (WHL-7.08)"
     }
   ],

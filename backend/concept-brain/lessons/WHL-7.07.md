@@ -8,7 +8,7 @@ Family: Whole numbers and factors (WHL) · Level 7.07 · Hard prerequisites: ROO
 | WHL-7.07/s1 | Rule out the easy ones: an even number bigger than 2 is composite. | WHL-7.06 |
 | WHL-7.07/s2 | Test the number with the primes 2, 3, 5, 7 ... one at a time. Stop when the prime times itself is bigger than the number. If one divides exactly, the number is composite. | ROOT-factors-of-a-number |
 | WHL-7.07/s3 | If none divides, it is prime. Remember: 1 is neither prime nor composite, and 2 is the only even prime. | stay (WHL-7.07) |
-| WHL-7.07/s4 | Check that your answer is on the right side of the number the question gives (bigger than, smaller than, between). | stay (WHL-7.07) |
+| WHL-7.07/s4 | For "smallest prime bigger than n": start at n + 1, move up one number at a time, test each with the steps above, and stop at the first prime. | stay (WHL-7.07) |
 
 ## I do
 **Example A (plain): Is 29 prime or composite?**

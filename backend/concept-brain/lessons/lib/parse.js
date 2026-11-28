@@ -13,7 +13,7 @@ export function loadBrain() {
 
 // lessons/<NODE>.md files (FORMAT.md and anything not .md excluded), sorted.
 export function lessonFiles() {
-  return fs.readdirSync(LESSONS_DIR).filter((f) => f.endsWith('.md') && f !== 'FORMAT.md').sort();
+  return fs.readdirSync(LESSONS_DIR).filter((f) => f.endsWith('.md') && f !== 'FORMAT.md' && f !== 'DECISIONS.md').sort();
 }
 
 export const NODE_ID_RE = /^(?:[A-Z]+-(?:\d\.\d{2}|R\.\d{2})|ROOT-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
