@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Eye } from '@phosphor-icons/react'
 import { Dock } from './Dock'
 import { Build, Join } from './BuildJoin'
 import type { StageApi } from './BuildJoin'
@@ -79,6 +80,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
   const checkRef = useRef<HTMLDivElement>(null)
   const instrRef = useRef<HTMLDivElement>(null)
   const [reread, setReread] = useState(false)
+  const rereadTimer = useRef<number | undefined>(undefined)
   const [praise, setPraise] = useState('')
 
   // Review log: one row for this visit to the screen. Counts and one timing only; stored in this browser.
@@ -163,7 +165,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
     setReread(true)
     log({ rereadShown: (rec.current?.row.rereadShown ?? 0) + 1 })
     instrRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
-    window.setTimeout(() => setReread(false), REREAD_MS)
+    if (rereadTimer.current) window.clearTimeout(rereadTimer.current)
+    rereadTimer.current = window.setTimeout(() => setReread(false), REREAD_MS)
+  }
+  const endReread = () => {
+    if (rereadTimer.current) window.clearTimeout(rereadTimer.current)
+    setReread(false)
   }
 
   // Screen start: build counter at zero, authored notes and highlights, the rule when there is nothing to find first.
@@ -296,17 +303,14 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
         if (el.closest('button, .tl-base.tap, .tl-idx.tap, .tl-grp, .tl-tile')) firstTap()
       }}
     >
-      <div className="tl-top">
-        <p className="tl-label">
-          I do · {pos} of {total}
-        </p>
-        {pos > 1 && (
+      {pos > 1 && (
+        <div className="tl-top">
           <button type="button" className="tl-back" onClick={onBack}>
             Back
           </button>
-        )}
-      </div>
-      <div ref={instrRef} className="tl-instrrow">
+        </div>
+      )}
+      <div ref={instrRef} className="tl-instrrow" onClick={() => reread && endReread()}>
         <GlossLine
           key={say}
           text={say}
@@ -318,11 +322,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
       </div>
       {reread && (
         <p className="tl-readagain" role="status">
-          Read the top line again.
+          <Eye weight="bold" aria-hidden="true" />
+          Read the top line again
         </p>
       )}
 
-      <div ref={stageRef} className="tl-stage">
+      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''}`}>
         {screen.lines?.map((l, i) => (
           <p key={i} className="tl-line">
             {pp(l)}

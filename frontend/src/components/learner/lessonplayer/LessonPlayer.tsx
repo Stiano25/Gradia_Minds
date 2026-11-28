@@ -251,7 +251,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'youDo' && (
         <section>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#038A43]">You do</p>
           <div className="tl-instrrow">
             <GlossLine text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} />
             <HearButton text={plainInstruction(node.youDoCheck.instruction ?? 'Work it out and type your answer.')} label="Hear the top line" />
@@ -295,9 +294,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {(p.phase === 'weDo' || p.phase === 'practice') && weItem && (
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
-            {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
-          </h2>
           <div className="tl-instrrow">
             <GlossLine text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} />
             <HearButton text={plainInstruction(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')} label="Hear the top line" />
