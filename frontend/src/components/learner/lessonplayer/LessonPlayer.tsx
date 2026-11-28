@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
+import { Dock } from './Dock'
+import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
@@ -31,13 +33,17 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
         ? 'bg-[#FFF8E1] border-[#FFC81E]'
         : 'bg-[#FFF8E1] border-[#FFC81E]'
   return (
-    <div ref={ref} role="status" className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
+    <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
+      className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
+      {f.wrote?.trim() && (
+        <p className="text-sm">You wrote {pp(f.wrote.trim().replace(/\.+$/, ''))}.</p>
+      )}
       {f.did && (
         <p className="text-sm font-semibold">
-          The slip: {f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, '')}.
+          The slip: {pp(f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, ''))}.
         </p>
       )}
-      <p>{f.text}</p>
+      <p>{pp(f.text)}</p>
     </div>
   )
 }
@@ -45,6 +51,14 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
 export function LessonPlayer({ node, index }: Props) {
   const p = useLessonPlayer(node, index)
   const topRef = useRef<HTMLDivElement>(null)
+  const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!dockEl || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => rootRef.current?.style.setProperty('--dock-h', `${dockEl.offsetHeight}px`))
+    ro.observe(dockEl)
+    return () => ro.disconnect()
+  }, [dockEl])
   useEffect(() => {
     topRef.current?.scrollIntoView?.({ block: 'start' })
   }, [p.phase, p.round?.idx])
@@ -67,8 +81,9 @@ export function LessonPlayer({ node, index }: Props) {
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
   return (
-    <div className="fixed inset-0 z-[110] overflow-y-auto bg-[#E7F9EE]">
-    <div ref={topRef} className="mx-auto w-full max-w-xl px-4 pb-10 pt-4 font-sans text-[#14111F]">
+    <div ref={rootRef} className="fixed inset-0 z-[110] overflow-y-auto bg-[#E7F9EE]">
+    <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-4 font-sans text-[#14111F] md:min-h-0 md:pb-10">
+    <div className="flex-1 pb-3">
       <div className="flex items-center justify-between gap-3">
         <Link to="/learner/player" className="flex min-h-[44px] items-center text-sm text-[#14111F]">
           {'\u2715'} Exit
@@ -93,13 +108,13 @@ export function LessonPlayer({ node, index }: Props) {
 
       {p.phase === 'intro' && (
         <section>
-          <h1 className="text-2xl font-semibold">{node.title}</h1>
+          <h1 className="text-2xl font-semibold">{pp(node.title)}</h1>
           <p className="mt-3 text-base">
-            In this lesson: {node.steps.map((st) => st.label.replace(/[.\s]+$/, '').replace(/^./, (c) => c.toLowerCase())).join(', then ')}.
+            In this lesson: {pp(node.steps.map((st) => st.label.replace(/[.\s]+$/, '').replace(/^./, (c) => c.toLowerCase())).join(', then '))}.
           </p>
           <h2 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-[#038A43]">The steps</h2>
           <StepBoxes steps={node.steps} />
-          <div className="mt-6 space-y-3">
+          <Dock el={dockEl}>
             <button type="button" className={primary} onClick={p.begin}>
               Start
             </button>
@@ -108,7 +123,7 @@ export function LessonPlayer({ node, index }: Props) {
                 Skip to practice
               </button>
             )}
-          </div>
+          </Dock>
         </section>
       )}
 
@@ -118,7 +133,7 @@ export function LessonPlayer({ node, index }: Props) {
             if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
           }}
         >
-          <h2 className="text-xl font-semibold">{node.iDo.heading}</h2>
+          <h2 className="text-xl font-semibold">{pp(node.iDo.heading)}</h2>
           <ul className="mt-3 space-y-2">
             {idoLines.map((l, i) => (
               <li
@@ -131,45 +146,46 @@ export function LessonPlayer({ node, index }: Props) {
                       : 'rounded-lg bg-[#E7F9EE] p-2 text-lg font-semibold text-[#038A43]'
                 }
               >
-                {l.text}
+                {pp(l.text)}
               </li>
             ))}
           </ul>
           {mistakeVisible && node.iDo.mistake && (
             <div className="mt-4 rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#14111F]">A common mistake</p>
-              <p className="mt-1 text-lg line-through decoration-2">{node.iDo.mistake.wrong}</p>
-              <p className="mt-1 text-sm">{node.iDo.mistake.note}</p>
+              <p className="mt-1 text-lg line-through decoration-2">{pp(node.iDo.mistake.wrong)}</p>
+              <p className="mt-1 text-sm">{pp(node.iDo.mistake.note)}</p>
             </div>
           )}
-          <button type="button" className={`${primary} mt-5`} onClick={p.nextIDo}>
-            {p.iDoShown >= p.iDoTotal ? 'Your turn' : 'Next'}
-          </button>
-          {p.iDoShown < p.iDoTotal && (
-            <button
-              type="button"
-              className="mt-1 flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
-              onClick={p.showAllIDo}
-            >
-              {p.auto ? 'Skip' : 'Show all'}
+          <Dock el={dockEl}>
+            <button type="button" className={primary} onClick={p.nextIDo}>
+              {p.iDoShown >= p.iDoTotal ? 'Your turn' : 'Next'}
             </button>
-          )}
-          {p.iDoShown >= p.iDoTotal && (
-            <button
-              type="button"
-              className="mt-1 flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
-              onClick={p.replayIDo}
-            >
-              Replay
-            </button>
-          )}
+            {p.iDoShown < p.iDoTotal && (
+              <button
+                type="button"
+                className="flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
+                onClick={p.showAllIDo}
+              >
+                {p.auto ? 'Skip' : 'Show all'}
+              </button>
+            )}
+            {p.iDoShown >= p.iDoTotal && (
+              <button
+                type="button"
+                className="flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
+                onClick={p.replayIDo}
+              >
+                Replay
+              </button>
+            )}
+          </Dock>
         </section>
       )}
 
       {p.phase === 'youDo' && (
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">You try</h2>
-          <p className="mb-3 mt-1 text-lg">{node.youDoCheck.prompt}</p>
+          <p className="mb-3 text-lg">{pp(node.youDoCheck.prompt)}</p>
           <AnswerInput
             value={p.input}
             onChange={p.setInput}
@@ -181,11 +197,14 @@ export function LessonPlayer({ node, index }: Props) {
             feedback={<FeedbackBox f={p.feedback} />}
             collapse={collapseKeys}
             onRetry={() => p.setInput(p.input)}
+            dockEl={dockEl}
           />
           {p.locked && (
-            <button type="button" className={`${primary} mt-3`} onClick={p.next}>
-              Work through it together
-            </button>
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.next}>
+                Work through it together
+              </button>
+            </Dock>
           )}
         </section>
       )}
@@ -195,9 +214,11 @@ export function LessonPlayer({ node, index }: Props) {
           <h2 className="text-xl font-semibold">
             {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
           </h2>
-          <button type="button" className={`${primary} mt-5`} onClick={p.continueFromConfirm}>
-            Continue
-          </button>
+          <Dock el={dockEl}>
+            <button type="button" className={primary} onClick={p.continueFromConfirm}>
+              Continue
+            </button>
+          </Dock>
         </section>
       )}
 
@@ -206,11 +227,13 @@ export function LessonPlayer({ node, index }: Props) {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
             {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
           </h2>
-          <p className="mb-3 mt-1 text-lg">{weItem.prompt}</p>
+          <p className="mb-3 mt-1 text-lg">{pp(weItem.prompt)}</p>
           {weItem.answer === null ? (
-            <button type="button" className={primary} onClick={p.next}>
-              Next
-            </button>
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.next}>
+                Next
+              </button>
+            </Dock>
           ) : (
             <>
               <AnswerInput
@@ -223,17 +246,20 @@ export function LessonPlayer({ node, index }: Props) {
                 feedback={<FeedbackBox f={p.feedback} />}
                 collapse={collapseKeys}
                 onRetry={() => p.setInput(p.input)}
+                dockEl={dockEl}
               />
               {p.locked && (
-                <button type="button" className={`${primary} mt-3`} onClick={p.next}>
-                  {p.phase === 'practice'
-                    ? p.practiceIdx + 1 >= weTotal
-                      ? 'Back to the question'
-                      : 'Next'
-                    : p.weIdx + 1 >= weTotal
-                      ? 'Start practice'
-                      : 'Next'}
-                </button>
+                <Dock el={dockEl}>
+                  <button type="button" className={primary} onClick={p.next}>
+                    {p.phase === 'practice'
+                      ? p.practiceIdx + 1 >= weTotal
+                        ? 'Back to the question'
+                        : 'Next'
+                      : p.weIdx + 1 >= weTotal
+                        ? 'Start practice'
+                        : 'Next'}
+                  </button>
+                </Dock>
               )}
             </>
           )}
@@ -244,10 +270,10 @@ export function LessonPlayer({ node, index }: Props) {
         <section>
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
             {ext
-              ? `${ext.kind === 'probe' ? 'Probe' : 'Review'}: ${ext.node.title}`
+              ? `${ext.kind === 'probe' ? 'Probe' : 'Review'}: ${pp(ext.node.title)}`
               : `Question ${p.round.idx + 1} of ${p.roundSize}`}
           </h2>
-          <p className="mb-3 mt-1 whitespace-pre-line text-lg">{curQ.prompt}</p>
+          <p className="mb-3 mt-1 whitespace-pre-line text-lg">{pp(curQ.prompt)}</p>
           <AnswerInput
             key={ext ? 'ext' : curQ.id}
             value={p.input}
@@ -260,20 +286,23 @@ export function LessonPlayer({ node, index }: Props) {
             feedback={<FeedbackBox f={p.feedback} />}
             collapse={collapseKeys}
             onRetry={() => p.setInput(p.input)}
+            dockEl={dockEl}
           />
           {p.locked && (
-            <button type="button" className={`${primary} mt-3`} onClick={p.next}>
-              {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'
-                ? 'See results'
-                : ext && ext.kind === 'probe'
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.next}>
+                {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'
                   ? 'See results'
-                  : 'Next'}
-            </button>
-          )}
-          {p.practiceAvailable && p.locked && (
-            <button type="button" className={`${secondary} mt-3`} onClick={p.startPractice}>
-              Practise this step
-            </button>
+                  : ext && ext.kind === 'probe'
+                    ? 'See results'
+                    : 'Next'}
+              </button>
+              {p.practiceAvailable && (
+                <button type="button" className={secondary} onClick={p.startPractice}>
+                  Practise this step
+                </button>
+              )}
+            </Dock>
           )}
         </section>
       )}
@@ -289,18 +318,18 @@ export function LessonPlayer({ node, index }: Props) {
               )
               return prereqEntry(p.prereqId) ? (
                 <p className="mt-2">
-                  This one builds on <strong>{title}</strong>. A quick look there will help.
+                  This one builds on <strong>{pp(title ?? '')}</strong>. A quick look there will help.
                 </p>
               ) : (
                 <p className="mt-2">
-                  <strong>{title!.replace(/^./, (c) => c.toUpperCase())}</strong> is coming soon. Keep practising here for now.
+                  <strong>{pp(title!.replace(/^./, (c) => c.toUpperCase()))}</strong> is coming soon. Keep practising here for now.
                 </p>
               )
             })()
           ) : (
             <p className="mt-2">Take a short break from this one and try again later.</p>
           )}
-          <div className="mt-4 space-y-3">
+          <Dock el={dockEl}>
             {p.prereqId && prereqEntry(p.prereqId) && (
               <Link to={`/learner/player/${p.prereqId}`} className={primary + ' flex items-center justify-center'}>
                 Open that lesson
@@ -309,7 +338,7 @@ export function LessonPlayer({ node, index }: Props) {
             <button type="button" className={secondary} onClick={p.continueAfterStepDown}>
               Keep practising here
             </button>
-          </div>
+          </Dock>
         </section>
       )}
 
@@ -329,7 +358,7 @@ export function LessonPlayer({ node, index }: Props) {
               return (
                 <li
                   key={st.id}
-                  aria-label={`Step ${i + 1}: ${st.label}, ${n === 0 ? 'no misses' : `${n} ${n === 1 ? 'miss' : 'misses'}`}`}
+                  aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'no misses' : `${n} ${n === 1 ? 'miss' : 'misses'}`}`}
                   className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold ${
                     n === 0 ? 'border-[#05BE55] bg-[#E7F9EE] text-[#038A43]' : 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F]'
                   }`}
@@ -345,7 +374,7 @@ export function LessonPlayer({ node, index }: Props) {
               <ul className="mt-2 list-disc pl-5">
                 {failedSteps.map((id) => {
                   const i = node.steps.findIndex((x) => x.id === id)
-                  return <li key={id}>{i >= 0 ? `Step ${i + 1}: ${node.steps[i].label}` : id}</li>
+                  return <li key={id}>{i >= 0 ? `Step ${i + 1}: ${pp(node.steps[i].label)}` : id}</li>
                 })}
               </ul>
             </div>
@@ -353,9 +382,9 @@ export function LessonPlayer({ node, index }: Props) {
           {p.carry === 'probe' && (
             <p className="mt-4 text-base">
               {nextHas
-                ? `Strong round. Next round has one question from ${node.nextNodeTitle ?? 'the next lesson'}.`
+                ? `Strong round. Next round has one question from ${pp(node.nextNodeTitle ?? 'the next lesson')}.`
                 : node.nextNodeTitle
-                  ? `Next up: ${node.nextNodeTitle}. Coming soon.`
+                  ? `Next up: ${pp(node.nextNodeTitle)}. Coming soon.`
                   : null}
             </p>
           )}
@@ -366,16 +395,21 @@ export function LessonPlayer({ node, index }: Props) {
                 : `Review of ${friendly(node.prereqTitle, node.prereqNodeId)} is coming soon.`}
             </p>
           )}
-          <div className="mt-6 space-y-3">
+          <Dock el={dockEl}>
             <button type="button" className={primary} onClick={p.another}>
               Another round
             </button>
             <Link to="/learner/player" className={secondary}>
               Back
             </Link>
-          </div>
+          </Dock>
         </section>
       )}
+    </div>
+    <div
+      ref={setDockEl}
+      className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0"
+    />
     </div>
     </div>
   )

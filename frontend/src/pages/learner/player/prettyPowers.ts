@@ -1,0 +1,24 @@
+// Display only: turns x^2, p^12, 5^-3, a^(n+1) into unicode superscripts. Never use on marking or stored data.
+const SUP: Record<string, string> = {
+  '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
+  '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+  '+': '⁺', '-': '⁻', '−': '⁻', '=': '⁼', n: 'ⁿ', i: 'ⁱ',
+}
+
+const toSup = (s: string): string | null => {
+  let out = ''
+  for (const ch of s) {
+    const m = SUP[ch]
+    if (!m) return null
+    out += m
+  }
+  return out
+}
+
+export function prettyPowers(text: string): string {
+  if (!text || !text.includes('^')) return text
+  return text.replace(/\^(?:\(([^()]+)\)|([-−]?\d+))/g, (whole, inner?: string, plain?: string) => {
+    const sup = toSup((inner ?? plain ?? '').replace(/\s+/g, ''))
+    return sup ?? whole
+  })
+}

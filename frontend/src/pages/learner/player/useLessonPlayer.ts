@@ -17,6 +17,7 @@ export interface Feedback {
   kind: 'nudge' | 'wrong' | 'correct' | 'reveal'
   text: string
   did?: string
+  wrote?: string
 }
 
 export interface RoundState {
@@ -440,7 +441,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const stepId = miss?.stepId ?? first?.stepId ?? null
       const text = miss?.text ?? 'Not quite. Let us work through it together.'
       set({
-        feedback: { kind: 'wrong', text, did: miss?.did },
+        feedback: { kind: 'wrong', text, did: miss?.did, wrote: s.input },
         locked: true,
         activeStep: stepId,
         stepMisses: bumpStep(stepId, s.stepMisses),
@@ -462,7 +463,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       return set({
         weMisses: misses,
-        feedback: { kind: 'wrong', text: stepHint(item.stepId) },
+        feedback: { kind: 'wrong', text: stepHint(item.stepId), wrote: s.input },
         activeStep: item.stepId,
         stepMisses,
       })
@@ -493,7 +494,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           })
           return set({
             round: { ...r, attempt: 1 },
-            feedback: { kind: 'wrong', text: (m ? h.text : 'Not quite.') + ' Try once more.', did: m ? h.did : undefined },
+            feedback: { kind: 'wrong', text: (m ? h.text : 'Not quite.') + ' Try once more.', did: m ? h.did : undefined, wrote: s.input },
             input: '',
           })
         }
@@ -539,7 +540,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
             lastMissStep: miss?.stepId ?? null,
           },
-          feedback: { kind: 'wrong', text: (miss ? hint.text : 'Not quite.') + ' Try once more.', did: miss ? hint.did : undefined },
+          feedback: { kind: 'wrong', text: (miss ? hint.text : 'Not quite.') + ' Try once more.', did: miss ? hint.did : undefined, wrote: s.input },
           activeStep: miss?.stepId ?? null,
           stepMisses: bumpStep(miss?.stepId ?? null, s.stepMisses),
           prereqId: miss?.prereq ?? node.prereqNodeId,

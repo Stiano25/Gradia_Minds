@@ -47,10 +47,10 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
     { id: 'recurring', label: open ? ')' : '(', action: () => add(open ? ')' : '('), aria: 'bracket' },
   ]
   const btn =
-    'h-12 min-h-[44px] min-w-[44px] rounded-xl border border-gray-200 bg-white text-lg font-semibold text-[#14111F] active:bg-[#E7F9EE] disabled:opacity-50'
+    'h-11 min-h-[44px] min-w-[44px] md:h-12 rounded-xl border border-gray-200 bg-white text-lg font-semibold text-[#14111F] active:bg-[#E7F9EE] disabled:opacity-50'
 
   return (
-    <div className="mt-3 grid grid-cols-5 gap-2" role="group" aria-label="Keypad">
+    <div className="grid grid-cols-5 gap-2" role="group" aria-label="Keypad">
       {DIGITS.map((d) => (
         <button key={d} type="button" disabled={disabled} className={btn} onClick={() => add(d)}>
           {d}

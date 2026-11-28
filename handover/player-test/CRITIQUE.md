@@ -20,3 +20,6 @@ Also fixed: stray topic label above word problems, "(answer: x)" clutter on mult
 6. I do is still watch-only. Typed working steps and KJSEA multiple choice are not built.
 7. WHL-7.15 exam band has only 34 distinct questions (2 templates), so it repeats sooner.
 8. Pool wording is mixed: plain lines like "Multiply (-5) by (-5)" sit beside long word problems in the same band.
+
+## Phone polish (round 3)
+Powers shown as superscripts everywhere the learner reads (the input box keeps what was typed); slip box shows "You wrote ..." with the learner's answer; "YOU TRY" label removed; keypad and main button docked at the bottom of the phone screen, with feedback above the dock. New phone shots: `POW-9.04-phone-01-youdo-wrong`, `-02-wedo-hint`, `-03-round-q`, `-04-round-feedback`. Older shots from before this change (desktop, intro, I do) are otherwise unchanged; the phone You do / We do shots from round 2 were replaced.

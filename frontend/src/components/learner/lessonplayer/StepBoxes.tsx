@@ -1,3 +1,4 @@
+import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import type { PlayerStep } from '@/pages/learner/player/types'
 
 interface Props {
@@ -24,7 +25,7 @@ export function StepBoxes({ steps, active = null, failed = [] }: Props) {
           return (
             <li
               key={st.id}
-              aria-label={`Step ${i + 1}: ${st.label}`}
+              aria-label={`Step ${i + 1}: ${prettyPowers(st.label)}`}
               aria-current={isActive ? 'step' : undefined}
               className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold transition-colors ${tone}`}
             >
@@ -35,7 +36,7 @@ export function StepBoxes({ steps, active = null, failed = [] }: Props) {
       </ol>
       {shown.length > 0 && (
         <p className="mt-2 text-sm text-[#14111F]">
-          {shown.map(({ st, n }) => `Step ${n}: ${st.label}`).join(' · ')}
+          {shown.map(({ st, n }) => `Step ${n}: ${prettyPowers(st.label)}`).join(' · ')}
         </p>
       )}
     </div>
