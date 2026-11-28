@@ -46,412 +46,297 @@
   },
   "iDoScreens": [
     {
-      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "instruction": "Don't solve it yet. Tap the big numbers.",
       "big": [
         [
           {
             "t": "2",
-            "role": "base"
+            "role": "base",
+            "id": "a-base"
           },
           {
             "t": "^3",
-            "role": "index"
+            "role": "index",
+            "id": "a-idx"
           },
           {
             "t": " × "
           },
           {
             "t": "2",
-            "role": "base"
+            "role": "base",
+            "id": "b-base"
           },
           {
             "t": "^2",
-            "role": "index"
-          }
-        ]
-      ]
-    },
-    {
-      "instruction": "Tap the big numbers.",
-      "big": [
-        [
-          {
-            "t": "2",
-            "role": "base"
-          },
-          {
-            "t": "^3",
-            "role": "index"
-          },
-          {
-            "t": " × "
-          },
-          {
-            "t": "2",
-            "role": "base"
-          },
-          {
-            "t": "^2",
-            "role": "index"
+            "role": "index",
+            "id": "b-idx"
           }
         ]
       ],
       "tap": {
         "role": "base",
-        "done": "These are the bases. A base is the number that is being multiplied by itself."
+        "done": "Hold that thought.",
+        "notes": [
+          "base",
+          "same base!"
+        ],
+        "say": "Both bases are 2. Same base!",
+        "wrong": "That one is small. Tap the BIG numbers."
       }
     },
     {
-      "instruction": "Now tap the small raised numbers.",
+      "instruction": "Make 2³. Tap the 2 tile.",
       "big": [
         [
           {
             "t": "2",
-            "role": "base"
+            "role": "base",
+            "id": "a-base"
           },
           {
             "t": "^3",
-            "role": "index"
-          },
-          {
-            "t": " × "
-          },
-          {
-            "t": "2",
-            "role": "base"
-          },
-          {
-            "t": "^2",
-            "role": "index"
+            "role": "index",
+            "id": "a-idx"
           }
         ]
       ],
-      "tap": {
-        "role": "index",
-        "done": "These are the indices (also called powers). One of them is an index, two or more are indices."
-      }
-    },
-    {
-      "instruction": "Quick check.",
-      "check": {
-        "question": "In 5^4, which number is the base?",
-        "choices": [
-          {
-            "t": "5",
-            "ok": true,
-            "why": "The big number is the base. 5 is the number being multiplied by itself."
-          },
-          {
-            "t": "4",
-            "why": "4 is the small raised number, so it is the index. The base is the big number."
-          }
-        ]
-      }
-    },
-    {
-      "instruction": "What does the small number mean? Press the buttons to find out.",
-      "reveal": [
-        {
-          "button": "Unfold 2^3",
-          "rows": [
-            [
-              {
-                "t": "2 × 2 × 2"
-              }
-            ]
+      "build": {
+        "base": "2",
+        "count": 3,
+        "slots": true,
+        "counter": true,
+        "color": "green",
+        "done": "The small 3 counts the 2s.",
+        "note": {
+          "text": "three 2s",
+          "targets": [
+            "a-idx"
           ],
-          "lines": [
-            "2^3 means 2 multiplied by itself 3 times."
-          ]
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 34
         },
-        {
-          "button": "Unfold 2^2",
-          "rows": [
-            [
-              {
-                "t": "2 × 2"
-              }
-            ]
-          ],
-          "lines": [
-            "2^2 means 2 multiplied by itself 2 times. The index tells you how many 2s are in the group."
-          ]
-        }
-      ],
-      "big": [
-        [
-          {
-            "t": "2",
-            "role": "base"
-          },
-          {
-            "t": "^3",
-            "role": "index"
-          },
-          {
-            "t": " × "
-          },
-          {
-            "t": "2",
-            "role": "base"
-          },
-          {
-            "t": "^2",
-            "role": "index"
-          }
-        ]
-      ]
-    },
-    {
-      "instruction": "Quick check.",
-      "check": {
-        "question": "What does 7^2 mean?",
-        "choices": [
-          {
-            "t": "7 × 2",
-            "why": "That would be 7 doubled. The index 2 says how many 7s are multiplied."
-          },
-          {
-            "t": "7 × 7",
-            "ok": true,
-            "why": "Yes. The index 2 means two 7s multiplied together."
-          },
-          {
-            "t": "2 × 2 × 2 × 2 × 2 × 2 × 2",
-            "why": "That mixes up the base and the index. The base 7 is the number that gets repeated."
-          }
-        ]
+        "full": "Full! 2³ means three 2s."
       }
     },
     {
-      "instruction": "Why do the bases being the same matter? Press the button.",
-      "reveal": [
-        {
-          "button": "Slide the two groups together",
-          "rows": [
-            [
-              {
-                "t": "2 × 2 × 2 × 2 × 2"
-              }
-            ]
-          ],
-          "lines": [
-            "Both groups are made only of 2s, so they join into one row. Everything on the screen is a 2."
-          ]
-        }
-      ],
+      "instruction": "Your turn. Build 5⁴. No slots this time.",
       "big": [
         [
           {
-            "t": "(2 × 2 × 2) × (2 × 2)"
+            "t": "5",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^4",
+            "role": "index",
+            "id": "a-idx"
           }
         ]
-      ]
+      ],
+      "build": {
+        "base": "5",
+        "count": 4,
+        "slots": false,
+        "counter": false,
+        "color": "plum",
+        "done": "Four 5s. You got it."
+      }
     },
     {
-      "instruction": "Why are the indices different?",
-      "lines": [
-        "The 3 and the 2 are not the same because each one counts the 2s in its own group.",
-        "3 twos in the first group. 2 twos in the second group."
-      ],
+      "instruction": "Guess first. Join them: how many 2s?",
       "big": [
         [
           {
             "t": "2",
-            "role": "base"
+            "role": "base",
+            "id": "a-base"
           },
           {
             "t": "^3",
-            "role": "index"
+            "role": "index",
+            "id": "a-idx"
           },
           {
             "t": " × "
           },
           {
             "t": "2",
-            "role": "base"
+            "role": "base",
+            "id": "b-base"
           },
           {
             "t": "^2",
-            "role": "index"
+            "role": "index",
+            "id": "b-idx"
           }
         ]
-      ]
+      ],
+      "join": {
+        "groups": [
+          {
+            "base": "2",
+            "n": 3,
+            "color": "green"
+          },
+          {
+            "base": "2",
+            "n": 2,
+            "color": "green"
+          }
+        ],
+        "predict": [
+          4,
+          5,
+          6
+        ],
+        "locked": "Locked in. Now drag the small group onto the big one.",
+        "right": "Five 2s. You called it!",
+        "wrong": "You guessed {g}. Count again: only {total}.",
+        "note": {
+          "text": "five 2s!",
+          "side": "below",
+          "tone": "green",
+          "tilt": -3,
+          "dist": 58
+        }
+      }
     },
     {
-      "instruction": "Quick check.",
+      "instruction": "3 twos and 2 twos made 5. What did we do?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx",
+            "tone": "green"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx",
+            "tone": "green"
+          }
+        ]
+      ],
       "check": {
-        "question": "How many 2s are in the one row now?",
         "choices": [
           {
-            "t": "5",
+            "t": "added",
             "ok": true,
-            "why": "3 twos and 2 more twos. Count them: 5."
+            "why": "Yes. 3 + 2 = 5."
           },
           {
-            "t": "6",
-            "why": "6 comes from 3 × 2. But we are not counting groups of groups. Just count the 2s in the row: 3 and then 2 more."
+            "t": "multiplied",
+            "why": "3 × 2 is 6. We counted 5."
           },
           {
-            "t": "3",
-            "why": "3 is only the first group. The second group of 2 twos joined it."
+            "t": "subtracted",
+            "why": "3 − 2 is 1. We counted 5."
           }
         ]
       },
-      "big": [
-        [
-          {
-            "t": "2 × 2 × 2 × 2 × 2"
-          }
-        ]
-      ]
-    },
-    {
-      "instruction": "Find the rule yourself.",
-      "check": {
-        "question": "3 twos and 2 twos made 5 twos. What did we do with the 3 and the 2?",
-        "choices": [
-          {
-            "t": "Added them",
-            "ok": true,
-            "why": "Yes. 3 + 2 = 5, and we found 5 twos."
-          },
-          {
-            "t": "Multiplied them",
-            "why": "3 × 2 = 6, but the row has 5 twos."
-          },
-          {
-            "t": "Subtracted them",
-            "why": "3 − 2 = 1, but the row has 5 twos."
-          }
-        ]
+      "result": [
+        {
+          "t": "2",
+          "role": "base",
+          "id": "r-base"
+        },
+        {
+          "t": "^3+2",
+          "role": "index",
+          "id": "r-idx",
+          "tone": "green",
+          "rollTo": "5"
+        }
+      ],
+      "rule": {
+        "text": "Same base?\nCount them up.",
+        "say": "That is the rule. You found it."
       }
     },
     {
-      "instruction": "Here is the rule. Press the buttons.",
-      "reveal": [
-        {
-          "button": "Write the rule with the numbers",
-          "rows": [
-            [
-              {
-                "t": "2",
-                "role": "base"
-              },
-              {
-                "t": "^3",
-                "role": "index"
-              },
-              {
-                "t": " × "
-              },
-              {
-                "t": "2",
-                "role": "base"
-              },
-              {
-                "t": "^2",
-                "role": "index"
-              },
-              {
-                "t": " = "
-              },
-              {
-                "t": "2",
-                "role": "base"
-              },
-              {
-                "t": "^(3+2)",
-                "role": "index"
-              },
-              {
-                "t": " = "
-              },
-              {
-                "t": "2",
-                "role": "base"
-              },
-              {
-                "t": "^5",
-                "role": "index"
-              }
-            ]
-          ],
-          "lines": [
-            "Same base: keep the base, add the indices."
-          ]
-        },
-        {
-          "button": "Work out the answer",
-          "rows": [
-            [
-              {
-                "t": "2^5 = 2 × 2 × 2 × 2 × 2 = 32"
-              }
-            ]
-          ]
-        },
-        {
-          "button": "Test it with small numbers",
-          "rows": [
-            [
-              {
-                "t": "2^3 = 8 and 2^2 = 4"
-              }
-            ],
-            [
-              {
-                "t": "8 × 4 = 32 ✓"
-              }
-            ]
-          ],
-          "lines": [
-            "The test gives the same answer, so the rule works."
-          ]
-        }
-      ]
-    },
-    {
-      "instruction": "Does the rule always work? Tap the bases.",
+      "instruction": "Try this one. Drag the 3s onto the 2s.",
       "big": [
         [
           {
             "t": "2",
-            "role": "base"
+            "role": "base",
+            "id": "a-base"
           },
           {
             "t": "^3",
-            "role": "index"
+            "role": "index",
+            "id": "a-idx"
           },
           {
             "t": " × "
           },
           {
             "t": "3",
-            "role": "base"
+            "role": "base",
+            "id": "b-base"
           },
           {
             "t": "^2",
-            "role": "index"
+            "role": "index",
+            "id": "b-idx"
           }
         ]
       ],
-      "tap": {
-        "role": "base",
-        "done": "The bases are different: a 2 and a 3. The rule only works when the bases are the same."
-      },
-      "lines": [
-        "The rule needs the same base."
-      ],
-      "reveal": [
-        {
-          "button": "So work each one out",
-          "lines": [
-            "2^3 = 8 and 3^2 = 9",
-            "8 × 9 = 72"
-          ]
+      "join": {
+        "groups": [
+          {
+            "base": "2",
+            "n": 3,
+            "color": "green"
+          },
+          {
+            "base": "3",
+            "n": 2,
+            "color": "yellow"
+          }
+        ],
+        "bounce": "They bounce off. Why?",
+        "note": {
+          "text": "nope!",
+          "side": "right",
+          "tone": "red",
+          "tilt": 6,
+          "dist": 30
         }
-      ]
+      },
+      "check": {
+        "choices": [
+          {
+            "t": "The bases are different",
+            "ok": true,
+            "why": "Yes. A 2 and a 3 are different bases."
+          },
+          {
+            "t": "The small numbers are different",
+            "why": "2² × 2³ joins fine. Look at the big numbers."
+          }
+        ],
+        "say": "Different bases: the rule stops. Work each one out."
+      }
     },
     {
       "instruction": "Spot the mistake.",
@@ -554,6 +439,111 @@
             "role": "index"
           }
         ]
+      ]
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "r-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "r-idx"
+          }
+        ],
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "c-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "c-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "role": "base",
+            "id": "d-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "d-idx"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "the small number counts the 2s",
+          "targets": [
+            "a-idx",
+            "b-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "same base, so add: 3 + 2 = 5",
+          "targets": [
+            "a-base",
+            "b-base"
+          ],
+          "highlight": [
+            "a-base",
+            "b-base",
+            "r-idx"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "different bases, the rule stops",
+          "targets": [
+            "c-base",
+            "d-base"
+          ],
+          "tone": "red",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
       ]
     }
   ],

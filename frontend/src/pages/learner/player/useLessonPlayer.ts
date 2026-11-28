@@ -407,6 +407,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     else set({ phase: 'youDo', auto: false, input: '', feedback: null, locked: false, activeStep: null })
   }
   const prevIDo = () => set({ iDoShown: Math.max(1, s.iDoShown - 1) })
+  /** Dev-only review: jump straight to I do screen n (1-based). Never wired to learner controls. */
+  const jumpIDo = (n: number) => set({ iDoShown: Math.min(Math.max(1, n), iDoTotal), auto: false })
   const showAllIDo = () => set({ iDoShown: iDoTotal, auto: false })
   const replayIDo = () => set({ iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() })
 
@@ -654,6 +656,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     startRound,
     nextIDo,
     prevIDo,
+    jumpIDo,
     showAllIDo,
     setInput,
     submit,

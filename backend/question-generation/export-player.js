@@ -251,7 +251,83 @@ function keysFor(bundle) {
 // ---------- validation ----------
 function must(cond, msg) { if (!cond) throw new Error(msg); }
 const isStr = (x) => typeof x === 'string' && x.length > 0;
-export function validateBundle(b) {
+// ---------- tile lesson style (see concept-brain/gold-lessons/UNDERSTAND-FIRST-SCREENS.md) ----------
+const MAX_WORDS = 12; // an instruction line is about 8 words; more than this is a paragraph
+const RESERVED_TARGETS = ['tiles', 'tile-last']; // tiles on a build or join screen
+const wordCount = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+const TILE_FIELDS = ['build', 'join', 'notes', 'highlights', 'rule', 'recap', 'result'];
+const usesTileStyle = (sc) => TILE_FIELDS.some((k) => sc[k] !== undefined);
+
+function validateTileScreen(sc, at, strict, longLines) {
+  // Part ids: unique inside a screen, and every note or highlight must point at one.
+  const idRows = [...(sc.big || []), ...(sc.result ? [sc.result] : []), ...(sc.reveal || []).flatMap((r) => r.rows || [])];
+  const ids = new Set();
+  (sc.big || []).concat(sc.result ? [sc.result] : []).forEach((row) => row.forEach((p) => {
+    if (p.id === undefined) return;
+    must(isStr(p.id), `${at}: part id must be a non-empty string`);
+    ids.add(p.id);
+  }));
+  (sc.big || []).forEach((row) => { const own = row.map((p) => p.id).filter(Boolean); must(new Set(own).size === own.length, `${at}: duplicate part id in a row`); });
+  const tiles = !!(sc.build || sc.join);
+  const checkTargets = (targets, what) => {
+    must(Array.isArray(targets) && targets.length > 0, `${at}: ${what} needs at least one target`);
+    targets.forEach((t) => must(ids.has(t) || (tiles && RESERVED_TARGETS.includes(t)), `${at}: ${what} target "${t}" is not a part id on this screen`));
+  };
+  void idRows;
+  (sc.notes || []).forEach((n) => { must(isStr(n.text), `${at}: note needs text`); checkTargets(n.targets, 'note'); });
+  (sc.highlights || []).forEach((h) => checkTargets(h.targets, 'highlight'));
+  if (sc.build) {
+    const bd = sc.build;
+    must(isStr(bd.base) && Number.isInteger(bd.count) && bd.count > 0 && typeof bd.slots === 'boolean' && typeof bd.counter === 'boolean' && isStr(bd.done), `${at}: build needs base, count, slots, counter and done`);
+    must(!bd.counter || (sc.big || []).flat().some((p) => p.role === 'index' || String(p.t).startsWith('^')), `${at}: build counter needs a raised number in big`);
+    if (bd.note) { must(isStr(bd.note.text), `${at}: build.note needs text`); checkTargets(bd.note.targets, 'build note'); }
+    must(isDigit(bd.base) || bd.base.length <= 2, `${at}: build tile text too long`);
+  }
+  if (sc.join) {
+    const j = sc.join;
+    must(Array.isArray(j.groups) && j.groups.length === 2 && j.groups.every((g) => isStr(g.base) && Number.isInteger(g.n) && g.n > 0), `${at}: join needs two groups {base, n}`);
+    const same = j.groups[0].base === j.groups[1].base;
+    if (same) must(isStr(j.right), `${at}: join of the same base needs a "right" line`);
+    else must(isStr(j.bounce) && sc.check, `${at}: join of different bases needs a "bounce" line and a check that asks why`);
+    if (j.predict) must(Array.isArray(j.predict) && j.predict.length >= 2 && j.predict.every(Number.isInteger), `${at}: join.predict must list 2+ whole numbers`);
+    if (j.note) must(isStr(j.note.text), `${at}: join.note needs text`);
+  }
+  if (sc.rule) must(isStr(sc.rule.text), `${at}: rule needs text`);
+  if (sc.result) must(Array.isArray(sc.result) && sc.result.every((p) => typeof p.t === 'string') && sc.check, `${at}: result needs parts and a check`);
+  if (sc.recap) {
+    must(Array.isArray(sc.recap) && sc.recap.length === 3, `${at}: recap needs exactly 3 checkpoints`);
+    sc.recap.forEach((r) => {
+      must(isStr(r.text), `${at}: recap checkpoint needs text`);
+      checkTargets(r.targets, 'recap');
+      if (r.highlight) checkTargets(r.highlight, 'recap highlight');
+      if (r.show !== undefined) must(Number.isInteger(r.show) && r.show >= 0 && r.show < (sc.big || []).length, `${at}: recap show must be a row of big`);
+    });
+  }
+  // Short lines only: no paragraphs on screen.
+  const lines = [['instruction', sc.instruction], ['tap.say', sc.tap?.say], ['build.done', sc.build?.done], ['join.locked', sc.join?.locked], ['join.right', sc.join?.right], ['join.wrong', sc.join?.wrong], ['join.bounce', sc.join?.bounce], ['check.say', sc.check?.say], ['rule.say', sc.rule?.say]];
+  for (const [name, text] of lines) {
+    if (text === undefined || wordCount(text) <= MAX_WORDS) continue;
+    must(!strict, `${at}: ${name} has ${wordCount(text)} words (max about ${MAX_WORDS}): "${text}"`);
+    longLines.push(`${at} ${name}`);
+  }
+}
+const isDigit = (x) => /^\d$/.test(x);
+
+// Lesson-level rules. A lesson that uses the tile style must meet all of them; older screens only get warnings.
+function validateTileLesson(screens, id, warnings) {
+  const tile = screens.some(usesTileStyle);
+  const recaps = screens.map((s, i) => (s.recap ? i : -1)).filter((i) => i >= 0);
+  const handsOn = screens.some((s) => s.build || s.join);
+  if (!tile) {
+    warnings.push(`${id}: screens are the older read-and-tap style (no build or join, no recap)`);
+    return;
+  }
+  must(recaps.length === 1, `${id}: needs exactly one recap screen (found ${recaps.length})`);
+  must(recaps[0] === screens.length - 1, `${id}: the recap must be the last screen`);
+  must(handsOn, `${id}: needs at least one build or join screen`);
+}
+
+export function validateBundle(b, warnings = []) {
   const id = b?.nodeId;
   for (const k of ['nodeId', 'title', 'why']) must(isStr(b[k]), `${id}: missing ${k}`);
   must(b.prereqNodeId === null || isStr(b.prereqNodeId), `${id}: bad prereqNodeId`);
@@ -263,6 +339,7 @@ export function validateBundle(b) {
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);
   if (b.iDoScreens !== undefined) {
     must(Array.isArray(b.iDoScreens) && b.iDoScreens.length >= 6, `${id}: iDoScreens needs at least 6 screens`);
+    const strict = b.iDoScreens.some(usesTileStyle), longLines = [];
     b.iDoScreens.forEach((sc, i) => {
       const at = `${id}: iDoScreens[${i}]`;
       must(isStr(sc.instruction), `${at}: instruction (every screen needs a plain instruction line)`);
@@ -272,9 +349,12 @@ export function validateBundle(b) {
       if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length), `${at}: reveal step`));
       if (sc.check) {
         const ch = sc.check.choices || [];
-        must(isStr(sc.check.question) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
+        must((sc.check.question === undefined || isStr(sc.check.question)) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
       }
+      validateTileScreen(sc, at, strict, longLines);
     });
+    if (longLines.length) warnings.push(`${id}: ${longLines.length} on-screen lines are longer than ${MAX_WORDS} words (older style, not enforced)`);
+    validateTileLesson(b.iDoScreens, id, warnings);
     must(b.iDoScreens.some((sc) => sc.check), `${id}: iDoScreens needs at least one check`);
     must(isStr(b.youDoCheck?.instruction), `${id}: youDoCheck.instruction (plain instruction line)`);
     must(b.weDo.every((w) => isStr(w.instruction)), `${id}: every weDo item needs an instruction`);
@@ -374,7 +454,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   };
   bundle.keys = keysFor(bundle);
   for (const w of weDo) if (w.answer === null) warnings.push(`${mod.nodeId}: We do "${w.prompt}" has no readable answer`);
-  validateBundle(bundle);
+  validateBundle(bundle, warnings);
   return bundle;
 }
 

@@ -1,0 +1,244 @@
+import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import type { ScreenPart, TileColor } from '@/pages/learner/player/types'
+
+/** Every part has an id for notes to point at: the author's id, or its position. */
+export const pidOf = (row: number, i: number, part: ScreenPart) => part.id ?? `r${row}p${i}`
+const isIndex = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
+const indexText = (p: ScreenPart) => p.t.replace(/^\^/, '').replace(/^\((.*)\)$/, '$1')
+const isOp = (t: string) => /^\s*[×=+−\-÷]\s*$/.test(t)
+
+/** Replay a CSS animation class on an element (shake, pulse). */
+export function replay(el: Element | null | undefined, cls: string) {
+  if (!el) return
+  el.classList.remove(cls)
+  void (el as HTMLElement).offsetWidth
+  el.classList.add(cls)
+}
+
+/** The raised number. When its value changes it rolls up like an odometer. */
+function Roll({ value }: { value: string }) {
+  const [cur, setCur] = useState(value)
+  const [old, setOld] = useState<string | null>(null)
+  const [running, setRunning] = useState(false)
+  if (value !== cur) {
+    setOld(cur)
+    setCur(value)
+    setRunning(true)
+  }
+  return (
+    <>
+      {old !== null && <span className="tl-roll tl-roll-out">{pp(old)}</span>}
+      <span
+        className="tl-roll tl-roll-in"
+        onAnimationEnd={() => { setOld(null); setRunning(false) }}
+        style={running ? undefined : { animation: 'none' }}
+      >
+        {pp(cur)}
+      </span>
+    </>
+  )
+}
+
+export interface EqProps {
+  rows: ScreenPart[][]
+  rowOffset?: number
+  size: 'lg' | 'sm' | 'md' | 'xs'
+  /** Raised-number overrides by part id (build counter, rolled result). */
+  values?: Record<string, string>
+  hl?: Record<string, 'y' | 'r'>
+  rings?: Set<string>
+  tapRole?: string
+  onTap?: (pid: string, el: HTMLElement) => void
+  onWrong?: (pid: string, el: HTMLElement) => void
+  /** Rows that are not shown yet (recap). */
+  hiddenRows?: Set<number>
+  fadeRows?: Set<number>
+  fresh?: boolean
+  className?: string
+}
+
+/** The maths: bases big, raised numbers small and rolling, operators muted. Baloo 2 via .tl-eq. */
+export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTap, onWrong, hiddenRows, fadeRows, fresh, className = '' }: EqProps) {
+  return (
+    <>
+      {rows.map((row, ri) => {
+        const gri = ri + rowOffset
+        const nodes: ReactNode[] = []
+        for (let i = 0; i < row.length; i++) {
+          const part = row[i]
+          const pid = pidOf(gri, i, part)
+          const tone = part.tone ? `tone-${part.tone}` : ''
+          const hlc = hl?.[pid] === 'y' ? 'tl-hl' : hl?.[pid] === 'r' ? 'tl-hlr' : ''
+          const canTap = !!tapRole && part.role === tapRole
+          const wrongTap = !!tapRole && !canTap && !!part.role
+          const ring = rings?.has(pid) ? (
+            <svg className="tl-ring" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" transform="rotate(-80 32 32)" />
+            </svg>
+          ) : null
+          const interact = (el: HTMLElement) => (canTap ? onTap?.(pid, el) : wrongTap ? onWrong?.(pid, el) : undefined)
+          const props = (extra: string) => ({
+            'data-pid': pid,
+            className: `${extra} ${tone} ${hlc} ${canTap || wrongTap ? 'tap' : ''} ${rings?.has(pid) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim(),
+            ...(canTap || wrongTap
+              ? {
+                  role: 'button' as const,
+                  tabIndex: 0,
+                  'aria-label': `Tap ${pp(part.t.replace(/^\^/, ''))}`,
+                  onClick: (e: React.MouseEvent<HTMLElement>) => interact(e.currentTarget),
+                  onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); interact(e.currentTarget) }
+                  },
+                }
+              : {}),
+          })
+          if (isIndex(part)) {
+            nodes.push(
+              <span key={i} {...props('tl-idx')}>
+                <Roll value={values?.[pid] ?? indexText(part)} />
+                {ring}
+              </span>
+            )
+          } else if (part.role === 'base' && i + 1 < row.length && isIndex(row[i + 1])) {
+            const next = row[i + 1]
+            const npid = pidOf(gri, i + 1, next)
+            const ntone = next.tone ? `tone-${next.tone}` : ''
+            const nhl = hl?.[npid] === 'y' ? 'tl-hl' : hl?.[npid] === 'r' ? 'tl-hlr' : ''
+            const nTap = !!tapRole && next.role === tapRole
+            const nWrong = !!tapRole && !nTap && !!next.role
+            const nInteract = (el: HTMLElement) => (nTap ? onTap?.(npid, el) : nWrong ? onWrong?.(npid, el) : undefined)
+            const nRing = rings?.has(npid) ? (
+              <svg className="tl-ring" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="29" transform="rotate(-80 32 32)" />
+              </svg>
+            ) : null
+            nodes.push(
+              <span key={i} className="tl-pw">
+                <span {...props('tl-base')}>
+                  {pp(part.t)}
+                  {ring}
+                </span>
+                <span
+                  data-pid={npid}
+                  className={`tl-idx ${ntone} ${nhl} ${nTap || nWrong ? 'tap' : ''} ${rings?.has(npid) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim()}
+                  {...(nTap || nWrong
+                    ? {
+                        role: 'button' as const,
+                        tabIndex: 0,
+                        'aria-label': `Tap ${pp(next.t.replace(/^\^/, ''))}`,
+                        onClick: (e: React.MouseEvent<HTMLElement>) => nInteract(e.currentTarget),
+                        onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+                          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nInteract(e.currentTarget) }
+                        },
+                      }
+                    : {})}
+                >
+                  <Roll value={values?.[npid] ?? indexText(next)} />
+                  {nRing}
+                </span>
+              </span>
+            )
+            i++
+          } else if (isOp(part.t)) {
+            nodes.push(
+              <span key={i} data-pid={pid} className={`tl-op ${tone}`}>
+                {part.t.trim()}
+              </span>
+            )
+          } else if (part.role === 'base' || canTap || wrongTap) {
+            nodes.push(
+              <span key={i} {...props('tl-base')}>
+                {pp(part.t)}
+                {ring}
+              </span>
+            )
+          } else {
+            nodes.push(
+              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc}`.trim()}>
+                {pp(part.t)}
+              </span>
+            )
+          }
+        }
+        const len = row.reduce((n, x) => n + x.t.length, 0)
+        const sz = size === 'lg' ? (len > 44 ? 'xs' : len > 22 ? 'md' : 'lg') : size === 'sm' && len > 44 ? 'xs' : size === 'sm' && len > 22 ? 'md' : size
+        return (
+          <div
+            key={ri}
+            className={`tl-eq ${sz === 'lg' ? '' : sz} ${hiddenRows?.has(gri) ? 'hide' : ''} ${fadeRows?.has(gri) ? 'show' : ''} ${fresh ? 'show' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+          >
+            {nodes}
+          </div>
+        )
+      })}
+    </>
+  )
+}
+
+const TILE_COLOR: Record<TileColor, string> = { green: '', yellow: 'c-yellow', plum: 'c-plum' }
+
+export function Tile({ v, color = 'green', badge, ghost, src, pid, onClick, label, tileRef, data }: {
+  v: string
+  color?: TileColor
+  badge?: number
+  ghost?: boolean
+  src?: boolean
+  pid?: string
+  onClick?: () => void
+  label?: string
+  tileRef?: (el: HTMLDivElement | null) => void
+  data?: Record<string, string | number>
+}) {
+  return (
+    <div
+      ref={tileRef}
+      data-pid={pid}
+      data-tile
+      {...Object.fromEntries(Object.entries(data ?? {}).map(([k, v2]) => [`data-${k}`, v2]))}
+      className={`tl-tile ${TILE_COLOR[color]} ${src ? 'src' : ''} ${ghost ? 'ghost' : ''}`.replace(/\s+/g, ' ').trim()}
+      {...(onClick
+        ? {
+            role: 'button',
+            tabIndex: 0,
+            'aria-label': label,
+            onClick,
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() }
+            },
+          }
+        : {})}
+    >
+      {v}
+      {badge !== undefined && <span className="n">{badge}</span>}
+    </div>
+  )
+}
+
+/** Fly a tile from one rect to where it landed, squashing on landing. */
+export function flyIn(el: HTMLElement, from: DOMRect) {
+  if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const to = el.getBoundingClientRect()
+  const dx = from.left - to.left, dy = from.top - to.top
+  el.animate(
+    [
+      { transform: `translate(${dx}px,${dy}px) scale(1.25) rotate(-12deg)` },
+      { transform: 'translate(0,-14px) scale(1.05) rotate(4deg)', offset: 0.7 },
+      { transform: 'translate(0,0) scale(1.18,.82)', offset: 0.85 },
+      { transform: 'none' },
+    ],
+    { duration: 480, easing: 'cubic-bezier(.3,.7,.4,1)' }
+  )
+}
+
+export function useTimeouts() {
+  const ids = useRef<number[]>([])
+  useEffect(() => () => ids.current.forEach((i) => window.clearTimeout(i)), [])
+  return (fn: () => void, ms: number) => {
+    ids.current.push(window.setTimeout(fn, ms))
+  }
+}
+
+export const wait = (ms: number) =>
+  new Promise<void>((r) => setTimeout(r, typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms))

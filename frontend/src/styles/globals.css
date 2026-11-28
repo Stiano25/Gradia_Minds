@@ -4,6 +4,10 @@
 @font-face { font-family: 'Lexend'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Lexend'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/lexend-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Baloo 2'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/baloo-2-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/baloo-2-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; font-style: normal; font-display: swap; src: url('/fonts/baloo-2-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/caveat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/caveat-latin-700-normal.woff2') format('woff2'); }
 
 @theme {
   --color-primary-50: #E7F9EE;
@@ -43,11 +47,12 @@
   --color-text-secondary: #4A465C;
   --color-text-tertiary: #6E6A82;
 
-  /* Gradia Minds type: Encode Sans headings, Lexend body, Baloo 2 accent (one use per screen). */
+  /* Gradia Minds type: Encode Sans headings, Lexend body, Baloo 2 for exercises (the maths, tiles, answer choices, inputs), Caveat handwriting for side notes, hints, rules and recap notes. */
   --font-sans: 'Lexend', system-ui, sans-serif;
   --font-body: 'Lexend', system-ui, sans-serif;
   --font-heading: 'Encode Sans', 'Lexend', system-ui, sans-serif;
   --font-accent: 'Baloo 2', 'Lexend', system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
 
   /* Gradia Minds brand tokens (brand guidelines). */
   --color-gradia-green: #05BE55;

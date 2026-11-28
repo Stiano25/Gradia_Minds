@@ -4,6 +4,8 @@ import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
 import { IDoScreens } from './IDoScreens'
+import { RouteLine } from './RouteLine'
+import './tile.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
@@ -15,9 +17,9 @@ interface Props {
 }
 
 const primary =
-  'h-12 w-full rounded-xl bg-[#05BE55] px-4 text-base font-semibold text-white active:bg-[#038A43]'
+  'h-12 w-full rounded-xl bg-[#05BE55] px-4 font-heading text-base font-bold text-white shadow-[0_4px_0_#038A43] active:translate-y-[3px] active:shadow-[0_1px_0_#038A43]'
 const secondary =
-  'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 text-base font-semibold text-[#038A43] flex items-center justify-center'
+  'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 font-heading text-base font-bold text-[#038A43] flex items-center justify-center'
 
 const BAND_LABEL = { easy: 'Easy', standard: 'Standard', exam: 'Exam-style' } as const
 
@@ -66,7 +68,7 @@ export function LessonPlayer({ node, index }: Props) {
 
   const prereqEntry = (id: string | null) => (id ? index.find((e) => e.nodeId === id) : undefined)
   const failedSteps = p.round?.failedSteps ?? []
-  const showSteps = p.phase !== 'intro'
+  const showSteps = p.phase !== 'intro' && !(p.phase === 'iDo' && node.iDoScreens)
 
   const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
   const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
@@ -79,10 +81,33 @@ export function LessonPlayer({ node, index }: Props) {
     t && !/^ROOT/i.test(t) ? t : id && !/^ROOT/i.test(id) && prereqEntry(id)?.title ? prereqEntry(id)?.title : 'an earlier skill'
   const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
   const idoLines = node.iDo.lines.slice(0, p.iDoShown)
+  // Route line: one stop per I do screen, then You do, We do and the rounds.
+  const nScreens = node.iDoScreens?.length ?? 0
+  const routeStops = nScreens ? nScreens + 3 : 6
+  const routeAt = nScreens
+    ? p.phase === 'intro' ? 0
+      : p.phase === 'iDo' ? p.iDoShown - 1
+      : p.phase === 'youDo' ? nScreens
+      : p.phase === 'confirm' || p.phase === 'weDo' || p.phase === 'practice' ? nScreens + 1
+      : nScreens + 2
+    : Math.round((p.progress / 100) * (routeStops - 1))
+  // Review-only step jump: dev builds, I do screens only. Learners never get clickable stops.
+  const canJump = import.meta.env.DEV && p.phase === 'iDo' && nScreens > 0
+  const jumped = useRef(false)
+  useEffect(() => {
+    if (canJump && !jumped.current && typeof location !== 'undefined' && location.hash === '#end') {
+      jumped.current = true
+      p.jumpIDo(nScreens)
+    }
+  }, [canJump, nScreens, p])
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-[110] overflow-y-auto bg-[#E7F9EE]">
+    <div
+      ref={rootRef}
+      className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-[#F2F1F6]"
+      style={{ backgroundImage: 'radial-gradient(circle at 0% 0%, #E7F9EE 0, transparent 40%), radial-gradient(circle at 100% 100%, #FFF4CF 0, transparent 38%)', backgroundAttachment: 'fixed' }}
+    >
     <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-4 font-sans text-[#14111F] md:min-h-0 md:pb-10">
     <div className="flex-1 pb-3">
       <div className="flex items-center justify-between gap-3">
@@ -91,15 +116,12 @@ export function LessonPlayer({ node, index }: Props) {
         </Link>
         <span className="text-xs text-gray-500">{node.nodeId}</span>
       </div>
-      <div
-        className="mb-4 h-2 w-full overflow-hidden rounded-full bg-gray-200"
-        role="progressbar"
-        aria-valuenow={Math.round(p.progress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <div className="h-full bg-[#05BE55] transition-all duration-300" style={{ width: `${p.progress}%` }} />
-      </div>
+      <RouteLine
+        stops={routeStops}
+        at={Math.min(routeAt, routeStops - 1)}
+        label="Lesson progress"
+        onJump={canJump ? (k) => p.jumpIDo(Math.min(k + 1, nScreens)) : undefined}
+      />
 
       {showSteps && (
         <div className="mb-4">
@@ -199,8 +221,8 @@ export function LessonPlayer({ node, index }: Props) {
       {p.phase === 'youDo' && (
         <section>
           <p className="text-xs font-semibold uppercase tracking-wide text-[#038A43]">You do</p>
-          <p className="mt-1 font-semibold">{pp(node.youDoCheck.instruction ?? 'Work it out and type your answer.')}</p>
-          <p className="mb-3 mt-2 text-2xl">{pp(node.youDoCheck.prompt)}</p>
+          <p className="mt-1 text-[1.35rem] font-semibold leading-tight tracking-tight">{pp(node.youDoCheck.instruction ?? 'Work it out and type your answer.')}</p>
+          <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(node.youDoCheck.prompt)}</p>
           <AnswerInput
             value={p.input}
             onChange={p.setInput}
@@ -242,8 +264,8 @@ export function LessonPlayer({ node, index }: Props) {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
             {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
           </h2>
-          <p className="mt-1 font-semibold">{pp(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')}</p>
-          <p className="mb-3 mt-2 text-2xl">{pp(weItem.prompt)}</p>
+          <p className="mt-1 text-[1.35rem] font-semibold leading-tight tracking-tight">{pp(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')}</p>
+          <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(weItem.prompt)}</p>
           {weItem.answer === null ? (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
@@ -424,7 +446,7 @@ export function LessonPlayer({ node, index }: Props) {
     </div>
     <div
       ref={setDockEl}
-      className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0"
+      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'bg-transparent' : 'border-t border-gray-200 bg-white'}`}
     />
     </div>
     </div>
