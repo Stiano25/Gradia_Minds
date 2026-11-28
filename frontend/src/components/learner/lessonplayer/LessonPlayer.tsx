@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { WarningCircle } from '@phosphor-icons/react'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
@@ -9,7 +10,7 @@ import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import './tile.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
-import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
+import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
 
@@ -55,6 +56,65 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
   )
 }
 
+/** "Let's fix it": the lesson steps one at a time in handwriting, the slipped step highlighted, the answer only on the last screen. */
+function FixWalk({ fix }: { fix: Fix }) {
+  const total = fix.steps.length
+  const shown = Math.min(fix.idx, total)
+  const done = fix.idx > total
+  const endRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    endRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [fix.idx])
+  return (
+    <div className="mt-2">
+      <GlossLine text="Let's fix it step by step" />
+      <ol className="mt-3 space-y-3">
+        {fix.steps.slice(0, shown).map((st, i) => {
+          const slip = st.id === fix.stepId
+          return (
+            <li
+              key={st.id}
+              className={`rounded-xl p-3 ${slip ? 'border-2 border-[#FFC81E] bg-[#FFF4CF] ring-2 ring-[#FFC81E]' : 'border border-gray-200 bg-white'}`}
+            >
+              <p className="tl-label">Step {i + 1}</p>
+              <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                {pp(st.label)}
+              </p>
+              {slip && (
+                <div className="mt-2 flex items-start gap-2">
+                  <WarningCircle size={26} weight="fill" aria-hidden className="mt-1 shrink-0 text-[#14111F]" />
+                  <div>
+                    <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                      This is where it slipped.
+                    </p>
+                    {fix.did && (
+                      <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                        {pp(fix.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, ''))}.
+                      </p>
+                    )}
+                    {fix.text && (
+                      <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                        {pp(fix.text)}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+      {done && (
+        <div role="status" className="mt-4 rounded-xl border-l-4 border-[#05BE55] bg-[#E7F9EE] p-4 text-center">
+          <p className="tl-label">The answer</p>
+          <p className="mt-1 font-accent text-4xl font-extrabold text-[#14111F]">{pp(fix.answer)}</p>
+        </div>
+      )}
+      <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />
+    </div>
+  )
+}
+
 export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const p = useLessonPlayer(node, index)
   const topRef = useRef<HTMLDivElement>(null)
@@ -92,6 +152,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const nextHas = p.hasBundle(node.nextNodeId)
   const friendly = (t: string | null | undefined, id: string | null | undefined) =>
     t && !/^ROOT/i.test(t) ? t : id && !/^ROOT/i.test(id) && prereqEntry(id)?.title ? prereqEntry(id)?.title : 'an earlier skill'
+  const fixing = p.phase === 'round' && p.round?.status === 'revealed' && !!p.fix
+  const fixDone = !!p.fix && p.fix.idx > p.fix.steps.length
   const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
   const idoLines = node.iDo.lines.slice(0, p.iDoShown)
   // Route line: one stop per I do screen, then You do, We do and the rounds.
@@ -345,21 +407,32 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               : `Question ${p.round.idx + 1} of ${p.roundSize}`}
           </h2>
           <p className="mb-3 mt-1 whitespace-pre-line text-lg">{pp(curQ.prompt)}</p>
-          <AnswerInput
-            key={ext ? 'ext' : curQ.id}
-            value={p.input}
-            onChange={p.setInput}
-            onSubmit={p.submit}
-            keys={curKeys}
-            form={curQ.form}
-            disabled={p.locked}
-            prompt={curQ.prompt}
-            feedback={<FeedbackBox f={p.feedback} />}
-            collapse={collapseKeys}
-            onRetry={() => p.setInput(p.input)}
-            dockEl={dockEl}
-          />
-          {p.locked && (
+          {fixing ? (
+            <FixWalk fix={p.fix as Fix} />
+          ) : (
+            <AnswerInput
+              key={ext ? 'ext' : curQ.id}
+              value={p.input}
+              onChange={p.setInput}
+              onSubmit={p.submit}
+              keys={curKeys}
+              form={curQ.form}
+              disabled={p.locked}
+              prompt={curQ.prompt}
+              feedback={<FeedbackBox f={p.feedback} />}
+              collapse={collapseKeys}
+              onRetry={() => p.setInput(p.input)}
+              dockEl={dockEl}
+            />
+          )}
+          {p.locked && fixing && !fixDone && (
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.fixNext}>
+                Next
+              </button>
+            </Dock>
+          )}
+          {p.locked && !(fixing && !fixDone) && (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
                 {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'

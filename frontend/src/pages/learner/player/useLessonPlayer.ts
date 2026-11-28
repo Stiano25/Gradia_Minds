@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { buildRoundHint } from './hint'
+import { buildRoundHint, usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
 import { BANDS } from './types'
 import type { Band, PQ, PlayerIndexEntry, PlayerNode, WeDoItem } from './types'
@@ -18,6 +18,16 @@ export interface Feedback {
   text: string
   did?: string
   wrote?: string
+}
+
+/** The "Let's fix it" walkthrough shown instead of a plain reveal. idx = screens shown; one past the last step is the answer screen. */
+export interface Fix {
+  stepId: string | null
+  did?: string
+  text?: string
+  steps: { id: string; label: string }[]
+  answer: string
+  idx: number
 }
 
 export interface RoundState {
@@ -179,6 +189,7 @@ interface S {
   auto: boolean
   carry: ExtKind | null
   extNode: { kind: ExtKind; node: PlayerNode } | null
+  fix: Fix | null
 }
 
 const reducedMotion = () =>
@@ -221,6 +232,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       auto: false,
       carry: null,
       extNode: null,
+      fix: null,
     }
   })
 
@@ -275,6 +287,23 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const prereq =
       m?.prereqNodeId ?? n.steps.find((x) => x.id === stepId)?.prereq ?? n.prereqNodeId
     return { text: m?.feedback ?? stepIndexLabel(stepId), did: m?.did, stepId, prereq }
+  }
+
+  /** Walkthrough for a revealed question. Wrong step comes from the learner's wrong input (distractor/mistake match), else the first-miss step. Mistake text is only kept when it uses numbers already on screen. */
+  function buildFix(input: string, q: PQ, n: PlayerNode, fallbackStep: string | null): Fix {
+    const d = q.distractors.find((x) => sameValue(x.value, input, q.form))
+    let m = d ? n.mistakes.find((x) => x.id === d.mistakeId) : undefined
+    const stepId = m?.stepId ?? d?.failingStep ?? fallbackStep
+    if (!m && stepId) m = n.mistakes.find((x) => x.stepId === stepId)
+    const safe = (t?: string | null) => (t && usesOnlyKnownTokens(t, q.prompt, input) ? t : undefined)
+    return {
+      stepId: stepId && n.steps.some((x) => x.id === stepId) ? stepId : null,
+      did: safe(m?.did),
+      text: safe(m?.feedback),
+      steps: n.steps.map((x) => ({ id: x.id, label: x.label })),
+      answer: q.answer,
+      idx: 1,
+    }
   }
 
   function bumpStep(stepId: string | null, base: Record<string, number>) {
@@ -502,7 +531,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             input: '',
           })
         }
-        return set({ round: { ...r, status: 'revealed' }, feedback: { kind: 'reveal', text: `The answer is ${q.answer}.` }, locked: true })
+        return set({ round: { ...r, status: 'revealed' }, feedback: null, fix: buildFix(s.input, q, ext.node, null), locked: true })
       }
       if (res.status === 'correct') {
         if (r.attempt === 0) {
@@ -553,7 +582,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       return set({
         round: { ...r, status: 'revealed' },
-        feedback: { kind: 'reveal', text: `The answer is ${q.answer}.` },
+        feedback: null,
+        fix: buildFix(s.input, q, node, r.lastMissStep),
         locked: true,
       })
     }
@@ -577,6 +607,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     }
     if (s.phase === 'round' && s.round) {
       const r = s.round
+      if (s.fix) set({ fix: null })
       if (r.inExt && r.ext) {
         if (r.ext.kind === 'review') {
           return setS((p) => ({
@@ -624,9 +655,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       input: '',
       locked: true,
       activeStep: null,
-      feedback: q ? { kind: 'reveal', text: `The answer is ${q.answer}.` } : null,
+      feedback: null,
+      fix: q && s.fix ? { ...s.fix, idx: s.fix.steps.length + 1 } : null,
     })
   }
+  const fixNext = () => setS((p) => (p.fix ? { ...p, fix: { ...p.fix, idx: p.fix.idx + 1 } } : p))
 
   const continueAfterStepDown = () => {
     if (s.round) setS((p) => proceed(p, p.round as RoundState))
@@ -661,6 +694,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     setInput,
     submit,
     next,
+    fixNext,
     replayIDo,
     practiceAvailable,
     startPractice,
