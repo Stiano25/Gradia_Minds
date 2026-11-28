@@ -51,11 +51,6 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
 
   return (
     <div>
-    {keys.includes('caret') && (
-      <p className="mb-2 text-center text-sm text-[#14111F]" style={{ fontFamily: "'Lexend', system-ui, sans-serif" }}>
-        ^ means 'to the power of'. 7^5 is 7 × 7 × 7 × 7 × 7.
-      </p>
-    )}
     <div className="grid grid-cols-5 gap-2" role="group" aria-label="Keypad">
       {DIGITS.map((d) => (
         <button key={d} type="button" disabled={disabled} className={btn} onClick={() => add(d)}>

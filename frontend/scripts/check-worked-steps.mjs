@@ -58,20 +58,39 @@ for (const q of items.filter((x) => !x.tag.startsWith('weDo'))) {
     const m = node.mistakes.find((x) => x.id === d.mistakeId)
     const stepId = m?.stepId ?? d.failingStep ?? null
     const did = m?.did && usesOnlyKnownTokens(m.did, q.prompt, d.value) ? m.did : undefined
-    const lead = firstMissLead({ prompt: q.prompt, wrote: d.value, did, matched: true, stepId, steps: node.steps, worked })
+    const lead = firstMissLead({ prompt: q.prompt, wrote: d.value, did, matched: true, stepId, steps: node.steps, worked, answer: q.answer })
     leads++
-    const text = norm([lead.open, lead.saw, lead.nudge].join(' ')).replace(/\u2014/g, ' ')
+    const text = norm([lead.saw, lead.nudge].join(' ')).replace(/\u2014/g, ' ')
     const wroteN = norm(d.value)
     const bad = [q.answer, ...(q.accepted ?? [])].map(norm).filter(Boolean).filter((a) => {
       // The learner's own wrong input is allowed to appear; remove it before looking for the answer.
       const rest = text.split(wroteN).join(' ')
       return new RegExp(`(?<![\\w^.+-])${escRe(a)}(?![\\w^]|\\.\\d)`).test(rest)
     })
-    if (bad.length) leaks.push(`${q.tag} wrote ${d.value}: ${bad.join('|')} in "${[lead.open, lead.saw, lead.nudge].join(' ')}"`)
-    if (samples.length < 400) samples.push({ q: q.prompt, wrote: d.value, text: [lead.open, lead.saw, lead.stepNo ? `[Step ${lead.stepNo}]` : '', lead.nudge].filter(Boolean).join(' ') })
+    if (bad.length) leaks.push(`${q.tag} wrote ${d.value}: ${bad.join('|')} in "${[lead.saw, lead.nudge].join(' ')}"`)
+    if (samples.length < 400) samples.push({ q: q.prompt, wrote: d.value, text: [lead.saw, lead.stepNo ? `[Step ${lead.stepNo}]` : '', lead.nudge].filter(Boolean).join(' ') })
   }
 }
 console.log(`first-miss leads: ${leads} generated, ${leaks.length} contain the answer`)
+
+// Right value, wrong form: "Evaluate 4^3 × 4^3" answered 4^6 says so and never states 4096.
+{
+  const base = { steps: node.steps, matched: false, stepId: null, worked: null }
+  const a = firstMissLead({ ...base, prompt: 'Evaluate 4^3 × 4^3.', wrote: '4^6', answer: '4096' })
+  const t = [a.saw, a.nudge].join(' ')
+  assert.equal(a.kind, 'sameValue')
+  assert.ok(/correct/.test(a.saw) && /Evaluate/.test(a.saw) && /number/.test(t), t)
+  assert.ok(!/4096/.test(t), t)
+  const b = firstMissLead({ ...base, prompt: 'Evaluate 4^3 × 4^3.', wrote: '4⁶', answer: '4096' })
+  assert.equal(b.kind, 'sameValue')
+  const c = firstMissLead({ ...base, prompt: 'Express 4^3 × 4^3 as a single power of 4.', wrote: '4096', answer: '4^6' })
+  assert.equal(c.kind, 'sameValue')
+  assert.ok(!/\^6|⁶/.test([c.saw, c.nudge].join(' ')))
+  const d = firstMissLead({ ...base, prompt: 'Evaluate 4^3 × 4^3.', wrote: '4^5', answer: '4096' })
+  assert.notEqual(d.kind, 'sameValue')
+  assert.ok(!/Good try|Look again/i.test([d.saw, d.nudge].join(' ')))
+  console.log('equal-form leads ok:', JSON.stringify(a))
+}
 if (process.env.SHOW_LEADS) for (const x of samples.filter((_, i) => i % 40 === 0)) console.log(JSON.stringify(x))
 if (leaks.length) {
   console.log(leaks.join('\n'))

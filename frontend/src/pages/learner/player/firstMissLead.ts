@@ -23,30 +23,103 @@ export interface LeadInput {
   steps: { id: string; label: string }[]
   /** Verified worked steps for this question, when they exist. */
   worked: LeadWorkedStep[] | null
+  /** The question's correct answer, used only to spot a right value written in the wrong form. Never shown. */
+  answer?: string | null
 }
 
+export type LeadKind = 'sameValue' | 'mistake' | 'step'
+
 export interface Lead {
-  open: string
-  /** What the learner did, or a short "let's check it together". */
+  kind: LeadKind
+  /** One short line: what the learner did (or the step, with this question's numbers). May be empty. */
   saw: string
   /** Number on the "Step N" pill, or null when the step is unknown. */
   stepNo: number | null
+  /** One short question or nudge. */
   nudge: string
 }
-
-const OPENERS = ['Close!', 'Nearly there!', "Hmm, let's look!", 'Good try!']
 
 const tidy = (s: string): string => s.trim().replace(/[.\s]+$/, '')
 
 const joinAnd = (parts: string[]): string =>
   parts.length <= 1 ? (parts[0] ?? '') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`
 
+const lowerFirst = (s: string): string => s.replace(/^./, (c) => c.toLowerCase())
+
 function didPhrase(did: string): string {
-  const d = tidy(did).replace(/^./, (c) => c.toLowerCase())
+  const d = lowerFirst(tidy(did))
   if (/^(forgot|wrote|read|used|turned|combined|added|multiplied|raised|[a-z]+ed)\b/.test(d)) {
     return 'you ' + d.replace(/^forgot (?!that\b)/, 'forgot that ')
   }
   return `that looks like a ${d}`
+}
+
+const SUPD: Record<string, string> = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' }
+
+/** Plain ASCII-ish form: superscripts to ^n, multiplication signs to ×, no spaces. */
+function plain(s: string): string {
+  return s
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '^' + [...m].map((c) => SUPD[c]).join(''))
+    .replace(/[×*·]/g, '×')
+    .replace(/\s+/g, '')
+}
+
+/** Value of a plain numeric expression made only of whole numbers, powers (a^b) and ×. Null when it is anything else. */
+function numberValue(s: string): bigint | null {
+  const t = plain(s)
+  if (!t) return null
+  let total = 1n
+  for (const f of t.split('×')) {
+    const m = /^(\d{1,6})(?:\^(\d{1,3}))?$/.exec(f)
+    if (!m) return null
+    const exp = Number(m[2] ?? '1')
+    if (exp > 200) return null
+    total *= BigInt(m[1]) ** BigInt(exp)
+    if (total.toString().length > 60) return null
+  }
+  return total
+}
+
+type Wanted = 'number' | 'power' | null
+
+/** What form the question's own wording asks for. */
+function wantedForm(prompt: string): Wanted {
+  if (/\bas (a|one|a single) (number|value)\b/i.test(prompt)) return 'number'
+  if (/\b(evaluate|work out|calculate|find the value)\b/i.test(prompt)) return 'number'
+  if (/\b(express|simplify|single (power|term)|as a power)\b/i.test(prompt)) return 'power'
+  return null
+}
+
+/** The learner's wrong input has the right value but not the form the question asked for. */
+function sameValueLead(prompt: string, wroteRaw: string, answer: string | null | undefined): Lead | null {
+  if (!answer) return null
+  const want = wantedForm(prompt)
+  if (!want) return null
+  const w = plain(wroteRaw)
+  const a = plain(answer)
+  const wv = numberValue(w)
+  const av = numberValue(a)
+  if (wv === null || av === null || wv !== av) return null
+  const wIsExpr = /[\^×]/.test(w)
+  const aIsExpr = /[\^×]/.test(a)
+  if (want === 'number' && wIsExpr && !aIsExpr) {
+    const word = /\bevaluate\b/i.test(prompt) ? "'Evaluate'" : 'this'
+    return {
+      kind: 'sameValue',
+      saw: `${w.replace(/×/g, ' × ')} is correct, but ${word} means work out the number.`,
+      stepNo: null,
+      nudge: `What is ${w.replace(/×/g, ' × ')} as a number?`,
+    }
+  }
+  if (want === 'power' && !wIsExpr && aIsExpr) {
+    return {
+      kind: 'sameValue',
+      saw: `${w} has the right value, but the question wants a power.`,
+      stepNo: null,
+      nudge: 'Can you write it as a single power of the base?',
+    }
+  }
+  return null
 }
 
 /** A nudge for the slipped worked step that stops before the value that step arrives at. */
@@ -58,43 +131,62 @@ function nudgeFor(short: string | undefined, step: LeadWorkedStep): string {
     }
   }
   if (short === 's2') {
-    const sums = step.lines
-      .map((l) => /(\d+(?: \+ \d+)+) =/.exec(l)?.[1])
-      .filter((x): x is string => !!x)
+    const sums = sumsOf(step)
     if (sums.length === 1) return `What do ${joinAnd(sums[0].split(' + '))} make together?`
     if (sums.length > 1) return 'Add the indices, one letter at a time.'
   }
-  return `${tidy(step.title)}. Check it against what you wrote.`
+  return `Did you ${lowerFirst(tidy(step.title))}?`
+}
+
+function sumsOf(step: LeadWorkedStep): string[] {
+  return step.lines.map((l) => /(\d+(?: \+ \d+)+) =/.exec(l)?.[1]).filter((x): x is string => !!x)
+}
+
+/** Unmatched miss: what the step is, with this question's own numbers. */
+function stepLine(short: string | undefined, step: LeadWorkedStep): { saw: string; nudge: string } {
+  if (short === 's2') {
+    const sums = sumsOf(step)
+    if (sums.length === 1) return { saw: `Add the indices ${joinAnd(sums[0].split(' + '))}.`, nudge: 'What do they make together?' }
+  }
+  if (short === 's1') return { saw: '', nudge: nudgeFor(short, step) }
+  return { saw: `${tidy(step.title)}.`, nudge: 'Does your answer follow it?' }
 }
 
 /** Build the first-miss lead. Never throws; never includes the final answer. */
 export function firstMissLead(i: LeadInput): Lead {
   const wrote = tidy(i.wrote ?? '')
-  const open = i.matched ? OPENERS[(wrote.length + i.prompt.length) % OPENERS.length] : OPENERS[3]
-  const short = i.stepId ? i.stepId.split('/').pop() : undefined
+  const same = wrote ? sameValueLead(i.prompt, wrote, i.answer) : null
+  if (same) return same
 
+  const short = i.stepId ? i.stepId.split('/').pop() : undefined
   let stepNo: number | null = null
   let nudge = ''
+  let line = ''
   const wi = i.worked && short ? i.worked.findIndex((w) => w.stepId === short) : -1
   if (i.worked && wi >= 0) {
     stepNo = wi + 1
-    nudge = nudgeFor(short, i.worked[wi])
+    if (i.matched) nudge = nudgeFor(short, i.worked[wi])
+    else ({ saw: line, nudge } = stepLine(short, i.worked[wi]))
   } else {
     const li = i.stepId ? i.steps.findIndex((x) => x.id === i.stepId) : -1
     if (li >= 0) {
       stepNo = li + 1
-      nudge = `${tidy(i.steps[li].label)}.`
+      if (i.matched) nudge = `Did you ${lowerFirst(tidy(i.steps[li].label))}?`
+      else {
+        line = `${tidy(i.steps[li].label)}.`
+        nudge = 'Does your answer follow it?'
+      }
     } else {
-      nudge = 'Look again at the steps.'
+      nudge = 'Read the question again, slowly.'
     }
   }
 
-  let saw = "Let's check it together."
   if (i.matched && wrote) {
-    saw = i.did ? `I can see ${wrote} — ${didPhrase(i.did)}.` : `I can see ${wrote}.`
+    const saw = i.did ? `I can see ${wrote} — ${didPhrase(i.did)}.` : `I can see ${wrote}.`
+    return { kind: 'mistake', saw, stepNo, nudge }
   }
-  return { open, saw, stepNo, nudge }
+  return { kind: 'step', saw: line, stepNo, nudge }
 }
 
 export const leadText = (l: Lead): string =>
-  [l.open, l.saw, l.stepNo !== null ? `Step ${l.stepNo}:` : '', l.nudge, 'Have another go.'].filter(Boolean).join(' ')
+  [l.saw, l.stepNo !== null ? `Step ${l.stepNo}:` : '', l.nudge, 'Have another go.'].filter(Boolean).join(' ')

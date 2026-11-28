@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAuthStore } from '@/store/useAuthStore'
 import { usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
@@ -202,6 +203,176 @@ interface S {
   weFix: Fix | null
 }
 
+// ---- Resume after refresh: this device only, never sent anywhere ----
+const RESUME_VERSION = 1
+const RESUME_PHASES: Phase[] = ['iDo', 'youDo', 'confirm', 'weDo', 'practice', 'round', 'stepDown']
+
+type RoundSnap = Omit<RoundState, 'current' | 'qs' | 'ext'> & { currentId: string | null; qIds: string[] }
+
+function resumeKey(nodeId: string): string {
+  let uid = 'anon'
+  try {
+    const id = useAuthStore.getState().user?.id
+    if (id !== undefined && id !== null) uid = String(id)
+  } catch {
+    /* ignore */
+  }
+  return `gradia-resume:v${RESUME_VERSION}:${uid}:${nodeId}`
+}
+
+/** Changes when the lesson content changes, so an old snapshot is ignored. */
+function nodeSig(node: PlayerNode): string {
+  return [
+    node.nodeId,
+    node.steps.map((x) => x.id).join(','),
+    node.iDoScreens?.length ?? node.iDo.lines.length,
+    node.weDo.length,
+    BANDS.map((b) => (node.bands[b] ?? []).map((q) => q.id).join(',')).join('/'),
+    node.youDoCheck.prompt,
+  ].join('|')
+}
+
+export function clearResume(nodeId: string) {
+  try {
+    localStorage.removeItem(resumeKey(nodeId))
+  } catch {
+    /* ignore */
+  }
+}
+
+function writeResume(node: PlayerNode, s: S) {
+  try {
+    // Nothing to resume at the start; a finished lesson starts again from the top.
+    if (s.phase === 'intro' || s.phase === 'summary') return clearResume(node.nodeId)
+    const r = s.round
+    if (r?.inExt) return // the probe/review question is not restored; keep the last main snapshot
+    const round = r ? { ...r, current: null, qs: [], ext: null, currentId: r.current?.id ?? null, qIds: r.qs.map((q) => q.id) } : null
+    const snap = {
+      v: RESUME_VERSION,
+      sig: nodeSig(node),
+      s: {
+        phase: s.phase,
+        iDoShown: s.iDoShown,
+        input: s.input,
+        feedback: s.feedback,
+        locked: s.locked,
+        activeStep: s.activeStep,
+        weIdx: s.weIdx,
+        weMisses: s.weMisses,
+        round,
+        roundCount: s.roundCount,
+        stepMisses: s.stepMisses,
+        lastBand: s.lastBand,
+        checked: s.checked,
+        confirmVia: s.confirmVia,
+        cursors: s.cursors,
+        practiceIdxs: s.practice ? s.practice.map((it) => node.weDo.indexOf(it)) : null,
+        practiceIdx: s.practiceIdx,
+        fix: s.fix,
+        weFix: s.weFix,
+      },
+    }
+    localStorage.setItem(resumeKey(node.nodeId), JSON.stringify(snap))
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Validated snapshot, or null when missing, corrupt, from another version or from different lesson content. */
+function readResume(node: PlayerNode): Partial<S> | null {
+  try {
+    const raw = localStorage.getItem(resumeKey(node.nodeId))
+    if (!raw) return null
+    const d = JSON.parse(raw) as { v?: unknown; sig?: unknown; s?: Record<string, unknown> }
+    if (!d || d.v !== RESUME_VERSION || d.sig !== nodeSig(node) || !d.s || typeof d.s !== 'object') return null
+    const x = d.s
+    const nat = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0
+    const isBand = (b: unknown): b is Band => typeof b === 'string' && (BANDS as string[]).includes(b)
+    const strOrNull = (v: unknown) => v === null || typeof v === 'string'
+    const counts = (o: unknown): o is Record<string, number> =>
+      !!o && typeof o === 'object' && Object.values(o as Record<string, unknown>).every(nat)
+    const phase = x.phase as Phase
+    if (!RESUME_PHASES.includes(phase)) return null
+    if (!nat(x.iDoShown) || x.iDoShown < 1 || !nat(x.weIdx) || !nat(x.weMisses) || !nat(x.roundCount) || !nat(x.practiceIdx)) return null
+    if (typeof x.input !== 'string' || typeof x.locked !== 'boolean' || typeof x.checked !== 'boolean') return null
+    if (!isBand(x.lastBand) || !strOrNull(x.activeStep) || !counts(x.stepMisses)) return null
+    if (x.confirmVia !== 'check' && x.confirmVia !== 'weDo') return null
+    const cur = x.cursors as Record<string, unknown> | null
+    if (!cur || !nat(cur.easy) || !nat(cur.standard) || !nat(cur.exam)) return null
+    const iDoTotal = node.iDoScreens?.length ?? node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
+    if (x.iDoShown > iDoTotal || x.weIdx >= Math.max(1, node.weDo.length)) return null
+
+    const fb = x.feedback as Feedback | null
+    if (fb !== null && (typeof fb !== 'object' || typeof fb.kind !== 'string' || typeof fb.text !== 'string')) return null
+    const okFix = (f: unknown): f is Fix | null => {
+      if (f === null) return true
+      const g = f as Fix
+      return !!g && typeof g === 'object' && Array.isArray(g.steps) && nat(g.idx) && typeof g.answer === 'string' && typeof g.slipIdx === 'number'
+    }
+    if (!okFix(x.fix) || !okFix(x.weFix)) return null
+
+    let round: RoundState | null = null
+    if (x.round) {
+      const rs = x.round as RoundSnap
+      const byId = new Map<string, PQ>()
+      for (const b of BANDS) for (const q of node.bands[b] ?? []) byId.set(q.id, q)
+      const qs = Array.isArray(rs.qIds) ? rs.qIds.map((id) => byId.get(id)) : []
+      const current = rs.currentId ? byId.get(rs.currentId) : undefined
+      if (!current || !qs.length || qs.some((q) => !q)) return null
+      if (!nat(rs.idx) || rs.idx >= ROUND_SIZE || !nat(rs.score) || !nat(rs.streak) || !nat(rs.missStreak) || !nat(rs.misses) || !nat(rs.worstMiss)) return null
+      if (!isBand(rs.band) || !isBand(rs.maxBand) || (rs.attempt !== 0 && rs.attempt !== 1)) return null
+      if (rs.status !== 'asking' && rs.status !== 'correct' && rs.status !== 'revealed') return null
+      if (!Array.isArray(rs.asked) || !Array.isArray(rs.failedSteps) || !counts(rs.missCounts)) return null
+      round = {
+        ...rs,
+        current,
+        qs: qs as PQ[],
+        ext: null,
+        inExt: false,
+        extDone: true,
+        lastTemplate: rs.lastTemplate ?? null,
+        lastMissStep: rs.lastMissStep ?? null,
+      } as RoundState
+    }
+    if ((phase === 'round' || phase === 'stepDown' || phase === 'practice') && !round) return null
+
+    let practice: WeDoItem[] | null = null
+    if (phase === 'practice') {
+      const idxs = x.practiceIdxs
+      if (!Array.isArray(idxs) || !idxs.length) return null
+      const items = idxs.map((i) => (nat(i) ? node.weDo[i] : undefined))
+      if (items.some((it) => !it)) return null
+      practice = items as WeDoItem[]
+      if (x.practiceIdx >= practice.length) return null
+    }
+
+    return {
+      phase,
+      iDoShown: x.iDoShown,
+      input: x.input,
+      feedback: fb,
+      locked: x.locked,
+      activeStep: x.activeStep as string | null,
+      weIdx: x.weIdx,
+      weMisses: x.weMisses,
+      round,
+      roundCount: x.roundCount,
+      stepMisses: x.stepMisses,
+      lastBand: x.lastBand,
+      checked: x.checked,
+      confirmVia: x.confirmVia,
+      cursors: { easy: cur.easy, standard: cur.standard, exam: cur.exam },
+      practice,
+      practiceIdx: x.practiceIdx,
+      fix: x.fix as Fix | null,
+      weFix: x.weFix as Fix | null,
+      auto: false,
+    }
+  } catch {
+    return null
+  }
+}
+
 const reducedMotion = () =>
   typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -220,7 +391,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const n = node.bands[b]?.length ?? 0
       return n ? Math.floor(Math.random() * n) : 0
     }
-    return {
+    const base: S = {
       phase: 'intro',
       iDoShown: 1,
       input: '',
@@ -245,7 +416,15 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       fix: null,
       weFix: null,
     }
+    const restored = readResume(node)
+    return restored ? { ...base, ...restored } : base
   })
+
+  // Save progress on this device so a refresh resumes where the learner was.
+  useEffect(() => {
+    writeResume(node, s)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s])
 
   useEffect(() => {
     save(node.nodeId, {
@@ -312,6 +491,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       stepId,
       steps: n.steps,
       worked: verifiedWorkedSteps(q),
+      answer: q.answer,
     })
     return { kind: 'wrong', text: leadText(lead), wrote: input, lead }
   }
