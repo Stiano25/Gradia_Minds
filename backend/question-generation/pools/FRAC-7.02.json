@@ -1,0 +1,1161 @@
+{
+  "nodeId": "FRAC-7.02",
+  "seed": 3051157631,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "FRAC-7.02/s1",
+    "FRAC-7.02/s2",
+    "FRAC-7.02/s3",
+    "FRAC-7.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "FRAC-7.02/m1",
+      "did": "added the tops and added the bottoms",
+      "step": "FRAC-7.02/s1",
+      "reveals": [
+        "FRAC-7.02"
+      ],
+      "feedback": "Pieces of different sizes cannot just be counted together. Is your answer even bigger than the first fraction?"
+    },
+    {
+      "id": "FRAC-7.02/m2",
+      "did": "found the common bottom but did not rescale the tops",
+      "step": "FRAC-7.02/s2",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "When the bottom changes, the top must change too. What do you multiply top and bottom by?"
+    },
+    {
+      "id": "FRAC-7.02/m3",
+      "did": "rescaled one fraction but left the other with its old top",
+      "step": "FRAC-7.02/s2",
+      "reveals": [
+        "FRAC-7.01"
+      ],
+      "feedback": "Both fractions need the same bottom. Rewrite the other one too."
+    },
+    {
+      "id": "FRAC-7.02/m4",
+      "did": "added wholes and fractions but did not carry",
+      "step": "FRAC-7.02/s4",
+      "reveals": [
+        "ROOT-mixed-numbers-to-improper-fractions"
+      ],
+      "feedback": "If the fraction part is more than one whole, move the extra whole across."
+    }
+  ],
+  "questions": [
+    {
+      "id": "FRAC-7.02/q01",
+      "nodeId": "FRAC-7.02",
+      "band": "easy",
+      "templateId": "FRAC-7.02/t-easy-one-multiple",
+      "kind": "plain",
+      "wording": "Add",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Add 5/6 and 1/2.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 3
+            },
+            "display": "1 1/3",
+            "display_sup": "1 1/3"
+          },
+          "accepted": [
+            "4/3",
+            "1 1/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q02",
+      "nodeId": "FRAC-7.02",
+      "band": "easy",
+      "templateId": "FRAC-7.02/t-easy-unit-fractions",
+      "kind": "plain",
+      "wording": "Find the sum of",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 3
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 5
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the sum of 1/3 and 1/5.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 15
+            },
+            "display": "8/15",
+            "display_sup": "8/15"
+          },
+          "accepted": [
+            "8/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "1/4",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 15
+              },
+              "display": "2/15",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "2/5",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q03",
+      "nodeId": "FRAC-7.02",
+      "band": "easy",
+      "templateId": "FRAC-7.02/t-easy-more-than",
+      "kind": "plain",
+      "wording": "What is _ more than _",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 1/2 more than 1/4?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 4
+            },
+            "display": "3/4",
+            "display_sup": "3/4"
+          },
+          "accepted": [
+            "3/4",
+            "0.75",
+            "0.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q04",
+      "nodeId": "FRAC-7.02",
+      "band": "easy",
+      "templateId": "FRAC-7.02/t-easy-mixed-answer",
+      "kind": "plain",
+      "wording": "Give the answer as a mixed number",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 4,
+          "d": 5
+        },
+        "y": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Add 4/5 and 3/4. Give your answer as a mixed number.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 31,
+              "d": 20
+            },
+            "display": "1 11/20",
+            "display_sup": "1 11/20"
+          },
+          "accepted": [
+            "31/20",
+            "1 11/20",
+            "1.55",
+            "1.550"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 9
+              },
+              "display": "7/9",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 20
+              },
+              "display": "7/20",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 20
+              },
+              "display": "19/20",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q05",
+      "nodeId": "FRAC-7.02",
+      "band": "standard",
+      "templateId": "FRAC-7.02/t-std-coprime",
+      "kind": "plain",
+      "wording": "Find the sum of",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 2,
+          "d": 5
+        },
+        "y": {
+          "w": 0,
+          "n": 1,
+          "d": 8
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the sum of 2/5 and 1/8.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 21,
+              "d": 40
+            },
+            "display": "21/40",
+            "display_sup": "21/40"
+          },
+          "accepted": [
+            "21/40",
+            "0.525",
+            "0.5250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 13
+              },
+              "display": "3/13",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 40
+              },
+              "display": "3/40",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 40
+              },
+              "display": "17/40",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q06",
+      "nodeId": "FRAC-7.02",
+      "band": "standard",
+      "templateId": "FRAC-7.02/t-std-lcm-needed",
+      "kind": "plain",
+      "wording": "Add",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 5,
+          "d": 8
+        },
+        "y": {
+          "w": 0,
+          "n": 7,
+          "d": 12
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Add 5/8 and 7/12.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 29,
+              "d": 24
+            },
+            "display": "1 5/24",
+            "display_sup": "1 5/24"
+          },
+          "accepted": [
+            "29/24",
+            "1 5/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q07",
+      "nodeId": "FRAC-7.02",
+      "band": "standard",
+      "templateId": "FRAC-7.02/t-std-improper",
+      "kind": "plain",
+      "wording": "Give the answer as an improper fraction",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 5,
+          "d": 6
+        },
+        "y": {
+          "w": 0,
+          "n": 3,
+          "d": 10
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Add 5/6 and 3/10. Give your answer as an improper fraction.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 15
+            },
+            "display": "1 2/15",
+            "display_sup": "1 2/15"
+          },
+          "accepted": [
+            "17/15",
+            "1 2/15"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 15
+              },
+              "display": "4/15",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 15
+              },
+              "display": "14/15",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q08",
+      "nodeId": "FRAC-7.02",
+      "band": "standard",
+      "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+      "kind": "plain",
+      "wording": "Add",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 3,
+          "n": 1,
+          "d": 2
+        },
+        "y": {
+          "w": 3,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Add 3 1/2 and 3 1/4.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 4
+            },
+            "display": "6 3/4",
+            "display_sup": "6 3/4"
+          },
+          "accepted": [
+            "27/4",
+            "6 3/4",
+            "6.75",
+            "6.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 3
+              },
+              "display": "6 1/3",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 2
+              },
+              "display": "6 1/2",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q09",
+      "nodeId": "FRAC-7.02",
+      "band": "standard",
+      "templateId": "FRAC-7.02/t-std-mixed-carry",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 2,
+          "n": 5,
+          "d": 6
+        },
+        "y": {
+          "w": 4,
+          "n": 3,
+          "d": 8
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2 5/6 + 4 3/8. Give your answer as a mixed number.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 173,
+              "d": 24
+            },
+            "display": "7 5/24",
+            "display_sup": "7 5/24"
+          },
+          "accepted": [
+            "173/24",
+            "7 5/24"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46,
+                "d": 7
+              },
+              "display": "6 4/7",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 3
+              },
+              "display": "6 1/3",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 167,
+                "d": 24
+              },
+              "display": "6 23/24",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.02/q10",
+      "nodeId": "FRAC-7.02",
+      "band": "exam",
+      "templateId": "FRAC-7.02/t-exam-three-mixed",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 2,
+          "n": 1,
+          "d": 2
+        },
+        "y": {
+          "w": 1,
+          "n": 1,
+          "d": 3
+        },
+        "z": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2 1/2 + 1 1/3 + 3/4, giving your answer as a mixed number.",
+          "marks": 3,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 55,
+              "d": 12
+            },
+            "display": "4 7/12",
+            "display_sup": "4 7/12"
+          },
+          "accepted": [
+            "55/12",
+            "4 7/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 9
+              },
+              "display": "3 5/9",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 41,
+                "d": 12
+              },
+              "display": "3 5/12",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 6
+              },
+              "display": "3 5/6",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "FRAC-7.02/q11",
+      "nodeId": "FRAC-7.02",
+      "band": "exam",
+      "templateId": "FRAC-7.02/t-exam-walk-word",
+      "kind": "word",
+      "wording": "How much altogether",
+      "context": "walk",
+      "params": {
+        "name": "Wanjiru",
+        "x": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "y": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiru walks 3/4 km to school, then 2/3 km to the shop. How far does Wanjiru walk altogether? (Leave out the units when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 12
+            },
+            "display": "1 5/12",
+            "display_sup": "1 5/12"
+          },
+          "accepted": [
+            "17/12",
+            "1 5/12"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 7
+              },
+              "display": "5/7",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 12
+              },
+              "display": "5/12",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 12
+              },
+              "display": "11/12",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "FRAC-7.02/q12",
+      "nodeId": "FRAC-7.02",
+      "band": "exam",
+      "templateId": "FRAC-7.02/t-exam-hence-mixed",
+      "kind": "plain",
+      "wording": "Add",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 3,
+          "n": 5,
+          "d": 8
+        },
+        "y": {
+          "w": 2,
+          "n": 3,
+          "d": 4
+        },
+        "z": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Add 3 5/8 and 2 3/4. Give your answer as a mixed number.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 51,
+              "d": 8
+            },
+            "display": "6 3/8",
+            "display_sup": "6 3/8"
+          },
+          "accepted": [
+            "51/8",
+            "6 3/8",
+            "6.375",
+            "6.3750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 3
+              },
+              "display": "5 2/3",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, work out 3 5/8 + 2 3/4 + 1/2.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 55,
+              "d": 8
+            },
+            "display": "6 7/8",
+            "display_sup": "6 7/8"
+          },
+          "accepted": [
+            "55/8",
+            "6 7/8",
+            "6.875",
+            "6.8750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 79,
+                "d": 14
+              },
+              "display": "5 9/14",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 8
+              },
+              "display": "6 1/8",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 2
+              },
+              "display": "6 1/2",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "FRAC-7.02/q13",
+      "nodeId": "FRAC-7.02",
+      "band": "exam",
+      "templateId": "FRAC-7.02/t-exam-three-proper",
+      "kind": "plain",
+      "wording": "Find the sum of",
+      "context": null,
+      "params": {
+        "x": {
+          "w": 0,
+          "n": 1,
+          "d": 2
+        },
+        "y": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        },
+        "z": {
+          "w": 0,
+          "n": 5,
+          "d": 12
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the sum of 1/2, 3/4 and 5/12. Give your answer as a mixed number.",
+          "marks": 3,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 3
+            },
+            "display": "1 2/3",
+            "display_sup": "1 2/3"
+          },
+          "accepted": [
+            "5/3",
+            "1 2/3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.02/m1",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "FRAC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "3/4",
+              "mistakeId": "FRAC-7.02/m2",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 6
+              },
+              "display": "1 1/6",
+              "mistakeId": "FRAC-7.02/m3",
+              "reveals": [
+                "FRAC-7.01"
+              ],
+              "failingStep": "FRAC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}
