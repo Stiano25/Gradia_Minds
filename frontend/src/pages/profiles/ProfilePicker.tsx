@@ -21,6 +21,9 @@ export const ProfilePicker = () => {
   const [selectedProfile, setSelectedProfile] = useState<FamilyProfile | null>(null)
   const [showAddChildModal, setShowAddChildModal] = useState(false)
   const [showSetupParentPinModal, setShowSetupParentPinModal] = useState(false)
+  const [showParentPinForChild, setShowParentPinForChild] = useState(false)
+  // Parent profile token from the PIN check, kept in memory only, used to create children
+  const [parentUnlockToken, setParentUnlockToken] = useState<string | null>(null)
 
   // Add child form state
   const [childName, setChildName] = useState('')
@@ -102,9 +105,56 @@ export const ProfilePicker = () => {
     }
   }
 
+  // Adding a child needs the parent PIN first (backend requires a parent profile token)
+  const handleAddChildClick = () => {
+    if (!parentProfile || !parentProfile.hasPin) {
+      setShowSetupParentPinModal(true)
+      return
+    }
+    if (parentUnlockToken) {
+      setShowAddChildModal(true)
+      return
+    }
+    setShowParentPinForChild(true)
+  }
+
+  const handleParentPinForChild = async (pin: string) => {
+    if (!parentProfile) return { success: false }
+    try {
+      const res = await api.profiles.enterProfile(parentProfile.id, pin)
+      const token = res.profileToken || res.token
+      if (res.success && token) {
+        setParentUnlockToken(token)
+        setShowParentPinForChild(false)
+        setChildError(null)
+        setShowAddChildModal(true)
+        return { success: true }
+      }
+      return {
+        success: false,
+        message: res.message,
+        locked: res.locked,
+        remainingAttempts: res.remainingAttempts,
+      }
+    } catch (err: any) {
+      return {
+        success: false,
+        message: err.message || 'Failed to check parent PIN',
+        locked: err.status === 423 || err.locked,
+        remainingAttempts: err.remainingAttempts,
+      }
+    }
+  }
+
   const handleCreateChild = async (e: React.FormEvent) => {
     e.preventDefault()
     setChildError(null)
+
+    if (!parentUnlockToken) {
+      setShowAddChildModal(false)
+      setShowParentPinForChild(true)
+      return
+    }
 
     if (!childName.trim()) return setChildError('Child name is required')
     if (!/^\d{4}$/.test(childPin)) return setChildError('PIN must be exactly 4 digits')
@@ -121,13 +171,19 @@ export const ProfilePicker = () => {
         avatar: childAvatar,
         pin: childPin,
         consent: true,
-      })
+      }, parentUnlockToken)
 
       setShowAddChildModal(false)
       setChildName('')
       setChildPin('')
       await loadProfiles()
     } catch (err: any) {
+      if (err.status === 401 || err.status === 403) {
+        // Parent unlock expired or was rejected: ask for the PIN again next time
+        setParentUnlockToken(null)
+        setChildError('Please close this and tap Add Child again to re-enter the parent PIN.')
+        return
+      }
       setChildError(err.message || 'Failed to create child profile')
     } finally {
       setSubmittingChild(false)
@@ -252,7 +308,7 @@ export const ProfilePicker = () => {
               <motion.button
                 whileHover={{ y: -5, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => setShowAddChildModal(true)}
+                onClick={handleAddChildClick}
                 className="bg-white/80 hover:bg-white rounded-3xl p-5 sm:p-6 border-2 border-dashed border-indigo-200 hover:border-indigo-400 flex flex-col items-center justify-center text-center cursor-pointer shadow-xs transition-all min-h-[190px]"
               >
                 <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mb-3">
@@ -306,6 +362,23 @@ export const ProfilePicker = () => {
               profileName="Parent Security Setup"
               onComplete={handleSetupParentPin}
               onCancel={() => setShowSetupParentPinModal(false)}
+            />
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* MODAL 2b: Parent PIN check before adding a child */}
+      <AnimatePresence>
+        {showParentPinForChild && parentProfile && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+            <PinPad
+              title="Enter Parent PIN"
+              subtitle="Only a parent can add a child profile"
+              profileName="👨‍👩‍👧 Parent Access"
+              isLocked={parentProfile.isLocked}
+              lockedUntil={parentProfile.lockedUntil}
+              onComplete={handleParentPinForChild}
+              onCancel={() => setShowParentPinForChild(false)}
             />
           </div>
         )}
