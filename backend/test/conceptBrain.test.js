@@ -2,14 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const require = createRequire(import.meta.url);
 const brainDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'concept-brain');
-const { validate, loadData } = require('../concept-brain/validate.js');
-const { build } = require('../concept-brain/build.js');
-const brain = require('../concept-brain/index.js');
+import { validate, loadData } from '../concept-brain/validate.js';
+import { build } from '../concept-brain/build.js';
+import * as brain from '../concept-brain/index.js';
 
 const real = loadData(brainDir);
 const copy = () => structuredClone(real);
@@ -37,12 +35,20 @@ test('the JSON files are exactly what build.js produces from the source', () => 
   same('word-roles.json', out.roles);
 });
 
-test('without its exceptions the real data fails (the exceptions are the only reason it passes)', () => {
+test('validator rejects a mark colour below 3:1 contrast', () => {
   const d = copy();
-  d.exceptions = [];
+  d.roles.find((r) => r.id === 'total-or-whole').markColour = '#E69F00';
   const r = validate(d);
   assert.equal(r.ok, false);
-  assert.ok(codes(r).includes('rising'));
+  assert.ok(codes(r).includes('word-roles'));
+});
+
+test('validator rejects a gap stub missing from the generated report', () => {
+  const d = copy();
+  d.gapReport = d.gapReport.replace(/^\| ROOT-[^\n]*\n/m, '');
+  const r = validate(d);
+  assert.equal(r.ok, false);
+  assert.ok(codes(r).includes('gap-report'));
 });
 
 test('validator catches a cycle', () => {

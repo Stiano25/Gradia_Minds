@@ -1,13 +1,14 @@
-'use strict';
 // Concept brain validator.
 //   node concept-brain/validate.js [--json]
 // Exit code 1 when there is at least one ERROR. Warnings never fail.
 // This file does NOT import build.js: it parses source/*.md with its own small parser.
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIR = __dirname;
+const HERE = fileURLToPath(import.meta.url);
+const DIR = path.dirname(HERE);
 
 const EXPECTED_CODES = [
   'WHL', 'FRAC', 'DEC', 'INT', 'POW', 'RATIO', 'ALGEX', 'LINEQ', 'INEQ', 'GRAPH',
@@ -33,6 +34,7 @@ function loadData(dir) {
     edges: rd('edges.json'),
     seeds: rd('mistake-seeds.json'),
     roles: rd('word-roles.json'),
+    gapReport: fs.existsSync(path.join(DIR, 'gap-stubs-report.md')) ? fs.readFileSync(path.join(DIR, 'gap-stubs-report.md'), 'utf8') : null,
     exceptions: rd('validation-exceptions.json'),
     crossMap: rd('cross-link-map.json'),
     sources: {
@@ -137,6 +139,16 @@ function stripName(raw) {
 // ---------------------------------------------------------------------------
 // Validation
 // ---------------------------------------------------------------------------
+
+function luminance(hex) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
 
 function validate(data) {
   const errors = [];
@@ -549,6 +561,17 @@ function validate(data) {
     }
   });
 
+  // ---- gap stub report ----------------------------------------------------
+  {
+    const gaps = nodes.filter((n) => n && n.kind === 'root' && n.gap === true).map((n) => n.id);
+    if (!data.gapReport) err('gap-report', 'gap-stubs-report.md is missing (run build.js)');
+    else {
+      const listed = new Set([...data.gapReport.matchAll(/^\| (ROOT-[^ ]+) \|/gm)].map((m) => m[1]));
+      for (const g of gaps) if (!listed.has(g)) err('gap-report', `gap stub ${g} is not in gap-stubs-report.md`, [g]);
+      for (const g of listed) if (!gaps.includes(g)) err('gap-report', `gap-stubs-report.md lists ${g}, which is not a gap stub`, [g]);
+    }
+  }
+
   // ---- 6. word roles -----------------------------------------------------
   if (roles.length !== 7) err('word-roles', `expected 7 word roles, found ${roles.length}`);
   {
@@ -561,6 +584,15 @@ function validate(data) {
       if (!r) return;
       if (isStr(r.colour) && !/^#[0-9A-Fa-f]{6}$/.test(r.colour)) err('word-roles', `${w} (${r.id}): colour "${r.colour}" is not a valid #RRGGBB hex`);
       if (isStr(r.id) && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.id)) err('word-roles', `${w}: id "${r.id}" is not kebab-case`);
+      if (r.id !== 'not-useful') {
+        if (!isStr(r.markColour) || !/^#[0-9A-Fa-f]{6}$/.test(r.markColour)) err('word-roles', `${w} (${r.id}): markColour must be a #RRGGBB hex`);
+        else {
+          for (const [bg, label] of [['#FFFFFF', 'white'], ['#FAF7F0', 'cream']]) {
+            const cr = contrast(r.markColour, bg);
+            if (cr < 3) err('word-roles', `${r.id}: markColour ${r.markColour} has contrast ${cr.toFixed(2)}:1 on ${label}, below the WCAG 3:1 needed for marks`);
+          }
+        }
+      }
       const c = isStr(r.colour) ? r.colour.toUpperCase() : null;
       if (c) {
         if (colours.has(c)) err('word-roles', `duplicate colour ${c}`);
@@ -673,6 +705,6 @@ function main() {
   process.exit(result.ok ? 0 : 1);
 }
 
-if (require.main === module) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === HERE) main();
 
-module.exports = { validate, loadData, parseSource, formatReport };
+export { validate, loadData, parseSource, formatReport };

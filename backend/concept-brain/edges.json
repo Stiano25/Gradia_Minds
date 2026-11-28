@@ -1272,12 +1272,6 @@
     "note": null
   },
   {
-    "from": "INT-9.03",
-    "to": "GRAPH-8.05",
-    "type": "soft",
-    "note": null
-  },
-  {
     "from": "GRAPH-8.04",
     "to": "GRAPH-8.06",
     "type": "hard",
@@ -1665,12 +1659,6 @@
     "from": "INTEREST-8.04",
     "to": "INTEREST-8.05",
     "type": "hard",
-    "note": null
-  },
-  {
-    "from": "POW-9.03",
-    "to": "INTEREST-8.05",
-    "type": "soft",
     "note": null
   },
   {
@@ -2097,12 +2085,6 @@
     "from": "MOTION-7.02",
     "to": "MOTION-7.03",
     "type": "hard",
-    "note": null
-  },
-  {
-    "from": "RATIO-8.04",
-    "to": "MOTION-7.03",
-    "type": "soft",
     "note": null
   },
   {
@@ -2739,6 +2721,12 @@
     "from": "RATIO-8.01",
     "to": "RATIO-8.03",
     "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.03",
+    "to": "RATIO-8.04",
+    "type": "soft",
     "note": null
   },
   {

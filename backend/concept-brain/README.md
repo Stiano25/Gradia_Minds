@@ -13,7 +13,7 @@ Words: family = one staircase for one concept; node = one small skill on it; lev
 | `families.json`, `nodes.json`, `edges.json`, `mistake-seeds.json`, `word-roles.json` | Generated. Do not edit by hand. |
 | `validation-exceptions.json` | Reasoned exceptions to the validator (start empty). |
 | `build.js`, `validate.js`, `index.js` | Build script, validator, read-only query API. |
-| `package.json` | Marks this folder as CommonJS (the backend itself is ES modules). |
+| `gap-stubs-report.md` | Generated list of the gap stubs (skills assumed but not taught) for review. |
 
 ## Rebuild and validate
 
@@ -46,6 +46,8 @@ The prefix is the family name without its trailing bracket, as the ladders write
 - `word-roles.json`: `{ id, name, meaning, example, colour, mark }`, the seven roles.
 - `validation-exceptions.json`: `{ rule: "rising" | "cycle", from, to, reason }`. `rising` allows one edge to break the grade/order rule. `cycle` leaves one soft edge out of the cycle check. Both are listed in the validator report.
 
-## Query API (`index.js`, CommonJS, pure after load)
+## Query API (`index.js`, ES modules, pure after load)
 
 `getNode(id)`, `getFamily(id)`, `ladder(familyId)`, `prerequisites(id, { type })` and `dependents(id, { type })` (return edge records, `type` optional), `allPrerequisites(id)` (hard only, transitive, prerequisites first), `stepDownPath(id)` (hard prerequisites nearest first, roots last), `mistakeSeeds(familyId)`, `wordRoles()`. Returned objects are frozen.
+
+Word roles carry `colour` (fills and highlights, Okabe-Ito) and `markColour` (lines, circles, boxes; at least 3:1 contrast on white and on #FAF7F0, checked by the validator).

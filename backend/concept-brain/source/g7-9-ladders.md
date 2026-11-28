@@ -107,7 +107,7 @@ KICD: 8: 1.5 · 9: 1.4
 | 8.1 | Express a ratio in simplest form | Whole numbers and factors: GCD by the factor method (H) |
 | 8.2 | Express a fraction as a ratio and a ratio as a fraction | 8.1 (H); Fractions: compare fractions (S) |
 | 8.3 | Compare ratios | 8.1 (H); Fractions: compare fractions (H) |
-| 8.4 | Identify and work out rates (price per kg, km per litre) | 8.1 (S); Whole numbers and factors: operations on large whole numbers (H) |
+| 8.4 | Identify and work out rates (price per kg, km per litre) | 8.1 (S); Whole numbers and factors: operations on large whole numbers (H); Time, distance, speed and motion: speed (S) |
 | 8.5 | Divide a quantity in a given ratio | 8.2 (H); Fractions: multiply a fraction by a whole number (H) |
 | 8.6 | Increase or decrease a quantity in a given ratio | 8.5 (H) |
 | 8.7 | Percentage change (increase and decrease) | 8.6 (S); G1-6 root: percentage of a quantity (H); Decimals: multiply a decimal by a whole number (S) |
@@ -186,7 +186,7 @@ Sub-strands: 8: 4.2 · 9: 4.1, 2.2. G9 4.1 "plot points" and "straight-line grap
 | 8.2 | Read the coordinates of a point | 8.1 (H) |
 | 8.3 | Plot a point from its coordinates | 8.2 (H) |
 | 8.4 | Choose a scale for the axes | 8.3 (H); Data: scales (S) |
-| 8.5 | Complete a table of values for a linear equation | 8.3 (H); Algebraic expressions: evaluate by substitution (H); Integers: operations with negatives (S) |
+| 8.5 | Complete a table of values for a linear equation | 8.3 (H); Algebraic expressions: evaluate by substitution (H) |
 | 8.6 | Draw a linear graph from a table of values | 8.4, 8.5 (H) |
 | 8.7 | Read values from a linear graph (real-life use) | 8.6 (H) |
 | 8.8 | Solve simultaneous equations graphically | 8.6 (H); Linear equations: equations in two unknowns (H) |
@@ -325,7 +325,7 @@ Sub-strands: 7: 3.5 · 9: 3.4.
 |---|---|---|
 | 7.1 | Convert units of time (seconds, minutes, hours, days) | G1-6 root: telling time and time units (H) |
 | 7.2 | Convert units of distance (km, m, cm) | Length and perimeter: convert length units (H); Decimals: multiply and divide by 1000 (H) |
-| 7.3 | Speed = distance ÷ time (km/h) | 7.1, 7.2 (H); Ratio, rates, proportion, percentages: rate as an amount per unit (S) |
+| 7.3 | Speed = distance ÷ time (km/h) | 7.1, 7.2 (H) |
 | 7.4 | Find distance or time from speed | 7.3 (H); Linear equations: solve (S) |
 | 7.5 | Speed in m/s | 7.3 (H) |
 | 7.6 | Convert km/h to m/s | 7.5, 7.1, 7.2 (H) |
@@ -420,7 +420,7 @@ Not app-testable: none.
 | 8.2 | Simple interest I = PRT (time in whole years) | 8.1 (H); Ratio, rates, proportion, percentages: percentage of a quantity (H) |
 | 8.3 | Simple interest: find principal, rate or time | 8.2 (H); Linear equations: solve for the unknown (H) |
 | 8.4 | Compound interest year by year, up to 3 years | 8.2 (H) |
-| 8.5 | Compound interest by the formula A = P(1 + r/100)^n | 8.4 (H); Powers and roots: powers as repeated multiplication (S) |
+| 8.5 | Compound interest by the formula A = P(1 + r/100)^n | 8.4 (H) |
 | 8.6 | Use a calculator for money calculations (powers, brackets, rounding to cents) | 8.5 (H); Decimals: rounding (H) |
 | 8.7 | Appreciation of value, up to 3 years | 8.5 (H) |
 | 8.8 | Depreciation of value, up to 3 years | 8.7 (H) |

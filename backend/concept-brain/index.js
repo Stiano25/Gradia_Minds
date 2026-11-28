@@ -1,11 +1,13 @@
-'use strict';
 // Concept brain: read-only query API. Loads the JSON files once; every function is pure.
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
 
 function load(name) {
-  return JSON.parse(fs.readFileSync(path.join(__dirname, name), 'utf8'));
+  return JSON.parse(fs.readFileSync(path.join(DIR, name), 'utf8'));
 }
 
 function deepFreeze(x) {
@@ -123,7 +125,7 @@ function wordRoles() {
   return ROLES.slice();
 }
 
-module.exports = {
+export {
   getNode,
   getFamily,
   ladder,
