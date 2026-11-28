@@ -30,6 +30,8 @@ export interface ScreenChoice {
   ok?: boolean
   /** Why this choice is right or wrong. Shown after the learner picks it. */
   why: string
+  /** Reading-first pilot: a wrong answer only someone who did not read the instruction would pick. Lure screens only. */
+  lure?: boolean
 }
 
 export type TileColor = 'green' | 'yellow' | 'plum'
@@ -63,6 +65,12 @@ export interface TileNote {
 
 /** One "understand first" I do screen: one idea, one instruction line, Next to move on. */
 export interface IDoScreen {
+  /** Optional screen id. Needed on lure screens and their twins; shown in the review log. */
+  id?: string
+  /** Reading-first pilot: this screen has a lure choice (see `check.choices[].lure`). It is logged, never scored. */
+  lure?: boolean
+  /** Reading-first pilot: this is the plain twin (same kind of task, no lure) of the lure screen with this id. */
+  twinOf?: string
   /** The single plain instruction line, always shown first. */
   instruction: string
   /** Optional short explanation lines. */

@@ -327,6 +327,39 @@ function validateTileLesson(screens, id, warnings) {
   must(handsOn, `${id}: needs at least one build or join screen`);
 }
 
+// ---------- reading-first pilot: lure and twin screens (see UNDERSTAND-FIRST-SCREENS.md) ----------
+// A lure screen has a wrong answer that only someone who did not read the instruction would pick (choice.lure).
+// Its twin asks the same kind of thing in plain words with no lure. The player logs the pair; it never scores them.
+function validateReadScreen(sc, at) {
+  must(sc.id === undefined || isStr(sc.id), `${at}: id must be a non-empty string`);
+  must(sc.lure === undefined || typeof sc.lure === 'boolean', `${at}: lure must be true or false`);
+  must(sc.twinOf === undefined || isStr(sc.twinOf), `${at}: twinOf must be the id of a lure screen`);
+  const choices = sc.check?.choices || [];
+  const lureChoices = choices.filter((c) => c.lure !== undefined);
+  must(lureChoices.every((c) => c.lure === true && !c.ok), `${at}: choice.lure must be true and only on a wrong choice`);
+  if (sc.lure) {
+    must(isStr(sc.id), `${at}: a lure screen needs an id`);
+    must(sc.check && choices.some((c) => c.lure), `${at}: a lure screen needs a check with at least one lure choice`);
+    must(sc.twinOf === undefined, `${at}: a screen cannot be both a lure and a twin`);
+  } else {
+    must(lureChoices.length === 0, `${at}: choice.lure is only allowed on a lure screen`);
+  }
+  if (sc.twinOf !== undefined) must(sc.check, `${at}: a twin needs a check`);
+}
+
+function validateReadPairs(screens, id) {
+  const ids = new Set();
+  screens.forEach((s) => { if (s.id !== undefined) { must(!ids.has(s.id), `${id}: duplicate screen id ${s.id}`); ids.add(s.id); } });
+  for (const lure of screens.filter((s) => s.lure)) {
+    const twins = screens.filter((s) => s.twinOf === lure.id);
+    must(twins.length === 1, `${id}: lure screen ${lure.id} needs exactly one twin (found ${twins.length})`);
+  }
+  for (const tw of screens.filter((s) => s.twinOf !== undefined)) {
+    const target = screens.find((s) => s.id === tw.twinOf);
+    must(target && target.lure, `${id}: twinOf "${tw.twinOf}" is not a lure screen`);
+  }
+}
+
 export function validateBundle(b, warnings = []) {
   const id = b?.nodeId;
   for (const k of ['nodeId', 'title', 'why']) must(isStr(b[k]), `${id}: missing ${k}`);
@@ -352,7 +385,9 @@ export function validateBundle(b, warnings = []) {
         must((sc.check.question === undefined || isStr(sc.check.question)) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
       }
       validateTileScreen(sc, at, strict, longLines);
+      validateReadScreen(sc, at);
     });
+    validateReadPairs(b.iDoScreens, id);
     if (longLines.length) warnings.push(`${id}: ${longLines.length} on-screen lines are longer than ${MAX_WORDS} words (older style, not enforced)`);
     validateTileLesson(b.iDoScreens, id, warnings);
     must(b.iDoScreens.some((sc) => sc.check), `${id}: iDoScreens needs at least one check`);

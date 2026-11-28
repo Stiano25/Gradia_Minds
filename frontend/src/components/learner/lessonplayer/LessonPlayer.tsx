@@ -5,15 +5,19 @@ import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
 import { IDoScreens } from './IDoScreens'
 import { RouteLine } from './RouteLine'
+import { GlossLine, HearButton } from './ReadAid'
 import './tile.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
+import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
 
 interface Props {
   node: PlayerNode
   index: PlayerIndexEntry[]
+  /** How long the lesson file took to load (ms). Slow loads make the review log ignore timings. */
+  loadMs?: number | null
 }
 
 const primary =
@@ -51,9 +55,18 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
   )
 }
 
-export function LessonPlayer({ node, index }: Props) {
+export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const p = useLessonPlayer(node, index)
   const topRef = useRef<HTMLDivElement>(null)
+  // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
+  const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
+  const [helping, setHelpingState] = useState(isHelping)
+  const sessionStarted = useRef(false)
+  useEffect(() => {
+    if (sessionStarted.current) return
+    sessionStarted.current = true
+    startSession(node.nodeId, loadMs)
+  }, [node.nodeId, loadMs])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -137,6 +150,24 @@ export function LessonPlayer({ node, index }: Props) {
           </p>
           <h2 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-[#038A43]">The steps</h2>
           <StepBoxes steps={node.steps} />
+          {pilot && (
+            <div className="tl-helper">
+              <b>For a parent or helper</b>
+              <p>Before your child answers, ask what the top line wants them to do.</p>
+              <p>Wait, and do not give the answer.</p>
+              <label className="tl-switch">
+                <input
+                  type="checkbox"
+                  checked={helping}
+                  onChange={(e) => {
+                    setHelping(e.target.checked)
+                    setHelpingState(e.target.checked)
+                  }}
+                />
+                I'm helping today
+              </label>
+            </div>
+          )}
           <Dock el={dockEl}>
             <button type="button" className={primary} onClick={p.begin}>
               Start
@@ -221,7 +252,10 @@ export function LessonPlayer({ node, index }: Props) {
       {p.phase === 'youDo' && (
         <section>
           <p className="text-xs font-semibold uppercase tracking-wide text-[#038A43]">You do</p>
-          <p className="mt-1 text-[1.35rem] font-semibold leading-tight tracking-tight">{pp(node.youDoCheck.instruction ?? 'Work it out and type your answer.')}</p>
+          <div className="tl-instrrow">
+            <GlossLine text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} />
+            <HearButton text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} label="Hear the top line" />
+          </div>
           <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(node.youDoCheck.prompt)}</p>
           <AnswerInput
             value={p.input}
@@ -264,7 +298,10 @@ export function LessonPlayer({ node, index }: Props) {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
             {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
           </h2>
-          <p className="mt-1 text-[1.35rem] font-semibold leading-tight tracking-tight">{pp(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')}</p>
+          <div className="tl-instrrow">
+            <GlossLine text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} />
+            <HearButton text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} label="Hear the top line" />
+          </div>
           <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(weItem.prompt)}</p>
           {weItem.answer === null ? (
             <Dock el={dockEl}>
@@ -396,19 +433,19 @@ export function LessonPlayer({ node, index }: Props) {
               return (
                 <li
                   key={st.id}
-                  aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'no misses' : `${n} ${n === 1 ? 'miss' : 'misses'}`}`}
+                  aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'got it' : 'one to practise'}`}
                   className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold ${
                     n === 0 ? 'border-[#05BE55] bg-[#E7F9EE] text-[#038A43]' : 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F]'
                   }`}
                 >
-                  {i + 1} {n === 0 ? '\u2713' : `\u2717 ${n}`}
+                  {i + 1} {n === 0 ? '\u2713' : 'practise'}
                 </li>
               )
             })}
           </ol>
           {failedSteps.length > 0 && (
             <div className="mt-3">
-              <p className="text-base">Steps to look at again:</p>
+              <p className="text-base">Steps to practise:</p>
               <ul className="mt-2 list-disc pl-5">
                 {failedSteps.map((id) => {
                   const i = node.steps.findIndex((x) => x.id === id)

@@ -294,6 +294,52 @@
       }
     },
     {
+      "id": "same-base-twin",
+      "twinOf": "different-bases-lure",
+      "instruction": "Pick the pair with the same base.",
+      "check": {
+        "choices": [
+          {
+            "t": "3^2 × 4^2",
+            "why": "3 and 4 are different bases."
+          },
+          {
+            "t": "5^2 × 5^3",
+            "ok": true,
+            "why": "Yes. Both bases are 5."
+          },
+          {
+            "t": "2^3 × 6^3",
+            "why": "2 and 6 are different bases."
+          }
+        ]
+      }
+    },
+    {
+      "id": "different-bases-lure",
+      "lure": true,
+      "instruction": "Pick the pair with different bases.",
+      "check": {
+        "choices": [
+          {
+            "t": "6^2 × 6^3",
+            "lure": true,
+            "why": "Both bases are 6. That is the same, not different."
+          },
+          {
+            "t": "2^4 × 2^1",
+            "lure": true,
+            "why": "Both bases are 2. Same again."
+          },
+          {
+            "t": "4^3 × 7^3",
+            "ok": true,
+            "why": "Yes. 4 and 7 are different bases."
+          }
+        ]
+      }
+    },
+    {
       "instruction": "Spot the mistake.",
       "check": {
         "question": "Wanjiru wrote a^3 × a^2 = a^6. Is she right?",
@@ -331,6 +377,145 @@
           {
             "t": "a^6 is too small",
             "why": "It is actually too big: the row has 5 a's."
+          }
+        ]
+      }
+    },
+    {
+      "id": "each-twin",
+      "twinOf": "each-lure",
+      "instruction": "How many 3s do both groups make?",
+      "big": [
+        [
+          {
+            "t": "3",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "role": "base"
+          },
+          {
+            "t": "^4",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6",
+            "ok": true,
+            "why": "Yes. 2 threes and 4 threes make 6."
+          },
+          {
+            "t": "8",
+            "why": "2 × 4 = 8 is a slip. We add: 2 + 4."
+          },
+          {
+            "t": "5",
+            "why": "2 + 4 is 6, not 5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "each-lure",
+      "lure": true,
+      "instruction": "Each power is a group. How many 4s in all?",
+      "big": [
+        [
+          {
+            "t": "4",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "4",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2",
+            "lure": true,
+            "why": "2 is only the first group. Count both groups."
+          },
+          {
+            "t": "3",
+            "lure": true,
+            "why": "3 is only the second group. Count both groups."
+          },
+          {
+            "t": "5",
+            "ok": true,
+            "why": "Yes. 2 fours and 3 fours make 5."
+          },
+          {
+            "t": "6",
+            "why": "2 × 3 = 6 is a slip. We add: 2 + 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Why do we add the small numbers?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "They count the 2s, so we add the counts",
+            "ok": true,
+            "why": "Yes. 3 twos and 2 twos is 5 twos."
+          },
+          {
+            "t": "They sit on top of the 2s",
+            "why": "Where they sit does not matter. What they count does."
+          },
+          {
+            "t": "Adding is easier than multiplying",
+            "why": "The small numbers count the 2s. That is why we add."
           }
         ]
       }
@@ -395,6 +580,144 @@
           }
         ]
       ]
+    },
+    {
+      "id": "right-answer-twin",
+      "twinOf": "not-right-lure",
+      "instruction": "Pick the right answer.",
+      "big": [
+        [
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "a^5",
+            "ok": true,
+            "why": "Yes. 3 + 2 = 5."
+          },
+          {
+            "t": "a^6",
+            "why": "3 × 2 = 6 is the slip. We add: 3 + 2."
+          },
+          {
+            "t": "a^1",
+            "why": "3 − 2 = 1 is a slip. We add: 3 + 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-right-lure",
+      "lure": true,
+      "instruction": "Pick the one that is NOT right.",
+      "big": [
+        [
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^4",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "a^6",
+            "lure": true,
+            "why": "That one is right: 4 + 2 = 6. We want the one that is NOT right."
+          },
+          {
+            "t": "a×a×a×a×a×a",
+            "lure": true,
+            "why": "Six a’s: that is right too. We want the one that is NOT right."
+          },
+          {
+            "t": "a^8",
+            "ok": true,
+            "why": "Yes. 4 × 2 = 8 is a slip. The answer is a^6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "works-twin",
+      "twinOf": "not-works-lure",
+      "instruction": "Pick the pair the rule works for.",
+      "check": {
+        "choices": [
+          {
+            "t": "8^2 × 3^2",
+            "why": "8 and 3 are different bases."
+          },
+          {
+            "t": "4^3 × 4^2",
+            "ok": true,
+            "why": "Yes. Both bases are 4."
+          },
+          {
+            "t": "9^3 × 2^3",
+            "why": "9 and 2 are different bases."
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-works-lure",
+      "lure": true,
+      "instruction": "Pick the pair the rule does NOT work for.",
+      "check": {
+        "choices": [
+          {
+            "t": "5^3 × 5^1",
+            "lure": true,
+            "why": "Both bases are 5, so the rule works. We want the one that does NOT."
+          },
+          {
+            "t": "8^2 × 8^2",
+            "lure": true,
+            "why": "Both bases are 8, so the rule works. We want the one that does NOT."
+          },
+          {
+            "t": "7^2 × 9^2",
+            "ok": true,
+            "why": "Yes. 7 and 9 are different bases."
+          }
+        ]
+      }
     },
     {
       "instruction": "Stage done. Here is what you found.",

@@ -13,7 +13,7 @@ export function RouteLine({ stops, at, onJump, label }: Props) {
   const span = Math.max(1, stops - 1)
   const pct = (k: number) => `${(k / span) * 100}%`
   return (
-    <div className="tl-route" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={stops - 1} aria-valuenow={at}>
+    <div className={`tl-route ${stops > 14 ? 'dense' : ''}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={stops - 1} aria-valuenow={at}>
       <div className="track" />
       <div className="done" style={{ width: pct(at) }} />
       {Array.from({ length: stops }, (_, k) =>

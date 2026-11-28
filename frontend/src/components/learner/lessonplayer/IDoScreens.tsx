@@ -5,7 +5,10 @@ import type { StageApi } from './BuildJoin'
 import { NoteLayer } from './Notes'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
+import { GlossLine, HearButton } from './ReadAid'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { SLOW_LOAD_MS, currentSession, upsertRow } from '@/pages/learner/player/readLog'
+import type { ReadRow } from '@/pages/learner/player/readLog'
 import type { IDoScreen, ScreenPart } from '@/pages/learner/player/types'
 import './tile.css'
 
@@ -20,22 +23,6 @@ interface Props {
 }
 
 const isIdx = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
-
-/** The instruction enters word by word. Re-keyed whenever the text changes. */
-function Instruction({ text }: { text: string }) {
-  const words = pp(text).split(' ')
-  return (
-    <h2 className="tl-instr" aria-live="polite">
-      {words.map((w, i) => (
-        <span key={i}>
-          <span className="w" style={{ animationDelay: `${i * 45}ms` }}>
-            {w}
-          </span>{' '}
-        </span>
-      ))}
-    </h2>
-  )
-}
 
 /** The handwritten rule: green Caveat with an underline that draws itself. */
 function Rule({ text }: { text: string }) {
@@ -56,6 +43,16 @@ function Rule({ text }: { text: string }) {
 }
 
 let seq = 0
+let visits = 0
+
+/** What kind of task this screen is, for the review log. */
+const kindOf = (s: IDoScreen) =>
+  s.build ? 'build' : s.join ? 'join' : s.tap ? 'tap' : s.reveal ? 'reveal' : s.recap ? 'recap' : s.check ? 'check' : 'read'
+
+/** A correct first answer faster than this gets only the short reply, no extra praise. */
+const FAST_MS = 4000
+/** How long the gentle "read the top line again" highlight stays. */
+const REREAD_MS = 5000
 
 export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -80,6 +77,55 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
   const [values, setValues] = useState<Record<string, string>>({})
   const lastRef = useRef<HTMLDivElement>(null)
   const checkRef = useRef<HTMLDivElement>(null)
+  const instrRef = useRef<HTMLDivElement>(null)
+  const [reread, setReread] = useState(false)
+  const [praise, setPraise] = useState('')
+
+  // Review log: one row for this visit to the screen. Counts and one timing only; stored in this browser.
+  const rec = useRef<{ row: ReadRow; t0: number } | null>(null)
+  const log = (patch: Partial<ReadRow>) => {
+    const r = rec.current
+    if (!r) return
+    r.row = { ...r.row, ...patch, at: new Date().toISOString() }
+    upsertRow(r.row)
+  }
+  useEffect(() => {
+    const ses = currentSession()
+    if (!ses) return
+    if (!rec.current) {
+      const row: ReadRow = {
+        key: `${ses.sid}:${pos}:${++visits}`,
+        sid: ses.sid,
+        lesson: ses.lesson,
+        screenIdx: pos - 1,
+        screenId: screen.id ?? `s${pos}`,
+        kind: kindOf(screen),
+        lure: !!screen.lure,
+        twin: !!screen.twinOf,
+        firstTapMs: null,
+        first: 'none',
+        wrong: 0,
+        rereadShown: 0,
+        hear: 0,
+        gloss: 0,
+        hidden: false,
+        slowLoad: ses.loadMs !== null && ses.loadMs > SLOW_LOAD_MS,
+        at: new Date().toISOString(),
+    }
+    rec.current = { row, t0: performance.now() }
+    upsertRow(row)
+    }
+    const onVis = () => {
+      if (document.hidden && rec.current) log({ hidden: true })
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const firstTap = () => {
+    const r = rec.current
+    if (r && r.row.firstTapMs === null) log({ firstTapMs: Math.round(performance.now() - r.t0) })
+  }
 
   const rows = screen.big ?? []
   const hasActivity = !!(screen.build || screen.join || screen.recap)
@@ -110,6 +156,14 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
     setValue: (pid, v) => setValues((p) => ({ ...p, [pid]: v })),
     stageRoot: () => stageRef.current,
     done: () => setStageDone(true),
+  }
+
+  /** Gentle, unscored: after a lure answer the top line is highlighted. Every time it fires is counted. */
+  const showReread = () => {
+    setReread(true)
+    log({ rereadShown: (rec.current?.row.rereadShown ?? 0) + 1 })
+    instrRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+    window.setTimeout(() => setReread(false), REREAD_MS)
   }
 
   // Screen start: build counter at zero, authored notes and highlights, the rule when there is nothing to find first.
@@ -234,7 +288,14 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
   const eqProps = { size, hl, tapRole, onTap: onTapPart, onWrong: onWrongPart, rings: new Set(tapped) }
 
   return (
-    <section className="tl-root">
+    <section
+      className="tl-root"
+      onPointerDownCapture={(e) => {
+        const el = e.target as HTMLElement
+        if (el.closest('[data-nolog], .tl-next, .tl-back')) return
+        if (el.closest('button, .tl-base.tap, .tl-idx.tap, .tl-grp, .tl-tile')) firstTap()
+      }}
+    >
       <div className="tl-top">
         <p className="tl-label">
           I do · {pos} of {total}
@@ -245,7 +306,21 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
           </button>
         )}
       </div>
-      <Instruction key={say} text={say} />
+      <div ref={instrRef} className="tl-instrrow">
+        <GlossLine
+          key={say}
+          text={say}
+          animate
+          highlight={reread}
+          onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
+        />
+        <HearButton text={say} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
+      </div>
+      {reread && (
+        <p className="tl-readagain" role="status">
+          Read the top line again.
+        </p>
+      )}
 
       <div ref={stageRef} className="tl-stage">
         {screen.lines?.map((l, i) => (
@@ -288,7 +363,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
 
         {showCheck && screen.check && (
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-            {screen.check.question && <p className="tl-eq xs" style={{ textAlign: 'center' }}>{pp(screen.check.question)}</p>}
+            {screen.check.question && (
+              <div className="tl-qrow">
+                <p className="tl-eq xs" style={{ textAlign: 'center' }}>{pp(screen.check.question)}</p>
+                <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
+              </div>
+            )}
             <div className="tl-chips" role="group" aria-label="Choices">
               {screen.check.choices.map((c, i) => {
                 const isPicked = picked === i && !!c.ok
@@ -299,10 +379,18 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
                     type="button"
                     disabled={checkOk}
                     onClick={(e) => {
+                      const r = rec.current
+                      const ms = r ? Math.round(performance.now() - r.t0) : 0
+                      const firstAnswer = !r || r.row.first === 'none'
+                      if (r && firstAnswer) log({ first: c.ok ? 'correct' : c.lure ? 'lure' : 'other-wrong', firstTapMs: r.row.firstTapMs ?? ms })
                       setPicked(i)
                       if (!c.ok) {
+                        log({ wrong: (rec.current?.row.wrong ?? 0) + 1 })
                         setWrongSeen((w) => new Set(w).add(i))
                         replay(e.currentTarget, 'tl-shake')
+                        if (c.lure) showReread()
+                      } else {
+                        setPraise(!firstAnswer ? 'You worked it out.' : ms < FAST_MS ? '' : screen.lure ? 'Good reading.' : 'Nice thinking.')
                       }
                     }}
                     className={`tl-chip ${c.t.length > 8 ? 'small' : ''} ${isPicked ? 'picked' : wrong && !c.ok ? 'wrong' : ''}`}
@@ -313,8 +401,10 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
               })}
             </div>
             {picked !== null && (
-              <div role="status" className={`tl-note ${checkOk ? 'green' : 'red'}`}>
+              <div role="status" className={`tl-note ${checkOk ? 'green' : 'sun'}`}>
                 {pp(screen.check.choices[picked].why)}
+                {!checkOk && <span className="tl-kind">A mistake shows us what to practise.</span>}
+                {checkOk && praise && <span className="tl-kind">{praise}</span>}
               </div>
             )}
           </div>

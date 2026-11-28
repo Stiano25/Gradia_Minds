@@ -27,6 +27,10 @@ Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:ex
 | `highlights` | `[{ targets, tone: yellow/red }]`. Marker swipe over the parts. |
 | `result` | Parts that replace the `big` row after a right `check` (the raised part can have `rollTo`, so `^3+2` rolls to `5`). |
 | `rule` | `{ text, say? }`. The rule written by hand (green, `\n` for a new line) with a self-drawing underline. Shown after the check on the screen is right. Replaces any card. |
+| `id` | Optional screen id (unique in the lesson). Needed on lure screens and twins; the review log shows it. |
+| `lure` | `true` on a lure screen (reading-first pilot). Needs an `id`, a `check`, and at least one choice with `lure: true`. |
+| `twinOf` | On the plain twin: the `id` of its lure screen. A twin has a `check` and no lure choice. |
+| `check.choices[].lure` | `true` on a wrong choice that only someone who did not read the instruction would pick (for example the choice that works, when the instruction says "does NOT work"). Lure screens only; never on the right choice. |
 | `recap` | Last screen only. Exactly 3 checkpoints `{ text, targets, highlight?, tone?, side?, tilt?, show? }`, written one by one as notes on the maths in `big`, each highlighting its parts (`highlight` defaults to `targets`; `tone: red` gives a red highlight). `show` is the row of `big` that fades in first. |
 
 ## Rules (what the export checks, and what the author must also do)
@@ -44,3 +48,10 @@ A lesson is "tile style" once any screen uses `build`, `join`, `notes`, `highlig
 9. There is at least one `build` or `join` screen.
 10. No instruction line (or other on-screen line such as `build.done`, `join.right`, `rule.say`) is over 12 words. Older screens only get a warning.
 Also: worked examples use single digits only (ask Stiano first if a topic truly needs more); at least 4 examples (the lesson example, one the learner builds alone, one with letters, one where the rule breaks); predict before every reveal; include spot-the-mistake; wrong choices come from the mistake map and each says why. Fonts: Lexend instruction, Baloo 2 exercise, Caveat notes and rule, Encode Sans buttons.
+
+## Reading-first pilot: lure and twin screens (28 Nov 2026)
+Source: handover/learner-solutions-g7-9.md ranks 1 to 5. POW-9.04 is the pilot lesson (19 screens, 4 lure/twin pairs plus one explain-why check).
+11. Every `lure: true` screen has exactly one screen with `twinOf` pointing at it. The twin asks the same kind of thing in plain words with no lure (put the twin first so the log has a plain baseline). Duplicate ids, a `twinOf` that is not a lure screen, `choice.lure` on a right answer or on a non-lure screen, and a lure screen with no lure choice all fail the export.
+12. A lure is fair: the instruction really says what to do (for example "Pick the one that is NOT right"), and the lure choice is true for the plain version of the question. Keep the instruction to about 8 words (hard limit 12), use the same vocabulary as the twin, and vary only the sentence shape.
+13. Wrong-choice `why` lines are kind and short: say what is true, never "wrong" or a count. The player adds "A mistake shows us what to practise." itself.
+14. What the player does with them (browser only, no server): key words in an instruction (NOT, each, same, different, base, simplify and a few more, list in `ReadAid.tsx`) can be tapped for a one-line note; every instruction has an optional tap-to-hear button (browser speech, never autoplay); after a lure answer the top line is gently highlighted with "Read the top line again." (not scored, counted in the log). Per screen it logs the screen id, lure or twin, time to the first meaningful tap, first answer (correct, lure or other wrong), how often the re-read fired, hear and key-word taps, and whether the "I'm helping today" switch was on. Reviewers open the table with `#readlog` after the player address (for example `/learner/player/POW-9.04#readlog`) and can export it as JSON. A slow wrong answer is never labelled rushing, and timing is ignored after a slow load or when the page was in the background.
