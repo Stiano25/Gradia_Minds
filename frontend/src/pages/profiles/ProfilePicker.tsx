@@ -9,6 +9,9 @@ import { Logo } from '@/components/brand/Logo'
 import { PinPad } from '@/components/auth/PinPad'
 import { AvatarPicker, getAvatarEmoji } from '@/components/auth/AvatarPicker'
 
+// Admin accounts have no children: their own card unlocks the admin area
+const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as string) === 'admin'
+
 export const ProfilePicker = () => {
   const navigate = useNavigate()
   const { enterProfile, logout, initializeAuth } = useAuthStore()
@@ -65,7 +68,7 @@ export const ProfilePicker = () => {
 
   const handleProfileClick = (profile: FamilyProfile) => {
     // If parent has no PIN, set it up first
-    if (profile.role === 'parent' && !profile.hasPin) {
+    if ((profile.role === 'parent' || isAdminProfile(profile)) && !profile.hasPin) {
       setShowSetupParentPinModal(true)
       return
     }
@@ -79,7 +82,9 @@ export const ProfilePicker = () => {
 
     if (res.success) {
       setSelectedProfile(null)
-      if (selectedProfile.role === 'parent') {
+      if (isAdminProfile(selectedProfile)) {
+        navigate('/admin', { replace: true })
+      } else if (selectedProfile.role === 'parent') {
         navigate('/parent', { replace: true })
       } else {
         navigate('/learner', { replace: true })
@@ -199,7 +204,7 @@ export const ProfilePicker = () => {
           <Logo variant="horizontal" tone="light" className="h-8 sm:h-9 w-auto shrink-0" />
 
           <div className="flex items-center gap-1 sm:gap-3">
-            {parentProfile && parentProfile.hasPin && (
+            {parentProfile && parentProfile.hasPin && !isAdminProfile(parentProfile) && (
               <button
                 onClick={() => {
                   setSelectedProfile(parentProfile)
@@ -252,7 +257,8 @@ export const ProfilePicker = () => {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 w-full max-w-4xl">
             {profiles.map((profile) => {
-              const isParent = profile.role === 'parent'
+              const isAdmin = isAdminProfile(profile)
+              const isParent = profile.role === 'parent' || isAdmin
               const emoji = getAvatarEmoji(profile.avatar)
 
               return (
@@ -272,7 +278,7 @@ export const ProfilePicker = () => {
                     }`}
                   >
                     {isParent && <ShieldCheck className="w-3 h-3" />}
-                    {isParent ? 'Parent' : `Grade ${profile.grade || 7}`}
+                    {isAdmin ? 'Admin' : isParent ? 'Parent' : `Grade ${profile.grade || 7}`}
                   </span>
 
                   {/* Avatar Circle */}
@@ -300,7 +306,7 @@ export const ProfilePicker = () => {
             })}
 
             {/* Add Child Profile Card */}
-            {profiles.filter((p) => p.role === 'learner').length < 6 && (
+            {!isAdminProfile(parentProfile) && profiles.filter((p) => p.role === 'learner').length < 6 && (
               <motion.button
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.98 }}
@@ -338,7 +344,13 @@ export const ProfilePicker = () => {
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-brand-ink/60 backdrop-blur-xs">
             <PinPad
               title={`Enter PIN for ${selectedProfile.name}`}
-              profileName={selectedProfile.role === 'parent' ? 'Parent Access' : `Grade ${selectedProfile.grade} Learner`}
+              profileName={
+                isAdminProfile(selectedProfile)
+                  ? 'Admin Access'
+                  : selectedProfile.role === 'parent'
+                  ? 'Parent Access'
+                  : `Grade ${selectedProfile.grade} Learner`
+              }
               isLocked={selectedProfile.isLocked}
               lockedUntil={selectedProfile.lockedUntil}
               onComplete={handlePinSubmit}
@@ -353,9 +365,13 @@ export const ProfilePicker = () => {
         {showSetupParentPinModal && (
           <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-brand-ink/60 backdrop-blur-xs">
             <PinPad
-              title="Create parent 4-digit PIN"
-              subtitle="Lock payments & child management settings from your children"
-              profileName="Parent Security Setup"
+              title={isAdminProfile(parentProfile) ? 'Create your 4-digit admin PIN' : 'Create parent 4-digit PIN'}
+              subtitle={
+                isAdminProfile(parentProfile)
+                  ? 'You will enter this PIN each time you open the admin area'
+                  : 'Lock payments & child management settings from your children'
+              }
+              profileName={isAdminProfile(parentProfile) ? 'Admin Security Setup' : 'Parent Security Setup'}
               onComplete={handleSetupParentPin}
               onCancel={() => setShowSetupParentPinModal(false)}
             />
