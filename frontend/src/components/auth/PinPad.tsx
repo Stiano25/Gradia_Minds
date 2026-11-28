@@ -102,11 +102,11 @@ export const PinPad: React.FC<PinPadProps> = ({
   }
 
   return (
-    <div className="w-full max-w-sm mx-auto p-6 sm:p-8 bg-white rounded-3xl border-2 border-slate-200 shadow-xl relative text-center">
+    <div className="w-full max-w-sm mx-auto p-6 pb-8 sm:p-8 bg-white rounded-t-3xl sm:rounded-3xl border border-adm-line shadow-[0_24px_60px_-20px_rgba(20,17,31,.45)] relative text-center max-h-[95dvh] overflow-y-auto">
       {onCancel && (
         <button
           onClick={onCancel}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-full cursor-pointer transition-colors"
+          className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-adm-muted hover:text-brand-ink hover:bg-gradia-mint rounded-full cursor-pointer transition-colors"
           aria-label="Close"
         >
           <X className="w-5 h-5" />
@@ -114,25 +114,25 @@ export const PinPad: React.FC<PinPadProps> = ({
       )}
 
       {/* Lock Icon */}
-      <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 mx-auto flex items-center justify-center mb-4">
-        {lockedState ? <Clock className="w-6 h-6 text-rose-600 animate-pulse" /> : <Lock className="w-6 h-6" />}
+      <div className="w-12 h-12 rounded-2xl bg-gradia-mint border border-gradia-mint-dark text-gradia-deep mx-auto flex items-center justify-center mb-4">
+        {lockedState ? <Clock className="w-6 h-6 text-gradia-error-text animate-pulse" /> : <Lock className="w-6 h-6" />}
       </div>
 
-      <h3 className="text-xl font-black text-slate-900" style={{ fontFamily: 'Fredoka, sans-serif' }}>
+      <h3 className="font-display text-xl font-semibold text-brand-ink">
         {title}
       </h3>
-      {profileName && <p className="text-xs font-bold text-indigo-600 mt-0.5">{profileName}</p>}
-      <p className="text-xs text-slate-500 mt-1">
+      {profileName && <p className="text-xs font-semibold text-gradia-deep mt-0.5">{profileName}</p>}
+      <p className="text-xs text-adm-muted mt-1">
         {subtitle || (lockedState ? 'This profile is currently locked' : 'Enter your 4-digit security PIN')}
       </p>
 
       {/* Locked State Warning */}
       {lockedState ? (
-        <div className="mt-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs text-left flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+        <div className="mt-6 p-4 rounded-2xl bg-gradia-error-soft border border-gradia-error/30 text-gradia-error-text text-xs text-left flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-gradia-error-text shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">Profile Locked</p>
-            <p className="text-[11px] text-rose-700 mt-0.5">
+            <p className="text-[11px] text-gradia-error-text mt-0.5">
               5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.
             </p>
           </div>
@@ -152,8 +152,8 @@ export const PinPad: React.FC<PinPadProps> = ({
                   key={idx}
                   className={`w-4 h-4 rounded-full border-2 transition-all ${
                     filled
-                      ? 'bg-indigo-600 border-indigo-600 scale-110 shadow-sm'
-                      : 'bg-slate-100 border-slate-300'
+                      ? 'bg-gradia-green border-gradia-green scale-110 shadow-sm'
+                      : 'bg-gradia-grey-100 border-gradia-grey-300'
                   }`}
                 />
               )
@@ -167,7 +167,7 @@ export const PinPad: React.FC<PinPadProps> = ({
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mb-4 text-xs font-bold text-rose-600 flex items-center justify-center gap-1.5"
+                className="mb-4 text-xs font-semibold text-gradia-error-text flex items-center justify-center gap-1.5"
               >
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{error}</span>
@@ -176,8 +176,8 @@ export const PinPad: React.FC<PinPadProps> = ({
           </AnimatePresence>
 
           {attemptsRemaining !== null && attemptsRemaining > 0 && (
-            <p className="text-[11px] font-semibold text-amber-600 mb-3">
-              ⚠️ {attemptsRemaining} attempt{attemptsRemaining === 1 ? '' : 's'} remaining before lockout
+            <p className="text-[11px] font-semibold text-gradia-warning-text mb-3">
+              {attemptsRemaining} attempt{attemptsRemaining === 1 ? '' : 's'} remaining before lockout
             </p>
           )}
 
@@ -189,7 +189,7 @@ export const PinPad: React.FC<PinPadProps> = ({
                 type="button"
                 onClick={() => handleDigit(digit)}
                 disabled={submitting}
-                className="h-14 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-xl font-bold text-slate-800 hover:text-indigo-600 active:scale-95 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+                className="h-14 rounded-xl bg-white hover:bg-gradia-mint border border-adm-line hover:border-gradia-green active:bg-gradia-mint-dark text-xl font-semibold text-brand-ink active:scale-95 transition-all cursor-pointer shadow-adm-card disabled:opacity-50"
               >
                 {digit}
               </button>
@@ -199,7 +199,7 @@ export const PinPad: React.FC<PinPadProps> = ({
               type="button"
               onClick={handleClear}
               disabled={submitting || pin.length === 0}
-              className="h-14 rounded-2xl text-xs font-bold text-slate-500 hover:text-slate-800 active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-40"
+              className="h-14 rounded-xl text-xs font-semibold text-adm-muted hover:text-brand-ink active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-40"
             >
               Clear
             </button>
@@ -208,7 +208,7 @@ export const PinPad: React.FC<PinPadProps> = ({
               type="button"
               onClick={() => handleDigit('0')}
               disabled={submitting}
-              className="h-14 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-xl font-bold text-slate-800 hover:text-indigo-600 active:scale-95 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+              className="h-14 rounded-xl bg-white hover:bg-gradia-mint border border-adm-line hover:border-gradia-green active:bg-gradia-mint-dark text-xl font-semibold text-brand-ink active:scale-95 transition-all cursor-pointer shadow-adm-card disabled:opacity-50"
             >
               0
             </button>
@@ -217,7 +217,7 @@ export const PinPad: React.FC<PinPadProps> = ({
               type="button"
               onClick={handleBackspace}
               disabled={submitting || pin.length === 0}
-              className="h-14 rounded-2xl text-slate-500 hover:text-slate-800 active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-40"
+              className="h-14 rounded-xl text-adm-muted hover:text-brand-ink active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-40"
               aria-label="Backspace"
             >
               <Delete className="w-5 h-5" />
