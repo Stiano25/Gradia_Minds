@@ -2,7 +2,9 @@
 // Runs workedSteps on every question in POW-9.04 and checks the value the last step arrives at equals the stored answer.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { workedSteps } from '../src/pages/learner/player/workedSteps.ts'
+import { workedSteps, verifiedWorkedSteps } from '../src/pages/learner/player/workedSteps.ts'
+import { firstMissLead } from '../src/pages/learner/player/firstMissLead.ts'
+import { usesOnlyKnownTokens } from '../src/pages/learner/player/hint.ts'
 
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' }
 const norm = (t) => String(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '^' + [...m].map((c) => SUP[c]).join('')).replace(/\s+/g, '')
@@ -41,5 +43,37 @@ console.log(`worked steps: ${pass} of ${counted} band questions passed; weDo ite
 if (failed.length) {
   console.log(failed.join('\n'))
   console.log('fall back:', [...fellBack].join(', '))
+  process.exit(1)
+}
+
+// First-miss lead: for every band question and each of its distractors, the lead is generated without throwing and
+// never contains the final answer as a standalone value.
+const escRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+let leads = 0
+const leaks = []
+const samples = []
+for (const q of items.filter((x) => !x.tag.startsWith('weDo'))) {
+  const worked = verifiedWorkedSteps(q)
+  for (const d of q.distractors ?? []) {
+    const m = node.mistakes.find((x) => x.id === d.mistakeId)
+    const stepId = m?.stepId ?? d.failingStep ?? null
+    const did = m?.did && usesOnlyKnownTokens(m.did, q.prompt, d.value) ? m.did : undefined
+    const lead = firstMissLead({ prompt: q.prompt, wrote: d.value, did, matched: true, stepId, steps: node.steps, worked })
+    leads++
+    const text = norm([lead.open, lead.saw, lead.nudge].join(' ')).replace(/\u2014/g, ' ')
+    const wroteN = norm(d.value)
+    const bad = [q.answer, ...(q.accepted ?? [])].map(norm).filter(Boolean).filter((a) => {
+      // The learner's own wrong input is allowed to appear; remove it before looking for the answer.
+      const rest = text.split(wroteN).join(' ')
+      return new RegExp(`(?<![\\w^.+-])${escRe(a)}(?![\\w^]|\\.\\d)`).test(rest)
+    })
+    if (bad.length) leaks.push(`${q.tag} wrote ${d.value}: ${bad.join('|')} in "${[lead.open, lead.saw, lead.nudge].join(' ')}"`)
+    if (samples.length < 400) samples.push({ q: q.prompt, wrote: d.value, text: [lead.open, lead.saw, lead.stepNo ? `[Step ${lead.stepNo}]` : '', lead.nudge].filter(Boolean).join(' ') })
+  }
+}
+console.log(`first-miss leads: ${leads} generated, ${leaks.length} contain the answer`)
+if (process.env.SHOW_LEADS) for (const x of samples.filter((_, i) => i % 40 === 0)) console.log(JSON.stringify(x))
+if (leaks.length) {
+  console.log(leaks.join('\n'))
   process.exit(1)
 }

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { buildRoundHint, usesOnlyKnownTokens } from './hint'
+import { usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
+import { firstMissLead, leadText } from './firstMissLead'
+import type { Lead } from './firstMissLead'
 import { BANDS } from './types'
 import type { Band, PQ, PlayerIndexEntry, PlayerNode, WeDoItem } from './types'
 
@@ -19,6 +21,8 @@ export interface Feedback {
   text: string
   did?: string
   wrote?: string
+  /** First miss in a typed question: the handwritten teacher's note (kind 'wrong' only). */
+  lead?: Lead
 }
 
 /** The "Let's fix it" walkthrough shown instead of a plain reveal. idx = screens shown; one past the last step is the answer screen. */
@@ -281,11 +285,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     return i >= 0 ? `Check step ${i + 1}` : 'Have another look'
   }
 
-  function stepHint(stepId: string | null): string {
-    const i = node.steps.findIndex((x) => x.id === stepId)
-    return i >= 0 ? `Check step ${i + 1}: ${node.steps[i].label.trim().replace(/[.\s]+$/, '')}.` : 'Have another look.'
-  }
-
   function findMiss(input: string, q: { distractors: PQ['distractors']; form: string }, n: PlayerNode = node) {
     const d = q.distractors.find((x) => sameValue(x.value, input, q.form))
     if (!d) return null
@@ -294,6 +293,27 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const prereq =
       m?.prereqNodeId ?? n.steps.find((x) => x.id === stepId)?.prereq ?? n.prereqNodeId
     return { text: m?.feedback ?? stepIndexLabel(stepId), did: m?.did, stepId, prereq }
+  }
+
+  /** First-miss feedback: a handwritten note naming what the learner did, with this question's own numbers. */
+  function missFeedback(
+    q: { prompt: string; answer: string | null; accepted?: string[]; templateId?: string | null },
+    input: string,
+    miss: ReturnType<typeof findMiss>,
+    stepId: string | null,
+    n: PlayerNode = node
+  ): Feedback {
+    const did = miss?.did && usesOnlyKnownTokens(miss.did, q.prompt, input) ? miss.did : undefined
+    const lead = firstMissLead({
+      prompt: q.prompt,
+      wrote: input,
+      did,
+      matched: !!miss,
+      stepId,
+      steps: n.steps,
+      worked: verifiedWorkedSteps(q),
+    })
+    return { kind: 'wrong', text: leadText(lead), wrote: input, lead }
   }
 
   /** Walkthrough for a revealed question. Wrong step comes from the learner's wrong input (distractor/mistake match), else the first-miss step. Mistake text is only kept when it uses numbers already on screen. */
@@ -512,9 +532,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         findMiss(s.input, { distractors: c.distractors ?? [], form: c.form }) ??
         findMiss(s.input, { distractors: allDistractors, form: c.form })
       const stepId = miss?.stepId ?? first?.stepId ?? null
-      const text = miss?.text ?? 'Not quite. Let us work through it together.'
       set({
-        feedback: { kind: 'wrong', text, did: miss?.did, wrote: s.input },
+        feedback: missFeedback(c, s.input, miss, stepId),
         locked: true,
         activeStep: stepId,
         stepMisses: bumpStep(stepId, s.stepMisses),
@@ -536,7 +555,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       return set({
         weMisses: misses,
-        feedback: { kind: 'wrong', text: stepHint(item.stepId), wrote: s.input },
+        feedback: missFeedback(item, s.input, null, item.stepId),
         activeStep: item.stepId,
         stepMisses,
       })
@@ -558,16 +577,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         if (r.attempt === 0) {
           tally(ext.node.nodeId, true)
           const m = findMiss(s.input, q, ext.node)
-          const h = buildRoundHint({
-            did: m?.did,
-            stepNumber: m ? ext.node.steps.findIndex((x) => x.id === m.stepId) + 1 : null,
-            stepLabel: m ? (ext.node.steps.find((x) => x.id === m.stepId)?.label ?? null) : null,
-            prompt: q.prompt,
-            wrongAnswer: s.input,
-          })
           return set({
             round: { ...r, attempt: 1 },
-            feedback: { kind: 'wrong', text: (m ? h.text : 'Not quite.') + ' Try once more.', did: m ? h.did : undefined, wrote: s.input },
+            feedback: missFeedback(q, s.input, m, m?.stepId ?? null, ext.node),
             input: '',
           })
         }
@@ -592,14 +604,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       if (r.attempt === 0) {
         const miss = findMiss(s.input, q)
         const band = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
-        const si = miss?.stepId ? node.steps.findIndex((x) => x.id === miss.stepId) : -1
-        const hint = buildRoundHint({
-          did: miss?.did,
-          stepNumber: si >= 0 ? si + 1 : null,
-          stepLabel: si >= 0 ? node.steps[si].label : null,
-          prompt: q.prompt,
-          wrongAnswer: s.input,
-        })
         return set({
           round: {
             ...r,
@@ -613,7 +617,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
             lastMissStep: miss?.stepId ?? null,
           },
-          feedback: { kind: 'wrong', text: (miss ? hint.text : 'Not quite.') + ' Try once more.', did: miss ? hint.did : undefined, wrote: s.input },
+          feedback: missFeedback(q, s.input, miss, miss?.stepId ?? null),
           activeStep: miss?.stepId ?? null,
           stepMisses: bumpStep(miss?.stepId ?? null, s.stepMisses),
           prereqId: miss?.prereq ?? node.prereqNodeId,

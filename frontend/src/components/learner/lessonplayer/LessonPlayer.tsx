@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ListNumbers, WarningCircle } from '@phosphor-icons/react'
+import { ListNumbers, PencilSimple, WarningCircle } from '@phosphor-icons/react'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
@@ -34,6 +34,36 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
     if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
   }, [f])
   if (!f) return null
+  if (f.kind === 'wrong' && f.lead) {
+    const L = f.lead
+    const ink = { textAlign: 'left' as const, transform: 'none', color: '#14111F' }
+    return (
+      <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} className="mt-1">
+        <svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true" className="ml-8 block">
+          <g className="tl-annog">
+            <path d="M33 33 C 15 31, 8 19, 13 6" />
+            <path d="M5 14 L13 5 L21 12" />
+          </g>
+        </svg>
+        <p className="tl-note" style={{ ...ink, fontSize: '1.7rem', transform: 'rotate(-0.8deg)' }}>
+          {L.open} {pp(L.saw)}
+        </p>
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          {L.stepNo !== null && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
+              <ListNumbers size={18} weight="bold" aria-hidden />
+              Step {L.stepNo}
+            </span>
+          )}
+          <p className="tl-note" style={{ ...ink, fontSize: '1.7rem' }}>{pp(L.nudge)}</p>
+        </div>
+        <p className="tl-note mt-1 flex items-center gap-1.5" style={{ ...ink, fontSize: '1.7rem' }}>
+          <PencilSimple size={24} weight="bold" aria-hidden />
+          Have another go
+        </p>
+      </div>
+    )
+  }
   const tone =
     f.kind === 'correct'
       ? 'bg-[#E7F9EE] border-[#05BE55]'
