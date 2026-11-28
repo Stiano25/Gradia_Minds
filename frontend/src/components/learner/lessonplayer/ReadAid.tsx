@@ -28,7 +28,10 @@ export function speakable(text: string): string {
     .trim()
 }
 
-export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'
+/** Tap-to-hear is switched off until real recorded voices exist (browser speech sounds robotic). */
+export const HEAR_ENABLED = false
+
+export const canSpeak = () => HEAR_ENABLED && typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'
 
 /** Optional. Only ever called from a tap, never on its own. */
 export function speak(text: string) {
