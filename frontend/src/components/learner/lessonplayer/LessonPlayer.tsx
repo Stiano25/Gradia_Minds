@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { WarningCircle } from '@phosphor-icons/react'
+import { ListNumbers, WarningCircle } from '@phosphor-icons/react'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
@@ -70,16 +70,26 @@ function FixWalk({ fix }: { fix: Fix }) {
       <GlossLine text="Let's fix it step by step" />
       <ol className="mt-3 space-y-3">
         {fix.steps.slice(0, shown).map((st, i) => {
-          const slip = st.id === fix.stepId
+          const slip = i === fix.slipIdx
           return (
             <li
               key={st.id}
               className={`rounded-xl p-3 ${slip ? 'border-2 border-[#FFC81E] bg-[#FFF4CF] ring-2 ring-[#FFC81E]' : 'border border-gray-200 bg-white'}`}
             >
-              <p className="tl-label">Step {i + 1}</p>
-              <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
-                {pp(st.label)}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
+                  <ListNumbers size={18} weight="bold" aria-hidden />
+                  Step {i + 1}
+                </span>
+                <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                  {pp(st.label)}
+                </p>
+              </div>
+              {st.lines?.map((ln, k) => (
+                <p key={k} className="tl-note mt-1" style={{ textAlign: 'left', transform: 'none' }}>
+                  {pp(ln)}
+                </p>
+              ))}
               {slip && (
                 <div className="mt-2 flex items-start gap-2">
                   <WarningCircle size={26} weight="fill" aria-hidden className="mt-1 shrink-0 text-[#14111F]" />
@@ -369,6 +379,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             </Dock>
           ) : (
             <>
+              {p.weFix ? (
+                <FixWalk fix={p.weFix} />
+              ) : (
               <AnswerInput
                 value={p.input}
                 onChange={p.setInput}
@@ -381,7 +394,15 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 onRetry={() => p.setInput(p.input)}
                 dockEl={dockEl}
               />
-              {p.locked && (
+              )}
+              {p.locked && p.weFix && p.weFix.idx <= p.weFix.steps.length && (
+                <Dock el={dockEl}>
+                  <button type="button" className={primary} onClick={p.fixNext}>
+                    Next
+                  </button>
+                </Dock>
+              )}
+              {p.locked && !(p.weFix && p.weFix.idx <= p.weFix.steps.length) && (
                 <Dock el={dockEl}>
                   <button type="button" className={primary} onClick={p.next}>
                     {p.phase === 'practice'

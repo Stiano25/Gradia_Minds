@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { buildRoundHint, usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
+import { verifiedWorkedSteps } from './workedSteps'
 import { BANDS } from './types'
 import type { Band, PQ, PlayerIndexEntry, PlayerNode, WeDoItem } from './types'
 
@@ -25,7 +26,10 @@ export interface Fix {
   stepId: string | null
   did?: string
   text?: string
-  steps: { id: string; label: string }[]
+  /** One screen each. label is the short title; lines are the worked lines with the real numbers (when known). */
+  steps: { id: string; label: string; lines?: string[] }[]
+  /** Index in steps of the step where the learner slipped, or -1. */
+  slipIdx: number
   answer: string
   idx: number
 }
@@ -190,6 +194,8 @@ interface S {
   carry: ExtKind | null
   extNode: { kind: ExtKind; node: PlayerNode } | null
   fix: Fix | null
+  /** Same walkthrough for the Together and Practise typed questions. */
+  weFix: Fix | null
 }
 
 const reducedMotion = () =>
@@ -233,6 +239,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       carry: null,
       extNode: null,
       fix: null,
+      weFix: null,
     }
   })
 
@@ -296,12 +303,45 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const stepId = m?.stepId ?? d?.failingStep ?? fallbackStep
     if (!m && stepId) m = n.mistakes.find((x) => x.stepId === stepId)
     const safe = (t?: string | null) => (t && usesOnlyKnownTokens(t, q.prompt, input) ? t : undefined)
+    const worked = verifiedWorkedSteps(q)
+    const known = stepId && n.steps.some((x) => x.id === stepId) ? stepId : null
     return {
-      stepId: stepId && n.steps.some((x) => x.id === stepId) ? stepId : null,
+      stepId: known,
       did: safe(m?.did),
       text: safe(m?.feedback),
-      steps: n.steps.map((x) => ({ id: x.id, label: x.label })),
+      ...fixSteps(worked, known, n),
       answer: q.answer,
+      idx: 1,
+    }
+  }
+
+  /** Steps and slipped-step index: the worked steps with the real numbers, else the lesson's general steps. */
+  function fixSteps(worked: ReturnType<typeof verifiedWorkedSteps>, stepId: string | null, n: PlayerNode) {
+    if (worked) {
+      const short = stepId ? stepId.split('/').pop() : undefined
+      return {
+        steps: worked.map((w, i) => ({ id: `w${i}`, label: w.title, lines: w.lines })),
+        slipIdx: short ? worked.findIndex((w) => w.stepId === short) : -1,
+      }
+    }
+    return {
+      steps: n.steps.map((x) => ({ id: x.id, label: x.label })),
+      slipIdx: stepId ? n.steps.findIndex((x) => x.id === stepId) : -1,
+    }
+  }
+
+  /** Walkthrough for a Together / Practise question the learner missed twice. Never a bare answer. */
+  function buildWeFix(item: WeDoItem): Fix {
+    const worked = verifiedWorkedSteps({ prompt: item.prompt, answer: item.answer, accepted: item.accepted })
+    const own = node.steps.find((x) => x.id === item.stepId)
+    if (worked) {
+      return { stepId: own?.id ?? null, ...fixSteps(worked, own?.id ?? null, node), answer: item.answer ?? '', idx: 1 }
+    }
+    return {
+      stepId: own?.id ?? null,
+      steps: own ? [{ id: own.id, label: own.label }] : node.steps.map((x) => ({ id: x.id, label: x.label })),
+      slipIdx: own ? 0 : -1,
+      answer: item.answer ?? '',
       idx: 1,
     }
   }
@@ -492,7 +532,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
       if (misses >= 2) {
-        return set({ weMisses: misses, locked: true, feedback: { kind: 'reveal', text: `The answer is ${item.answer}.` }, stepMisses })
+        return set({ weMisses: misses, locked: true, feedback: null, weFix: buildWeFix(item), stepMisses })
       }
       return set({
         weMisses: misses,
@@ -596,14 +636,14 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     if (s.phase === 'practice') {
       const i = s.practiceIdx + 1
       if (!s.practice || i >= s.practice.length) return backToRound()
-      return set({ practiceIdx: i, weMisses: 0, input: '', feedback: null, locked: false, activeStep: s.practice[i].stepId })
+      return set({ practiceIdx: i, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: s.practice[i].stepId })
     }
     if (s.phase === 'weDo') {
       const i = s.weIdx + 1
       if (i >= node.weDo.length) {
-        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', feedback: null, locked: false, activeStep: null })
+        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', feedback: null, weFix: null, locked: false, activeStep: null })
       }
-      return set({ weIdx: i, weMisses: 0, input: '', feedback: null, locked: false, activeStep: node.weDo[i].stepId })
+      return set({ weIdx: i, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: node.weDo[i].stepId })
     }
     if (s.phase === 'round' && s.round) {
       const r = s.round
@@ -644,7 +684,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   const startPractice = () => {
     const items = practiceItems()
     if (!items.length) return
-    set({ phase: 'practice', practice: items, practiceIdx: 0, weMisses: 0, input: '', feedback: null, locked: false, activeStep: items[0].stepId })
+    set({ phase: 'practice', practice: items, practiceIdx: 0, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: items[0].stepId })
   }
   function backToRound() {
     const q = s.round?.current
@@ -652,6 +692,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       phase: 'round',
       practice: null,
       practiceIdx: 0,
+      weFix: null,
       input: '',
       locked: true,
       activeStep: null,
@@ -659,7 +700,16 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       fix: q && s.fix ? { ...s.fix, idx: s.fix.steps.length + 1 } : null,
     })
   }
-  const fixNext = () => setS((p) => (p.fix ? { ...p, fix: { ...p.fix, idx: p.fix.idx + 1 } } : p))
+  const fixNext = () =>
+    setS((p) =>
+      p.phase === 'weDo' || p.phase === 'practice'
+        ? p.weFix
+          ? { ...p, weFix: { ...p.weFix, idx: p.weFix.idx + 1 } }
+          : p
+        : p.fix
+          ? { ...p, fix: { ...p.fix, idx: p.fix.idx + 1 } }
+          : p
+    )
 
   const continueAfterStepDown = () => {
     if (s.round) setS((p) => proceed(p, p.round as RoundState))
