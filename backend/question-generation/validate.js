@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules } from './build.js';
+import { generateModule, lessonPath, TEMPLATES_DIR } from '../concept-brain/lessons/build-modules.js';
+import { splitLesson, stepRows } from '../concept-brain/lessons/lib/parse.js';
 import { rebuild, sameQuestion, BANDS } from './lib/engine.js';
 import { equal, mark, parseTyped, format, acceptedForms } from './lib/answers.js';
 
@@ -131,12 +133,45 @@ export function validatePool(pool, mod, brain, goldText) {
   return { errors, warnings };
 }
 
+// Pending module (generated from a lesson, no templates yet): no pool; check it against the lesson and the brain.
+export function validatePending(mod, brain) {
+  const errors = [];
+  const err = (code, msg) => errors.push({ node: mod.nodeId, code, msg });
+  const ids = new Set(brain.nodes.map((n) => n.id));
+  if (!ids.has(mod.nodeId)) err('node-missing', `${mod.nodeId} not in concept brain`);
+  const lf = lessonPath(mod.nodeId);
+  if (!fs.existsSync(lf)) err('no-lesson', `pending module has no lesson file ${path.relative(BRAIN, lf)}`);
+  else {
+    const sec = splitLesson(fs.readFileSync(lf, 'utf8')).sections.find((s) => s.name === 'Step boxes');
+    const lessonSteps = sec ? stepRows(sec).map((r) => r.id) : [];
+    if (JSON.stringify(lessonSteps) !== JSON.stringify(mod.steps)) err('steps-mismatch', `module steps [${mod.steps}] differ from the lesson step table [${lessonSteps}]`);
+  }
+  for (const m of Object.values(mod.mistakes || {})) {
+    if (!mod.steps.includes(m.step)) err('mistake-step', `${m.id} step ${m.step} is not a step of the node`);
+    for (const r of m.reveals || []) if (!ids.has(r)) err('reveal-id', `${m.id} reveals unknown node ${r}`);
+    if (!m.feedback) err('mistake-feedback', `${m.id} has no feedback text`);
+  }
+  if (fs.existsSync(lf)) {
+    const file = path.join(TEMPLATES_DIR, `${mod.nodeId}.js`);
+    let want = null;
+    try { want = generateModule(mod.nodeId); } catch (e) { err('generate', e.message); }
+    if (want !== null && (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== want)) err('module-stale', 'module differs from what build-modules.js generates, run npm run lessons:modules');
+  }
+  return { errors, warnings: [] };
+}
+
 export async function validateAll() {
   const brain = loadBrain();
   const mods = await loadModules();
-  const all = { errors: [], warnings: [], nodes: [], questions: 0 };
+  const all = { errors: [], warnings: [], nodes: [], pending: [], questions: 0 };
   const gold = path.join(BRAIN, 'gold-lessons');
   for (const mod of mods) {
+    if (mod.pending) {
+      const r = validatePending(mod, brain);
+      all.errors.push(...r.errors); all.warnings.push(...r.warnings);
+      all.pending.push(mod.nodeId);
+      continue;
+    }
     const file = path.join(DIR, 'pools', `${mod.nodeId}.json`);
     if (!fs.existsSync(file)) { all.errors.push({ node: mod.nodeId, code: 'no-pool', msg: 'pool file missing, run questions:build' }); continue; }
     const pool = readJson(file);
@@ -160,7 +195,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   else {
     for (const e of r.errors) console.log(`ERROR ${e.node} [${e.code}] ${e.msg}`);
     for (const w of r.warnings) console.log(`warn  ${w.node} [${w.code}] ${w.msg}`);
-    console.log(`${r.ok ? 'OK' : 'FAILED'}: ${r.nodes.length} nodes, ${r.questions} questions, ${r.errors.length} errors, ${r.warnings.length} warnings`);
+    console.log(`${r.ok ? 'OK' : 'FAILED'}: ${r.nodes.length} nodes, ${r.questions} questions, ${r.pending.length} pending modules, ${r.errors.length} errors, ${r.warnings.length} warnings`);
   }
   process.exit(r.ok ? 0 : 1);
 }

@@ -18,7 +18,9 @@
     "brain:build": "node concept-brain/build.js",
     "brain:validate": "node concept-brain/validate.js",
     "questions:build": "node question-generation/build.js",
-    "questions:validate": "node question-generation/validate.js"
+    "questions:validate": "node question-generation/validate.js",
+    "lessons:validate": "node concept-brain/lessons/validate.js",
+    "lessons:modules": "node concept-brain/lessons/build-modules.js"
   },
   "keywords": [],
   "author": "",

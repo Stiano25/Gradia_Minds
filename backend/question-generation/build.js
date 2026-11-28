@@ -20,6 +20,7 @@ export async function buildAll(only = []) {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const out = [];
   for (const mod of await loadModules()) {
+    if (mod.pending) continue; // lesson-generated module with no templates yet: no pool
     if (only.length && !only.includes(mod.nodeId)) continue;
     const node = byId.get(mod.nodeId);
     if (!node) throw new Error(`${mod.nodeId} is not in nodes.json`);
