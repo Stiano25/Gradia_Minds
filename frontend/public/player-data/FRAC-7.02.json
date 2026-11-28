@@ -4,6 +4,8 @@
   "why": "it is the first place fractions need a common denominator, the root of the most famous wrong answer in the family (adding tops and bottoms), and the template for subtract (7.03) and the later combined-operations nodes (8.02, 8.03).",
   "prereqNodeId": "FRAC-7.01",
   "prereqTitle": "Compare fractions (unlike denominators)",
+  "nextNodeId": "FRAC-7.03",
+  "nextNodeTitle": "Subtract fractions and mixed numbers",
   "steps": [
     {
       "id": "FRAC-7.02/s1",
@@ -76,7 +78,7 @@
   "weDo": [
     {
       "prompt": "2/5 + 1/10",
-      "stepId": null,
+      "stepId": "FRAC-7.02/s4",
       "answer": "1/2",
       "accepted": [
         "1/2",
@@ -86,7 +88,7 @@
     },
     {
       "prompt": "5/6 + 3/8",
-      "stepId": null,
+      "stepId": "FRAC-7.02/s4",
       "answer": "1 5/24",
       "accepted": [
         "29/24",
@@ -95,7 +97,7 @@
     },
     {
       "prompt": "1 2/3 + 2 3/4",
-      "stepId": null,
+      "stepId": "FRAC-7.02/s4",
       "answer": "4 5/12",
       "accepted": [
         "53/12",
@@ -149,21 +151,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "4",
+          "5",
+          "1",
+          "2"
+        ],
         "distractors": [
           {
             "value": "5/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "9/10",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -177,21 +194,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-unit-fractions",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -208,16 +240,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "7/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -234,21 +278,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "3",
+          "5",
+          "1",
+          "2"
+        ],
         "distractors": [
           {
             "value": "4/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/10",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -265,16 +324,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "3",
+          "8",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -288,21 +359,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-unit-fractions",
+        "numbers": [
+          "1",
+          "2",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -316,16 +402,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "5",
+          "8",
+          "15"
+        ],
         "distractors": [
           {
             "value": "9/20",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -342,16 +440,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "3",
+          "4",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -367,16 +477,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "8",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -392,16 +514,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "4",
+          "5",
+          "1",
+          "10"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -415,16 +549,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "2"
+        ],
         "distractors": [
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -441,16 +587,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -466,21 +624,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-unit-fractions",
+        "numbers": [
+          "1",
+          "2",
+          "1",
+          "5"
+        ],
         "distractors": [
           {
             "value": "2/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -496,21 +669,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-unit-fractions",
+        "numbers": [
+          "1",
+          "5",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/10",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -526,16 +714,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "2/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -552,21 +752,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "2",
+          "5",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/20",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -580,16 +795,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "9"
+        ],
         "distractors": [
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/9",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -604,16 +831,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "9"
+        ],
         "distractors": [
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/9",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -627,72 +866,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-unit-fractions",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "5"
+        ],
         "distractors": [
           {
             "value": "2/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f25-01",
-        "prompt": "Add 1/2 and 1/6.",
-        "context": null,
-        "answer": "2/3",
-        "accepted": [
-          "2/3"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-easy-one-multiple",
-        "distractors": [
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f30-01",
-        "prompt": "Find the sum of 1/3 and 1/2.",
-        "context": null,
-        "answer": "5/6",
-        "accepted": [
-          "5/6"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-easy-unit-fractions",
-        "distractors": [
-          {
-            "value": "2/5",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -706,16 +909,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "7",
+          "12",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -731,16 +946,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "2"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -755,16 +982,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "4",
+          "5",
+          "4",
+          "15"
+        ],
         "distractors": [
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "8/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -779,16 +1018,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "3",
+          "8",
+          "9"
+        ],
         "distractors": [
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -802,16 +1053,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "9",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "1/6",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/9",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -827,75 +1090,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "5",
+          "7",
+          "10"
+        ],
         "distractors": [
           {
             "value": "8/15",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f39-01",
-        "prompt": "Add 1/2 and 4/5. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 3/10",
-        "accepted": [
-          "13/10",
-          "1 3/10",
-          "1.3",
-          "1.30"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-easy-mixed-answer",
-        "distractors": [
-          {
-            "value": "5/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "9/10",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f41-01",
-        "prompt": "Find the sum of 1/4 and 1/3.",
-        "context": null,
-        "answer": "7/12",
-        "accepted": [
-          "7/12"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-easy-unit-fractions",
-        "distractors": [
-          {
-            "value": "2/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -909,16 +1125,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "3",
+          "5",
+          "4",
+          "15"
+        ],
         "distractors": [
           {
             "value": "7/20",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -933,21 +1161,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "4/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -961,16 +1204,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -984,45 +1239,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "2",
+          "5",
+          "1",
+          "15"
+        ],
         "distractors": [
           {
             "value": "3/20",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f47-01",
-        "prompt": "Add 3/4 and 1/3. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 1/12",
-        "accepted": [
-          "13/12",
-          "1 1/12"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-easy-mixed-answer",
-        "distractors": [
-          {
-            "value": "4/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1038,16 +1276,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "2",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1061,16 +1311,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "9"
+        ],
         "distractors": [
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/9",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1085,21 +1347,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
         "distractors": [
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1114,106 +1391,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "2"
+        ],
         "distractors": [
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f56-01",
-        "prompt": "Add 1/2 and 3/5. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 1/10",
-        "accepted": [
-          "11/10",
-          "1 1/10",
-          "1.1",
-          "1.10"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-easy-mixed-answer",
-        "distractors": [
-          {
-            "value": "4/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "2/5",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f57-01",
-        "prompt": "Add 4/5 and 2/3. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 7/15",
-        "accepted": [
-          "22/15",
-          "1 7/15"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-easy-mixed-answer",
-        "distractors": [
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "2/5",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "14/15",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f60-01",
-        "prompt": "Add 1/2 and 1/4.",
-        "context": null,
-        "answer": "3/4",
-        "accepted": [
-          "3/4",
-          "0.75",
-          "0.750"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-easy-one-multiple",
-        "distractors": [
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1227,16 +1434,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1251,16 +1470,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "3",
+          "7",
+          "9"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "8/9",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1274,16 +1505,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "9",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1299,16 +1542,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "8"
+        ],
         "distractors": [
           {
             "value": "1/6",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1322,16 +1577,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "2",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1348,16 +1615,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1372,51 +1651,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "3",
+          "5",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/15",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f70-01",
-        "prompt": "Find the sum of 1/5 and 1/2.",
-        "context": null,
-        "answer": "7/10",
-        "accepted": [
-          "7/10",
-          "0.7",
-          "0.70"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-easy-unit-fractions",
-        "distractors": [
-          {
-            "value": "2/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "3/10",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1433,16 +1697,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "4",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1458,16 +1734,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "5",
+          "3",
+          "10"
+        ],
         "distractors": [
           {
             "value": "4/15",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1482,16 +1770,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "3",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1506,16 +1806,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "2",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1532,21 +1844,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "4",
+          "5",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "17/20",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1561,16 +1888,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "2"
+        ],
         "distractors": [
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1585,21 +1924,36 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "3",
+          "4",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "5/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1614,42 +1968,28 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "9"
+        ],
         "distractors": [
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/9",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f83-01",
-        "prompt": "Add 3/4 and 3/8.",
-        "context": null,
-        "answer": "1 1/8",
-        "accepted": [
-          "9/8",
-          "1 1/8",
-          "1.125",
-          "1.1250"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-easy-one-multiple",
-        "distractors": [
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1663,21 +2003,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-easy-unit-fractions",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "5"
+        ],
         "distractors": [
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1694,21 +2049,404 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "3",
+          "5",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/10",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f105-01",
+        "prompt": "What is 1/3 more than 5/6?",
+        "context": null,
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "3",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f106-01",
+        "prompt": "Add 2/3 and 5/6.",
+        "context": null,
+        "answer": "1 1/2",
+        "accepted": [
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "7/9",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 1/6",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f107-01",
+        "prompt": "Add 2/3 and 2/5. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 1/15",
+        "accepted": [
+          "16/15",
+          "1 1/15"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
+        "numbers": [
+          "2",
+          "3",
+          "2",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "4/15",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f111-01",
+        "prompt": "Add 2/9 and 2/3.",
+        "context": null,
+        "answer": "8/9",
+        "accepted": [
+          "8/9"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "2",
+          "9",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "4/9",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f117-01",
+        "prompt": "What is 2/5 more than 4/15?",
+        "context": null,
+        "answer": "2/3",
+        "accepted": [
+          "2/3"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "2",
+          "5",
+          "4",
+          "15"
+        ],
+        "distractors": [
+          {
+            "value": "3/10",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "2/5",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f119-01",
+        "prompt": "Add 1/4 and 11/12.",
+        "context": null,
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "1",
+          "4",
+          "11",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f124-01",
+        "prompt": "What is 4/5 more than 8/15?",
+        "context": null,
+        "answer": "1 1/3",
+        "accepted": [
+          "4/3",
+          "1 1/3"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "4",
+          "5",
+          "8",
+          "15"
+        ],
+        "distractors": [
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f131-01",
+        "prompt": "What is 1/5 more than 1/10?",
+        "context": null,
+        "answer": "3/10",
+        "accepted": [
+          "3/10",
+          "0.3",
+          "0.30"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "1",
+          "5",
+          "1",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "2/15",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f140-01",
+        "prompt": "Add 2/3 and 8/9.",
+        "context": null,
+        "answer": "1 5/9",
+        "accepted": [
+          "14/9",
+          "1 5/9"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
+        "numbers": [
+          "2",
+          "3",
+          "8",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 1/9",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f141-01",
+        "prompt": "What is 2/5 more than 8/15?",
+        "context": null,
+        "answer": "14/15",
+        "accepted": [
+          "14/15"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
+        "numbers": [
+          "2",
+          "5",
+          "8",
+          "15"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       }
@@ -1727,21 +2465,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "4",
+          "1",
+          "4",
+          "1",
+          "3",
+          "5"
+        ],
         "distractors": [
           {
             "value": "5 4/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 2/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1756,21 +2511,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "3",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "5 1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 4/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1785,21 +2557,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "2",
+          "5",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "7/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/30",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "17/30",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1816,21 +2603,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "7",
+          "8",
+          "2",
+          "5"
+        ],
         "distractors": [
           {
             "value": "9/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "9/40",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "37/40",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1845,21 +2647,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1874,21 +2691,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "6",
+          "3",
+          "8"
+        ],
         "distractors": [
           {
             "value": "4/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "23/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1903,21 +2735,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "5",
+          "12",
+          "5",
+          "8"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1932,21 +2779,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "6/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "9/8",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1961,21 +2823,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "1",
+          "2",
+          "5",
+          "2",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "3 7/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3 7/30",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3 17/30",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -1990,21 +2869,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "9",
+          "10",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "7/8",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/15",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2019,21 +2913,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "6",
+          "3",
+          "10"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "14/15",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2048,21 +2957,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "3",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "4 3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4 1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "4 5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2077,21 +3003,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "1",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "3 3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3 1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3 5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2108,21 +3051,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "4",
+          "1",
+          "5"
+        ],
         "distractors": [
           {
             "value": "5 2/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 3/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2137,21 +3097,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "1",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "4 2/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4 1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "4 2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2166,21 +3143,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "4/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2195,21 +3187,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "4",
+          "7",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/7",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2224,21 +3231,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "6",
+          "7",
+          "1",
+          "5"
+        ],
         "distractors": [
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "31/35",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2253,21 +3275,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "4",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5 2/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 5/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2284,21 +3323,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "2",
+          "3",
+          "4",
+          "3",
+          "2",
+          "5"
+        ],
         "distractors": [
           {
             "value": "5 5/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 17/20",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2313,21 +3369,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "6",
+          "5",
+          "8"
+        ],
         "distractors": [
           {
             "value": "5/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "25/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2342,21 +3413,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "2",
+          "3",
+          "2",
+          "5"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "4/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2370,21 +3456,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2401,21 +3502,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "4",
+          "1",
+          "2",
+          "1",
+          "2",
+          "5"
+        ],
         "distractors": [
           {
             "value": "5 3/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 3/10",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 7/10",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2429,21 +3547,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "8"
+        ],
         "distractors": [
           {
             "value": "2/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/8",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2459,21 +3592,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "2",
+          "5",
+          "3",
+          "8"
+        ],
         "distractors": [
           {
             "value": "5/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "19/40",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2488,21 +3636,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "7",
+          "8",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "7/10",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2517,21 +3680,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "8",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2546,21 +3724,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "4",
+          "5",
+          "5",
+          "7"
+        ],
         "distractors": [
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "9/35",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "33/35",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2576,21 +3769,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "3",
+          "10",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/20",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2604,21 +3812,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "1",
+          "6",
+          "5",
+          "8"
+        ],
         "distractors": [
           {
             "value": "3/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/8",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2635,21 +3858,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "4",
+          "3",
+          "4",
+          "2",
+          "4",
+          "5"
+        ],
         "distractors": [
           {
             "value": "6 7/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "6 7/20",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "6 19/20",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2664,21 +3904,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "6",
+          "2",
+          "9"
+        ],
         "distractors": [
           {
             "value": "7/15",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/18",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "17/18",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2693,21 +3948,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "4",
+          "5",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "9/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/10",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "29/30",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2722,16 +3992,30 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "4",
+          "1",
+          "2",
+          "2",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "6 1/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "6 1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2746,21 +4030,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2774,21 +4073,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "9"
+        ],
         "distractors": [
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "8/9",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2803,21 +4117,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "3",
+          "1",
+          "5",
+          "3",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "6 1/4",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "6 2/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "6 4/15",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2832,21 +4163,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "4",
+          "1",
+          "4",
+          "3",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "7 3/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7 1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7 2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2861,21 +4209,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "2",
+          "1",
+          "6",
+          "3",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5 1/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5 1/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2890,21 +4255,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "2",
+          "2",
+          "5",
+          "2",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "4 3/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4 1/10",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "4 13/30",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2921,21 +4303,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "3",
+          "4",
+          "7",
+          "10"
+        ],
         "distractors": [
           {
             "value": "5/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/10",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2949,21 +4346,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "1",
+          "15",
+          "3",
+          "10"
+        ],
         "distractors": [
           {
             "value": "4/25",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -2978,45 +4390,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "2",
+          "4",
+          "5",
+          "1",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "3 5/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3 5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f49-01",
-        "prompt": "Add 3 1/6 and 4 1/2.",
-        "context": null,
-        "answer": "7 2/3",
-        "accepted": [
-          "23/3",
-          "7 2/3"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
-        "distractors": [
-          {
-            "value": "7 1/4",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "7 1/3",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3031,21 +4436,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "5",
+          "6",
+          "7",
+          "9"
+        ],
         "distractors": [
           {
             "value": "4/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/9",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3061,21 +4481,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "1",
+          "5",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "4/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/20",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3089,21 +4524,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "3",
+          "7",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "4/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/7",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "13/28",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3117,21 +4567,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "8"
+        ],
         "distractors": [
           {
             "value": "1/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3148,21 +4613,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "3",
+          "4",
+          "9",
+          "10"
+        ],
         "distractors": [
           {
             "value": "6/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/5",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "6/5",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3179,46 +4659,30 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "3",
+          "1",
+          "3",
+          "3",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "6 2/9",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "6 1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f58-01",
-        "prompt": "Add 1/10 and 3/4.",
-        "context": null,
-        "answer": "17/20",
-        "accepted": [
-          "17/20",
-          "0.85",
-          "0.850"
-        ],
-        "form": null,
-        "templateId": "FRAC-7.02/t-std-lcm-needed",
-        "distractors": [
-          {
-            "value": "2/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3233,16 +4697,30 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "2",
+          "2",
+          "3",
+          "3",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "5 1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5 1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3257,21 +4735,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "3",
+          "10",
+          "13",
+          "15"
+        ],
         "distractors": [
           {
             "value": "16/25",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "8/15",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/15",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3286,21 +4779,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-std-mixed-carry",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "2",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "3 5/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3 5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3 11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3317,21 +4827,38 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "1",
+          "2",
+          "5"
+        ],
         "distractors": [
           {
             "value": "4 3/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "4 3/10",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "4 7/10",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3346,21 +4873,36 @@
         ],
         "form": "improper",
         "templateId": "FRAC-7.02/t-std-improper",
+        "numbers": [
+          "1",
+          "6",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "4/7",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3374,50 +4916,36 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "1",
+          "10",
+          "4",
+          "15"
+        ],
         "distractors": [
           {
             "value": "1/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/30",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f65-01",
-        "prompt": "Work out 2 3/4 + 2 1/3. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "5 1/12",
-        "accepted": [
-          "61/12",
-          "5 1/12"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-std-mixed-carry",
-        "distractors": [
-          {
-            "value": "4 4/7",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "4 1/3",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "4 5/6",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3431,21 +4959,171 @@
         ],
         "form": null,
         "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "4",
+          "9",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/18",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f68-01",
+        "prompt": "Find the sum of 2/7 and 2/5.",
+        "context": null,
+        "answer": "24/35",
+        "accepted": [
+          "24/35"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
+        "numbers": [
+          "2",
+          "7",
+          "2",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "4/35",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "12/35",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f69-01",
+        "prompt": "Add 1/4 and 5/6.",
+        "context": null,
+        "answer": "1 1/12",
+        "accepted": [
+          "13/12",
+          "1 1/12"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f70-01",
+        "prompt": "Add 3 3/5 and 3 1/4.",
+        "context": null,
+        "answer": "6 17/20",
+        "accepted": [
+          "137/20",
+          "6 17/20",
+          "6.85",
+          "6.850"
+        ],
+        "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
+        "numbers": [
+          "3",
+          "3",
+          "5",
+          "3",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "6 4/9",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "6 1/5",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "6 13/20",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       }
@@ -3462,21 +5140,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "2",
+          "11",
+          "12"
+        ],
         "distractors": [
           {
             "value": "14/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3493,21 +5188,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "2",
+          "1",
+          "3",
+          "5",
+          "12"
+        ],
         "distractors": [
           {
             "value": "7/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3522,21 +5234,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "1",
+          "3",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "7/15",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "17/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3553,21 +5282,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "1",
+          "2",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3582,21 +5328,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "5",
+          "6",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "13/18",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "13/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "23/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3611,21 +5374,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "4",
+          "1",
+          "8",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3642,21 +5422,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "2",
+          "3",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "14/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 5/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3671,21 +5468,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "5",
+          "6",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "11/18",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "11/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/8",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3700,21 +5514,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "8",
+          "1",
+          "2",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "5/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3729,21 +5560,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "2",
+          "1",
+          "8",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "9/22",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3758,21 +5606,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "4",
+          "5",
+          "8"
+        ],
         "distractors": [
           {
             "value": "7/18",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3787,21 +5652,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "2",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "4/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3816,21 +5698,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "13/18",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "13/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3845,21 +5744,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "2",
+          "5",
+          "6",
+          "5",
+          "8"
+        ],
         "distractors": [
           {
             "value": "11/16",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "11/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3874,50 +5790,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "8",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "2/5",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f16-01",
-        "prompt": "Find the sum of 1/4, 3/8 and 5/6. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 11/24",
-        "accepted": [
-          "35/24",
-          "1 11/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "3/8",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "7/12",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3932,21 +5836,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "2",
+          "1",
+          "8"
+        ],
         "distractors": [
           {
             "value": "7/16",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3961,21 +5882,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "2",
+          "3",
+          "11",
+          "12"
+        ],
         "distractors": [
           {
             "value": "18/23",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -3990,50 +5928,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "4",
+          "5",
+          "8",
+          "5",
+          "12"
+        ],
         "distractors": [
           {
             "value": "13/24",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "23/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f20-01",
-        "prompt": "Find the sum of 5/6, 7/8 and 1/4. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 23/24",
-        "accepted": [
-          "47/24",
-          "1 23/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "13/18",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "13/24",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1 1/6",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4050,21 +5976,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "2",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "10/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4081,50 +6024,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "6",
+          "3",
+          "8"
+        ],
         "distractors": [
           {
             "value": "10/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f23-01",
-        "prompt": "Find the sum of 1/2, 5/6 and 1/8. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 11/24",
-        "accepted": [
-          "35/24",
-          "1 11/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "7/16",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "7/24",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4141,21 +6072,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "5",
+          "8",
+          "5",
+          "12"
+        ],
         "distractors": [
           {
             "value": "11/23",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "11/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4170,21 +6118,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "2",
+          "5",
+          "8",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "7/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4199,21 +6164,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "4",
+          "1",
+          "12"
+        ],
         "distractors": [
           {
             "value": "5/19",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4230,50 +6212,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "8",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "8/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "23/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f28-01",
-        "prompt": "Find the sum of 1/8, 3/4 and 2/3. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 13/24",
-        "accepted": [
-          "37/24",
-          "1 13/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "2/5",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4288,21 +6258,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "2",
+          "5",
+          "6"
+        ],
         "distractors": [
           {
             "value": "7/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4319,21 +6306,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "8/11",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4348,21 +6352,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "7",
+          "8",
+          "1",
+          "2",
+          "5",
+          "12"
+        ],
         "distractors": [
           {
             "value": "13/22",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "13/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/8",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4377,21 +6398,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "8/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4408,50 +6446,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "8",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "9/14",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/2",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f34-01",
-        "prompt": "Find the sum of 3/4, 5/6 and 1/8. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 17/24",
-        "accepted": [
-          "41/24",
-          "1 17/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "3/8",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4466,21 +6492,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "7",
+          "8",
+          "2",
+          "3",
+          "11",
+          "12"
+        ],
         "distractors": [
           {
             "value": "20/23",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 5/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4495,21 +6538,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "8",
+          "1",
+          "4",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "11/24",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "17/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4524,52 +6584,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "2",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f38-01",
-        "prompt": "Find the sum of 2/3, 1/2 and 5/6. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "2",
-        "accepted": [
-          "2",
-          "2.0",
-          "+2",
-          "2.00"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "8/11",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "1 1/3",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1 2/3",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4584,21 +6630,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "4",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4613,21 +6676,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "2",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "9/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4642,21 +6722,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "4",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "6/13",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4671,21 +6768,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "8",
+          "3",
+          "4",
+          "1",
+          "3"
+        ],
         "distractors": [
           {
             "value": "1/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4702,21 +6816,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "8",
+          "11",
+          "12"
+        ],
         "distractors": [
           {
             "value": "15/23",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4731,21 +6862,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4760,21 +6908,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "3",
+          "4",
+          "7",
+          "8"
+        ],
         "distractors": [
           {
             "value": "5/6",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4791,21 +6956,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "4",
+          "11",
+          "12"
+        ],
         "distractors": [
           {
             "value": "13/19",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4820,21 +7002,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "2",
+          "1",
+          "12"
+        ],
         "distractors": [
           {
             "value": "7/20",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4851,21 +7050,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "8",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "5/14",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4880,21 +7096,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "6",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 2/3",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4909,21 +7142,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "2",
+          "1",
+          "4"
+        ],
         "distractors": [
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4940,21 +7190,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "8",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "14/23",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 1/6",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -4969,50 +7236,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "8",
+          "3",
+          "4"
+        ],
         "distractors": [
           {
             "value": "7/15",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "7/24",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "7/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f56-01",
-        "prompt": "Find the sum of 5/6, 3/8 and 1/4. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 11/24",
-        "accepted": [
-          "35/24",
-          "1 11/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "3/8",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -5027,50 +7282,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "7",
+          "8",
+          "1",
+          "4",
+          "2",
+          "3"
+        ],
         "distractors": [
           {
             "value": "2/3",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f58-01",
-        "prompt": "Find the sum of 1/4, 7/8 and 5/6. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 23/24",
-        "accepted": [
-          "47/24",
-          "1 23/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "13/18",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "13/24",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -5087,50 +7330,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "5",
+          "12"
+        ],
         "distractors": [
           {
             "value": "13/22",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "1 1/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 7/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.02/f60-01",
-        "prompt": "Find the sum of 3/8, 1/3 and 3/4. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "1 11/24",
-        "accepted": [
-          "35/24",
-          "1 11/24"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-7.02/t-exam-three-proper",
-        "distractors": [
-          {
-            "value": "7/15",
-            "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
-          },
-          {
-            "value": "7/24",
-            "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
-          },
-          {
-            "value": "13/24",
-            "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -5145,21 +7376,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "2",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "1/2",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "3/4",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "11/12",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -5174,21 +7422,38 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "7",
+          "8",
+          "2",
+          "3",
+          "1",
+          "6"
+        ],
         "distractors": [
           {
             "value": "10/17",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/12",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       },
@@ -5203,21 +7468,462 @@
         ],
         "form": "mixed",
         "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "7",
+          "8",
+          "1",
+          "2",
+          "7",
+          "12"
+        ],
         "distractors": [
           {
             "value": "15/22",
             "mistakeId": "FRAC-7.02/m1",
-            "failingStep": "FRAC-7.02/s1"
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
           },
           {
             "value": "5/8",
             "mistakeId": "FRAC-7.02/m2",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           },
           {
             "value": "1 5/24",
             "mistakeId": "FRAC-7.02/m3",
-            "failingStep": "FRAC-7.02/s2"
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f64-01",
+        "prompt": "Find the sum of 3/4, 1/6 and 1/3. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 1/4",
+        "accepted": [
+          "5/4",
+          "1 1/4",
+          "1.25",
+          "1.250"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "3",
+          "4",
+          "1",
+          "6",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "5/13",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "11/12",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f65-01",
+        "prompt": "Find the sum of 5/6, 1/4 and 2/3. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 3/4",
+        "accepted": [
+          "7/4",
+          "1 3/4",
+          "1.75",
+          "1.750"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "4",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "8/13",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1 1/12",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f66-01",
+        "prompt": "Find the sum of 1/6, 3/4 and 11/12. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 5/6",
+        "accepted": [
+          "11/6",
+          "1 5/6"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "6",
+          "3",
+          "4",
+          "11",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "15/22",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 1/4",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1 1/3",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f68-01",
+        "prompt": "Find the sum of 5/6, 1/8 and 5/12. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 3/8",
+        "accepted": [
+          "11/8",
+          "1 3/8",
+          "1.375",
+          "1.3750"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "8",
+          "5",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "11/26",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "11/24",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1 1/12",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f71-01",
+        "prompt": "Find the sum of 2/3, 3/4 and 7/8. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "2 7/24",
+        "accepted": [
+          "55/24",
+          "2 7/24"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "4",
+          "7",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1 1/12",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f73-01",
+        "prompt": "Find the sum of 2/3, 3/8 and 1/6. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 5/24",
+        "accepted": [
+          "29/24",
+          "1 5/24"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "8",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "6/17",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f74-01",
+        "prompt": "Find the sum of 5/6, 1/2 and 5/12. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 3/4",
+        "accepted": [
+          "7/4",
+          "1 3/4",
+          "1.75",
+          "1.750"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "2",
+          "5",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "11/20",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "11/12",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1 1/3",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f75-01",
+        "prompt": "Find the sum of 1/6, 3/4 and 7/12. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 1/2",
+        "accepted": [
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "6",
+          "3",
+          "4",
+          "7",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "11/12",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.02/f76-01",
+        "prompt": "Find the sum of 1/3, 1/2 and 7/12. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "1 5/12",
+        "accepted": [
+          "17/12",
+          "1 5/12"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
+        "numbers": [
+          "1",
+          "3",
+          "1",
+          "2",
+          "7",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "9/17",
+            "mistakeId": "FRAC-7.02/m1",
+            "failingStep": "FRAC-7.02/s1",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.02/m2",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.02/m3",
+            "failingStep": "FRAC-7.02/s2",
+            "reveals": [
+              "FRAC-7.01"
+            ]
           }
         ]
       }

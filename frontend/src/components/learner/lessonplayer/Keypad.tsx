@@ -13,6 +13,11 @@ const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
 /** Single letters standing alone in the prompt (not part of a word), max 4. x between digits is a times sign. */
 export function promptLetters(prompt?: string): string[] {
   if (!prompt) return []
+  prompt = prompt
+    .split('\n')
+    .filter((l) => !/answer:/i.test(l))
+    .join('\n')
+    .replace(/\((?:[a-h]|[ivx]{1,4})\)/gi, ' ')
   const found: string[] = []
   const re = /(?<![A-Za-z])([a-z])(?![A-Za-z])/g
   let m: RegExpExecArray | null

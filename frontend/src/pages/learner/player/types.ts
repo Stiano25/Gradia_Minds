@@ -25,6 +25,7 @@ export interface Distractor {
   value: string
   mistakeId: string
   failingStep: string
+  reveals?: string[] | string | null
 }
 
 export interface PQ {
@@ -35,6 +36,7 @@ export interface PQ {
   accepted: string[]
   form: string
   templateId?: string | null
+  numbers?: string[]
   distractors: Distractor[]
 }
 
@@ -51,6 +53,8 @@ export interface PlayerNode {
   why: string
   prereqNodeId: string | null
   prereqTitle: string | null
+  nextNodeId?: string | null
+  nextNodeTitle?: string | null
   steps: PlayerStep[]
   iDo: {
     heading: string

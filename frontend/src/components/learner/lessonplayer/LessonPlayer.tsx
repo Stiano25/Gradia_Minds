@@ -43,7 +43,7 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
 }
 
 export function LessonPlayer({ node, index }: Props) {
-  const p = useLessonPlayer(node)
+  const p = useLessonPlayer(node, index)
   const topRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     topRef.current?.scrollIntoView?.({ block: 'start' })
@@ -53,16 +53,25 @@ export function LessonPlayer({ node, index }: Props) {
   const failedSteps = p.round?.failedSteps ?? []
   const showSteps = p.phase !== 'intro'
 
-  const weItem = node.weDo[p.weIdx]
+  const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
+  const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
+  const ext = p.round?.inExt ? p.round.ext : null
+  const curQ = ext ? ext.q : p.round?.current
+  const curKeys = ext ? ext.node.keys : node.keys
+  const prereqHas = p.hasBundle(node.prereqNodeId)
+  const nextHas = p.hasBundle(node.nextNodeId)
+  const friendly = (t: string | null | undefined, id: string | null | undefined) =>
+    t && !/^ROOT/i.test(t) ? t : id && !/^ROOT/i.test(id) && prereqEntry(id)?.title ? prereqEntry(id)?.title : 'an earlier skill'
   const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
   const idoLines = node.iDo.lines.slice(0, p.iDoShown)
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
   return (
+    <div className="fixed inset-0 z-[110] overflow-y-auto bg-[#E7F9EE]">
     <div ref={topRef} className="mx-auto w-full max-w-xl px-4 pb-10 pt-4 font-sans text-[#14111F]">
       <div className="flex items-center justify-between gap-3">
-        <Link to="/learner/player" className="flex min-h-[44px] items-center text-sm text-[#038A43] underline">
-          Back
+        <Link to="/learner/player" className="flex min-h-[44px] items-center text-sm text-[#14111F]">
+          {'\u2715'} Exit
         </Link>
         <span className="text-xs text-gray-500">{node.nodeId}</span>
       </div>
@@ -104,7 +113,11 @@ export function LessonPlayer({ node, index }: Props) {
       )}
 
       {p.phase === 'iDo' && (
-        <section>
+        <section
+          onClick={(e) => {
+            if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
+          }}
+        >
           <h2 className="text-xl font-semibold">{node.iDo.heading}</h2>
           <ul className="mt-3 space-y-2">
             {idoLines.map((l, i) => (
@@ -138,7 +151,16 @@ export function LessonPlayer({ node, index }: Props) {
               className="mt-1 flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
               onClick={p.showAllIDo}
             >
-              Show all
+              {p.auto ? 'Skip' : 'Show all'}
+            </button>
+          )}
+          {p.iDoShown >= p.iDoTotal && (
+            <button
+              type="button"
+              className="mt-1 flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
+              onClick={p.replayIDo}
+            >
+              Replay
             </button>
           )}
         </section>
@@ -179,10 +201,10 @@ export function LessonPlayer({ node, index }: Props) {
         </section>
       )}
 
-      {p.phase === 'weDo' && weItem && (
+      {(p.phase === 'weDo' || p.phase === 'practice') && weItem && (
         <section>
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
-            Together, {p.weIdx + 1} of {node.weDo.length}
+            {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
           </h2>
           <p className="mb-3 mt-1 text-lg">{weItem.prompt}</p>
           {weItem.answer === null ? (
@@ -204,7 +226,13 @@ export function LessonPlayer({ node, index }: Props) {
               />
               {p.locked && (
                 <button type="button" className={`${primary} mt-3`} onClick={p.next}>
-                  {p.weIdx + 1 >= node.weDo.length ? 'Start practice' : 'Next'}
+                  {p.phase === 'practice'
+                    ? p.practiceIdx + 1 >= weTotal
+                      ? 'Back to the question'
+                      : 'Next'
+                    : p.weIdx + 1 >= weTotal
+                      ? 'Start practice'
+                      : 'Next'}
                 </button>
               )}
             </>
@@ -212,28 +240,39 @@ export function LessonPlayer({ node, index }: Props) {
         </section>
       )}
 
-      {p.phase === 'round' && p.round && p.round.current && (
+      {p.phase === 'round' && p.round && curQ && (
         <section>
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
-            Question {p.round.idx + 1} of {p.roundSize}
+            {ext
+              ? `${ext.kind === 'probe' ? 'Probe' : 'Review'}: ${ext.node.title}`
+              : `Question ${p.round.idx + 1} of ${p.roundSize}`}
           </h2>
-          {p.round.current.context && <p className="mt-1 text-base text-gray-700">{p.round.current.context}</p>}
-          <p className="mb-3 mt-1 text-lg">{p.round.current.prompt}</p>
+          <p className="mb-3 mt-1 whitespace-pre-line text-lg">{curQ.prompt}</p>
           <AnswerInput
+            key={ext ? 'ext' : curQ.id}
             value={p.input}
             onChange={p.setInput}
             onSubmit={p.submit}
-            keys={node.keys}
-            form={p.round.current.form}
+            keys={curKeys}
+            form={curQ.form}
             disabled={p.locked}
-            prompt={p.round.current.prompt}
+            prompt={curQ.prompt}
             feedback={<FeedbackBox f={p.feedback} />}
             collapse={collapseKeys}
             onRetry={() => p.setInput(p.input)}
           />
           {p.locked && (
             <button type="button" className={`${primary} mt-3`} onClick={p.next}>
-              {p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'}
+              {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'
+                ? 'See results'
+                : ext && ext.kind === 'probe'
+                  ? 'See results'
+                  : 'Next'}
+            </button>
+          )}
+          {p.practiceAvailable && p.locked && (
+            <button type="button" className={`${secondary} mt-3`} onClick={p.startPractice}>
+              Practise this step
             </button>
           )}
         </section>
@@ -243,11 +282,21 @@ export function LessonPlayer({ node, index }: Props) {
         <section className="rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-4">
           <h2 className="text-xl font-semibold">Let us go back a step</h2>
           {p.prereqId ? (
-            <p className="mt-2">
-              This one builds on{' '}
-              <strong>{prereqEntry(p.prereqId)?.title ?? (p.prereqId === node.prereqNodeId ? node.prereqTitle : null) ?? p.prereqId}</strong>
-              . A quick look there will help.
-            </p>
+            (() => {
+              const title = friendly(
+                prereqEntry(p.prereqId)?.title ?? (p.prereqId === node.prereqNodeId ? node.prereqTitle : null),
+                null
+              )
+              return prereqEntry(p.prereqId) ? (
+                <p className="mt-2">
+                  This one builds on <strong>{title}</strong>. A quick look there will help.
+                </p>
+              ) : (
+                <p className="mt-2">
+                  <strong>{title!.replace(/^./, (c) => c.toUpperCase())}</strong> is coming soon. Keep practising here for now.
+                </p>
+              )
+            })()
           ) : (
             <p className="mt-2">Take a short break from this one and try again later.</p>
           )}
@@ -301,6 +350,22 @@ export function LessonPlayer({ node, index }: Props) {
               </ul>
             </div>
           )}
+          {p.carry === 'probe' && (
+            <p className="mt-4 text-base">
+              {nextHas
+                ? `Strong round. Next round has one question from ${node.nextNodeTitle ?? 'the next lesson'}.`
+                : node.nextNodeTitle
+                  ? `Next up: ${node.nextNodeTitle}. Coming soon.`
+                  : null}
+            </p>
+          )}
+          {p.carry === 'review' && (
+            <p className="mt-4 text-base">
+              {prereqHas
+                ? `Next round starts with a quick review of ${friendly(node.prereqTitle, node.prereqNodeId)}.`
+                : `Review of ${friendly(node.prereqTitle, node.prereqNodeId)} is coming soon.`}
+            </p>
+          )}
           <div className="mt-6 space-y-3">
             <button type="button" className={primary} onClick={p.another}>
               Another round
@@ -311,6 +376,7 @@ export function LessonPlayer({ node, index }: Props) {
           </div>
         </section>
       )}
+    </div>
     </div>
   )
 }

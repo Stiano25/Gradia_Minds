@@ -12,10 +12,21 @@ const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
 const OUT = path.join(DIR, '..', '..', 'frontend', 'public', 'player-data');
 const TARGET = 60; // fresh instances wanted per band
-const MIN = 40;    // fewer than this is an error
+const MIN = 30;    // fewer than this is an error (aim for TARGET)
 const SALT_CAP = 800; // one question per salt: a template that cannot make a fresh one only loses that salt
 const BAND_NAMES = ['easy', 'standard', 'exam'];
 const KEY_NAMES = ['minus', 'caret', 'dot', 'recurring', 'times10', 'fraction', 'plus'];
+
+// We do line -> step. The lessons do not annotate steps, so these are inferred from each line's content and the mistake map.
+const WE_DO_STEPS = {
+  'DEC-7.03': ['s3', 's2', 's1'],
+  'FRAC-7.02': ['s4', 's4', 's4'],
+  'INT-9.02': ['s2', 's2', 's3'],
+  'POW-9.04': ['s2', 's3', 's1'],
+  'RATIO-8.05': ['s2', 's3', 's4'],
+  'WHL-7.15': ['s1', 's3', 's2'],
+};
+const numbersOf = (prompt) => prompt.match(/\d+(?:\.\d+)?/g) || [];
 
 const uniq = (xs) => [...new Set(xs)];
 const strip = (s) => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
@@ -184,19 +195,20 @@ function flatten(q) {
   q.parts.forEach((p, i) => {
     const bits = [];
     if (q.stem) bits.push(q.stem);
-    for (let j = 0; j < i; j++) bits.push(`${q.parts[j].label ? q.parts[j].label + ' ' : ''}${q.parts[j].prompt} (answer: ${q.parts[j].answer.display})`);
+    for (let j = 0; j < i; j++) bits.push(`${q.parts[j].label ? q.parts[j].label + ' ' : ''}Answer: ${q.parts[j].answer.display}`);
     bits.push(`${p.label ? p.label + ' ' : ''}${p.prompt}`);
     const accepted = withVariants(flattenAccepted(p.accepted));
     if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
     out.push({
       id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
-      prompt: bits.join(' '),
+      prompt: bits.join('\n'),
       context: q.context ?? null,
       answer: p.answer.display,
       accepted,
       form: p.form ?? null,
       templateId: q.templateId ?? null,
-      distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep })),
+      numbers: numbersOf(bits.join(' ')),
+      distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
     });
   });
   return out;
@@ -205,13 +217,15 @@ function flatten(q) {
 function makeBands(mod, node) {
   const bands = {};
   for (const band of BAND_NAMES) {
-    const list = [], seen = new Set();
+    const list = [], seen = new Set(), sigs = new Set();
     for (let salt = 1; salt <= SALT_CAP && list.length < TARGET; salt++) {
       let batch;
       try { batch = freshQuestions(mod, node, band, 1, salt); } catch { continue; }
       for (const q of batch) for (const pq of flatten(q)) {
         if (seen.has(pq.prompt) || list.length >= TARGET) continue;
-        seen.add(pq.prompt); list.push(pq);
+        const sig = `${pq.templateId}|${[...pq.numbers].sort().join(',')}`;
+        if (sigs.has(sig)) continue;
+        seen.add(pq.prompt); sigs.add(sig); list.push(pq);
       }
     }
     bands[band] = list;
@@ -251,6 +265,11 @@ export function validateBundle(b) {
   must(c && isStr(c.prompt) && isStr(c.answer) && Array.isArray(c.accepted) && c.accepted.includes(c.answer) && 'form' in c, `${id}: youDoCheck`);
   must(Array.isArray(c.distractors) && c.distractors.every((d) => isStr(d.value) && isStr(d.mistakeId) && isStr(d.failingStep)), `${id}: youDoCheck.distractors`);
   must(Array.isArray(b.weDo) && b.weDo.length >= 2, `${id}: weDo`);
+  must(b.nextNodeId === null || isStr(b.nextNodeId), `${id}: bad nextNodeId`);
+  must(b.nextNodeTitle === null || isStr(b.nextNodeTitle), `${id}: bad nextNodeTitle`);
+  must((b.nextNodeId === null) === (b.nextNodeTitle === null), `${id}: nextNodeId/nextNodeTitle mismatch`);
+  const sids = new Set(b.steps.map((s) => s.id));
+  b.weDo.forEach((w) => must(isStr(w.stepId) && sids.has(w.stepId), `${id}: weDo stepId ${w.stepId}`));
   b.weDo.forEach((w) => must(isStr(w.prompt) && Array.isArray(w.accepted) && (w.answer === null || w.accepted.includes(w.answer)), `${id}: weDo item`));
   must(Array.isArray(b.mistakes) && b.mistakes.length > 0, `${id}: mistakes`);
   b.mistakes.forEach((m) => must(isStr(m.id) && isStr(m.did) && isStr(m.stepId) && isStr(m.feedback) && (m.prereqNodeId === null || isStr(m.prereqNodeId)), `${id}: bad mistake ${m.id}`));
@@ -260,12 +279,15 @@ export function validateBundle(b) {
   for (const band of BAND_NAMES) {
     const qs = b.bands?.[band];
     must(Array.isArray(qs) && qs.length >= MIN, `${id}: band ${band} has ${qs?.length ?? 0} questions (need ${MIN})`);
-    const ids = new Set();
+    const ids = new Set(), sigs = new Set();
     for (const q of qs) {
       must(isStr(q.id) && isStr(q.prompt) && isStr(q.answer) && Array.isArray(q.accepted) && 'form' in q && 'context' in q, `${id}: bad PQ ${q.id}`);
       must(q.accepted.includes(q.answer), `${id}: PQ ${q.id} answer "${q.answer}" not in accepted`);
       must(!ids.has(q.id), `${id}: duplicate PQ id ${q.id}`); ids.add(q.id);
-      q.distractors.forEach((d) => must(isStr(d.value) && mids.has(d.mistakeId) && isStr(d.failingStep), `${id}: bad distractor in ${q.id}`));
+      must(Array.isArray(q.numbers) && q.numbers.every(isStr), `${id}: PQ ${q.id} numbers`);
+      const sig = `${q.templateId}|${[...q.numbers].sort().join(',')}`;
+      must(!sigs.has(sig), `${id}: near-duplicate PQ ${q.id} in ${band}`); sigs.add(sig);
+      q.distractors.forEach((d) => must(isStr(d.value) && mids.has(d.mistakeId) && isStr(d.failingStep) && Array.isArray(d.reveals) && d.reveals.every(isStr), `${id}: bad distractor in ${q.id}`));
     }
   }
   must(Array.isArray(b.keys) && b.keys.every((k) => KEY_NAMES.includes(k)), `${id}: keys`);
@@ -280,7 +302,7 @@ function findLesson(nodeId) {
   return null;
 }
 
-function buildNode(mod, node, byId, edges, warnings) {
+function buildNode(mod, node, byId, edges, warnings, nodes) {
   const file = findLesson(mod.nodeId);
   if (!file) throw new Error(`${mod.nodeId}: no lesson markdown`);
   const md = fs.readFileSync(file, 'utf8');
@@ -292,6 +314,11 @@ function buildNode(mod, node, byId, edges, warnings) {
   const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '');
   youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
   const weDo = parseWeDo(section(md, 'We do') || '');
+  const wsteps = WE_DO_STEPS[mod.nodeId];
+  if (!wsteps || wsteps.length !== weDo.length) throw new Error(`${mod.nodeId}: no We do step assignment for ${weDo.length} lines`);
+  weDo.forEach((w, i) => { w.stepId = `${mod.nodeId}/${wsteps[i]}`; });
+  const ladder = nodes.filter((n) => n.familyId === byId.get(mod.nodeId).familyId && n.kind === 'node').sort((a, b) => a.grade - b.grade || a.order - b.order);
+  const next = ladder[ladder.findIndex((n) => n.id === mod.nodeId) + 1] ?? null;
   if (!iDoParsed.chosenIsA) warnings.push(`${mod.nodeId}: Example A has no crossed-out mistake; used Example B for I do`);
   const stepIds = new Set(steps.map((s) => s.id));
   const mistakes = Object.values(mod.mistakes).map((m) => {
@@ -304,6 +331,8 @@ function buildNode(mod, node, byId, edges, warnings) {
     why: whyM ? strip(whyM[1]) : '',
     prereqNodeId: prereq,
     prereqTitle: prereq ? byId.get(prereq).name : null,
+    nextNodeId: next ? next.id : null,
+    nextNodeTitle: next ? next.name : null,
     steps,
     iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
     youDoCheck,
@@ -330,7 +359,7 @@ export async function exportAll() {
     if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
     const node = byId.get(mod.nodeId);
     if (!node) throw new Error(`${mod.nodeId} is not in nodes.json`);
-    const bundle = buildNode(mod, node, byId, edges, warnings);
+    const bundle = buildNode(mod, node, byId, edges, warnings, nodes);
     fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
     index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
     const c = BAND_NAMES.map((b) => `${b} ${bundle.bands[b].length}`).join(', ');

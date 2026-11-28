@@ -4,6 +4,8 @@
   "why": "the decimal-point rule has a common wrong answer (0.4 × 0.3 = 1.2), it has a strong visual (the hundredths grid) and a built-in sense check, and it brings the first word-question colour marks (rate and given amount). Division (7.05) and combined operations (8.07) build on it.",
   "prereqNodeId": "DEC-7.02",
   "prereqTitle": "Multiply a decimal by a whole number",
+  "nextNodeId": "DEC-7.04",
+  "nextNodeTitle": "Divide a decimal by a whole number",
   "steps": [
     {
       "id": "DEC-7.03/s1",
@@ -86,7 +88,7 @@
   "weDo": [
     {
       "prompt": "0.5 × 0.2",
-      "stepId": null,
+      "stepId": "DEC-7.03/s3",
       "answer": "0.1",
       "accepted": [
         "1/10",
@@ -96,7 +98,7 @@
     },
     {
       "prompt": "1.2 × 0.03",
-      "stepId": null,
+      "stepId": "DEC-7.03/s2",
       "answer": "0.036",
       "accepted": [
         "9/250",
@@ -106,7 +108,7 @@
     },
     {
       "prompt": "4.5 × 2.4",
-      "stepId": null,
+      "stepId": "DEC-7.03/s1",
       "answer": "10.8",
       "accepted": [
         "54/5",
@@ -168,21 +170,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.3",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "2.4",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.024",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "24",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -198,21 +213,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.6",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "3",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.03",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "30",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -228,21 +256,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.3",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "0.12",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0012",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -258,21 +299,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.8",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "0.09",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "90",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.72",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -288,21 +342,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.8",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "0.32",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0032",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -318,21 +385,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.4",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.08",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0008",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -348,21 +428,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.7",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "4.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.042",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "42",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -379,21 +472,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.9",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "0.174",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "174",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "1.45",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -409,21 +515,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.6",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "3.6",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.036",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "36",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -439,21 +558,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.3",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.06",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0006",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -469,21 +601,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.02",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.08",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.006",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -499,21 +644,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.03",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "0.24",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "2.4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.021",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -529,21 +687,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.4",
+          "0.08"
+        ],
         "distractors": [
           {
             "value": "0.32",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0032",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -560,21 +731,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.9",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.116",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "116",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.87",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -590,21 +774,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.05",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.015",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -620,21 +817,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.2",
+          "0.7"
+        ],
         "distractors": [
           {
             "value": "1.4",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.014",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "14",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -650,21 +860,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.09",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "0.45",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.036",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -680,21 +903,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.09",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "0.72",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.063",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -710,21 +946,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.08",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.32",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.024",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -741,21 +990,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.8",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "0.252",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "252",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "2.24",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -771,21 +1033,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.9",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "2.7",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.027",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "27",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -801,21 +1076,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.03",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "0.18",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.015",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -831,21 +1119,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.06",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "0.54",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.048",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -861,21 +1162,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.5",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "0.09",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "90",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.75",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -891,21 +1205,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.9",
+          "0.08"
+        ],
         "distractors": [
           {
             "value": "0.72",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0072",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -922,21 +1249,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.5",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "0.12",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "120",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "1.05",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -952,21 +1292,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.6",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "2.4",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.024",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "24",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -983,21 +1336,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.7",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.108",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "108",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.81",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1013,21 +1379,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.5",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "0.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.002",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1043,21 +1422,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.9",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.18",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0018",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1073,21 +1465,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.4",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.8",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.008",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "8",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1103,21 +1508,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.8",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "6.4",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.064",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "64",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1133,21 +1551,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.8",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.16",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0016",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1163,21 +1594,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.7",
+          "0.08"
+        ],
         "distractors": [
           {
             "value": "0.56",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0056",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1193,21 +1637,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.2",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "1.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.012",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "12",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1223,21 +1680,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.02",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "0.06",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.004",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1254,21 +1724,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.9",
+          "0.7"
+        ],
         "distractors": [
           {
             "value": "0.203",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "203",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "1.74",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1284,21 +1767,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.7",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.054",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "54",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.27",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1314,21 +1810,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.05",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "0.4",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.035",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1344,21 +1853,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.05",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "0.3",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.025",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1374,21 +1896,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.02",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.04",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.002",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1404,21 +1939,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.6",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "5.4",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.054",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "54",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1434,21 +1982,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.03",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "0.27",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "2.7",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.024",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1464,21 +2025,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.3",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.026",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "26",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.13",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1494,21 +2068,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.6",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.12",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0012",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1524,21 +2111,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.06",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "0.48",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.042",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1554,21 +2154,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.7",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.14",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0014",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1585,21 +2198,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "2.7",
+          "0.7"
+        ],
         "distractors": [
           {
             "value": "0.189",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "189",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "1.62",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1615,21 +2241,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.7",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "5.6",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.056",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "56",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1645,21 +2284,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.5",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "0.075",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "75",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.6",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1675,21 +2327,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.7",
+          "0.09"
+        ],
         "distractors": [
           {
             "value": "0.63",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "6.3",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0063",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1705,21 +2370,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.03",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.12",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.009",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1735,21 +2413,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.3",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "0.9",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.009",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "9",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1765,21 +2456,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.06",
+          "0.7"
+        ],
         "distractors": [
           {
             "value": "0.42",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.036",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1795,21 +2499,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenths",
+        "numbers": [
+          "0.9",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "7.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.072",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "72",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -1825,21 +2542,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.09",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.18",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.009",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1855,21 +2585,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-of",
+        "numbers": [
+          "0.09",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "0.36",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.027",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1885,21 +2628,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+        "numbers": [
+          "0.5",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "0.15",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0015",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -1916,21 +2672,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.7",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "0.102",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "102",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.85",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -1946,21 +2715,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-easy-whole-part",
+        "numbers": [
+          "1.1",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "0.088",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "88",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.77",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       }
@@ -1978,21 +2760,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "2.7",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "1.08",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "10.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0108",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -2008,21 +2803,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.05",
+          "0.11"
+        ],
         "distractors": [
           {
             "value": "0.55",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00055",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "55",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2039,21 +2847,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.2",
+          "2.3"
+        ],
         "distractors": [
           {
             "value": "0.506",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "506",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "4.84",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2069,21 +2890,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "1.8",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "0.54",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0054",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -2100,21 +2934,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "8.50",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "34",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.34",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "340",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2131,21 +2978,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.6",
+          "3.8"
+        ],
         "distractors": [
           {
             "value": "1.748",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1748",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "17.02",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2162,21 +3022,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "8.50",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "76.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.765",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "765",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2193,21 +3066,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.9",
+          "3.3"
+        ],
         "distractors": [
           {
             "value": "0.957",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "957",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "9.28",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2224,21 +3110,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "3.8",
+          "1.5"
+        ],
         "distractors": [
           {
             "value": "0.57",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "570",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.32",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2255,21 +3154,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.4",
+          "1.3"
+        ],
         "distractors": [
           {
             "value": "0.312",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "312",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "2.88",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2285,21 +3197,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "2.1",
+          "0.05"
+        ],
         "distractors": [
           {
             "value": "1.05",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "10.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0105",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -2315,21 +3240,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.06",
+          "0.28"
+        ],
         "distractors": [
           {
             "value": "1.68",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00168",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "168",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2345,21 +3283,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.06",
+          "0.29"
+        ],
         "distractors": [
           {
             "value": "1.74",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00174",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "174",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2375,21 +3326,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "1.5",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "0.45",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0045",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -2405,21 +3369,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.03",
+          "0.12"
+        ],
         "distractors": [
           {
             "value": "0.36",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00036",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "36",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2435,21 +3412,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "1.8",
+          "0.07"
+        ],
         "distractors": [
           {
             "value": "1.26",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "12.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0126",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -2466,21 +3456,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.5",
+          "2.7"
+        ],
         "distractors": [
           {
             "value": "1.215",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1215",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "11.7",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2497,21 +3500,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "3.7",
+          "2.2"
+        ],
         "distractors": [
           {
             "value": "0.814",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "814",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "7.77",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2528,21 +3544,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "5.4",
+          "1.1"
+        ],
         "distractors": [
           {
             "value": "0.594",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "594",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.4",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2559,21 +3588,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.9",
+          "2.1"
+        ],
         "distractors": [
           {
             "value": "0.609",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "609",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.8",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2590,21 +3632,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.2",
+          "2.9"
+        ],
         "distractors": [
           {
             "value": "0.638",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "638",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "6.16",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2620,21 +3675,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.05",
+          "0.15"
+        ],
         "distractors": [
           {
             "value": "0.75",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00075",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "75",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2650,21 +3718,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.09",
+          "0.23"
+        ],
         "distractors": [
           {
             "value": "2.07",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00207",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "207",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2681,21 +3762,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.3",
+          "2.7"
+        ],
         "distractors": [
           {
             "value": "1.161",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1161",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "11.18",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2711,21 +3805,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "2.4",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "0.96",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "9.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0096",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -2742,21 +3849,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "12.50",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "62.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.625",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "625",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2773,21 +3893,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.5",
+          "1.4"
+        ],
         "distractors": [
           {
             "value": "0.35",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "350",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "3.25",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2804,21 +3937,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "12.50",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "37.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.375",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "375",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2835,21 +3981,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "18.50",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "166.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.665",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1665",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -2866,21 +4025,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.9",
+          "1.6"
+        ],
         "distractors": [
           {
             "value": "0.784",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "784",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "7.35",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2897,21 +4069,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.5",
+          "1.3"
+        ],
         "distractors": [
           {
             "value": "0.585",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "585",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.4",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2927,21 +4112,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "2.7",
+          "0.35"
+        ],
         "distractors": [
           {
             "value": "0.0945",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "945",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.918",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2957,21 +4155,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "4.3",
+          "0.23"
+        ],
         "distractors": [
           {
             "value": "0.0989",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "989",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.946",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -2988,21 +4199,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.3",
+          "2.9"
+        ],
         "distractors": [
           {
             "value": "1.247",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1247",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "12.04",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3018,21 +4242,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "3.1",
+          "0.16"
+        ],
         "distractors": [
           {
             "value": "0.0496",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "496",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.465",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3048,21 +4285,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "2.5",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "0.75",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0075",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -3079,21 +4329,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "18.50",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "37",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.37",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "370",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3110,21 +4373,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "18.50",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "111",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.11",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1110",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3141,21 +4417,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "18.50",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "148",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.48",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1480",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3172,21 +4461,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "24.50",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "122.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1.225",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1225",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3202,21 +4504,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "1.3",
+          "0.06"
+        ],
         "distractors": [
           {
             "value": "0.78",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0078",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -3233,21 +4548,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "4.7",
+          "1.1"
+        ],
         "distractors": [
           {
             "value": "0.517",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "517",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "4.7",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3264,21 +4592,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "7.50",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "45",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.45",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "450",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3294,21 +4635,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "3.7",
+          "0.22"
+        ],
         "distractors": [
           {
             "value": "0.0814",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "814",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.777",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3324,21 +4678,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "1.5",
+          "0.09"
+        ],
         "distractors": [
           {
             "value": "1.35",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "13.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0135",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -3354,52 +4721,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.06",
+          "0.16"
+        ],
         "distractors": [
           {
             "value": "0.96",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00096",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "96",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
-          }
-        ]
-      },
-      {
-        "id": "DEC-7.03/f48-01",
-        "prompt": "Imagine ribbon costs KSh 18.50 per metre. Njeri buys 0.9 m. Find the cost in KSh. (Leave out the units when you type.)",
-        "context": "ribbon",
-        "answer": "16.65",
-        "accepted": [
-          "333/20",
-          "16 13/20",
-          "16.65",
-          "16.650"
-        ],
-        "form": null,
-        "templateId": "DEC-7.03/t-std-ribbon-word",
-        "distractors": [
-          {
-            "value": "166.5",
-            "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
-          },
-          {
-            "value": "1.665",
-            "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
-          },
-          {
-            "value": "1665",
-            "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3415,21 +4764,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.03",
+          "0.11"
+        ],
         "distractors": [
           {
             "value": "0.33",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00033",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "33",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3445,21 +4807,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-whole-hundredth",
+        "numbers": [
+          "1.2",
+          "0.08"
+        ],
         "distractors": [
           {
             "value": "0.96",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "9.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0096",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
@@ -3475,21 +4850,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "2.7",
+          "0.33"
+        ],
         "distractors": [
           {
             "value": "0.0891",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "891",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.864",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3505,21 +4893,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "2.6",
+          "0.35"
+        ],
         "distractors": [
           {
             "value": "0.091",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "910",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.884",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3536,21 +4937,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "4.4",
+          "0.29"
+        ],
         "distractors": [
           {
             "value": "0.1276",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1276",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "1.232",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3567,21 +4981,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-ribbon-word",
+        "numbers": [
+          "7.50",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "30",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.3",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "300",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3598,21 +5025,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "3.4",
+          "1.6"
+        ],
         "distractors": [
           {
             "value": "0.544",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "544",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.1",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3629,21 +5069,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "4.6",
+          "0.27"
+        ],
         "distractors": [
           {
             "value": "0.1242",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "1242",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "1.196",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3659,21 +5112,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "3.8",
+          "0.24"
+        ],
         "distractors": [
           {
             "value": "0.0912",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "912",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.874",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3690,21 +5156,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "3.7",
+          "1.6"
+        ],
         "distractors": [
           {
             "value": "0.592",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "592",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.55",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3720,21 +5199,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-hundredths",
+        "numbers": [
+          "0.05",
+          "0.13"
+        ],
         "distractors": [
           {
             "value": "0.65",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "0.00065",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "65",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           }
         ]
       },
@@ -3751,21 +5243,34 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-both-whole-part",
+        "numbers": [
+          "2.1",
+          "3.9"
+        ],
         "distractors": [
           {
             "value": "0.819",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "819",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "7.98",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3781,21 +5286,77 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "4.3",
+          "0.14"
+        ],
         "distractors": [
           {
             "value": "0.0602",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "602",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.559",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DEC-7.03/f65-01",
+        "prompt": "Calculate 3.6 × 0.24.",
+        "context": null,
+        "answer": "0.864",
+        "accepted": [
+          "108/125",
+          "0.864",
+          "0.8640"
+        ],
+        "form": null,
+        "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+        "numbers": [
+          "3.6",
+          "0.24"
+        ],
+        "distractors": [
+          {
+            "value": "0.0864",
+            "mistakeId": "DEC-7.03/m3",
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
+          },
+          {
+            "value": "864",
+            "mistakeId": "DEC-7.03/m4",
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
+          },
+          {
+            "value": "0.828",
+            "mistakeId": "DEC-7.03/m5",
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       }
@@ -3803,7 +5364,7 @@
     "exam": [
       {
         "id": "DEC-7.03/f1-01.1",
-        "prompt": "Imagine a small drone flies 0.35 km every minute. (a) How far does it fly in 0.8 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.35 km every minute.\n(a) How far does it fly in 0.8 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.28",
         "accepted": [
@@ -3813,27 +5374,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.35",
+          "0.8"
+        ],
         "distractors": [
           {
             "value": "2.8",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "28",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.028",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f1-01.2",
-        "prompt": "Imagine a small drone flies 0.35 km every minute. (a) How far does it fly in 0.8 of a minute? (Leave out the units when you type.) (answer: 0.28) (b) Hence, find how far it flies in 0.08 of a minute.",
+        "prompt": "Imagine a small drone flies 0.35 km every minute.\n(a) Answer: 0.28\n(b) Hence, find how far it flies in 0.08 of a minute.",
         "context": "drone",
         "answer": "0.028",
         "accepted": [
@@ -3843,27 +5417,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.35",
+          "0.28",
+          "0.08"
+        ],
         "distractors": [
           {
             "value": "2.8",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "280",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0245",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f2-01.1",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.2 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) How far does it fly in 0.2 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.09",
         "accepted": [
@@ -3873,27 +5461,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.9",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "9",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.009",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f2-01.2",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.2 of a minute? (Leave out the units when you type.) (answer: 0.09) (b) Hence, find how far it flies in 0.02 of a minute.",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) Answer: 0.09\n(b) Hence, find how far it flies in 0.02 of a minute.",
         "context": "drone",
         "answer": "0.009",
         "accepted": [
@@ -3903,21 +5504,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.09",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.9",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "90",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0045",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3933,27 +5548,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.46",
+          "0.15"
+        ],
         "distractors": [
           {
             "value": "0.0069",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "690",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "6.9",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f3-01.2",
-        "prompt": "(a) Work out 0.46 × 0.15. (answer: 0.069) (b) Hence, write down the value of 4.6 × 1.5.",
+        "prompt": "(a) Answer: 0.069\n(b) Hence, write down the value of 4.6 × 1.5.",
         "context": null,
         "answer": "6.9",
         "accepted": [
@@ -3964,21 +5592,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.069",
+          "4.6",
+          "1.5"
+        ],
         "distractors": [
           {
             "value": "69",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.69",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "6.44",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -3994,27 +5636,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.36",
+          "0.18"
+        ],
         "distractors": [
           {
             "value": "0.00648",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "648",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "6.48",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f4-01.2",
-        "prompt": "(a) Work out 0.36 × 0.18. (answer: 0.0648) (b) Hence, write down the value of 3.6 × 1.8.",
+        "prompt": "(a) Answer: 0.0648\n(b) Hence, write down the value of 3.6 × 1.8.",
         "context": null,
         "answer": "6.48",
         "accepted": [
@@ -4025,21 +5680,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0648",
+          "3.6",
+          "1.8"
+        ],
         "distractors": [
           {
             "value": "64.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.648",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "6.12",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4055,27 +5724,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.49",
+          "0.12"
+        ],
         "distractors": [
           {
             "value": "0.00588",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "588",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.88",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f5-01.2",
-        "prompt": "(a) Work out 0.49 × 0.12. (answer: 0.0588) (b) Hence, write down the value of 4.9 × 1.2.",
+        "prompt": "(a) Answer: 0.0588\n(b) Hence, write down the value of 4.9 × 1.2.",
         "context": null,
         "answer": "5.88",
         "accepted": [
@@ -4086,21 +5768,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0588",
+          "4.9",
+          "1.2"
+        ],
         "distractors": [
           {
             "value": "58.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.588",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.39",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4116,27 +5812,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.45",
+          "0.14"
+        ],
         "distractors": [
           {
             "value": "0.0063",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "630",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "6.3",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f6-01.2",
-        "prompt": "(a) Work out 0.45 × 0.14. (answer: 0.063) (b) Hence, write down the value of 4.5 × 1.4.",
+        "prompt": "(a) Answer: 0.063\n(b) Hence, write down the value of 4.5 × 1.4.",
         "context": null,
         "answer": "6.3",
         "accepted": [
@@ -4147,21 +5856,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.063",
+          "4.5",
+          "1.4"
+        ],
         "distractors": [
           {
             "value": "63",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.63",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.85",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4177,27 +5900,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.41",
+          "0.12"
+        ],
         "distractors": [
           {
             "value": "0.00492",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "492",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "4.92",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f7-01.2",
-        "prompt": "(a) Work out 0.41 × 0.12. (answer: 0.0492) (b) Hence, write down the value of 4.1 × 1.2.",
+        "prompt": "(a) Answer: 0.0492\n(b) Hence, write down the value of 4.1 × 1.2.",
         "context": null,
         "answer": "4.92",
         "accepted": [
@@ -4208,21 +5944,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0492",
+          "4.1",
+          "1.2"
+        ],
         "distractors": [
           {
             "value": "49.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.492",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.51",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4238,27 +5988,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.34",
+          "0.12"
+        ],
         "distractors": [
           {
             "value": "0.00408",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "408",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "4.08",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f8-01.2",
-        "prompt": "(a) Work out 0.34 × 0.12. (answer: 0.0408) (b) Hence, write down the value of 3.4 × 1.2.",
+        "prompt": "(a) Answer: 0.0408\n(b) Hence, write down the value of 3.4 × 1.2.",
         "context": null,
         "answer": "4.08",
         "accepted": [
@@ -4269,27 +6032,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0408",
+          "3.4",
+          "1.2"
+        ],
         "distractors": [
           {
             "value": "40.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.408",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.74",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f9-01.1",
-        "prompt": "Imagine a small drone flies 0.55 km every minute. (a) How far does it fly in 0.9 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.55 km every minute.\n(a) How far does it fly in 0.9 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.495",
         "accepted": [
@@ -4299,27 +6076,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.55",
+          "0.9"
+        ],
         "distractors": [
           {
             "value": "4.95",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "49.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0495",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f9-01.2",
-        "prompt": "Imagine a small drone flies 0.55 km every minute. (a) How far does it fly in 0.9 of a minute? (Leave out the units when you type.) (answer: 0.495) (b) Hence, find how far it flies in 0.09 of a minute.",
+        "prompt": "Imagine a small drone flies 0.55 km every minute.\n(a) Answer: 0.495\n(b) Hence, find how far it flies in 0.09 of a minute.",
         "context": "drone",
         "answer": "0.0495",
         "accepted": [
@@ -4329,27 +6119,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.55",
+          "0.495",
+          "0.09"
+        ],
         "distractors": [
           {
             "value": "4.95",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "495",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.044",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f10-01.1",
-        "prompt": "Imagine a small drone flies 0.55 km every minute. (a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.55 km every minute.\n(a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.22",
         "accepted": [
@@ -4359,27 +6163,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.55",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "2.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "22",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.022",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f10-01.2",
-        "prompt": "Imagine a small drone flies 0.55 km every minute. (a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.) (answer: 0.22) (b) Hence, find how far it flies in 0.04 of a minute.",
+        "prompt": "Imagine a small drone flies 0.55 km every minute.\n(a) Answer: 0.22\n(b) Hence, find how far it flies in 0.04 of a minute.",
         "context": "drone",
         "answer": "0.022",
         "accepted": [
@@ -4389,27 +6206,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.55",
+          "0.22",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "2.2",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "220",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0165",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f11-01.1",
-        "prompt": "Imagine a small drone flies 0.25 km every minute. (a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.25 km every minute.\n(a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.125",
         "accepted": [
@@ -4419,27 +6250,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.25",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "1.25",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "12.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0125",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f11-01.2",
-        "prompt": "Imagine a small drone flies 0.25 km every minute. (a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.) (answer: 0.125) (b) Hence, find how far it flies in 0.05 of a minute.",
+        "prompt": "Imagine a small drone flies 0.25 km every minute.\n(a) Answer: 0.125\n(b) Hence, find how far it flies in 0.05 of a minute.",
         "context": "drone",
         "answer": "0.0125",
         "accepted": [
@@ -4449,27 +6293,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.25",
+          "0.125",
+          "0.05"
+        ],
         "distractors": [
           {
             "value": "1.25",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "125",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.01",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f12-01.1",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.135",
         "accepted": [
@@ -4479,27 +6337,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "1.35",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "13.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0135",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f12-01.2",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.) (answer: 0.135) (b) Hence, find how far it flies in 0.03 of a minute.",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) Answer: 0.135\n(b) Hence, find how far it flies in 0.03 of a minute.",
         "context": "drone",
         "answer": "0.0135",
         "accepted": [
@@ -4509,27 +6380,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.135",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "1.35",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "135",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.009",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f13-01.1",
-        "prompt": "Imagine a small drone flies 0.25 km every minute. (a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.25 km every minute.\n(a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.1",
         "accepted": [
@@ -4539,27 +6424,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.25",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "1",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "10",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.01",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f13-01.2",
-        "prompt": "Imagine a small drone flies 0.25 km every minute. (a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.) (answer: 0.1) (b) Hence, find how far it flies in 0.04 of a minute.",
+        "prompt": "Imagine a small drone flies 0.25 km every minute.\n(a) Answer: 0.1\n(b) Hence, find how far it flies in 0.04 of a minute.",
         "context": "drone",
         "answer": "0.01",
         "accepted": [
@@ -4569,27 +6467,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.25",
+          "0.1",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "1",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "100",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0075",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f14-01.1",
-        "prompt": "Imagine a small drone flies 0.65 km every minute. (a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.65 km every minute.\n(a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.325",
         "accepted": [
@@ -4599,27 +6511,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.65",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "3.25",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "32.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0325",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f14-01.2",
-        "prompt": "Imagine a small drone flies 0.65 km every minute. (a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.) (answer: 0.325) (b) Hence, find how far it flies in 0.05 of a minute.",
+        "prompt": "Imagine a small drone flies 0.65 km every minute.\n(a) Answer: 0.325\n(b) Hence, find how far it flies in 0.05 of a minute.",
         "context": "drone",
         "answer": "0.0325",
         "accepted": [
@@ -4629,27 +6554,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.65",
+          "0.325",
+          "0.05"
+        ],
         "distractors": [
           {
             "value": "3.25",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "325",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.026",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f15-01.1",
-        "prompt": "Imagine a small drone flies 0.35 km every minute. (a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.35 km every minute.\n(a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.105",
         "accepted": [
@@ -4659,27 +6598,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.35",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "1.05",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "10.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0105",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f15-01.2",
-        "prompt": "Imagine a small drone flies 0.35 km every minute. (a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.) (answer: 0.105) (b) Hence, find how far it flies in 0.03 of a minute.",
+        "prompt": "Imagine a small drone flies 0.35 km every minute.\n(a) Answer: 0.105\n(b) Hence, find how far it flies in 0.03 of a minute.",
         "context": "drone",
         "answer": "0.0105",
         "accepted": [
@@ -4689,27 +6641,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.35",
+          "0.105",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "1.05",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "105",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.007",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f16-01.1",
-        "prompt": "Imagine a small drone flies 0.65 km every minute. (a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.65 km every minute.\n(a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.195",
         "accepted": [
@@ -4719,27 +6685,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.65",
+          "0.3"
+        ],
         "distractors": [
           {
             "value": "1.95",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "19.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0195",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f16-01.2",
-        "prompt": "Imagine a small drone flies 0.65 km every minute. (a) How far does it fly in 0.3 of a minute? (Leave out the units when you type.) (answer: 0.195) (b) Hence, find how far it flies in 0.03 of a minute.",
+        "prompt": "Imagine a small drone flies 0.65 km every minute.\n(a) Answer: 0.195\n(b) Hence, find how far it flies in 0.03 of a minute.",
         "context": "drone",
         "answer": "0.0195",
         "accepted": [
@@ -4749,27 +6728,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.65",
+          "0.195",
+          "0.03"
+        ],
         "distractors": [
           {
             "value": "1.95",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "195",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.013",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f17-01.1",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.6 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) How far does it fly in 0.6 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.27",
         "accepted": [
@@ -4779,27 +6772,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.6"
+        ],
         "distractors": [
           {
             "value": "2.7",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "27",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.027",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f17-01.2",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.6 of a minute? (Leave out the units when you type.) (answer: 0.27) (b) Hence, find how far it flies in 0.06 of a minute.",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) Answer: 0.27\n(b) Hence, find how far it flies in 0.06 of a minute.",
         "context": "drone",
         "answer": "0.027",
         "accepted": [
@@ -4809,21 +6815,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.27",
+          "0.06"
+        ],
         "distractors": [
           {
             "value": "2.7",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "270",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0225",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4839,27 +6859,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.32",
+          "0.19"
+        ],
         "distractors": [
           {
             "value": "0.00608",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "608",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "6.08",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f18-01.2",
-        "prompt": "(a) Work out 0.32 × 0.19. (answer: 0.0608) (b) Hence, write down the value of 3.2 × 1.9.",
+        "prompt": "(a) Answer: 0.0608\n(b) Hence, write down the value of 3.2 × 1.9.",
         "context": null,
         "answer": "6.08",
         "accepted": [
@@ -4870,21 +6903,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0608",
+          "3.2",
+          "1.9"
+        ],
         "distractors": [
           {
             "value": "60.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.608",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.76",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4900,27 +6947,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.38",
+          "0.13"
+        ],
         "distractors": [
           {
             "value": "0.00494",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "494",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "4.94",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f19-01.2",
-        "prompt": "(a) Work out 0.38 × 0.13. (answer: 0.0494) (b) Hence, write down the value of 3.8 × 1.3.",
+        "prompt": "(a) Answer: 0.0494\n(b) Hence, write down the value of 3.8 × 1.3.",
         "context": null,
         "answer": "4.94",
         "accepted": [
@@ -4931,21 +6991,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0494",
+          "3.8",
+          "1.3"
+        ],
         "distractors": [
           {
             "value": "49.4",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.494",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.56",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -4961,27 +7035,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.39",
+          "0.12"
+        ],
         "distractors": [
           {
             "value": "0.00468",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "468",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "4.68",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f20-01.2",
-        "prompt": "(a) Work out 0.39 × 0.12. (answer: 0.0468) (b) Hence, write down the value of 3.9 × 1.2.",
+        "prompt": "(a) Answer: 0.0468\n(b) Hence, write down the value of 3.9 × 1.2.",
         "context": null,
         "answer": "4.68",
         "accepted": [
@@ -4992,21 +7079,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0468",
+          "3.9",
+          "1.2"
+        ],
         "distractors": [
           {
             "value": "46.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.468",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "4.29",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5022,27 +7123,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.42",
+          "0.19"
+        ],
         "distractors": [
           {
             "value": "0.00798",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "798",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "7.98",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f21-01.2",
-        "prompt": "(a) Work out 0.42 × 0.19. (answer: 0.0798) (b) Hence, write down the value of 4.2 × 1.9.",
+        "prompt": "(a) Answer: 0.0798\n(b) Hence, write down the value of 4.2 × 1.9.",
         "context": null,
         "answer": "7.98",
         "accepted": [
@@ -5053,21 +7167,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0798",
+          "4.2",
+          "1.9"
+        ],
         "distractors": [
           {
             "value": "79.8",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.798",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.56",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5083,27 +7211,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.43",
+          "0.19"
+        ],
         "distractors": [
           {
             "value": "0.00817",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "817",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "8.17",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f22-01.2",
-        "prompt": "(a) Work out 0.43 × 0.19. (answer: 0.0817) (b) Hence, write down the value of 4.3 × 1.9.",
+        "prompt": "(a) Answer: 0.0817\n(b) Hence, write down the value of 4.3 × 1.9.",
         "context": null,
         "answer": "8.17",
         "accepted": [
@@ -5114,21 +7255,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0817",
+          "4.3",
+          "1.9"
+        ],
         "distractors": [
           {
             "value": "81.7",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.817",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.74",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5144,27 +7299,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.24",
+          "0.13"
+        ],
         "distractors": [
           {
             "value": "0.00312",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "312",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "3.12",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f23-01.2",
-        "prompt": "(a) Work out 0.24 × 0.13. (answer: 0.0312) (b) Hence, write down the value of 2.4 × 1.3.",
+        "prompt": "(a) Answer: 0.0312\n(b) Hence, write down the value of 2.4 × 1.3.",
         "context": null,
         "answer": "3.12",
         "accepted": [
@@ -5175,21 +7343,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0312",
+          "2.4",
+          "1.3"
+        ],
         "distractors": [
           {
             "value": "31.2",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.312",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "2.88",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5205,27 +7387,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.22",
+          "0.18"
+        ],
         "distractors": [
           {
             "value": "0.00396",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "396",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "3.96",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f24-01.2",
-        "prompt": "(a) Work out 0.22 × 0.18. (answer: 0.0396) (b) Hence, write down the value of 2.2 × 1.8.",
+        "prompt": "(a) Answer: 0.0396\n(b) Hence, write down the value of 2.2 × 1.8.",
         "context": null,
         "answer": "3.96",
         "accepted": [
@@ -5236,27 +7431,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0396",
+          "2.2",
+          "1.8"
+        ],
         "distractors": [
           {
             "value": "39.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.396",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.74",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f26-01.1",
-        "prompt": "Imagine a small drone flies 0.15 km every minute. (a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.15 km every minute.\n(a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.075",
         "accepted": [
@@ -5266,27 +7475,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.15",
+          "0.5"
+        ],
         "distractors": [
           {
             "value": "0.75",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "7.5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0075",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f26-01.2",
-        "prompt": "Imagine a small drone flies 0.15 km every minute. (a) How far does it fly in 0.5 of a minute? (Leave out the units when you type.) (answer: 0.075) (b) Hence, find how far it flies in 0.05 of a minute.",
+        "prompt": "Imagine a small drone flies 0.15 km every minute.\n(a) Answer: 0.075\n(b) Hence, find how far it flies in 0.05 of a minute.",
         "context": "drone",
         "answer": "0.0075",
         "accepted": [
@@ -5296,21 +7518,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.15",
+          "0.075",
+          "0.05"
+        ],
         "distractors": [
           {
             "value": "0.75",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "75",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.006",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5326,27 +7562,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.38",
+          "0.15"
+        ],
         "distractors": [
           {
             "value": "0.0057",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "570",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "5.7",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f27-01.2",
-        "prompt": "(a) Work out 0.38 × 0.15. (answer: 0.057) (b) Hence, write down the value of 3.8 × 1.5.",
+        "prompt": "(a) Answer: 0.057\n(b) Hence, write down the value of 3.8 × 1.5.",
         "context": null,
         "answer": "5.7",
         "accepted": [
@@ -5357,21 +7606,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.057",
+          "3.8",
+          "1.5"
+        ],
         "distractors": [
           {
             "value": "57",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.57",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5.32",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5387,27 +7650,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.27",
+          "0.13"
+        ],
         "distractors": [
           {
             "value": "0.00351",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "351",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "3.51",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f28-01.2",
-        "prompt": "(a) Work out 0.27 × 0.13. (answer: 0.0351) (b) Hence, write down the value of 2.7 × 1.3.",
+        "prompt": "(a) Answer: 0.0351\n(b) Hence, write down the value of 2.7 × 1.3.",
         "context": null,
         "answer": "3.51",
         "accepted": [
@@ -5418,27 +7694,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0351",
+          "2.7",
+          "1.3"
+        ],
         "distractors": [
           {
             "value": "35.1",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.351",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "3.24",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f29-01.1",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.18",
         "accepted": [
@@ -5448,27 +7738,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.4"
+        ],
         "distractors": [
           {
             "value": "1.8",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "18",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.018",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f29-01.2",
-        "prompt": "Imagine a small drone flies 0.45 km every minute. (a) How far does it fly in 0.4 of a minute? (Leave out the units when you type.) (answer: 0.18) (b) Hence, find how far it flies in 0.04 of a minute.",
+        "prompt": "Imagine a small drone flies 0.45 km every minute.\n(a) Answer: 0.18\n(b) Hence, find how far it flies in 0.04 of a minute.",
         "context": "drone",
         "answer": "0.018",
         "accepted": [
@@ -5478,21 +7781,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.45",
+          "0.18",
+          "0.04"
+        ],
         "distractors": [
           {
             "value": "1.8",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "180",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0135",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
@@ -5508,27 +7825,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.34",
+          "0.19"
+        ],
         "distractors": [
           {
             "value": "0.00646",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "646",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "6.46",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f31-01.2",
-        "prompt": "(a) Work out 0.34 × 0.19. (answer: 0.0646) (b) Hence, write down the value of 3.4 × 1.9.",
+        "prompt": "(a) Answer: 0.0646\n(b) Hence, write down the value of 3.4 × 1.9.",
         "context": null,
         "answer": "6.46",
         "accepted": [
@@ -5539,27 +7869,41 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-hence-shift",
+        "numbers": [
+          "0.0646",
+          "3.4",
+          "1.9"
+        ],
         "distractors": [
           {
             "value": "64.6",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.646",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "6.12",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f32-01.1",
-        "prompt": "Imagine a small drone flies 0.25 km every minute. (a) How far does it fly in 0.2 of a minute? (Leave out the units when you type.)",
+        "prompt": "Imagine a small drone flies 0.25 km every minute.\n(a) How far does it fly in 0.2 of a minute? (Leave out the units when you type.)",
         "context": "drone",
         "answer": "0.05",
         "accepted": [
@@ -5569,27 +7913,40 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.25",
+          "0.2"
+        ],
         "distractors": [
           {
             "value": "0.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "5",
             "mistakeId": "DEC-7.03/m2",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.005",
             "mistakeId": "DEC-7.03/m3",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.01"
+            ]
           }
         ]
       },
       {
         "id": "DEC-7.03/f32-01.2",
-        "prompt": "Imagine a small drone flies 0.25 km every minute. (a) How far does it fly in 0.2 of a minute? (Leave out the units when you type.) (answer: 0.05) (b) Hence, find how far it flies in 0.02 of a minute.",
+        "prompt": "Imagine a small drone flies 0.25 km every minute.\n(a) Answer: 0.05\n(b) Hence, find how far it flies in 0.02 of a minute.",
         "context": "drone",
         "answer": "0.005",
         "accepted": [
@@ -5599,21 +7956,35 @@
         ],
         "form": null,
         "templateId": "DEC-7.03/t-exam-drone-word",
+        "numbers": [
+          "0.25",
+          "0.05",
+          "0.02"
+        ],
         "distractors": [
           {
             "value": "0.5",
             "mistakeId": "DEC-7.03/m1",
-            "failingStep": "DEC-7.03/s2"
+            "failingStep": "DEC-7.03/s2",
+            "reveals": [
+              "DEC-7.01"
+            ]
           },
           {
             "value": "50",
             "mistakeId": "DEC-7.03/m4",
-            "failingStep": "DEC-7.03/s3"
+            "failingStep": "DEC-7.03/s3",
+            "reveals": [
+              "DEC-7.02"
+            ]
           },
           {
             "value": "0.0025",
             "mistakeId": "DEC-7.03/m5",
-            "failingStep": "DEC-7.03/s1"
+            "failingStep": "DEC-7.03/s1",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
           }
         ]
       }
