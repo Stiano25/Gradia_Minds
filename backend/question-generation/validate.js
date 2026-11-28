@@ -89,7 +89,7 @@ export function validatePool(pool, mod, brain, goldText) {
     for (const p of q.parts) {
       if (/undefined|NaN|\[object/.test((q.stem || '') + p.prompt)) err('prompt-text', `${at} prompt has broken text`);
       if (!equal(p.answer.value, again.parts[q.parts.indexOf(p)].answer.value)) err('answer', `${at} answer wrong`);
-      if (p.answer.display !== format(p.answer.value, { style: mod.displayStyle })) err('display', `${at} display differs from the value`);
+      if (p.answer.display !== format(p.answer.value, { style: p.form === 'improper' ? 'fraction' : mod.displayStyle })) err('display', `${at} display differs from the value`);
       // accepted forms must all read back to the answer, and the answer must mark correct
       const forms = acceptedForms(p.answer.value);
       if (JSON.stringify(forms) !== JSON.stringify(p.accepted)) err('accepted', `${at} accepted forms differ from the recomputed ones`);
@@ -98,7 +98,7 @@ export function validatePool(pool, mod, brain, goldText) {
         const back = parseTyped(f, target.t);
         if (!back || !equal(back, target)) err('accepted-form', `${at} accepted form "${f}" does not read back to the answer`);
       }
-      const m0 = mark(p.answer.value, p.answer.value.t === 'list' ? p.answer.value.items.map((x) => format(x, { style: mod.displayStyle })) : p.answer.display, p.distractors);
+      const m0 = mark(p.answer.value, p.answer.value.t === 'list' ? p.answer.value.items.map((x) => format(x, { style: mod.displayStyle })) : p.answer.display, p.distractors, { form: p.form });
       if (m0.verdict !== 'correct') err('mark-correct', `${at} the answer "${p.answer.display}" does not mark correct (${m0.verdict})`);
       if (p.distractors.length < 2) err('distractors', `${at} has fewer than 2 distractors`);
       const shown = new Set();
@@ -114,7 +114,7 @@ export function validatePool(pool, mod, brain, goldText) {
         for (const r of d.reveals) if (!ids.has(r)) err('reveal-id', `${at} unknown node ${r}`);
         if (!pool.steps.includes(d.failingStep)) err('distractor-step', `${at} unknown step ${d.failingStep}`);
         // round trip: typing the distractor must be recognised as that mistake
-        const mt = mark(p.answer.value, d.value.t === 'list' ? d.value.items.map((x) => format(x, { style: mod.displayStyle })) : d.display, p.distractors);
+        const mt = mark(p.answer.value, d.value.t === 'list' ? d.value.items.map((x) => format(x, { style: mod.displayStyle })) : d.display, p.distractors, { form: p.form });
         if (mt.verdict !== 'wrong' || mt.mistakeId !== d.mistakeId) err('mark-distractor', `${at} typing ${d.display} gives ${mt.verdict}/${mt.mistakeId}, expected wrong/${d.mistakeId}`);
       }
       if (q.band === 'exam') {

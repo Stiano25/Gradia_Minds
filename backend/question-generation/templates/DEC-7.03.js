@@ -123,7 +123,7 @@ export default {
         return {
           wording: 'Find the cost',
           context: 'ribbon',
-          parts: [productPart(rate, len, `Imagine ribbon costs KES ${dec(rate)} per metre. ${name} buys ${dec(len)} m. Find the cost in KES. (Leave out the units when you type.)`, [1, 3, 4])],
+          parts: [productPart(rate, len, `Imagine ribbon costs KSh ${Number(dec(rate)).toFixed(2)} per metre. ${name} buys ${dec(len)} m. Find the cost in KSh. (Leave out the units when you type.)`, [1, 3, 4])],
         };
       },
     },

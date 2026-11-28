@@ -123,7 +123,7 @@ export default {
           wording: 'How much does each get',
           context: 'money-share',
           parts: [{
-            prompt: `Imagine ${n1} and ${n2} share KES ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much does each get? Type ${n1}'s share first. Leave out the units when you type.`,
+            prompt: `Imagine ${n1} and ${n2} share KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much does each get? Type ${n1}'s share first. Leave out the units when you type.`,
             answer: sharesAnswer(T, rs), check: sharesCheck(T, rs),
             distractors: wrongLists(T, rs, [5, 1, 2, 4, 6]),
           }],
@@ -169,7 +169,7 @@ export default {
           wording: 'Find the larger share',
           context: 'prize',
           parts: [{
-            prompt: `Imagine ${n1} and ${n2} share a prize of KES ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. Find the larger share. Leave out the units when you type.`,
+            prompt: `Imagine ${n1} and ${n2} share a prize of KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. Find the larger share. Leave out the units when you type.`,
             answer: numAnswer(T, rs, k), check: numCheck(T, rs, k),
             distractors: wrongNumbers(T, rs, k, [3, 4, 1, 2, 5]),
           }],
@@ -186,7 +186,7 @@ export default {
           wording: 'How much more',
           context: 'profit',
           parts: [{
-            prompt: `Imagine ${n1} and ${n2} share a profit of KES ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much more does ${big} get than ${small}? Leave out the units when you type.`,
+            prompt: `Imagine ${n1} and ${n2} share a profit of KSh ${money(T)} in the ratio ${rs[0]} : ${rs[1]}. How much more does ${big} get than ${small}? Leave out the units when you type.`,
             answer: rat(Math.abs(rs[0] * (T / sum(rs)) - rs[1] * (T / sum(rs)))),
             check: rat(Math.abs((T * rs[0]) / sum(rs) - (T * rs[1]) / sum(rs))),
             distractors: wrongNumbers(T, rs, d, [3, 5, 2, 1], [rs[0], rs[1]]),
@@ -233,7 +233,7 @@ export default {
         return {
           wording: 'Share among three people',
           context: 'abc-share',
-          stem: `Imagine KES ${money(T)} is shared among A, B and C in the ratio ${rs.join(' : ')}.`,
+          stem: `Imagine KSh ${money(T)} is shared among A, B and C in the ratio ${rs.join(' : ')}.`,
           parts: [{
             marks: 3,
             prompt: 'Find the share of each person. Type the shares for A, B and C in order, one in each box. Leave out the units when you type.',

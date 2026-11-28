@@ -688,7 +688,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Njeri owes KES 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (-22). Work out 3 × (-22) to find her total in debts. Leave out the units when you type.",
+          "prompt": "Imagine Njeri owes KSh 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (-22). Work out 3 × (-22) to find her total in debts. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -1122,7 +1122,7 @@
         "w": 6,
         "bal": 106
       },
-      "stem": "Imagine each mobile-money transfer costs Njeri KES 15 in fees. She makes 6 transfers this week.",
+      "stem": "Imagine each mobile-money transfer costs Njeri KSh 15 in fees. She makes 6 transfers this week.",
       "parts": [
         {
           "label": "(a)",
@@ -1187,7 +1187,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Her balance was KES 106 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+          "prompt": "Her balance was KSh 106 before the transfers. Find her balance after the fees. Leave out the units when you type.",
           "marks": 2,
           "answer": {
             "value": {

@@ -62,3 +62,9 @@ Open questions
 - Prompts show 12.5 where a price may read better as 12.50; a player-side currency format would fix it.
 - Reveals that point to a sibling (WHL-7.14) or a G1-6 root: keep as in the gold lessons?
 - Pool is 13 per node; round 1 uses 5 of the node's 13, so a learner sees each question at most once across about 2 rounds. Is 13 enough for BKT re-attempts?
+
+## Coordinator decisions applied (28 Nov 2026)
+15. Fresh instances: `freshQuestions(mod, node, band, count, salt)` in `lib/engine.js` gives new numbers from the same templates and band, seeded by node and salt (ids `NODE/f<salt>-NN`, not stored). They pass the same answer/check, distractor and marking rules, and `rebuild()` recreates one from its params. Fixed-number templates (gold examples) are skipped. The 13 stored questions stay the reviewed core pool. Why: 13 is too few for re-attempts.
+16. Sibling and root reveals are kept. Why: matches the gold lessons.
+17. Any equal form is accepted unless the prompt names one ("as a mixed number", "as an improper fraction"): then a correct value in another form returns `nudge` (like the `^` rule), and `display` shows the asked form. Part records carry `form`. Why: coordinator decision.
+18. Money in prompts is written `KSh 12.50`. Why: coordinator decision.

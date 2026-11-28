@@ -196,7 +196,7 @@ export default {
           wording: 'Work out the total',
           context: 'debts',
           parts: [{
-            prompt: `Imagine ${name} owes KES ${a} to each of ${b} friends. A debt counts as a negative amount, so each debt is (-${a}). Work out ${b} × (-${a}) to find her total in debts. Leave out the units when you type.`,
+            prompt: `Imagine ${name} owes KSh ${a} to each of ${b} friends. A debt counts as a negative amount, so each debt is (-${a}). Work out ${b} × (-${a}) to find her total in debts. Leave out the units when you type.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
             distractors: wrongs(xs, [4, 2, 3]),
           }],
@@ -284,7 +284,7 @@ export default {
         return {
           wording: 'Find the total change in her balance',
           context: 'fees',
-          stem: `Imagine each mobile-money transfer costs ${name} KES ${f} in fees. She makes ${w} transfers this week.`,
+          stem: `Imagine each mobile-money transfer costs ${name} KSh ${f} in fees. She makes ${w} transfers this week.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -293,7 +293,7 @@ export default {
             },
             {
               label: '(b)', marks: 2,
-              prompt: `Her balance was KES ${bal} before the transfers. Find her balance after the fees. Leave out the units when you type.`,
+              prompt: `Her balance was KSh ${bal} before the transfers. Find her balance after the fees. Leave out the units when you type.`,
               answer: rat(bal + prod(xs)), check: rat(bal + change), distractors: b,
             },
           ],

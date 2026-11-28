@@ -152,12 +152,25 @@ export function parseTyped(input, kind) {
 
 // Mark one typed input against an expected answer and the stored distractors.
 // Returns { verdict: 'correct'|'nudge'|'wrong'|'unreadable', mistakeId? }.
-export function mark(expected, input, distractors = []) {
+export function inferForm(prompt) {
+  if (/as an improper fraction/i.test(prompt)) return 'improper';
+  if (/as a mixed number/i.test(prompt)) return 'mixed';
+  return null;
+}
+// Does what the learner typed use the form the question names? (only 'mixed' and 'improper' for now)
+function usesForm(input, form) {
+  const s = norm(Array.isArray(input) ? input.join(' ') : input);
+  const isMixed = /^[+-]?\d+ \d+\/\d+$/.test(s), isFrac = /^[+-]?\d+\/\d+$/.test(s);
+  if (form === 'mixed') return isMixed || !/\//.test(s); // whole numbers count as mixed numbers
+  if (form === 'improper') return isFrac || !/\//.test(s);
+  return true;
+}
+export function mark(expected, input, distractors = [], { form = null } = {}) {
   const kind = expected.t === 'list' ? expected.items[0].t : expected.t;
   const parsed = expected.t === 'list'
     ? parseList(Array.isArray(input) ? input : String(input).split(/,|\band\b/), kind)
     : parseTyped(input, kind);
-  if (parsed !== null && equal(parsed, expected)) return { verdict: 'correct' };
+  if (parsed !== null && equal(parsed, expected)) return form && typeof input === 'string' && !usesForm(input, form) ? { verdict: 'nudge', form } : { verdict: 'correct' };
   // "p7" for p^7 cannot be read as a power: nudge the learner to use ^ and let them retype.
   if (expected.t === 'mono' && typeof input === 'string') {
     const m = /^([+-]?\d*)([a-z])(\d+)$/.exec(norm(input).replace(/ /g, ''));

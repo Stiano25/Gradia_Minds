@@ -734,7 +734,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine ribbon costs KES 12.5 per metre. Akinyi buys 0.6 m. Find the cost in KES. (Leave out the units when you type.)",
+          "prompt": "Imagine ribbon costs KSh 12.50 per metre. Akinyi buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
           "answer": {
             "value": {
               "t": "rat",

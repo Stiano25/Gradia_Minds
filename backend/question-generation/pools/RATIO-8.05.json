@@ -335,7 +335,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiku and Baraka share KES 350 in the ratio 5 : 2. How much does each get? Type Wanjiku's share first. Leave out the units when you type.",
+          "prompt": "Imagine Wanjiku and Baraka share KSh 350 in the ratio 5 : 2. How much does each get? Type Wanjiku's share first. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "list",
@@ -745,7 +745,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Otieno and Akinyi share a prize of KES 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
+          "prompt": "Imagine Otieno and Akinyi share a prize of KSh 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -826,7 +826,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiru and Baraka share a profit of KES 3,300 in the ratio 7 : 4. How much more does Wanjiru get than Baraka? Leave out the units when you type.",
+          "prompt": "Imagine Wanjiru and Baraka share a profit of KSh 3,300 in the ratio 7 : 4. How much more does Wanjiru get than Baraka? Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -1135,7 +1135,7 @@
         ],
         "T": 1500
       },
-      "stem": "Imagine KES 1,500 is shared among A, B and C in the ratio 3 : 5 : 2.",
+      "stem": "Imagine KSh 1,500 is shared among A, B and C in the ratio 3 : 5 : 2.",
       "parts": [
         {
           "label": null,
