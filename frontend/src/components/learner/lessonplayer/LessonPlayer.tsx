@@ -5,7 +5,7 @@ import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
 import { IDoScreens } from './IDoScreens'
 import { RouteLine } from './RouteLine'
-import { GlossLine, HearButton } from './ReadAid'
+import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import './tile.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
@@ -254,7 +254,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           <p className="text-xs font-semibold uppercase tracking-wide text-[#038A43]">You do</p>
           <div className="tl-instrrow">
             <GlossLine text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} />
-            <HearButton text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} label="Hear the top line" />
+            <HearButton text={plainInstruction(node.youDoCheck.instruction ?? 'Work it out and type your answer.')} label="Hear the top line" />
           </div>
           <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(node.youDoCheck.prompt)}</p>
           <AnswerInput
@@ -300,7 +300,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           </h2>
           <div className="tl-instrrow">
             <GlossLine text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} />
-            <HearButton text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} label="Hear the top line" />
+            <HearButton text={plainInstruction(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')} label="Hear the top line" />
           </div>
           <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(weItem.prompt)}</p>
           {weItem.answer === null ? (

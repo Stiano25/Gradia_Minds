@@ -5,7 +5,7 @@ import type { StageApi } from './BuildJoin'
 import { NoteLayer } from './Notes'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
-import { GlossLine, HearButton } from './ReadAid'
+import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { SLOW_LOAD_MS, currentSession, upsertRow } from '@/pages/learner/player/readLog'
 import type { ReadRow } from '@/pages/learner/player/readLog'
@@ -314,7 +314,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
           highlight={reread}
           onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
         />
-        <HearButton text={say} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
+        <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
       </div>
       {reread && (
         <p className="tl-readagain" role="status">

@@ -12,7 +12,7 @@
   --hand: var(--font-hand, 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive);
   color: var(--ink);
 }
-.tl-instr { font: 600 1.35rem/1.25 var(--body); letter-spacing: -.01em; text-wrap: balance; min-height: 2.5em; margin: 6px 0 4px; color: var(--ink); }
+.tl-instr { text-align: center; font: 600 1.35rem/1.25 var(--body); letter-spacing: -.01em; text-wrap: balance; min-height: 2.5em; margin: 6px 0 4px; color: var(--ink); }
 .tl-instr .w { display: inline-block; animation: tl-wordIn .45s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes tl-wordIn { from { opacity: 0; transform: translateY(12px) rotate(4deg); } }
 
@@ -156,3 +156,18 @@
 .tl-switch input { width: 22px; height: 22px; accent-color: var(--green); }
 .tl-route.dense .stop { width: 9px; height: 9px; margin-left: -4.5px; top: 10.5px; border-width: 2px; }
 .tl-route.dense button.stop { width: 14px; height: 14px; margin-left: -7px; top: 8px; border-width: 3px; }
+
+/* Lively instruction line: verb icon, green pills, red NOT pill, yellow number tiles. Shared by every screen (GlossLine). */
+.tl-act { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.2em; margin-right: .3em; color: var(--greenEdge); }
+.tl-act svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.tl-act.tap.play svg { animation: tl-tapA .5s ease-in-out 1; }
+.tl-act.point.play svg { animation: tl-pointA .5s ease-in-out 1; }
+.tl-act.drag.play svg { animation: tl-dragA .5s ease-in-out 1; }
+@keyframes tl-tapA { 0%, 100% { transform: none; } 30% { transform: translateY(.12em) scale(.88); } 55% { transform: none; } }
+@keyframes tl-pointA { 0%, 100% { transform: none; } 40% { transform: translate(.16em, .08em) rotate(-8deg); } 60% { transform: translate(.16em, .08em) scale(.9) rotate(-8deg); } }
+@keyframes tl-dragA { 0%, 100% { transform: none; } 20% { transform: scale(.9); } 60% { transform: translate(0, -.25em) scale(.9); } 80% { transform: translate(0, -.25em); } }
+.tl-instr .tl-pill { display: inline-block; white-space: nowrap; background: var(--green); color: #fff; padding: .04em .42em .06em; border-radius: 999px; box-shadow: 0 3px 0 var(--greenEdge); margin: 0 .05em; border: 0; font: inherit; }
+.tl-instr .tl-pill-red { background: var(--red); box-shadow: 0 3px 0 var(--redEdge); font-weight: 800; letter-spacing: .02em; }
+.tl-instr .tl-key.tl-pill { border-bottom: 0; padding: .04em .42em .06em; }
+.tl-instr .tl-num { display: inline-block; font: 800 1em/1 var(--fun); background: var(--yellow); color: var(--ink); padding: .12em .3em .02em; border-radius: .3em; box-shadow: 0 3px 0 var(--yellowEdge); margin: 0 .05em; min-width: 1em; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .tl-act svg { animation: none !important; } }

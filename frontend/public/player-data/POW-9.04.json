@@ -46,7 +46,7 @@
   },
   "iDoScreens": [
     {
-      "instruction": "Don't solve it yet. Tap the big numbers.",
+      "instruction": "@tap Don't solve it yet. [[Tap]] the big numbers.",
       "big": [
         [
           {
@@ -86,7 +86,7 @@
       }
     },
     {
-      "instruction": "Make 2³. Tap the 2 tile.",
+      "instruction": "@tap Make 2³. [[Tap]] the {2} tile.",
       "big": [
         [
           {
@@ -122,7 +122,7 @@
       }
     },
     {
-      "instruction": "Your turn. Build 5⁴. No slots this time.",
+      "instruction": "@tap Your turn. [[Build]] 5⁴. No slots this time.",
       "big": [
         [
           {
@@ -147,7 +147,7 @@
       }
     },
     {
-      "instruction": "Guess first. Join them: how many 2s?",
+      "instruction": "@tap Guess first. [[Join]] them: how many 2s?",
       "big": [
         [
           {
@@ -273,7 +273,7 @@
       }
     },
     {
-      "instruction": "Try this one. Drag the 3s onto the 2s.",
+      "instruction": "@drag Try this one. [[Drag]] the 3s onto the 2s.",
       "big": [
         [
           {
@@ -341,7 +341,7 @@
     {
       "id": "same-base-twin",
       "twinOf": "different-bases-lure",
-      "instruction": "Pick the pair with the same base.",
+      "instruction": "@point [[Pick]] the pair with the same base.",
       "check": {
         "choices": [
           {
@@ -363,7 +363,7 @@
     {
       "id": "different-bases-lure",
       "lure": true,
-      "instruction": "Pick the pair with different bases.",
+      "instruction": "@point [[Pick]] the pair with different bases.",
       "check": {
         "choices": [
           {
@@ -566,7 +566,7 @@
       }
     },
     {
-      "instruction": "Letters work the same way. Press the buttons.",
+      "instruction": "@tap Letters work the same way. [[Press]] the buttons.",
       "reveal": [
         {
           "button": "Unfold both groups",
@@ -629,7 +629,7 @@
     {
       "id": "right-answer-twin",
       "twinOf": "not-right-lure",
-      "instruction": "Pick the right answer.",
+      "instruction": "@point [[Pick]] the right answer.",
       "big": [
         [
           {
@@ -674,7 +674,7 @@
     {
       "id": "not-right-lure",
       "lure": true,
-      "instruction": "Pick the one that is NOT right.",
+      "instruction": "@point [[Pick]] the one that is NOT right.",
       "big": [
         [
           {
@@ -721,7 +721,7 @@
     {
       "id": "works-twin",
       "twinOf": "not-works-lure",
-      "instruction": "Pick the pair the rule works for.",
+      "instruction": "@point [[Pick]] the pair the rule works for.",
       "check": {
         "choices": [
           {
@@ -743,7 +743,7 @@
     {
       "id": "not-works-lure",
       "lure": true,
-      "instruction": "Pick the pair the rule does NOT work for.",
+      "instruction": "@point [[Pick]] the pair the rule does NOT work for.",
       "check": {
         "choices": [
           {
