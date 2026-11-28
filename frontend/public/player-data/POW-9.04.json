@@ -273,6 +273,302 @@
       }
     },
     {
+      "instruction": "@tap Same sum. Two different jobs. [[Tap]] each word.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Simplify",
+          "rows": [
+            [
+              {
+                "t": "Simplify"
+              }
+            ]
+          ],
+          "lines": [
+            "make it one power, then stop"
+          ]
+        },
+        {
+          "button": "Evaluate",
+          "rows": [
+            [
+              {
+                "t": "Evaluate"
+              }
+            ]
+          ],
+          "lines": [
+            "keep going until it's a plain number"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "[[Simplify]] means stop at one power.",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ],
+        [
+          {
+            "t": "="
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "r-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "r-idx"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "STOP. one power. done.",
+          "targets": [
+            "r-idx"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -3,
+          "show": 1
+        }
+      ]
+    },
+    {
+      "instruction": "[[Evaluate]] means work it out to a number.",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ],
+        [
+          {
+            "t": "2 × 2 × 2 × 2 × 2",
+            "id": "w"
+          }
+        ],
+        [
+          {
+            "t": "="
+          },
+          {
+            "t": "32",
+            "id": "val"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "five 2s",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "a plain number. done.",
+          "targets": [
+            "val"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -3,
+          "show": 2
+        }
+      ]
+    },
+    {
+      "instruction": "@point [[Simplify]] 3^2 × 3^4.",
+      "check": {
+        "choices": [
+          {
+            "t": "3^6",
+            "ok": true,
+            "why": "Yes. 2 + 4 = 6, and Simplify stops at one power."
+          },
+          {
+            "t": "3^8",
+            "why": "Same base: add the small numbers, 2 + 4."
+          },
+          {
+            "t": "9^6",
+            "why": "The base stays 3. Only the small numbers are added."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the question that stops at a power.",
+      "check": {
+        "choices": [
+          {
+            "t": "Evaluate 2^2 × 2^1",
+            "why": "Evaluate goes on to a number."
+          },
+          {
+            "t": "Write as a single power 3^2 × 3^3",
+            "ok": true,
+            "why": "Yes. A single power means stop at a power."
+          },
+          {
+            "t": "Work out 3^1 × 3^1",
+            "why": "Work out goes on to a number."
+          }
+        ]
+      },
+      "rule": {
+        "text": "stop at a power:\nsimplify, write as a single power,\nexpress as one power"
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the question that goes to a number.",
+      "check": {
+        "choices": [
+          {
+            "t": "Simplify 5^2 × 5^3",
+            "why": "Simplify stops at a power."
+          },
+          {
+            "t": "Work out 3^1 × 3^1",
+            "ok": true,
+            "why": "Yes. Work out means a plain number."
+          },
+          {
+            "t": "Write as a single power 3^2 × 3^3",
+            "why": "A single power stops at a power."
+          }
+        ]
+      },
+      "rule": {
+        "text": "go to a number:\nevaluate, work out,\nfind the value, calculate"
+      }
+    },
+    {
+      "instruction": "@point [[Evaluate]] 2^2 × 2^1.",
+      "check": {
+        "choices": [
+          {
+            "t": "2^3",
+            "why": "2^3 is right! But evaluate wants a number. Keep going: 2 × 2 × 2 = ?"
+          },
+          {
+            "t": "8",
+            "ok": true,
+            "why": "Yes. 2 + 1 = 3, so 2^3, and Evaluate goes on to 8."
+          },
+          {
+            "t": "6",
+            "why": "2 × 3 = 6 is a slip. Count the 2s first: 2 + 1, then work out the number."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point Is Ama finished? [[Pick]] one.",
+      "check": {
+        "question": "Ama wrote: Evaluate 3^1 × 3^2 = 3^3.",
+        "choices": [
+          {
+            "t": "Yes",
+            "why": "3^3 is right, but evaluate wants a number. Not finished yet."
+          },
+          {
+            "t": "No, keep going",
+            "ok": true,
+            "why": "Yes. Evaluate goes all the way to a number."
+          }
+        ]
+      },
+      "rule": {
+        "text": "3^3 is right,\njust not finished."
+      }
+    },
+    {
+      "instruction": "@point Keep going. [[Pick]] the number.",
+      "check": {
+        "question": "3^3 = ?",
+        "choices": [
+          {
+            "t": "27",
+            "ok": true,
+            "why": "Yes. 3 × 3 × 3 = 27."
+          },
+          {
+            "t": "9",
+            "why": "3 × 3 = 9 is only two 3s. 3^3 is three 3s."
+          },
+          {
+            "t": "6",
+            "why": "3^3 is three 3s multiplied: 3 × 3 × 3."
+          }
+        ]
+      }
+    },
+    {
       "instruction": "@drag Try this one. [[Drag]] the 3s onto the 2s.",
       "big": [
         [

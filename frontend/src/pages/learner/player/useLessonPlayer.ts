@@ -783,6 +783,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       if (r.attempt === 0) {
         const miss = findMiss(s.input, q)
+        const fb = missFeedback(q, s.input, miss, miss?.stepId ?? null)
+        if (fb.lead?.kind === 'sameValue') {
+          // Right value, wrong form ("stopped early"): not a maths slip. Another go on the same item, nothing counted against the learner.
+          return set({ round: { ...r, attempt: 1 }, feedback: fb, input: '' })
+        }
         const band = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
         return set({
           round: {
@@ -797,7 +802,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
             lastMissStep: miss?.stepId ?? null,
           },
-          feedback: missFeedback(q, s.input, miss, miss?.stepId ?? null),
+          feedback: fb,
           activeStep: miss?.stepId ?? null,
           stepMisses: bumpStep(miss?.stepId ?? null, s.stepMisses),
           prereqId: miss?.prereq ?? node.prereqNodeId,

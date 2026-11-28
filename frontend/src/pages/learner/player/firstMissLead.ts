@@ -90,6 +90,17 @@ function wantedForm(prompt: string): Wanted {
   return null
 }
 
+/** "2^3" becomes "2 × 2 × 2" (each factor of a product of powers, at most 8 numbers in all). Null when it does not fit. */
+function expandedWorking(w: string): string | null {
+  const out: string[] = []
+  for (const f of plain(w).split('×')) {
+    const m = /^(\d{1,6})(?:\^(\d{1,2}))?$/.exec(f)
+    if (!m) return null
+    for (let k = 0; k < Number(m[2] ?? '1'); k++) out.push(m[1])
+  }
+  return out.length >= 2 && out.length <= 8 ? out.join(' × ') : null
+}
+
 /** The learner's wrong input has the right value but not the form the question asked for. */
 function sameValueLead(prompt: string, wroteRaw: string, answer: string | null | undefined): Lead | null {
   if (!answer) return null
@@ -103,20 +114,25 @@ function sameValueLead(prompt: string, wroteRaw: string, answer: string | null |
   const wIsExpr = /[\^×]/.test(w)
   const aIsExpr = /[\^×]/.test(a)
   if (want === 'number' && wIsExpr && !aIsExpr) {
-    const word = /\bevaluate\b/i.test(prompt) ? "'Evaluate'" : 'this'
+    const word = /\b(evaluate|work out|calculate|find the value)\b/i.exec(prompt)?.[1]?.toLowerCase() ?? 'this question'
+    const shown = w.replace(/×/g, ' × ')
+    const work = expandedWorking(w)
     return {
       kind: 'sameValue',
-      saw: `${w.replace(/×/g, ' × ')} is correct, but ${word} means work out the number.`,
+      saw: `${shown} is right! But ${word} wants a number.`,
       stepNo: null,
-      nudge: `What is ${w.replace(/×/g, ' × ')} as a number?`,
+      nudge: work ? `Keep going: ${work} = ?` : `Keep going: what is ${shown} as a number?`,
     }
   }
   if (want === 'power' && !wIsExpr && aIsExpr) {
+    const bases = [...new Set([...prompt.matchAll(/(\d+)\s*(?:\^|[⁰¹²³⁴⁵⁶⁷⁸⁹])/g)].map((m) => m[1]))]
+    const word = /\b(simplify|express|single power|single term|as a power)\b/i.exec(prompt)?.[1]
+    const ask = !word || /^(express|as a power)$/i.test(word) ? 'this question' : word.toLowerCase()
     return {
       kind: 'sameValue',
-      saw: `${w} has the right value, but the question wants a power.`,
+      saw: `${w} is the value. ${ask === 'this question' ? 'This question' : ask.replace(/^./, (c) => c.toUpperCase())} wants one power.`,
       stepNo: null,
-      nudge: 'Can you write it as a single power of the base?',
+      nudge: bases.length === 1 ? `Write it as one power of ${bases[0]}.` : 'Can you write it as a single power of the base?',
     }
   }
   return null
