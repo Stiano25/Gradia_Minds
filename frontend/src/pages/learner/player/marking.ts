@@ -56,6 +56,17 @@ export function markAnswer(
   for (const n of nudges) {
     if (key(n.match, target.form) === k) return { status: 'nudge', text: n.text }
   }
+  // Missing caret on a correct answer (p7 for p^7) is a nudge, never accepted.
+  if (!k.includes('^')) {
+    for (const a of accepted) {
+      if (a.includes('^') && a.replace(/\^/g, '') === k) {
+        const ex = [target.answer, ...(target.accepted ?? [])]
+          .map((t) => normalise(t, target.form))
+          .find((t) => t.includes('^'))
+        return { status: 'nudge', text: `Write the power with ^, like ${ex ?? a}` }
+      }
+    }
+  }
   const val = toNumber(k)
   const ansVal = toNumber(key(target.answer, target.form))
   if (val !== null && ansVal !== null && Math.abs(val - ansVal) < 1e-9) {
@@ -66,5 +77,10 @@ export function markAnswer(
 
 /** Compare a typed value against a distractor value. */
 export function sameValue(a: string, b: string, form?: string): boolean {
-  return key(a, form) === key(b, form)
+  const ka = key(a, form)
+  const kb = key(b, form)
+  if (ka === kb) return true
+  // A missing caret between a letter and trailing digits counts as a caret (p12 -> p^12).
+  const withCaret = kb.replace(/([a-zA-Z])(\d+)$/, '$1^$2')
+  return !kb.includes('^') && withCaret === ka
 }

@@ -34,6 +34,7 @@ export interface PQ {
   answer: string
   accepted: string[]
   form: string
+  templateId?: string | null
   distractors: Distractor[]
 }
 
@@ -56,7 +57,7 @@ export interface PlayerNode {
     lines: IDoLine[]
     mistake: { wrong: string; note: string } | null
   }
-  youDoCheck: { prompt: string; answer: string; accepted: string[]; form: string }
+  youDoCheck: { prompt: string; answer: string; accepted: string[]; form: string; distractors?: Distractor[] }
   weDo: WeDoItem[]
   mistakes: PlayerMistake[]
   nudges: { match: string; text: string }[]

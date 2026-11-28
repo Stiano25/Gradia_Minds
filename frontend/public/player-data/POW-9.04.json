@@ -49,7 +49,24 @@
       "p^7",
       "p⁷"
     ],
-    "form": null
+    "form": null,
+    "distractors": [
+      {
+        "value": "p¹²",
+        "mistakeId": "POW-9.04/m1",
+        "failingStep": "POW-9.04/s2"
+      },
+      {
+        "value": "p⁴³",
+        "mistakeId": "POW-9.04/m2",
+        "failingStep": "POW-9.04/s2"
+      },
+      {
+        "value": "7p",
+        "mistakeId": "POW-9.04/m3",
+        "failingStep": "POW-9.04/s3"
+      }
+    ]
   },
   "weDo": [
     {
@@ -209,6 +226,7 @@
           "243.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "15",
@@ -237,6 +255,7 @@
           "a⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "a^7",
@@ -267,6 +286,7 @@
           "3125.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "25",
@@ -297,6 +317,7 @@
           "64.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "12",
@@ -325,6 +346,7 @@
           "7⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "7^15",
@@ -353,6 +375,7 @@
           "7⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "7^12",
@@ -381,6 +404,7 @@
           "p³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "p^2",
@@ -409,6 +433,7 @@
           "7⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "7^10",
@@ -437,6 +462,7 @@
           "x⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "x^5",
@@ -465,6 +491,7 @@
           "2¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^24",
@@ -493,6 +520,7 @@
           "a¹⁴"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "a^48",
@@ -521,6 +549,7 @@
           "3⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "3^18",
@@ -549,6 +578,7 @@
           "m¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "m^24",
@@ -577,6 +607,7 @@
           "7⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "7^10",
@@ -605,6 +636,7 @@
           "5¹¹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "5^30",
@@ -633,6 +665,7 @@
           "a⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "a^12",
@@ -661,6 +694,7 @@
           "a³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "a^2",
@@ -689,6 +723,7 @@
           "k¹³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "k^42",
@@ -717,6 +752,7 @@
           "2⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^20",
@@ -745,6 +781,7 @@
           "m⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "m^4",
@@ -773,6 +810,7 @@
           "5⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "5^10",
@@ -801,6 +839,7 @@
           "5⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "5^12",
@@ -829,6 +868,7 @@
           "7¹¹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "7^30",
@@ -857,6 +897,7 @@
           "k⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "k^15",
@@ -885,6 +926,7 @@
           "p¹³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "p^40",
@@ -915,6 +957,7 @@
           "1024.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "20",
@@ -943,6 +986,7 @@
           "5⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "5^18",
@@ -973,6 +1017,7 @@
           "4096.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "24",
@@ -1001,6 +1046,7 @@
           "2¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^25",
@@ -1029,6 +1075,7 @@
           "p⁴"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "p^3",
@@ -1057,6 +1104,7 @@
           "2⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^18",
@@ -1085,6 +1133,7 @@
           "2⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^15",
@@ -1115,6 +1164,7 @@
           "243.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "15",
@@ -1143,6 +1193,7 @@
           "a¹³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "a^40",
@@ -1171,6 +1222,7 @@
           "2¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^24",
@@ -1199,6 +1251,7 @@
           "m¹³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "m^42",
@@ -1229,6 +1282,7 @@
           "32.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "10",
@@ -1259,6 +1313,7 @@
           "3125.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "25",
@@ -1287,6 +1342,7 @@
           "5¹¹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "5^30",
@@ -1315,6 +1371,7 @@
           "a⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "a^5",
@@ -1343,6 +1400,7 @@
           "3⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "3^10",
@@ -1371,6 +1429,7 @@
           "k¹²"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "k^35",
@@ -1399,6 +1458,7 @@
           "2⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^8",
@@ -1427,6 +1487,7 @@
           "m⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "m^7",
@@ -1455,6 +1516,7 @@
           "x⁴"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "x^3",
@@ -1483,6 +1545,7 @@
           "m¹²"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "m^32",
@@ -1511,6 +1574,7 @@
           "y¹²"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "y^36",
@@ -1539,6 +1603,7 @@
           "k⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "k^4",
@@ -1567,6 +1632,7 @@
           "p⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "p^5",
@@ -1595,6 +1661,7 @@
           "x³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "x^2",
@@ -1623,6 +1690,7 @@
           "3⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "3^8",
@@ -1651,6 +1719,7 @@
           "7⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "7^12",
@@ -1679,6 +1748,7 @@
           "k⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "k^6",
@@ -1707,6 +1777,7 @@
           "p⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "p^6",
@@ -1735,6 +1806,7 @@
           "2⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-single-power",
         "distractors": [
           {
             "value": "2^12",
@@ -1763,6 +1835,7 @@
           "y⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "y^5",
@@ -1791,6 +1864,7 @@
           "y⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "y^4",
@@ -1821,6 +1895,7 @@
           "1024.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-evaluate",
         "distractors": [
           {
             "value": "20",
@@ -1849,6 +1924,7 @@
           "x⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-index-one",
         "distractors": [
           {
             "value": "x^7",
@@ -1877,6 +1953,7 @@
           "x¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-easy-letters",
         "distractors": [
           {
             "value": "x^16",
@@ -1907,6 +1984,7 @@
           "63x⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "16x^6",
@@ -1935,6 +2013,7 @@
           "16a⁵p⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "16a^6p^15",
@@ -1963,6 +2042,7 @@
           "5⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "5^24",
@@ -1991,6 +2071,7 @@
           "3¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "3^30",
@@ -2021,6 +2102,7 @@
           "100.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "10000",
@@ -2049,6 +2131,7 @@
           "10a⁹x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "10a^20x^12",
@@ -2079,6 +2162,7 @@
           "225.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "50625",
@@ -2107,6 +2191,7 @@
           "5¹¹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "5^40",
@@ -2135,6 +2220,7 @@
           "72p⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "17p^8",
@@ -2163,6 +2249,7 @@
           "3¹²"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "3^50",
@@ -2191,6 +2278,7 @@
           "5¹¹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "5^40",
@@ -2219,6 +2307,7 @@
           "20m⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "9m^7",
@@ -2247,6 +2336,7 @@
           "2¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "2^20",
@@ -2275,6 +2365,7 @@
           "12p⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "7p^6",
@@ -2303,6 +2394,7 @@
           "42m¹²"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "13m^12",
@@ -2331,6 +2423,7 @@
           "10x⁷y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "10x^12y^10",
@@ -2359,6 +2452,7 @@
           "6m⁷y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "6m^12y^10",
@@ -2387,6 +2481,7 @@
           "10p⁵y⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "10p^6y^6",
@@ -2415,6 +2510,7 @@
           "12m⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "7m^8",
@@ -2443,6 +2539,7 @@
           "6a⁶k⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "6a^9k^16",
@@ -2471,6 +2568,7 @@
           "18x⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "9x^6",
@@ -2499,6 +2597,7 @@
           "20m⁸y⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "20m^15y^20",
@@ -2529,6 +2628,7 @@
           "72.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "7776",
@@ -2557,6 +2657,7 @@
           "20a⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "9a^6",
@@ -2585,6 +2686,7 @@
           "56x⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "15x^9",
@@ -2615,6 +2717,7 @@
           "3375.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "11390625",
@@ -2643,6 +2746,7 @@
           "10x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "7x^7",
@@ -2671,6 +2775,7 @@
           "5¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "5^36",
@@ -2701,6 +2806,7 @@
           "100.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "10000",
@@ -2731,6 +2837,7 @@
           "36.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "1296",
@@ -2761,6 +2868,7 @@
           "108.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "7776",
@@ -2789,6 +2897,7 @@
           "3⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "3^24",
@@ -2817,6 +2926,7 @@
           "3¹³"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "3^80",
@@ -2845,6 +2955,7 @@
           "10x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "7x^7",
@@ -2873,6 +2984,7 @@
           "8a⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "6a^5",
@@ -2901,6 +3013,7 @@
           "12m⁸x⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "12m^16x^16",
@@ -2929,6 +3042,7 @@
           "6p⁷y⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "6p^12y^8",
@@ -2957,6 +3071,7 @@
           "18k⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "11k^6",
@@ -2985,6 +3100,7 @@
           "20p⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "9p^8",
@@ -3013,6 +3129,7 @@
           "42x¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "13x^10",
@@ -3041,6 +3158,7 @@
           "12a⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "7a^5",
@@ -3069,6 +3187,7 @@
           "2⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "2^8",
@@ -3097,6 +3216,7 @@
           "18y⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "11y^9",
@@ -3125,6 +3245,7 @@
           "8m⁴y⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "8m^4y^6",
@@ -3153,6 +3274,7 @@
           "6a⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "5a^7",
@@ -3181,6 +3303,7 @@
           "18a⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "9a^5",
@@ -3209,6 +3332,7 @@
           "28a⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "11a^7",
@@ -3237,6 +3361,7 @@
           "36a⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "12a^6",
@@ -3265,6 +3390,7 @@
           "2¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "2^36",
@@ -3293,6 +3419,7 @@
           "8a⁹m⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "8a^20m^20",
@@ -3321,6 +3448,7 @@
           "5¹²"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "5^60",
@@ -3351,6 +3479,7 @@
           "200.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "100000",
@@ -3381,6 +3510,7 @@
           "216.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "46656",
@@ -3409,6 +3539,7 @@
           "12m⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "7m^6",
@@ -3437,6 +3568,7 @@
           "12x⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-area-word",
         "distractors": [
           {
             "value": "7x^5",
@@ -3465,6 +3597,7 @@
           "5⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-three-powers",
         "distractors": [
           {
             "value": "5^27",
@@ -3495,6 +3628,7 @@
           "500.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-different-bases",
         "distractors": [
           {
             "value": "100000",
@@ -3523,6 +3657,7 @@
           "16k⁵p⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "16k^6p^12",
@@ -3551,6 +3686,7 @@
           "25m⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-coefficients",
         "distractors": [
           {
             "value": "10m^9",
@@ -3579,6 +3715,7 @@
           "8a⁸y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-std-two-letters",
         "distractors": [
           {
             "value": "8a^15y^10",
@@ -3609,6 +3746,7 @@
           "15x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "15x^6",
@@ -3639,6 +3777,7 @@
           "1920.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "210",
@@ -3667,6 +3806,7 @@
           "12y⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "12y^8",
@@ -3697,6 +3837,7 @@
           "4.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "10",
@@ -3725,6 +3866,7 @@
           "8y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "8y^6",
@@ -3755,6 +3897,7 @@
           "7.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "11",
@@ -3783,6 +3926,7 @@
           "16x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "16x^6",
@@ -3813,6 +3957,7 @@
           "2048.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "224",
@@ -3841,6 +3986,7 @@
           "18a⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "8a^6",
@@ -3869,6 +4015,7 @@
           "15y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "15y^6",
@@ -3899,6 +4046,7 @@
           "1920.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "210",
@@ -3927,6 +4075,7 @@
           "12x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "12x^6",
@@ -3957,6 +4106,7 @@
           "5.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "9",
@@ -3985,6 +4135,7 @@
           "18p⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "8p^8",
@@ -4013,6 +4164,7 @@
           "9a⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "9a^7",
@@ -4043,6 +4195,7 @@
           "6.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "10",
@@ -4071,6 +4224,7 @@
           "18p⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "8p^8",
@@ -4099,6 +4253,7 @@
           "12m⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "7m^9",
@@ -4127,6 +4282,7 @@
           "2¹⁰"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "2^24",
@@ -4157,6 +4313,7 @@
           "1024.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "20",
@@ -4185,6 +4342,7 @@
           "12x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "12x^6",
@@ -4215,6 +4373,7 @@
           "1536.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "168",
@@ -4243,6 +4402,7 @@
           "6x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "6x^6",
@@ -4273,6 +4433,7 @@
           "768.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "84",
@@ -4301,6 +4462,7 @@
           "10y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "10y^6",
@@ -4331,6 +4493,7 @@
           "21870.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "210",
@@ -4359,6 +4522,7 @@
           "20x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "20x^6",
@@ -4389,6 +4553,7 @@
           "43740.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "420",
@@ -4417,6 +4582,7 @@
           "8y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "8y^6",
@@ -4447,6 +4613,7 @@
           "17496.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "168",
@@ -4475,6 +4642,7 @@
           "6x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "6x^6",
@@ -4505,6 +4673,7 @@
           "13122.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "126",
@@ -4533,6 +4702,7 @@
           "8x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "8x^6",
@@ -4563,6 +4733,7 @@
           "7.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "11",
@@ -4591,6 +4762,7 @@
           "36p¹¹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "10p^11",
@@ -4619,6 +4791,7 @@
           "2⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "2^15",
@@ -4649,6 +4822,7 @@
           "256.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "16",
@@ -4677,6 +4851,7 @@
           "8x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "8x^6",
@@ -4707,6 +4882,7 @@
           "17496.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "168",
@@ -4735,6 +4911,7 @@
           "12x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "12x^6",
@@ -4765,6 +4942,7 @@
           "6.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "12",
@@ -4793,6 +4971,7 @@
           "12x⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "12x^7",
@@ -4823,6 +5002,7 @@
           "6.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "14",
@@ -4851,6 +5031,7 @@
           "9x⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "9x^6",
@@ -4881,6 +5062,7 @@
           "1152.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "126",
@@ -4909,6 +5091,7 @@
           "12y⁷"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "12y^6",
@@ -4939,6 +5122,7 @@
           "1536.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "168",
@@ -4967,6 +5151,7 @@
           "8x⁸"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "8x^7",
@@ -4997,6 +5182,7 @@
           "10.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "14",
@@ -5027,6 +5213,7 @@
           "32805.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-value-at",
         "distractors": [
           {
             "value": "315",
@@ -5055,6 +5242,7 @@
           "27p⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "9p^9",
@@ -5083,6 +5271,7 @@
           "8y⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "8y^8",
@@ -5113,6 +5302,7 @@
           "6.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-simplify-find-n",
         "distractors": [
           {
             "value": "10",
@@ -5141,6 +5331,7 @@
           "2⁵"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "2^6",
@@ -5171,6 +5362,7 @@
           "32.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "10",
@@ -5199,6 +5391,7 @@
           "2⁶"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "2^8",
@@ -5229,6 +5422,7 @@
           "64.00"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "12",
@@ -5257,6 +5451,7 @@
           "36p⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "10p^9",
@@ -5285,6 +5480,7 @@
           "12m⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-three-terms",
         "distractors": [
           {
             "value": "7m^9",
@@ -5313,6 +5509,7 @@
           "2⁹"
         ],
         "form": null,
+        "templateId": "POW-9.04/t-exam-photos-word",
         "distractors": [
           {
             "value": "2^20",

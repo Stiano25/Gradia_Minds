@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Keypad } from './Keypad'
 import type { KeyName } from '@/pages/learner/player/types'
 import { isMoneyForm } from '@/pages/learner/player/marking'
@@ -10,9 +11,13 @@ interface Props {
   form?: string
   disabled?: boolean
   submitLabel?: string
+  prompt?: string
+  feedback?: ReactNode
+  collapse?: boolean
+  onRetry?: () => void
 }
 
-export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check' }: Props) {
+export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry }: Props) {
   const money = isMoneyForm(form)
   return (
     <div>
@@ -38,15 +43,27 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
           className="h-12 w-full rounded-xl border-2 border-gray-300 bg-white px-3 text-lg text-[#14111F] focus:border-[#05BE55] focus:outline-none disabled:bg-gray-50"
         />
       </div>
-      <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} />
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={onSubmit}
-        className="mt-3 h-12 w-full rounded-xl bg-[#05BE55] text-base font-semibold text-white active:bg-[#038A43] disabled:opacity-50"
-      >
-        {submitLabel}
-      </button>
+      {feedback}
+      {collapse && onRetry && !disabled && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-3 h-12 w-full rounded-xl bg-[#05BE55] text-base font-semibold text-white active:bg-[#038A43] sm:hidden"
+        >
+          Retry
+        </button>
+      )}
+      <div className={collapse ? 'hidden sm:block' : ''}>
+        <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} prompt={prompt} />
+        <button
+          type="button"
+          disabled={disabled || !value.trim()}
+          onClick={onSubmit}
+          className="mt-3 h-12 min-h-[48px] w-full rounded-xl bg-[#05BE55] text-base font-semibold text-white active:bg-[#038A43] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600"
+        >
+          {submitLabel}
+        </button>
+      </div>
     </div>
   )
 }

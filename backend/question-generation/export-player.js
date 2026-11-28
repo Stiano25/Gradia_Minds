@@ -152,6 +152,32 @@ function parseWeDo(body) {
   return out;
 }
 
+// Wrong answers for the You do check, from the lesson's Mistake map table.
+// Row i of the table is module mistake i (ids line up: m1, m2, ... in table order); each concrete row's
+// failing step must match the module mistake's step, otherwise the export fails.
+function parseCheckDistractors(body, mod, warnings) {
+  const mods = Object.values(mod.mistakes);
+  const out = [];
+  let row = -1;
+  for (const l of (body || '').split('\n')) {
+    if (!l.startsWith('|')) continue;
+    const cells = l.split('|').map((c) => c.trim());
+    if (cells.length < 5 || /^[-\s:]+$/.test(cells[1]) || /^wrong answer/i.test(cells[1])) continue;
+    row++;
+    const m = mods[row];
+    if (!m) continue;
+    let raw = strip(cells[1]);
+    if (/\(for\b|e\.g\.|≠/i.test(raw)) continue;
+    raw = raw.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if (!raw || /[a-z]{3,}/i.test(raw.replace(/\band\b/g, '')) || !/^[\d\s.\-−+/^a-z⁰¹²³⁴⁵⁶⁷⁸⁹]+$/i.test(raw)) continue;
+    const steps = strip(cells[3]).split('/').map((x) => `${mod.nodeId}/${x.trim()}`);
+    if (!steps.includes(m.step)) throw new Error(`${mod.nodeId}: Mistake map row ${row + 1} (${raw}) step ${cells[3]} does not match ${m.id} (${m.step})`);
+    out.push({ value: raw, mistakeId: m.id, failingStep: m.step });
+  }
+  if (!out.length) warnings.push(`${mod.nodeId}: no concrete You do check wrong answers in Mistake map`);
+  return out;
+}
+
 // ---------- fresh questions ----------
 function flatten(q) {
   const out = [];
@@ -169,6 +195,7 @@ function flatten(q) {
       answer: p.answer.display,
       accepted,
       form: p.form ?? null,
+      templateId: q.templateId ?? null,
       distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep })),
     });
   });
@@ -222,6 +249,7 @@ export function validateBundle(b) {
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);
   const c = b.youDoCheck;
   must(c && isStr(c.prompt) && isStr(c.answer) && Array.isArray(c.accepted) && c.accepted.includes(c.answer) && 'form' in c, `${id}: youDoCheck`);
+  must(Array.isArray(c.distractors) && c.distractors.every((d) => isStr(d.value) && isStr(d.mistakeId) && isStr(d.failingStep)), `${id}: youDoCheck.distractors`);
   must(Array.isArray(b.weDo) && b.weDo.length >= 2, `${id}: weDo`);
   b.weDo.forEach((w) => must(isStr(w.prompt) && Array.isArray(w.accepted) && (w.answer === null || w.accepted.includes(w.answer)), `${id}: weDo item`));
   must(Array.isArray(b.mistakes) && b.mistakes.length > 0, `${id}: mistakes`);
@@ -262,6 +290,7 @@ function buildNode(mod, node, byId, edges, warnings) {
   const steps = parseSteps(section(md, 'Step boxes') || '', mod.nodeId);
   const iDoParsed = parseIDo(section(md, 'I do') || '');
   const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '');
+  youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
   const weDo = parseWeDo(section(md, 'We do') || '');
   if (!iDoParsed.chosenIsA) warnings.push(`${mod.nodeId}: Example A has no crossed-out mistake; used Example B for I do`);
   const stepIds = new Set(steps.map((s) => s.id));

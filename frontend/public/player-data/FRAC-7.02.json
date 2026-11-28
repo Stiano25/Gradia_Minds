@@ -54,7 +54,24 @@
       "17/12",
       "1 5/12"
     ],
-    "form": null
+    "form": null,
+    "distractors": [
+      {
+        "value": "5/7",
+        "mistakeId": "FRAC-7.02/m1",
+        "failingStep": "FRAC-7.02/s1"
+      },
+      {
+        "value": "5/12",
+        "mistakeId": "FRAC-7.02/m2",
+        "failingStep": "FRAC-7.02/s2"
+      },
+      {
+        "value": "11/12",
+        "mistakeId": "FRAC-7.02/m3",
+        "failingStep": "FRAC-7.02/s2"
+      }
+    ]
   },
   "weDo": [
     {
@@ -131,6 +148,7 @@
           "1.30"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/7",
@@ -158,6 +176,7 @@
           "7/12"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/7",
@@ -188,6 +207,7 @@
           "1.50"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "7/9",
@@ -213,6 +233,7 @@
           "1.10"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "4/7",
@@ -243,6 +264,7 @@
           "1.1250"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/2",
@@ -265,6 +287,7 @@
           "5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/5",
@@ -292,6 +315,7 @@
           "11/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "9/20",
@@ -317,6 +341,7 @@
           "1.6250"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "5/6",
@@ -341,6 +366,7 @@
           "0.8750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/3",
@@ -365,6 +391,7 @@
           "0.90"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "1/3",
@@ -387,6 +414,7 @@
           "2/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/4",
@@ -412,6 +440,7 @@
           "1.250"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "2/3",
@@ -436,6 +465,7 @@
           "0.70"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/7",
@@ -465,6 +495,7 @@
           "0.450"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/9",
@@ -494,6 +525,7 @@
           "0.50"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "2/9",
@@ -519,6 +551,7 @@
           "1.150"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/9",
@@ -546,6 +579,7 @@
           "7/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "5/12",
@@ -569,6 +603,7 @@
           "1 2/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "7/12",
@@ -591,6 +626,7 @@
           "11/30"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/11",
@@ -618,6 +654,7 @@
           "2/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/4",
@@ -640,6 +677,7 @@
           "5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/5",
@@ -667,6 +705,7 @@
           "5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/2",
@@ -691,6 +730,7 @@
           "0.750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/3",
@@ -714,6 +754,7 @@
           "1 1/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "2/5",
@@ -737,6 +778,7 @@
           "1 2/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "3/4",
@@ -759,6 +801,7 @@
           "4/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/6",
@@ -783,6 +826,7 @@
           "0.90"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "8/15",
@@ -808,6 +852,7 @@
           "1.30"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/7",
@@ -835,6 +880,7 @@
           "7/12"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/7",
@@ -862,6 +908,7 @@
           "13/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "7/20",
@@ -885,6 +932,7 @@
           "1 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "4/7",
@@ -912,6 +960,7 @@
           "5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/3",
@@ -934,6 +983,7 @@
           "7/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "3/20",
@@ -957,6 +1007,7 @@
           "1 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "4/7",
@@ -986,6 +1037,7 @@
           "0.750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "1/3",
@@ -1008,6 +1060,7 @@
           "7/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "5/12",
@@ -1031,6 +1084,7 @@
           "1 2/15"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/8",
@@ -1059,6 +1113,7 @@
           "1 1/6"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "3/5",
@@ -1089,6 +1144,7 @@
           "1.10"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "4/7",
@@ -1117,6 +1173,7 @@
           "1 7/15"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "3/4",
@@ -1146,6 +1203,7 @@
           "0.750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/3",
@@ -1168,6 +1226,7 @@
           "5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "1/3",
@@ -1191,6 +1250,7 @@
           "1 1/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "2/3",
@@ -1213,6 +1273,7 @@
           "7/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/4",
@@ -1237,6 +1298,7 @@
           "0.3750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/6",
@@ -1259,6 +1321,7 @@
           "2/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "1/4",
@@ -1284,6 +1347,7 @@
           "1.250"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "2/3",
@@ -1307,6 +1371,7 @@
           "1 4/15"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/8",
@@ -1336,6 +1401,7 @@
           "0.70"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "2/7",
@@ -1366,6 +1432,7 @@
           "1.1250"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "2/3",
@@ -1390,6 +1457,7 @@
           "0.50"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "4/15",
@@ -1413,6 +1481,7 @@
           "1 1/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "2/3",
@@ -1436,6 +1505,7 @@
           "1 1/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-more-than",
         "distractors": [
           {
             "value": "3/4",
@@ -1461,6 +1531,7 @@
           "1.050"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/9",
@@ -1489,6 +1560,7 @@
           "1 1/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "3/4",
@@ -1512,6 +1584,7 @@
           "1 5/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "5/7",
@@ -1540,6 +1613,7 @@
           "1 2/9"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "7/12",
@@ -1565,6 +1639,7 @@
           "1.1250"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-one-multiple",
         "distractors": [
           {
             "value": "1/2",
@@ -1587,6 +1662,7 @@
           "8/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-easy-unit-fractions",
         "distractors": [
           {
             "value": "1/4",
@@ -1617,6 +1693,7 @@
           "1.350"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-easy-mixed-answer",
         "distractors": [
           {
             "value": "2/3",
@@ -1649,6 +1726,7 @@
           "5.850"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 4/9",
@@ -1677,6 +1755,7 @@
           "5 14/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 1/2",
@@ -1705,6 +1784,7 @@
           "1 7/30"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "7/11",
@@ -1735,6 +1815,7 @@
           "1.2750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "9/13",
@@ -1763,6 +1844,7 @@
           "1 1/12"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "3/5",
@@ -1791,6 +1873,7 @@
           "1 5/24"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "4/7",
@@ -1819,6 +1902,7 @@
           "1 1/24"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "1/2",
@@ -1847,6 +1931,7 @@
           "1 17/24"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "6/7",
@@ -1875,6 +1960,7 @@
           "4 7/30"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "3 7/11",
@@ -1903,6 +1989,7 @@
           "1 11/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "7/8",
@@ -1931,6 +2018,7 @@
           "1 2/15"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "1/2",
@@ -1959,6 +2047,7 @@
           "5 1/6"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "4 3/5",
@@ -1987,6 +2076,7 @@
           "4 1/6"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "3 3/5",
@@ -2017,6 +2107,7 @@
           "5.70"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 2/7",
@@ -2045,6 +2136,7 @@
           "4 5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "4 2/5",
@@ -2073,6 +2165,7 @@
           "1 1/12"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "4/7",
@@ -2101,6 +2194,7 @@
           "1 5/21"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "3/5",
@@ -2129,6 +2223,7 @@
           "1 2/35"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "7/12",
@@ -2157,6 +2252,7 @@
           "5 7/12"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 2/7",
@@ -2187,6 +2283,7 @@
           "6.150"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "5 5/9",
@@ -2215,6 +2312,7 @@
           "1 11/24"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "5/7",
@@ -2243,6 +2341,7 @@
           "1 1/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "1/2",
@@ -2270,6 +2369,7 @@
           "7/12"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "2/7",
@@ -2300,6 +2400,7 @@
           "5.90"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 3/7",
@@ -2327,6 +2428,7 @@
           "11/24"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "2/11",
@@ -2356,6 +2458,7 @@
           "0.7750"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "5/13",
@@ -2384,6 +2487,7 @@
           "1 11/24"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "7/10",
@@ -2412,6 +2516,7 @@
           "1 5/24"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "3/5",
@@ -2440,6 +2545,7 @@
           "1 18/35"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "3/4",
@@ -2469,6 +2575,7 @@
           "0.550"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "2/7",
@@ -2496,6 +2603,7 @@
           "19/24"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "3/7",
@@ -2526,6 +2634,7 @@
           "7.550"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "6 7/9",
@@ -2554,6 +2663,7 @@
           "1 1/18"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "7/15",
@@ -2582,6 +2692,7 @@
           "1 19/30"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "9/11",
@@ -2610,6 +2721,7 @@
           "6 2/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "6 1/4",
@@ -2633,6 +2745,7 @@
           "1 5/12"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "5/7",
@@ -2660,6 +2773,7 @@
           "17/18"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "2/5",
@@ -2688,6 +2802,7 @@
           "6 8/15"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "6 1/4",
@@ -2716,6 +2831,7 @@
           "8 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "7 3/5",
@@ -2744,6 +2860,7 @@
           "5 5/12"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 1/5",
@@ -2772,6 +2889,7 @@
           "4 17/30"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "4 3/11",
@@ -2802,6 +2920,7 @@
           "1.450"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "5/7",
@@ -2829,6 +2948,7 @@
           "11/30"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "4/25",
@@ -2857,6 +2977,7 @@
           "3 29/30"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "3 5/11",
@@ -2885,6 +3006,7 @@
           "7 2/3"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "7 1/4",
@@ -2908,6 +3030,7 @@
           "1 11/18"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "4/5",
@@ -2937,6 +3060,7 @@
           "0.950"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "4/9",
@@ -2964,6 +3088,7 @@
           "19/28"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-coprime",
         "distractors": [
           {
             "value": "4/11",
@@ -2991,6 +3116,7 @@
           "7/24"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "1/7",
@@ -3021,6 +3147,7 @@
           "1.650"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "6/7",
@@ -3051,6 +3178,7 @@
           "6.50"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "6 2/9",
@@ -3075,6 +3203,7 @@
           "0.850"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "2/7",
@@ -3103,6 +3232,7 @@
           "5 5/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "5 1/3",
@@ -3126,6 +3256,7 @@
           "1 1/6"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "16/25",
@@ -3154,6 +3285,7 @@
           "4 5/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "3 5/7",
@@ -3184,6 +3316,7 @@
           "4.90"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-mixed-no-carry",
         "distractors": [
           {
             "value": "4 3/7",
@@ -3212,6 +3345,7 @@
           "1 1/24"
         ],
         "form": "improper",
+        "templateId": "FRAC-7.02/t-std-improper",
         "distractors": [
           {
             "value": "4/7",
@@ -3239,6 +3373,7 @@
           "11/30"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "1/5",
@@ -3267,6 +3402,7 @@
           "5 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-std-mixed-carry",
         "distractors": [
           {
             "value": "4 4/7",
@@ -3294,6 +3430,7 @@
           "11/18"
         ],
         "form": null,
+        "templateId": "FRAC-7.02/t-std-lcm-needed",
         "distractors": [
           {
             "value": "1/3",
@@ -3324,6 +3461,7 @@
           "2 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "14/17",
@@ -3354,6 +3492,7 @@
           "1.250"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/17",
@@ -3382,6 +3521,7 @@
           "1 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/15",
@@ -3412,6 +3552,7 @@
           "1.3750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/2",
@@ -3440,6 +3581,7 @@
           "2 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/18",
@@ -3468,6 +3610,7 @@
           "1 17/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/2",
@@ -3498,6 +3641,7 @@
           "2.3750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "14/17",
@@ -3526,6 +3670,7 @@
           "1 17/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "11/18",
@@ -3554,6 +3699,7 @@
           "1 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "5/13",
@@ -3582,6 +3728,7 @@
           "1 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "9/22",
@@ -3610,6 +3757,7 @@
           "1 1/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/18",
@@ -3638,6 +3786,7 @@
           "1 1/3"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "4/11",
@@ -3666,6 +3815,7 @@
           "1 23/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/18",
@@ -3694,6 +3844,7 @@
           "1 23/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "11/16",
@@ -3722,6 +3873,7 @@
           "1 13/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "2/5",
@@ -3750,6 +3902,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/2",
@@ -3778,6 +3931,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/16",
@@ -3806,6 +3960,7 @@
           "2 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "18/23",
@@ -3834,6 +3989,7 @@
           "1 19/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/24",
@@ -3862,6 +4018,7 @@
           "1 23/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/18",
@@ -3892,6 +4049,7 @@
           "1.750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "10/17",
@@ -3922,6 +4080,7 @@
           "1.8750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "10/17",
@@ -3950,6 +4109,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/16",
@@ -3980,6 +4140,7 @@
           "1.3750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "11/23",
@@ -4008,6 +4169,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/13",
@@ -4036,6 +4198,7 @@
           "1 1/6"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "5/19",
@@ -4066,6 +4229,7 @@
           "1.6250"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "8/17",
@@ -4094,6 +4258,7 @@
           "1 13/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "2/5",
@@ -4122,6 +4287,7 @@
           "1 2/3"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/11",
@@ -4152,6 +4318,7 @@
           "2.00"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "8/11",
@@ -4180,6 +4347,7 @@
           "1 19/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/22",
@@ -4208,6 +4376,7 @@
           "1 19/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "8/13",
@@ -4238,6 +4407,7 @@
           "1.8750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "9/14",
@@ -4266,6 +4436,7 @@
           "1 17/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/2",
@@ -4294,6 +4465,7 @@
           "2 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "20/23",
@@ -4322,6 +4494,7 @@
           "1 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "11/24",
@@ -4350,6 +4523,7 @@
           "1 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/3",
@@ -4380,6 +4554,7 @@
           "2.00"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "8/11",
@@ -4408,6 +4583,7 @@
           "1 11/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "2/3",
@@ -4436,6 +4612,7 @@
           "1 17/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "9/13",
@@ -4464,6 +4641,7 @@
           "1 7/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "6/13",
@@ -4492,6 +4670,7 @@
           "1 5/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/3",
@@ -4522,6 +4701,7 @@
           "1.6250"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "15/23",
@@ -4550,6 +4730,7 @@
           "1 5/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "5/12",
@@ -4578,6 +4759,7 @@
           "2 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "5/6",
@@ -4608,6 +4790,7 @@
           "1.50"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/19",
@@ -4636,6 +4819,7 @@
           "1 5/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/20",
@@ -4666,6 +4850,7 @@
           "1.1250"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "5/14",
@@ -4694,6 +4879,7 @@
           "2 1/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "2/3",
@@ -4722,6 +4908,7 @@
           "1 7/12"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/12",
@@ -4752,6 +4939,7 @@
           "1.8750"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "14/23",
@@ -4780,6 +4968,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/15",
@@ -4808,6 +4997,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/2",
@@ -4836,6 +5026,7 @@
           "1 19/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "2/3",
@@ -4864,6 +5055,7 @@
           "1 23/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/18",
@@ -4894,6 +5086,7 @@
           "2.00"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "13/22",
@@ -4922,6 +5115,7 @@
           "1 11/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "7/15",
@@ -4950,6 +5144,7 @@
           "1 1/3"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "1/2",
@@ -4978,6 +5173,7 @@
           "1 17/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "10/17",
@@ -5006,6 +5202,7 @@
           "1 23/24"
         ],
         "form": "mixed",
+        "templateId": "FRAC-7.02/t-exam-three-proper",
         "distractors": [
           {
             "value": "15/22",

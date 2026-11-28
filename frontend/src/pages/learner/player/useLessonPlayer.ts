@@ -3,11 +3,12 @@ import { markAnswer, sameValue } from './marking'
 import { BANDS } from './types'
 import type { Band, PQ, PlayerNode } from './types'
 
-export type Phase = 'intro' | 'iDo' | 'youDo' | 'weDo' | 'round' | 'summary' | 'stepDown'
+export type Phase = 'intro' | 'iDo' | 'youDo' | 'confirm' | 'weDo' | 'round' | 'summary' | 'stepDown'
 
 export interface Feedback {
   kind: 'nudge' | 'wrong' | 'correct' | 'reveal'
   text: string
+  did?: string
 }
 
 export interface RoundState {
@@ -22,6 +23,10 @@ export interface RoundState {
   attempt: 0 | 1
   status: 'asking' | 'correct' | 'revealed'
   failedSteps: string[]
+  missCounts: Record<string, number>
+  maxBand: Band
+  lastTemplate: string | null
+  lastMissStep: string | null
   stepDownShown: boolean
 }
 
@@ -59,20 +64,40 @@ function pickQuestion(
   node: PlayerNode,
   band: Band,
   used: string[],
-  cursors: Cursors
+  cursors: Cursors,
+  lastTemplate: string | null = null,
+  missedStep: string | null = null
 ): { q: PQ; band: Band; cursors: Cursors } | null {
   const bi = BANDS.indexOf(band)
   const order = [...BANDS].sort((a, b) => Math.abs(BANDS.indexOf(a) - bi) - Math.abs(BANDS.indexOf(b) - bi))
   const next = { ...cursors }
-  for (const b of order) {
+  const take = (b: Band, accept: (q: PQ) => boolean) => {
     const list = node.bands[b] ?? []
     for (let i = 0; i < list.length; i++) {
       const q = list[(next[b] + i) % list.length]
-      if (!used.includes(q.prompt)) {
+      if (accept(q)) {
         next[b] = (next[b] + i + 1) % list.length
         return { q, band: b, cursors: next }
       }
     }
+    return null
+  }
+  const fresh = (q: PQ) => !used.includes(q.prompt)
+  const otherTemplate = (q: PQ) => !lastTemplate || !q.templateId || q.templateId !== lastTemplate
+  if (missedStep) {
+    const targets = [band, BANDS[Math.max(0, bi - 1)]].filter((b, i, a) => a.indexOf(b) === i)
+    for (const b of targets) {
+      const hit = take(b, (q) => fresh(q) && otherTemplate(q) && q.distractors.some((d) => d.failingStep === missedStep))
+      if (hit) return hit
+    }
+  }
+  for (const b of order) {
+    const hit = take(b, (q) => fresh(q) && otherTemplate(q))
+    if (hit) return hit
+  }
+  for (const b of order) {
+    const hit = take(b, fresh)
+    if (hit) return hit
   }
   for (const b of order) {
     const list = node.bands[b] ?? []
@@ -99,6 +124,7 @@ interface S {
   stepMisses: Record<string, number>
   lastBand: Band
   checked: boolean
+  confirmVia: 'check' | 'weDo'
   cursors: Cursors
   prereqId: string | null
 }
@@ -124,6 +150,7 @@ export function useLessonPlayer(node: PlayerNode) {
       stepMisses: saved?.stepMisses ?? {},
       lastBand: saved?.lastBand ?? 'easy',
       checked: saved?.checked ?? false,
+      confirmVia: 'check',
       cursors: { easy: off('easy'), standard: off('standard'), exam: off('exam') },
       prereqId: null,
     }
@@ -154,7 +181,7 @@ export function useLessonPlayer(node: PlayerNode) {
     const stepId = m?.stepId ?? d.failingStep ?? null
     const prereq =
       m?.prereqNodeId ?? node.steps.find((x) => x.id === stepId)?.prereq ?? node.prereqNodeId
-    return { text: m?.feedback ?? stepIndexLabel(stepId), stepId, prereq }
+    return { text: m?.feedback ?? stepIndexLabel(stepId), did: m?.did, stepId, prereq }
   }
 
   function bumpStep(stepId: string | null, base: Record<string, number>) {
@@ -164,7 +191,7 @@ export function useLessonPlayer(node: PlayerNode) {
 
   function newRound(base: S, band: Band): S {
     const used: string[] = []
-    const pick = pickQuestion(node, band, used, base.cursors)
+    const pick = pickQuestion(node, band, used, base.cursors, null, null)
     if (!pick) {
       return { ...base, phase: 'summary', round: null, feedback: null, input: '', locked: false, activeStep: null }
     }
@@ -180,6 +207,10 @@ export function useLessonPlayer(node: PlayerNode) {
       attempt: 0,
       status: 'asking',
       failedSteps: [],
+      missCounts: {},
+      maxBand: pick.band,
+      lastTemplate: pick.q.templateId ?? null,
+      lastMissStep: null,
       stepDownShown: false,
     }
     return {
@@ -208,7 +239,7 @@ export function useLessonPlayer(node: PlayerNode) {
         activeStep: null,
       }
     }
-    const pick = pickQuestion(node, r.band, r.asked, base.cursors)
+    const pick = pickQuestion(node, r.band, r.asked, base.cursors, r.lastTemplate, r.lastMissStep)
     if (!pick) {
       return { ...base, phase: 'summary', round: r, roundCount: base.roundCount + 1, lastBand: r.band, feedback: null, input: '', locked: false, activeStep: null }
     }
@@ -221,6 +252,9 @@ export function useLessonPlayer(node: PlayerNode) {
         current: pick.q,
         asked: [...r.asked, pick.q.prompt],
         band: pick.band,
+        maxBand: BANDS.indexOf(pick.band) > BANDS.indexOf(r.maxBand) ? pick.band : r.maxBand,
+        lastTemplate: pick.q.templateId ?? null,
+        lastMissStep: null,
         attempt: 0,
         status: 'asking',
       },
@@ -234,11 +268,19 @@ export function useLessonPlayer(node: PlayerNode) {
 
   const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1 }))
   const skipToRounds = () => setS((p) => newRound(p, p.lastBand))
+  const continueFromConfirm = () => setS((p) => newRound(p, p.lastBand))
   const startRound = () => setS((p) => newRound(p, p.lastBand))
   const nextIDo = () => {
-    if (s.iDoShown < iDoTotal) set({ iDoShown: s.iDoShown + 1 })
-    else set({ phase: 'youDo', input: '', feedback: null, locked: false, activeStep: null })
+    if (s.iDoShown < iDoTotal) {
+      const lines = node.iDo.lines
+      let n = s.iDoShown + 1
+      if (lines[s.iDoShown]?.kind === 'work') {
+        while (n < lines.length && lines[n].kind === 'work') n++
+      }
+      set({ iDoShown: n })
+    } else set({ phase: 'youDo', input: '', feedback: null, locked: false, activeStep: null })
   }
+  const showAllIDo = () => set({ iDoShown: iDoTotal })
   const setInput = (v: string) => setS((p) => ({ ...p, input: v, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
 
   function submit() {
@@ -249,15 +291,17 @@ export function useLessonPlayer(node: PlayerNode) {
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       if (res.status === 'nudge') return set({ feedback: { kind: 'nudge', text: res.text ?? '' } })
       if (res.status === 'correct') {
-        return setS((p) => newRound({ ...p, checked: true }, p.lastBand))
+        return set({ phase: 'confirm', confirmVia: 'check', checked: true, input: '', feedback: null, locked: false, activeStep: null })
       }
       const first = node.mistakes[0]
       const allDistractors = BANDS.flatMap((b) => node.bands[b] ?? []).flatMap((q) => q.distractors)
-      const miss = findMiss(s.input, { distractors: allDistractors, form: c.form })
+      const miss =
+        findMiss(s.input, { distractors: c.distractors ?? [], form: c.form }) ??
+        findMiss(s.input, { distractors: allDistractors, form: c.form })
       const stepId = miss?.stepId ?? first?.stepId ?? null
       const text = miss?.text ?? 'Not quite. Let us work through it together.'
       set({
-        feedback: { kind: 'wrong', text },
+        feedback: { kind: 'wrong', text, did: miss?.did },
         locked: true,
         activeStep: stepId,
         stepMisses: bumpStep(stepId, s.stepMisses),
@@ -283,7 +327,7 @@ export function useLessonPlayer(node: PlayerNode) {
       const m = node.mistakes.find((x) => x.stepId === item.stepId)
       return set({
         weMisses: misses,
-        feedback: { kind: 'wrong', text: m?.feedback ?? stepIndexLabel(item.stepId) },
+        feedback: { kind: 'wrong', text: m?.feedback ?? stepIndexLabel(item.stepId), did: m?.did },
         stepMisses: bumpStep(item.stepId, s.stepMisses),
       })
     }
@@ -322,8 +366,10 @@ export function useLessonPlayer(node: PlayerNode) {
             missStreak: r.missStreak + 1,
             misses: r.misses + 1,
             failedSteps: miss?.stepId && !r.failedSteps.includes(miss.stepId) ? [...r.failedSteps, miss.stepId] : r.failedSteps,
+            missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
+            lastMissStep: miss?.stepId ?? null,
           },
-          feedback: { kind: 'wrong', text: (miss?.text ?? 'Not quite.') + ' Try once more.' },
+          feedback: { kind: 'wrong', text: (miss?.text ?? 'Not quite.') + ' Try once more.', did: miss?.did },
           activeStep: miss?.stepId ?? null,
           stepMisses: bumpStep(miss?.stepId ?? null, s.stepMisses),
           prereqId: miss?.prereq ?? node.prereqNodeId,
@@ -344,7 +390,9 @@ export function useLessonPlayer(node: PlayerNode) {
     }
     if (s.phase === 'weDo') {
       const i = s.weIdx + 1
-      if (i >= node.weDo.length) return setS((p) => newRound({ ...p, checked: true }, p.lastBand))
+      if (i >= node.weDo.length) {
+        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', feedback: null, locked: false, activeStep: null })
+      }
       return set({ weIdx: i, weMisses: 0, input: '', feedback: null, locked: false, activeStep: node.weDo[i].stepId })
     }
     if (s.phase === 'round' && s.round) {
@@ -373,6 +421,7 @@ export function useLessonPlayer(node: PlayerNode) {
   let progress = 0
   if (s.phase === 'iDo') progress = (s.iDoShown / Math.max(1, iDoTotal)) * 25
   else if (s.phase === 'youDo') progress = 30
+  else if (s.phase === 'confirm') progress = 50
   else if (s.phase === 'weDo') progress = 30 + (s.weIdx / Math.max(1, node.weDo.length)) * 20
   else if (s.phase === 'round' || s.phase === 'stepDown') {
     const r = s.round
@@ -386,8 +435,10 @@ export function useLessonPlayer(node: PlayerNode) {
     roundSize: ROUND_SIZE,
     begin,
     skipToRounds,
+    continueFromConfirm,
     startRound,
     nextIDo,
+    showAllIDo,
     setInput,
     submit,
     next,

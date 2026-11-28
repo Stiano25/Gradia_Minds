@@ -16,7 +16,13 @@ const primary =
 const secondary =
   'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 text-base font-semibold text-[#038A43] flex items-center justify-center'
 
+const BAND_LABEL = { easy: 'Easy', standard: 'Standard', exam: 'Exam-style' } as const
+
 function FeedbackBox({ f }: { f: Feedback | null }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [f])
   if (!f) return null
   const tone =
     f.kind === 'correct'
@@ -25,9 +31,14 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
         ? 'bg-[#FFF8E1] border-[#FFC81E]'
         : 'bg-[#FFF8E1] border-[#FFC81E]'
   return (
-    <p role="status" className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
-      {f.text}
-    </p>
+    <div ref={ref} role="status" className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
+      {f.did && (
+        <p className="text-sm font-semibold">
+          The slip: {f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, '')}.
+        </p>
+      )}
+      <p>{f.text}</p>
+    </div>
   )
 }
 
@@ -43,6 +54,7 @@ export function LessonPlayer({ node, index }: Props) {
   const showSteps = p.phase !== 'intro'
 
   const weItem = node.weDo[p.weIdx]
+  const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
   const idoLines = node.iDo.lines.slice(0, p.iDoShown)
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
@@ -73,7 +85,9 @@ export function LessonPlayer({ node, index }: Props) {
       {p.phase === 'intro' && (
         <section>
           <h1 className="text-2xl font-semibold">{node.title}</h1>
-          <p className="mt-3 text-base">{node.why}</p>
+          <p className="mt-3 text-base">
+            In this lesson: {node.steps.map((st) => st.label.replace(/[.\s]+$/, '').replace(/^./, (c) => c.toLowerCase())).join(', then ')}.
+          </p>
           <h2 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-[#038A43]">The steps</h2>
           <StepBoxes steps={node.steps} />
           <div className="mt-6 space-y-3">
@@ -110,13 +124,23 @@ export function LessonPlayer({ node, index }: Props) {
           </ul>
           {mistakeVisible && node.iDo.mistake && (
             <div className="mt-4 rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-3">
-              <p className="text-lg line-through decoration-2">{node.iDo.mistake.wrong}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#14111F]">A common mistake</p>
+              <p className="mt-1 text-lg line-through decoration-2">{node.iDo.mistake.wrong}</p>
               <p className="mt-1 text-sm">{node.iDo.mistake.note}</p>
             </div>
           )}
           <button type="button" className={`${primary} mt-5`} onClick={p.nextIDo}>
             {p.iDoShown >= p.iDoTotal ? 'Your turn' : 'Next'}
           </button>
+          {p.iDoShown < p.iDoTotal && (
+            <button
+              type="button"
+              className="mt-1 flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
+              onClick={p.showAllIDo}
+            >
+              Show all
+            </button>
+          )}
         </section>
       )}
 
@@ -131,13 +155,27 @@ export function LessonPlayer({ node, index }: Props) {
             keys={node.keys}
             form={node.youDoCheck.form}
             disabled={p.locked}
+            prompt={node.youDoCheck.prompt}
+            feedback={<FeedbackBox f={p.feedback} />}
+            collapse={collapseKeys}
+            onRetry={() => p.setInput(p.input)}
           />
-          <FeedbackBox f={p.feedback} />
           {p.locked && (
             <button type="button" className={`${primary} mt-3`} onClick={p.next}>
               Work through it together
             </button>
           )}
+        </section>
+      )}
+
+      {p.phase === 'confirm' && (
+        <section>
+          <h2 className="text-xl font-semibold">
+            {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
+          </h2>
+          <button type="button" className={`${primary} mt-5`} onClick={p.continueFromConfirm}>
+            Continue
+          </button>
         </section>
       )}
 
@@ -159,8 +197,11 @@ export function LessonPlayer({ node, index }: Props) {
                 onSubmit={p.submit}
                 keys={node.keys}
                 disabled={p.locked}
+                prompt={weItem.prompt}
+                feedback={<FeedbackBox f={p.feedback} />}
+                collapse={collapseKeys}
+                onRetry={() => p.setInput(p.input)}
               />
-              <FeedbackBox f={p.feedback} />
               {p.locked && (
                 <button type="button" className={`${primary} mt-3`} onClick={p.next}>
                   {p.weIdx + 1 >= node.weDo.length ? 'Start practice' : 'Next'}
@@ -185,8 +226,11 @@ export function LessonPlayer({ node, index }: Props) {
             keys={node.keys}
             form={p.round.current.form}
             disabled={p.locked}
+            prompt={p.round.current.prompt}
+            feedback={<FeedbackBox f={p.feedback} />}
+            collapse={collapseKeys}
+            onRetry={() => p.setInput(p.input)}
           />
-          <FeedbackBox f={p.feedback} />
           {p.locked && (
             <button type="button" className={`${primary} mt-3`} onClick={p.next}>
               {p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'}
@@ -225,7 +269,28 @@ export function LessonPlayer({ node, index }: Props) {
           <h2 className="text-2xl font-semibold">
             {p.round ? p.round.score : 0} out of {p.roundSize}
           </h2>
-          {failedSteps.length > 0 ? (
+          {p.round && (
+            <p className="mt-2 text-base">
+              Highest level reached: <strong>{BAND_LABEL[p.round.maxBand]}</strong>
+            </p>
+          )}
+          <ol className="mt-4 flex flex-wrap gap-2" aria-label="Steps this round">
+            {node.steps.map((st, i) => {
+              const n = p.round?.missCounts[st.id] ?? 0
+              return (
+                <li
+                  key={st.id}
+                  aria-label={`Step ${i + 1}: ${st.label}, ${n === 0 ? 'no misses' : `${n} ${n === 1 ? 'miss' : 'misses'}`}`}
+                  className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold ${
+                    n === 0 ? 'border-[#05BE55] bg-[#E7F9EE] text-[#038A43]' : 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F]'
+                  }`}
+                >
+                  {i + 1} {n === 0 ? '\u2713' : `\u2717 ${n}`}
+                </li>
+              )
+            })}
+          </ol>
+          {failedSteps.length > 0 && (
             <div className="mt-3">
               <p className="text-base">Steps to look at again:</p>
               <ul className="mt-2 list-disc pl-5">
@@ -235,8 +300,6 @@ export function LessonPlayer({ node, index }: Props) {
                 })}
               </ul>
             </div>
-          ) : (
-            <p className="mt-3">No steps tripped you up this round.</p>
           )}
           <div className="mt-6 space-y-3">
             <button type="button" className={primary} onClick={p.another}>
