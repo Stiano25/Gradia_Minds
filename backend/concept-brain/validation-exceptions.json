@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "rising",
+    "from": "INT-9.03",
+    "to": "GRAPH-8.05",
+    "reason": "Source soft link 'Integers: operations with negatives (S)' on Graphs 8.5 (table of values with negative x). Integers only teaches multiplying and dividing negatives in Grade 9, so the Grade 8 graph node points up at a Grade 9 node. Ladder ordering problem to review; kept because the link is soft."
+  },
+  {
+    "rule": "rising",
+    "from": "POW-9.03",
+    "to": "INTEREST-8.05",
+    "reason": "Source soft link 'Powers and roots: powers as repeated multiplication (S)' on Interest 8.5 (compound interest formula, Grade 8). That skill is Powers and roots 9.3, a Grade 9 node. Ladder ordering problem to review; kept because the link is soft."
+  },
+  {
+    "rule": "rising",
+    "from": "RATIO-8.04",
+    "to": "MOTION-7.03",
+    "reason": "Source soft link 'Ratio, rates, proportion, percentages: rate as an amount per unit (S)' on Motion 7.3 (speed, Grade 7). Rates are first taught in Ratio 8.4, a Grade 8 node. Ladder ordering problem to review; kept because the link is soft."
+  }
+]

@@ -1,0 +1,3770 @@
+[
+  {
+    "from": "ROOT-missing-number-sentences",
+    "to": "ALGEX-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.01",
+    "to": "ALGEX-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.01",
+    "to": "ALGEX-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-add-whole-numbers",
+    "to": "ALGEX-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.03",
+    "to": "ALGEX-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.02",
+    "to": "ALGEX-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.03",
+    "to": "ALGEX-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "INT-8.04",
+    "to": "ALGEX-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.04",
+    "to": "ALGEX-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.14",
+    "to": "ALGEX-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-8.02",
+    "to": "ALGEX-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-8.03",
+    "to": "ALGEX-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "ALGEX-8.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ALGEX-8.04",
+    "to": "ALGEX-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.02",
+    "to": "ALGEX-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.15",
+    "to": "ALGEX-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-measuring-an-angle",
+    "to": "ANGLE-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-right-angle",
+    "to": "ANGLE-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.01",
+    "to": "ANGLE-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.01",
+    "to": "ANGLE-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.02",
+    "to": "ANGLE-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.03",
+    "to": "ANGLE-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.04",
+    "to": "ANGLE-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.01",
+    "to": "ANGLE-7.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.01",
+    "to": "ANGLE-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-triangle-angle-sum",
+    "to": "ANGLE-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.01",
+    "to": "ANGLE-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.06",
+    "to": "ANGLE-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.06",
+    "to": "ANGLE-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.07",
+    "to": "ANGLE-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.08",
+    "to": "ANGLE-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.10",
+    "to": "ANGLE-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-8.01",
+    "to": "ANGLE-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "ANGLE-8.02",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.08",
+    "to": "ANGLE-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "ANGLE-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.04",
+    "to": "APPROX-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-rounding-whole-numbers",
+    "to": "APPROX-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "APPROX-9.01",
+    "to": "APPROX-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.05",
+    "to": "APPROX-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "APPROX-9.01",
+    "to": "APPROX-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "APPROX-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "APPROX-9.03",
+    "to": "APPROX-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "APPROX-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-fractions-write-one-number-as-a-fraction-of-another",
+    "to": "APPROX-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-area-by-counting-squares-and-length-x-width",
+    "to": "AREA-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "AREA-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.02",
+    "to": "AREA-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.03",
+    "to": "AREA-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.02",
+    "to": "AREA-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "AREA-7.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "AREA-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-area-of-a-triangle",
+    "to": "AREA-7.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "AREA-7.04",
+    "to": "AREA-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.04",
+    "to": "AREA-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "AREA-7.06",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "AREA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "AREA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.09",
+    "to": "AREA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "AREA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "AREA-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.07",
+    "to": "AREA-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-subtract",
+    "to": "AREA-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.04",
+    "to": "AREA-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.06",
+    "to": "AREA-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.07",
+    "to": "AREA-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.02",
+    "to": "AREA-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "AREA-7.07",
+    "to": "AREA-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "AREA-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "AREA-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-fractions-halves",
+    "to": "AREA-8.02",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ANGLE-8.01",
+    "to": "AREA-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.09",
+    "to": "AREA-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.04",
+    "to": "AREA-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-9.01",
+    "to": "AREA-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.08",
+    "to": "AREA-9.02",
+    "type": "soft",
+    "note": "the question gives the height"
+  },
+  {
+    "from": "AREA-8.01",
+    "to": "AREA-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.08",
+    "to": "AREA-9.03",
+    "type": "soft",
+    "note": "the question gives the height"
+  },
+  {
+    "from": "ROOT-area-of-a-triangle",
+    "to": "AREA-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-multiply-and-add-money",
+    "to": "BILLS-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "BILLS-7.01",
+    "to": "BILLS-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "BILLS-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "BILLS-7.01",
+    "to": "BILLS-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "BILLS-7.03",
+    "to": "BILLS-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.01",
+    "to": "BILLS-7.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "BILLS-7.04",
+    "to": "BILLS-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-decimals-add-and-subtract",
+    "to": "BILLS-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "BILLS-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.08",
+    "to": "BILLS-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "BILLS-9.01",
+    "to": "BILLS-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.05",
+    "to": "BILLS-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "BILLS-9.01",
+    "to": "BILLS-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "BILLS-9.02",
+    "to": "BILLS-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.01",
+    "to": "CONSTR-7.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ROOT-measuring-an-angle",
+    "to": "CONSTR-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.01",
+    "to": "CONSTR-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.02",
+    "to": "CONSTR-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.02",
+    "to": "CONSTR-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.02",
+    "to": "CONSTR-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.03",
+    "to": "CONSTR-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.04",
+    "to": "CONSTR-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.03",
+    "to": "CONSTR-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.05",
+    "to": "CONSTR-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.02",
+    "to": "CONSTR-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.05",
+    "to": "CONSTR-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.07",
+    "to": "CONSTR-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-radius-and-diameter",
+    "to": "CONSTR-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.04",
+    "to": "CONSTR-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-8.01",
+    "to": "CONSTR-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-8.02",
+    "to": "CONSTR-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "CONSTR-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-8.01",
+    "to": "CONSTR-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.02",
+    "to": "CONSTR-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.09",
+    "to": "CONSTR-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.08",
+    "to": "CONSTR-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.07",
+    "to": "CONSTR-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-8.01",
+    "to": "CONSTR-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.03",
+    "to": "CONSTR-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "CONSTR-7.07",
+    "to": "CONSTR-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-sort-and-count-objects",
+    "to": "DATA-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.01",
+    "to": "DATA-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-number-line",
+    "to": "DATA-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-skip-counting",
+    "to": "DATA-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.03",
+    "to": "DATA-7.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DATA-7.02",
+    "to": "DATA-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.03",
+    "to": "DATA-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.02",
+    "to": "DATA-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.03",
+    "to": "DATA-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "DATA-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.02",
+    "to": "DATA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.06",
+    "to": "DATA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "DATA-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.03",
+    "to": "DATA-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.08",
+    "to": "DATA-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.03",
+    "to": "DATA-7.09",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DATA-7.05",
+    "to": "DATA-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.08",
+    "to": "DATA-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.02",
+    "to": "DATA-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.02",
+    "to": "DATA-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.05",
+    "to": "DATA-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-divide",
+    "to": "DATA-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.02",
+    "to": "DATA-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-order-numbers",
+    "to": "DATA-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.02",
+    "to": "DATA-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-subtract",
+    "to": "DATA-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-9.01",
+    "to": "DATA-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-8.03",
+    "to": "DATA-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-9.02",
+    "to": "DATA-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-8.04",
+    "to": "DATA-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-9.02",
+    "to": "DATA-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "DATA-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-9.02",
+    "to": "DATA-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-add",
+    "to": "DATA-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-8.05",
+    "to": "DATA-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-9.05",
+    "to": "DATA-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-decimals-to-hundredths",
+    "to": "DEC-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.01",
+    "to": "DEC-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.04",
+    "to": "DEC-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.02",
+    "to": "DEC-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.01",
+    "to": "DEC-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.04",
+    "to": "DEC-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "DEC-7.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-7.04",
+    "to": "DEC-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.04",
+    "to": "DEC-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.01",
+    "to": "DEC-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-8.01",
+    "to": "DEC-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.02",
+    "to": "DEC-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "DEC-8.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-7.01",
+    "to": "DEC-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.03",
+    "to": "DEC-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.04",
+    "to": "DEC-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.05",
+    "to": "DEC-8.06",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "DEC-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "DEC-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.05",
+    "to": "DEC-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.04",
+    "to": "DEC-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-8.02",
+    "to": "DEC-8.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ROOT-equivalent-fractions",
+    "to": "FRAC-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.15",
+    "to": "FRAC-7.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.01",
+    "to": "FRAC-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.15",
+    "to": "FRAC-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.02",
+    "to": "FRAC-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-fraction-of-a-quantity",
+    "to": "FRAC-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "FRAC-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "FRAC-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-mixed-numbers-to-improper-fractions",
+    "to": "FRAC-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "FRAC-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.07",
+    "to": "FRAC-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.07",
+    "to": "FRAC-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.08",
+    "to": "FRAC-7.09",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "FRAC-7.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.07",
+    "to": "FRAC-7.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.06",
+    "to": "FRAC-7.11",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.10",
+    "to": "FRAC-7.11",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.02",
+    "to": "FRAC-7.12",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.03",
+    "to": "FRAC-7.12",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.06",
+    "to": "FRAC-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.07",
+    "to": "FRAC-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.02",
+    "to": "FRAC-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.03",
+    "to": "FRAC-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "FRAC-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.10",
+    "to": "FRAC-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.11",
+    "to": "FRAC-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-8.02",
+    "to": "FRAC-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.02",
+    "to": "GRAPH-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-number-line-and-grid-reading",
+    "to": "GRAPH-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.01",
+    "to": "GRAPH-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.02",
+    "to": "GRAPH-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.03",
+    "to": "GRAPH-8.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.03",
+    "to": "GRAPH-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-8.01",
+    "to": "GRAPH-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.03",
+    "to": "GRAPH-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.03",
+    "to": "GRAPH-8.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.04",
+    "to": "GRAPH-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.05",
+    "to": "GRAPH-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.06",
+    "to": "GRAPH-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.06",
+    "to": "GRAPH-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-8.01",
+    "to": "GRAPH-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.02",
+    "to": "GRAPH-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "GRAPH-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "GRAPH-9.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.01",
+    "to": "GRAPH-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-8.01",
+    "to": "GRAPH-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.02",
+    "to": "GRAPH-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.02",
+    "to": "GRAPH-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.01",
+    "to": "GRAPH-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.01",
+    "to": "GRAPH-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "GRAPH-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.01",
+    "to": "GRAPH-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.05",
+    "to": "GRAPH-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.05",
+    "to": "GRAPH-9.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-algebraic-expressions-rearrange",
+    "to": "GRAPH-9.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.05",
+    "to": "GRAPH-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.07",
+    "to": "GRAPH-9.08",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "GRAPH-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.06",
+    "to": "GRAPH-9.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-9.08",
+    "to": "GRAPH-9.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-compare-whole-numbers",
+    "to": "INEQ-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.02",
+    "to": "INEQ-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.01",
+    "to": "INEQ-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.01",
+    "to": "INEQ-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-number-line",
+    "to": "INEQ-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.02",
+    "to": "INEQ-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.03",
+    "to": "INEQ-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.04",
+    "to": "INEQ-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.02",
+    "to": "INEQ-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-8.01",
+    "to": "INEQ-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.03",
+    "to": "INEQ-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "INEQ-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-9.02",
+    "to": "INEQ-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.02",
+    "to": "INEQ-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.03",
+    "to": "INEQ-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-7.05",
+    "to": "INEQ-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-9.02",
+    "to": "INEQ-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.06",
+    "to": "INEQ-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-9.01",
+    "to": "INEQ-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-9.05",
+    "to": "INEQ-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INEQ-9.06",
+    "to": "INEQ-9.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-number-line-and-subtraction",
+    "to": "INT-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.01",
+    "to": "INT-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.02",
+    "to": "INT-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.03",
+    "to": "INT-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.03",
+    "to": "INT-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.04",
+    "to": "INT-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "INT-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-multiplication-as-repeated-addition",
+    "to": "INT-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.02",
+    "to": "INT-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "INT-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.02",
+    "to": "INT-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.03",
+    "to": "INT-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-fraction-of-a-quantity",
+    "to": "INTEREST-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-money-notation",
+    "to": "INTEREST-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.01",
+    "to": "INTEREST-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "INTEREST-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.02",
+    "to": "INTEREST-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "INTEREST-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.02",
+    "to": "INTEREST-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.04",
+    "to": "INTEREST-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.03",
+    "to": "INTEREST-8.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-8.04",
+    "to": "INTEREST-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.05",
+    "to": "INTEREST-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.05",
+    "to": "INTEREST-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.07",
+    "to": "INTEREST-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.01",
+    "to": "INTEREST-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-multiply-and-divide",
+    "to": "INTEREST-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.02",
+    "to": "INTEREST-8.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INTEREST-8.09",
+    "to": "INTEREST-8.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-measure-length-in-cm-and-m",
+    "to": "LENGTH-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "LENGTH-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.01",
+    "to": "LENGTH-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "LENGTH-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.01",
+    "to": "LENGTH-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.02",
+    "to": "LENGTH-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.03",
+    "to": "LENGTH-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.02",
+    "to": "LENGTH-7.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-7.04",
+    "to": "LENGTH-7.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.04",
+    "to": "LENGTH-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.04",
+    "to": "LENGTH-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-perimeter-of-a-rectangle",
+    "to": "LENGTH-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.06",
+    "to": "LENGTH-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "LENGTH-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "LENGTH-7.08",
+    "type": "soft",
+    "note": "for 22/7"
+  },
+  {
+    "from": "LENGTH-7.06",
+    "to": "LENGTH-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.08",
+    "to": "LENGTH-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.09",
+    "to": "LENGTH-7.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "LENGTH-7.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.02",
+    "to": "LENGTH-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "LENGTH-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.09",
+    "to": "LENGTH-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-8.01",
+    "to": "LENGTH-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.06",
+    "to": "LENGTH-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-8.02",
+    "to": "LENGTH-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.03",
+    "to": "LINEQ-7.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ROOT-inverse-operations",
+    "to": "LINEQ-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-missing-number-sentences",
+    "to": "LINEQ-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.04",
+    "to": "LINEQ-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.01",
+    "to": "LINEQ-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-7.02",
+    "to": "LINEQ-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "LINEQ-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.03",
+    "to": "LINEQ-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ALGEX-8.01",
+    "to": "LINEQ-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "LINEQ-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-8.01",
+    "to": "LINEQ-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.03",
+    "to": "LINEQ-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.04",
+    "to": "LINEQ-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-8.02",
+    "to": "LINEQ-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "MASS-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-grams-and-kilograms",
+    "to": "MASS-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MASS-9.01",
+    "to": "MASS-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.05",
+    "to": "MASS-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MASS-9.01",
+    "to": "MASS-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.03",
+    "to": "MASS-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.05",
+    "to": "MASS-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "MASS-9.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "MASS-9.04",
+    "to": "MASS-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MASS-9.04",
+    "to": "MASS-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.04",
+    "to": "MASS-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-arrays-rows-and-columns",
+    "to": "MATRIX-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MATRIX-9.01",
+    "to": "MATRIX-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MATRIX-9.02",
+    "to": "MATRIX-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MATRIX-9.02",
+    "to": "MATRIX-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "MATRIX-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MATRIX-9.03",
+    "to": "MATRIX-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MATRIX-9.04",
+    "to": "MATRIX-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-telling-time-and-time-units",
+    "to": "MOTION-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "MOTION-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.02",
+    "to": "MOTION-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.03",
+    "to": "MOTION-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.01",
+    "to": "MOTION-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.02",
+    "to": "MOTION-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.04",
+    "to": "MOTION-7.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "MOTION-7.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.03",
+    "to": "MOTION-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.03",
+    "to": "MOTION-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.01",
+    "to": "MOTION-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.02",
+    "to": "MOTION-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.05",
+    "to": "MOTION-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.06",
+    "to": "MOTION-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DATA-7.09",
+    "to": "MOTION-9.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DATA-8.04",
+    "to": "MOTION-9.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.04",
+    "to": "MOTION-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-8.01",
+    "to": "MOTION-9.02",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "MOTION-9.01",
+    "to": "MOTION-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-9.01",
+    "to": "MOTION-9.02",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "MOTION-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.06",
+    "to": "MOTION-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-9.02",
+    "to": "MOTION-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-7.01",
+    "to": "MOTION-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-divide",
+    "to": "MOTION-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "MOTION-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "MOTION-9.04",
+    "to": "MOTION-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-name-3d-shapes",
+    "to": "NETS-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.01",
+    "to": "NETS-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.02",
+    "to": "NETS-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.09",
+    "to": "NETS-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.01",
+    "to": "NETS-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.01",
+    "to": "NETS-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-8.01",
+    "to": "NETS-8.06",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "NETS-8.01",
+    "to": "NETS-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "NETS-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.02",
+    "to": "NETS-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.03",
+    "to": "NETS-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.07",
+    "to": "NETS-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.07",
+    "to": "NETS-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.09",
+    "to": "NETS-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.04",
+    "to": "NETS-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.08",
+    "to": "NETS-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.08",
+    "to": "NETS-8.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.04",
+    "to": "NETS-8.10",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "ROOT-area-of-a-triangle",
+    "to": "NETS-8.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.03",
+    "to": "NETS-8.11",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.04",
+    "to": "NETS-8.11",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-9.01",
+    "to": "NETS-9.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "NETS-8.10",
+    "to": "NETS-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.05",
+    "to": "NETS-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-9.01",
+    "to": "NETS-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.03",
+    "to": "NETS-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-8.01",
+    "to": "NETS-9.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "NETS-8.06",
+    "to": "NETS-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.09",
+    "to": "NETS-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.03",
+    "to": "NETS-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.07",
+    "to": "NETS-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "NETS-8.09",
+    "to": "NETS-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-multiplication-facts",
+    "to": "POW-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "POW-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "POW-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.03",
+    "to": "POW-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "POW-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "POW-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.13",
+    "to": "POW-7.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "POW-7.02",
+    "to": "POW-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.03",
+    "to": "POW-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.04",
+    "to": "POW-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.04",
+    "to": "POW-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "DEC-8.06",
+    "to": "POW-8.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "POW-7.04",
+    "to": "POW-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.04",
+    "to": "POW-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "POW-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.01",
+    "to": "POW-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.13",
+    "to": "POW-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "POW-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.01",
+    "to": "POW-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.03",
+    "to": "POW-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "INT-9.01",
+    "to": "POW-9.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "POW-9.03",
+    "to": "POW-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.04",
+    "to": "POW-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.05",
+    "to": "POW-9.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-8.01",
+    "to": "POW-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.05",
+    "to": "POW-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.04",
+    "to": "POW-9.09",
+    "type": "hard",
+    "note": "roots"
+  },
+  {
+    "from": "POW-9.02",
+    "to": "POW-9.09",
+    "type": "hard",
+    "note": "roots"
+  },
+  {
+    "from": "POW-9.06",
+    "to": "POW-9.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.01",
+    "to": "POW-9.10",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "POW-9.03",
+    "to": "POW-9.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.08",
+    "to": "POW-9.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-more-likely-and-less-likely",
+    "to": "PROB-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-8.01",
+    "to": "PROB-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-8.02",
+    "to": "PROB-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-fractions-simplify-fractions",
+    "to": "PROB-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.01",
+    "to": "PROB-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-8.03",
+    "to": "PROB-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-8.04",
+    "to": "PROB-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "PROB-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-8.03",
+    "to": "PROB-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-9.01",
+    "to": "PROB-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-fractions-subtract-from-1",
+    "to": "PROB-9.02",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.02",
+    "to": "PROB-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-9.02",
+    "to": "PROB-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "PROB-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-9.01",
+    "to": "PROB-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-9.01",
+    "to": "PROB-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "PROB-9.03",
+    "to": "PROB-9.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.14",
+    "to": "RATIO-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.01",
+    "to": "RATIO-8.02",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.01",
+    "to": "RATIO-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.01",
+    "to": "RATIO-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.01",
+    "to": "RATIO-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.01",
+    "to": "RATIO-8.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.04",
+    "to": "RATIO-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "RATIO-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "RATIO-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.05",
+    "to": "RATIO-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-7.02",
+    "to": "RATIO-8.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.06",
+    "to": "RATIO-8.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "RATIO-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.01",
+    "to": "RATIO-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.04",
+    "to": "RATIO-8.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.08",
+    "to": "RATIO-8.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.08",
+    "to": "RATIO-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.09",
+    "to": "RATIO-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.09",
+    "to": "RATIO-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-9.01",
+    "to": "RATIO-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.02",
+    "to": "RATIO-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-9.02",
+    "to": "RATIO-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-recognise-right-angles-and-triangles",
+    "to": "RIGHT-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.01",
+    "to": "RIGHT-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.01",
+    "to": "RIGHT-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-7.04",
+    "to": "RIGHT-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.02",
+    "to": "RIGHT-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.03",
+    "to": "RIGHT-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.03",
+    "to": "RIGHT-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.04",
+    "to": "RIGHT-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.05",
+    "to": "RIGHT-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-7.01",
+    "to": "RIGHT-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.01",
+    "to": "RIGHT-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "RIGHT-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.01",
+    "to": "RIGHT-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.02",
+    "to": "RIGHT-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.02",
+    "to": "RIGHT-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.03",
+    "to": "RIGHT-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.04",
+    "to": "RIGHT-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-8.04",
+    "to": "RIGHT-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.02",
+    "to": "RIGHT-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.03",
+    "to": "RIGHT-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.04",
+    "to": "RIGHT-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-8.02",
+    "to": "RIGHT-9.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.06",
+    "to": "RIGHT-9.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "RIGHT-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.05",
+    "to": "RIGHT-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.06",
+    "to": "RIGHT-9.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.07",
+    "to": "RIGHT-9.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RIGHT-9.08",
+    "to": "RIGHT-9.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.02",
+    "to": "SCALE-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.03",
+    "to": "SCALE-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "SCALE-8.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "SCALE-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.01",
+    "to": "SCALE-8.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.01",
+    "to": "SCALE-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.02",
+    "to": "SCALE-8.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.08",
+    "to": "SCALE-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.03",
+    "to": "SCALE-8.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.04",
+    "to": "SCALE-8.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.04",
+    "to": "SCALE-8.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.05",
+    "to": "SCALE-8.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.02",
+    "to": "SCALE-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.02",
+    "to": "SCALE-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-9.01",
+    "to": "SCALE-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.04",
+    "to": "SCALE-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-9.02",
+    "to": "SCALE-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-8.05",
+    "to": "SCALE-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-9.02",
+    "to": "SCALE-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ANGLE-7.04",
+    "to": "SCALE-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SCALE-9.02",
+    "to": "SCALE-9.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "SCALE-9.05",
+    "to": "SCALE-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.02",
+    "to": "SIMILAR-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-recognise-shapes-and-compare-sizes",
+    "to": "SIMILAR-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.03",
+    "to": "SIMILAR-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.01",
+    "to": "SIMILAR-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.02",
+    "to": "SIMILAR-9.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.08",
+    "to": "SIMILAR-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.02",
+    "to": "SIMILAR-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "GRAPH-8.03",
+    "to": "SIMILAR-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.02",
+    "to": "SIMILAR-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "SIMILAR-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.04",
+    "to": "SIMILAR-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.04",
+    "to": "SIMILAR-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.05",
+    "to": "SIMILAR-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-read-a-scale-and-number-line",
+    "to": "TEMP-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-negative-numbers-on-a-number-line",
+    "to": "TEMP-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TEMP-7.01",
+    "to": "TEMP-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TEMP-7.01",
+    "to": "TEMP-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-whole-numbers-add",
+    "to": "TEMP-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TEMP-7.03",
+    "to": "TEMP-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TEMP-7.04",
+    "to": "TEMP-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TEMP-7.02",
+    "to": "TEMP-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TEMP-7.04",
+    "to": "TEMP-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-add-and-subtract-money",
+    "to": "TRADE-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "TRADE-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-7.01",
+    "to": "TRADE-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-7.02",
+    "to": "TRADE-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "TRADE-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-7.01",
+    "to": "TRADE-7.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.01",
+    "to": "TRADE-7.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "TRADE-7.04",
+    "to": "TRADE-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "TRADE-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LINEQ-7.01",
+    "to": "TRADE-7.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "TRADE-7.06",
+    "to": "TRADE-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "TRADE-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-7.06",
+    "to": "TRADE-9.01",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "RATIO-8.07",
+    "to": "TRADE-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.01",
+    "to": "TRADE-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "RATIO-R.01",
+    "to": "TRADE-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.01",
+    "to": "TRADE-9.03",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.03",
+    "to": "TRADE-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.03",
+    "to": "TRADE-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.02",
+    "to": "TRADE-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.03",
+    "to": "TRADE-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "TRADE-9.05",
+    "to": "TRADE-9.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-3d-shapes-and-cubes",
+    "to": "VOL-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-multiplication-facts",
+    "to": "VOL-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.01",
+    "to": "VOL-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.01",
+    "to": "VOL-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.02",
+    "to": "VOL-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "VOL-7.04",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.02",
+    "to": "VOL-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "LENGTH-7.03",
+    "to": "VOL-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.03",
+    "to": "VOL-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.07",
+    "to": "VOL-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.03",
+    "to": "VOL-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "DEC-R.01",
+    "to": "VOL-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.04",
+    "to": "VOL-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.04",
+    "to": "VOL-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.06",
+    "to": "VOL-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.05",
+    "to": "VOL-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.06",
+    "to": "VOL-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.07",
+    "to": "VOL-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "AREA-7.06",
+    "to": "VOL-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-area-of-a-triangle",
+    "to": "VOL-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.03",
+    "to": "VOL-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.05",
+    "to": "VOL-9.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.04",
+    "to": "VOL-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-9.01",
+    "to": "VOL-9.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.05",
+    "to": "VOL-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-9.02",
+    "to": "VOL-9.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "FRAC-7.05",
+    "to": "VOL-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "POW-9.01",
+    "to": "VOL-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-7.05",
+    "to": "VOL-9.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "SIMILAR-9.02",
+    "to": "VOL-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-9.02",
+    "to": "VOL-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "VOL-9.03",
+    "to": "VOL-9.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-place-value-of-4-6-digit-numbers",
+    "to": "WHL-7.01",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.01",
+    "to": "WHL-7.02",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.01",
+    "to": "WHL-7.03",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-long-division",
+    "to": "WHL-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-multiplication-facts",
+    "to": "WHL-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.01",
+    "to": "WHL-7.04",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-number-patterns",
+    "to": "WHL-7.05",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.04",
+    "to": "WHL-7.05",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-skip-counting-in-2s",
+    "to": "WHL-7.06",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-factors-of-a-number",
+    "to": "WHL-7.07",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.06",
+    "to": "WHL-7.07",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.06",
+    "to": "WHL-7.08",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-add-several-digits",
+    "to": "WHL-7.09",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.08",
+    "to": "WHL-7.09",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.01",
+    "to": "WHL-7.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.08",
+    "to": "WHL-7.10",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.08",
+    "to": "WHL-7.11",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.09",
+    "to": "WHL-7.11",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "ROOT-add-and-subtract-whole-numbers",
+    "to": "WHL-7.12",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.09",
+    "to": "WHL-7.12",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.07",
+    "to": "WHL-7.13",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.08",
+    "to": "WHL-7.13",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.09",
+    "to": "WHL-7.13",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.13",
+    "to": "WHL-7.14",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.13",
+    "to": "WHL-7.15",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.04",
+    "to": "WHL-7.16",
+    "type": "soft",
+    "note": null
+  },
+  {
+    "from": "WHL-7.14",
+    "to": "WHL-7.16",
+    "type": "hard",
+    "note": null
+  },
+  {
+    "from": "WHL-7.15",
+    "to": "WHL-7.16",
+    "type": "hard",
+    "note": null
+  }
+]

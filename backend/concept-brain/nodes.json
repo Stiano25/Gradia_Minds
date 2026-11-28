@@ -1,0 +1,6481 @@
+[
+  {
+    "id": "WHL-7.01",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Place value and total value up to hundreds of millions",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.02",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Read and write whole numbers in numerals and words",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.03",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Round whole numbers to a given place",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.04",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Operations on large whole numbers in real life",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.05",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Number sequences with whole numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.06",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Even and odd numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.07",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Prime and composite numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.08",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Divisibility tests for 2, 5 and 10",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.09",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 9,
+    "level": "7.9",
+    "name": "Divisibility tests for 3 and 9 (digit sum)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.10",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 10,
+    "level": "7.10",
+    "name": "Divisibility tests for 4 and 8",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.11",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 11,
+    "level": "7.11",
+    "name": "Divisibility test for 6",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.12",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 12,
+    "level": "7.12",
+    "name": "Divisibility test for 11 (alternating sum)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.13",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 13,
+    "level": "7.13",
+    "name": "Prime factorisation",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.14",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 14,
+    "level": "7.14",
+    "name": "GCD by the factor method",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.15",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 15,
+    "level": "7.15",
+    "name": "LCM by the factor method",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "WHL-7.16",
+    "kind": "node",
+    "familyId": "WHL",
+    "grade": 7,
+    "order": 16,
+    "level": "7.16",
+    "name": "Apply GCD and LCM to word problems",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.01",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Compare fractions (unlike denominators)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.02",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Add fractions and mixed numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.03",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Subtract fractions and mixed numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.04",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Multiply a fraction by a whole number",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.05",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Multiply a fraction by a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.06",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Multiply mixed numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.07",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Reciprocal of a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.08",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Divide a fraction by a whole number",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.09",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 9,
+    "level": "7.9",
+    "name": "Divide a whole number by a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.10",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 10,
+    "level": "7.10",
+    "name": "Divide a fraction by a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.11",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 11,
+    "level": "7.11",
+    "name": "Divide mixed numbers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-7.12",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 7,
+    "order": 12,
+    "level": "7.12",
+    "name": "Fraction sequences",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-8.01",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Reciprocals of whole numbers and mixed numbers; product with reciprocal is 1",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-8.02",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Combined operations on fractions without brackets (order of operations)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "FRAC-8.03",
+    "kind": "node",
+    "familyId": "FRAC",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Combined operations on fractions with brackets and mixed numbers, in real life",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-R.01",
+    "kind": "refresher",
+    "familyId": "DEC",
+    "grade": 6,
+    "order": 0,
+    "level": "R.1",
+    "name": "multiply and divide by 10, 100, 1000",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 3
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-7.01",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Place value and total value of decimals",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-7.02",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Multiply a decimal by a whole number",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-7.03",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Multiply a decimal by a decimal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-7.04",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Divide a decimal by a whole number",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-7.05",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Divide a decimal by a decimal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.01",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Change a fraction to a terminating decimal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.02",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Change a fraction to a recurring decimal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.03",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Change a recurring decimal to a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.04",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Round to a given number of decimal places",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.05",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Round to a given number of significant figures",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.06",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Write numbers in standard form",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DEC-8.07",
+    "kind": "node",
+    "familyId": "DEC",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Combined operations on decimals",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-8.01",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Identify integers in real situations (debt, temperature below zero, floors below ground)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-8.02",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Represent and order integers on a number line",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-8.03",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Add integers on a number line",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-8.04",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Subtract integers on a number line",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-9.01",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Add and subtract integers without a number line",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-9.02",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Multiply integers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-9.03",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Divide integers",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INT-9.04",
+    "kind": "node",
+    "familyId": "INT",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Combined operations on integers in the correct order, in real life",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-7.01",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Square a whole number",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-7.02",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Square a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-7.03",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Square a decimal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-7.04",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Square root of a perfect square (whole)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-7.05",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Square root of a fraction or decimal perfect square",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-8.01",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Squares and square roots from tables",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-8.02",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Squares and square roots by calculator",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.01",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Cubes",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.02",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Cube root by factor method",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.03",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Write repeated multiplication as a power",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.04",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Law: multiply same base, add indices",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.05",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Law: divide same base, subtract indices",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.06",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Law: power of a power",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.07",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 7,
+    "level": "9.7",
+    "name": "Zero index (a⁰ = 1)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.08",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 8,
+    "level": "9.8",
+    "name": "Negative indices (a⁻ⁿ = 1/aⁿ)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.09",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 9,
+    "level": "9.9",
+    "name": "Fractional indices (a^(1/2), a^(1/3), a^(m/n))",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "POW-9.10",
+    "kind": "node",
+    "familyId": "POW",
+    "grade": 9,
+    "order": 10,
+    "level": "9.10",
+    "name": "Powers of 10 and common logarithms (log of 10ⁿ)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-R.01",
+    "kind": "refresher",
+    "familyId": "RATIO",
+    "grade": 6,
+    "order": 0,
+    "level": "R.1",
+    "name": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 3
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.01",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Express a ratio in simplest form",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.02",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Express a fraction as a ratio and a ratio as a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.03",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Compare ratios",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.04",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Identify and work out rates (price per kg, km per litre)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.05",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Divide a quantity in a given ratio",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.06",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Increase or decrease a quantity in a given ratio",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.07",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Percentage change (increase and decrease)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.08",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 8,
+    "level": "8.8",
+    "name": "Direct proportion",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-8.09",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 8,
+    "order": 9,
+    "level": "8.9",
+    "name": "Indirect proportion",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-9.01",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Compound proportion by the ratio method",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-9.02",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Rate of work: workers, time and job size",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RATIO-9.03",
+    "kind": "node",
+    "familyId": "RATIO",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Combined rate of work (workers or pipes together)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-7.01",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Form an algebraic expression from a real-life situation",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-7.02",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Form an algebraic expression from a statement in words",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-7.03",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Simplify by adding like terms",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-7.04",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Simplify by subtracting like terms and mixed terms",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-8.01",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Evaluate an expression by substitution",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-8.02",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Factorise by a common number factor",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-8.03",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Factorise by a common letter or mixed factor",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-8.04",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Simplify an algebraic fraction by cancelling common factors",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ALGEX-8.05",
+    "kind": "node",
+    "familyId": "ALGEX",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Add and subtract algebraic fractions",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LINEQ-7.01",
+    "kind": "node",
+    "familyId": "LINEQ",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Solve one-step linear equations",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LINEQ-7.02",
+    "kind": "node",
+    "familyId": "LINEQ",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Solve multi-step linear equations in one unknown",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LINEQ-7.03",
+    "kind": "node",
+    "familyId": "LINEQ",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Form a linear equation from words (one unknown), then solve it in real-life problems",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LINEQ-8.01",
+    "kind": "node",
+    "familyId": "LINEQ",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Form linear equations in two unknowns from words",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LINEQ-8.02",
+    "kind": "node",
+    "familyId": "LINEQ",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Solve simultaneous equations by substitution",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LINEQ-8.03",
+    "kind": "node",
+    "familyId": "LINEQ",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Solve simultaneous equations by elimination, and apply to real life",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-7.01",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Inequality symbols (<, >, ≤, ≥)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-7.02",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Form a simple inequality from a statement",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-7.03",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Show a simple inequality on a number line",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-7.04",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Form a compound inequality from a statement",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-7.05",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Show a compound inequality on a number line",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.01",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Form an inequality in two unknowns from a statement",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.02",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Solve a linear inequality in one unknown",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.03",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Reverse the sign when multiplying or dividing by a negative",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.04",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Solve a compound inequality in one unknown (e.g. 3 < 2x + 1 ≤ 9)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.05",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Draw the boundary line of an inequality in two unknowns (solid or broken)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.06",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Find the region: test a point, then shade the wanted or the unwanted region, as the question says",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INEQ-9.07",
+    "kind": "node",
+    "familyId": "INEQ",
+    "grade": 9,
+    "order": 7,
+    "level": "9.7",
+    "name": "Region that satisfies several inequalities together",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.01",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Cartesian plane: axes, origin, quadrants",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.02",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Read the coordinates of a point",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.03",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Plot a point from its coordinates",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.04",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Choose a scale for the axes",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.05",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Complete a table of values for a linear equation",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.06",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Draw a linear graph from a table of values",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.07",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Read values from a linear graph (real-life use)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-8.08",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 8,
+    "order": 8,
+    "level": "8.8",
+    "name": "Solve simultaneous equations graphically",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.01",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Gradient from two points or a graph (rise over run)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.02",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Gradients of parallel lines are equal",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.03",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Gradients of perpendicular lines (product is -1)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.04",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Gradient in real-life situations (roads, roofs, rates)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.05",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Equation of a line from its gradient and one point",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.06",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Equation of a line given two points",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.07",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 7,
+    "level": "9.7",
+    "name": "Write the equation as y = mx + c and read m and c (added, not in textbook list)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.08",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 8,
+    "level": "9.8",
+    "name": "x- and y-intercepts of a line",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "GRAPH-9.09",
+    "kind": "node",
+    "familyId": "GRAPH",
+    "grade": 9,
+    "order": 9,
+    "level": "9.9",
+    "name": "Use straight-line equations in real life (e.g. fare = 50 + 30 per km)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MATRIX-9.01",
+    "kind": "node",
+    "familyId": "MATRIX",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Spot a matrix in real-life tables (rows and columns)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MATRIX-9.02",
+    "kind": "node",
+    "familyId": "MATRIX",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Order of a matrix (rows × columns)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MATRIX-9.03",
+    "kind": "node",
+    "familyId": "MATRIX",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Position of an entry (row, column)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MATRIX-9.04",
+    "kind": "node",
+    "familyId": "MATRIX",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Can these two matrices be added or subtracted? (same order)",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MATRIX-9.05",
+    "kind": "node",
+    "familyId": "MATRIX",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Add and subtract matrices, in real-life situations",
+    "onMainPath": true,
+    "sourceCheck": "innodems-unchecked",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.01",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Length units cm, dm, m, Dm, Hm and how they relate",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.02",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Convert larger length units to smaller (multiply)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.03",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Convert smaller length units to larger (divide)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.04",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Add and subtract lengths in mixed units",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.05",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Multiply and divide a length by a whole number",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.06",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Perimeter of a rectangle, square and other polygons",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.07",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Perimeter of combined shapes and missing sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.08",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Circumference of a circle from the diameter (C = πd)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.09",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 9,
+    "level": "7.9",
+    "name": "Circumference from the radius (C = 2πr)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-7.10",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 7,
+    "order": 10,
+    "level": "7.10",
+    "name": "Find the radius or diameter from the circumference",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-8.01",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Arc as a fraction of the circumference",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-8.02",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Length of an arc",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "LENGTH-8.03",
+    "kind": "node",
+    "familyId": "LENGTH",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Perimeter of a sector (arc plus two radii)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.01",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Area of a rectangle and square in square units",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.02",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Convert between cm² and m²",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.03",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Acres and hectares (1 ha = 10 000 m²)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.04",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Area of a parallelogram",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.05",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Area of a rhombus",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.06",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Area of a trapezium",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.07",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Area of a circle",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.08",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Area of a border (frame around a shape)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-7.09",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 7,
+    "order": 9,
+    "level": "7.9",
+    "name": "Area of combined shapes",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-8.01",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Area of a sector",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-8.02",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Area of an irregular shape on a square grid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-9.01",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Area of a regular hexagon (six equilateral triangles)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-9.02",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Area of a regular pentagon (five triangles)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "AREA-9.03",
+    "kind": "node",
+    "familyId": "AREA",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Area of a segment (sector minus triangle)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.01",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Identify common solids and count faces, edges, vertices",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.02",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Net of a cube",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.03",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Net of a cuboid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.04",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Net of a cylinder",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.05",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Net of a pyramid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.06",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Net of a cone",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.07",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Surface area of a cube from its net",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.08",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 8,
+    "level": "8.8",
+    "name": "Surface area of a cuboid from its net",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.09",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 9,
+    "level": "8.9",
+    "name": "Surface area of a cylinder",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.10",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 10,
+    "level": "8.10",
+    "name": "Surface area of a triangular prism",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-8.11",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 8,
+    "order": 11,
+    "level": "8.11",
+    "name": "Shortest distance between two points on a solid's surface (unfold the net)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-9.01",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Surface area of a prism with any base",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-9.02",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Surface area of a pyramid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-9.03",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Surface area of a cone",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "NETS-9.04",
+    "kind": "node",
+    "familyId": "NETS",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Surface area of a sphere",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.01",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Volume by counting unit cubes",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.02",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Volume of a cube",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.03",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Volume of a cuboid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.04",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Convert between cm³ and m³",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.05",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Volume of a cylinder",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.06",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Convert cm³ to litres and back (1 L = 1000 cm³)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.07",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Convert m³ to litres and back",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-7.08",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Capacity of containers (litres a tank or tin holds)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-9.01",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Volume of a prism (any cross-section)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-9.02",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Volume of a pyramid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-9.03",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Volume of a cone",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-9.04",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Volume of a sphere",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "VOL-9.05",
+    "kind": "node",
+    "familyId": "VOL",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Volume of a frustum (large solid minus the removed top)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.01",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Convert units of time (seconds, minutes, hours, days)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.02",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Convert units of distance (km, m, cm)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.03",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Speed = distance ÷ time (km/h)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.04",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Find distance or time from speed",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.05",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Speed in m/s",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.06",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Convert km/h to m/s",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-7.07",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Convert m/s to km/h",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-9.01",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Average speed (total distance ÷ total time)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-9.02",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Velocity (speed with direction)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-9.03",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Acceleration (change in velocity ÷ time)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-9.04",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Longitude: 15° of longitude = 1 hour",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MOTION-9.05",
+    "kind": "node",
+    "familyId": "MOTION",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Local time at another place from the longitude difference",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TEMP-7.01",
+    "kind": "node",
+    "familyId": "TEMP",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Describe temperature and read a thermometer in °C",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TEMP-7.02",
+    "kind": "node",
+    "familyId": "TEMP",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Compare and order temperatures, including below zero",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TEMP-7.03",
+    "kind": "node",
+    "familyId": "TEMP",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "The Kelvin scale and absolute zero",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TEMP-7.04",
+    "kind": "node",
+    "familyId": "TEMP",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Convert °C to Kelvin (K = °C + 273)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TEMP-7.05",
+    "kind": "node",
+    "familyId": "TEMP",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Convert Kelvin to °C",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TEMP-7.06",
+    "kind": "node",
+    "familyId": "TEMP",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Work out temperature rise, fall and final temperature",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MASS-9.01",
+    "kind": "node",
+    "familyId": "MASS",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Convert units of mass (g, kg, tonnes)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MASS-9.02",
+    "kind": "node",
+    "familyId": "MASS",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Mass versus weight (kg versus newtons)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MASS-9.04",
+    "kind": "node",
+    "familyId": "MASS",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Density = mass ÷ volume",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MASS-9.05",
+    "kind": "node",
+    "familyId": "MASS",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Find mass or volume from density",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "MASS-9.06",
+    "kind": "fixup",
+    "familyId": "MASS",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Convert density between g/cm³ and kg/m³",
+    "onMainPath": false,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 3,
+      "standard": 4,
+      "exam": 3
+    },
+    "status": "draft"
+  },
+  {
+    "id": "APPROX-9.01",
+    "kind": "node",
+    "familyId": "APPROX",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Approximate a measurement by rounding to a given place",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "APPROX-9.02",
+    "kind": "node",
+    "familyId": "APPROX",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Approximate a measurement to significant figures",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "APPROX-9.03",
+    "kind": "node",
+    "familyId": "APPROX",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Find the error (actual versus approximate)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "APPROX-9.04",
+    "kind": "node",
+    "familyId": "APPROX",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Percentage error",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.01",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Profit or loss in shillings (selling price vs buying price)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.02",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Profit or loss as a percentage of buying price",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.03",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Find selling price from a given profit or loss percentage",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.04",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Discount amount and discount percentage (marked price vs paid price)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.05",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Price after discount; find marked price from price paid and discount %",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.06",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Commission: amount earned from a commission rate on sales",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-7.07",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Commission: find the rate, or the sales, from commission and the other value",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-9.01",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "VAT: work out the VAT on a price at a given rate",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-9.02",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Price including VAT and price excluding VAT (going both ways)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-9.03",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Import duty on goods",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-9.04",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Export duty on goods",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-9.05",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Excise duty on goods",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "TRADE-9.06",
+    "kind": "node",
+    "familyId": "TRADE",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Total cost of an imported item with duty and VAT",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.01",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Principal, interest, rate, time and amount (meaning of terms; amount = principal + interest)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.02",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Simple interest I = PRT (time in whole years)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.03",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Simple interest: find principal, rate or time",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.04",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Compound interest year by year, up to 3 years",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.05",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Compound interest by the formula A = P(1 + r/100)^n",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.06",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Use a calculator for money calculations (powers, brackets, rounding to cents)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.07",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Appreciation of value, up to 3 years",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.08",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 8,
+    "level": "8.8",
+    "name": "Depreciation of value, up to 3 years",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.09",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 9,
+    "level": "8.9",
+    "name": "Hire purchase: deposit, instalments, total paid",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "INTEREST-8.10",
+    "kind": "node",
+    "familyId": "INTEREST",
+    "grade": 8,
+    "order": 10,
+    "level": "8.10",
+    "name": "Hire purchase vs cash price: extra paid, and the rate charged",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-7.01",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Read a shopping bill: quantities, unit prices, total",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-7.02",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Bills charged by units used (electricity, water, airtime)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-7.03",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Postal charges from a rate table (by mass or type of item)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-7.04",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Mobile money: find the fee for sending or withdrawing from a tariff table",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-7.05",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Mobile money: balance after several transactions (including fees)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-9.01",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Convert foreign currency to Kenya shillings (given exchange rate)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-9.02",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Convert Kenya shillings to foreign currency",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "BILLS-9.03",
+    "kind": "node",
+    "familyId": "BILLS",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Convert between two foreign currencies through shillings",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.01",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Angles on a straight line add to 180°",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.02",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Angles at a point add to 360°",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.03",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Vertically opposite and corresponding angles on a transversal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.04",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Alternate and co-interior angles on a transversal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.05",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Angles in a parallelogram",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.06",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Sum of interior angles of polygons up to hexagon",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.07",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Exterior angles of polygons up to hexagon (sum is 360°)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-7.08",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Link interior and exterior angles to number of sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-8.01",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Each interior angle of a regular polygon",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-8.02",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Each exterior angle of a regular polygon; find the number of sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ANGLE-8.03",
+    "kind": "node",
+    "familyId": "ANGLE",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Regular and irregular polygons up to hexagon: tell them apart and find unknown angles",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.01",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Read an angle off a protractor (which scale to use)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.02",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Construct 60° (order of compass-and-ruler steps)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.03",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Bisect an angle (order of steps)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.04",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Construct 90° (order of steps)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.05",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Construct 30° and 45°",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.06",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Construct multiples of 7.5° (e.g. 15°, 22.5°, 37.5°, 75°, 105°) by bisecting",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.07",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Construct a triangle from three sides (order of steps)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.08",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Construct a triangle from two sides and an angle, or two angles and a side",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-7.09",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 7,
+    "order": 9,
+    "level": "7.9",
+    "name": "Construct a circle: radius, diameter, centre",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.01",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Construct perpendicular lines (perpendicular bisector; from a point)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.02",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Construct parallel lines",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.03",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Divide a line into equal parts or in a given ratio",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.04",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Construct regular polygons up to hexagon",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.05",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Construct irregular polygons up to hexagon",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.06",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Circumscribed circle of a triangle (perpendicular bisectors)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "CONSTR-8.07",
+    "kind": "node",
+    "familyId": "CONSTR",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Inscribed circle of a triangle (angle bisectors)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-7.01",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Identify the hypotenuse and the two shorter sides of a right-angled triangle",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-7.02",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "The Pythagorean relationship (a² + b² = c², from squares on the sides)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-7.03",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Find the hypotenuse",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-7.04",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Find a shorter side",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-7.05",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Decide whether a triangle is right-angled from its sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-7.06",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Apply Pythagoras to real situations (ladders, diagonals, distances)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.01",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Name opposite, adjacent and hypotenuse for a chosen angle",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.02",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Sine of an angle as a ratio of sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.03",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Cosine of an angle as a ratio of sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.04",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Tangent of an angle as a ratio of sides",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.05",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Choose sine, cosine or tangent for a given problem",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.06",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Read sine, cosine and tangent from tables",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.07",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 7,
+    "level": "9.7",
+    "name": "Find sine, cosine and tangent with a calculator",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.08",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 8,
+    "level": "9.8",
+    "name": "Find an unknown side in a right-angled triangle",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "RIGHT-9.09",
+    "kind": "node",
+    "familyId": "RIGHT",
+    "grade": 9,
+    "order": 9,
+    "level": "9.9",
+    "name": "Find an unknown angle (inverse sine, cosine, tangent)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.01",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Linear scale in statement form (1 cm represents 5 m): read and write",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.02",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Linear scale in ratio form (1 : 500)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.03",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Convert a scale between statement and ratio form",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.04",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Actual length to scale length",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.05",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Scale length to actual length",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.06",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 6,
+    "level": "8.6",
+    "name": "Choose the scaled dimensions for a scale drawing of a room, plot or object",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-8.07",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 8,
+    "order": 7,
+    "level": "8.7",
+    "name": "Read a map: distance between places from a scale",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-9.01",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Compass bearings (N, NE, SW, etc.)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-9.02",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "True bearings (three figures, clockwise from North)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-9.03",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Back bearing (bearing of A from B and B from A)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-9.04",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Locate a point from a bearing and a distance (choose the correct sketch or scaled values)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-9.05",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Angle of elevation",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SCALE-9.06",
+    "kind": "node",
+    "familyId": "SCALE",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Angle of depression",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SIMILAR-9.01",
+    "kind": "node",
+    "familyId": "SIMILAR",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Tell whether two figures are similar (equal angles, sides in the same ratio)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SIMILAR-9.02",
+    "kind": "node",
+    "familyId": "SIMILAR",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Linear scale factor between similar figures",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SIMILAR-9.03",
+    "kind": "node",
+    "familyId": "SIMILAR",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Find an unknown side of a similar figure",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SIMILAR-9.04",
+    "kind": "node",
+    "familyId": "SIMILAR",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Enlargement with a whole-number scale factor (find the image)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SIMILAR-9.05",
+    "kind": "node",
+    "familyId": "SIMILAR",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Enlargement with a fractional scale factor (reduction)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "SIMILAR-9.06",
+    "kind": "node",
+    "familyId": "SIMILAR",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Find the centre of enlargement and the scale factor from object and image",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.01",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 1,
+    "level": "7.1",
+    "name": "Meaning of data; ways of collecting it (observation, questionnaire, interview)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.02",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 2,
+    "level": "7.2",
+    "name": "Tally marks and frequency tables",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.03",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 3,
+    "level": "7.3",
+    "name": "Choose and read a scale for a graph",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.04",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 4,
+    "level": "7.4",
+    "name": "Pictographs",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.05",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 5,
+    "level": "7.5",
+    "name": "Bar graphs: draw and read",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.06",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 6,
+    "level": "7.6",
+    "name": "Read a pie chart",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.07",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 7,
+    "level": "7.7",
+    "name": "Draw a pie chart: work out sector angles",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.08",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 8,
+    "level": "7.8",
+    "name": "Line graphs: draw and read",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-7.09",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 7,
+    "order": 9,
+    "level": "7.9",
+    "name": "Travel graphs (distance against time)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-8.01",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Bar graphs: draw and interpret larger data sets",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-8.02",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Line graphs: interpret trends and change",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-8.03",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Mode of discrete data",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-8.04",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Mean of discrete data",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-8.05",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Median of discrete data",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-9.01",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Class intervals and class width",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-9.02",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Grouped frequency tables",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-9.03",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Modal class",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-9.04",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Mean of grouped data (class midpoints)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-9.05",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Cumulative frequency",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "DATA-9.06",
+    "kind": "node",
+    "familyId": "DATA",
+    "grade": 9,
+    "order": 6,
+    "level": "9.6",
+    "name": "Median of grouped data",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-8.01",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 8,
+    "order": 1,
+    "level": "8.1",
+    "name": "Chance events: certain, likely, unlikely, impossible",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-8.02",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 8,
+    "order": 2,
+    "level": "8.2",
+    "name": "Chance experiments: list the outcomes (coin, die, spinner, bag)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-8.03",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 8,
+    "order": 3,
+    "level": "8.3",
+    "name": "Experimental probability as a fraction",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-8.04",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 8,
+    "order": 4,
+    "level": "8.4",
+    "name": "Experimental probability as a decimal",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-8.05",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 8,
+    "order": 5,
+    "level": "8.5",
+    "name": "Experimental probability as a percentage",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-9.01",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 9,
+    "order": 1,
+    "level": "9.1",
+    "name": "Equally likely outcomes: probability as favourable ÷ total",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-9.02",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 9,
+    "order": 2,
+    "level": "9.2",
+    "name": "Probability range (0 to 1); P(not A) = 1 − P(A)",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-9.03",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 9,
+    "order": 3,
+    "level": "9.3",
+    "name": "Mutually exclusive events (P(A or B) = P(A) + P(B))",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-9.04",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 9,
+    "order": 4,
+    "level": "9.4",
+    "name": "Independent events (P(A and B) = P(A) × P(B))",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "PROB-9.05",
+    "kind": "node",
+    "familyId": "PROB",
+    "grade": 9,
+    "order": 5,
+    "level": "9.5",
+    "name": "Tree diagram for a single outcome",
+    "onMainPath": true,
+    "sourceCheck": "kicd",
+    "bands": {
+      "easy": 4,
+      "standard": 5,
+      "exam": 4
+    },
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-3d-shapes-and-cubes",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "3D shapes and cubes",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-add-and-subtract-money",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "add and subtract money",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-add-and-subtract-whole-numbers",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "add and subtract whole numbers",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-add-several-digits",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "add several digits",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-add-whole-numbers",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "add whole numbers",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-algebraic-expressions-rearrange",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "ALGEX",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Algebraic expressions: rearrange",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-area-by-counting-squares-and-length-x-width",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "area by counting squares and length × width",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-area-of-a-triangle",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "area of a triangle",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-arrays-rows-and-columns",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "arrays, rows and columns",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-compare-whole-numbers",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "compare whole numbers",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-decimals-add-and-subtract",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "DEC",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Decimals: add and subtract",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-decimals-to-hundredths",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "decimals to hundredths",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-equivalent-fractions",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "equivalent fractions",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-factors-of-a-number",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "factors of a number",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-fraction-of-a-quantity",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "fraction of a quantity",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-fractions-halves",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "FRAC",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Fractions: halves",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-fractions-simplify-fractions",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "FRAC",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Fractions: simplify fractions",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-fractions-subtract-from-1",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "FRAC",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Fractions: subtract from 1",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-fractions-write-one-number-as-a-fraction-of-another",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "FRAC",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Fractions: write one number as a fraction of another",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-grams-and-kilograms",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "grams and kilograms",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-inverse-operations",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "inverse operations",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-long-division",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "long division",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-measure-length-in-cm-and-m",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "measure length in cm and m",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-measuring-an-angle",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "measuring an angle",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-missing-number-sentences",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "missing-number sentences",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-mixed-numbers-to-improper-fractions",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "mixed numbers to improper fractions",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-money-notation",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "money notation",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-more-likely-and-less-likely",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "more likely and less likely",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-multiplication-as-repeated-addition",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "multiplication as repeated addition",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-multiplication-facts",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "multiplication facts",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-multiply-and-add-money",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "multiply and add money",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-name-3d-shapes",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "name 3D shapes",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-negative-numbers-on-a-number-line",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "negative numbers on a number line",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-number-line",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "number line",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-number-line-and-grid-reading",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "number line and grid reading",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-number-patterns",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "number patterns",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-perimeter-of-a-rectangle",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "perimeter of a rectangle",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-place-value-of-4-6-digit-numbers",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "place value of 4-6 digit numbers",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-radius-and-diameter",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "radius and diameter",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-read-a-scale-and-number-line",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "read a scale and number line",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-recognise-right-angles-and-triangles",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "recognise right angles and triangles",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-recognise-shapes-and-compare-sizes",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "recognise shapes and compare sizes",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-right-angle",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "right angle",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-rounding-whole-numbers",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "rounding whole numbers",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-skip-counting",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "skip counting",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-skip-counting-in-2s",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "skip counting in 2s",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-sort-and-count-objects",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "sort and count objects",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-telling-time-and-time-units",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "telling time and time units",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-triangle-angle-sum",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "triangle angle sum",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-number-line",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "whole-number line",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-number-line-and-subtraction",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": null,
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "whole-number line and subtraction",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": false,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-numbers-add",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "WHL",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Whole numbers and factors: add",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-numbers-divide",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "WHL",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Whole numbers and factors: divide",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-numbers-multiply-and-divide",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "WHL",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Whole numbers and factors: multiply and divide",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-numbers-order-numbers",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "WHL",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Whole numbers and factors: order numbers",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  },
+  {
+    "id": "ROOT-whole-numbers-subtract",
+    "kind": "root",
+    "familyId": null,
+    "claimedFamilyId": "WHL",
+    "grade": 0,
+    "order": 0,
+    "level": null,
+    "name": "Whole numbers and factors: subtract",
+    "onMainPath": true,
+    "sourceCheck": null,
+    "gap": true,
+    "status": "draft"
+  }
+]
