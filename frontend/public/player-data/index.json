@@ -1,0 +1,38 @@
+[
+  {
+    "nodeId": "DEC-7.03",
+    "title": "Multiply a decimal by a decimal",
+    "prereqNodeId": "DEC-7.02",
+    "prereqTitle": "Multiply a decimal by a whole number"
+  },
+  {
+    "nodeId": "FRAC-7.02",
+    "title": "Add fractions and mixed numbers",
+    "prereqNodeId": "FRAC-7.01",
+    "prereqTitle": "Compare fractions (unlike denominators)"
+  },
+  {
+    "nodeId": "INT-9.02",
+    "title": "Multiply integers",
+    "prereqNodeId": "INT-9.01",
+    "prereqTitle": "Add and subtract integers without a number line"
+  },
+  {
+    "nodeId": "POW-9.04",
+    "title": "Law: multiply same base, add indices",
+    "prereqNodeId": "POW-9.03",
+    "prereqTitle": "Write repeated multiplication as a power"
+  },
+  {
+    "nodeId": "RATIO-8.05",
+    "title": "Divide a quantity in a given ratio",
+    "prereqNodeId": "FRAC-7.04",
+    "prereqTitle": "Multiply a fraction by a whole number"
+  },
+  {
+    "nodeId": "WHL-7.15",
+    "title": "LCM by the factor method",
+    "prereqNodeId": "WHL-7.13",
+    "prereqTitle": "Prime factorisation"
+  }
+]

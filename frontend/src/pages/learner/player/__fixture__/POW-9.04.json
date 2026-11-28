@@ -1,0 +1,40 @@
+{
+  "nodeId": "POW-9.04",
+  "title": "Multiplying powers with the same base",
+  "why": "Powers show up in standard form and in growth problems.",
+  "prereqNodeId": "POW-9.03",
+  "prereqTitle": "What a power means",
+  "steps": [
+    { "id": "s1", "label": "Same base?", "prereq": null },
+    { "id": "s2", "label": "Add the powers", "prereq": "POW-9.03" }
+  ],
+  "iDo": {
+    "heading": "p^3 x p^4",
+    "lines": [
+      { "kind": "say", "text": "The bases are both p." },
+      { "kind": "work", "text": "p^3 x p^4 = p^(3+4)" },
+      { "kind": "result", "text": "p^7" }
+    ],
+    "mistake": { "wrong": "p^12", "note": "That multiplies the powers. Add them." }
+  },
+  "youDoCheck": { "prompt": "Simplify a^2 x a^5", "answer": "a^7", "accepted": [], "form": "expression" },
+  "weDo": [
+    { "prompt": "Add the powers: 2 + 6 = ?", "stepId": "s2", "answer": "8", "accepted": [] }
+  ],
+  "mistakes": [
+    { "id": "m1", "did": "multiplied powers", "stepId": "s2", "prereqNodeId": "POW-9.03", "feedback": "You multiplied the powers. Add them." }
+  ],
+  "nudges": [{ "match": "a7", "text": "Use ^ for the power: a^7" }],
+  "bands": {
+    "easy": [
+      { "id": "e1", "prompt": "x^2 x x^3", "context": null, "answer": "x^5", "accepted": [], "form": "expression", "distractors": [{ "value": "x^6", "mistakeId": "m1", "failingStep": "s2" }] }
+    ],
+    "standard": [
+      { "id": "s1", "prompt": "m^4 x m^6", "context": null, "answer": "m^10", "accepted": [], "form": "expression", "distractors": [] }
+    ],
+    "exam": [
+      { "id": "x1", "prompt": "3 x 10^2 x 10^3", "context": null, "answer": "3×10^5", "accepted": [], "form": "times10", "distractors": [] }
+    ]
+  },
+  "keys": ["caret", "times10"]
+}

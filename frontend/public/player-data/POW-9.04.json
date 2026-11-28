@@ -1,0 +1,5339 @@
+{
+  "nodeId": "POW-9.04",
+  "title": "Law: multiply same base, add indices",
+  "why": "the first index law, with the family's top mistake (a³ × a² = a⁶). It is the algebra-style template for the other laws (9.05, 9.06), and the jump from numbers to letters happens here.",
+  "prereqNodeId": "POW-9.03",
+  "prereqTitle": "Write repeated multiplication as a power",
+  "steps": [
+    {
+      "id": "POW-9.04/s1",
+      "label": "Check the bases are the same",
+      "prereq": null
+    },
+    {
+      "id": "POW-9.04/s2",
+      "label": "Add the indices (a letter on its own has index 1)",
+      "prereq": "POW-9.03"
+    },
+    {
+      "id": "POW-9.04/s3",
+      "label": "Keep the base. Multiply any numbers in front.",
+      "prereq": "ROOT-multiplication-facts"
+    }
+  ],
+  "iDo": {
+    "heading": "Example A: 2³ × 2⁴",
+    "lines": [
+      {
+        "kind": "say",
+        "text": "Write it out: (2 × 2 × 2) × (2 × 2 × 2 × 2)"
+      },
+      {
+        "kind": "result",
+        "text": "Count the 2s: 3 + 4 = 7 → 2⁷ = 128"
+      },
+      {
+        "kind": "say",
+        "text": "Check: 8 × 16 = 128. ✓"
+      }
+    ],
+    "mistake": {
+      "wrong": "a³ × a² = a⁶",
+      "note": "(a·a·a) × (a·a) has five a's, not six."
+    }
+  },
+  "youDoCheck": {
+    "prompt": "p⁴ × p³",
+    "answer": "p⁷",
+    "accepted": [
+      "p^7",
+      "p⁷"
+    ],
+    "form": null
+  },
+  "weDo": [
+    {
+      "prompt": "a⁶ × a²",
+      "stepId": null,
+      "answer": "a⁸",
+      "accepted": [
+        "a^8",
+        "a⁸"
+      ]
+    },
+    {
+      "prompt": "4x³ × 3x⁴",
+      "stepId": null,
+      "answer": "12x⁷",
+      "accepted": [
+        "12x^7",
+        "12x⁷"
+      ]
+    },
+    {
+      "prompt": "2³ × 3²",
+      "stepId": null,
+      "answer": "72",
+      "accepted": [
+        "72",
+        "72.0",
+        "+72",
+        "72.00"
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.04/m1",
+      "did": "multiplied the indices",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": "POW-9.03",
+      "feedback": "p^4 is p·p·p·p. Count how many p's there are in total."
+    },
+    {
+      "id": "POW-9.04/m2",
+      "did": "wrote the indices side by side",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": "POW-9.03",
+      "feedback": "Count the letters: some here, some more there. Add the counts."
+    },
+    {
+      "id": "POW-9.04/m3",
+      "did": "turned the added index into a coefficient",
+      "stepId": "POW-9.04/s3",
+      "prereqNodeId": "POW-9.03",
+      "feedback": "The number of letters is a small raised number above the letter, not a number in front."
+    },
+    {
+      "id": "POW-9.04/m4",
+      "did": "multiplied the bases",
+      "stepId": "POW-9.04/s3",
+      "prereqNodeId": null,
+      "feedback": "The base is the thing being repeated. It stays the same."
+    },
+    {
+      "id": "POW-9.04/m5",
+      "did": "read a power as base × index",
+      "stepId": "POW-9.04/s3",
+      "prereqNodeId": "POW-9.03",
+      "feedback": "2^5 means five 2s multiplied together, not 2 × 5."
+    },
+    {
+      "id": "POW-9.04/m6",
+      "did": "combined different bases",
+      "stepId": "POW-9.04/s1",
+      "prereqNodeId": null,
+      "feedback": "The bases are different, so the law does not apply. Work out each power first."
+    },
+    {
+      "id": "POW-9.04/m7",
+      "did": "added the coefficients instead of multiplying",
+      "stepId": "POW-9.04/s3",
+      "prereqNodeId": "ROOT-multiplication-facts",
+      "feedback": "The numbers in front are multiplied: 3 × 4, not 3 + 4."
+    },
+    {
+      "id": "POW-9.04/m8",
+      "did": "forgot a letter on its own has index 1",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": "POW-9.03",
+      "feedback": "a on its own is a^1. Count it."
+    },
+    {
+      "id": "POW-9.04/m9",
+      "did": "added the indices instead of subtracting to find the missing one",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": null,
+      "feedback": "The indices on the left add up to the index on the right. Work backwards."
+    },
+    {
+      "id": "POW-9.04/m10",
+      "did": "used the total index as the missing one",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": null,
+      "feedback": "The known index also counts. How many are still missing?"
+    },
+    {
+      "id": "POW-9.04/m11",
+      "did": "multiplied the total index by the known index",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": null,
+      "feedback": "The indices add up, they are not multiplied."
+    },
+    {
+      "id": "POW-9.04/m12",
+      "did": "times-table slip in the multiplication",
+      "stepId": "POW-9.04/s3",
+      "prereqNodeId": "ROOT-multiplication-facts",
+      "feedback": "Recheck the multiplication."
+    },
+    {
+      "id": "POW-9.04/m13",
+      "did": "added only two of the indices",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": null,
+      "feedback": "There are three powers. Add all three indices."
+    },
+    {
+      "id": "POW-9.04/m14",
+      "did": "raised the coefficient and the letter together to the power",
+      "stepId": "POW-9.04/s3",
+      "prereqNodeId": "POW-9.03",
+      "feedback": "Only x is raised to the power. Work out x^k first, then multiply by the number in front."
+    },
+    {
+      "id": "POW-9.04/m15",
+      "did": "combined the indices of one letter only",
+      "stepId": "POW-9.04/s2",
+      "prereqNodeId": null,
+      "feedback": "Each letter has its own count. Do x and y separately."
+    }
+  ],
+  "nudges": [
+    {
+      "match": "p7",
+      "text": "Write the power with ^, like p^7"
+    }
+  ],
+  "bands": {
+    "easy": [
+      {
+        "id": "POW-9.04/f1-01",
+        "prompt": "Evaluate 3^3 × 3^2.",
+        "context": null,
+        "answer": "243",
+        "accepted": [
+          "243",
+          "243.0",
+          "+243",
+          "243.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "15",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "729",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "59049",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f2-01",
+        "prompt": "Express a × a^7 as a single term.",
+        "context": null,
+        "answer": "a^8",
+        "accepted": [
+          "a^8",
+          "a⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "a^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "a^17",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8a",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f3-01",
+        "prompt": "Evaluate 5^3 × 5^2.",
+        "context": null,
+        "answer": "3125",
+        "accepted": [
+          "3125",
+          "3125.0",
+          "+3125",
+          "3125.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "25",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "15625",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9765625",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f4-01",
+        "prompt": "Evaluate 2^3 × 2^3.",
+        "context": null,
+        "answer": "64",
+        "accepted": [
+          "64",
+          "64.0",
+          "+64",
+          "64.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "512",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4096",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f5-01",
+        "prompt": "Write 7^5 × 7^3 as a single power.",
+        "context": null,
+        "answer": "7^8",
+        "accepted": [
+          "7^8",
+          "7⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7^15",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "49^8",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "7^53",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f6-01",
+        "prompt": "Write 7^3 × 7^4 as a single power.",
+        "context": null,
+        "answer": "7^7",
+        "accepted": [
+          "7^7",
+          "7⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "49^7",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "7^34",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f7-01",
+        "prompt": "Express p × p^2 as a single term.",
+        "context": null,
+        "answer": "p^3",
+        "accepted": [
+          "p^3",
+          "p³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "p^2",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "p^12",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3p",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f8-01",
+        "prompt": "Write 7^2 × 7^5 as a single power.",
+        "context": null,
+        "answer": "7^7",
+        "accepted": [
+          "7^7",
+          "7⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "49^7",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "7^25",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f9-01",
+        "prompt": "Express x × x^5 as a single term.",
+        "context": null,
+        "answer": "x^6",
+        "accepted": [
+          "x^6",
+          "x⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "x^5",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "x^15",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6x",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f10-01",
+        "prompt": "Write 2^6 × 2^4 as a single power.",
+        "context": null,
+        "answer": "2^10",
+        "accepted": [
+          "2^10",
+          "2¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^64",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f11-01",
+        "prompt": "Simplify a^6 × a^8.",
+        "context": null,
+        "answer": "a^14",
+        "accepted": [
+          "a^14",
+          "a¹⁴"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "a^48",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "a^68",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "14a",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f12-01",
+        "prompt": "Write 3^6 × 3^3 as a single power.",
+        "context": null,
+        "answer": "3^9",
+        "accepted": [
+          "3^9",
+          "3⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "3^63",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f13-01",
+        "prompt": "Simplify m^4 × m^6.",
+        "context": null,
+        "answer": "m^10",
+        "accepted": [
+          "m^10",
+          "m¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "m^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "m^46",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "10m",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f14-01",
+        "prompt": "Write 7^5 × 7^2 as a single power.",
+        "context": null,
+        "answer": "7^7",
+        "accepted": [
+          "7^7",
+          "7⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "49^7",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "7^52",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f15-01",
+        "prompt": "Write 5^6 × 5^5 as a single power.",
+        "context": null,
+        "answer": "5^11",
+        "accepted": [
+          "5^11",
+          "5¹¹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^30",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^11",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "5^65",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f16-01",
+        "prompt": "Simplify a^3 × a^4.",
+        "context": null,
+        "answer": "a^7",
+        "accepted": [
+          "a^7",
+          "a⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "a^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "a^34",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7a",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f17-01",
+        "prompt": "Express a × a^2 as a single term.",
+        "context": null,
+        "answer": "a^3",
+        "accepted": [
+          "a^3",
+          "a³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "a^2",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "a^12",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3a",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f18-01",
+        "prompt": "Simplify k^7 × k^6.",
+        "context": null,
+        "answer": "k^13",
+        "accepted": [
+          "k^13",
+          "k¹³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "k^42",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "k^76",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "13k",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f20-01",
+        "prompt": "Write 2^5 × 2^4 as a single power.",
+        "context": null,
+        "answer": "2^9",
+        "accepted": [
+          "2^9",
+          "2⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^20",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^54",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f22-01",
+        "prompt": "Express m × m^4 as a single term.",
+        "context": null,
+        "answer": "m^5",
+        "accepted": [
+          "m^5",
+          "m⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "m^4",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "m^14",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5m",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f23-01",
+        "prompt": "Write 5^2 × 5^5 as a single power.",
+        "context": null,
+        "answer": "5^7",
+        "accepted": [
+          "5^7",
+          "5⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^7",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "5^25",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f24-01",
+        "prompt": "Write 5^2 × 5^6 as a single power.",
+        "context": null,
+        "answer": "5^8",
+        "accepted": [
+          "5^8",
+          "5⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^8",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "5^26",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f25-01",
+        "prompt": "Write 7^5 × 7^6 as a single power.",
+        "context": null,
+        "answer": "7^11",
+        "accepted": [
+          "7^11",
+          "7¹¹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7^30",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "49^11",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "7^56",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f26-01",
+        "prompt": "Simplify k^5 × k^3.",
+        "context": null,
+        "answer": "k^8",
+        "accepted": [
+          "k^8",
+          "k⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "k^15",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "k^53",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8k",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f27-01",
+        "prompt": "Simplify p^5 × p^8.",
+        "context": null,
+        "answer": "p^13",
+        "accepted": [
+          "p^13",
+          "p¹³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "p^40",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "p^58",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "13p",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f28-01",
+        "prompt": "Evaluate 4^2 × 4^3.",
+        "context": null,
+        "answer": "1024",
+        "accepted": [
+          "1024",
+          "1024.0",
+          "+1024",
+          "1024.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "4096",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "1048576",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f29-01",
+        "prompt": "Write 5^3 × 5^6 as a single power.",
+        "context": null,
+        "answer": "5^9",
+        "accepted": [
+          "5^9",
+          "5⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "5^36",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f30-01",
+        "prompt": "Evaluate 4^3 × 4^3.",
+        "context": null,
+        "answer": "4096",
+        "accepted": [
+          "4096",
+          "4096.0",
+          "+4096",
+          "4096.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "24",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "262144",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "16777216",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f31-01",
+        "prompt": "Write 2^5 × 2^5 as a single power.",
+        "context": null,
+        "answer": "2^10",
+        "accepted": [
+          "2^10",
+          "2¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^25",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^55",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f32-01",
+        "prompt": "Express p × p^3 as a single term.",
+        "context": null,
+        "answer": "p^4",
+        "accepted": [
+          "p^4",
+          "p⁴"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "p^3",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "p^13",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4p",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f35-01",
+        "prompt": "Write 2^6 × 2^3 as a single power.",
+        "context": null,
+        "answer": "2^9",
+        "accepted": [
+          "2^9",
+          "2⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^63",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f36-01",
+        "prompt": "Write 2^5 × 2^3 as a single power.",
+        "context": null,
+        "answer": "2^8",
+        "accepted": [
+          "2^8",
+          "2⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^15",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^8",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^53",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f37-01",
+        "prompt": "Evaluate 3^2 × 3^3.",
+        "context": null,
+        "answer": "243",
+        "accepted": [
+          "243",
+          "243.0",
+          "+243",
+          "243.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "15",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "729",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "59049",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f39-01",
+        "prompt": "Simplify a^5 × a^8.",
+        "context": null,
+        "answer": "a^13",
+        "accepted": [
+          "a^13",
+          "a¹³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "a^40",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "a^58",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "13a",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f40-01",
+        "prompt": "Write 2^4 × 2^6 as a single power.",
+        "context": null,
+        "answer": "2^10",
+        "accepted": [
+          "2^10",
+          "2¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^46",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f43-01",
+        "prompt": "Simplify m^7 × m^6.",
+        "context": null,
+        "answer": "m^13",
+        "accepted": [
+          "m^13",
+          "m¹³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "m^42",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "m^76",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "13m",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f44-01",
+        "prompt": "Evaluate 2^2 × 2^3.",
+        "context": null,
+        "answer": "32",
+        "accepted": [
+          "32",
+          "32.0",
+          "+32",
+          "32.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "1024",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f47-01",
+        "prompt": "Evaluate 5^2 × 5^3.",
+        "context": null,
+        "answer": "3125",
+        "accepted": [
+          "3125",
+          "3125.0",
+          "+3125",
+          "3125.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "25",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "15625",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9765625",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f48-01",
+        "prompt": "Write 5^5 × 5^6 as a single power.",
+        "context": null,
+        "answer": "5^11",
+        "accepted": [
+          "5^11",
+          "5¹¹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^30",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^11",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "5^56",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f50-01",
+        "prompt": "Express a × a^5 as a single term.",
+        "context": null,
+        "answer": "a^6",
+        "accepted": [
+          "a^6",
+          "a⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "a^5",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "a^15",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6a",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f54-01",
+        "prompt": "Write 3^5 × 3^2 as a single power.",
+        "context": null,
+        "answer": "3^7",
+        "accepted": [
+          "3^7",
+          "3⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^7",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "3^52",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f56-01",
+        "prompt": "Simplify k^5 × k^7.",
+        "context": null,
+        "answer": "k^12",
+        "accepted": [
+          "k^12",
+          "k¹²"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "k^35",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "k^57",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12k",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f59-01",
+        "prompt": "Write 2^2 × 2^4 as a single power.",
+        "context": null,
+        "answer": "2^6",
+        "accepted": [
+          "2^6",
+          "2⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^6",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^24",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f60-01",
+        "prompt": "Express m × m^7 as a single term.",
+        "context": null,
+        "answer": "m^8",
+        "accepted": [
+          "m^8",
+          "m⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "m^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "m^17",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8m",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f61-01",
+        "prompt": "Express x × x^3 as a single term.",
+        "context": null,
+        "answer": "x^4",
+        "accepted": [
+          "x^4",
+          "x⁴"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "x^3",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "x^13",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4x",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f63-01",
+        "prompt": "Simplify m^4 × m^8.",
+        "context": null,
+        "answer": "m^12",
+        "accepted": [
+          "m^12",
+          "m¹²"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "m^32",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "m^48",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12m",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f64-01",
+        "prompt": "Simplify y^6 × y^6.",
+        "context": null,
+        "answer": "y^12",
+        "accepted": [
+          "y^12",
+          "y¹²"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "y^36",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "y^66",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12y",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f65-01",
+        "prompt": "Express k × k^4 as a single term.",
+        "context": null,
+        "answer": "k^5",
+        "accepted": [
+          "k^5",
+          "k⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "k^4",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "k^14",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5k",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f66-01",
+        "prompt": "Express p × p^5 as a single term.",
+        "context": null,
+        "answer": "p^6",
+        "accepted": [
+          "p^6",
+          "p⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "p^5",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "p^15",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6p",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f67-01",
+        "prompt": "Express x × x^2 as a single term.",
+        "context": null,
+        "answer": "x^3",
+        "accepted": [
+          "x^3",
+          "x³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "x^2",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "x^12",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3x",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f68-01",
+        "prompt": "Write 3^2 × 3^4 as a single power.",
+        "context": null,
+        "answer": "3^6",
+        "accepted": [
+          "3^6",
+          "3⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^6",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "3^24",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f69-01",
+        "prompt": "Write 7^2 × 7^6 as a single power.",
+        "context": null,
+        "answer": "7^8",
+        "accepted": [
+          "7^8",
+          "7⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "49^8",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "7^26",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f71-01",
+        "prompt": "Express k × k^6 as a single term.",
+        "context": null,
+        "answer": "k^7",
+        "accepted": [
+          "k^7",
+          "k⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "k^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "k^16",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7k",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f76-01",
+        "prompt": "Simplify p^3 × p^2.",
+        "context": null,
+        "answer": "p^5",
+        "accepted": [
+          "p^5",
+          "p⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "p^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "p^32",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5p",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f77-01",
+        "prompt": "Write 2^6 × 2^2 as a single power.",
+        "context": null,
+        "answer": "2^8",
+        "accepted": [
+          "2^8",
+          "2⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^8",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^62",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f79-01",
+        "prompt": "Express y × y^5 as a single term.",
+        "context": null,
+        "answer": "y^6",
+        "accepted": [
+          "y^6",
+          "y⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "y^5",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "y^15",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6y",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f81-01",
+        "prompt": "Express y × y^4 as a single term.",
+        "context": null,
+        "answer": "y^5",
+        "accepted": [
+          "y^5",
+          "y⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "y^4",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "y^14",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5y",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f83-01",
+        "prompt": "Evaluate 4^3 × 4^2.",
+        "context": null,
+        "answer": "1024",
+        "accepted": [
+          "1024",
+          "1024.0",
+          "+1024",
+          "1024.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "4096",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "1048576",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f84-01",
+        "prompt": "Express x × x^7 as a single term.",
+        "context": null,
+        "answer": "x^8",
+        "accepted": [
+          "x^8",
+          "x⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "x^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "x^17",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8x",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f85-01",
+        "prompt": "Simplify x^8 × x^2.",
+        "context": null,
+        "answer": "x^10",
+        "accepted": [
+          "x^10",
+          "x¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "x^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "x^82",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "10x",
+            "mistakeId": "POW-9.04/m3",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "id": "POW-9.04/f1-01",
+        "prompt": "Simplify 9x^2 × 7x^4.",
+        "context": null,
+        "answer": "63x^6",
+        "accepted": [
+          "63x^6",
+          "63x⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "16x^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "63x^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "63x^24",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f2-01",
+        "prompt": "Simplify 4p^3a^2 × 4p^5a^3.",
+        "context": null,
+        "answer": "16a^5p^8",
+        "accepted": [
+          "16a^5p^8",
+          "16a⁵p⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "16a^6p^15",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8a^5p^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "16a^2p^8",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f3-01",
+        "prompt": "Write 5^4 × 5^2 × 5^3 as a single power of 5.",
+        "context": null,
+        "answer": "5^9",
+        "accepted": [
+          "5^9",
+          "5⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f4-01",
+        "prompt": "Write 3^2 × 3^3 × 3^5 as a single power of 3.",
+        "context": null,
+        "answer": "3^10",
+        "accepted": [
+          "3^10",
+          "3¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^30",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3^5",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f5-01",
+        "prompt": "Work out 5^2 × 2^2. Careful: the bases are different.",
+        "context": null,
+        "answer": "100",
+        "accepted": [
+          "100",
+          "100.0",
+          "+100",
+          "100.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10000",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "125",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f6-01",
+        "prompt": "Simplify 5x^3a^5 × 2x^4a^4.",
+        "context": null,
+        "answer": "10a^9x^7",
+        "accepted": [
+          "10a^9x^7",
+          "10a⁹x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10a^20x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7a^9x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "10a^5x^7",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f7-01",
+        "prompt": "Work out 3^2 × 5^2. Careful: the bases are different.",
+        "context": null,
+        "answer": "225",
+        "accepted": [
+          "225",
+          "225.0",
+          "+225",
+          "225.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "50625",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "60",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "234",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f8-01",
+        "prompt": "Write 5^2 × 5^5 × 5^4 as a single power of 5.",
+        "context": null,
+        "answer": "5^11",
+        "accepted": [
+          "5^11",
+          "5¹¹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^40",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5^7",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^11",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f9-01",
+        "prompt": "Simplify 9p^2 × 8p^6.",
+        "context": null,
+        "answer": "72p^8",
+        "accepted": [
+          "72p^8",
+          "72p⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "17p^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "72p^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "72p^26",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f10-01",
+        "prompt": "Write 3^2 × 3^5 × 3^5 as a single power of 3.",
+        "context": null,
+        "answer": "3^12",
+        "accepted": [
+          "3^12",
+          "3¹²"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^50",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3^7",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^12",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f12-01",
+        "prompt": "Write 5^4 × 5^5 × 5^2 as a single power of 5.",
+        "context": null,
+        "answer": "5^11",
+        "accepted": [
+          "5^11",
+          "5¹¹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^40",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5^9",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^11",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f13-01",
+        "prompt": "Simplify 5m^2 × 4m^5.",
+        "context": null,
+        "answer": "20m^7",
+        "accepted": [
+          "20m^7",
+          "20m⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9m^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "20m^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "20m^25",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f14-01",
+        "prompt": "Write 2^1 × 2^4 × 2^5 as a single power of 2.",
+        "context": null,
+        "answer": "2^10",
+        "accepted": [
+          "2^10",
+          "2¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^20",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "2^5",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f15-01",
+        "prompt": "A rectangle has length 3p^4 cm and width 4p^2 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "12p^6",
+        "accepted": [
+          "12p^6",
+          "12p⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7p^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12p^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12p^42",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f16-01",
+        "prompt": "Simplify 6m^6 × 7m^6.",
+        "context": null,
+        "answer": "42m^12",
+        "accepted": [
+          "42m^12",
+          "42m¹²"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "13m^12",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "42m^36",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "42m^66",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f17-01",
+        "prompt": "Simplify 5x^4y^2 × 2x^3y^5.",
+        "context": null,
+        "answer": "10x^7y^7",
+        "accepted": [
+          "10x^7y^7",
+          "10x⁷y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10x^12y^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7x^7y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "10x^7y^2",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f18-01",
+        "prompt": "Simplify 2y^2m^4 × 3y^5m^3.",
+        "context": null,
+        "answer": "6m^7y^7",
+        "accepted": [
+          "6m^7y^7",
+          "6m⁷y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "6m^12y^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5m^7y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "6m^4y^7",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f19-01",
+        "prompt": "Simplify 5y^3p^3 × 2y^2p^2.",
+        "context": null,
+        "answer": "10p^5y^5",
+        "accepted": [
+          "10p^5y^5",
+          "10p⁵y⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10p^6y^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7p^5y^5",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "10p^3y^5",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f20-01",
+        "prompt": "Simplify 3m^2 × 4m^6.",
+        "context": null,
+        "answer": "12m^8",
+        "accepted": [
+          "12m^8",
+          "12m⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7m^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12m^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12m^26",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f21-01",
+        "prompt": "Simplify 3k^4a^3 × 2k^4a^3.",
+        "context": null,
+        "answer": "6a^6k^8",
+        "accepted": [
+          "6a^6k^8",
+          "6a⁶k⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "6a^9k^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5a^6k^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "6a^3k^8",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f22-01",
+        "prompt": "A rectangle has length 3x^4 cm and width 6x^2 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "18x^6",
+        "accepted": [
+          "18x^6",
+          "18x⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9x^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18x^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18x^42",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f23-01",
+        "prompt": "Simplify 4y^5m^3 × 5y^4m^5.",
+        "context": null,
+        "answer": "20m^8y^9",
+        "accepted": [
+          "20m^8y^9",
+          "20m⁸y⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "20m^15y^20",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9m^8y^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "20m^3y^9",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f24-01",
+        "prompt": "Work out 2^3 × 3^2. Careful: the bases are different.",
+        "context": null,
+        "answer": "72",
+        "accepted": [
+          "72",
+          "72.0",
+          "+72",
+          "72.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7776",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "80",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f25-01",
+        "prompt": "A rectangle has length 4a^2 cm and width 5a^4 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "20a^6",
+        "accepted": [
+          "20a^6",
+          "20a⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9a^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "20a^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "20a^24",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f26-01",
+        "prompt": "Simplify 8x^3 × 7x^6.",
+        "context": null,
+        "answer": "56x^9",
+        "accepted": [
+          "56x^9",
+          "56x⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "15x^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "56x^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "56x^36",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f27-01",
+        "prompt": "Work out 3^3 × 5^3. Careful: the bases are different.",
+        "context": null,
+        "answer": "3375",
+        "accepted": [
+          "3375",
+          "3375.0",
+          "+3375",
+          "3375.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "11390625",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "135",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "3402",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f28-01",
+        "prompt": "A rectangle has length 5x^4 cm and width 2x^3 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "10x^7",
+        "accepted": [
+          "10x^7",
+          "10x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "10x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "10x^43",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f29-01",
+        "prompt": "Write 5^3 × 5^3 × 5^4 as a single power of 5.",
+        "context": null,
+        "answer": "5^10",
+        "accepted": [
+          "5^10",
+          "5¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^36",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f30-01",
+        "prompt": "Work out 2^2 × 5^2. Careful: the bases are different.",
+        "context": null,
+        "answer": "100",
+        "accepted": [
+          "100",
+          "100.0",
+          "+100",
+          "100.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10000",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "104",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f31-01",
+        "prompt": "Work out 2^2 × 3^2. Careful: the bases are different.",
+        "context": null,
+        "answer": "36",
+        "accepted": [
+          "36",
+          "36.0",
+          "+36",
+          "36.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "1296",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f32-01",
+        "prompt": "Work out 2^2 × 3^3. Careful: the bases are different.",
+        "context": null,
+        "answer": "108",
+        "accepted": [
+          "108",
+          "108.0",
+          "+108",
+          "108.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7776",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "112",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f33-01",
+        "prompt": "Write 3^3 × 3^2 × 3^4 as a single power of 3.",
+        "context": null,
+        "answer": "3^9",
+        "accepted": [
+          "3^9",
+          "3⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3^5",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f34-01",
+        "prompt": "Write 3^4 × 3^5 × 3^4 as a single power of 3.",
+        "context": null,
+        "answer": "3^13",
+        "accepted": [
+          "3^13",
+          "3¹³"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "3^80",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "3^9",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9^13",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f35-01",
+        "prompt": "A rectangle has length 2x^3 cm and width 5x^4 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "10x^7",
+        "accepted": [
+          "10x^7",
+          "10x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "10x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "10x^34",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f36-01",
+        "prompt": "A rectangle has length 4a^3 cm and width 2a^2 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "8a^5",
+        "accepted": [
+          "8a^5",
+          "8a⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "6a^5",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8a^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8a^32",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f37-01",
+        "prompt": "Simplify 4m^4x^4 × 3m^4x^4.",
+        "context": null,
+        "answer": "12m^8x^8",
+        "accepted": [
+          "12m^8x^8",
+          "12m⁸x⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12m^16x^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7m^8x^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12m^8x^4",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f38-01",
+        "prompt": "Simplify 3p^3y^2 × 2p^4y^4.",
+        "context": null,
+        "answer": "6p^7y^6",
+        "accepted": [
+          "6p^7y^6",
+          "6p⁷y⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "6p^12y^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5p^7y^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "6p^7y^2",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f39-01",
+        "prompt": "Simplify 9k^2 × 2k^4.",
+        "context": null,
+        "answer": "18k^6",
+        "accepted": [
+          "18k^6",
+          "18k⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "11k^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18k^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18k^24",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f40-01",
+        "prompt": "A rectangle has length 5p^4 cm and width 4p^4 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "20p^8",
+        "accepted": [
+          "20p^8",
+          "20p⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9p^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "20p^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "20p^44",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f41-01",
+        "prompt": "Simplify 7x^5 × 6x^5.",
+        "context": null,
+        "answer": "42x^10",
+        "accepted": [
+          "42x^10",
+          "42x¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "13x^10",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "42x^25",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "42x^55",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f42-01",
+        "prompt": "A rectangle has length 4a^2 cm and width 3a^3 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "12a^5",
+        "accepted": [
+          "12a^5",
+          "12a⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7a^5",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12a^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12a^23",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f43-01",
+        "prompt": "Write 2^2 × 2^2 × 2^2 as a single power of 2.",
+        "context": null,
+        "answer": "2^6",
+        "accepted": [
+          "2^6",
+          "2⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "2^4",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^6",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f44-01",
+        "prompt": "Simplify 2y^5 × 9y^4.",
+        "context": null,
+        "answer": "18y^9",
+        "accepted": [
+          "18y^9",
+          "18y⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "11y^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18y^20",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18y^54",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f45-01",
+        "prompt": "Simplify 2y^2m^2 × 4y^3m^2.",
+        "context": null,
+        "answer": "8m^4y^5",
+        "accepted": [
+          "8m^4y^5",
+          "8m⁴y⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8m^4y^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6m^4y^5",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8m^2y^5",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f46-01",
+        "prompt": "A rectangle has length 2a^3 cm and width 3a^4 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "6a^7",
+        "accepted": [
+          "6a^7",
+          "6a⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5a^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "6a^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6a^34",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f47-01",
+        "prompt": "A rectangle has length 6a^3 cm and width 3a^2 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "18a^5",
+        "accepted": [
+          "18a^5",
+          "18a⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9a^5",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18a^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18a^32",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f48-01",
+        "prompt": "Simplify 7a^4 × 4a^3.",
+        "context": null,
+        "answer": "28a^7",
+        "accepted": [
+          "28a^7",
+          "28a⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "11a^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "28a^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "28a^43",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f49-01",
+        "prompt": "A rectangle has length 6a^3 cm and width 6a^3 cm. Find its area in terms of a. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "36a^6",
+        "accepted": [
+          "36a^6",
+          "36a⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12a^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "36a^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "36a^33",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f50-01",
+        "prompt": "Write 2^3 × 2^3 × 2^4 as a single power of 2.",
+        "context": null,
+        "answer": "2^10",
+        "accepted": [
+          "2^10",
+          "2¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^36",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "2^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f51-01",
+        "prompt": "Simplify 4m^4a^5 × 2m^5a^4.",
+        "context": null,
+        "answer": "8a^9m^9",
+        "accepted": [
+          "8a^9m^9",
+          "8a⁹m⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8a^20m^20",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6a^9m^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8a^5m^9",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f53-01",
+        "prompt": "Write 5^4 × 5^3 × 5^5 as a single power of 5.",
+        "context": null,
+        "answer": "5^12",
+        "accepted": [
+          "5^12",
+          "5¹²"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^60",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5^7",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^12",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f54-01",
+        "prompt": "Work out 5^2 × 2^3. Careful: the bases are different.",
+        "context": null,
+        "answer": "200",
+        "accepted": [
+          "200",
+          "200.0",
+          "+200",
+          "200.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "100000",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "60",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f55-01",
+        "prompt": "Work out 3^3 × 2^3. Careful: the bases are different.",
+        "context": null,
+        "answer": "216",
+        "accepted": [
+          "216",
+          "216.0",
+          "+216",
+          "216.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "46656",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "54",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "243",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f56-01",
+        "prompt": "Simplify 4m^2 × 3m^4.",
+        "context": null,
+        "answer": "12m^6",
+        "accepted": [
+          "12m^6",
+          "12m⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7m^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12m^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12m^24",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f57-01",
+        "prompt": "A rectangle has length 4x^2 cm and width 3x^3 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+        "context": "rectangle",
+        "answer": "12x^5",
+        "accepted": [
+          "12x^5",
+          "12x⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7x^5",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12x^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12x^23",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f58-01",
+        "prompt": "Write 5^3 × 5^3 × 5^3 as a single power of 5.",
+        "context": null,
+        "answer": "5^9",
+        "accepted": [
+          "5^9",
+          "5⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "5^27",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f59-01",
+        "prompt": "Work out 2^2 × 5^3. Careful: the bases are different.",
+        "context": null,
+        "answer": "500",
+        "accepted": [
+          "500",
+          "500.0",
+          "+500",
+          "500.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "100000",
+            "mistakeId": "POW-9.04/m6",
+            "failingStep": "POW-9.04/s1"
+          },
+          {
+            "value": "60",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "504",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f60-01",
+        "prompt": "Simplify 4k^2p^4 × 4k^3p^3.",
+        "context": null,
+        "answer": "16k^5p^7",
+        "accepted": [
+          "16k^5p^7",
+          "16k⁵p⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "16k^6p^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8k^5p^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "16k^5p^4",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f61-01",
+        "prompt": "Simplify 5m^3 × 5m^6.",
+        "context": null,
+        "answer": "25m^9",
+        "accepted": [
+          "25m^9",
+          "25m⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10m^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "25m^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "25m^36",
+            "mistakeId": "POW-9.04/m2",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f62-01",
+        "prompt": "Simplify 4a^5y^2 × 2a^3y^5.",
+        "context": null,
+        "answer": "8a^8y^7",
+        "accepted": [
+          "8a^8y^7",
+          "8a⁸y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8a^15y^10",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6a^8y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8a^8y^2",
+            "mistakeId": "POW-9.04/m15",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      }
+    ],
+    "exam": [
+      {
+        "id": "POW-9.04/f1-01.1",
+        "prompt": "(a) Simplify 5x^3 × 3x^3 × x.",
+        "context": null,
+        "answer": "15x^7",
+        "accepted": [
+          "15x^7",
+          "15x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "15x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "15x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f1-01.2",
+        "prompt": "(a) Simplify 5x^3 × 3x^3 × x. (answer: 15x^7) (b) Find the value of your answer to (a) when x = 2.",
+        "context": null,
+        "answer": "1920",
+        "accepted": [
+          "1920",
+          "1920.0",
+          "+1920",
+          "1920.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "210",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "21870000000",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "1922",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f2-01.1",
+        "prompt": "(a) Simplify 4y^4 × 3y^4 × y.",
+        "context": null,
+        "answer": "12y^9",
+        "accepted": [
+          "12y^9",
+          "12y⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12y^8",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7y^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12y^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f2-01.2",
+        "prompt": "(a) Simplify 4y^4 × 3y^4 × y. (answer: 12y^9) (b) Given that 2^n × 2^3 = 2^7, find the value of n.",
+        "context": null,
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "21",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f3-01.1",
+        "prompt": "(a) Simplify 2y^4 × 4y^2 × y.",
+        "context": null,
+        "answer": "8y^7",
+        "accepted": [
+          "8y^7",
+          "8y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8y^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8y^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f3-01.2",
+        "prompt": "(a) Simplify 2y^4 × 4y^2 × y. (answer: 8y^7) (b) Given that 2^n × 2^2 = 2^9, find the value of n.",
+        "context": null,
+        "answer": "7",
+        "accepted": [
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "11",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f4-01.1",
+        "prompt": "(a) Simplify 4x^3 × 4x^3 × x.",
+        "context": null,
+        "answer": "16x^7",
+        "accepted": [
+          "16x^7",
+          "16x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "16x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "16x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f4-01.2",
+        "prompt": "(a) Simplify 4x^3 × 4x^3 × x. (answer: 16x^7) (b) Find the value of your answer to (a) when x = 2.",
+        "context": null,
+        "answer": "2048",
+        "accepted": [
+          "2048",
+          "2048.0",
+          "+2048",
+          "2048.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "224",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "34359738368",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2050",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f5-01",
+        "prompt": "Express 2a^2 × 3a^2 × 3a^2 as a single term in its simplest form.",
+        "context": null,
+        "answer": "18a^6",
+        "accepted": [
+          "18a^6",
+          "18a⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8a^6",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18a^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18a^4",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f6-01.1",
+        "prompt": "(a) Simplify 5y^3 × 3y^3 × y.",
+        "context": null,
+        "answer": "15y^7",
+        "accepted": [
+          "15y^7",
+          "15y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "15y^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "15y^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f6-01.2",
+        "prompt": "(a) Simplify 5y^3 × 3y^3 × y. (answer: 15y^7) (b) Find the value of your answer to (a) when y = 2.",
+        "context": null,
+        "answer": "1920",
+        "accepted": [
+          "1920",
+          "1920.0",
+          "+1920",
+          "1920.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "210",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "21870000000",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "1922",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f7-01.1",
+        "prompt": "(a) Simplify 3x^2 × 4x^4 × x.",
+        "context": null,
+        "answer": "12x^7",
+        "accepted": [
+          "12x^7",
+          "12x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12x^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f7-01.2",
+        "prompt": "(a) Simplify 3x^2 × 4x^4 × x. (answer: 12x^7) (b) Given that 2^n × 2^2 = 2^7, find the value of n.",
+        "context": null,
+        "answer": "5",
+        "accepted": [
+          "5",
+          "5.0",
+          "+5",
+          "5.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "14",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f8-01",
+        "prompt": "Express 3p^3 × 3p^3 × 2p^2 as a single term in its simplest form.",
+        "context": null,
+        "answer": "18p^8",
+        "accepted": [
+          "18p^8",
+          "18p⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8p^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18p^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18p^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f9-01.1",
+        "prompt": "(a) Simplify 3a^4 × 3a^3 × a.",
+        "context": null,
+        "answer": "9a^8",
+        "accepted": [
+          "9a^8",
+          "9a⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9a^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6a^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "9a^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f9-01.2",
+        "prompt": "(a) Simplify 3a^4 × 3a^3 × a. (answer: 9a^8) (b) Given that 2^n × 2^2 = 2^8, find the value of n.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f10-01",
+        "prompt": "Express 3p^2 × 3p^3 × 2p^3 as a single term in its simplest form.",
+        "context": null,
+        "answer": "18p^8",
+        "accepted": [
+          "18p^8",
+          "18p⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8p^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "18p^18",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18p^5",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f11-01",
+        "prompt": "Express 2m^4 × 2m^2 × 3m^3 as a single term in its simplest form.",
+        "context": null,
+        "answer": "12m^9",
+        "accepted": [
+          "12m^9",
+          "12m⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7m^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12m^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12m^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f12-01.1",
+        "prompt": "A photo on a phone takes up 2^6 KB of memory. A folder holds 2^4 photos of this size. (a) Write the total memory used by the folder as a single power of 2.",
+        "context": "photos",
+        "answer": "2^10",
+        "accepted": [
+          "2^10",
+          "2¹⁰"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^10",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^6",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f12-01.2",
+        "prompt": "A photo on a phone takes up 2^6 KB of memory. A folder holds 2^4 photos of this size. (a) Write the total memory used by the folder as a single power of 2. (answer: 2^10) (b) Work out the total memory in KB.",
+        "context": "photos",
+        "answer": "1024",
+        "accepted": [
+          "1024",
+          "1024.0",
+          "+1024",
+          "1024.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "16777216",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "1048576",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f13-01.1",
+        "prompt": "(a) Simplify 3x^3 × 4x^3 × x.",
+        "context": null,
+        "answer": "12x^7",
+        "accepted": [
+          "12x^7",
+          "12x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f13-01.2",
+        "prompt": "(a) Simplify 3x^3 × 4x^3 × x. (answer: 12x^7) (b) Find the value of your answer to (a) when x = 2.",
+        "context": null,
+        "answer": "1536",
+        "accepted": [
+          "1536",
+          "1536.0",
+          "+1536",
+          "1536.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "168",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "4586471424",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "1538",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f14-01.1",
+        "prompt": "(a) Simplify 2x^3 × 3x^3 × x.",
+        "context": null,
+        "answer": "6x^7",
+        "accepted": [
+          "6x^7",
+          "6x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "6x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "6x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f14-01.2",
+        "prompt": "(a) Simplify 2x^3 × 3x^3 × x. (answer: 6x^7) (b) Find the value of your answer to (a) when x = 2.",
+        "context": null,
+        "answer": "768",
+        "accepted": [
+          "768",
+          "768.0",
+          "+768",
+          "768.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "84",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "35831808",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "770",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f15-01.1",
+        "prompt": "(a) Simplify 5y^3 × 2y^3 × y.",
+        "context": null,
+        "answer": "10y^7",
+        "accepted": [
+          "10y^7",
+          "10y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10y^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "10y^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f15-01.2",
+        "prompt": "(a) Simplify 5y^3 × 2y^3 × y. (answer: 10y^7) (b) Find the value of your answer to (a) when y = 3.",
+        "context": null,
+        "answer": "21870",
+        "accepted": [
+          "21870",
+          "21870.0",
+          "+21870",
+          "21870.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "210",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "21870000000",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "21873",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f16-01.1",
+        "prompt": "(a) Simplify 5x^3 × 4x^3 × x.",
+        "context": null,
+        "answer": "20x^7",
+        "accepted": [
+          "20x^7",
+          "20x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "20x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "20x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f16-01.2",
+        "prompt": "(a) Simplify 5x^3 × 4x^3 × x. (answer: 20x^7) (b) Find the value of your answer to (a) when x = 3.",
+        "context": null,
+        "answer": "43740",
+        "accepted": [
+          "43740",
+          "43740.0",
+          "+43740",
+          "43740.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "420",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2799360000000",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "43743",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f17-01.1",
+        "prompt": "(a) Simplify 4y^3 × 2y^3 × y.",
+        "context": null,
+        "answer": "8y^7",
+        "accepted": [
+          "8y^7",
+          "8y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8y^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8y^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f17-01.2",
+        "prompt": "(a) Simplify 4y^3 × 2y^3 × y. (answer: 8y^7) (b) Find the value of your answer to (a) when y = 3.",
+        "context": null,
+        "answer": "17496",
+        "accepted": [
+          "17496",
+          "17496.0",
+          "+17496",
+          "17496.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "168",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "4586471424",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "17499",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f18-01.1",
+        "prompt": "(a) Simplify 3x^3 × 2x^3 × x.",
+        "context": null,
+        "answer": "6x^7",
+        "accepted": [
+          "6x^7",
+          "6x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "6x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "5x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "6x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f18-01.2",
+        "prompt": "(a) Simplify 3x^3 × 2x^3 × x. (answer: 6x^7) (b) Find the value of your answer to (a) when x = 3.",
+        "context": null,
+        "answer": "13122",
+        "accepted": [
+          "13122",
+          "13122.0",
+          "+13122",
+          "13122.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "126",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "612220032",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "13125",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f19-01.1",
+        "prompt": "(a) Simplify 4x^2 × 2x^4 × x.",
+        "context": null,
+        "answer": "8x^7",
+        "accepted": [
+          "8x^7",
+          "8x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8x^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f19-01.2",
+        "prompt": "(a) Simplify 4x^2 × 2x^4 × x. (answer: 8x^7) (b) Given that 2^n × 2^2 = 2^9, find the value of n.",
+        "context": null,
+        "answer": "7",
+        "accepted": [
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "11",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "18",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f20-01",
+        "prompt": "Express 4p^4 × 3p^3 × 3p^4 as a single term in its simplest form.",
+        "context": null,
+        "answer": "36p^11",
+        "accepted": [
+          "36p^11",
+          "36p¹¹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10p^11",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "36p^48",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "36p^7",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f21-01.1",
+        "prompt": "A photo on a phone takes up 2^5 KB of memory. A folder holds 2^3 photos of this size. (a) Write the total memory used by the folder as a single power of 2.",
+        "context": "photos",
+        "answer": "2^8",
+        "accepted": [
+          "2^8",
+          "2⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^15",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^8",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^5",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f21-01.2",
+        "prompt": "A photo on a phone takes up 2^5 KB of memory. A folder holds 2^3 photos of this size. (a) Write the total memory used by the folder as a single power of 2. (answer: 2^8) (b) Work out the total memory in KB.",
+        "context": "photos",
+        "answer": "256",
+        "accepted": [
+          "256",
+          "256.0",
+          "+256",
+          "256.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "16",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "32768",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "65536",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f22-01.1",
+        "prompt": "(a) Simplify 4x^3 × 2x^3 × x.",
+        "context": null,
+        "answer": "8x^7",
+        "accepted": [
+          "8x^7",
+          "8x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f22-01.2",
+        "prompt": "(a) Simplify 4x^3 × 2x^3 × x. (answer: 8x^7) (b) Find the value of your answer to (a) when x = 3.",
+        "context": null,
+        "answer": "17496",
+        "accepted": [
+          "17496",
+          "17496.0",
+          "+17496",
+          "17496.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "168",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "4586471424",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "17499",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f23-01.1",
+        "prompt": "(a) Simplify 4x^2 × 3x^4 × x.",
+        "context": null,
+        "answer": "12x^7",
+        "accepted": [
+          "12x^7",
+          "12x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12x^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f23-01.2",
+        "prompt": "(a) Simplify 4x^2 × 3x^4 × x. (answer: 12x^7) (b) Given that 2^n × 2^3 = 2^9, find the value of n.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f24-01.1",
+        "prompt": "(a) Simplify 4x^4 × 3x^3 × x.",
+        "context": null,
+        "answer": "12x^8",
+        "accepted": [
+          "12x^8",
+          "12x⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12x^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7x^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f24-01.2",
+        "prompt": "(a) Simplify 4x^4 × 3x^3 × x. (answer: 12x^8) (b) Given that 2^n × 2^4 = 2^10, find the value of n.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "14",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "10",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f25-01.1",
+        "prompt": "(a) Simplify 3x^3 × 3x^3 × x.",
+        "context": null,
+        "answer": "9x^7",
+        "accepted": [
+          "9x^7",
+          "9x⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9x^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6x^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "9x^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f25-01.2",
+        "prompt": "(a) Simplify 3x^3 × 3x^3 × x. (answer: 9x^7) (b) Find the value of your answer to (a) when x = 2.",
+        "context": null,
+        "answer": "1152",
+        "accepted": [
+          "1152",
+          "1152.0",
+          "+1152",
+          "1152.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "126",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "612220032",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "1154",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f26-01.1",
+        "prompt": "(a) Simplify 3y^3 × 4y^3 × y.",
+        "context": null,
+        "answer": "12y^7",
+        "accepted": [
+          "12y^7",
+          "12y⁷"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12y^6",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "7y^7",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12y^9",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f26-01.2",
+        "prompt": "(a) Simplify 3y^3 × 4y^3 × y. (answer: 12y^7) (b) Find the value of your answer to (a) when y = 2.",
+        "context": null,
+        "answer": "1536",
+        "accepted": [
+          "1536",
+          "1536.0",
+          "+1536",
+          "1536.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "168",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "4586471424",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "1538",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f27-01.1",
+        "prompt": "(a) Simplify 4x^4 × 2x^3 × x.",
+        "context": null,
+        "answer": "8x^8",
+        "accepted": [
+          "8x^8",
+          "8x⁸"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8x^7",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6x^8",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8x^12",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f27-01.2",
+        "prompt": "(a) Simplify 4x^4 × 2x^3 × x. (answer: 8x^8) (b) Given that 2^n × 2^2 = 2^12, find the value of n.",
+        "context": null,
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "14",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f28-01.2",
+        "prompt": "(a) Simplify 5x^3 × 3x^3 × x. (answer: 15x^7) (b) Find the value of your answer to (a) when x = 3.",
+        "context": null,
+        "answer": "32805",
+        "accepted": [
+          "32805",
+          "32805.0",
+          "+32805",
+          "32805.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "315",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "373669453125",
+            "mistakeId": "POW-9.04/m14",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "32808",
+            "mistakeId": "POW-9.04/m12",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f29-01",
+        "prompt": "Express 3p^4 × 3p^2 × 3p^3 as a single term in its simplest form.",
+        "context": null,
+        "answer": "27p^9",
+        "accepted": [
+          "27p^9",
+          "27p⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "9p^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "27p^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "27p^6",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f30-01.1",
+        "prompt": "(a) Simplify 4y^4 × 2y^4 × y.",
+        "context": null,
+        "answer": "8y^9",
+        "accepted": [
+          "8y^9",
+          "8y⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "8y^8",
+            "mistakeId": "POW-9.04/m8",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "6y^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "8y^16",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f30-01.2",
+        "prompt": "(a) Simplify 4y^4 × 2y^4 × y. (answer: 8y^9) (b) Given that 2^n × 2^2 = 2^8, find the value of n.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.04/m9",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.04/m11",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f32-01.1",
+        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^2 photos of this size. (a) Write the total memory used by the folder as a single power of 2.",
+        "context": "photos",
+        "answer": "2^5",
+        "accepted": [
+          "2^5",
+          "2⁵"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^6",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^5",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^3",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f32-01.2",
+        "prompt": "A photo on a phone takes up 2^3 KB of memory. A folder holds 2^2 photos of this size. (a) Write the total memory used by the folder as a single power of 2. (answer: 2^5) (b) Work out the total memory in KB.",
+        "context": "photos",
+        "answer": "32",
+        "accepted": [
+          "32",
+          "32.0",
+          "+32",
+          "32.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "1024",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f33-01.1",
+        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size. (a) Write the total memory used by the folder as a single power of 2.",
+        "context": "photos",
+        "answer": "2^6",
+        "accepted": [
+          "2^6",
+          "2⁶"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^8",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^6",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^4",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f33-01.2",
+        "prompt": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size. (a) Write the total memory used by the folder as a single power of 2. (answer: 2^6) (b) Work out the total memory in KB.",
+        "context": "photos",
+        "answer": "64",
+        "accepted": [
+          "64",
+          "64.0",
+          "+64",
+          "64.00"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "12",
+            "mistakeId": "POW-9.04/m5",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "256",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4096",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f34-01",
+        "prompt": "Express 4p^2 × 3p^3 × 3p^4 as a single term in its simplest form.",
+        "context": null,
+        "answer": "36p^9",
+        "accepted": [
+          "36p^9",
+          "36p⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "10p^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "36p^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "36p^5",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f35-01",
+        "prompt": "Express 2m^3 × 2m^4 × 3m^2 as a single term in its simplest form.",
+        "context": null,
+        "answer": "12m^9",
+        "accepted": [
+          "12m^9",
+          "12m⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "7m^9",
+            "mistakeId": "POW-9.04/m7",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "12m^24",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "12m^7",
+            "mistakeId": "POW-9.04/m13",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      },
+      {
+        "id": "POW-9.04/f36-01.1",
+        "prompt": "A photo on a phone takes up 2^5 KB of memory. A folder holds 2^4 photos of this size. (a) Write the total memory used by the folder as a single power of 2.",
+        "context": "photos",
+        "answer": "2^9",
+        "accepted": [
+          "2^9",
+          "2⁹"
+        ],
+        "form": null,
+        "distractors": [
+          {
+            "value": "2^20",
+            "mistakeId": "POW-9.04/m1",
+            "failingStep": "POW-9.04/s2"
+          },
+          {
+            "value": "4^9",
+            "mistakeId": "POW-9.04/m4",
+            "failingStep": "POW-9.04/s3"
+          },
+          {
+            "value": "2^5",
+            "mistakeId": "POW-9.04/m10",
+            "failingStep": "POW-9.04/s2"
+          }
+        ]
+      }
+    ]
+  },
+  "keys": [
+    "caret"
+  ]
+}

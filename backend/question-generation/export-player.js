@@ -1,0 +1,315 @@
+// Exports one JSON bundle per node for the browser lesson player.
+// Output: frontend/public/player-data/<NODE>.json and index.json. Run from backend/: npm run player:export
+// Reads the lesson markdown (gold-lessons/ or lessons/), the template module and fresh seeded questions.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadModules } from './build.js';
+import { freshQuestions } from './lib/engine.js';
+import { acceptedForms, parseRat, parseMono, parsePrimes } from './lib/answers.js';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const BRAIN = path.join(DIR, '..', 'concept-brain');
+const OUT = path.join(DIR, '..', '..', 'frontend', 'public', 'player-data');
+const TARGET = 60; // fresh instances wanted per band
+const MIN = 40;    // fewer than this is an error
+const SALT_CAP = 800; // one question per salt: a template that cannot make a fresh one only loses that salt
+const BAND_NAMES = ['easy', 'standard', 'exam'];
+const KEY_NAMES = ['minus', 'caret', 'dot', 'recurring', 'times10', 'fraction', 'plus'];
+
+const uniq = (xs) => [...new Set(xs)];
+const strip = (s) => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
+
+// ---------- accepted-form helpers ----------
+function cartesian(boxes, sep) {
+  let out = [''];
+  boxes.forEach((forms, i) => { out = out.flatMap((pre) => forms.map((f) => (i ? pre + sep + f : f))); });
+  return out;
+}
+function flattenAccepted(acc) { // single answer: string[]; list answer: string[][]
+  if (!acc.length || !Array.isArray(acc[0])) return acc;
+  const combos = acc.reduce((n, b) => n * b.length, 1);
+  const boxes = combos > 60 ? acc.map((b) => b.slice(0, 2)) : acc;
+  return uniq([...cartesian(boxes, ' and '), ...cartesian(boxes, ', '), ...cartesian(boxes, ' ')]);
+}
+function withVariants(list) {
+  const out = [];
+  for (const s of list) {
+    out.push(s);
+    if (s.includes('-')) out.push(s.replace(/-/g, '−'));
+  }
+  return uniq(out);
+}
+
+// Parse an answer written in a lesson ("p⁷", "17/12 or 1 5/12", "36 and 48") into accepted forms. null if unreadable.
+function lessonAccepted(raw) {
+  const clean = (s) => s.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').trim();
+  const options = raw.split(/\s+or\s+/).map(clean);
+  const forms = [];
+  let ok = false;
+  for (const opt of options) {
+    let parsed = null;
+    if (/,|\band\b/.test(opt)) {
+      const parts = opt.split(/,|\band\b/).map((x) => x.trim()).filter(Boolean);
+      const items = parts.map(parseRat);
+      if (items.length > 1 && items.every(Boolean)) {
+        forms.push(...flattenAccepted(items.map(acceptedForms)));
+        ok = true;
+        continue;
+      }
+    }
+    parsed = parseRat(opt) || parseMono(opt) || parsePrimes(opt);
+    if (parsed) { forms.push(...flattenAccepted(acceptedForms(parsed))); ok = true; }
+    forms.push(opt);
+  }
+  return ok ? withVariants(uniq(forms)) : null;
+}
+
+// ---------- lesson markdown ----------
+function section(md, name) {
+  const lines = md.split('\n');
+  const start = lines.findIndex((l) => l.startsWith('## ') && l.slice(3).startsWith(name));
+  if (start < 0) return null;
+  let end = lines.findIndex((l, i) => i > start && l.startsWith('## '));
+  if (end < 0) end = lines.length;
+  return lines.slice(start + 1, end).join('\n');
+}
+const itemText = (l) => { const m = /^\s*(?:\d+\.|-)\s+(.*)$/.exec(l); return m ? m[1].trim() : null; };
+
+function parseSteps(body, nodeId) {
+  const steps = [];
+  for (const l of body.split('\n')) {
+    const cells = l.split('|').map((c) => c.trim());
+    if (cells.length < 4 || !cells[1].startsWith(`${nodeId}/s`)) continue;
+    const down = strip(cells[3]);
+    const m = /^stay\b/i.test(down) ? null : down.match(/[A-Z]+-[\w.-]+/);
+    steps.push({ id: cells[1], label: strip(cells[2]), prereq: m ? m[0] : null });
+  }
+  return steps;
+}
+
+const NOTE_RE = /~~(.+?)~~\s*\([^()"]*?margin note:\s*"(.*)"\)/;
+function parseIDo(body) {
+  const blocks = [];
+  let cur = null;
+  for (const l of body.split('\n')) {
+    if (/^\*\*Example [AB]/.test(l)) { cur = { heading: strip(l), raw: [] }; blocks.push(cur); continue; }
+    if (/^\*\*Rule card/.test(l)) { cur = null; continue; }
+    if (cur && itemText(l) !== null) cur.raw.push(itemText(l));
+  }
+  if (!blocks.length) throw new Error('no I do example found');
+  const withNote = blocks.find((b) => b.raw.some((r) => NOTE_RE.test(r)));
+  const chosen = withNote || blocks[0];
+  let mistake = null;
+  const lines = [];
+  for (const r of chosen.raw) {
+    const m = NOTE_RE.exec(r);
+    if (m) { mistake = { wrong: strip(m[1]), note: m[2].trim() }; continue; }
+    const text = strip(r);
+    const kind = /\*\*[^*]+\*\*/.test(r) ? 'result' : /^(check|sense)/i.test(text) ? 'say' : text.includes('=') ? 'work' : 'say';
+    lines.push({ kind, text });
+  }
+  return { heading: chosen.heading, lines, mistake, chosenIsA: chosen === blocks[0] };
+}
+
+function parseCheck(body) {
+  const prompt = /\*\*(.+?)\*\*/.exec(body);
+  const ans = /Answer:\s*\*\*(.+?)\*\*/.exec(body);
+  if (!prompt || !ans) throw new Error('You do (check): prompt or answer not found');
+  const answerRaw = ans[1].trim();
+  const accepted = lessonAccepted(answerRaw);
+  if (!accepted) throw new Error(`You do (check): cannot read answer "${answerRaw}"`);
+  const answer = answerRaw.split(/\s+or\s+/)[0].trim();
+  if (!accepted.includes(answer)) accepted.unshift(answer);
+  let form = null;
+  if (/as an improper fraction/i.test(prompt[1])) form = 'improper';
+  else if (/as a mixed number/i.test(prompt[1])) form = 'mixed';
+  const nudges = [];
+  const nm = /"([^"]+)" is not marked wrong: show a gentle nudge "([^"]+)"/.exec(body);
+  if (nm) nudges.push({ match: nm[1], text: nm[2] });
+  return { youDoCheck: { prompt: strip(prompt[1]), answer, accepted, form }, nudges };
+}
+
+function parseWeDo(body) {
+  const out = [];
+  for (const l of body.split('\n')) {
+    const t = itemText(l);
+    if (t === null || !/^\d+\./.test(l.trim())) continue;
+    const parts = t.split('→');
+    const prompt = strip(parts[0]).replace(/[.:]$/, '');
+    const bold = [...t.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
+    let ansRaw = null;
+    if (bold.length) ansRaw = bold[bold.length - 1];
+    else if (parts.length > 1) {
+      ansRaw = parts[parts.length - 1].replace(/\s*\([^)]*\)\s*\.?\s*$/, '').trim();
+      if (ansRaw.includes('=')) ansRaw = ansRaw.split('=').pop().trim();
+    }
+    const accepted = ansRaw ? lessonAccepted(ansRaw) : null;
+    let answer = null;
+    if (accepted) { answer = ansRaw.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').split(/\s+or\s+/)[0].trim(); if (!accepted.includes(answer)) accepted.unshift(answer); }
+    out.push({ prompt, stepId: null, answer, accepted: accepted || [] });
+  }
+  return out;
+}
+
+// ---------- fresh questions ----------
+function flatten(q) {
+  const out = [];
+  q.parts.forEach((p, i) => {
+    const bits = [];
+    if (q.stem) bits.push(q.stem);
+    for (let j = 0; j < i; j++) bits.push(`${q.parts[j].label ? q.parts[j].label + ' ' : ''}${q.parts[j].prompt} (answer: ${q.parts[j].answer.display})`);
+    bits.push(`${p.label ? p.label + ' ' : ''}${p.prompt}`);
+    const accepted = withVariants(flattenAccepted(p.accepted));
+    if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
+    out.push({
+      id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
+      prompt: bits.join(' '),
+      context: q.context ?? null,
+      answer: p.answer.display,
+      accepted,
+      form: p.form ?? null,
+      distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep })),
+    });
+  });
+  return out;
+}
+
+function makeBands(mod, node) {
+  const bands = {};
+  for (const band of BAND_NAMES) {
+    const list = [], seen = new Set();
+    for (let salt = 1; salt <= SALT_CAP && list.length < TARGET; salt++) {
+      let batch;
+      try { batch = freshQuestions(mod, node, band, 1, salt); } catch { continue; }
+      for (const q of batch) for (const pq of flatten(q)) {
+        if (seen.has(pq.prompt) || list.length >= TARGET) continue;
+        seen.add(pq.prompt); list.push(pq);
+      }
+    }
+    bands[band] = list;
+  }
+  return bands;
+}
+
+// ---------- keys ----------
+function keysFor(bundle) {
+  const answers = [bundle.youDoCheck.answer, ...bundle.weDo.map((w) => w.answer).filter(Boolean)];
+  for (const b of BAND_NAMES) for (const q of bundle.bands[b]) answers.push(q.answer);
+  const keys = new Set();
+  for (const a of answers) {
+    if (/[-−]/.test(a)) keys.add('minus');
+    if (a.includes('^')) keys.add('caret');
+    if (/\./.test(a)) keys.add('dot');
+    if (/recurring|̇|\.\.\./.test(a)) keys.add('recurring');
+    if (/\//.test(a)) keys.add('fraction');
+  }
+  return KEY_NAMES.filter((k) => keys.has(k));
+}
+
+// ---------- validation ----------
+function must(cond, msg) { if (!cond) throw new Error(msg); }
+const isStr = (x) => typeof x === 'string' && x.length > 0;
+export function validateBundle(b) {
+  const id = b?.nodeId;
+  for (const k of ['nodeId', 'title', 'why']) must(isStr(b[k]), `${id}: missing ${k}`);
+  must(b.prereqNodeId === null || isStr(b.prereqNodeId), `${id}: bad prereqNodeId`);
+  must(b.prereqTitle === null || isStr(b.prereqTitle), `${id}: bad prereqTitle`);
+  must(Array.isArray(b.steps) && b.steps.length >= 3, `${id}: steps`);
+  b.steps.forEach((s) => must(isStr(s.id) && isStr(s.label) && (s.prereq === null || isStr(s.prereq)), `${id}: bad step ${s.id}`));
+  must(isStr(b.iDo?.heading) && Array.isArray(b.iDo.lines) && b.iDo.lines.length > 0, `${id}: iDo`);
+  b.iDo.lines.forEach((l) => must(['say', 'work', 'result'].includes(l.kind) && isStr(l.text), `${id}: iDo line`));
+  must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);
+  const c = b.youDoCheck;
+  must(c && isStr(c.prompt) && isStr(c.answer) && Array.isArray(c.accepted) && c.accepted.includes(c.answer) && 'form' in c, `${id}: youDoCheck`);
+  must(Array.isArray(b.weDo) && b.weDo.length >= 2, `${id}: weDo`);
+  b.weDo.forEach((w) => must(isStr(w.prompt) && Array.isArray(w.accepted) && (w.answer === null || w.accepted.includes(w.answer)), `${id}: weDo item`));
+  must(Array.isArray(b.mistakes) && b.mistakes.length > 0, `${id}: mistakes`);
+  b.mistakes.forEach((m) => must(isStr(m.id) && isStr(m.did) && isStr(m.stepId) && isStr(m.feedback) && (m.prereqNodeId === null || isStr(m.prereqNodeId)), `${id}: bad mistake ${m.id}`));
+  must(Array.isArray(b.nudges), `${id}: nudges`);
+  b.nudges.forEach((n) => must(isStr(n.match) && isStr(n.text), `${id}: nudge`));
+  const mids = new Set(b.mistakes.map((m) => m.id));
+  for (const band of BAND_NAMES) {
+    const qs = b.bands?.[band];
+    must(Array.isArray(qs) && qs.length >= MIN, `${id}: band ${band} has ${qs?.length ?? 0} questions (need ${MIN})`);
+    const ids = new Set();
+    for (const q of qs) {
+      must(isStr(q.id) && isStr(q.prompt) && isStr(q.answer) && Array.isArray(q.accepted) && 'form' in q && 'context' in q, `${id}: bad PQ ${q.id}`);
+      must(q.accepted.includes(q.answer), `${id}: PQ ${q.id} answer "${q.answer}" not in accepted`);
+      must(!ids.has(q.id), `${id}: duplicate PQ id ${q.id}`); ids.add(q.id);
+      q.distractors.forEach((d) => must(isStr(d.value) && mids.has(d.mistakeId) && isStr(d.failingStep), `${id}: bad distractor in ${q.id}`));
+    }
+  }
+  must(Array.isArray(b.keys) && b.keys.every((k) => KEY_NAMES.includes(k)), `${id}: keys`);
+}
+
+// ---------- main ----------
+function findLesson(nodeId) {
+  for (const d of ['gold-lessons', 'lessons']) {
+    const p = path.join(BRAIN, d, `${nodeId}.md`);
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function buildNode(mod, node, byId, edges, warnings) {
+  const file = findLesson(mod.nodeId);
+  if (!file) throw new Error(`${mod.nodeId}: no lesson markdown`);
+  const md = fs.readFileSync(file, 'utf8');
+  const title = /^#\s+\S+\s+·\s+(.+)$/m.exec(md)?.[1].trim();
+  const whyM = /\*\*Why this node[^*]*:\*\*\s*(.+)/.exec(md);
+  const prereq = edges.find((e) => e.type === 'hard' && e.to === mod.nodeId && byId.has(e.from))?.from ?? null;
+  const steps = parseSteps(section(md, 'Step boxes') || '', mod.nodeId);
+  const iDoParsed = parseIDo(section(md, 'I do') || '');
+  const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '');
+  const weDo = parseWeDo(section(md, 'We do') || '');
+  if (!iDoParsed.chosenIsA) warnings.push(`${mod.nodeId}: Example A has no crossed-out mistake; used Example B for I do`);
+  const stepIds = new Set(steps.map((s) => s.id));
+  const mistakes = Object.values(mod.mistakes).map((m) => {
+    if (!stepIds.has(m.step)) warnings.push(`${mod.nodeId}: mistake ${m.id} step ${m.step} not in lesson steps`);
+    return { id: m.id, did: m.did, stepId: m.step, prereqNodeId: (m.reveals || []).find((r) => r !== mod.nodeId) ?? null, feedback: m.feedback };
+  });
+  const bundle = {
+    nodeId: mod.nodeId,
+    title: title || byId.get(mod.nodeId).name,
+    why: whyM ? strip(whyM[1]) : '',
+    prereqNodeId: prereq,
+    prereqTitle: prereq ? byId.get(prereq).name : null,
+    steps,
+    iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
+    youDoCheck,
+    weDo,
+    mistakes,
+    nudges,
+    bands: makeBands(mod, node),
+    keys: [],
+  };
+  bundle.keys = keysFor(bundle);
+  for (const w of weDo) if (w.answer === null) warnings.push(`${mod.nodeId}: We do "${w.prompt}" has no readable answer`);
+  validateBundle(bundle);
+  return bundle;
+}
+
+export async function exportAll() {
+  const nodes = JSON.parse(fs.readFileSync(path.join(BRAIN, 'nodes.json'), 'utf8'));
+  const edges = JSON.parse(fs.readFileSync(path.join(BRAIN, 'edges.json'), 'utf8'));
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  fs.mkdirSync(OUT, { recursive: true });
+  const index = [], warnings = [];
+  for (const mod of await loadModules()) {
+    if (mod.pending) continue;
+    if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
+    const node = byId.get(mod.nodeId);
+    if (!node) throw new Error(`${mod.nodeId} is not in nodes.json`);
+    const bundle = buildNode(mod, node, byId, edges, warnings);
+    fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
+    index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
+    const c = BAND_NAMES.map((b) => `${b} ${bundle.bands[b].length}`).join(', ');
+    console.log(`${bundle.nodeId}: ${c}; keys [${bundle.keys.join(', ')}]; nudges ${bundle.nudges.length}`);
+  }
+  fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  for (const w of warnings) console.warn(`warning: ${w}`);
+  return index;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await exportAll();
