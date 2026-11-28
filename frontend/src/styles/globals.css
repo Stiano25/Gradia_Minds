@@ -903,3 +903,11 @@
 
 .font-accent { font-family: var(--font-accent); font-weight: 700; }
 .font-heading { font-family: var(--font-heading); font-weight: 600; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[fadein"] { animation: none !important; }
+}

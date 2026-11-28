@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
+import { IDoScreens } from './IDoScreens'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
@@ -127,7 +128,19 @@ export function LessonPlayer({ node, index }: Props) {
         </section>
       )}
 
-      {p.phase === 'iDo' && (
+      {p.phase === 'iDo' && node.iDoScreens && node.iDoScreens[p.iDoShown - 1] && (
+        <IDoScreens
+          key={p.iDoShown}
+          screen={node.iDoScreens[p.iDoShown - 1]}
+          pos={p.iDoShown}
+          total={node.iDoScreens.length}
+          dockEl={dockEl}
+          onNext={p.nextIDo}
+          onBack={p.prevIDo}
+        />
+      )}
+
+      {p.phase === 'iDo' && !node.iDoScreens && (
         <section
           onClick={(e) => {
             if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
@@ -185,7 +198,9 @@ export function LessonPlayer({ node, index }: Props) {
 
       {p.phase === 'youDo' && (
         <section>
-          <p className="mb-3 text-lg">{pp(node.youDoCheck.prompt)}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#038A43]">You do</p>
+          <p className="mt-1 font-semibold">{pp(node.youDoCheck.instruction ?? 'Work it out and type your answer.')}</p>
+          <p className="mb-3 mt-2 text-2xl">{pp(node.youDoCheck.prompt)}</p>
           <AnswerInput
             value={p.input}
             onChange={p.setInput}
@@ -227,7 +242,8 @@ export function LessonPlayer({ node, index }: Props) {
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
             {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
           </h2>
-          <p className="mb-3 mt-1 text-lg">{pp(weItem.prompt)}</p>
+          <p className="mt-1 font-semibold">{pp(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')}</p>
+          <p className="mb-3 mt-2 text-2xl">{pp(weItem.prompt)}</p>
           {weItem.answer === null ? (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>

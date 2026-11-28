@@ -261,6 +261,24 @@ export function validateBundle(b) {
   must(isStr(b.iDo?.heading) && Array.isArray(b.iDo.lines) && b.iDo.lines.length > 0, `${id}: iDo`);
   b.iDo.lines.forEach((l) => must(['say', 'work', 'result'].includes(l.kind) && isStr(l.text), `${id}: iDo line`));
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);
+  if (b.iDoScreens !== undefined) {
+    must(Array.isArray(b.iDoScreens) && b.iDoScreens.length >= 6, `${id}: iDoScreens needs at least 6 screens`);
+    b.iDoScreens.forEach((sc, i) => {
+      const at = `${id}: iDoScreens[${i}]`;
+      must(isStr(sc.instruction), `${at}: instruction (every screen needs a plain instruction line)`);
+      const rows = [...(sc.big || []), ...(sc.reveal || []).flatMap((r) => r.rows || [])];
+      rows.forEach((row) => must(Array.isArray(row) && row.every((p) => typeof p.t === 'string'), `${at}: bad row`));
+      if (sc.tap) must(isStr(sc.tap.role) && isStr(sc.tap.done) && (sc.big || []).flat().some((p) => p.role === sc.tap.role), `${at}: tap needs a role, a done line and parts with that role`);
+      if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length), `${at}: reveal step`));
+      if (sc.check) {
+        const ch = sc.check.choices || [];
+        must(isStr(sc.check.question) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
+      }
+    });
+    must(b.iDoScreens.some((sc) => sc.check), `${id}: iDoScreens needs at least one check`);
+    must(isStr(b.youDoCheck?.instruction), `${id}: youDoCheck.instruction (plain instruction line)`);
+    must(b.weDo.every((w) => isStr(w.instruction)), `${id}: every weDo item needs an instruction`);
+  }
   const c = b.youDoCheck;
   must(c && isStr(c.prompt) && isStr(c.answer) && Array.isArray(c.accepted) && c.accepted.includes(c.answer) && 'form' in c, `${id}: youDoCheck`);
   must(Array.isArray(c.distractors) && c.distractors.every((d) => isStr(d.value) && isStr(d.mistakeId) && isStr(d.failingStep)), `${id}: youDoCheck.distractors`);
@@ -302,6 +320,12 @@ function findLesson(nodeId) {
   return null;
 }
 
+// Understand-first I do: <NODE>.screens.json beside the lesson markdown (see concept-brain/gold-lessons/README.md).
+function loadScreens(file) {
+  const sp = file.replace(/\.md$/, '.screens.json');
+  return fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf8')) : null;
+}
+
 function buildNode(mod, node, byId, edges, warnings, nodes) {
   const file = findLesson(mod.nodeId);
   if (!file) throw new Error(`${mod.nodeId}: no lesson markdown`);
@@ -325,6 +349,11 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     if (!stepIds.has(m.step)) warnings.push(`${mod.nodeId}: mistake ${m.id} step ${m.step} not in lesson steps`);
     return { id: m.id, did: m.did, stepId: m.step, prereqNodeId: (m.reveals || []).find((r) => r !== mod.nodeId) ?? null, feedback: m.feedback };
   });
+  const sc = loadScreens(file);
+  if (sc) {
+    if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
+    (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
+  } else warnings.push(`${mod.nodeId}: no understand-first screens (legacy watch-only I do)`);
   const bundle = {
     nodeId: mod.nodeId,
     title: title || byId.get(mod.nodeId).name,
@@ -335,6 +364,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     nextNodeTitle: next ? next.name : null,
     steps,
     iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
+    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens } : {}),
     youDoCheck,
     weDo,
     mistakes,

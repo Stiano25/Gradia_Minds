@@ -57,6 +57,272 @@
       "note": "2 + 3 is 5, not 500. The ratio says how many parts, not how many shillings."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "lines": [
+        "How much does each get?"
+      ],
+      "big": [
+        [
+          {
+            "t": "Akinyi and Baraka share KES 500 in the ratio 2 : 3."
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "Tap the total that is being shared.",
+      "big": [
+        [
+          {
+            "t": "Akinyi and Baraka share KES "
+          },
+          {
+            "t": "500",
+            "role": "total"
+          },
+          {
+            "t": " in the ratio 2 : 3."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "total",
+        "done": "500 is the total: the whole amount that gets shared out."
+      }
+    },
+    {
+      "instruction": "Now tap the ratio numbers.",
+      "big": [
+        [
+          {
+            "t": "Akinyi and Baraka share KES 500 in the ratio "
+          },
+          {
+            "t": "2",
+            "role": "ratio"
+          },
+          {
+            "t": " : "
+          },
+          {
+            "t": "3",
+            "role": "ratio"
+          },
+          {
+            "t": "."
+          }
+        ]
+      ],
+      "tap": {
+        "role": "ratio",
+        "done": "2 : 3 says how many parts each person gets: 2 parts and 3 parts."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "Does the ratio 2 : 3 mean Akinyi gets KES 2?",
+        "choices": [
+          {
+            "t": "No. It means 2 parts.",
+            "ok": true,
+            "why": "Yes. 2 is how many parts, not how many shillings."
+          },
+          {
+            "t": "Yes",
+            "why": "The ratio counts parts of the pot. It does not say shillings."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Picture the pot cut into equal parts. Press the button.",
+      "reveal": [
+        {
+          "button": "Draw the parts",
+          "rows": [
+            [
+              {
+                "t": "[A] [A] [B] [B] [B]"
+              }
+            ]
+          ],
+          "lines": [
+            "Akinyi gets 2 parts (A). Baraka gets 3 parts (B). All the parts are the same size."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "How many equal parts are there altogether?",
+        "choices": [
+          {
+            "t": "5",
+            "ok": true,
+            "why": "2 parts and 3 parts make 5 parts."
+          },
+          {
+            "t": "6",
+            "why": "6 would be 2 × 3. We add the parts: 2 + 3."
+          },
+          {
+            "t": "500",
+            "why": "500 is the money. We are counting parts."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Now share the money over the parts.",
+      "check": {
+        "question": "500 shillings is shared into 5 equal parts. How much is one part?",
+        "choices": [
+          {
+            "t": "KES 100",
+            "ok": true,
+            "why": "500 ÷ 5 = 100."
+          },
+          {
+            "t": "KES 250",
+            "why": "250 is 500 ÷ 2, which uses only 2 parts. We have 5 parts."
+          },
+          {
+            "t": "KES 5",
+            "why": "5 is the number of parts. One part is 500 ÷ 5."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Now give each person their parts. Press the buttons.",
+      "reveal": [
+        {
+          "button": "Akinyi: 2 parts",
+          "rows": [
+            [
+              {
+                "t": "2 × 100 = 200"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Baraka: 3 parts",
+          "rows": [
+            [
+              {
+                "t": "3 × 100 = 300"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "200 + 300 = 500 ✓"
+              }
+            ]
+          ],
+          "lines": [
+            "The shares add up to the total, so it works."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Which pair of shares is right?",
+        "choices": [
+          {
+            "t": "Akinyi KES 2, Baraka KES 3",
+            "why": "2 + 3 = 5, not 500. The ratio says how many parts, not how many shillings."
+          },
+          {
+            "t": "Akinyi KES 200, Baraka KES 300",
+            "ok": true,
+            "why": "Yes. They add up to 500."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "Akinyi 2, Baraka 3",
+        "note": "2 + 3 is 5, not 500. The ratio says how many parts, not how many shillings."
+      }
+    },
+    {
+      "instruction": "Here is the method. Press the buttons.",
+      "reveal": [
+        {
+          "button": "The three steps",
+          "rows": [
+            [
+              {
+                "t": "1. Add the ratio numbers: parts"
+              }
+            ],
+            [
+              {
+                "t": "2. Divide the total by the parts: one part"
+              }
+            ],
+            [
+              {
+                "t": "3. Multiply one part by each ratio number"
+              }
+            ]
+          ],
+          "lines": [
+            "Then check that the shares add up to the total."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Try it. A farmer plants maize, beans and sukuma wiki on 360 m² in the ratio 1 : 2 : 3.",
+      "check": {
+        "question": "How many equal parts are there?",
+        "choices": [
+          {
+            "t": "6",
+            "ok": true,
+            "why": "1 + 2 + 3 = 6. One part is 360 ÷ 6 = 60 m², so 60, 120 and 180."
+          },
+          {
+            "t": "3",
+            "why": "There are 3 crops, but we add the ratio numbers: 1 + 2 + 3."
+          },
+          {
+            "t": "360",
+            "why": "360 is the area. Add the ratio numbers to find the parts."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Sam shared 84 in the ratio 3 : 4 and wrote 28 and 21 (84 ÷ 3 and 84 ÷ 4). What went wrong?",
+        "choices": [
+          {
+            "t": "He divided by each ratio number instead of finding one part first",
+            "ok": true,
+            "why": "Add 3 + 4 = 7 parts. One part is 84 ÷ 7 = 12. Then 3 × 12 = 36 and 4 × 12 = 48."
+          },
+          {
+            "t": "He added wrongly",
+            "why": "The slip is earlier: he never found one part."
+          }
+        ]
+      }
+    }
+  ],
   "youDoCheck": {
     "prompt": "Divide 84 in the ratio 3 : 4.",
     "answer": "36 and 48",
@@ -132,7 +398,8 @@
         "mistakeId": "RATIO-8.05/m4",
         "failingStep": "RATIO-8.05/s1"
       }
-    ]
+    ],
+    "instruction": "Share the amount. Type one answer in each box."
   },
   "weDo": [
     {
@@ -188,7 +455,8 @@
         "60.00 30.0",
         "60.00 +30",
         "60.00 30.00"
-      ]
+      ],
+      "instruction": "Share the amount. Type one answer in each box."
     },
     {
       "prompt": "Share KES 1,200 in the ratio 1 : 2 : 5",
@@ -220,7 +488,8 @@
         "150.0 300 750.0",
         "150.0 300.0 750",
         "150.0 300.0 750.0"
-      ]
+      ],
+      "instruction": "Share the amount. Type one answer in each box."
     },
     {
       "prompt": "\"Njeri and Otieno share a profit of KES 4,500 in the ratio 5 : 4. How much more does Njeri get?\"",
@@ -231,7 +500,8 @@
         "500.0",
         "+500",
         "500.00"
-      ]
+      ],
+      "instruction": "Share the amount. Type your answer, and read what is asked again."
     }
   ],
   "mistakes": [

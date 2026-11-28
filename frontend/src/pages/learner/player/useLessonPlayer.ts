@@ -254,7 +254,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.carry, index])
 
-  const iDoTotal = node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
+  const iDoTotal = node.iDoScreens?.length ?? node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
   const set = (p: Partial<S>) => setS((prev) => ({ ...prev, ...p }))
 
   function stepIndexLabel(stepId: string | null): string {
@@ -389,11 +389,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     }
   }
 
-  const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1, auto: !reducedMotion() }))
+  const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() }))
   const skipToRounds = () => setS((p) => newRound(p, p.lastBand))
   const continueFromConfirm = () => setS((p) => newRound(p, p.lastBand))
   const startRound = () => setS((p) => newRound(p, p.lastBand))
   const advanceIDo = (from: number) => {
+    if (node.iDoScreens) return from + 1
     const lines = node.iDo.lines
     let n = from + 1
     if (lines[from]?.kind === 'work') {
@@ -405,8 +406,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     if (s.iDoShown < iDoTotal) set({ iDoShown: advanceIDo(s.iDoShown) })
     else set({ phase: 'youDo', auto: false, input: '', feedback: null, locked: false, activeStep: null })
   }
+  const prevIDo = () => set({ iDoShown: Math.max(1, s.iDoShown - 1) })
   const showAllIDo = () => set({ iDoShown: iDoTotal, auto: false })
-  const replayIDo = () => set({ iDoShown: 1, auto: !reducedMotion() })
+  const replayIDo = () => set({ iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() })
 
   useEffect(() => {
     if (s.phase !== 'iDo' || !s.auto || s.iDoShown >= iDoTotal) return
@@ -651,6 +653,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     continueFromConfirm,
     startRound,
     nextIDo,
+    prevIDo,
     showAllIDo,
     setInput,
     submit,
