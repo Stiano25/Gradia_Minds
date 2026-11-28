@@ -46,9 +46,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | ID | Wrong answer (for (−56) ÷ (−7)) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
 | INT-9.03/m1 | −8 | two negatives stay negative | s2 | INT-9.02 | "Multiply back: (−8) × (−7) = 56, not −56. What sign makes it work?" |
-| INT-9.03/m2 | 1/8 | divided the smaller size by the bigger, 7 ÷ 56 | s1 | ROOT-whole-numbers-divide | "How many 7s fit into 56? Divide the bigger size by the smaller." |
+| INT-9.03/m2 | 49 | took the sizes away, 56 − 7, instead of dividing | s1 | ROOT-whole-numbers-divide | "Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56." |
 | INT-9.03/m3 | 392 | multiplied instead of dividing | s1 | INT-9.02 | "The question says divide. Check: 392 × (−7) is far bigger than −56." |
-| INT-9.03/m4 | −63 | added the two numbers | s1 | INT-9.01 | "Divide means how many 7s are in 56. Adding makes it bigger than 56." |
+| INT-9.03/m4 | −49 | worked out (−56) − (−7) by mixing up the signs | s1 | INT-9.01 | "Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check." |
 
 ## Wording variations
 "Work out", "Find the quotient of −56 and −7", "Divide −56 by −7", "What is −56 shared by −7?", "(−56)/(−7)", "−56 ÷ −7 with no brackets".
@@ -73,12 +73,12 @@ Kenya-ambitious: Imagine a debt shared equally among friends, or a mobile-money 
 56/7 = 8
 (-56)/(-7) != -8
 (-8)*(-7) = 56
-(-7)/(-56) = 1/8
-(-56)/(-7) != 1/8
+56-7 = 49
+(-56)/(-7) != 49
 (-56)*(-7) = 392
 (-56)/(-7) != 392
-(-56)+(-7) = -63
-(-56)/(-7) != -63
+(-56)-(-7) = -49
+(-56)/(-7) != -49
 45/(-9) = -5
 (-81)/(-9) = 9
 (-54)/6 = -9

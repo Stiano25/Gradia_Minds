@@ -37,12 +37,12 @@ export default {
     },
     "INT-9.03/m2": {
       "id": "INT-9.03/m2",
-      "did": "divided the smaller size by the bigger, 7 ÷ 56",
+      "did": "took the sizes away, 56 − 7, instead of dividing",
       "step": "INT-9.03/s1",
       "reveals": [
         "ROOT-whole-numbers-divide"
       ],
-      "feedback": "How many 7s fit into 56? Divide the bigger size by the smaller."
+      "feedback": "Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56."
     },
     "INT-9.03/m3": {
       "id": "INT-9.03/m3",
@@ -55,12 +55,12 @@ export default {
     },
     "INT-9.03/m4": {
       "id": "INT-9.03/m4",
-      "did": "added the two numbers",
+      "did": "worked out (−56) − (−7) by mixing up the signs",
       "step": "INT-9.03/s1",
       "reveals": [
         "INT-9.01"
       ],
-      "feedback": "Divide means how many 7s are in 56. Adding makes it bigger than 56."
+      "feedback": "Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check."
     }
   },
   "templates": []
