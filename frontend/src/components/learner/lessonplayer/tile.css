@@ -108,6 +108,13 @@
 .tl-mistake .wrongtxt { font: 700 2rem/1.1 var(--hand); color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
 .tl-mistake .why { font: 600 1.4rem/1.15 var(--hand); color: var(--plum); }
 
+/* Powers inside corrections (MathText): Lexend in a yellow pill. Whole expression in one pill; wraps only if wider than the line. */
+.tl-math { display: inline-block; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font: 600 .8em/1.45 var(--body); color: var(--ink); background: var(--yellowSoft); border: 2px solid var(--yellow); border-radius: .7em; padding: 0 .4em; text-align: center; }
+.tl-math sup { font-size: .72em; line-height: 0; }
+.tl-onyellow .tl-math { background: var(--card); border-color: var(--yellowEdge); }
+.tl-bodytext .tl-math { font-size: 1em; }
+.tl-mistake .wrongtxt .tl-math { color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
+
 .tl-toast { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); background: var(--plum); color: #fff; font: 600 .9rem/1.25 var(--body); padding: 10px 14px; border-radius: 12px; text-align: center; white-space: nowrap; animation: tl-toast 2.2s ease both; pointer-events: none; z-index: 6; }
 @keyframes tl-toast { 0% { opacity: 0; transform: translate(-50%, 10px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
 .tl-shake { animation: tl-shake .4s; }
@@ -119,6 +126,25 @@
 .tl-rule .ul { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 16px; overflow: visible; }
 .tl-rule .ul path { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; animation: tl-draw .6s .7s ease-out forwards; }
 .tl-recap { display: flex; flex-direction: column; align-items: center; gap: 118px; margin-top: 30px; }
+
+/* Plus and minus counters: plus is green, minus is plum, and each carries its sign. */
+.tl-ctray { width: 100%; box-sizing: border-box; gap: 10px; align-items: flex-start; min-width: 0; }
+.tl-cwrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tl-cg, .tl-csrc { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px; max-width: 116px; padding: 8px 7px 10px; border-radius: 16px; background: var(--card); border: 2px solid var(--line); box-sizing: border-box; min-height: 52px; min-width: 48px; }
+.tl-cg { user-select: none; }
+.tl-cg.can { cursor: grab; touch-action: pan-y; border: 2px dashed var(--green); }
+.tl-cg.flipped { animation: tl-flip .45s ease-out; }
+@keyframes tl-flip { from { transform: perspective(500px) rotateY(90deg); } }
+.tl-csrc { cursor: pointer; border-color: var(--lineEdge); box-shadow: 0 5px 0 var(--lineEdge); }
+.tl-csrc:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lineEdge); }
+.tl-counter { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 1.4rem/1 var(--fun); padding-bottom: 2px; box-sizing: border-box; flex: 0 0 auto; }
+.tl-counter.pos { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--greenEdge); }
+.tl-counter.neg { background: var(--plum); color: #fff; box-shadow: 0 3px 0 var(--plumEdge); }
+.tl-cslot { min-height: 52px; border-radius: 16px; border: 2px dashed var(--lineEdge); background: var(--page); }
+.tl-ctotal { font: 800 1.2rem/1 var(--fun); min-height: 1.2rem; color: var(--ink); }
+.tl-cempty { align-self: center; font: 600 1.15rem/1.15 var(--hand); color: var(--muted); }
+.tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tl-csrc:focus-visible, .tl-cg:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
 /* Route line with stops and the matatu. */
 .tl-route { position: relative; height: 30px; margin: 4px 6px 10px; }

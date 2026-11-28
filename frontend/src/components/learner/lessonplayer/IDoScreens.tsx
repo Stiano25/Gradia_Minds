@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Eye } from '@phosphor-icons/react'
 import { Dock } from './Dock'
+import { MathText } from './MathText'
 import { Build, Join } from './BuildJoin'
 import type { StageApi } from './BuildJoin'
+import { Counters } from './Counters'
 import { NoteLayer } from './Notes'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
@@ -48,7 +50,7 @@ let visits = 0
 
 /** What kind of task this screen is, for the review log. */
 const kindOf = (s: IDoScreen) =>
-  s.build ? 'build' : s.join ? 'join' : s.tap ? 'tap' : s.reveal ? 'reveal' : s.recap ? 'recap' : s.check ? 'check' : 'read'
+  s.build ? 'build' : s.join ? 'join' : s.counters ? 'counters' : s.tap ? 'tap' : s.reveal ? 'reveal' : s.recap ? 'recap' : s.check ? 'check' : 'read'
 
 /** A correct first answer faster than this gets only the short reply, no extra praise. */
 const FAST_MS = 4000
@@ -130,7 +132,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
   }
 
   const rows = screen.big ?? []
-  const hasActivity = !!(screen.build || screen.join || screen.recap)
+  const hasActivity = !!(screen.build || screen.join || screen.counters || screen.recap)
   const size = screen.size ?? (hasActivity ? 'sm' : 'lg')
   const idxPid = useMemo(() => {
     const r = rows[0] ?? []
@@ -300,7 +302,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
       onPointerDownCapture={(e) => {
         const el = e.target as HTMLElement
         if (el.closest('[data-nolog], .tl-next, .tl-back')) return
-        if (el.closest('button, .tl-base.tap, .tl-idx.tap, .tl-grp, .tl-tile')) firstTap()
+        if (el.closest('button, .tl-base.tap, .tl-idx.tap, .tl-grp, .tl-tile, .tl-cg')) firstTap()
       }}
     >
       {pos > 1 && (
@@ -365,6 +367,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
 
         {screen.build && <Build cfg={screen.build} idxPid={idxPid} api={api} />}
         {screen.join && <Join cfg={screen.join} api={api} onBounced={() => setBounced(true)} />}
+        {screen.counters && <Counters cfg={screen.counters} api={api} />}
 
         {showCheck && screen.check && (
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
@@ -407,7 +410,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
             </div>
             {picked !== null && (
               <div role="status" className={`tl-note ${checkOk ? 'green' : 'sun'}`}>
-                {pp(screen.check.choices[picked].why)}
+                {checkOk ? pp(screen.check.choices[picked].why) : <MathText text={screen.check.choices[picked].why} />}
                 {!checkOk && <span className="tl-kind">A mistake shows us what to practise.</span>}
                 {checkOk && praise && <span className="tl-kind">{praise}</span>}
               </div>
@@ -420,8 +423,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
         {screen.mistake && (!screen.check || checkOk) && (
           <div className="tl-mistake">
             <div className="tl-label">A common mistake</div>
-            <div className="wrongtxt">{pp(screen.mistake.wrong)}</div>
-            <div className="why">{pp(screen.mistake.note)}</div>
+            <div className="wrongtxt"><MathText text={screen.mistake.wrong} /></div>
+            <div className="why"><MathText text={screen.mistake.note} /></div>
           </div>
         )}
 

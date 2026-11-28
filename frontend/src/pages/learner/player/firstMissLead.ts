@@ -8,6 +8,8 @@ export interface LeadWorkedStep {
   stepId?: string
   title: string
   lines: string[]
+  /** An authored nudge with this question's numbers. Must never state the final value. */
+  nudge?: string
 }
 
 export interface LeadInput {
@@ -48,6 +50,7 @@ const lowerFirst = (s: string): string => s.replace(/^./, (c) => c.toLowerCase()
 
 function didPhrase(did: string): string {
   const d = lowerFirst(tidy(did))
+  if (/^two negatives stay negative/.test(d)) return 'you kept two negatives negative'
   if (/^(forgot|wrote|read|used|turned|combined|added|multiplied|raised|[a-z]+ed)\b/.test(d)) {
     return 'you ' + d.replace(/^forgot (?!that\b)/, 'forgot that ')
   }
@@ -140,6 +143,7 @@ function sameValueLead(prompt: string, wroteRaw: string, answer: string | null |
 
 /** A nudge for the slipped worked step that stops before the value that step arrives at. */
 function nudgeFor(short: string | undefined, step: LeadWorkedStep): string {
+  if (step.nudge) return step.nudge
   if (short === 's1') {
     for (const l of step.lines) {
       const m = /^Bases: (.+?) — /.exec(l)
@@ -160,6 +164,7 @@ function sumsOf(step: LeadWorkedStep): string[] {
 
 /** Unmatched miss: what the step is, with this question's own numbers. */
 function stepLine(short: string | undefined, step: LeadWorkedStep): { saw: string; nudge: string } {
+  if (step.nudge) return { saw: `${tidy(step.title)}.`, nudge: step.nudge }
   if (short === 's2') {
     const sums = sumsOf(step)
     if (sums.length === 1) return { saw: `Add the indices ${joinAnd(sums[0].split(' + '))}.`, nudge: 'What do they make together?' }

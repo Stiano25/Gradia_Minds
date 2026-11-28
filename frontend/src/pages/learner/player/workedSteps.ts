@@ -12,6 +12,8 @@ export interface WorkedStep {
   lines: string[]
   /** Set on the last step: the final value the steps arrive at. */
   value?: string
+  /** First-miss nudge for this step, with the question's numbers. Never states the final value. */
+  nudge?: string
 }
 
 export interface WorkedInput {
@@ -235,9 +237,134 @@ function findNSteps(p: string): WorkedStep[] | null {
   ]
 }
 
+// ---- Integers: multiply signed whole numbers (INT-9.02) ----
+
+const minusText = (n: number): string => (n < 0 ? `−${-n}` : `${n}`)
+const inBrackets = (n: number): string => (n < 0 ? `(−${-n})` : `${n}`)
+const signWord = (n: number): string => (n < 0 ? 'minus' : 'plus')
+const pairRule = (a: number, b: number): string =>
+  a < 0 === b < 0
+    ? `${signWord(a)} and ${signWord(b)}: same signs → plus`
+    : `${signWord(a)} and ${signWord(b)}: different signs → minus`
+
+/** "8 × 5 = 40", with the tens split off first when a size has two digits. */
+function sizeLines(a: number, b: number): string[] {
+  const [big, small] = a >= b ? [a, b] : [b, a]
+  const ones = big % 10
+  if (big > 10 && ones !== 0) {
+    const tens = big - ones
+    return [`${tens} × ${small} = ${tens * small}`, `${ones} × ${small} = ${ones * small}`, `${tens * small} + ${ones * small} = ${big * small}`]
+  }
+  return [`${a} × ${b} = ${a * b}`]
+}
+
+/** The three lesson steps for a product of two or more signed numbers. */
+function productSteps(xs: number[]): WorkedStep[] | null {
+  if (xs.length < 2 || xs.some((x) => !Number.isSafeInteger(x) || x === 0)) return null
+  const sizes = xs.map(Math.abs)
+  const sizeWork: string[] = [`Sizes: ${sizes.join(', ')}`]
+  const signWork: string[] = []
+  let acc = xs[0]
+  for (const x of xs.slice(1)) {
+    sizeWork.push(...sizeLines(Math.abs(acc), Math.abs(x)))
+    signWork.push(pairRule(acc, x))
+    acc *= x
+  }
+  const two = xs.length === 2
+  return [
+    {
+      stepId: 's1',
+      title: 'Multiply the sizes',
+      lines: sizeWork,
+      nudge: two ? `What is ${sizes[0]} × ${sizes[1]}?` : `Two at a time. Start with ${sizes[0]} × ${sizes[1]}.`,
+    },
+    {
+      stepId: 's2',
+      title: 'Decide the sign',
+      lines: signWork,
+      nudge: two ? 'Look at the two signs. Same or different?' : 'Take the signs two at a time. What is left?',
+    },
+    {
+      stepId: 's3',
+      title: 'Write the answer with its sign',
+      lines: [`${xs.map(inBrackets).join(' × ')} = ${minusText(acc)}`],
+      value: String(acc),
+      nudge: 'Which sign goes in front?',
+    },
+  ]
+}
+
+/** A story question: say what to multiply, then the three steps. */
+function storySteps(know: string[], xs: number[]): WorkedStep[] | null {
+  const core = productSteps(xs)
+  return core ? [{ title: 'What to work out', lines: [...know, `Work out ${xs.map(inBrackets).join(' × ')}`] }, ...core] : null
+}
+
+/** Part (b) of a story: the change (a fall of `rate`, `count` times) is added to where it started. */
+function changeSteps(startLabel: string, start: number, rate: number, count: number): WorkedStep[] | null {
+  const core = productSteps([-rate, count])
+  if (!core) return null
+  const change = -rate * count
+  return [
+    { ...core[0], nudge: 'Which two numbers do you multiply first?' },
+    { stepId: 's2', title: 'Decide the sign', lines: [...core[1].lines, `The change is ${minusText(change)}`], nudge: 'Is the change up or down?' },
+    {
+      stepId: 's3',
+      title: 'Add the change to the start',
+      lines: [`${startLabel}: ${minusText(start)}`, `${minusText(start)} + ${inBrackets(change)} = ${minusText(start + change)}`],
+      value: String(start + change),
+      nudge: 'Begin at the start number. Which way does the change move it?',
+    },
+  ]
+}
+
+const INT = String.raw`\(?(-?\d+)\)?`
+
+function integerSteps(prompt: string): WorkedStep[] | null {
+  const p = prompt.replace(/−/g, '-')
+  let m = /diver at -(\d+) m[\s\S]*?descends (\d+) m each minute for (\d+) minutes/.exec(p)
+  if (m) {
+    const [s, r, t] = m.slice(1).map(Number)
+    if (/\(b\) Find her final depth/.test(p)) return changeSteps('Start depth', -s, r, t)
+    return storySteps([`Down ${r} m each minute is ${minusText(-r)}`, `Minutes: ${t}`], [-r, t])
+  }
+  m = /transfer costs \S+ KSh (\d+) in fees\. She makes (\d+) transfers/.exec(p)
+  if (m) {
+    const [f, w] = m.slice(1).map(Number)
+    const bal = /Her balance was KSh (\d+)/.exec(p)
+    if (bal) return changeSteps('Start balance', Number(bal[1]), f, w)
+    return storySteps([`Each fee is ${minusText(-f)}`, `Transfers: ${w}`], [-f, w])
+  }
+  m = /temperature falls by (\d+) °C every hour for (\d+) hours/.exec(p)
+  if (m) {
+    const [a, b] = m.slice(1).map(Number)
+    return storySteps([`A fall of ${a} each hour is ${minusText(-a)}`, `Hours: ${b}`], [-a, b])
+  }
+  m = /owes KSh (\d+) to each of (\d+) friends/.exec(p)
+  if (m) {
+    const [a, b] = m.slice(1).map(Number)
+    return storySteps([`Each debt is ${minusText(-a)}`, `Friends: ${b}`], [b, -a])
+  }
+  const pairs = [`Multiply ${INT} by ${INT}`, `product of ${INT} and ${INT}`, `What is ${INT} times ${INT}`, `Work out ${INT}${String.raw`\((-?\d+)\)`}`]
+  for (const re of pairs) {
+    const hit = new RegExp(re).exec(p)
+    if (hit) return productSteps([Number(hit[1]), Number(hit[2])])
+  }
+  // A chain written with ×, in the last line of the question.
+  const line = p.slice(p.lastIndexOf('\n') + 1)
+  const chain = new RegExp(`${INT}(?: × ${INT})+`).exec(line)
+  if (!chain) return null
+  return productSteps(chain[0].split(' × ').map((x) => Number(x.replace(/[()]/g, ''))))
+}
+
+/** Integer questions: INT-9.02 templates, or a lesson line made only of signed numbers and ×. */
+const isIntegerItem = (item: WorkedInput): boolean =>
+  item.templateId ? item.templateId.startsWith('INT-9.02/') : /^[\s()\d×−-]+$/.test(item.prompt) && /[−-]\d/.test(item.prompt)
+
 /** Worked steps for a question, or null when the prompt is not one of the known shapes. */
 export function workedSteps(item: WorkedInput): WorkedStep[] | null {
   try {
+    if (isIntegerItem(item)) return integerSteps(item.prompt)
     const p = normalise(item.prompt)
     if (/photo/.test(p)) return photosSteps(p)
     if (/rectangle/.test(p) && /area/i.test(p)) return areaSteps(p)

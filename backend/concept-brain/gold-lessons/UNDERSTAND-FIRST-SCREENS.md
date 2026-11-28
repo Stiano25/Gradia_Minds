@@ -23,7 +23,8 @@ Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:ex
 | `tap` (tile style) | Also takes `notes` (handwritten note after the 1st, 2nd... tap, with one arrow to each part tapped so far), `say` (replaces the instruction when all are tapped) and `wrong` (hint when another part is tapped). Tapped parts get a self-drawing ring. |
 | `build` | `{ base, count, slots, counter, color?, done, note?, full? }`. The learner taps a big source tile and a copy flies into the tray. `slots:true` shows empty slots; `counter:true` rolls the first raised number in `big` up 1, 2, 3. `slots:false, counter:false` is check mode: free tray plus a Done button; a wrong count shakes, empties the tray and writes a hint. `done` is the instruction after a right build, `note` an optional handwritten note (targets are part ids). |
 | `join` | `{ groups: [{ base, n, color? }, { base, n, color? }], predict?, locked?, right?, wrong?, bounce?, note? }`. Optional `predict` is a list of guesses to lock in first. Then the learner really drags group 2 onto group 1 (a tap only shakes and hints; Enter or Space joins from the keyboard). Same base: tiles slide into one row and count themselves (`right`, `wrong` with `{g}` and `{total}`, `note`). Different bases: the group bounces back, `bounce` and a red `note` appear, and the screen's `check` asks why. Colours: green, yellow, plum. |
-| `notes` | `[{ text, targets: [part ids], side: above/below/right/left, tone: plum/green/red, tilt?, dist? }]`. A handwritten note with one arrow per target, drawn to the target's real position. Targets must be part ids on the same screen (`tiles` and `tile-last` are allowed on build and join screens). |
+| `counters` | Plus and minus counters. `{ mode, groups, size, sign, make?, predict?, locked?, flip?, done, wrong?, note?, full? }`; `sign` is `pos` or `neg`, `groups` and `size` are 1 to 5. `mode: build`: the learner taps one group button and groups fly into empty boxes. `mode: check`: plus and minus group buttons, free tray, Done; a wrong count or sign shakes, empties the tray and says why. `mode: flip`: each group is swiped sideways to turn it over (a tap only shakes and hints; Enter or Space flips); `make: true` makes the learner lay the groups first and `flip` is the instruction then. `predict` (strings such as "\u22126", one must be the total; needs `wrong` with `{g}` and `{total}`) is locked in before anything moves. When finished the running total is counted under each group, then `done` (or `wrong`) replaces the instruction and `note` points at the tray (`tiles`). A counters lesson also sets signed numbers in corrections in the maths pill. |
+| `notes` | `[{ text, targets: [part ids], side: above/below/right/left, tone: plum/green/red, tilt?, dist? }]`. A handwritten note with one arrow per target, drawn to the target's real position. Targets must be part ids on the same screen (`tiles` and `tile-last` are allowed on build, join and counters screens). |
 | `highlights` | `[{ targets, tone: yellow/red }]`. Marker swipe over the parts. |
 | `result` | Parts that replace the `big` row after a right `check` (the raised part can have `rollTo`, so `^3+2` rolls to `5`). |
 | `rule` | `{ text, say? }`. The rule written by hand (green, `\n` for a new line) with a self-drawing underline. Shown after the check on the screen is right. Replaces any card. |
@@ -31,7 +32,7 @@ Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:ex
 | `lure` | `true` on a lure screen (reading-first pilot). Needs an `id`, a `check`, and at least one choice with `lure: true`. |
 | `twinOf` | On the plain twin: the `id` of its lure screen. A twin has a `check` and no lure choice. |
 | `check.choices[].lure` | `true` on a wrong choice that only someone who did not read the instruction would pick (for example the choice that works, when the instruction says "does NOT work"). Lure screens only; never on the right choice. |
-| `recap` | Last screen only. Exactly 3 checkpoints `{ text, targets, highlight?, tone?, side?, tilt?, show? }`, written one by one as notes on the maths in `big`, each highlighting its parts (`highlight` defaults to `targets`; `tone: red` gives a red highlight). `show` is the row of `big` that fades in first. |
+| `recap` | The last screen must be a recap; earlier screens may be too. 1 to 3 checkpoints `{ text, targets, highlight?, tone?, side?, tilt?, show? }`, written one by one as notes on the maths in `big`, each highlighting its parts (`highlight` defaults to `targets`; `tone: red` gives a red highlight). `show` is the row of `big` that fades in first. |
 
 ## Rules (what the export checks, and what the author must also do)
 1. 6 or more screens, at least one check. Every screen has an instruction line. Every You do and We do item has an instruction line.
@@ -42,11 +43,11 @@ Each lesson has `<NODE>.screens.json` beside its `<NODE>.md`. `npm run player:ex
 6. Check the arithmetic with a script. Code-drawn text only; no mascots, no Grade 1 to 3 material.
 
 ## Tile style rules (28 Nov 2026, handover/handoff-interactive-lesson-style.md)
-A lesson is "tile style" once any screen uses `build`, `join`, `notes`, `highlights`, `rule`, `result` or `recap`. For those lessons `npm run player:export` **fails** unless:
-7. Every `note`, `highlight` and `recap` target is a part id on the same screen (reserved: `tiles`, `tile-last` on build and join screens).
-8. There is exactly one `recap` screen and it is the last screen, with exactly 3 checkpoints.
-9. There is at least one `build` or `join` screen.
-10. No instruction line (or other on-screen line such as `build.done`, `join.right`, `rule.say`) is over 12 words. Older screens only get a warning.
+A lesson is "tile style" once any screen uses `build`, `join`, `counters`, `notes`, `highlights`, `rule`, `result` or `recap`. For those lessons `npm run player:export` **fails** unless:
+7. Every `note`, `highlight` and `recap` target is a part id on the same screen (reserved: `tiles`, `tile-last` on build, join and counters screens).
+8. There is at least one `recap` screen, the last screen is a recap, and each recap screen has 1 to 3 checkpoints.
+9. There is at least one `build`, `join` or `counters` screen.
+10. No instruction line (or other on-screen line such as `build.done`, `join.right`, `counters.done`, `rule.say`) is over 12 words. Older screens only get a warning.
 Also: worked examples use single digits only (ask Stiano first if a topic truly needs more); at least 4 examples (the lesson example, one the learner builds alone, one with letters, one where the rule breaks); predict before every reveal; include spot-the-mistake; wrong choices come from the mistake map and each says why. Fonts: Lexend instruction, Baloo 2 exercise, Caveat notes and rule, Encode Sans buttons.
 
 ## Reading-first pilot: lure and twin screens (28 Nov 2026)

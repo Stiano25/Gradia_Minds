@@ -255,7 +255,7 @@ const isStr = (x) => typeof x === 'string' && x.length > 0;
 const MAX_WORDS = 12; // an instruction line is about 8 words; more than this is a paragraph
 const RESERVED_TARGETS = ['tiles', 'tile-last']; // tiles on a build or join screen
 const wordCount = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
-const TILE_FIELDS = ['build', 'join', 'notes', 'highlights', 'rule', 'recap', 'result'];
+const TILE_FIELDS = ['build', 'join', 'counters', 'notes', 'highlights', 'rule', 'recap', 'result'];
 const usesTileStyle = (sc) => TILE_FIELDS.some((k) => sc[k] !== undefined);
 
 function validateTileScreen(sc, at, strict, longLines) {
@@ -268,7 +268,7 @@ function validateTileScreen(sc, at, strict, longLines) {
     ids.add(p.id);
   }));
   (sc.big || []).forEach((row) => { const own = row.map((p) => p.id).filter(Boolean); must(new Set(own).size === own.length, `${at}: duplicate part id in a row`); });
-  const tiles = !!(sc.build || sc.join);
+  const tiles = !!(sc.build || sc.join || sc.counters);
   const checkTargets = (targets, what) => {
     must(Array.isArray(targets) && targets.length > 0, `${at}: ${what} needs at least one target`);
     targets.forEach((t) => must(ids.has(t) || (tiles && RESERVED_TARGETS.includes(t)), `${at}: ${what} target "${t}" is not a part id on this screen`));
@@ -292,10 +292,11 @@ function validateTileScreen(sc, at, strict, longLines) {
     if (j.predict) must(Array.isArray(j.predict) && j.predict.length >= 2 && j.predict.every(Number.isInteger), `${at}: join.predict must list 2+ whole numbers`);
     if (j.note) must(isStr(j.note.text), `${at}: join.note needs text`);
   }
+  if (sc.counters) validateCounters(sc.counters, at);
   if (sc.rule) must(isStr(sc.rule.text), `${at}: rule needs text`);
   if (sc.result) must(Array.isArray(sc.result) && sc.result.every((p) => typeof p.t === 'string') && sc.check, `${at}: result needs parts and a check`);
   if (sc.recap) {
-    must(Array.isArray(sc.recap) && sc.recap.length === 3, `${at}: recap needs exactly 3 checkpoints`);
+    must(Array.isArray(sc.recap) && sc.recap.length >= 1 && sc.recap.length <= 3, `${at}: recap needs 1 to 3 checkpoints`);
     sc.recap.forEach((r) => {
       must(isStr(r.text), `${at}: recap checkpoint needs text`);
       checkTargets(r.targets, 'recap');
@@ -304,7 +305,7 @@ function validateTileScreen(sc, at, strict, longLines) {
     });
   }
   // Short lines only: no paragraphs on screen.
-  const lines = [['instruction', sc.instruction], ['tap.say', sc.tap?.say], ['build.done', sc.build?.done], ['join.locked', sc.join?.locked], ['join.right', sc.join?.right], ['join.wrong', sc.join?.wrong], ['join.bounce', sc.join?.bounce], ['check.say', sc.check?.say], ['rule.say', sc.rule?.say]];
+  const lines = [['instruction', sc.instruction], ['tap.say', sc.tap?.say], ['build.done', sc.build?.done], ['join.locked', sc.join?.locked], ['join.right', sc.join?.right], ['join.wrong', sc.join?.wrong], ['join.bounce', sc.join?.bounce], ['check.say', sc.check?.say], ['rule.say', sc.rule?.say], ['counters.locked', sc.counters?.locked], ['counters.flip', sc.counters?.flip], ['counters.done', sc.counters?.done], ['counters.wrong', sc.counters?.wrong]];
   for (const [name, text] of lines) {
     if (text === undefined || wordCount(text) <= MAX_WORDS) continue;
     must(!strict, `${at}: ${name} has ${wordCount(text)} words (max about ${MAX_WORDS}): "${text}"`);
@@ -313,18 +314,36 @@ function validateTileScreen(sc, at, strict, longLines) {
 }
 const isDigit = (x) => /^\d$/.test(x);
 
+// Plus and minus counters: small single-digit groups, and a predict list that holds the real total.
+function validateCounters(c, at) {
+  const small = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
+  must(['build', 'check', 'flip'].includes(c.mode), `${at}: counters.mode must be build, check or flip`);
+  must(small(c.groups) && small(c.size), `${at}: counters needs groups and size from 1 to 5`);
+  must(c.sign === 'pos' || c.sign === 'neg', `${at}: counters.sign must be pos or neg`);
+  must(isStr(c.done), `${at}: counters needs a done line`);
+  must(c.make === undefined || (c.mode === 'flip' && typeof c.make === 'boolean'), `${at}: counters.make is only for flip mode`);
+  must(c.mode === 'flip' || c.flip === undefined, `${at}: counters.flip is only for flip mode`);
+  if (c.predict !== undefined) {
+    const total = c.groups * c.size * (c.sign === 'neg' ? -1 : 1) * (c.mode === 'flip' ? -1 : 1);
+    const shown = total < 0 ? `\u2212${-total}` : `${total}`;
+    must(Array.isArray(c.predict) && c.predict.length >= 2 && c.predict.every(isStr) && c.predict.includes(shown), `${at}: counters.predict needs 2+ guesses, one of them the total ${shown}`);
+    must(isStr(c.wrong), `${at}: counters with predict needs a "wrong" line`);
+  }
+  if (c.note) must(isStr(c.note.text), `${at}: counters.note needs text`);
+}
+
 // Lesson-level rules. A lesson that uses the tile style must meet all of them; older screens only get warnings.
 function validateTileLesson(screens, id, warnings) {
   const tile = screens.some(usesTileStyle);
   const recaps = screens.map((s, i) => (s.recap ? i : -1)).filter((i) => i >= 0);
-  const handsOn = screens.some((s) => s.build || s.join);
+  const handsOn = screens.some((s) => s.build || s.join || s.counters);
   if (!tile) {
-    warnings.push(`${id}: screens are the older read-and-tap style (no build or join, no recap)`);
+    warnings.push(`${id}: screens are the older read-and-tap style (no build, join or counters, no recap)`);
     return;
   }
-  must(recaps.length === 1, `${id}: needs exactly one recap screen (found ${recaps.length})`);
-  must(recaps[0] === screens.length - 1, `${id}: the recap must be the last screen`);
-  must(handsOn, `${id}: needs at least one build or join screen`);
+  must(recaps.length >= 1, `${id}: needs at least one recap screen`);
+  must(recaps.at(-1) === screens.length - 1, `${id}: the last screen must be a recap`);
+  must(handsOn, `${id}: needs at least one build, join or counters screen`);
 }
 
 // ---------- reading-first pilot: lure and twin screens (see UNDERSTAND-FIRST-SCREENS.md) ----------

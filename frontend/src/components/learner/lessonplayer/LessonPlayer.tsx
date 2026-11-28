@@ -4,6 +4,8 @@ import { ListNumbers, PencilSimple, WarningCircle } from '@phosphor-icons/react'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
+import { MathText } from './MathText'
+import { SignedMath } from './signedMath'
 import { IDoScreens } from './IDoScreens'
 import { RouteLine } from './RouteLine'
 import { GlossLine, HearButton, plainInstruction } from './ReadAid'
@@ -47,7 +49,7 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
         </svg>
         {L.saw && (
           <p className="tl-note" style={{ ...ink, fontSize: '1.7rem', transform: 'rotate(-0.8deg)' }}>
-            {pp(L.saw)}
+            <MathText text={L.saw} />
           </p>
         )}
         {L.stepNo !== null && (
@@ -58,7 +60,7 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
             </span>
           </div>
         )}
-        <p className="tl-note" style={{ ...ink, fontSize: '1.7rem' }}>{pp(L.nudge)}</p>
+        <p className="tl-note" style={{ ...ink, fontSize: '1.7rem' }}><MathText text={L.nudge} /></p>
         <p className="tl-note mt-1 flex items-center justify-center gap-1.5" style={{ ...ink, fontSize: '1.7rem' }}>
           <PencilSimple size={24} weight="bold" aria-hidden />
           Have another go
@@ -74,16 +76,16 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
         : 'bg-[#FFF8E1] border-[#FFC81E]'
   return (
     <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
-      className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
+      className={`tl-bodytext mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${f.kind === 'correct' ? '' : 'tl-onyellow'} ${tone}`}>
       {f.wrote?.trim() && (
-        <p className="text-sm">You wrote {pp(f.wrote.trim().replace(/\.+$/, ''))}.</p>
+        <p className="text-sm">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
       )}
       {f.did && (
         <p className="text-sm font-semibold">
-          The slip: {pp(f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, ''))}.
+          The slip: <MathText text={f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, '')} />.
         </p>
       )}
-      <p>{pp(f.text)}</p>
+      <p><MathText text={f.text} /></p>
     </div>
   )
 }
@@ -106,37 +108,37 @@ function FixWalk({ fix }: { fix: Fix }) {
           return (
             <li
               key={st.id}
-              className={`rounded-xl p-3 ${slip ? 'border-2 border-[#FFC81E] bg-[#FFF4CF] ring-2 ring-[#FFC81E]' : 'border border-gray-200 bg-white'}`}
+              className={`rounded-xl p-3 ${slip ? 'tl-onyellow border-2 border-[#FFC81E] bg-[#FFF4CF] ring-2 ring-[#FFC81E]' : 'border border-gray-200 bg-white'}`}
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
                   <ListNumbers size={18} weight="bold" aria-hidden />
                   Step {i + 1}
                 </span>
-                <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
-                  {pp(st.label)}
+                <p className="tl-note min-w-0" style={{ textAlign: 'left', transform: 'none' }}>
+                  <MathText text={st.label} />
                 </p>
               </div>
               {st.lines?.map((ln, k) => (
                 <p key={k} className="tl-note mt-1" style={{ textAlign: 'left', transform: 'none' }}>
-                  {pp(ln)}
+                  <MathText text={ln} />
                 </p>
               ))}
               {slip && (
                 <div className="mt-2 flex items-start gap-2">
                   <WarningCircle size={26} weight="fill" aria-hidden className="mt-1 shrink-0 text-[#14111F]" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
                       This is where it slipped.
                     </p>
                     {fix.did && (
                       <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
-                        {pp(fix.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, ''))}.
+                        <MathText text={fix.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, '')} />.
                       </p>
                     )}
                     {fix.text && (
                       <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
-                        {pp(fix.text)}
+                        <MathText text={fix.text} />
                       </p>
                     )}
                   </div>
@@ -149,7 +151,7 @@ function FixWalk({ fix }: { fix: Fix }) {
       {done && (
         <div role="status" className="mt-4 rounded-xl border-l-4 border-[#05BE55] bg-[#E7F9EE] p-4 text-center">
           <p className="tl-label">The answer</p>
-          <p className="mt-1 font-accent text-4xl font-extrabold text-[#14111F]">{pp(fix.answer)}</p>
+          <p className="mt-1 font-accent text-4xl font-extrabold text-[#14111F]"><MathText text={fix.answer} /></p>
         </div>
       )}
       <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />
@@ -219,7 +221,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   }, [canJump, nScreens, p])
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
+  // Counter lessons work with signed numbers, so their corrections set those in the maths pill too.
+  const signedMath = !!node.iDoScreens?.some((sc) => sc.counters)
+
   return (
+    <SignedMath.Provider value={signedMath}>
     <div
       ref={rootRef}
       className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-[#F2F1F6]"
@@ -609,5 +615,6 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     />
     </div>
     </div>
+    </SignedMath.Provider>
   )
 }

@@ -78,326 +78,940 @@
   },
   "iDoScreens": [
     {
-      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "instruction": "@tap Just look. [[Tap]] the minus number.",
       "big": [
         [
           {
-            "t": "4 × (−3)"
-          }
-        ]
-      ]
-    },
-    {
-      "instruction": "Tap the negative number.",
-      "big": [
-        [
-          {
-            "t": "4 × ("
+            "t": "3",
+            "role": "plain",
+            "id": "a"
           },
           {
-            "t": "−3",
-            "role": "neg"
+            "t": " × "
           },
           {
-            "t": ")"
+            "t": "(−2)",
+            "role": "neg",
+            "id": "b"
           }
         ]
       ],
       "tap": {
         "role": "neg",
-        "done": "Negative means below zero, or a debt. −3 is owing 3."
+        "done": "Hold that thought.",
+        "notes": [
+          "minus: below zero"
+        ],
+        "say": "−2 has a minus sign.",
+        "wrong": "That one has no minus sign."
       }
     },
     {
-      "instruction": "Quick check.",
-      "check": {
-        "question": "If you owe KES 3, which number shows it?",
-        "choices": [
-          {
-            "t": "−3",
-            "ok": true,
-            "why": "Yes. Owing is below zero, so it is negative."
-          },
-          {
-            "t": "3",
-            "why": "3 would mean you have KES 3."
-          },
-          {
-            "t": "0",
-            "why": "0 means you neither have nor owe anything."
-          }
-        ]
-      }
-    },
-    {
-      "instruction": "What does 4 × (−3) mean? Press the buttons.",
-      "reveal": [
-        {
-          "button": "Unfold it",
-          "rows": [
-            [
-              {
-                "t": "(−3) + (−3) + (−3) + (−3)"
-              }
-            ]
-          ],
-          "lines": [
-            "4 × (−3) means four lots of −3: four debts of KES 3."
-          ]
+      "instruction": "@tap Make −2. [[Tap]] the {−1} counter.",
+      "counters": {
+        "mode": "build",
+        "groups": 2,
+        "size": 1,
+        "sign": "neg",
+        "done": "Two minus counters show −2.",
+        "note": {
+          "text": "each one is −1, like owing 1",
+          "side": "above",
+          "tone": "plum",
+          "tilt": -3,
+          "dist": 30
         },
-        {
-          "button": "Add them up",
-          "rows": [
-            [
-              {
-                "t": "= −12"
-              }
-            ]
-          ],
-          "lines": [
-            "Four debts of 3 make a debt of 12: you owe KES 12."
-          ]
-        }
-      ]
+        "full": "Full! −2 needs two."
+      }
     },
     {
-      "instruction": "Quick check.",
+      "instruction": "@point [[Pick]] the counters that show −3.",
       "check": {
-        "question": "Is 4 × (−3) positive or negative?",
         "choices": [
           {
-            "t": "Negative",
+            "t": "3 minus counters",
             "ok": true,
-            "why": "You owe money, so the answer is below zero. Different signs, answer negative."
+            "why": "Yes. Three lots of −1 make −3."
           },
           {
-            "t": "Positive",
-            "why": "Four debts do not turn into money. You owe KES 12, so it is negative."
+            "t": "3 plus counters",
+            "why": "Those show 3. A minus sign needs minus counters."
+          },
+          {
+            "t": "1 minus counter",
+            "why": "One minus counter is only −1."
           }
         ]
       }
     },
     {
-      "instruction": "What about two negatives? Look for a pattern. Press the buttons.",
-      "reveal": [
-        {
-          "button": "Start with a pattern",
-          "rows": [
-            [
-              {
-                "t": "3 × (−3) = −9"
-              }
-            ],
-            [
-              {
-                "t": "2 × (−3) = −6"
-              }
-            ],
-            [
-              {
-                "t": "1 × (−3) = −3"
-              }
-            ],
-            [
-              {
-                "t": "0 × (−3) = 0"
-              }
-            ]
-          ],
-          "lines": [
-            "Each line, the answer goes up by 3."
-          ]
-        }
-      ],
+      "instruction": "@tap Guess first. [[Make]] 3 groups of −2.",
       "big": [
         [
           {
-            "t": "(−4) × (−3) = ?"
-          }
-        ]
-      ]
-    },
-    {
-      "instruction": "Keep the pattern going.",
-      "check": {
-        "question": "What comes next? (−1) × (−3) = ?",
-        "choices": [
-          {
             "t": "3",
-            "ok": true,
-            "why": "The answers were going up by 3: after 0 comes 3."
+            "role": "num",
+            "id": "a"
           },
           {
-            "t": "−3",
-            "why": "The pattern goes up, not down. After 0 comes 3."
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "notes": [
+        {
+          "text": "groups",
+          "targets": [
+            "a"
+          ],
+          "side": "above",
+          "tilt": -5
+        },
+        {
+          "text": "in each group",
+          "targets": [
+            "b"
+          ],
+          "side": "below",
+          "tilt": 3,
+          "dist": 30
+        }
+      ],
+      "counters": {
+        "mode": "build",
+        "groups": 3,
+        "size": 2,
+        "sign": "neg",
+        "predict": [
+          "−6",
+          "6",
+          "1"
+        ],
+        "locked": "Locked in. Now tap the group {3} times.",
+        "done": "−6. You called it!",
+        "wrong": "You guessed {g}. Count them: {total}.",
+        "note": {
+          "text": "3 × (−2) = −6",
+          "side": "below",
+          "tone": "green",
+          "tilt": -3,
+          "dist": 40
+        },
+        "full": "Full! 3 groups only."
+      }
+    },
+    {
+      "instruction": "@tap Your turn. [[Build]] 2 × (−4).",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−4)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "counters": {
+        "mode": "check",
+        "groups": 2,
+        "size": 4,
+        "sign": "neg",
+        "predict": [
+          "−8",
+          "8",
+          "−2"
+        ],
+        "locked": "Now make the groups, then press Done.",
+        "done": "2 groups of −4 make −8.",
+        "wrong": "You guessed {g}. Count them: {total}."
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the sign you got.",
+      "big": [
+        [
+          {
+            "t": "3",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          },
+          {
+            "t": " = "
           },
           {
             "t": "−6",
-            "why": "That would be going down. The pattern goes up by 3."
+            "role": "num",
+            "id": "r"
           }
         ]
-      },
+      ],
+      "size": "sm",
+      "check": {
+        "question": "Plus times minus gave which sign?",
+        "choices": [
+          {
+            "t": "minus",
+            "ok": true,
+            "why": "Yes. Groups of minus counters stay minus."
+          },
+          {
+            "t": "plus",
+            "why": "Look at the counters. Every one was minus."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point Look down. [[Pick]] the next answer.",
+      "size": "sm",
       "big": [
         [
           {
-            "t": "0 × (−3) = 0"
+            "t": "2 × (−3) = −6",
+            "id": "p2"
           }
         ],
         [
           {
-            "t": "(−1) × (−3) = ?"
+            "t": "1 × (−3) = −3",
+            "id": "p1"
+          }
+        ],
+        [
+          {
+            "t": "0 × (−3) = 0",
+            "id": "p0"
+          }
+        ],
+        [
+          {
+            "t": "(−1) × (−3) = ?",
+            "id": "pm"
           }
         ]
-      ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "3",
+            "ok": true,
+            "why": "Yes. −6, −3, 0, then 3."
+          },
+          {
+            "t": "−3",
+            "why": "The answers go up: −6, −3, 0. Keep going up."
+          },
+          {
+            "t": "−4",
+            "why": "That adds −1 and −3. The sign here is times."
+          }
+        ],
+        "say": "Up by 3 each line. A plus!"
+      }
     },
     {
-      "instruction": "Keep going down the pattern. Press the button.",
-      "reveal": [
+      "instruction": "@drag Guess first. [[Swipe]] each group over.",
+      "big": [
+        [
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "notes": [
         {
-          "button": "Go on to (−4)",
-          "rows": [
-            [
-              {
-                "t": "(−1) × (−3) = 3"
-              }
-            ],
-            [
-              {
-                "t": "(−2) × (−3) = 6"
-              }
-            ],
-            [
-              {
-                "t": "(−3) × (−3) = 9"
-              }
-            ],
-            [
-              {
-                "t": "(−4) × (−3) = 12"
-              }
-            ]
+          "text": "flip 2 groups",
+          "targets": [
+            "a"
           ],
-          "lines": [
-            "The answers kept going up, so a negative times a negative is positive."
+          "side": "above",
+          "tilt": -5
+        },
+        {
+          "text": "of −3",
+          "targets": [
+            "b"
+          ],
+          "side": "below",
+          "tilt": 3,
+          "dist": 30
+        }
+      ],
+      "counters": {
+        "mode": "flip",
+        "groups": 2,
+        "size": 3,
+        "sign": "neg",
+        "predict": [
+          "6",
+          "−6",
+          "−5"
+        ],
+        "locked": "Locked in. Swipe each group sideways.",
+        "done": "6. You called it!",
+        "wrong": "You guessed {g}. Count them: {total}.",
+        "note": {
+          "text": "flipped to plus!",
+          "side": "below",
+          "tone": "green",
+          "tilt": -3,
+          "dist": 40
+        }
+      }
+    },
+    {
+      "instruction": "@drag Your turn. [[Make]] groups, then flip.",
+      "big": [
+        [
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "counters": {
+        "mode": "flip",
+        "make": true,
+        "groups": 3,
+        "size": 2,
+        "sign": "neg",
+        "predict": [
+          "−6",
+          "6",
+          "−5"
+        ],
+        "locked": "Make {3} groups of −2.",
+        "flip": "Now swipe each group over.",
+        "done": "6. Three flips, all plus.",
+        "wrong": "You guessed {g}. Count them: {total}.",
+        "full": "Full! 3 groups only."
+      }
+    },
+    {
+      "instruction": "@point When did you get plus? [[Pick]].",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "3 × (−2) = −6",
+            "id": "x"
+          }
+        ],
+        [
+          {
+            "t": "(−2) × (−3) = 6",
+            "id": "y"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "signs the same",
+            "ok": true,
+            "why": "Yes. Minus and minus gave plus."
+          },
+          {
+            "t": "signs different",
+            "why": "Plus and minus gave −6. That is minus."
+          },
+          {
+            "t": "any minus sign",
+            "why": "The top line has a minus sign, and its answer is minus."
+          }
+        ]
+      },
+      "rule": {
+        "text": "same signs: +\ndifferent signs: −",
+        "say": "That is the rule. You found it."
+      }
+    },
+    {
+      "instruction": "@point Test it. [[Pick]] the answer.",
+      "big": [
+        [
+          {
+            "t": "(−4)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "8",
+            "ok": true,
+            "why": "Yes. 4 × 2 = 8, and same signs give plus."
+          },
+          {
+            "t": "−8",
+            "why": "Two minus signs are the same signs. Same gives plus."
+          },
+          {
+            "t": "−6",
+            "why": "That is adding. This one is times."
+          },
+          {
+            "t": "−2",
+            "why": "That is taking away. This one is times."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point Three numbers. [[Start]] with two.",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "b"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "c"
+          }
+        ]
+      ],
+      "highlights": [
+        {
+          "targets": [
+            "a",
+            "b"
           ]
         }
-      ]
+      ],
+      "check": {
+        "question": "(−2) × (−3) = ?",
+        "choices": [
+          {
+            "t": "6",
+            "ok": true,
+            "why": "Yes. Same signs, so plus 6."
+          },
+          {
+            "t": "−6",
+            "why": "Same signs give plus."
+          },
+          {
+            "t": "−5",
+            "why": "That is adding. This one is times."
+          }
+        ]
+      }
     },
     {
-      "instruction": "Spot the mistake.",
+      "instruction": "@point Now finish it. [[Pick]].",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "6",
+            "role": "num",
+            "id": "a",
+            "tone": "green"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "notes": [
+        {
+          "text": "from the first two",
+          "targets": [
+            "a"
+          ],
+          "side": "above",
+          "tilt": -4,
+          "tone": "green"
+        }
+      ],
       "check": {
-        "question": "Which is right for (−4) × (−3)?",
         "choices": [
           {
             "t": "−12",
-            "why": "The pattern was going up and passed 0, so it cannot be −12."
+            "ok": true,
+            "why": "Yes. 6 × 2 = 12, and different signs give minus."
           },
           {
             "t": "12",
+            "why": "6 is plus and −2 is minus. Different gives minus."
+          },
+          {
+            "t": "4",
+            "why": "That is adding. This one is times."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point Adding now. [[Pick]] the answer.",
+      "big": [
+        [
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "−5",
             "ok": true,
-            "why": "Yes. Same signs, answer positive."
+            "why": "Yes. 2 minus counters and 3 more make 5 minus."
+          },
+          {
+            "t": "5",
+            "why": "No flipping here. We just put minus counters together."
+          },
+          {
+            "t": "6",
+            "why": "6 is for times. This one is adding."
+          }
+        ],
+        "say": "Adding minus counters stays minus."
+      },
+      "rule": {
+        "text": "the sign rule\nis not for +",
+        "say": "The sign rule is for times."
+      }
+    },
+    {
+      "instruction": "@point Is Brian right? [[Pick]] one.",
+      "check": {
+        "question": "Brian wrote (−4) × (−2) = −8.",
+        "choices": [
+          {
+            "t": "Right",
+            "why": "Check the signs. Both are minus, so they are the same."
+          },
+          {
+            "t": "Wrong",
+            "ok": true,
+            "why": "Yes. Same signs give plus: 8."
           }
         ]
       },
       "mistake": {
-        "wrong": "(−4) × (−3) = −12",
-        "note": "The pattern was going up, so it cannot be −12."
+        "wrong": "(−4) × (−2) = −8",
+        "note": "Same signs give plus, so it is 8."
       }
     },
     {
-      "instruction": "Here is the rule. Press the buttons.",
-      "reveal": [
+      "instruction": "@point [[Pick]] what Brian missed.",
+      "big": [
+        [
+          {
+            "t": "(−4)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "−8",
+            "role": "num",
+            "id": "r",
+            "tone": "red"
+          }
+        ]
+      ],
+      "size": "sm",
+      "check": {
+        "choices": [
+          {
+            "t": "two minus signs give plus",
+            "ok": true,
+            "why": "Yes. The groups flip to plus."
+          },
+          {
+            "t": "4 × 2 is not 8",
+            "why": "4 × 2 is 8. Look at the sign."
+          },
+          {
+            "t": "he should add",
+            "why": "The sign shown is times, so we multiply."
+          }
+        ]
+      }
+    },
+    {
+      "id": "plus-twin",
+      "twinOf": "not-plus-lure",
+      "instruction": "@point [[Pick]] the one with a plus answer.",
+      "check": {
+        "choices": [
+          {
+            "t": "4 × (−2)",
+            "why": "Different signs give minus."
+          },
+          {
+            "t": "(−3) × (−2)",
+            "ok": true,
+            "why": "Yes. Same signs give plus."
+          },
+          {
+            "t": "(−5) × 3",
+            "why": "Different signs give minus."
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-plus-lure",
+      "lure": true,
+      "instruction": "@point [[Pick]] the one that is NOT plus.",
+      "check": {
+        "choices": [
+          {
+            "t": "(−2) × (−4)",
+            "lure": true,
+            "why": "Same signs, so that is plus. We want NOT plus."
+          },
+          {
+            "t": "3 × 3",
+            "lure": true,
+            "why": "That is plus. We want NOT plus."
+          },
+          {
+            "t": "(−5) × 2",
+            "ok": true,
+            "why": "Yes. Different signs give minus."
+          }
+        ]
+      }
+    },
+    {
+      "id": "right-answer-twin",
+      "twinOf": "not-right-lure",
+      "instruction": "@point [[Pick]] the right answer.",
+      "big": [
+        [
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "9",
+            "ok": true,
+            "why": "Yes. 3 × 3 = 9, same signs give plus."
+          },
+          {
+            "t": "−9",
+            "why": "Same signs give plus."
+          },
+          {
+            "t": "−6",
+            "why": "That is adding. This one is times."
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-right-lure",
+      "lure": true,
+      "instruction": "@point [[Pick]] the one that is NOT right.",
+      "big": [
+        [
+          {
+            "t": "(−4)",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "8",
+            "lure": true,
+            "why": "That one is right. We want the one that is NOT right."
+          },
+          {
+            "t": "4 × 2",
+            "lure": true,
+            "why": "That also makes 8, so it is right. Find NOT right."
+          },
+          {
+            "t": "−8",
+            "ok": true,
+            "why": "Yes. Same signs give plus, so −8 is not right."
+          }
+        ]
+      }
+    },
+    {
+      "id": "all-twin",
+      "twinOf": "each-lure",
+      "instruction": "How many do 2 groups of −4 make?",
+      "check": {
+        "choices": [
+          {
+            "t": "−8",
+            "ok": true,
+            "why": "Yes. −4 and −4 make −8."
+          },
+          {
+            "t": "8",
+            "why": "The counters are minus, so the total is minus."
+          },
+          {
+            "t": "−2",
+            "why": "That adds 2 and −4. Count both groups of −4."
+          }
+        ]
+      }
+    },
+    {
+      "id": "each-lure",
+      "lure": true,
+      "instruction": "Each group is −3. What do 4 make?",
+      "check": {
+        "choices": [
+          {
+            "t": "−3",
+            "lure": true,
+            "why": "−3 is only one group. Count all 4 groups."
+          },
+          {
+            "t": "4",
+            "lure": true,
+            "why": "4 is the number of groups. We want the total."
+          },
+          {
+            "t": "−12",
+            "ok": true,
+            "why": "Yes. 4 groups of −3 make −12."
+          },
+          {
+            "t": "1",
+            "why": "That adds 4 and −3. Count 4 groups of −3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "3",
+            "role": "num",
+            "id": "a"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "b"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "−6",
+            "role": "num",
+            "id": "r"
+          }
+        ],
+        [
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "c"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "d"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "6",
+            "role": "num",
+            "id": "s"
+          }
+        ],
+        [
+          {
+            "t": "(−2)",
+            "role": "num",
+            "id": "e"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "(−3)",
+            "role": "num",
+            "id": "f"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "−5",
+            "role": "num",
+            "id": "t"
+          }
+        ]
+      ],
+      "recap": [
         {
-          "button": "The signs",
-          "rows": [
-            [
-              {
-                "t": "+ × + = +"
-              }
-            ],
-            [
-              {
-                "t": "− × − = +"
-              }
-            ],
-            [
-              {
-                "t": "+ × − = −"
-              }
-            ],
-            [
-              {
-                "t": "− × + = −"
-              }
-            ]
+          "text": "different signs: minus",
+          "targets": [
+            "r"
           ],
-          "lines": [
-            "Same signs give +. Different signs give −."
-          ]
+          "side": "above",
+          "tilt": -3
         },
         {
-          "button": "Method",
-          "rows": [
-            [
-              {
-                "t": "1. Multiply the sizes, ignoring the signs."
-              }
-            ],
-            [
-              {
-                "t": "2. Decide the sign."
-              }
-            ],
-            [
-              {
-                "t": "3. Write the answer."
-              }
-            ]
-          ]
+          "text": "same signs: plus",
+          "targets": [
+            "s"
+          ],
+          "highlight": [
+            "c",
+            "d",
+            "s"
+          ],
+          "tone": "green",
+          "side": "above",
+          "tilt": 2,
+          "show": 1
+        },
+        {
+          "text": "adding: no sign rule",
+          "targets": [
+            "t"
+          ],
+          "highlight": [
+            "e",
+            "f",
+            "t"
+          ],
+          "tone": "red",
+          "side": "above",
+          "tilt": -2,
+          "show": 2
         }
       ]
-    },
-    {
-      "instruction": "Use the rule.",
-      "check": {
-        "question": "(−5) × (−2): are the signs the same or different, and what is the answer?",
-        "choices": [
-          {
-            "t": "Same, so 10",
-            "ok": true,
-            "why": "5 × 2 = 10 and the signs are the same, so positive."
-          },
-          {
-            "t": "Same, so −10",
-            "why": "Same signs give a positive answer."
-          },
-          {
-            "t": "Different, so −7",
-            "why": "Both are negative so the signs are the same. Also, this is multiplying, not adding."
-          }
-        ]
-      }
-    },
-    {
-      "instruction": "When the rule does NOT apply.",
-      "check": {
-        "question": "The sign rule is for multiplying. What is (−4) + (−3)?",
-        "choices": [
-          {
-            "t": "−7",
-            "ok": true,
-            "why": "Adding two debts gives a bigger debt. The multiplying rule is not used when adding."
-          },
-          {
-            "t": "7",
-            "why": "Both are debts, so the answer is below zero."
-          },
-          {
-            "t": "12",
-            "why": "12 is what you get when you multiply them. This is adding."
-          }
-        ]
-      }
     }
   ],
   "youDoCheck": {
@@ -432,7 +1046,7 @@
         "failingStep": "INT-9.02/s1"
       }
     ],
-    "instruction": "Multiply. Type your answer, with a minus sign if it is negative."
+    "instruction": "@tap [[Multiply]]. Type your answer with its sign."
   },
   "weDo": [
     {
@@ -447,7 +1061,7 @@
         "-40.00",
         "−40.00"
       ],
-      "instruction": "Multiply. Type your answer, with a minus sign if it is negative."
+      "instruction": "@tap [[Multiply]]. Check the signs first."
     },
     {
       "prompt": "(−9) × (−4)",
@@ -459,7 +1073,7 @@
         "+36",
         "36.00"
       ],
-      "instruction": "Multiply. Type your answer, with a minus sign if it is negative."
+      "instruction": "@tap [[Multiply]]. Same signs or different?"
     },
     {
       "prompt": "(−3) × (−2) × (−5)",
@@ -473,7 +1087,7 @@
         "-30.00",
         "−30.00"
       ],
-      "instruction": "Multiply three numbers, two at a time. Type your answer."
+      "instruction": "@tap Three numbers. [[Multiply]] two at a time."
     }
   ],
   "mistakes": [

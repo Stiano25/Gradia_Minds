@@ -36,6 +36,7 @@ export interface ScreenChoice {
 
 export type TileColor = 'green' | 'yellow' | 'plum'
 export type NoteTone = 'plum' | 'green' | 'red'
+export type CounterSign = 'pos' | 'neg'
 
 /** A handwritten note with one arrow per target part. */
 export interface ScreenNote {
@@ -123,6 +124,29 @@ export interface IDoScreen {
     bounce?: string
     /** Note after joining (same base) or bouncing (different bases). */
     note?: TileNote
+  }
+  /** Plus and minus counters in groups. "tiles" as a note target means the counter tray. */
+  counters?: {
+    /** build: fill empty group boxes. check: pick plus or minus groups, then Done. flip: swipe each group over. */
+    mode: 'build' | 'check' | 'flip'
+    groups: number
+    size: number
+    /** Sign of the groups as made (before any flip). */
+    sign: CounterSign
+    /** Flip mode: the learner lays the groups before flipping them. */
+    make?: boolean
+    /** Guesses to lock in first; one of them is the total. */
+    predict?: string[]
+    locked?: string
+    /** Flip mode with make: instruction once all groups are laid. */
+    flip?: string
+    /** Instruction when finished and the guess matched (or there was none). */
+    done: string
+    /** Instruction for a wrong guess. {g} is the guess, {total} the total. */
+    wrong?: string
+    note?: TileNote
+    /** Hint when no more groups fit. */
+    full?: string
   }
   /** Notes shown once the layout has settled. */
   notes?: ScreenNote[]
