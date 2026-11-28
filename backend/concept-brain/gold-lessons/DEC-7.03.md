@@ -38,7 +38,7 @@ Family: Decimals (DEC) · Level 7.03 · Hard prerequisite: DEC-7.02 (multiply a 
 ## You do — rounds of 5 (illustration)
 - Easy: 0.2 × 0.3 (0.06)
 - Standard: 1.4 × 0.06 (0.084)
-- Exam-style: 3.6 × 0.25 (0.9), 0.06 × 0.15 (0.009)
+- Exam-style: "(a) Work out 0.45 × 0.12. (b) Hence, write down the value of 4.5 × 1.2. [3 marks]" (0.054; 5.4). Also 3.6 × 0.25 (0.9), 0.06 × 0.15 (0.009)
 
 ## Re-teach
 - **Diagram: hundredths grid.** Shade 4 tenth-columns across and 3 tenth-rows down on a 10 × 10 grid. The overlap is 12 of 100 squares = 0.12. Template: `decimalGrid`.

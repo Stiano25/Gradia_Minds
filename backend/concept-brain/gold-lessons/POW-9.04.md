@@ -24,7 +24,7 @@ Family: Powers and roots (POW) · Level 9.04 · Hard prerequisite: POW-9.03 (wri
 3. **12a⁷**
 
 ## You do (check) — typed
-**p⁴ × p³** Answer: **p⁷**. The player gives a ^ key. Accept "p^7", "p7", "p⁷".
+**p⁴ × p³** Answer: **p⁷**. The player gives a ^ key. Accept "p^7" and "p⁷" only. "p7" is not marked wrong: show a gentle nudge "Write the power with ^, like p^7" and let them retype (p7 reads as p × 7).
 - Right → skip to rounds. Wrong → mistake map → We do.
 
 ## We do
@@ -35,20 +35,22 @@ Family: Powers and roots (POW) · Level 9.04 · Hard prerequisite: POW-9.03 (wri
 ## You do — rounds of 5 (illustration)
 - Easy: 3⁴ × 3² (3⁶)
 - Standard: 5a³ × 2a⁴ (10a⁷)
-- Exam-style: "Simplify 3y² × 2y³ × y" (6y⁶), "2ⁿ × 2³ = 2⁸, find n" (5)
+- Exam-style: "(a) Simplify 3y² × 2y³ × y. (b) Given that 2ⁿ × 2³ = 2⁸, find the value of n. [3 marks]" (6y⁶; 5). Multi-step: "Simplify 4x³ × 3x² × x, then find its value when x = 2. [3 marks]" (12x⁶ = 768)
 
 ## Re-teach
-- **Diagram: count the factors.** A row of boxes: a a a | a a → five a's. Template: `powerChain`.
+- **Main: count the factors.** A row of boxes: a a a | a a → five a's. Always shown first. Template: `powerChain`.
 - **Test with small numbers.** 2² × 2³ = 4 × 8 = 32 = 2⁵, but 2⁶ = 64. A fast check for any law.
-- **Analogy: a row of 3 desks next to a row of 2 desks is a row of 5.** Adding rows, not multiplying them.
+- No analogy: none maps exactly onto index laws, so the lesson uses the factor count only.
 
 ## Mistake map
 | Wrong answer (for p⁴ × p³) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|
 | p¹² | multiplied the indices | s2 | POW-9.03 (meaning of an index) | "p⁴ is p·p·p·p. How many p's in total?" Do not mention (a³)² yet. |
-| 2p⁷ | added the bases or numbered them | s3 | POW-9.04 | "The base stays." |
-| p⁶ | used 4 + 3 − 1 or lost one | s2 | POW-9.03 | count the factors |
-| 6⁵ (for 2³ × 3² type questions) | combined different bases | s1 | POW-9.04 | "Bases differ, so work each out first." |
+| p⁴³ | wrote the indices side by side | s2 | POW-9.03 | "Count the p's: 4 and 3 more." |
+| 7p | added the indices and turned them into a coefficient | s3 | POW-9.03 | "The 7 counts how many p's, so it is a small number above p." |
+| 4⁷ (for 2³ × 2⁴) | multiplied the bases | s3 | POW-9.04 | "The base is the thing being repeated. It stays 2." |
+| 14 (for 2⁷ evaluated) | read 2⁷ as 2 × 7 | evaluate | POW-9.03 | "2⁷ means seven 2s multiplied." |
+| 6⁵ (for 2³ × 3²) | combined different bases | s1 | POW-9.04 | "Bases differ, so work each out first." |
 
 ## Wording variations
 "Simplify", "Write as a single power", "Express as one power of 2", "Find n", "Evaluate" (with a number base).

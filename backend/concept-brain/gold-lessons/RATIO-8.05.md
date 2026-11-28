@@ -37,7 +37,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.05 · Hard prer
 ## You do — rounds of 5 (illustration)
 - Easy: share 50 in the ratio 2 : 3 (20 and 30)
 - Standard: share KES 1,200 in the ratio 1 : 2 : 5
-- Exam-style: share KES 1,260 among A, B and C in the ratio 2 : 3 : 4 (280, 420, 560); "The ratio of boys to girls is 3 : 5. There are 240 learners. How many girls?" (150)
+- Exam-style: share KES 1,260 among A, B and C in the ratio 2 : 3 : 4 (280, 420, 560); "The ratio of boys to girls in a school is 3 : 5. There are 240 learners. (a) Find the number of girls. (b) 40% of the girls play football. How many girls play football? [4 marks]" (150; 60)
 
 
 ## Re-teach

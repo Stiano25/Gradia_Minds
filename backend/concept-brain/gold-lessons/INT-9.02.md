@@ -45,7 +45,7 @@ Family: Integers (INT) · Level 9.02 · Hard prerequisites: INT-9.01 (add and su
 ## You do — rounds of 5 (illustration)
 - Easy: 3 × (−4), (−2) × (−5)
 - Standard: (−12) × 6, (−8) × (−7)
-- Exam-style: (−15) × (−4) = 60; "A mobile-money fee takes KES 7 from a balance for each of 5 transactions. Write the total change." (5 × (−7) = −35)
+- Exam-style: (−15) × (−4) = 60. Multi-step: "A diver is at −5 m. She descends 3 m each minute for 4 minutes. (a) Write down the total change in depth. (b) Find her final depth. [3 marks]" (−12 m; −17 m)
 
 ## Re-teach
 - **Diagram: number-line jumps.** 3 × (−2): three jumps of 2 to the left from 0, landing on −6. For a negative multiplier, flip the direction of the whole jump. Template: `numberLineJumps`.
@@ -58,7 +58,7 @@ Family: Integers (INT) · Level 9.02 · Hard prerequisites: INT-9.01 (add and su
 | −42 | two negatives stay negative | s2 | INT-9.02 | "Look at the pattern: answers were going up." |
 | −13 | added | s1 | INT-9.01, ROOT-multiplication-as-repeated-addition | "The question says multiply." |
 | 1 | subtracted | s1 | INT-9.01 | same |
-| 36 or 48 etc. | times-table slip | s1 | ROOT-multiplication-facts | "Recheck 6 × 7." |
+| 48 (6 × 8) | times-table slip | s1 | ROOT-multiplication-facts | "Recheck 6 × 7." |
 
 ## Wording variations
 "Work out", "Find the product of −6 and −7", "Multiply", "What is −6 times −7", brackets and no brackets: 5(−3), (−5)(−3).

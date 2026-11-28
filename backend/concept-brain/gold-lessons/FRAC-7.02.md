@@ -37,7 +37,7 @@ Family: Fractions (FRAC) · Level 7.02 · Hard prerequisites: FRAC-7.01 (compare
 ## You do — rounds of 5 (illustration)
 - Easy: 1/4 + 2/4, then 1/2 + 1/4 (one denominator is a multiple of the other).
 - Standard: 2/3 + 1/5, 1 1/2 + 2 1/3.
-- Exam-style: 3 5/8 + 2 3/4 (answer 6 3/8), and a word question: "Wanjiru walks 3/4 km to school and 2/3 km to the shop. How far altogether?" (1 5/12 km).
+- Exam-style: "Work out 2 1/2 + 1 1/3 + 3/4, giving your answer as a mixed number. [3 marks]" (4 7/12). Word: "Wanjiru walks 3/4 km to school, then 2/3 km to the shop. How far does she walk altogether? [2 marks]" (1 5/12 km). Also 3 5/8 + 2 3/4 (6 3/8).
 
 ## Re-teach
 - **Diagram: fraction bars.** Two bars the same length; cut into halves and thirds, then both into sixths so pieces match, then count. Template: `fractionBars`.
@@ -49,8 +49,8 @@ Family: Fractions (FRAC) · Level 7.02 · Hard prerequisites: FRAC-7.01 (compare
 |---|---|---|---|---|
 | 5/7 | added tops and added bottoms | s1 | FRAC-7.02 | "Is 5/7 more than 3/4? Check on the bar." |
 | 5/12 | found 12 but did not rescale the tops | s2 | FRAC-7.01 (equivalent fractions) | "3/4 is not 3/12. What do you multiply top and bottom by?" |
-| 17/24 | multiplied the bottoms after finding LCM | s3 | FRAC-7.02 | "Bottom stays the same." |
-| 1 17/12 (mixed) | forgot to carry | s4 | ROOT-mixed-numbers-to-improper-fractions | "17/12 is more than one whole." |
+| 11/12 | rescaled 3/4 to 9/12 but left 2/3 as 2/12 | s2 | FRAC-7.01 | "Both fractions need the same bottom. What is 2/3 in twelfths?" |
+| 3 19/12 (for 2 3/4 + 1 5/6) | added wholes and fractions but did not carry | s4 | ROOT-mixed-numbers-to-improper-fractions | "19/12 is more than one whole. Move the extra whole across." |
 
 ## Wording variations
 "Add", "Find the sum of", "How much altogether", "What is 3/4 more than 2/3", "Give the answer as a mixed number" / "as an improper fraction".

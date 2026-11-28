@@ -42,7 +42,7 @@ Family: Whole numbers and factors (WHL) · Level 7.15 · Hard prerequisite: WHL-
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: LCM of 6 and 8 (24). Factorisations may be pre-filled.
 - Standard: LCM of 36 and 60 (180).
-- Exam-style: LCM of 84 and 90 (1260); "Write the LCM of 2² × 3 and 2 × 3² × 5 in index form" (2² × 3² × 5).
+- Exam-style: "(a) Express 84 and 90 as products of prime factors. (b) Hence find the LCM of 84 and 90. [3 marks]" (84 = 2² × 3 × 7, 90 = 2 × 3² × 5; 1260). Also "Write the LCM of 2² × 3 and 2 × 3² × 5 in index form" (2² × 3² × 5).
 Pool size, templates and answer checking belong to the question step.
 
 ## Re-teach (picked by the mistake)
