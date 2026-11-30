@@ -35,8 +35,24 @@ export type NextTaskResponse = {
   task: NextTaskPayload | null
 }
 
+/** Grade 7-9 recommender response: one concept-brain node. */
+export type NextNodeTask = {
+  nodeId: string | null
+  title?: string | null
+  familyId?: string | null
+  familyName?: string | null
+  grade?: number | null
+  reason?: 'continue' | 'fix_gap' | 'refresh' | 'next_new' | 'none'
+  step?: string | null
+  estimatedMinutes?: number | null
+  href?: string | null
+}
+
+const isNodeTask = (d: NextTaskResponse | NextNodeTask | null): d is NextNodeTask =>
+  !!d && 'nodeId' in d
+
 type QuestNextCardProps = {
-  data: NextTaskResponse | null
+  data: NextTaskResponse | NextNodeTask | null
   loading?: boolean
   error?: string | null
   showPickerLink?: boolean
@@ -187,10 +203,45 @@ export const QuestNextCard = ({
     )
   }
 
-  const task = data?.task
+  const node = isNodeTask(data) ? data : null
+  const response = data && !isNodeTask(data) ? data : null
+  const task = response?.task
+
+  if (node?.href) {
+    // Grade 7-9 concept-brain node: open our player, not the old lesson route.
+    const href = node.href
+    const label = node.reason === 'continue' ? 'Continue' : QUEST_COPY.start
+    const animationKey = animationKeyForSubjectName(node.familyName || 'mathematics')
+    return (
+      <HeroShell state="task" animationKey={animationKey}>
+        <div className="min-w-0 flex-1 pr-24 md:pr-0">
+          {intro}
+          <p className={`${nextCls} leading-snug text-white`}>
+            Next up: <b>{node.title}</b>
+            {node.familyName ? ` · ${node.familyName}` : ''}
+          </p>
+        </div>
+        <div className="flex flex-col gap-3 md:shrink-0 md:flex-row md:flex-wrap md:items-center md:gap-[calc(16_*_var(--ev-s))]">
+          <Link to={href} className={sunButtonClass}>
+            {label}
+            <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
+          </Link>
+          {showPickerLink ? (
+            <Link
+              to="/learner/lessons"
+              className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#FFD959]"
+            >
+              {QUEST_COPY.pick}
+            </Link>
+          ) : null}
+        </div>
+      </HeroShell>
+    )
+  }
+
   if (!task) {
-    const emptyMessage = data?.catalog?.subjectCount === 0
-      ? data.catalog.limitation || 'No lessons are ready for this grade yet.'
+    const emptyMessage = response?.catalog?.subjectCount === 0
+      ? response.catalog.limitation || 'No lessons are ready for this grade yet.'
       : hasOpenLessons
         ? QUEST_COPY.chooseAny
         : QUEST_COPY.done
