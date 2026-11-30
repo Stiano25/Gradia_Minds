@@ -79,6 +79,12 @@ const LearnerProgress = lazy(() =>
 const LearnPath = lazy(() =>
   import('@/pages/learner/LearnPath').then((m) => ({ default: m.LearnPath }))
 )
+const LessonPlayerPage = lazy(() =>
+  import('@/pages/learner/player/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerPage }))
+)
+const LessonPlayerIndex = lazy(() =>
+  import('@/pages/learner/player/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerIndex }))
+)
 const ParentDashboard = lazy(() =>
   import('@/pages/parent/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 )
@@ -401,6 +407,22 @@ function App() {
           element={
             <ProtectedRoute requiredRole="learner">
               <SubscriptionRequired />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/learner/player"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <LessonPlayerIndex />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/learner/player/:nodeId"
+          element={
+            <ProtectedRoute requiredRole="learner">
+              <LessonPlayerPage />
             </ProtectedRoute>
           }
         />

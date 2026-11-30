@@ -1,0 +1,416 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { AnswerInput } from './AnswerInput'
+import { StepBoxes } from './StepBoxes'
+import { Dock } from './Dock'
+import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
+import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
+import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
+
+interface Props {
+  node: PlayerNode
+  index: PlayerIndexEntry[]
+}
+
+const primary =
+  'h-12 w-full rounded-xl bg-[#05BE55] px-4 text-base font-semibold text-white active:bg-[#038A43]'
+const secondary =
+  'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 text-base font-semibold text-[#038A43] flex items-center justify-center'
+
+const BAND_LABEL = { easy: 'Easy', standard: 'Standard', exam: 'Exam-style' } as const
+
+function FeedbackBox({ f }: { f: Feedback | null }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [f])
+  if (!f) return null
+  const tone =
+    f.kind === 'correct'
+      ? 'bg-[#E7F9EE] border-[#05BE55]'
+      : f.kind === 'nudge'
+        ? 'bg-[#FFF8E1] border-[#FFC81E]'
+        : 'bg-[#FFF8E1] border-[#FFC81E]'
+  return (
+    <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
+      className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
+      {f.wrote?.trim() && (
+        <p className="text-sm">You wrote {pp(f.wrote.trim().replace(/\.+$/, ''))}.</p>
+      )}
+      {f.did && (
+        <p className="text-sm font-semibold">
+          The slip: {pp(f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, ''))}.
+        </p>
+      )}
+      <p>{pp(f.text)}</p>
+    </div>
+  )
+}
+
+export function LessonPlayer({ node, index }: Props) {
+  const p = useLessonPlayer(node, index)
+  const topRef = useRef<HTMLDivElement>(null)
+  const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!dockEl || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => rootRef.current?.style.setProperty('--dock-h', `${dockEl.offsetHeight}px`))
+    ro.observe(dockEl)
+    return () => ro.disconnect()
+  }, [dockEl])
+  useEffect(() => {
+    topRef.current?.scrollIntoView?.({ block: 'start' })
+  }, [p.phase, p.round?.idx])
+
+  const prereqEntry = (id: string | null) => (id ? index.find((e) => e.nodeId === id) : undefined)
+  const failedSteps = p.round?.failedSteps ?? []
+  const showSteps = p.phase !== 'intro'
+
+  const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
+  const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
+  const ext = p.round?.inExt ? p.round.ext : null
+  const curQ = ext ? ext.q : p.round?.current
+  const curKeys = ext ? ext.node.keys : node.keys
+  const prereqHas = p.hasBundle(node.prereqNodeId)
+  const nextHas = p.hasBundle(node.nextNodeId)
+  const friendly = (t: string | null | undefined, id: string | null | undefined) =>
+    t && !/^ROOT/i.test(t) ? t : id && !/^ROOT/i.test(id) && prereqEntry(id)?.title ? prereqEntry(id)?.title : 'an earlier skill'
+  const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
+  const idoLines = node.iDo.lines.slice(0, p.iDoShown)
+  const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
+
+  return (
+    <div ref={rootRef} className="fixed inset-0 z-[110] overflow-y-auto bg-[#E7F9EE]">
+    <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-4 font-sans text-[#14111F] md:min-h-0 md:pb-10">
+    <div className="flex-1 pb-3">
+      <div className="flex items-center justify-between gap-3">
+        <Link to="/learner/player" className="flex min-h-[44px] items-center text-sm text-[#14111F]">
+          {'\u2715'} Exit
+        </Link>
+        <span className="text-xs text-gray-500">{node.nodeId}</span>
+      </div>
+      <div
+        className="mb-4 h-2 w-full overflow-hidden rounded-full bg-gray-200"
+        role="progressbar"
+        aria-valuenow={Math.round(p.progress)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div className="h-full bg-[#05BE55] transition-all duration-300" style={{ width: `${p.progress}%` }} />
+      </div>
+
+      {showSteps && (
+        <div className="mb-4">
+          <StepBoxes steps={node.steps} active={p.activeStep} failed={failedSteps} />
+        </div>
+      )}
+
+      {p.phase === 'intro' && (
+        <section>
+          <h1 className="text-2xl font-semibold">{pp(node.title)}</h1>
+          <p className="mt-3 text-base">
+            In this lesson: {pp(node.steps.map((st) => st.label.replace(/[.\s]+$/, '').replace(/^./, (c) => c.toLowerCase())).join(', then '))}.
+          </p>
+          <h2 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-[#038A43]">The steps</h2>
+          <StepBoxes steps={node.steps} />
+          <Dock el={dockEl}>
+            <button type="button" className={primary} onClick={p.begin}>
+              Start
+            </button>
+            {p.checked && (
+              <button type="button" className={secondary} onClick={p.skipToRounds}>
+                Skip to practice
+              </button>
+            )}
+          </Dock>
+        </section>
+      )}
+
+      {p.phase === 'iDo' && (
+        <section
+          onClick={(e) => {
+            if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
+          }}
+        >
+          <h2 className="text-xl font-semibold">{pp(node.iDo.heading)}</h2>
+          <ul className="mt-3 space-y-2">
+            {idoLines.map((l, i) => (
+              <li
+                key={i}
+                className={
+                  l.kind === 'say'
+                    ? 'text-base'
+                    : l.kind === 'work'
+                      ? 'rounded-lg bg-gray-100 p-2 font-mono text-base'
+                      : 'rounded-lg bg-[#E7F9EE] p-2 text-lg font-semibold text-[#038A43]'
+                }
+              >
+                {pp(l.text)}
+              </li>
+            ))}
+          </ul>
+          {mistakeVisible && node.iDo.mistake && (
+            <div className="mt-4 rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#14111F]">A common mistake</p>
+              <p className="mt-1 text-lg line-through decoration-2">{pp(node.iDo.mistake.wrong)}</p>
+              <p className="mt-1 text-sm">{pp(node.iDo.mistake.note)}</p>
+            </div>
+          )}
+          <Dock el={dockEl}>
+            <button type="button" className={primary} onClick={p.nextIDo}>
+              {p.iDoShown >= p.iDoTotal ? 'Your turn' : 'Next'}
+            </button>
+            {p.iDoShown < p.iDoTotal && (
+              <button
+                type="button"
+                className="flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
+                onClick={p.showAllIDo}
+              >
+                {p.auto ? 'Skip' : 'Show all'}
+              </button>
+            )}
+            {p.iDoShown >= p.iDoTotal && (
+              <button
+                type="button"
+                className="flex h-11 w-full items-center justify-center text-sm text-[#038A43] underline"
+                onClick={p.replayIDo}
+              >
+                Replay
+              </button>
+            )}
+          </Dock>
+        </section>
+      )}
+
+      {p.phase === 'youDo' && (
+        <section>
+          <p className="mb-3 text-lg">{pp(node.youDoCheck.prompt)}</p>
+          <AnswerInput
+            value={p.input}
+            onChange={p.setInput}
+            onSubmit={p.submit}
+            keys={node.keys}
+            form={node.youDoCheck.form}
+            disabled={p.locked}
+            prompt={node.youDoCheck.prompt}
+            feedback={<FeedbackBox f={p.feedback} />}
+            collapse={collapseKeys}
+            onRetry={() => p.setInput(p.input)}
+            dockEl={dockEl}
+          />
+          {p.locked && (
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.next}>
+                Work through it together
+              </button>
+            </Dock>
+          )}
+        </section>
+      )}
+
+      {p.phase === 'confirm' && (
+        <section>
+          <h2 className="text-xl font-semibold">
+            {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
+          </h2>
+          <Dock el={dockEl}>
+            <button type="button" className={primary} onClick={p.continueFromConfirm}>
+              Continue
+            </button>
+          </Dock>
+        </section>
+      )}
+
+      {(p.phase === 'weDo' || p.phase === 'practice') && weItem && (
+        <section>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
+            {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
+          </h2>
+          <p className="mb-3 mt-1 text-lg">{pp(weItem.prompt)}</p>
+          {weItem.answer === null ? (
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.next}>
+                Next
+              </button>
+            </Dock>
+          ) : (
+            <>
+              <AnswerInput
+                value={p.input}
+                onChange={p.setInput}
+                onSubmit={p.submit}
+                keys={node.keys}
+                disabled={p.locked}
+                prompt={weItem.prompt}
+                feedback={<FeedbackBox f={p.feedback} />}
+                collapse={collapseKeys}
+                onRetry={() => p.setInput(p.input)}
+                dockEl={dockEl}
+              />
+              {p.locked && (
+                <Dock el={dockEl}>
+                  <button type="button" className={primary} onClick={p.next}>
+                    {p.phase === 'practice'
+                      ? p.practiceIdx + 1 >= weTotal
+                        ? 'Back to the question'
+                        : 'Next'
+                      : p.weIdx + 1 >= weTotal
+                        ? 'Start practice'
+                        : 'Next'}
+                  </button>
+                </Dock>
+              )}
+            </>
+          )}
+        </section>
+      )}
+
+      {p.phase === 'round' && p.round && curQ && (
+        <section>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
+            {ext
+              ? `${ext.kind === 'probe' ? 'Probe' : 'Review'}: ${pp(ext.node.title)}`
+              : `Question ${p.round.idx + 1} of ${p.roundSize}`}
+          </h2>
+          <p className="mb-3 mt-1 whitespace-pre-line text-lg">{pp(curQ.prompt)}</p>
+          <AnswerInput
+            key={ext ? 'ext' : curQ.id}
+            value={p.input}
+            onChange={p.setInput}
+            onSubmit={p.submit}
+            keys={curKeys}
+            form={curQ.form}
+            disabled={p.locked}
+            prompt={curQ.prompt}
+            feedback={<FeedbackBox f={p.feedback} />}
+            collapse={collapseKeys}
+            onRetry={() => p.setInput(p.input)}
+            dockEl={dockEl}
+          />
+          {p.locked && (
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.next}>
+                {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'
+                  ? 'See results'
+                  : ext && ext.kind === 'probe'
+                    ? 'See results'
+                    : 'Next'}
+              </button>
+              {p.practiceAvailable && (
+                <button type="button" className={secondary} onClick={p.startPractice}>
+                  Practise this step
+                </button>
+              )}
+            </Dock>
+          )}
+        </section>
+      )}
+
+      {p.phase === 'stepDown' && (
+        <section className="rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-4">
+          <h2 className="text-xl font-semibold">Let us go back a step</h2>
+          {p.prereqId ? (
+            (() => {
+              const title = friendly(
+                prereqEntry(p.prereqId)?.title ?? (p.prereqId === node.prereqNodeId ? node.prereqTitle : null),
+                null
+              )
+              return prereqEntry(p.prereqId) ? (
+                <p className="mt-2">
+                  This one builds on <strong>{pp(title ?? '')}</strong>. A quick look there will help.
+                </p>
+              ) : (
+                <p className="mt-2">
+                  <strong>{pp(title!.replace(/^./, (c) => c.toUpperCase()))}</strong> is coming soon. Keep practising here for now.
+                </p>
+              )
+            })()
+          ) : (
+            <p className="mt-2">Take a short break from this one and try again later.</p>
+          )}
+          <Dock el={dockEl}>
+            {p.prereqId && prereqEntry(p.prereqId) && (
+              <Link to={`/learner/player/${p.prereqId}`} className={primary + ' flex items-center justify-center'}>
+                Open that lesson
+              </Link>
+            )}
+            <button type="button" className={secondary} onClick={p.continueAfterStepDown}>
+              Keep practising here
+            </button>
+          </Dock>
+        </section>
+      )}
+
+      {p.phase === 'summary' && (
+        <section>
+          <h2 className="text-2xl font-semibold">
+            {p.round ? p.round.score : 0} out of {p.roundSize}
+          </h2>
+          {p.round && (
+            <p className="mt-2 text-base">
+              Highest level reached: <strong>{BAND_LABEL[p.round.maxBand]}</strong>
+            </p>
+          )}
+          <ol className="mt-4 flex flex-wrap gap-2" aria-label="Steps this round">
+            {node.steps.map((st, i) => {
+              const n = p.round?.missCounts[st.id] ?? 0
+              return (
+                <li
+                  key={st.id}
+                  aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'no misses' : `${n} ${n === 1 ? 'miss' : 'misses'}`}`}
+                  className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold ${
+                    n === 0 ? 'border-[#05BE55] bg-[#E7F9EE] text-[#038A43]' : 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F]'
+                  }`}
+                >
+                  {i + 1} {n === 0 ? '\u2713' : `\u2717 ${n}`}
+                </li>
+              )
+            })}
+          </ol>
+          {failedSteps.length > 0 && (
+            <div className="mt-3">
+              <p className="text-base">Steps to look at again:</p>
+              <ul className="mt-2 list-disc pl-5">
+                {failedSteps.map((id) => {
+                  const i = node.steps.findIndex((x) => x.id === id)
+                  return <li key={id}>{i >= 0 ? `Step ${i + 1}: ${pp(node.steps[i].label)}` : id}</li>
+                })}
+              </ul>
+            </div>
+          )}
+          {p.carry === 'probe' && (
+            <p className="mt-4 text-base">
+              {nextHas
+                ? `Strong round. Next round has one question from ${pp(node.nextNodeTitle ?? 'the next lesson')}.`
+                : node.nextNodeTitle
+                  ? `Next up: ${pp(node.nextNodeTitle)}. Coming soon.`
+                  : null}
+            </p>
+          )}
+          {p.carry === 'review' && (
+            <p className="mt-4 text-base">
+              {prereqHas
+                ? `Next round starts with a quick review of ${friendly(node.prereqTitle, node.prereqNodeId)}.`
+                : `Review of ${friendly(node.prereqTitle, node.prereqNodeId)} is coming soon.`}
+            </p>
+          )}
+          <Dock el={dockEl}>
+            <button type="button" className={primary} onClick={p.another}>
+              Another round
+            </button>
+            <Link to="/learner/player" className={secondary}>
+              Back
+            </Link>
+          </Dock>
+        </section>
+      )}
+    </div>
+    <div
+      ref={setDockEl}
+      className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0"
+    />
+    </div>
+    </div>
+  )
+}
