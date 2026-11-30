@@ -12,6 +12,14 @@ import {
 } from '../controllers/learnerController.js';
 import { getProgressReport } from '../controllers/progressReportController.js';
 import { getLessonChoices, getNextTask } from '../controllers/nextTaskController.js';
+import {
+  getLesson,
+  getLessonCatalog,
+  getLessonFamilyCertificate,
+  postLessonAnswer,
+  postLessonSelection,
+  postLessonStart
+} from '../controllers/lessonChooserController.js';
 import { getLearnerPath } from '../controllers/pathController.js';
 import { getPathNext, getPathMap, postPathRound, postPathReview, postPathWhy } from '../controllers/stepPathController.js';
 import { getRewards } from '../controllers/rewardsController.js';
@@ -41,6 +49,12 @@ router.get('/skill-mastery', getSkillMastery);
 router.get('/progress-report', getProgressReport);
 router.get('/next-task', getNextTask);
 router.get('/lesson-choices', getLessonChoices);
+router.get('/lesson-catalog', getLessonCatalog);
+router.post('/lesson-selections', postLessonSelection);
+router.get('/family-certificate', getLessonFamilyCertificate);
+router.get('/lessons/:lessonId', getLesson);
+router.post('/lessons/:lessonId/start', postLessonStart);
+router.post('/lessons/:lessonId/answer', postLessonAnswer);
 router.get('/path', getLearnerPath);
 router.get('/path/next', getPathNext);
 router.get('/path/map', getPathMap);

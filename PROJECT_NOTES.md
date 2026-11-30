@@ -90,3 +90,10 @@ Open product decisions:
 - Agreed: the learner dashboard shows one recommended lesson for Grades 1–3 too, replacing the guided journey board there. The lesson picker remains available; `/learner/learn` stays accessible from Learn.
 - Implemented first slice: continue a started, unfinished lesson before selecting the first unlocked lesson in current CBC order. Mastery/attempt history no longer auto-skips lessons.
 - Still open: real school-week sequence across families (CBC fallback still gates by family); gap detection/remediation and return-to-stuck lesson; lesson refresh scheduling; background-only level check; evidence signals and learner check-ins. Do not treat these as implemented.
+
+## Database lesson chooser (30 Nov 2026)
+- `/learner/lessons` now lists approved lessons by the learner's grade by default, with earlier/next grade navigation, family grouping, ladder order, and Recommended / Continue / Mastered marks only. Grades are derived from approved lesson data.
+- Lesson cards remain open. Unfinished hard prerequisites trigger a warning with “Do that first” / “Start anyway”; each choice is recorded. The selected lesson opens at `/learner/lessons/:id` in the database lesson player.
+- The player exposes no answer keys on GET, records answers and mastery evidence, and updates lesson progress. Family certificates are downloadable SVGs and are offered only after every lesson in that family is mastered.
+- Apply `backend/database/migration_learner_lesson_picker.sql` manually in Supabase before using the catalog/player; do not assume the tables exist until it is applied.
+- Open: there is no school-week ordering field yet, so family order uses existing CBC ordering; agree on the source/field with Stiano before claiming school order. No reliable school-year boundary/trigger exists, so end-of-year grade accomplishments remain unimplemented.
