@@ -8,7 +8,7 @@
  * lands, only that function changes.
  */
 import { getNode, getFamily, ladder, prerequisites } from '../../concept-brain/index.js';
-import { getPlayableNodes, sortBySchoolOrder, recommendNodeTask } from './nodeRecommenderService.js';
+import { getPlayableNodes, sortBySchoolOrder, recommendNodeTask, playableNodeIds } from './nodeRecommenderService.js';
 import { getNodeLevels as defaultGetNodeLevels } from './nodeLevelsService.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
 import { getDbClient } from '../../config/supabase.js';
@@ -28,7 +28,7 @@ const isStartedNotLearned = (entry) => !!entry && typeof entry?.level === 'numbe
 export const unlearnedHardPrerequisites = (nodeId, levels = {}) =>
   prerequisites(nodeId, { type: 'hard' })
     .map((edge) => edge.from)
-    .filter((id) => getNode(id) && !isLearned(levels[id]))
+    .filter((id) => playableNodeIds.has(id) && getNode(id) && !isLearned(levels[id]))
     .map((id) => ({ nodeId: id, title: getNode(id).name }));
 
 const toChoice = (node, levels, recommendedNodeId) => ({
@@ -48,21 +48,19 @@ export const listNodeCatalog = async (learnerId, ownGrade, options = {}) => {
   const levels = await getLevels(learnerId);
   const gradeNumber = parseGradeNumber(ownGrade);
 
-  // Only playable nodes (kind node/refresher, onMainPath, has a lesson) in this grade.
-  const playable = getPlayableNodes().filter((node) => node.grade === gradeNumber);
+  // All playable nodes across grades 7-9, in school order (grade first, then
+  // each family's position in nodes.json).
+  const playable = getPlayableNodes().filter((node) => node.grade >= 7 && node.grade <= 9);
+  const ordered = sortBySchoolOrder(playable);
 
-  // Group by family.
-  const byFamily = new Map();
-  for (const node of playable) {
-    if (!byFamily.has(node.familyId)) byFamily.set(node.familyId, []);
-    byFamily.get(node.familyId).push(node);
+  // Group by grade, then family, keeping the school-order position of each
+  // family's first node. A Map preserves first-seen order.
+  const grouped = new Map();
+  for (const node of ordered) {
+    const key = `${node.grade}:${node.familyId}`;
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(node);
   }
-
-  // Order families by the same placeholder school order the recommender uses:
-  // the order of each family's first node in nodes.json.
-  const familyIds = [...byFamily.keys()];
-  const representatives = familyIds.map((id) => byFamily.get(id)[0]);
-  const orderedFamilyIds = sortBySchoolOrder(representatives).map((node) => node.familyId);
 
   const recommended = await recommendNodeTask(learnerId, gradeNumber, {
     getLevels: async () => levels
@@ -70,13 +68,12 @@ export const listNodeCatalog = async (learnerId, ownGrade, options = {}) => {
   const recommendedNodeId = recommended && recommended.nodeId ? recommended.nodeId : null;
 
   const lessons = [];
-  for (const familyId of orderedFamilyIds) {
+  for (const nodes of grouped.values()) {
     // Inside a family, keep level order from ladder(familyId).
+    const familyId = nodes[0].familyId;
     const ladderIndex = new Map(ladder(familyId).map((node, index) => [node.id, index]));
-    const nodes = byFamily
-      .get(familyId)
-      .sort((a, b) => (ladderIndex.get(a.id) ?? 0) - (ladderIndex.get(b.id) ?? 0));
-    for (const node of nodes) {
+    const familyNodes = nodes.sort((a, b) => (ladderIndex.get(a.id) ?? 0) - (ladderIndex.get(b.id) ?? 0));
+    for (const node of familyNodes) {
       lessons.push(toChoice(node, levels, recommendedNodeId));
     }
   }
@@ -101,12 +98,11 @@ export const recordNodeSelection = async ({
     throw new TypeError('Invalid lesson selection');
   }
 
-  const selectedNode = getNode(nodeId);
-  if (!selectedNode) {
+  if (!playableNodeIds.has(nodeId)) {
     throw Object.assign(new Error('Lesson not found'), { code: 'LESSON_NOT_FOUND' });
   }
   const destination = destinationNodeId || nodeId;
-  if (!getNode(destination)) {
+  if (!playableNodeIds.has(destination)) {
     throw Object.assign(new Error('Destination lesson not found'), { code: 'LESSON_NOT_FOUND' });
   }
   if (decision === 'do_first' && !destinationNodeId) {

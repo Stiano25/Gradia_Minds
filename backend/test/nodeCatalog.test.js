@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import {
   listNodeCatalog,
   unlearnedHardPrerequisites,
-  getNodeFamilyCertificate
+  getNodeFamilyCertificate,
+  recordNodeSelection
 } from '../learner/services/nodeCatalogService.js';
+import { playableNodeIds } from '../learner/services/nodeRecommenderService.js';
 import { getLessonCatalog, lessonCatalogResolvers } from '../learner/controllers/lessonChooserController.js';
 
 const noLevels = async () => ({});
@@ -33,11 +35,18 @@ test('grade filter: a Grade 7 learner sees only grades 7, 8 and 9', async () => 
   assert.deepEqual(catalog.grades, ['7', '8', '9']);
 });
 
-test('family grouping and order: Grade 7 playable nodes grouped by family in school order', async () => {
+test('a Grade 7 learner catalog contains lessons from grades 7, 8 and 9', async () => {
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
 
-  assert.deepEqual(catalog.lessons.map((lesson) => lesson.nodeId), ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03']);
-  assert.deepEqual(catalog.lessons.map((lesson) => lesson.familyName), [
+  assert.deepEqual([...new Set(catalog.lessons.map((lesson) => lesson.grade))].sort(), ['7', '8', '9']);
+});
+
+test('family grouping and order: Grade 7 playable nodes grouped by family in school order', async () => {
+  const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
+  const grade7 = catalog.lessons.filter((lesson) => lesson.grade === '7');
+
+  assert.deepEqual(grade7.map((lesson) => lesson.nodeId), ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03']);
+  assert.deepEqual(grade7.map((lesson) => lesson.familyName), [
     'Whole numbers and factors',
     'Fractions',
     'Decimals'
@@ -45,31 +54,29 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
 });
 
 test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => {
-  const grade8 = await listNodeCatalog('learner-8', '8', { getLevels: noLevels });
-  assert.deepEqual(grade8.lessons.map((lesson) => lesson.nodeId), ['RATIO-8.05']);
+  const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
 
-  const grade9 = await listNodeCatalog('learner-9', '9', { getLevels: noLevels });
-  assert.deepEqual(grade9.lessons.map((lesson) => lesson.nodeId), ['INT-9.02', 'POW-9.04']);
+  assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '8').map((lesson) => lesson.nodeId), ['RATIO-8.05']);
+  assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '9').map((lesson) => lesson.nodeId), ['INT-9.02', 'POW-9.04']);
 
   // WHL-7.01 is a real Grade 7 node but has no lesson today, so it must not appear.
-  const grade7 = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
-  assert.ok(!grade7.lessons.some((lesson) => lesson.nodeId === 'WHL-7.01'));
+  assert.ok(!catalog.lessons.some((lesson) => lesson.nodeId === 'WHL-7.01'));
 });
 
-test('hard-vs-soft warning: hard prerequisites warn, soft links never do', () => {
-  // FRAC-7.02 has two hard prerequisites (FRAC-7.01 and WHL-7.15).
+test('hard-vs-soft warning: only playable hard prerequisites warn; soft links never do', () => {
+  // FRAC-7.02's hard prereqs are FRAC-7.01 (no lesson yet) and WHL-7.15 (playable).
+  // Only the playable one is returned.
   const hard = unlearnedHardPrerequisites('FRAC-7.02', {});
-  assert.deepEqual(hard.map((prereq) => prereq.nodeId).sort(), ['FRAC-7.01', 'WHL-7.15']);
+  assert.deepEqual(hard.map((prereq) => prereq.nodeId), ['WHL-7.15']);
 
-  // FRAC-7.01 has a hard root prerequisite and a soft link from WHL-7.15.
-  // The soft link must never appear in the warning list.
+  // FRAC-7.01 has a hard root prerequisite (not playable) and a soft link from
+  // WHL-7.15 (playable). Neither warns: roots are not playable, soft is not hard.
   const frac = unlearnedHardPrerequisites('FRAC-7.01', {});
-  assert.deepEqual(frac.map((prereq) => prereq.nodeId), ['ROOT-equivalent-fractions']);
-  assert.ok(!frac.some((prereq) => prereq.nodeId === 'WHL-7.15'));
+  assert.deepEqual(frac, []);
 });
 
 test('a learned hard prerequisite does not warn', () => {
-  const levels = { 'FRAC-7.01': { level: 1 }, 'WHL-7.15': { level: 1 } };
+  const levels = { 'WHL-7.15': { level: 1 } };
   assert.deepEqual(unlearnedHardPrerequisites('FRAC-7.02', levels), []);
 });
 
@@ -120,6 +127,26 @@ test('family certificate fails for a family with no playable node in the grade',
   await assert.rejects(
     () => getNodeFamilyCertificate('learner-1', '8', 'WHL', { getLevels: noLevels }),
     (error) => error.code === 'FAMILY_NOT_FOUND'
+  );
+});
+
+test('every prerequisite returned is playable', () => {
+  const playableIds = ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03', 'RATIO-8.05', 'INT-9.02', 'POW-9.04'];
+  for (const id of playableIds) {
+    for (const prereq of unlearnedHardPrerequisites(id, {})) {
+      assert.ok(playableNodeIds.has(prereq.nodeId), `${id} prereq ${prereq.nodeId} must be playable`);
+    }
+  }
+});
+
+test('recordNodeSelection rejects a non-playable id without touching the database', async () => {
+  await assert.rejects(
+    () => recordNodeSelection({ learnerId: 'learner-1', nodeId: 'WHL-7.01', decision: 'open' }),
+    (error) => error.code === 'LESSON_NOT_FOUND'
+  );
+  await assert.rejects(
+    () => recordNodeSelection({ learnerId: 'learner-1', nodeId: 'WHL-7.15', destinationNodeId: 'WHL-7.13', decision: 'do_first' }),
+    (error) => error.code === 'LESSON_NOT_FOUND'
   );
 });
 

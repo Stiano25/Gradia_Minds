@@ -156,12 +156,12 @@ export const LessonCatalog = () => {
       setBusy(true)
       setNotice(null)
       if (isGrade7to9) {
-        await api.learner.recordNodeSelection({
+        api.learner.recordNodeSelection({
           nodeId: lesson.id,
           destinationNodeId: destinationId,
           decision,
           selectedGrade: grade,
-        })
+        }).catch(() => {})
       } else {
         await api.learner.recordLessonSelection({
           lessonId: lesson.id,
