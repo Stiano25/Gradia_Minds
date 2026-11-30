@@ -1,0 +1,1551 @@
+{
+  "nodeId": "POW-9.04",
+  "seed": 772444707,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.04/s1",
+    "POW-9.04/s2",
+    "POW-9.04/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.04/m1",
+      "did": "multiplied the indices",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "p^4 is p·p·p·p. Count how many p's there are in total."
+    },
+    {
+      "id": "POW-9.04/m2",
+      "did": "wrote the indices side by side",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "Count the letters: some here, some more there. Add the counts."
+    },
+    {
+      "id": "POW-9.04/m3",
+      "did": "turned the added index into a coefficient",
+      "step": "POW-9.04/s3",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "The number of letters is a small raised number above the letter, not a number in front."
+    },
+    {
+      "id": "POW-9.04/m4",
+      "did": "multiplied the bases",
+      "step": "POW-9.04/s3",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "The base is the thing being repeated. It stays the same."
+    },
+    {
+      "id": "POW-9.04/m5",
+      "did": "read a power as base × index",
+      "step": "POW-9.04/s3",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "2^5 means five 2s multiplied together, not 2 × 5."
+    },
+    {
+      "id": "POW-9.04/m6",
+      "did": "combined different bases",
+      "step": "POW-9.04/s1",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "The bases are different, so the law does not apply. Work out each power first."
+    },
+    {
+      "id": "POW-9.04/m7",
+      "did": "added the coefficients instead of multiplying",
+      "step": "POW-9.04/s3",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "The numbers in front are multiplied: 3 × 4, not 3 + 4."
+    },
+    {
+      "id": "POW-9.04/m8",
+      "did": "forgot a letter on its own has index 1",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "a on its own is a^1. Count it."
+    },
+    {
+      "id": "POW-9.04/m9",
+      "did": "added the indices instead of subtracting to find the missing one",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "The indices on the left add up to the index on the right. Work backwards."
+    },
+    {
+      "id": "POW-9.04/m10",
+      "did": "used the total index as the missing one",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "The known index also counts. How many are still missing?"
+    },
+    {
+      "id": "POW-9.04/m11",
+      "did": "multiplied the total index by the known index",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "The indices add up, they are not multiplied."
+    },
+    {
+      "id": "POW-9.04/m12",
+      "did": "times-table slip in the multiplication",
+      "step": "POW-9.04/s3",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "Recheck the multiplication."
+    },
+    {
+      "id": "POW-9.04/m13",
+      "did": "added only two of the indices",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "There are three powers. Add all three indices."
+    },
+    {
+      "id": "POW-9.04/m14",
+      "did": "raised the coefficient and the letter together to the power",
+      "step": "POW-9.04/s3",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "Only x is raised to the power. Work out x^k first, then multiply by the number in front."
+    },
+    {
+      "id": "POW-9.04/m15",
+      "did": "combined the indices of one letter only",
+      "step": "POW-9.04/s2",
+      "reveals": [
+        "POW-9.04"
+      ],
+      "feedback": "Each letter has its own count. Do x and y separately."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.04/q01",
+      "nodeId": "POW-9.04",
+      "band": "easy",
+      "templateId": "POW-9.04/t-easy-single-power",
+      "kind": "plain",
+      "wording": "Write as a single power",
+      "context": null,
+      "params": {
+        "base": 3,
+        "m": 3,
+        "n": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 3^3 × 3^2 as a single power.",
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 5
+              }
+            },
+            "display": "3^5",
+            "display_sup": "3⁵"
+          },
+          "accepted": [
+            "3^5",
+            "3⁵"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 6
+                }
+              },
+              "display": "3^6",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "9": 5
+                }
+              },
+              "display": "9^5",
+              "mistakeId": "POW-9.04/m4",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 32
+                }
+              },
+              "display": "3^32",
+              "mistakeId": "POW-9.04/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q02",
+      "nodeId": "POW-9.04",
+      "band": "easy",
+      "templateId": "POW-9.04/t-easy-letters",
+      "kind": "plain",
+      "wording": "Simplify",
+      "context": null,
+      "params": {
+        "v": "k",
+        "m": 3,
+        "n": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify k^3 × k^8.",
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "k": 11
+              }
+            },
+            "display": "k^11",
+            "display_sup": "k¹¹"
+          },
+          "accepted": [
+            "k^11",
+            "k¹¹"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "k": 24
+                }
+              },
+              "display": "k^24",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "k": 38
+                }
+              },
+              "display": "k^38",
+              "mistakeId": "POW-9.04/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                },
+                "v": {
+                  "k": 1
+                }
+              },
+              "display": "11k",
+              "mistakeId": "POW-9.04/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q03",
+      "nodeId": "POW-9.04",
+      "band": "easy",
+      "templateId": "POW-9.04/t-easy-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "base": 5,
+        "m": 2,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate 5^2 × 5^3.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3125,
+              "d": 1
+            },
+            "display": "3125",
+            "display_sup": "3125"
+          },
+          "accepted": [
+            "3125",
+            "3125.0",
+            "+3125",
+            "3125.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-9.04/m5",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15625,
+                "d": 1
+              },
+              "display": "15625",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9765625,
+                "d": 1
+              },
+              "display": "9765625",
+              "mistakeId": "POW-9.04/m4",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q04",
+      "nodeId": "POW-9.04",
+      "band": "easy",
+      "templateId": "POW-9.04/t-easy-index-one",
+      "kind": "plain",
+      "wording": "Express as a single term",
+      "context": null,
+      "params": {
+        "v": "a",
+        "n": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express a × a^4 as a single term.",
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "v": {
+                "a": 5
+              }
+            },
+            "display": "a^5",
+            "display_sup": "a⁵"
+          },
+          "accepted": [
+            "a^5",
+            "a⁵"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "a": 4
+                }
+              },
+              "display": "a^4",
+              "mistakeId": "POW-9.04/m8",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                "v": {
+                  "a": 14
+                }
+              },
+              "display": "a^14",
+              "mistakeId": "POW-9.04/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                "v": {
+                  "a": 1
+                }
+              },
+              "display": "5a",
+              "mistakeId": "POW-9.04/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q05",
+      "nodeId": "POW-9.04",
+      "band": "standard",
+      "templateId": "POW-9.04/t-std-coefficients",
+      "kind": "plain",
+      "wording": "Simplify",
+      "context": null,
+      "params": {
+        "v": "x",
+        "c1": 4,
+        "c2": 8,
+        "m": 2,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify 4x^2 × 8x^3.",
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "v": {
+                "x": 5
+              }
+            },
+            "display": "32x^5",
+            "display_sup": "32x⁵"
+          },
+          "accepted": [
+            "32x^5",
+            "32x⁵"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 12,
+                  "d": 1
+                },
+                "v": {
+                  "x": 5
+                }
+              },
+              "display": "12x^5",
+              "mistakeId": "POW-9.04/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 32,
+                  "d": 1
+                },
+                "v": {
+                  "x": 6
+                }
+              },
+              "display": "32x^6",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 32,
+                  "d": 1
+                },
+                "v": {
+                  "x": 23
+                }
+              },
+              "display": "32x^23",
+              "mistakeId": "POW-9.04/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q06",
+      "nodeId": "POW-9.04",
+      "band": "standard",
+      "templateId": "POW-9.04/t-std-three-powers",
+      "kind": "plain",
+      "wording": "Write as a single power",
+      "context": null,
+      "params": {
+        "base": 2,
+        "a": 2,
+        "b": 4,
+        "c": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 2^2 × 2^4 × 2^4 as a single power of 2.",
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 10
+              }
+            },
+            "display": "2^10",
+            "display_sup": "2¹⁰"
+          },
+          "accepted": [
+            "2^10",
+            "2¹⁰"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 32
+                }
+              },
+              "display": "2^32",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 6
+                }
+              },
+              "display": "2^6",
+              "mistakeId": "POW-9.04/m13",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "4": 10
+                }
+              },
+              "display": "4^10",
+              "mistakeId": "POW-9.04/m4",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q07",
+      "nodeId": "POW-9.04",
+      "band": "standard",
+      "templateId": "POW-9.04/t-std-different-bases",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "b1": 3,
+        "b2": 2,
+        "m": 2,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 3^2 × 2^3. Careful: the bases are different.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 72,
+              "d": 1
+            },
+            "display": "72",
+            "display_sup": "72"
+          },
+          "accepted": [
+            "72",
+            "72.0",
+            "+72",
+            "72.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7776,
+                "d": 1
+              },
+              "display": "7776",
+              "mistakeId": "POW-9.04/m6",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "POW-9.04/m5",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 1
+              },
+              "display": "81",
+              "mistakeId": "POW-9.04/m12",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q08",
+      "nodeId": "POW-9.04",
+      "band": "standard",
+      "templateId": "POW-9.04/t-std-two-letters",
+      "kind": "plain",
+      "wording": "Simplify",
+      "context": null,
+      "params": {
+        "u": "k",
+        "w": "y",
+        "c1": 4,
+        "c2": 5,
+        "a": 3,
+        "b": 5,
+        "c": 4,
+        "d": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify 4k^3y^5 × 5k^4y^5.",
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "v": {
+                "k": 7,
+                "y": 10
+              }
+            },
+            "display": "20k^7y^10",
+            "display_sup": "20k⁷y¹⁰"
+          },
+          "accepted": [
+            "20k^7y^10",
+            "20k⁷y¹⁰"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 20,
+                  "d": 1
+                },
+                "v": {
+                  "k": 12,
+                  "y": 25
+                }
+              },
+              "display": "20k^12y^25",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                },
+                "v": {
+                  "k": 7,
+                  "y": 10
+                }
+              },
+              "display": "9k^7y^10",
+              "mistakeId": "POW-9.04/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 20,
+                  "d": 1
+                },
+                "v": {
+                  "k": 7,
+                  "y": 5
+                }
+              },
+              "display": "20k^7y^5",
+              "mistakeId": "POW-9.04/m15",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q09",
+      "nodeId": "POW-9.04",
+      "band": "standard",
+      "templateId": "POW-9.04/t-std-area-word",
+      "kind": "word",
+      "wording": "Find the area",
+      "context": "rectangle",
+      "params": {
+        "v": "p",
+        "c1": 4,
+        "c2": 6,
+        "m": 3,
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "A rectangle has length 4p^3 cm and width 6p^3 cm. Find its area in terms of p. (Area = length × width. Leave out the units when you type.)",
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "v": {
+                "p": 6
+              }
+            },
+            "display": "24p^6",
+            "display_sup": "24p⁶"
+          },
+          "accepted": [
+            "24p^6",
+            "24p⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 10,
+                  "d": 1
+                },
+                "v": {
+                  "p": 6
+                }
+              },
+              "display": "10p^6",
+              "mistakeId": "POW-9.04/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 24,
+                  "d": 1
+                },
+                "v": {
+                  "p": 9
+                }
+              },
+              "display": "24p^9",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 24,
+                  "d": 1
+                },
+                "v": {
+                  "p": 33
+                }
+              },
+              "display": "24p^33",
+              "mistakeId": "POW-9.04/m2",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.04/q10",
+      "nodeId": "POW-9.04",
+      "band": "exam",
+      "templateId": "POW-9.04/t-exam-simplify-find-n",
+      "kind": "plain",
+      "wording": "Simplify, then find n",
+      "context": null,
+      "params": {
+        "v": "a",
+        "c1": 3,
+        "c2": 3,
+        "m": 3,
+        "n": 4,
+        "p": 3,
+        "q": 12
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Simplify 3a^3 × 3a^4 × a.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "v": {
+                "a": 8
+              }
+            },
+            "display": "9a^8",
+            "display_sup": "9a⁸"
+          },
+          "accepted": [
+            "9a^8",
+            "9a⁸"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                },
+                "v": {
+                  "a": 7
+                }
+              },
+              "display": "9a^7",
+              "mistakeId": "POW-9.04/m8",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                "v": {
+                  "a": 8
+                }
+              },
+              "display": "6a^8",
+              "mistakeId": "POW-9.04/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                },
+                "v": {
+                  "a": 12
+                }
+              },
+              "display": "9a^12",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Given that 2^n × 2^3 = 2^12, find the value of n.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "POW-9.04/m9",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.04/m10",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "POW-9.04/m11",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.04/q11",
+      "nodeId": "POW-9.04",
+      "band": "exam",
+      "templateId": "POW-9.04/t-exam-value-at",
+      "kind": "plain",
+      "wording": "Simplify, then evaluate",
+      "context": null,
+      "params": {
+        "v": "y",
+        "c1": 5,
+        "c2": 3,
+        "m": 3,
+        "n": 3,
+        "at": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Simplify 5y^3 × 3y^3 × y.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "v": {
+                "y": 7
+              }
+            },
+            "display": "15y^7",
+            "display_sup": "15y⁷"
+          },
+          "accepted": [
+            "15y^7",
+            "15y⁷"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 15,
+                  "d": 1
+                },
+                "v": {
+                  "y": 6
+                }
+              },
+              "display": "15y^6",
+              "mistakeId": "POW-9.04/m8",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                },
+                "v": {
+                  "y": 7
+                }
+              },
+              "display": "8y^7",
+              "mistakeId": "POW-9.04/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 15,
+                  "d": 1
+                },
+                "v": {
+                  "y": 9
+                }
+              },
+              "display": "15y^9",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the value of your answer to (a) when y = 2.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1920,
+              "d": 1
+            },
+            "display": "1920",
+            "display_sup": "1920"
+          },
+          "accepted": [
+            "1920",
+            "1920.0",
+            "+1920",
+            "1920.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 210,
+                "d": 1
+              },
+              "display": "210",
+              "mistakeId": "POW-9.04/m5",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21870000000,
+                "d": 1
+              },
+              "display": "21870000000",
+              "mistakeId": "POW-9.04/m14",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1922,
+                "d": 1
+              },
+              "display": "1922",
+              "mistakeId": "POW-9.04/m12",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.04/q12",
+      "nodeId": "POW-9.04",
+      "band": "exam",
+      "templateId": "POW-9.04/t-exam-photos-word",
+      "kind": "word",
+      "wording": "Write as a single power, then work out",
+      "context": "photos",
+      "params": {
+        "a": 4,
+        "b": 2
+      },
+      "stem": "A photo on a phone takes up 2^4 KB of memory. A folder holds 2^2 photos of this size.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the total memory used by the folder as a single power of 2.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 6
+              }
+            },
+            "display": "2^6",
+            "display_sup": "2⁶"
+          },
+          "accepted": [
+            "2^6",
+            "2⁶"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 8
+                }
+              },
+              "display": "2^8",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "4": 6
+                }
+              },
+              "display": "4^6",
+              "mistakeId": "POW-9.04/m4",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 4
+                }
+              },
+              "display": "2^4",
+              "mistakeId": "POW-9.04/m10",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Work out the total memory in KB.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.04/m5",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4096,
+                "d": 1
+              },
+              "display": "4096",
+              "mistakeId": "POW-9.04/m4",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "POW-9.04/q13",
+      "nodeId": "POW-9.04",
+      "band": "exam",
+      "templateId": "POW-9.04/t-exam-three-terms",
+      "kind": "plain",
+      "wording": "Express as a single term",
+      "context": null,
+      "params": {
+        "v": "m",
+        "c1": 2,
+        "c2": 2,
+        "c3": 3,
+        "m": 1,
+        "n": 4,
+        "k": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express 2m^1 × 2m^4 × 3m^4 as a single term in its simplest form.",
+          "marks": 3,
+          "answer": {
+            "value": {
+              "t": "mono",
+              "c": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "v": {
+                "m": 9
+              }
+            },
+            "display": "12m^9",
+            "display_sup": "12m⁹"
+          },
+          "accepted": [
+            "12m^9",
+            "12m⁹"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                "v": {
+                  "m": 9
+                }
+              },
+              "display": "7m^9",
+              "mistakeId": "POW-9.04/m7",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.04/s3"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 12,
+                  "d": 1
+                },
+                "v": {
+                  "m": 16
+                }
+              },
+              "display": "12m^16",
+              "mistakeId": "POW-9.04/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "mono",
+                "c": {
+                  "t": "rat",
+                  "n": 12,
+                  "d": 1
+                },
+                "v": {
+                  "m": 5
+                }
+              },
+              "display": "12m^5",
+              "mistakeId": "POW-9.04/m13",
+              "reveals": [
+                "POW-9.04"
+              ],
+              "failingStep": "POW-9.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

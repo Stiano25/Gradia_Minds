@@ -1,0 +1,1393 @@
+{
+  "nodeId": "DEC-7.03",
+  "seed": 1562766566,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-7.03/s1",
+    "DEC-7.03/s2",
+    "DEC-7.03/s3",
+    "DEC-7.03/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-7.03/m1",
+      "did": "counted the places of the longer number only",
+      "step": "DEC-7.03/s2",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Add the places from both numbers."
+    },
+    {
+      "id": "DEC-7.03/m2",
+      "did": "counted too few places",
+      "step": "DEC-7.03/s2",
+      "reveals": [
+        "DEC-7.02"
+      ],
+      "feedback": "Is a part of the number bigger than the number itself? Check how many places you need."
+    },
+    {
+      "id": "DEC-7.03/m3",
+      "did": "counted too many places",
+      "step": "DEC-7.03/s3",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Count the places in each number again and add them."
+    },
+    {
+      "id": "DEC-7.03/m4",
+      "did": "forgot the decimal point",
+      "step": "DEC-7.03/s3",
+      "reveals": [
+        "DEC-7.02"
+      ],
+      "feedback": "Your answer is much too big. Put the decimal point back in."
+    },
+    {
+      "id": "DEC-7.03/m5",
+      "did": "slipped in the times table",
+      "step": "DEC-7.03/s1",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "Recheck the multiplication of the digits."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-7.03/q01",
+      "nodeId": "DEC-7.03",
+      "band": "easy",
+      "templateId": "DEC-7.03/t-easy-tenths",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 6,
+          "p": 1
+        },
+        "b": {
+          "n": 4,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 0.6 × 0.4.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 25
+            },
+            "display": "0.24",
+            "display_sup": "0.24"
+          },
+          "accepted": [
+            "6/25",
+            "0.24",
+            "0.240"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 5
+              },
+              "display": "2.4",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 125
+              },
+              "display": "0.024",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q02",
+      "nodeId": "DEC-7.03",
+      "band": "easy",
+      "templateId": "DEC-7.03/t-easy-tenth-hundredth",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 9,
+          "p": 1
+        },
+        "b": {
+          "n": 4,
+          "p": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate 0.9 × 0.04.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 250
+            },
+            "display": "0.036",
+            "display_sup": "0.036"
+          },
+          "accepted": [
+            "9/250",
+            "0.036",
+            "0.0360"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 25
+              },
+              "display": "0.36",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 5
+              },
+              "display": "3.6",
+              "mistakeId": "DEC-7.03/m2",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 2500
+              },
+              "display": "0.0036",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q03",
+      "nodeId": "DEC-7.03",
+      "band": "easy",
+      "templateId": "DEC-7.03/t-easy-whole-part",
+      "kind": "plain",
+      "wording": "Find the product",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 23,
+          "p": 1
+        },
+        "b": {
+          "n": 6,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the product of 2.3 and 0.6.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 69,
+              "d": 50
+            },
+            "display": "1.38",
+            "display_sup": "1.38"
+          },
+          "accepted": [
+            "69/50",
+            "1 19/50",
+            "1.38",
+            "1.380"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 69,
+                "d": 500
+              },
+              "display": "0.138",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 138,
+                "d": 1
+              },
+              "display": "138",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 20
+              },
+              "display": "1.15",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q04",
+      "nodeId": "DEC-7.03",
+      "band": "easy",
+      "templateId": "DEC-7.03/t-easy-of",
+      "kind": "plain",
+      "wording": "What is _ of _",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 8,
+          "p": 2
+        },
+        "b": {
+          "n": 5,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is 0.08 of 0.5?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 25
+            },
+            "display": "0.04",
+            "display_sup": "0.04"
+          },
+          "accepted": [
+            "1/25",
+            "0.04",
+            "0.040"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 5
+              },
+              "display": "0.4",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "DEC-7.03/m2",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 125
+              },
+              "display": "0.032",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q05",
+      "nodeId": "DEC-7.03",
+      "band": "standard",
+      "templateId": "DEC-7.03/t-std-whole-hundredth",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 29,
+          "p": 1
+        },
+        "b": {
+          "n": 7,
+          "p": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2.9 × 0.07.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 203,
+              "d": 1000
+            },
+            "display": "0.203",
+            "display_sup": "0.203"
+          },
+          "accepted": [
+            "203/1000",
+            "0.203",
+            "0.2030"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 203,
+                "d": 100
+              },
+              "display": "2.03",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 203,
+                "d": 10
+              },
+              "display": "20.3",
+              "mistakeId": "DEC-7.03/m2",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 203,
+                "d": 10000
+              },
+              "display": "0.0203",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q06",
+      "nodeId": "DEC-7.03",
+      "band": "standard",
+      "templateId": "DEC-7.03/t-std-tenth-two-digit-hundredth",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 35,
+          "p": 1
+        },
+        "b": {
+          "n": 29,
+          "p": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate 3.5 × 0.29.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 203,
+              "d": 200
+            },
+            "display": "1.015",
+            "display_sup": "1.015"
+          },
+          "accepted": [
+            "203/200",
+            "1 3/200",
+            "1.015",
+            "1.0150"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 203,
+                "d": 2000
+              },
+              "display": "0.1015",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1015,
+                "d": 1
+              },
+              "display": "1015",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 50
+              },
+              "display": "0.98",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q07",
+      "nodeId": "DEC-7.03",
+      "band": "standard",
+      "templateId": "DEC-7.03/t-std-both-whole-part",
+      "kind": "plain",
+      "wording": "Find the product",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 27,
+          "p": 1
+        },
+        "b": {
+          "n": 28,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the product of 2.7 and 2.8.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 189,
+              "d": 25
+            },
+            "display": "7.56",
+            "display_sup": "7.56"
+          },
+          "accepted": [
+            "189/25",
+            "7 14/25",
+            "7.56",
+            "7.560"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 189,
+                "d": 250
+              },
+              "display": "0.756",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 756,
+                "d": 1
+              },
+              "display": "756",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 729,
+                "d": 100
+              },
+              "display": "7.29",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q08",
+      "nodeId": "DEC-7.03",
+      "band": "standard",
+      "templateId": "DEC-7.03/t-std-hundredths",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 9,
+          "p": 2
+        },
+        "b": {
+          "n": 22,
+          "p": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 0.09 × 0.22.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 99,
+              "d": 5000
+            },
+            "display": "0.0198",
+            "display_sup": "0.0198"
+          },
+          "accepted": [
+            "99/5000",
+            "0.0198",
+            "0.01980"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 99,
+                "d": 50
+              },
+              "display": "1.98",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 99,
+                "d": 50000
+              },
+              "display": "0.00198",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 198,
+                "d": 1
+              },
+              "display": "198",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q09",
+      "nodeId": "DEC-7.03",
+      "band": "standard",
+      "templateId": "DEC-7.03/t-std-ribbon-word",
+      "kind": "word",
+      "wording": "Find the cost",
+      "context": "ribbon",
+      "params": {
+        "name": "Akinyi",
+        "rate": {
+          "n": 125,
+          "p": 1
+        },
+        "len": {
+          "n": 6,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine ribbon costs KSh 12.50 per metre. Akinyi buys 0.6 m. Find the cost in KSh. (Leave out the units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 2
+            },
+            "display": "7.5",
+            "display_sup": "7.5"
+          },
+          "accepted": [
+            "15/2",
+            "7 1/2",
+            "7.5",
+            "7.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 1
+              },
+              "display": "75",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 4
+              },
+              "display": "0.75",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 750,
+                "d": 1
+              },
+              "display": "750",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.03/q10",
+      "nodeId": "DEC-7.03",
+      "band": "exam",
+      "templateId": "DEC-7.03/t-exam-hence-gold",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 45,
+          "p": 2
+        },
+        "b": {
+          "n": 12,
+          "p": 2
+        },
+        "c": {
+          "n": 45,
+          "p": 1
+        },
+        "d": {
+          "n": 12,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 0.45 × 0.12.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 500
+            },
+            "display": "0.054",
+            "display_sup": "0.054"
+          },
+          "accepted": [
+            "27/500",
+            "0.054",
+            "0.0540"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 5
+              },
+              "display": "5.4",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 5000
+              },
+              "display": "0.0054",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 540,
+                "d": 1
+              },
+              "display": "540",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, write down the value of 4.5 × 1.2.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 5
+            },
+            "display": "5.4",
+            "display_sup": "5.4"
+          },
+          "accepted": [
+            "27/5",
+            "5 2/5",
+            "5.4",
+            "5.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "DEC-7.03/m2",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 50
+              },
+              "display": "0.54",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 99,
+                "d": 20
+              },
+              "display": "4.95",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-7.03/q11",
+      "nodeId": "DEC-7.03",
+      "band": "exam",
+      "templateId": "DEC-7.03/t-exam-two-products",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 36,
+          "p": 1
+        },
+        "b": {
+          "n": 25,
+          "p": 2
+        },
+        "c": {
+          "n": 6,
+          "p": 2
+        },
+        "d": {
+          "n": 15,
+          "p": 2
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Calculate 3.6 × 0.25.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 10
+            },
+            "display": "0.9",
+            "display_sup": "0.9"
+          },
+          "accepted": [
+            "9/10",
+            "0.9",
+            "0.90"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 900,
+                "d": 1
+              },
+              "display": "900",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 108,
+                "d": 125
+              },
+              "display": "0.864",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Calculate 0.06 × 0.15.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1000
+            },
+            "display": "0.009",
+            "display_sup": "0.009"
+          },
+          "accepted": [
+            "9/1000",
+            "0.009",
+            "0.0090"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 10
+              },
+              "display": "0.9",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 10000
+              },
+              "display": "0.0009",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-7.03/q12",
+      "nodeId": "DEC-7.03",
+      "band": "exam",
+      "templateId": "DEC-7.03/t-exam-drone-word",
+      "kind": "word",
+      "wording": "Find the product",
+      "context": "drone",
+      "params": {
+        "rate": {
+          "n": 15,
+          "p": 2
+        },
+        "t": 2
+      },
+      "stem": "Imagine a small drone flies 0.15 km every minute.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How far does it fly in 0.2 of a minute? (Leave out the units when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 100
+            },
+            "display": "0.03",
+            "display_sup": "0.03"
+          },
+          "accepted": [
+            "3/100",
+            "0.03",
+            "0.030"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "0.3",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "DEC-7.03/m2",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1000
+              },
+              "display": "0.003",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find how far it flies in 0.02 of a minute.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1000
+            },
+            "display": "0.003",
+            "display_sup": "0.003"
+          },
+          "accepted": [
+            "3/1000",
+            "0.003",
+            "0.0030"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "0.3",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2000
+              },
+              "display": "0.0015",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-7.03/q13",
+      "nodeId": "DEC-7.03",
+      "band": "exam",
+      "templateId": "DEC-7.03/t-exam-hence-shift",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": {
+          "n": 22,
+          "p": 2
+        },
+        "b": {
+          "n": 16,
+          "p": 2
+        },
+        "c": {
+          "n": 22,
+          "p": 1
+        },
+        "d": {
+          "n": 16,
+          "p": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 0.22 × 0.16.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 22,
+              "d": 625
+            },
+            "display": "0.0352",
+            "display_sup": "0.0352"
+          },
+          "accepted": [
+            "22/625",
+            "0.0352",
+            "0.03520"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 3125
+              },
+              "display": "0.00352",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 352,
+                "d": 1
+              },
+              "display": "352",
+              "mistakeId": "DEC-7.03/m4",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 88,
+                "d": 25
+              },
+              "display": "3.52",
+              "mistakeId": "DEC-7.03/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, write down the value of 2.2 × 1.6.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 88,
+              "d": 25
+            },
+            "display": "3.52",
+            "display_sup": "3.52"
+          },
+          "accepted": [
+            "88/25",
+            "3 13/25",
+            "3.52",
+            "3.520"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 176,
+                "d": 5
+              },
+              "display": "35.2",
+              "mistakeId": "DEC-7.03/m2",
+              "reveals": [
+                "DEC-7.02"
+              ],
+              "failingStep": "DEC-7.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 125
+              },
+              "display": "0.352",
+              "mistakeId": "DEC-7.03/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 10
+              },
+              "display": "3.3",
+              "mistakeId": "DEC-7.03/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "DEC-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

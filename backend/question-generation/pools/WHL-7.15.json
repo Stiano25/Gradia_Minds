@@ -1,0 +1,1318 @@
+{
+  "nodeId": "WHL-7.15",
+  "seed": 4037263186,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.15/s1",
+    "WHL-7.15/s2",
+    "WHL-7.15/s3",
+    "WHL-7.15/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.15/m1",
+      "did": "multiplied the numbers",
+      "step": "WHL-7.15/s3",
+      "reveals": [
+        "WHL-7.15"
+      ],
+      "feedback": "Shared primes are counted once. Is there a smaller number both divide into?"
+    },
+    {
+      "id": "WHL-7.15/m2",
+      "did": "took the lowest powers or only the common primes (the GCD)",
+      "step": "WHL-7.15/s3",
+      "reveals": [
+        "WHL-7.14"
+      ],
+      "feedback": "An LCM must be a multiple of both numbers. Is your answer a multiple of the bigger one?"
+    },
+    {
+      "id": "WHL-7.15/m3",
+      "did": "lost a prime",
+      "step": "WHL-7.15/s2",
+      "reveals": [
+        "WHL-7.13"
+      ],
+      "feedback": "An LCM is never smaller than the bigger number. Check that every prime is still there."
+    },
+    {
+      "id": "WHL-7.15/m4",
+      "did": "stopped factorising early",
+      "step": "WHL-7.15/s1",
+      "reveals": [
+        "WHL-7.13",
+        "WHL-7.07"
+      ],
+      "feedback": "Some of your factors can still be split. Keep going until every factor is prime."
+    },
+    {
+      "id": "WHL-7.15/m5",
+      "did": "slipped in the final multiplication",
+      "step": "WHL-7.15/s4",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "Recheck the multiplication of the kept powers."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.15/q01",
+      "nodeId": "WHL-7.15",
+      "band": "easy",
+      "templateId": "WHL-7.15/t-easy-lcm-two",
+      "kind": "plain",
+      "wording": "Find the LCM",
+      "context": null,
+      "params": {
+        "a": 10,
+        "b": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the LCM of 10 and 4.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q02",
+      "nodeId": "WHL-7.15",
+      "band": "easy",
+      "templateId": "WHL-7.15/t-easy-factorise",
+      "kind": "plain",
+      "wording": "Express as a product of primes",
+      "context": null,
+      "params": {
+        "n": 30
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express 30 as a product of primes. Write your answer in index form.",
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 1,
+                "3": 1,
+                "5": 1
+              }
+            },
+            "display": "2 × 3 × 5",
+            "display_sup": "2 × 3 × 5"
+          },
+          "accepted": [
+            "2 × 3 × 5",
+            "2 x 3 x 5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "5": 1,
+                  "6": 1
+                }
+              },
+              "display": "5 × 6",
+              "mistakeId": "WHL-7.15/m4",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.15/s1"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "5": 1
+                }
+              },
+              "display": "3 × 5",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "5": 1
+                }
+              },
+              "display": "2 × 5",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q03",
+      "nodeId": "WHL-7.15",
+      "band": "easy",
+      "templateId": "WHL-7.15/t-easy-index-lcm",
+      "kind": "plain",
+      "wording": "Write in index form",
+      "context": null,
+      "params": {
+        "p": 3,
+        "q": 5,
+        "x": {
+          "3": 1,
+          "5": 3
+        },
+        "y": {
+          "3": 3,
+          "5": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the LCM of 3 × 5^3 and 3^3 × 5 in index form.",
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "3": 3,
+                "5": 3
+              }
+            },
+            "display": "3^3 × 5^3",
+            "display_sup": "3³ × 5³"
+          },
+          "accepted": [
+            "3^3 × 5^3",
+            "3³ × 5³",
+            "3^3 x 5^3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 4,
+                  "5": 4
+                }
+              },
+              "display": "3^4 × 5^4",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "5": 1
+                }
+              },
+              "display": "3 × 5",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 3
+                }
+              },
+              "display": "3^3",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q04",
+      "nodeId": "WHL-7.15",
+      "band": "easy",
+      "templateId": "WHL-7.15/t-easy-divisible-by-both",
+      "kind": "plain",
+      "wording": "Find the smallest number divisible by both",
+      "context": null,
+      "params": {
+        "a": 15,
+        "b": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the smallest number that is divisible by both 15 and 10.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 30,
+              "d": 1
+            },
+            "display": "30",
+            "display_sup": "30"
+          },
+          "accepted": [
+            "30",
+            "30.0",
+            "+30",
+            "30.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q05",
+      "nodeId": "WHL-7.15",
+      "band": "standard",
+      "templateId": "WHL-7.15/t-std-lcm-two",
+      "kind": "plain",
+      "wording": "Find the lowest common multiple",
+      "context": null,
+      "params": {
+        "a": 32,
+        "b": 36
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the lowest common multiple of 32 and 36.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 288,
+              "d": 1
+            },
+            "display": "288",
+            "display_sup": "288"
+          },
+          "accepted": [
+            "288",
+            "288.0",
+            "+288",
+            "288.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1152,
+                "d": 1
+              },
+              "display": "1152",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 320,
+                "d": 1
+              },
+              "display": "320",
+              "mistakeId": "WHL-7.15/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "WHL-7.15/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q06",
+      "nodeId": "WHL-7.15",
+      "band": "standard",
+      "templateId": "WHL-7.15/t-std-lcm-three",
+      "kind": "plain",
+      "wording": "Find the LCM",
+      "context": null,
+      "params": {
+        "nums": [
+          20,
+          25,
+          30
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the LCM of 20, 25 and 30.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 300,
+              "d": 1
+            },
+            "display": "300",
+            "display_sup": "300"
+          },
+          "accepted": [
+            "300",
+            "300.0",
+            "+300",
+            "300.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15000,
+                "d": 1
+              },
+              "display": "15000",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 312,
+                "d": 1
+              },
+              "display": "312",
+              "mistakeId": "WHL-7.15/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "WHL-7.15/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q07",
+      "nodeId": "WHL-7.15",
+      "band": "standard",
+      "templateId": "WHL-7.15/t-std-factorise",
+      "kind": "plain",
+      "wording": "Express as a product of primes",
+      "context": null,
+      "params": {
+        "n": 168
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express 168 as a product of primes. Write your answer in index form.",
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 3,
+                "3": 1,
+                "7": 1
+              }
+            },
+            "display": "2^3 × 3 × 7",
+            "display_sup": "2³ × 3 × 7"
+          },
+          "accepted": [
+            "2^3 × 3 × 7",
+            "2³ × 3 × 7",
+            "2^3 x 3 x 7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1,
+                  "4": 1,
+                  "7": 1
+                }
+              },
+              "display": "2 × 3 × 4 × 7",
+              "mistakeId": "WHL-7.15/m4",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.15/s1"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "7": 1
+                }
+              },
+              "display": "3 × 7",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 3,
+                  "7": 1
+                }
+              },
+              "display": "2^3 × 7",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q08",
+      "nodeId": "WHL-7.15",
+      "band": "standard",
+      "templateId": "WHL-7.15/t-std-matatus",
+      "kind": "word",
+      "wording": "Find the lowest common multiple",
+      "context": "matatus",
+      "params": {
+        "a": 14,
+        "b": 12
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 14 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 84,
+              "d": 1
+            },
+            "display": "84",
+            "display_sup": "84"
+          },
+          "accepted": [
+            "84",
+            "84.0",
+            "+84",
+            "84.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 168,
+                "d": 1
+              },
+              "display": "168",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q09",
+      "nodeId": "WHL-7.15",
+      "band": "standard",
+      "templateId": "WHL-7.15/t-std-different-powers",
+      "kind": "plain",
+      "wording": "Find the LCM",
+      "context": null,
+      "params": {
+        "a": 54,
+        "b": 72
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the LCM of 54 and 72.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 216,
+              "d": 1
+            },
+            "display": "216",
+            "display_sup": "216"
+          },
+          "accepted": [
+            "216",
+            "216.0",
+            "+216",
+            "216.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3888,
+                "d": 1
+              },
+              "display": "3888",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 224,
+                "d": 1
+              },
+              "display": "224",
+              "mistakeId": "WHL-7.15/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "WHL-7.15/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.15/q10",
+      "nodeId": "WHL-7.15",
+      "band": "exam",
+      "templateId": "WHL-7.15/t-exam-primes-hence-lcm",
+      "kind": "plain",
+      "wording": "Express as a product of primes",
+      "context": null,
+      "params": {
+        "a": 84,
+        "b": 90
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Express 84 as a product of primes. Write your answer in index form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 2,
+                "3": 1,
+                "7": 1
+              }
+            },
+            "display": "2^2 × 3 × 7",
+            "display_sup": "2² × 3 × 7"
+          },
+          "accepted": [
+            "2^2 × 3 × 7",
+            "2² × 3 × 7",
+            "2^2 x 3 x 7"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "4": 1,
+                  "7": 1
+                }
+              },
+              "display": "3 × 4 × 7",
+              "mistakeId": "WHL-7.15/m4",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.15/s1"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "7": 1
+                }
+              },
+              "display": "3 × 7",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 2,
+                  "7": 1
+                }
+              },
+              "display": "2^2 × 7",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Express 90 as a product of primes. Write your answer in index form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 1,
+                "3": 2,
+                "5": 1
+              }
+            },
+            "display": "2 × 3^2 × 5",
+            "display_sup": "2 × 3² × 5"
+          },
+          "accepted": [
+            "2 × 3^2 × 5",
+            "2 × 3² × 5",
+            "2 x 3^2 x 5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 1,
+                  "5": 1,
+                  "6": 1
+                }
+              },
+              "display": "3 × 5 × 6",
+              "mistakeId": "WHL-7.15/m4",
+              "reveals": [
+                "WHL-7.13",
+                "WHL-7.07"
+              ],
+              "failingStep": "WHL-7.15/s1"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "3": 2,
+                  "5": 1
+                }
+              },
+              "display": "3^2 × 5",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "5": 1
+                }
+              },
+              "display": "2 × 5",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence, find the LCM of 84 and 90.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1260,
+              "d": 1
+            },
+            "display": "1260",
+            "display_sup": "1260"
+          },
+          "accepted": [
+            "1260",
+            "1260.0",
+            "+1260",
+            "1260.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7560,
+                "d": 1
+              },
+              "display": "7560",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 180,
+                "d": 1
+              },
+              "display": "180",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.15/q11",
+      "nodeId": "WHL-7.15",
+      "band": "exam",
+      "templateId": "WHL-7.15/t-exam-index-form",
+      "kind": "plain",
+      "wording": "Write in index form",
+      "context": null,
+      "params": {
+        "x": {
+          "2": 2,
+          "3": 1
+        },
+        "y": {
+          "2": 1,
+          "3": 2,
+          "5": 1
+        }
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the LCM of 2^2 × 3 and 2 × 3^2 × 5 in index form.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 2,
+                "3": 2,
+                "5": 1
+              }
+            },
+            "display": "2^2 × 3^2 × 5",
+            "display_sup": "2² × 3² × 5"
+          },
+          "accepted": [
+            "2^2 × 3^2 × 5",
+            "2² × 3² × 5",
+            "2^2 x 3^2 x 5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 3,
+                  "3": 3,
+                  "5": 1
+                }
+              },
+              "display": "2^3 × 3^3 × 5",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1
+                }
+              },
+              "display": "2 × 3",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 2,
+                  "3": 2
+                }
+              },
+              "display": "2^2 × 3^2",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "WHL-7.15/q12",
+      "nodeId": "WHL-7.15",
+      "band": "exam",
+      "templateId": "WHL-7.15/t-exam-lcm-three",
+      "kind": "plain",
+      "wording": "Find the LCM",
+      "context": null,
+      "params": {
+        "nums": [
+          18,
+          24,
+          30
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the LCM of 18, 24 and 30.",
+          "marks": 3,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 360,
+              "d": 1
+            },
+            "display": "360",
+            "display_sup": "360"
+          },
+          "accepted": [
+            "360",
+            "360.0",
+            "+360",
+            "360.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12960,
+                "d": 1
+              },
+              "display": "12960",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.15/q13",
+      "nodeId": "WHL-7.15",
+      "band": "exam",
+      "templateId": "WHL-7.15/t-exam-hence-scaled",
+      "kind": "plain",
+      "wording": "Find the lowest common multiple",
+      "context": null,
+      "params": {
+        "a": 12,
+        "b": 10,
+        "k": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the lowest common multiple of 12 and 10.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "WHL-7.15/m5",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "WHL-7.15/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find the lowest common multiple of 36 and 30.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 180,
+              "d": 1
+            },
+            "display": "180",
+            "display_sup": "180"
+          },
+          "accepted": [
+            "180",
+            "180.0",
+            "+180",
+            "180.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1080,
+                "d": 1
+              },
+              "display": "1080",
+              "mistakeId": "WHL-7.15/m1",
+              "reveals": [
+                "WHL-7.15"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.15/m2",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.15/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "WHL-7.15/m3",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.15/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

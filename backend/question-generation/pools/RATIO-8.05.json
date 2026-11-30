@@ -1,0 +1,1731 @@
+{
+  "nodeId": "RATIO-8.05",
+  "seed": 2490283182,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.05/s1",
+    "RATIO-8.05/s2",
+    "RATIO-8.05/s3",
+    "RATIO-8.05/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.05/m1",
+      "did": "gave the ratio numbers as the shares",
+      "step": "RATIO-8.05/s1",
+      "reveals": [
+        "RATIO-8.02"
+      ],
+      "feedback": "Add the ratio numbers to get the number of parts. Do your shares add up to the total?"
+    },
+    {
+      "id": "RATIO-8.05/m2",
+      "did": "divided by each ratio number",
+      "step": "RATIO-8.05/s2",
+      "reveals": [
+        "RATIO-8.05"
+      ],
+      "feedback": "Find the value of one part first. Then use it for every share."
+    },
+    {
+      "id": "RATIO-8.05/m3",
+      "did": "stopped at one part",
+      "step": "RATIO-8.05/s3",
+      "reveals": [
+        "FRAC-7.04"
+      ],
+      "feedback": "That is only one part. Multiply it by the ratio number."
+    },
+    {
+      "id": "RATIO-8.05/m4",
+      "did": "shared equally",
+      "step": "RATIO-8.05/s1",
+      "reveals": [
+        "RATIO-8.02"
+      ],
+      "feedback": "The shares are not equal. Read the ratio again."
+    },
+    {
+      "id": "RATIO-8.05/m5",
+      "did": "arithmetic slip when finding one part",
+      "step": "RATIO-8.05/s4",
+      "reveals": [
+        "ROOT-long-division"
+      ],
+      "feedback": "Check: add your shares. Do they make the total?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.05/q01",
+      "nodeId": "RATIO-8.05",
+      "band": "easy",
+      "templateId": "RATIO-8.05/t-easy-share-two",
+      "kind": "plain",
+      "wording": "Share in the ratio",
+      "context": null,
+      "params": {
+        "rs": [
+          3,
+          5
+        ],
+        "T": 40
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Share 40 in the ratio 3 : 5. Type the two shares in order, one in each box.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 15,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 25,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "15 and 25",
+            "display_sup": "15 and 25"
+          },
+          "accepted": [
+            [
+              "15",
+              "15.0",
+              "+15",
+              "15.00"
+            ],
+            [
+              "25",
+              "25.0",
+              "+25",
+              "25.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and 5",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "20 and 20",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 18,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 30,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "18 and 30",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q02",
+      "nodeId": "RATIO-8.05",
+      "band": "easy",
+      "templateId": "RATIO-8.05/t-easy-divide-two",
+      "kind": "plain",
+      "wording": "Divide in the ratio",
+      "context": null,
+      "params": {
+        "rs": [
+          5,
+          2
+        ],
+        "T": 63
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 63 in the ratio 5 to 2. Type the two shares in order, one in each box.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 45,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 18,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "45 and 18",
+            "display_sup": "45 and 18"
+          },
+          "accepted": [
+            [
+              "45",
+              "45.0",
+              "+45",
+              "45.00"
+            ],
+            [
+              "18",
+              "18.0",
+              "+18",
+              "18.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 2",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 50,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "50 and 20",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 40,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "40 and 16",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q03",
+      "nodeId": "RATIO-8.05",
+      "band": "easy",
+      "templateId": "RATIO-8.05/t-easy-money-share",
+      "kind": "word",
+      "wording": "How much does each get",
+      "context": "money-share",
+      "params": {
+        "rs": [
+          5,
+          2
+        ],
+        "n1": "Wanjiku",
+        "n2": "Baraka",
+        "T": 350
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiku and Baraka share KSh 350 in the ratio 5 : 2. How much does each get? Type Wanjiku's share first. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 250,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 100,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "250 and 100",
+            "display_sup": "250 and 100"
+          },
+          "accepted": [
+            [
+              "250",
+              "250.0",
+              "+250",
+              "250.00"
+            ],
+            [
+              "100",
+              "100.0",
+              "+100",
+              "100.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 255,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 102,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "255 and 102",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 2",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 70,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 175,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "70 and 175",
+              "mistakeId": "RATIO-8.05/m2",
+              "reveals": [
+                "RATIO-8.05"
+              ],
+              "failingStep": "RATIO-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q04",
+      "nodeId": "RATIO-8.05",
+      "band": "easy",
+      "templateId": "RATIO-8.05/t-easy-for-every",
+      "kind": "word",
+      "wording": "For every ... there are ...",
+      "context": "garden",
+      "params": {
+        "rs": [
+          4,
+          3
+        ],
+        "T": 56
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a garden where for every 4 maize plants there are 3 bean plants. There are 56 plants altogether. How many plants of each kind are there? Type the maize first.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 32,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 24,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "32 and 24",
+            "display_sup": "32 and 24"
+          },
+          "accepted": [
+            [
+              "32",
+              "32.0",
+              "+32",
+              "32.00"
+            ],
+            [
+              "24",
+              "24.0",
+              "+24",
+              "24.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "4 and 3",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 28,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 21,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "28 and 21",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 28,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 28,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "28 and 28",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q05",
+      "nodeId": "RATIO-8.05",
+      "band": "standard",
+      "templateId": "RATIO-8.05/t-std-three-way",
+      "kind": "plain",
+      "wording": "Share in the ratio",
+      "context": null,
+      "params": {
+        "rs": [
+          5,
+          4,
+          6
+        ],
+        "T": 285
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Share 285 in the ratio 5 : 4 : 6. Type the three shares in order, one in each box.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 95,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 76,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 114,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "95 and 76 and 114",
+            "display_sup": "95 and 76 and 114"
+          },
+          "accepted": [
+            [
+              "95",
+              "95.0",
+              "+95",
+              "95.00"
+            ],
+            [
+              "76",
+              "76.0",
+              "+76",
+              "76.00"
+            ],
+            [
+              "114",
+              "114.0",
+              "+114",
+              "114.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 4 and 6",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 100,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 80,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 120,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "100 and 80 and 120",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 95,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 95,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 95,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "95 and 95 and 95",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q06",
+      "nodeId": "RATIO-8.05",
+      "band": "standard",
+      "templateId": "RATIO-8.05/t-std-larger-share",
+      "kind": "word",
+      "wording": "Find the larger share",
+      "context": "prize",
+      "params": {
+        "rs": [
+          1,
+          5
+        ],
+        "n1": "Otieno",
+        "n2": "Akinyi",
+        "T": 780
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Otieno and Akinyi share a prize of KSh 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 650,
+              "d": 1
+            },
+            "display": "650",
+            "display_sup": "650"
+          },
+          "accepted": [
+            "650",
+            "650.0",
+            "+650",
+            "650.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 130,
+                "d": 1
+              },
+              "display": "130",
+              "mistakeId": "RATIO-8.05/m3",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 390,
+                "d": 1
+              },
+              "display": "390",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q07",
+      "nodeId": "RATIO-8.05",
+      "band": "standard",
+      "templateId": "RATIO-8.05/t-std-how-much-more",
+      "kind": "word",
+      "wording": "How much more",
+      "context": "profit",
+      "params": {
+        "rs": [
+          7,
+          4
+        ],
+        "n1": "Wanjiru",
+        "n2": "Baraka",
+        "T": 3300
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiru and Baraka share a profit of KSh 3,300 in the ratio 7 : 4. How much more does Wanjiru get than Baraka? Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 900,
+              "d": 1
+            },
+            "display": "900",
+            "display_sup": "900"
+          },
+          "accepted": [
+            "900",
+            "900.0",
+            "+900",
+            "900.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 300,
+                "d": 1
+              },
+              "display": "300",
+              "mistakeId": "RATIO-8.05/m3",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 903,
+                "d": 1
+              },
+              "display": "903",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q08",
+      "nodeId": "RATIO-8.05",
+      "band": "standard",
+      "templateId": "RATIO-8.05/t-std-paint",
+      "kind": "word",
+      "wording": "How many litres",
+      "context": "paint",
+      "params": {
+        "rs": [
+          1,
+          6
+        ],
+        "T": 168
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine red and white paint are mixed in the ratio 1 : 6. The mixture is 168 litres. How many litres of white paint are there? Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 144,
+              "d": 1
+            },
+            "display": "144",
+            "display_sup": "144"
+          },
+          "accepted": [
+            "144",
+            "144.0",
+            "+144",
+            "144.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-8.05/m3",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 84,
+                "d": 1
+              },
+              "display": "84",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q09",
+      "nodeId": "RATIO-8.05",
+      "band": "standard",
+      "templateId": "RATIO-8.05/t-std-farm",
+      "kind": "word",
+      "wording": "Find the area for each crop",
+      "context": "farm",
+      "params": {
+        "rs": [
+          4,
+          3,
+          2
+        ],
+        "T": 900
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a farmer plants maize, beans and sukuma wiki on 900 m² in the ratio 4 : 3 : 2. Find the area for each crop. Type the areas in that order. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 400,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 300,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 200,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "400 and 300 and 200",
+            "display_sup": "400 and 300 and 200"
+          },
+          "accepted": [
+            [
+              "400",
+              "400.0",
+              "+400",
+              "400.00"
+            ],
+            [
+              "300",
+              "300.0",
+              "+300",
+              "300.00"
+            ],
+            [
+              "200",
+              "200.0",
+              "+200",
+              "200.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 404,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 303,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 202,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "404 and 303 and 202",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 225,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 300,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 450,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "225 and 300 and 450",
+              "mistakeId": "RATIO-8.05/m2",
+              "reveals": [
+                "RATIO-8.05"
+              ],
+              "failingStep": "RATIO-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "4 and 3 and 2",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.05/q10",
+      "nodeId": "RATIO-8.05",
+      "band": "exam",
+      "templateId": "RATIO-8.05/t-exam-three-share",
+      "kind": "word",
+      "wording": "Share among three people",
+      "context": "abc-share",
+      "params": {
+        "rs": [
+          3,
+          5,
+          2
+        ],
+        "T": 1500
+      },
+      "stem": "Imagine KSh 1,500 is shared among A, B and C in the ratio 3 : 5 : 2.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the share of each person. Type the shares for A, B and C in order, one in each box. Leave out the units when you type.",
+          "marks": 3,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 450,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 750,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 300,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "450 and 750 and 300",
+            "display_sup": "450 and 750 and 300"
+          },
+          "accepted": [
+            [
+              "450",
+              "450.0",
+              "+450",
+              "450.00"
+            ],
+            [
+              "750",
+              "750.0",
+              "+750",
+              "750.00"
+            ],
+            [
+              "300",
+              "300.0",
+              "+300",
+              "300.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and 5 and 2",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 453,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 755,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 302,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "453 and 755 and 302",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 500,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 300,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 750,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "500 and 300 and 750",
+              "mistakeId": "RATIO-8.05/m2",
+              "reveals": [
+                "RATIO-8.05"
+              ],
+              "failingStep": "RATIO-8.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.05/q11",
+      "nodeId": "RATIO-8.05",
+      "band": "exam",
+      "templateId": "RATIO-8.05/t-exam-school",
+      "kind": "word",
+      "wording": "How many girls",
+      "context": "school",
+      "params": {
+        "rs": [
+          1,
+          4
+        ],
+        "pct": 20,
+        "T": 350
+      },
+      "stem": "Imagine a school has 350 learners. The ratio of boys to girls is 1 : 4.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the number of girls.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 280,
+              "d": 1
+            },
+            "display": "280",
+            "display_sup": "280"
+          },
+          "accepted": [
+            "280",
+            "280.0",
+            "+280",
+            "280.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 70,
+                "d": 1
+              },
+              "display": "70",
+              "mistakeId": "RATIO-8.05/m3",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 175,
+                "d": 1
+              },
+              "display": "175",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "20% of the girls play football. How many girls play football?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 56,
+              "d": 1
+            },
+            "display": "56",
+            "display_sup": "56"
+          },
+          "accepted": [
+            "56",
+            "56.0",
+            "+56",
+            "56.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "RATIO-8.05/m3",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.05/q12",
+      "nodeId": "RATIO-8.05",
+      "band": "exam",
+      "templateId": "RATIO-8.05/t-exam-maize-more",
+      "kind": "word",
+      "wording": "Find each share, then how much more",
+      "context": "harvest",
+      "params": {
+        "rs": [
+          2,
+          1
+        ],
+        "n1": "Wanjiru",
+        "n2": "Otieno",
+        "T": 180
+      },
+      "stem": "Imagine Wanjiru and Otieno share 180 kg of maize in the ratio 2 : 1.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find each share. Type Wanjiru's share first. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 120,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 60,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "120 and 60",
+            "display_sup": "120 and 60"
+          },
+          "accepted": [
+            [
+              "120",
+              "120.0",
+              "+120",
+              "120.00"
+            ],
+            [
+              "60",
+              "60.0",
+              "+60",
+              "60.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 1",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 122,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 61,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "122 and 61",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 90,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 180,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "90 and 180",
+              "mistakeId": "RATIO-8.05/m2",
+              "reveals": [
+                "RATIO-8.05"
+              ],
+              "failingStep": "RATIO-8.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How much more maize does Wanjiru get than Otieno? Leave out the units when you type.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 1
+              },
+              "display": "61",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-8.05/m2",
+              "reveals": [
+                "RATIO-8.05"
+              ],
+              "failingStep": "RATIO-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.05/q13",
+      "nodeId": "RATIO-8.05",
+      "band": "exam",
+      "templateId": "RATIO-8.05/t-exam-livestock",
+      "kind": "word",
+      "wording": "For every ... there are ..., how many more",
+      "context": "livestock",
+      "params": {
+        "rs": [
+          5,
+          6
+        ],
+        "name": "Wanjiku",
+        "T": 176
+      },
+      "stem": "Imagine Wanjiku keeps goats and sheep. For every 5 goats there are 6 sheep. There are 176 animals altogether.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many sheep are there?",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 96,
+              "d": 1
+            },
+            "display": "96",
+            "display_sup": "96"
+          },
+          "accepted": [
+            "96",
+            "96.0",
+            "+96",
+            "96.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-8.05/m3",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 88,
+                "d": 1
+              },
+              "display": "88",
+              "mistakeId": "RATIO-8.05/m4",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many more sheep than goats are there?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "RATIO-8.05/m5",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "RATIO-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-8.05/m1",
+              "reveals": [
+                "RATIO-8.02"
+              ],
+              "failingStep": "RATIO-8.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

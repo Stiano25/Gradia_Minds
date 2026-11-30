@@ -16,7 +16,9 @@
     "test": "node --test test/*.test.js",
     "gen:engine": "node scripts/gen-engine-mirror.js",
     "brain:build": "node concept-brain/build.js",
-    "brain:validate": "node concept-brain/validate.js"
+    "brain:validate": "node concept-brain/validate.js",
+    "questions:build": "node question-generation/build.js",
+    "questions:validate": "node question-generation/validate.js"
   },
   "keywords": [],
   "author": "",
