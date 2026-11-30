@@ -1,0 +1,823 @@
+[
+  {
+    "familyId": "WHL",
+    "wrong": "rounds 4,350 down to 4,000",
+    "reveals": [
+      "WHL-7.03"
+    ],
+    "raw": "rounds 4,350 down to 4,000 → 7.3"
+  },
+  {
+    "familyId": "WHL",
+    "wrong": "says 1 or 9 is prime",
+    "reveals": [
+      "WHL-7.07"
+    ],
+    "raw": "says 1 or 9 is prime → 7.7"
+  },
+  {
+    "familyId": "WHL",
+    "wrong": "says 124 is divisible by 8 because it is divisible by 4",
+    "reveals": [
+      "WHL-7.10"
+    ],
+    "raw": "says 124 is divisible by 8 because it is divisible by 4 → 7.10"
+  },
+  {
+    "familyId": "WHL",
+    "wrong": "gives the product of two numbers as their LCM",
+    "reveals": [
+      "WHL-7.15"
+    ],
+    "raw": "gives the product of two numbers as their LCM → 7.15"
+  },
+  {
+    "familyId": "WHL",
+    "wrong": "picks LCM when the question needs GCD",
+    "reveals": [
+      "WHL-7.16"
+    ],
+    "raw": "picks LCM when the question needs GCD → 7.16"
+  },
+  {
+    "familyId": "FRAC",
+    "wrong": "1/2 + 1/3 = 2/5 (adds tops and bottoms)",
+    "reveals": [
+      "FRAC-7.02"
+    ],
+    "raw": "1/2 + 1/3 = 2/5 (adds tops and bottoms) → 7.2"
+  },
+  {
+    "familyId": "FRAC",
+    "wrong": "2/3 ÷ 1/4 = 1/6 (divides without inverting)",
+    "reveals": [
+      "FRAC-7.07",
+      "FRAC-7.10"
+    ],
+    "raw": "2/3 ÷ 1/4 = 1/6 (divides without inverting) → 7.7/7.10"
+  },
+  {
+    "familyId": "FRAC",
+    "wrong": "3 ÷ 1/2 = 1 1/2",
+    "reveals": [
+      "FRAC-7.09"
+    ],
+    "raw": "3 ÷ 1/2 = 1 1/2 → 7.9"
+  },
+  {
+    "familyId": "FRAC",
+    "wrong": "1/2 + 1/3 × 3 = 5/6 × 3 (ignores order)",
+    "reveals": [
+      "FRAC-8.02"
+    ],
+    "raw": "1/2 + 1/3 × 3 = 5/6 × 3 (ignores order) → 8.2"
+  },
+  {
+    "familyId": "DEC",
+    "wrong": "0.4 × 0.3 = 1.2 (wrong decimal point)",
+    "reveals": [
+      "DEC-7.03"
+    ],
+    "raw": "0.4 × 0.3 = 1.2 (wrong decimal point) → 7.3"
+  },
+  {
+    "familyId": "DEC",
+    "wrong": "6 ÷ 0.3 = 0.2",
+    "reveals": [
+      "DEC-7.05"
+    ],
+    "raw": "6 ÷ 0.3 = 0.2 → 7.5"
+  },
+  {
+    "familyId": "DEC",
+    "wrong": "rounds 0.0456 to 2 s.f. as 0.04",
+    "reveals": [
+      "DEC-8.05"
+    ],
+    "raw": "rounds 0.0456 to 2 s.f. as 0.04 → 8.5"
+  },
+  {
+    "familyId": "DEC",
+    "wrong": "writes 0.00052 as 52 × 10⁻⁴",
+    "reveals": [
+      "DEC-8.06"
+    ],
+    "raw": "writes 0.00052 as 52 × 10⁻⁴ → 8.6"
+  },
+  {
+    "familyId": "INT",
+    "wrong": "−3 − 4 = 1 (treats it as 4 − 3)",
+    "reveals": [
+      "INT-8.04",
+      "INT-9.01"
+    ],
+    "raw": "−3 − 4 = 1 (treats it as 4 − 3) → 8.4/9.1"
+  },
+  {
+    "familyId": "INT",
+    "wrong": "(−2) × (−5) = −10",
+    "reveals": [
+      "INT-9.02"
+    ],
+    "raw": "(−2) × (−5) = −10 → 9.2"
+  },
+  {
+    "familyId": "INT",
+    "wrong": "−8 ÷ −2 = −4",
+    "reveals": [
+      "INT-9.03"
+    ],
+    "raw": "−8 ÷ −2 = −4 → 9.3"
+  },
+  {
+    "familyId": "INT",
+    "wrong": "3 + 2 × (−4) = −20 (left to right)",
+    "reveals": [
+      "INT-9.04"
+    ],
+    "raw": "3 + 2 × (−4) = −20 (left to right) → 9.4"
+  },
+  {
+    "familyId": "POW",
+    "wrong": "3² = 6 (multiplied by the index)",
+    "reveals": [
+      "POW-9.03",
+      "POW-7.01"
+    ],
+    "raw": "3² = 6 (multiplied by the index) → points to 9.3/7.1"
+  },
+  {
+    "familyId": "POW",
+    "wrong": "(2/3)² = 4/3",
+    "reveals": [
+      "FRAC-7.05"
+    ],
+    "raw": "(2/3)² = 4/3 → Fractions multiply"
+  },
+  {
+    "familyId": "POW",
+    "wrong": "0.3² = 0.9",
+    "reveals": [
+      "DEC-7.03"
+    ],
+    "raw": "0.3² = 0.9 → Decimals multiply"
+  },
+  {
+    "familyId": "POW",
+    "wrong": "a³×a² = a⁶",
+    "reveals": [
+      "POW-9.04"
+    ],
+    "raw": "a³×a² = a⁶ → 9.4"
+  },
+  {
+    "familyId": "RATIO",
+    "wrong": "shares 20 in ratio 2:3 as 2 and 3",
+    "reveals": [
+      "RATIO-8.05"
+    ],
+    "raw": "shares 20 in ratio 2:3 as 2 and 3 → 8.5"
+  },
+  {
+    "familyId": "RATIO",
+    "wrong": "50 → 60 called \"20% increase\" because 10 ÷ 60",
+    "reveals": [
+      "RATIO-8.07"
+    ],
+    "raw": "50 → 60 called \"20% increase\" because 10 ÷ 60 → 8.7"
+  },
+  {
+    "familyId": "RATIO",
+    "wrong": "more workers, more days (direct instead of indirect)",
+    "reveals": [
+      "RATIO-8.09"
+    ],
+    "raw": "more workers, more days (direct instead of indirect) → 8.9"
+  },
+  {
+    "familyId": "RATIO",
+    "wrong": "adds the times of two pipes instead of their rates",
+    "reveals": [
+      "RATIO-9.03",
+      "FRAC-7.02"
+    ],
+    "raw": "adds the times of two pipes instead of their rates → 9.3 (Fractions: add fractions)"
+  },
+  {
+    "familyId": "ALGEX",
+    "wrong": "3x + 2y = 5xy (adds unlike terms)",
+    "reveals": [
+      "ALGEX-7.03",
+      "ALGEX-7.04"
+    ],
+    "raw": "3x + 2y = 5xy (adds unlike terms) → 7.3/7.4"
+  },
+  {
+    "familyId": "ALGEX",
+    "wrong": "\"5 less than n\" written as 5 − n",
+    "reveals": [
+      "ALGEX-7.02"
+    ],
+    "raw": "\"5 less than n\" written as 5 − n → 7.2"
+  },
+  {
+    "familyId": "ALGEX",
+    "wrong": "factorises 6x + 9 as 3(2x + 3x)",
+    "reveals": [
+      "ALGEX-8.02"
+    ],
+    "raw": "factorises 6x + 9 as 3(2x + 3x) → 8.2"
+  },
+  {
+    "familyId": "ALGEX",
+    "wrong": "(x + 2)/2 = x",
+    "reveals": [
+      "ALGEX-8.04"
+    ],
+    "raw": "(x + 2)/2 = x → 8.4"
+  },
+  {
+    "familyId": "LINEQ",
+    "wrong": "x + 5 = 12 → x = 17 (adds instead of undoing)",
+    "reveals": [
+      "LINEQ-7.01"
+    ],
+    "raw": "x + 5 = 12 → x = 17 (adds instead of undoing) → 7.1"
+  },
+  {
+    "familyId": "LINEQ",
+    "wrong": "3x − 4 = 11 → x = 5/3 (undoes in wrong order)",
+    "reveals": [
+      "LINEQ-7.02"
+    ],
+    "raw": "3x − 4 = 11 → x = 5/3 (undoes in wrong order) → 7.2"
+  },
+  {
+    "familyId": "LINEQ",
+    "wrong": "\"a pen costs 5 more than a pencil\" written as p = 5 + 5",
+    "reveals": [
+      "LINEQ-8.01"
+    ],
+    "raw": "\"a pen costs 5 more than a pencil\" written as p = 5 + 5 → 8.1"
+  },
+  {
+    "familyId": "LINEQ",
+    "wrong": "keeps a negative sign wrong when subtracting equations",
+    "reveals": [
+      "LINEQ-8.03",
+      "INT-9.01"
+    ],
+    "raw": "keeps a negative sign wrong when subtracting equations → 8.3 (Integers: subtract)"
+  },
+  {
+    "familyId": "INEQ",
+    "wrong": "\"at least 5\" written as x < 5",
+    "reveals": [
+      "INEQ-7.02"
+    ],
+    "raw": "\"at least 5\" written as x < 5 → 7.2"
+  },
+  {
+    "familyId": "INEQ",
+    "wrong": "uses a closed circle for x > 3",
+    "reveals": [
+      "INEQ-7.03"
+    ],
+    "raw": "uses a closed circle for x > 3 → 7.3"
+  },
+  {
+    "familyId": "INEQ",
+    "wrong": "writes 2 < x < 5 as x < 2 or x > 5",
+    "reveals": [
+      "INEQ-7.04"
+    ],
+    "raw": "writes 2 < x < 5 as x < 2 or x > 5 → 7.4"
+  },
+  {
+    "familyId": "GRAPH",
+    "wrong": "gradient written as run over rise (x change over y change)",
+    "reveals": [
+      "GRAPH-9.01"
+    ],
+    "raw": "gradient written as run over rise (x change over y change) → 9.1"
+  },
+  {
+    "familyId": "GRAPH",
+    "wrong": "plotting (3, 5) as (5, 3)",
+    "reveals": [
+      "GRAPH-8.03"
+    ],
+    "raw": "plotting (3, 5) as (5, 3) → 8.3"
+  },
+  {
+    "familyId": "GRAPH",
+    "wrong": "gradient of the perpendicular given as the same sign reciprocal (2 → 1/2)",
+    "reveals": [
+      "GRAPH-9.03",
+      "FRAC-8.01"
+    ],
+    "raw": "gradient of the perpendicular given as the same sign reciprocal (2 → 1/2) → 9.3 / Fractions: reciprocals"
+  },
+  {
+    "familyId": "MATRIX",
+    "wrong": "adding negative entries wrongly",
+    "reveals": [
+      "INT-9.01"
+    ],
+    "raw": "adding negative entries wrongly → Integers: add and subtract"
+  },
+  {
+    "familyId": "MATRIX",
+    "wrong": "mixing up rows and columns when reading an entry",
+    "reveals": [
+      "ROOT-arrays-rows-and-columns"
+    ],
+    "raw": "mixing up rows and columns when reading an entry → G1-6 root: arrays, rows and columns"
+  },
+  {
+    "familyId": "LENGTH",
+    "wrong": "1 m = 10 cm (wrong factor)",
+    "reveals": [
+      "LENGTH-7.01",
+      "LENGTH-7.02"
+    ],
+    "raw": "1 m = 10 cm (wrong factor) → 7.1/7.2"
+  },
+  {
+    "familyId": "LENGTH",
+    "wrong": "using C = πr² (area formula)",
+    "reveals": [
+      "LENGTH-7.08"
+    ],
+    "raw": "using C = πr² (area formula) → 7.8"
+  },
+  {
+    "familyId": "LENGTH",
+    "wrong": "sector perimeter = arc length only (forgetting the two radii)",
+    "reveals": [
+      "LENGTH-8.03"
+    ],
+    "raw": "sector perimeter = arc length only (forgetting the two radii) → 8.3"
+  },
+  {
+    "familyId": "AREA",
+    "wrong": "using the slanted side instead of the perpendicular height for a parallelogram",
+    "reveals": [
+      "AREA-7.04"
+    ],
+    "raw": "using the slanted side instead of the perpendicular height for a parallelogram → 7.4"
+  },
+  {
+    "familyId": "AREA",
+    "wrong": "area of a circle = 2πr",
+    "reveals": [
+      "AREA-7.07",
+      "LENGTH-7.09"
+    ],
+    "raw": "area of a circle = 2πr → 7.7 / Length and perimeter: circumference"
+  },
+  {
+    "familyId": "AREA",
+    "wrong": "1 m² = 100 cm²",
+    "reveals": [
+      "AREA-7.02"
+    ],
+    "raw": "1 m² = 100 cm² → 7.2"
+  },
+  {
+    "familyId": "NETS",
+    "wrong": "forgetting the top or bottom faces of a cylinder or box",
+    "reveals": [
+      "NETS-8.09",
+      "NETS-8.08"
+    ],
+    "raw": "forgetting the top or bottom faces of a cylinder or box → 8.9 / 8.8"
+  },
+  {
+    "familyId": "NETS",
+    "wrong": "using the vertical height instead of the slant height for a cone or pyramid",
+    "reveals": [
+      "NETS-9.02",
+      "NETS-9.03",
+      "RIGHT-7.04"
+    ],
+    "raw": "using the vertical height instead of the slant height for a cone or pyramid → 9.2 / 9.3 / Right triangles: Pythagoras"
+  },
+  {
+    "familyId": "NETS",
+    "wrong": "adding volume-style products (l × w × h) for surface area",
+    "reveals": [
+      "NETS-8.08"
+    ],
+    "raw": "adding volume-style products (l × w × h) for surface area → 8.8"
+  },
+  {
+    "familyId": "VOL",
+    "wrong": "1 m³ = 100 cm³ (or 1000)",
+    "reveals": [
+      "VOL-7.04",
+      "LENGTH-7.02",
+      "LENGTH-7.03"
+    ],
+    "raw": "1 m³ = 100 cm³ (or 1000) → 7.4 / Length and perimeter: convert units"
+  },
+  {
+    "familyId": "VOL",
+    "wrong": "cone volume without the one third",
+    "reveals": [
+      "VOL-9.03",
+      "VOL-9.02"
+    ],
+    "raw": "cone volume without the one third → 9.3 / 9.2"
+  },
+  {
+    "familyId": "VOL",
+    "wrong": "volume of a sphere using r² instead of r³",
+    "reveals": [
+      "VOL-9.04",
+      "POW-9.01"
+    ],
+    "raw": "volume of a sphere using r² instead of r³ → 9.4 / Powers and roots: cubes"
+  },
+  {
+    "familyId": "MOTION",
+    "wrong": "average speed = average of the two speeds",
+    "reveals": [
+      "MOTION-9.01"
+    ],
+    "raw": "average speed = average of the two speeds → 9.1"
+  },
+  {
+    "familyId": "MOTION",
+    "wrong": "converting km/h to m/s by multiplying by 1000 only (forgetting ÷ 3600)",
+    "reveals": [
+      "MOTION-7.06"
+    ],
+    "raw": "converting km/h to m/s by multiplying by 1000 only (forgetting ÷ 3600) → 7.6"
+  },
+  {
+    "familyId": "MOTION",
+    "wrong": "time given as 1.30 h treated as 1 h 30 min wrongly (or 1.5 h read as 1 h 50 min)",
+    "reveals": [
+      "MOTION-7.01",
+      "DEC-7.01"
+    ],
+    "raw": "time given as 1.30 h treated as 1 h 30 min wrongly (or 1.5 h read as 1 h 50 min) → 7.1 / Decimals: place value"
+  },
+  {
+    "familyId": "TEMP",
+    "wrong": "-5 °C is warmer than 2 °C",
+    "reveals": [
+      "TEMP-7.02",
+      "ROOT-negative-numbers-on-a-number-line"
+    ],
+    "raw": "-5 °C is warmer than 2 °C → 7.2 / G1-6 root: negative numbers"
+  },
+  {
+    "familyId": "TEMP",
+    "wrong": "K = °C - 273",
+    "reveals": [
+      "TEMP-7.04"
+    ],
+    "raw": "K = °C - 273 → 7.4"
+  },
+  {
+    "familyId": "TEMP",
+    "wrong": "temperature change from -3 °C to 5 °C given as 2",
+    "reveals": [
+      "TEMP-7.06"
+    ],
+    "raw": "temperature change from -3 °C to 5 °C given as 2 → 7.6"
+  },
+  {
+    "familyId": "MASS",
+    "wrong": "weight given in kg",
+    "reveals": [
+      "MASS-9.02"
+    ],
+    "raw": "weight given in kg → 9.2"
+  },
+  {
+    "familyId": "MASS",
+    "wrong": "density = volume ÷ mass",
+    "reveals": [
+      "MASS-9.04"
+    ],
+    "raw": "density = volume ÷ mass → 9.4"
+  },
+  {
+    "familyId": "MASS",
+    "wrong": "mixing kg with cm³ without converting",
+    "reveals": [
+      "MASS-9.06",
+      "VOL-7.04"
+    ],
+    "raw": "mixing kg with cm³ without converting → 9.6 / Volume and capacity: convert cm³ and m³"
+  },
+  {
+    "familyId": "APPROX",
+    "wrong": "counting leading zeros as significant (0.0405 to 2 s.f. = 0.00)",
+    "reveals": [
+      "APPROX-9.02",
+      "DEC-8.05"
+    ],
+    "raw": "counting leading zeros as significant (0.0405 to 2 s.f. = 0.00) → 9.2 / Decimals: significant figures"
+  },
+  {
+    "familyId": "APPROX",
+    "wrong": "percentage error divided by the approximate value instead of the actual",
+    "reveals": [
+      "APPROX-9.04"
+    ],
+    "raw": "percentage error divided by the approximate value instead of the actual → 9.4"
+  },
+  {
+    "familyId": "APPROX",
+    "wrong": "negative error left as a negative or the subtraction done the wrong way round",
+    "reveals": [
+      "APPROX-9.03",
+      "INT-9.01"
+    ],
+    "raw": "negative error left as a negative or the subtraction done the wrong way round → 9.3 / Integers: subtract"
+  },
+  {
+    "familyId": "TRADE",
+    "wrong": "profit % worked on selling price instead of buying price",
+    "reveals": [
+      "TRADE-7.02"
+    ],
+    "raw": "profit % worked on selling price instead of buying price → 7.2"
+  },
+  {
+    "familyId": "TRADE",
+    "wrong": "15% discount on KES 2000 gives KES 300 as the answer paid",
+    "reveals": [
+      "TRADE-7.05"
+    ],
+    "raw": "15% discount on KES 2000 gives KES 300 as the answer paid → 7.5"
+  },
+  {
+    "familyId": "TRADE",
+    "wrong": "adding VAT again when the price already includes it, or subtracting 16% instead of dividing by 1.16",
+    "reveals": [
+      "TRADE-9.02"
+    ],
+    "raw": "adding VAT again when the price already includes it, or subtracting 16% instead of dividing by 1.16 → 9.2"
+  },
+  {
+    "familyId": "INTEREST",
+    "wrong": "compound interest worked as simple interest (3 years of the same amount)",
+    "reveals": [
+      "INTEREST-8.04"
+    ],
+    "raw": "compound interest worked as simple interest (3 years of the same amount) → 8.4"
+  },
+  {
+    "familyId": "INTEREST",
+    "wrong": "1.05³ typed as 1.05 × 3",
+    "reveals": [
+      "INTEREST-8.05",
+      "POW-9.03"
+    ],
+    "raw": "1.05³ typed as 1.05 × 3 → 8.5 / Powers and roots"
+  },
+  {
+    "familyId": "INTEREST",
+    "wrong": "depreciation added instead of subtracted",
+    "reveals": [
+      "INTEREST-8.08"
+    ],
+    "raw": "depreciation added instead of subtracted → 8.8"
+  },
+  {
+    "familyId": "INTEREST",
+    "wrong": "hire purchase \"price\" read as the instalment only, deposit forgotten",
+    "reveals": [
+      "INTEREST-8.09"
+    ],
+    "raw": "hire purchase \"price\" read as the instalment only, deposit forgotten → 8.9"
+  },
+  {
+    "familyId": "BILLS",
+    "wrong": "multiplying instead of dividing when going from KES to dollars",
+    "reveals": [
+      "BILLS-9.02"
+    ],
+    "raw": "multiplying instead of dividing when going from KES to dollars → 9.2"
+  },
+  {
+    "familyId": "BILLS",
+    "wrong": "mobile money fee left out of the new balance",
+    "reveals": [
+      "BILLS-7.05"
+    ],
+    "raw": "mobile money fee left out of the new balance → 7.5"
+  },
+  {
+    "familyId": "BILLS",
+    "wrong": "unit price × quantity decimals misplaced (0.5 × 12 = 60)",
+    "reveals": [
+      "DEC-7.03"
+    ],
+    "raw": "unit price × quantity decimals misplaced (0.5 × 12 = 60) → Decimals: multiply decimals"
+  },
+  {
+    "familyId": "ANGLE",
+    "wrong": "co-interior angles treated as equal",
+    "reveals": [
+      "ANGLE-7.04"
+    ],
+    "raw": "co-interior angles treated as equal → 7.4"
+  },
+  {
+    "familyId": "ANGLE",
+    "wrong": "hexagon angle sum given as 6 × 180° = 1080°",
+    "reveals": [
+      "ANGLE-7.06"
+    ],
+    "raw": "hexagon angle sum given as 6 × 180° = 1080° → 7.6"
+  },
+  {
+    "familyId": "ANGLE",
+    "wrong": "interior angle of regular pentagon given as 360 ÷ 5 = 72°",
+    "reveals": [
+      "ANGLE-8.01",
+      "ANGLE-8.02"
+    ],
+    "raw": "interior angle of regular pentagon given as 360 ÷ 5 = 72° → 8.1 / 8.2"
+  },
+  {
+    "familyId": "CONSTR",
+    "wrong": "bisector arc drawn with a different compass width for each arc",
+    "reveals": [
+      "CONSTR-7.03"
+    ],
+    "raw": "bisector arc drawn with a different compass width for each arc → 7.3"
+  },
+  {
+    "familyId": "CONSTR",
+    "wrong": "circumcentre found with angle bisectors instead of perpendicular bisectors",
+    "reveals": [
+      "CONSTR-8.06",
+      "CONSTR-8.07"
+    ],
+    "raw": "circumcentre found with angle bisectors instead of perpendicular bisectors → 8.6 / 8.7"
+  },
+  {
+    "familyId": "CONSTR",
+    "wrong": "protractor read from the wrong scale (70° given for 110°)",
+    "reveals": [
+      "CONSTR-7.01"
+    ],
+    "raw": "protractor read from the wrong scale (70° given for 110°) → 7.1"
+  },
+  {
+    "familyId": "RIGHT",
+    "wrong": "c = a + b or c² = a² − b² used to find the hypotenuse",
+    "reveals": [
+      "RIGHT-7.03",
+      "RIGHT-7.04"
+    ],
+    "raw": "c = a + b or c² = a² − b² used to find the hypotenuse → 7.3 / 7.4"
+  },
+  {
+    "familyId": "RIGHT",
+    "wrong": "hypotenuse added as a square then not rooted (answer 25 for 3-4-5)",
+    "reveals": [
+      "POW-7.04"
+    ],
+    "raw": "hypotenuse added as a square then not rooted (answer 25 for 3-4-5) → Powers and roots: square root"
+  },
+  {
+    "familyId": "RIGHT",
+    "wrong": "sin and cos swapped, or opposite/adjacent named from the wrong angle",
+    "reveals": [
+      "RIGHT-9.01",
+      "RIGHT-9.05"
+    ],
+    "raw": "sin and cos swapped, or opposite/adjacent named from the wrong angle → 9.1 / 9.5"
+  },
+  {
+    "familyId": "SCALE",
+    "wrong": "scale 1 : 500 read as 1 cm = 500 cm and then given as 500 m",
+    "reveals": [
+      "SCALE-8.03",
+      "LENGTH-7.02",
+      "LENGTH-7.03"
+    ],
+    "raw": "scale 1 : 500 read as 1 cm = 500 cm and then given as 500 m → 8.3 / Length and perimeter: convert units"
+  },
+  {
+    "familyId": "SCALE",
+    "wrong": "bearing measured anticlockwise or from East",
+    "reveals": [
+      "SCALE-9.02"
+    ],
+    "raw": "bearing measured anticlockwise or from East → 9.2"
+  },
+  {
+    "familyId": "SCALE",
+    "wrong": "back bearing given as the same number, or 180° subtracted wrongly",
+    "reveals": [
+      "SCALE-9.03"
+    ],
+    "raw": "back bearing given as the same number, or 180° subtracted wrongly → 9.3"
+  },
+  {
+    "familyId": "SCALE",
+    "wrong": "elevation and depression angles mixed up",
+    "reveals": [
+      "SCALE-9.05",
+      "SCALE-9.06"
+    ],
+    "raw": "elevation and depression angles mixed up → 9.5 / 9.6"
+  },
+  {
+    "familyId": "SIMILAR",
+    "wrong": "scale factor found by subtracting sides instead of dividing",
+    "reveals": [
+      "SIMILAR-9.02"
+    ],
+    "raw": "scale factor found by subtracting sides instead of dividing → 9.2"
+  },
+  {
+    "familyId": "SIMILAR",
+    "wrong": "all sides scaled but angles also \"scaled\"",
+    "reveals": [
+      "SIMILAR-9.01"
+    ],
+    "raw": "all sides scaled but angles also \"scaled\" → 9.1"
+  },
+  {
+    "familyId": "SIMILAR",
+    "wrong": "image drawn from the wrong centre, or distances from the centre not multiplied",
+    "reveals": [
+      "SIMILAR-9.04"
+    ],
+    "raw": "image drawn from the wrong centre, or distances from the centre not multiplied → 9.4"
+  },
+  {
+    "familyId": "DATA",
+    "wrong": "mean found by adding the values and not dividing, or dividing by the number of different values",
+    "reveals": [
+      "DATA-8.04"
+    ],
+    "raw": "mean found by adding the values and not dividing, or dividing by the number of different values → 8.4"
+  },
+  {
+    "familyId": "DATA",
+    "wrong": "median taken without ordering the data",
+    "reveals": [
+      "DATA-8.05"
+    ],
+    "raw": "median taken without ordering the data → 8.5"
+  },
+  {
+    "familyId": "DATA",
+    "wrong": "mean of grouped data using class width instead of midpoint",
+    "reveals": [
+      "DATA-9.04"
+    ],
+    "raw": "mean of grouped data using class width instead of midpoint → 9.4"
+  },
+  {
+    "familyId": "DATA",
+    "wrong": "pie-chart angle worked as a percentage of 100 instead of 360°",
+    "reveals": [
+      "DATA-7.07"
+    ],
+    "raw": "pie-chart angle worked as a percentage of 100 instead of 360° → 7.7"
+  },
+  {
+    "familyId": "PROB",
+    "wrong": "P = favourable ÷ unfavourable (1/5 for 1 in 6 on a die)",
+    "reveals": [
+      "PROB-9.01"
+    ],
+    "raw": "P = favourable ÷ unfavourable (1/5 for 1 in 6 on a die) → 9.1"
+  },
+  {
+    "familyId": "PROB",
+    "wrong": "probability given as more than 1 (e.g. 6/4)",
+    "reveals": [
+      "PROB-9.02"
+    ],
+    "raw": "probability given as more than 1 (e.g. 6/4) → 9.2"
+  },
+  {
+    "familyId": "PROB",
+    "wrong": "adding probabilities for independent events",
+    "reveals": [
+      "PROB-9.04"
+    ],
+    "raw": "adding probabilities for independent events → 9.4"
+  },
+  {
+    "familyId": "PROB",
+    "wrong": "experimental probability left as a count not divided by total trials",
+    "reveals": [
+      "PROB-8.03"
+    ],
+    "raw": "experimental probability left as a count not divided by total trials → 8.3"
+  }
+]

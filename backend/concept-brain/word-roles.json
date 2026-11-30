@@ -1,0 +1,65 @@
+[
+  {
+    "id": "asked",
+    "name": "Asked",
+    "meaning": "the thing to find",
+    "example": "\"find the price of one book\"",
+    "colour": "#D55E00",
+    "markColour": "#D55E00",
+    "mark": "circle"
+  },
+  {
+    "id": "given-amount",
+    "name": "Given amount",
+    "meaning": "a number with what it counts (units stay with it)",
+    "example": "\"3 books\", \"2.5 m\"",
+    "colour": "#0072B2",
+    "markColour": "#0072B2",
+    "mark": "solid underline"
+  },
+  {
+    "id": "rate",
+    "name": "Rate",
+    "meaning": "an amount for each one",
+    "example": "\"20 shillings each\", \"60 km per hour\"",
+    "colour": "#009E73",
+    "markColour": "#009E73",
+    "mark": "double underline"
+  },
+  {
+    "id": "total-or-whole",
+    "name": "Total or whole",
+    "meaning": "everything together",
+    "example": "\"500 shillings altogether\"",
+    "colour": "#E69F00",
+    "markColour": "#B36F00",
+    "mark": "box"
+  },
+  {
+    "id": "connecting-words",
+    "name": "Connecting words",
+    "meaning": "what happens or how things compare",
+    "example": "\"shared equally\", \"15% off\", \"twice as many\", \"ratio 2:3\"",
+    "colour": "#CC79A7",
+    "markColour": "#B5588A",
+    "mark": "wavy underline"
+  },
+  {
+    "id": "condition",
+    "name": "Condition",
+    "meaning": "a rule the answer must follow",
+    "example": "\"at least 5\", \"to 2 d.p.\", \"shade the unwanted region\"",
+    "colour": "#56B4E9",
+    "markColour": "#2B8CC4",
+    "mark": "dashed underline"
+  },
+  {
+    "id": "not-useful",
+    "name": "Not useful",
+    "meaning": "names, distractor facts",
+    "example": "\"Akinyi\", an extra fact",
+    "colour": "#9E9E9E",
+    "markColour": "#9E9E9E",
+    "mark": "text greyed, no line"
+  }
+]

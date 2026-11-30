@@ -1,0 +1,279 @@
+[
+  {
+    "id": "WHL",
+    "code": "WHL",
+    "name": "Whole numbers and factors",
+    "order": 1,
+    "kicd": "7: 1.1, 1.2",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "FRAC",
+    "code": "FRAC",
+    "name": "Fractions",
+    "order": 2,
+    "kicd": "7: 1.3 · 8: 1.2",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "DEC",
+    "code": "DEC",
+    "name": "Decimals",
+    "order": 3,
+    "kicd": "7: 1.4 · 8: 1.3",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "INT",
+    "code": "INT",
+    "name": "Integers",
+    "order": 4,
+    "kicd": "8: 1.1 · 9: 1.1",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "POW",
+    "code": "POW",
+    "name": "Powers and roots",
+    "order": 5,
+    "kicd": "7: 1.5 · 8: 1.4 · 9: 1.2, 1.3 (DONE, see below)",
+    "notAppTestable": null,
+    "notes": [
+      "Level = grade + order. Links: H = hard (must have), S = soft (helps).",
+      "Top of ladder (9.7-9.10) from the open CBC Grade 9 textbook by Innodems, section 1.3 (https://innodems.github.io/CBC-Grade-9-Maths/sec-indices-and-logarithms.html), which follows KICD numbering. Reported, not checked against the KICD design itself. It has no log tables and no equations with indices at Grade 9."
+    ]
+  },
+  {
+    "id": "RATIO",
+    "code": "RATIO",
+    "name": "Ratio, rates, proportion, percentages",
+    "order": 6,
+    "kicd": "8: 1.5 · 9: 1.4",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "ALGEX",
+    "code": "ALGEX",
+    "name": "Algebraic expressions",
+    "order": 7,
+    "kicd": "7: 2.1 · 8: 2.1",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "LINEQ",
+    "code": "LINEQ",
+    "name": "Linear equations",
+    "order": 8,
+    "kicd": "7: 2.2 · 8: 2.2",
+    "notAppTestable": null,
+    "notes": []
+  },
+  {
+    "id": "INEQ",
+    "code": "INEQ",
+    "name": "Inequalities",
+    "order": 9,
+    "kicd": "7: 2.3 · 9: 2.3",
+    "notAppTestable": null,
+    "notes": [
+      "(G9 part from the open Innodems Grade 9 textbook, which follows KICD numbering. Reported, not KICD-checked.)",
+      "Mistakes (G9): forgets to flip the sign → 9.3; solid line for < → 9.5; shades the wrong side → 9.6.",
+      "Agreed 27 Nov: teach both. Questions mix \"shade the wanted region\" and \"shade the unwanted region\" so learners read the instruction. Mistake: shades the wanted region when told to shade the unwanted one → 9.6 (reading the instruction)."
+    ]
+  },
+  {
+    "id": "GRAPH",
+    "code": "GRAPH",
+    "name": "Graphs and the straight line",
+    "order": 10,
+    "kicd": "8: 4.2 · 9: 4.1, 2.2",
+    "notAppTestable": "none",
+    "notes": [
+      "G9 4.1 \"plot points\" and \"straight-line graphs\" are already covered by 8.3 and 8.6, so they have no separate nodes.",
+      "(G9 part from the open Innodems Grade 9 textbook, which follows KICD numbering. Reported, not KICD-checked.)",
+      "Mistakes (G9): mixes up the x and y of the two points → 9.6; takes c as the x-intercept → 9.8."
+    ]
+  },
+  {
+    "id": "MATRIX",
+    "code": "MATRIX",
+    "name": "Matrices",
+    "order": 11,
+    "kicd": "9: 2.1",
+    "notAppTestable": "none",
+    "notes": [
+      "(G9 part from the open Innodems Grade 9 textbook, which follows KICD numbering. Reported, not KICD-checked.)",
+      "Mistakes: order written as columns × rows → 9.2; adds a 2×3 to a 3×2 → 9.4."
+    ]
+  },
+  {
+    "id": "LENGTH",
+    "code": "LENGTH",
+    "name": "Length and perimeter (incl. circumference, arcs)",
+    "order": 12,
+    "kicd": "7: 3.2 · 8: 3.1",
+    "notAppTestable": "measuring real objects with a ruler or string around a circle",
+    "notes": []
+  },
+  {
+    "id": "AREA",
+    "code": "AREA",
+    "name": "Area of plane shapes",
+    "order": 13,
+    "kicd": "7: 3.3 · 8: 3.2 (circle, sector, irregular) · 9: 3.1 (pentagon, hexagon, sector, segment)",
+    "notAppTestable": "counting squares on real paper (the grid itself can be shown on screen, so 8.2 stays)",
+    "notes": [
+      "Surface-area parts go to family 14."
+    ]
+  },
+  {
+    "id": "NETS",
+    "code": "NETS",
+    "name": "Nets and surface area",
+    "order": 14,
+    "kicd": "8: 3.2 (surface area), 4.4 · 9: 3.1 (surface area)",
+    "notAppTestable": "making models from card (8.4 outcome \"make models\"); folding a net physically. Net identification can be tested by tapping, so nodes 8.2-8.6 stay",
+    "notes": []
+  },
+  {
+    "id": "VOL",
+    "code": "VOL",
+    "name": "Volume and capacity",
+    "order": 15,
+    "kicd": "7: 3.4 · 9: 3.2",
+    "notAppTestable": "measuring capacity by pouring real water",
+    "notes": []
+  },
+  {
+    "id": "MOTION",
+    "code": "MOTION",
+    "name": "Time, distance, speed and motion",
+    "order": 16,
+    "kicd": "7: 3.5 · 9: 3.4",
+    "notAppTestable": "measuring real speed with a stopwatch",
+    "notes": []
+  },
+  {
+    "id": "TEMP",
+    "code": "TEMP",
+    "name": "Temperature",
+    "order": 17,
+    "kicd": "7: 3.6",
+    "notAppTestable": "reading a real thermometer (an on-screen thermometer works for 7.1)",
+    "notes": []
+  },
+  {
+    "id": "MASS",
+    "code": "MASS",
+    "name": "Mass, weight and density",
+    "order": 18,
+    "kicd": "9: 3.3",
+    "notAppTestable": "weighing objects on a balance",
+    "notes": []
+  },
+  {
+    "id": "APPROX",
+    "code": "APPROX",
+    "name": "Approximations and errors",
+    "order": 19,
+    "kicd": "9: 3.6",
+    "notAppTestable": "taking real measurements to compare with a known value",
+    "notes": []
+  },
+  {
+    "id": "TRADE",
+    "code": "TRADE",
+    "name": "Buying, selling and tax (profit, discount, commission, VAT, duty)",
+    "order": 20,
+    "kicd": "7: 3.7 · 9: 3.5",
+    "notAppTestable": "none",
+    "notes": []
+  },
+  {
+    "id": "INTEREST",
+    "code": "INTEREST",
+    "name": "Interest and growth (simple, compound, appreciation, depreciation, hire purchase)",
+    "order": 21,
+    "kicd": "8: 3.3",
+    "notAppTestable": "none",
+    "notes": []
+  },
+  {
+    "id": "BILLS",
+    "code": "BILLS",
+    "name": "Bills, transactions and currency (bills, postal, mobile money, exchange)",
+    "order": 22,
+    "kicd": "7: 3.7 · 9: 3.5",
+    "notAppTestable": "none. (Buying vs selling rate is folded into 9.1 and 9.2.)",
+    "notes": []
+  },
+  {
+    "id": "ANGLE",
+    "code": "ANGLE",
+    "name": "Angles and polygons",
+    "order": 23,
+    "kicd": "7: 4.1 · 8: 4.1 (angle properties)",
+    "notAppTestable": "none. (Constructing regular polygons is in family 24.)",
+    "notes": []
+  },
+  {
+    "id": "CONSTR",
+    "code": "CONSTR",
+    "name": "Geometrical constructions",
+    "order": 24,
+    "kicd": "7: 4.2 · 8: 4.1 (constructions)",
+    "notAppTestable": "the physical drawing itself (ruler, compass, protractor) at every node. In-app version: tap the steps in the correct order, pick the correct finished diagram, or spot the wrong step in a described construction; 7.1 can show a picture of a protractor and ask for the reading",
+    "notes": []
+  },
+  {
+    "id": "RIGHT",
+    "code": "RIGHT",
+    "name": "Right triangles (Pythagoras to trigonometry)",
+    "order": 25,
+    "kicd": "7: 3.1 · 9: 4.4",
+    "notAppTestable": "none",
+    "notes": []
+  },
+  {
+    "id": "SCALE",
+    "code": "SCALE",
+    "name": "Scale drawing and bearings",
+    "order": 26,
+    "kicd": "8: 4.3 · 9: 4.2",
+    "notAppTestable": "making an accurate scale drawing with ruler and protractor; drawing and reading a bearing with a protractor; simple surveying (measuring in the field, making a field sketch); making a map of the school. In-app version: choose the scaled lengths, pick the correct sketch for a bearing description, or read a given picture of a map or diagram",
+    "notes": []
+  },
+  {
+    "id": "SIMILAR",
+    "code": "SIMILAR",
+    "name": "Similarity and enlargement",
+    "order": 27,
+    "kicd": "9: 4.3",
+    "notAppTestable": "drawing the image of an enlargement on paper. In-app version: choose the correct image from options, or type the image coordinates",
+    "notes": []
+  },
+  {
+    "id": "DATA",
+    "code": "DATA",
+    "name": "Data",
+    "order": 28,
+    "kicd": "7: 5.1 · 8: 5.1 · 9: 5.1",
+    "notAppTestable": "collecting data (surveys, questionnaires) in class, and drawing graphs on paper. In-app version: tap or drag bars and points on a drawn grid, or read from a given graph. Applying data to real life is folded into the nodes",
+    "notes": []
+  },
+  {
+    "id": "PROB",
+    "code": "PROB",
+    "name": "Probability",
+    "order": 29,
+    "kicd": "8: 5.2 · 9: 5.2",
+    "notAppTestable": "running the chance experiments (tossing coins, rolling dice, spinning) by hand. In-app version: a simulated coin or die, with the learner recording the results and typing the probability",
+    "notes": []
+  }
+]
