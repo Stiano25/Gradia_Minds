@@ -122,13 +122,14 @@ const makeRes = () => {
   return res;
 };
 
-test('controller: a Grade 7 learner gets a body with a nodeId', async () => {
+test('controller: a Grade 7 learner gets a body with a nodeId', async (t) => {
+  t.mock.method(nextTaskResolvers, 'recommendNodeTask', async () => ({ nodeId: 'WHL-7.15' }));
   const res = makeRes();
 
   await getNextTask({ user: { id: 'learner-1', grade: 7 } }, res);
 
   assert.equal(res.statusCode, 200);
-  assert.ok(res.body && res.body.nodeId, 'Grade 7 response has a nodeId');
+  assert.equal(res.body && res.body.nodeId, 'WHL-7.15');
 });
 
 test('controller: a Grade 3 learner still uses the old resolveNextTask path', async (t) => {

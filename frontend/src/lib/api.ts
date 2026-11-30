@@ -93,6 +93,25 @@ export interface LearnerLessonCatalog {
   recommendedLessonId: string | null
 }
 
+export interface LearnerNodeChoice {
+  nodeId: string
+  title: string
+  grade: string
+  familyId: string
+  familyName: string
+  isRecommended: boolean
+  inProgress: boolean
+  mastered: boolean
+  prerequisites: { nodeId: string; title: string }[]
+}
+
+export interface LearnerNodeCatalog {
+  ownGrade: string | null
+  grades: string[]
+  lessons: LearnerNodeChoice[]
+  recommendedNodeId: string | null
+}
+
 export interface LearnerLessonPlayerData {
   lesson: {
     id: string
@@ -546,7 +565,13 @@ class ApiClient {
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
     getNextTask: () => this.request<unknown>('/learner/next-task'),
     getLessonCatalog: () => this.request<LearnerLessonCatalog>('/learner/lesson-catalog'),
+    getNodeCatalog: () => this.request<LearnerNodeCatalog>('/learner/lesson-catalog'),
     recordLessonSelection: (body: { lessonId: string; destinationLessonId?: string; decision: 'open' | 'start_anyway' | 'do_first'; selectedGrade: string }) =>
+      this.request<{ recorded: boolean }>('/learner/lesson-selections', {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    recordNodeSelection: (body: { nodeId: string; destinationNodeId?: string; decision: 'open' | 'start_anyway' | 'do_first'; selectedGrade: string }) =>
       this.request<{ recorded: boolean }>('/learner/lesson-selections', {
         method: 'POST',
         body: JSON.stringify(body),

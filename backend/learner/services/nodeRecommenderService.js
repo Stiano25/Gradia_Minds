@@ -22,9 +22,19 @@ const nodeIndexById = new Map(allNodes().map((n, i) => [n.id, i]));
 
 // The lessons the player can actually open (written by `npm run player:export`).
 // Imported statically so it also works where only backend/** is bundled (Vercel).
-const playableNodeIds = new Set(
+export const playableNodeIds = new Set(
   (playerIndex || []).map((entry) => entry && entry.nodeId).filter(Boolean)
 );
+
+/**
+ * Every node a learner may open: it has a playable lesson (see playableNodeIds),
+ * is a normal node or refresher, and sits on the main path. The recommender and
+ * the Learn area share this helper so the two lists never disagree.
+ */
+export const getPlayableNodes = () =>
+  [...playableNodeIds]
+    .map((id) => getNode(id))
+    .filter((node) => node && (node.kind === 'node' || node.kind === 'refresher') && node.onMainPath);
 
 /**
  * Placeholder school order: grade first, then the node's position in nodes.json.
@@ -73,14 +83,7 @@ export const recommendNodeTask = async (learnerId, grade, options = {}) => {
   const targetGrade = parseGradeNumber(grade);
 
   // All nodes a learner may open, on the main path (any grade).
-  const candidates = [];
-  for (const id of playableNodeIds) {
-    const node = getNode(id);
-    if (!node) continue;
-    if (node.kind !== 'node' && node.kind !== 'refresher') continue;
-    if (!node.onMainPath) continue;
-    candidates.push(node);
-  }
+  const candidates = getPlayableNodes();
 
   const ordered = sortBySchoolOrder(candidates);
 
