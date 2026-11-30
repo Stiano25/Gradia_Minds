@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  compareActionPractice,
+  nairobiDateKey,
+  nairobiWeekWindow,
+  parentFamilyStatus,
+  summarizeAttemptAccuracy
+} from '../parent/services/parentWeeklyReportLogic.js';
+
+test('Nairobi weekly window starts Monday at midnight EAT', () => {
+  const monday = nairobiWeekWindow(new Date('2026-11-30T12:00:00.000Z'));
+  assert.equal(monday.weekStartDate, '2026-11-30');
+  assert.equal(monday.weekEndDate, '2026-12-06');
+  assert.equal(monday.weekStart.toISOString(), '2026-11-29T21:00:00.000Z');
+
+  const sunday = nairobiWeekWindow(new Date('2026-11-29T20:59:00.000Z'));
+  assert.equal(sunday.weekStartDate, '2026-11-23');
+  assert.equal(nairobiDateKey(new Date('2026-11-29T21:01:00.000Z')), '2026-11-30');
+});
+
+test('family wording only marks a gap with evidence and otherwise distinguishes missing data', () => {
+  assert.equal(parentFamilyStatus({ hasGap: true, hasOnTrackEvidence: true }), 'likely_gap');
+  assert.equal(parentFamilyStatus({ hasGap: false, hasOnTrackEvidence: true }), 'on_track');
+  assert.equal(parentFamilyStatus({ hasGap: false, hasOnTrackEvidence: false }), 'not_enough_data');
+});
+
+test('parent action comparison ignores retry and guided attempts', () => {
+  const baseline = summarizeAttemptAccuracy([
+    { correct: true, phase: 'main' },
+    { correct: false, phase: 'main' },
+    { correct: true, phase: 'retry' },
+    { correct: true, phase: 'guided' },
+    { correct: false, twin_role: 'twist' }
+  ]);
+  assert.deepEqual(baseline, { correct: 1, total: 2 });
+  assert.equal(compareActionPractice(baseline, { correct: 2, total: 2 }), 'improved');
+  assert.equal(compareActionPractice(baseline, { correct: 0, total: 2 }), 'not_improved');
+  assert.equal(compareActionPractice({ correct: 0, total: 0 }, { correct: 1, total: 1 }), 'not_enough_data');
+  assert.equal(compareActionPractice(baseline, { correct: 0, total: 0 }), 'waiting');
+});

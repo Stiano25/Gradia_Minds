@@ -142,6 +142,36 @@ export interface FamilyCertificate {
   issuedAt: string
 }
 
+export interface ParentWeeklyReport {
+  child: Pick<ParentChild, 'id' | 'name' | 'grade'>
+  weekStart: string
+  weekEnd: string
+  practiceDays: number
+  targetDays: number
+  families: {
+    familyId: string
+    familyName: string
+    familyNameSw: string
+    status: 'on_track' | 'likely_gap' | 'not_enough_data'
+    gapSkills: string[]
+    latestActivityAt: string
+  }[]
+  action: {
+    id: string
+    familyName: string
+    focusName: string
+    text: { en: string; sw: string }
+    shownAt: string
+    response: 'we_did_it' | 'not_yet' | null
+    tappedAt: string | null
+    effect: {
+      status: 'waiting' | 'not_enough_data' | 'improved' | 'not_improved' | 'same'
+      before: { correct: number; total: number }
+      after: { correct: number; total: number }
+    } | null
+  } | null
+}
+
 export type SkillMapStep = {
   id: string
   grade: number
@@ -561,6 +591,13 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+    getChildWeeklyReport: (childId: string) =>
+      this.request<ParentWeeklyReport>(`/parent/child/${encodeURIComponent(childId)}/weekly-report`),
+    respondToWeeklyAction: (childId: string, response: 'we_did_it' | 'not_yet') =>
+      this.request<{ recorded: boolean; alreadyRecorded: boolean }>(
+        `/parent/child/${encodeURIComponent(childId)}/weekly-action`,
+        { method: 'POST', body: JSON.stringify({ response }) },
+      ),
   };
 
   profiles = {

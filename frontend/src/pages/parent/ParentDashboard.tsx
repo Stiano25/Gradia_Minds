@@ -1,34 +1,222 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertCircle, Clock3, Link2, Loader2, Printer, Settings } from 'lucide-react'
-import { api } from '@/lib/api'
+import { AlertCircle, Loader2, Link2, Printer, Settings } from 'lucide-react'
+import { api, type ParentWeeklyReport } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
-import type { ParentChild, ParentChildProgress } from '@/types'
+import type { ParentChild } from '@/types'
 
-const scoreLabel = (score: number | null) => (score == null ? '—' : `${score}%`)
-const minutesLabel = (minutes: number) =>
-  minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h ${minutes % 60}m`
+type Language = 'en' | 'sw'
+
+const COPY = {
+  en: {
+    portal: 'Parent report',
+    heading: 'This week',
+    language: 'Report language',
+    english: 'English',
+    kiswahili: 'Kiswahili',
+    print: 'Print',
+    familySettings: 'Family settings',
+    workedOne: (name: string, family: string) => `${name} worked on ${family} this week.`,
+    workedMany: (name: string, families: string) => `${name} worked on ${families} this week.`,
+    noPractice: 'No practice recorded yet this week.',
+    onTrack: 'On track',
+    likelyGap: 'Likely gap',
+    notEnough: 'Not enough data yet',
+    needsPractice: (skills: string[]) => `needs practice with ${skills.join(' and ')}`,
+    moreAllOnTrack: (count: number) => `and ${count} more, all on track.`,
+    moreMixed: (parts: string) => `and ${parts}.`,
+    moreOnTrack: (count: number) => `${count} on track`,
+    moreNotEnough: (count: number) => `${count} not enough data yet`,
+    practiceDays: (days: number, target: number) => days > target
+      ? `Practised ${days} days; target: ${target}.`
+      : `Practised ${days} of ${target} days.`,
+    actionHeading: 'One small thing you can do',
+    weDidIt: 'We did it',
+    notYet: 'Not yet',
+    actionSaved: 'Thanks for telling us.',
+    noAction: 'No action to do this week.',
+    actionWaiting: 'We’ll check after the next practice.',
+    actionNoBaseline: 'Not enough data yet to compare.',
+    actionImproved: 'The next practice went better.',
+    actionNotImproved: 'The next practice still needs support.',
+    actionSame: 'Practice was about the same.',
+    loadError: 'Could not load this child’s report.',
+    linkHeading: 'Add a child',
+    childEmail: 'Child email address',
+    linkChild: 'Link child',
+    noChildren: 'Link a child account to see a weekly report.',
+  },
+  sw: {
+    portal: 'Ripoti ya mzazi',
+    heading: 'Wiki hii',
+    language: 'Lugha ya ripoti',
+    english: 'English',
+    kiswahili: 'Kiswahili',
+    print: 'Chapisha',
+    familySettings: 'Mipangilio ya familia',
+    workedOne: (name: string, family: string) => `${name} amefanya mazoezi ya ${family} wiki hii.`,
+    workedMany: (name: string, families: string) => `${name} amefanya mazoezi ya ${families} wiki hii.`,
+    noPractice: 'Bado hakuna mazoezi yaliyorekodiwa wiki hii.',
+    onTrack: 'Inaendelea vizuri',
+    likelyGap: 'Huenda kuna pengo',
+    notEnough: 'Bado hakuna taarifa za kutosha',
+    needsPractice: (skills: string[]) => `anahitaji mazoezi ya ${skills.join(' na ')}`,
+    moreAllOnTrack: (count: number) => `na mengine ${count}, yote yanaendelea vizuri.`,
+    moreMixed: (parts: string) => `na mengine ${parts}.`,
+    moreOnTrack: (count: number) => `${count} yanaendelea vizuri`,
+    moreNotEnough: (count: number) => `${count} bado hayana taarifa za kutosha`,
+    practiceDays: (days: number, target: number) => days > target
+      ? `Amefanya mazoezi siku ${days}; lengo ni ${target}.`
+      : `Amefanya mazoezi siku ${days} kati ya ${target}.`,
+    actionHeading: 'Jambo moja dogo unaloweza kufanya',
+    weDidIt: 'Tumefanya',
+    notYet: 'Bado',
+    actionSaved: 'Asante kwa kutujulisha.',
+    noAction: 'Hakuna jambo la kufanya wiki hii.',
+    actionWaiting: 'Tutaangalia baada ya mazoezi yajayo.',
+    actionNoBaseline: 'Bado hakuna taarifa za kutosha kulinganisha.',
+    actionImproved: 'Mazoezi yaliyofuata yalikuwa bora zaidi.',
+    actionNotImproved: 'Mazoezi yanahitaji msaada zaidi.',
+    actionSame: 'Mazoezi yalikuwa karibu sawa.',
+    loadError: 'Ripoti ya mtoto huyu haikuweza kupakiwa.',
+    linkHeading: 'Ongeza mtoto',
+    childEmail: 'Barua pepe ya mtoto',
+    linkChild: 'Unganisha mtoto',
+    noChildren: 'Unganisha akaunti ya mtoto kuona ripoti ya wiki.',
+  },
+} as const
+
+const sortChildren = (children: ParentChild[]) =>
+  [...children].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
+    String(a.grade || '').localeCompare(String(b.grade || ''), undefined, { numeric: true }) ||
+    a.id.localeCompare(b.id)
+  )
+
+const joinNames = (names: string[]) => {
+  if (names.length < 2) return names[0] || ''
+  if (names.length === 2) return `${names[0]} and ${names[1]}`
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+}
+
+const statusColor = (status: ParentWeeklyReport['families'][number]['status']) => {
+  if (status === 'likely_gap') return 'bg-amber-500'
+  if (status === 'on_track') return 'bg-emerald-600'
+  return 'bg-slate-400'
+}
+
+const familyStatusText = (
+  family: ParentWeeklyReport['families'][number],
+  language: Language,
+) => {
+  const copy = COPY[language]
+  if (family.status === 'likely_gap') {
+    const skills = family.gapSkills.length
+      ? family.gapSkills
+      : [family.familyName]
+    return `${copy.likelyGap} · ${copy.needsPractice(skills)}.`
+  }
+  return family.status === 'on_track' ? copy.onTrack : copy.notEnough
+}
+
+const childFamiliesSummary = (
+  childName: string,
+  families: ParentWeeklyReport['families'],
+  language: Language,
+  visibleCount: number,
+) => {
+  const copy = COPY[language]
+  const names = families.slice(0, visibleCount)
+    .map((family) => language === 'sw' ? family.familyNameSw : family.familyName)
+  if (names.length === 1) return copy.workedOne(childName, names[0])
+  return copy.workedMany(childName, joinNames(names))
+}
+
+const familyDetails = (
+  families: ParentWeeklyReport['families'],
+  language: Language,
+) => {
+  const likelyGaps = families.filter((family) => family.status === 'likely_gap')
+  const otherFamilies = families.filter((family) => family.status !== 'likely_gap')
+  const visibleOtherCount = Math.max(0, 3 - likelyGaps.length)
+  const visible = [...likelyGaps, ...otherFamilies.slice(0, visibleOtherCount)]
+  const hidden = otherFamilies.slice(visibleOtherCount)
+  const copy = COPY[language]
+  let remainder = ''
+  if (hidden.length && hidden.every((family) => family.status === 'on_track')) {
+    remainder = copy.moreAllOnTrack(hidden.length)
+  } else if (hidden.length) {
+    const onTrack = hidden.filter((family) => family.status === 'on_track').length
+    const notEnough = hidden.filter((family) => family.status === 'not_enough_data').length
+    const parts = [
+      ...(onTrack ? [copy.moreOnTrack(onTrack)] : []),
+      ...(notEnough ? [copy.moreNotEnough(notEnough)] : []),
+    ]
+    remainder = copy.moreMixed(joinNames(parts))
+  }
+  return { visible, remainder }
+}
+
+const actionEffectText = (
+  status: NonNullable<ParentWeeklyReport['action']>['effect'] extends infer E
+    ? E extends { status: infer S } ? S : never
+    : never,
+  language: Language,
+) => {
+  const copy = COPY[language]
+  if (status === 'waiting') return copy.actionWaiting
+  if (status === 'not_enough_data') return copy.actionNoBaseline
+  if (status === 'improved') return copy.actionImproved
+  if (status === 'not_improved') return copy.actionNotImproved
+  return copy.actionSame
+}
 
 export const ParentDashboard = () => {
   const user = useAuthStore((state) => state.user)
+  const [language, setLanguage] = useState<Language>(() => {
+    if (typeof window === 'undefined') return 'en'
+    return localStorage.getItem('parent-report-language') === 'sw' ? 'sw' : 'en'
+  })
   const [children, setChildren] = useState<ParentChild[]>([])
-  const [selectedId, setSelectedId] = useState('')
-  const [progress, setProgress] = useState<ParentChildProgress | null>(null)
+  const [reports, setReports] = useState<Record<string, ParentWeeklyReport>>({})
+  const [reportErrors, setReportErrors] = useState<Record<string, boolean>>({})
   const [loading, setLoading] = useState(true)
-  const [loadingProgress, setLoadingProgress] = useState(false)
+  const [loadingReports, setLoadingReports] = useState(false)
   const [linkValue, setLinkValue] = useState('')
   const [linking, setLinking] = useState(false)
+  const [savingAction, setSavingAction] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const copy = COPY[language]
+
+  useEffect(() => {
+    localStorage.setItem('parent-report-language', language)
+  }, [language])
+
+  const loadReports = async (linkedChildren: ParentChild[]) => {
+    setLoadingReports(true)
+    const results = await Promise.all(linkedChildren.map(async (child) => {
+      try {
+        return { id: child.id, report: await api.parent.getChildWeeklyReport(child.id), failed: false }
+      } catch (reportError) {
+        console.error('Failed to load weekly parent report:', reportError)
+        return { id: child.id, report: null, failed: true }
+      }
+    }))
+    setReports(Object.fromEntries(results.flatMap((result) => result.report ? [[result.id, result.report]] : [])))
+    setReportErrors(Object.fromEntries(results.filter((result) => result.failed).map((result) => [result.id, true])))
+    setLoadingReports(false)
+  }
 
   const loadChildren = async () => {
     setLoading(true)
     setError(null)
     try {
       const result = await api.parent.getChildren()
-      setChildren(result.children)
-      setSelectedId((current) => current || result.children[0]?.id || '')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load linked children')
+      const ordered = sortChildren(result.children)
+      setChildren(ordered)
+      await loadReports(ordered)
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : 'Failed to load linked children')
     } finally {
       setLoading(false)
     }
@@ -38,30 +226,6 @@ export const ParentDashboard = () => {
     void loadChildren()
   }, [])
 
-  useEffect(() => {
-    if (!selectedId) {
-      setProgress(null)
-      return
-    }
-    let cancelled = false
-    setLoadingProgress(true)
-    setError(null)
-    api.parent
-      .getChildProgress(selectedId)
-      .then((result) => {
-        if (!cancelled) setProgress(result)
-      })
-      .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load progress')
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingProgress(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [selectedId])
-
   const handleLink = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!linkValue.trim()) return
@@ -69,157 +233,169 @@ export const ParentDashboard = () => {
     setError(null)
     try {
       const child = await api.parent.linkChild({ childEmail: linkValue.trim() })
-      setChildren((current) => [child, ...current.filter((item) => item.id !== child.id)])
-      setSelectedId(child.id)
+      const ordered = sortChildren([child, ...children.filter((item) => item.id !== child.id)])
+      setChildren(ordered)
       setLinkValue('')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to link child')
+      await loadReports(ordered)
+    } catch (linkError) {
+      setError(linkError instanceof Error ? linkError.message : 'Failed to link child')
     } finally {
       setLinking(false)
     }
   }
 
+  const answerAction = async (childId: string, response: 'we_did_it' | 'not_yet') => {
+    setSavingAction(childId)
+    setError(null)
+    try {
+      await api.parent.respondToWeeklyAction(childId, response)
+      const report = await api.parent.getChildWeeklyReport(childId)
+      setReports((current) => ({ ...current, [childId]: report }))
+    } catch (actionError) {
+      setError(actionError instanceof Error ? actionError.message : 'Could not save your answer')
+    } finally {
+      setSavingAction(null)
+    }
+  }
+
   return (
-    <main className="mx-auto min-h-screen max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-col justify-between gap-4 rounded-3xl border-2 border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+    <main className="mx-auto min-h-screen max-w-5xl space-y-5 p-4 sm:p-6 lg:p-8">
+      <header className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-pink-600">Parent portal</p>
-          <h1 className="text-2xl font-black text-slate-900">Welcome back, {user?.name || 'Parent'}</h1>
-          <p className="mt-1 text-sm text-slate-500">Real learning progress from your child&apos;s sessions.</p>
+          <p className="text-sm font-bold text-emerald-800">{copy.portal}</p>
+          <h1 className="text-3xl font-black text-slate-950">{copy.heading}</h1>
+          <p className="mt-1 text-slate-600">{user?.name ? `${user.name}` : ''}</p>
         </div>
-        <div className="flex items-center gap-2 print:hidden">
-          <Link
-            to="/parent/settings"
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-50 border-2 border-indigo-200 px-4 py-2 text-sm font-bold text-indigo-700 hover:bg-indigo-100/80 transition-all cursor-pointer"
-          >
-            <Settings className="h-4 w-4" /> Family Settings
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
+          <div className="flex items-center rounded-xl border border-slate-200 p-1" aria-label={copy.language}>
+            <button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')} className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${language === 'en' ? 'bg-emerald-100 text-emerald-900' : 'text-slate-700'}`}>
+              {copy.english}
+            </button>
+            <button type="button" aria-pressed={language === 'sw'} onClick={() => setLanguage('sw')} className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${language === 'sw' ? 'bg-emerald-100 text-emerald-900' : 'text-slate-700'}`}>
+              {copy.kiswahili}
+            </button>
+          </div>
+          <Link to="/parent/settings" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-800">
+            <Settings className="h-4 w-4" /> {copy.familySettings}
           </Link>
-          <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-200 px-4 py-2 text-sm font-bold text-slate-700">
-            <Printer className="h-4 w-4" /> Print
+          <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-800">
+            <Printer className="h-4 w-4" /> {copy.print}
           </button>
         </div>
       </header>
 
-      <section className="rounded-3xl border-2 border-gradia-mint-dark bg-gradia-mint p-5">
-        <form onSubmit={handleLink} className="flex flex-col gap-3 sm:flex-row">
-          <div className="flex-1">
-            <label htmlFor="child-email" className="text-sm font-bold text-gradia-ink">Link a child account</label>
-            <input
-              id="child-email"
-              type="email"
-              value={linkValue}
-              onChange={(event) => setLinkValue(event.target.value)}
-              placeholder="Child email address"
-              className="mt-2 w-full rounded-xl border-2 border-gradia-grey-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-gradia-green"
-            />
-          </div>
-          <button disabled={linking} className="self-end rounded-xl bg-gradia-green px-5 py-2.5 text-sm font-bold text-gradia-ink disabled:opacity-60">
-            {linking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
-            <span className="ml-2">Link child</span>
-          </button>
-        </form>
-      </section>
-
       {error && (
-        <div className="flex items-center gap-2 rounded-2xl border-2 border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
+        <div role="alert" className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
           <AlertCircle className="h-4 w-4 shrink-0" /> {error}
         </div>
       )}
 
       {loading ? (
-        <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-gradia-deep" /></div>
+        <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-emerald-700" /></div>
       ) : children.length === 0 ? (
-        <div className="rounded-3xl border-2 border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
-          Link a child account above to view real progress.
-        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">{copy.noChildren}</div>
       ) : (
-        <>
-          <select value={selectedId} onChange={(event) => setSelectedId(event.target.value)} className="rounded-xl border-2 border-slate-200 bg-white px-4 py-3 font-bold text-slate-800">
-            {children.map((child) => <option key={child.id} value={child.id}>{child.name} · Grade {child.grade || '—'}</option>)}
-          </select>
+        <section aria-label={copy.heading} className="space-y-5">
+          {children.map((child) => {
+            const report = reports[child.id]
+            const details = familyDetails(report?.families || [], language)
+            const childName = report?.child.name || child.name
+            return (
+              <article key={child.id} className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+                <header className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h2 className="text-2xl font-black text-slate-950">{childName}</h2>
+                  <p className="font-semibold text-slate-600">{language === 'en' ? 'Grade' : 'Darasa'} {child.grade || '—'}</p>
+                </header>
 
-          {(children.find((child) => child.id === selectedId)?.needsHelp || []).length > 0 && (
-            <section className="rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
-              <h2 className="text-sm font-black text-slate-900">Needs a little help</h2>
-              <ul className="mt-2 space-y-1 text-sm text-slate-700">
-                {(children.find((child) => child.id === selectedId)?.needsHelp || []).map((note) => (
-                  <li key={note.stepId}>
-                    {note.waitingForGrownUp
-                      ? <>Waiting for a grown-up: <b>{note.title}</b>. We tried twice and have stopped offering it. Please sit with your child on this one.</>
-                      : <>Needs a little help with: <b>{note.title}</b>. We moved on for now and will come back to it.</>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+                {reportErrors[child.id] ? (
+                  <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800">{copy.loadError}</p>
+                ) : loadingReports && !report ? (
+                  <div className="flex items-center gap-2 py-4 text-slate-600"><Loader2 className="h-5 w-5 animate-spin" /> {copy.heading}…</div>
+                ) : report ? (
+                  <>
+                    <section className="space-y-3">
+                      {report.families.length ? (
+                        <>
+                          <p className="font-semibold text-slate-800">
+                            {childFamiliesSummary(childName, report.families, language, details.visible.length)}
+                          </p>
+                          <ul className="space-y-2">
+                            {details.visible.map((family) => (
+                              <li key={family.familyId} className="flex items-start gap-2 text-slate-800">
+                                <span aria-hidden="true" className={`mt-1.5 h-3 w-3 shrink-0 rounded-full ${statusColor(family.status)}`} />
+                                <span>
+                                  <b>{language === 'sw' ? family.familyNameSw : family.familyName}:</b>{' '}
+                                  {familyStatusText(family, language)}
+                                </span>
+                              </li>
+                            ))}
+                            {details.remainder && <li className="pl-5 text-sm text-slate-600">{details.remainder}</li>}
+                          </ul>
+                        </>
+                      ) : (
+                        <p className="text-slate-700">{copy.noPractice}</p>
+                      )}
+                      <p className="font-semibold text-slate-700">{copy.practiceDays(report.practiceDays, report.targetDays)}</p>
+                    </section>
 
-          {loadingProgress ? (
-            <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-gradia-deep" /></div>
-          ) : progress ? (
-            <>
-              <section className="grid grid-cols-2 gap-3 lg:grid-cols-6">
-                {[
-                  ['Steps finished', progress.summary.stepsTotal ? `${progress.summary.stepsFinished ?? 0} of ${progress.summary.stepsTotal}` : '-'],
-                  ['Lessons completed', progress.summary.lessonsCompleted],
-                  ['Average score', scoreLabel(progress.summary.averageScore)],
-                  ['Mastery rate', scoreLabel(progress.summary.masteryRate)],
-                  ['Time spent', minutesLabel(progress.summary.timeSpentMinutes)],
-                  ['Lessons started', progress.summary.lessonsStarted],
-                ].map(([label, value]) => (
-                  <div key={String(label)} className="rounded-2xl border-2 border-slate-200 bg-white p-4">
-                    <p className="text-xs font-bold text-slate-500">{label}</p>
-                    <p className="mt-2 text-2xl font-black text-slate-900">{value}</p>
-                  </div>
-                ))}
-              </section>
-
-              <section className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-3xl border-2 border-slate-200 bg-white p-5">
-                  <h2 className="mb-4 text-lg font-black text-slate-900">Progress by sub-strand</h2>
-                  <div className="space-y-3">
-                    {progress.strands.length === 0 ? <p className="text-sm text-slate-500">No lesson progress yet.</p> : progress.strands.map((item) => (
-                      <div key={`${item.subject}-${item.strand}-${item.subStrand}`} className="rounded-2xl bg-slate-50 p-3">
-                        <div className="flex justify-between gap-3 text-sm">
-                          <span><b>{item.subStrand}</b><span className="block text-xs text-slate-500">{item.subject} · {item.strand}</span></span>
-                          <b>{scoreLabel(item.averageScore)}</b>
-                        </div>
-                        <p className="mt-2 text-xs text-slate-500">{item.completedLessons} of {item.lessons} lessons completed</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border-2 border-slate-200 bg-white p-5">
-                  <h2 className="mb-4 text-lg font-black text-slate-900">Recent quiz scores</h2>
-                  <div className="space-y-3">
-                    {progress.recentScores.length === 0 ? <p className="text-sm text-slate-500">No completed quizzes yet.</p> : progress.recentScores.map((item) => (
-                      <div key={`${item.lessonId}-${item.completedAt}`} className="flex items-center justify-between rounded-2xl bg-slate-50 p-3">
-                        <span className="text-sm font-semibold text-slate-700">{item.title}</span>
-                        <b className={item.score >= 60 ? 'text-emerald-600' : 'text-rose-600'}>{item.score}%</b>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
-
-              <section className="grid gap-6 lg:grid-cols-2">
-                {([
-                  ['Strengths', progress.strengths, 'text-emerald-800', 'bg-emerald-50'],
-                  ['Needs practice', progress.weaknesses, 'text-rose-800', 'bg-rose-50'],
-                ] as const).map(([title, items, text, background]) => (
-                  <div key={String(title)} className={`rounded-3xl border-2 border-slate-200 p-5 ${background}`}>
-                    <h2 className={`mb-3 text-lg font-black ${text}`}>{title}</h2>
-                    <ul className={`space-y-2 text-sm font-semibold ${text}`}>
-                      {(items as ParentChildProgress['strengths']).length === 0 ? <li>No recorded skills yet.</li> : (items as ParentChildProgress['strengths']).map((item) => <li key={item.learningOutcomeKey}>{item.skillFocus} · {item.status}</li>)}
-                    </ul>
-                  </div>
-                ))}
-              </section>
-            </>
-          ) : null}
-        </>
+                    <section className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5">
+                      <h3 className="font-bold text-amber-950">{copy.actionHeading}</h3>
+                      {report.action ? (
+                        <>
+                          <p className="mt-2 text-lg font-semibold leading-relaxed text-slate-900">
+                            {report.action.text[language]}
+                          </p>
+                          {!report.action.response ? (
+                            <div className="mt-4 flex flex-wrap gap-3">
+                              <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'we_did_it')} className="min-h-11 rounded-xl bg-emerald-700 px-5 font-bold text-white disabled:opacity-50">
+                                {savingAction === child.id ? <Loader2 className="inline h-4 w-4 animate-spin" /> : copy.weDidIt}
+                              </button>
+                              <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'not_yet')} className="min-h-11 rounded-xl border border-slate-300 bg-white px-5 font-bold text-slate-800 disabled:opacity-50">
+                                {copy.notYet}
+                              </button>
+                            </div>
+                          ) : (
+                            <p className="mt-3 text-sm font-medium text-slate-700">
+                              {copy.actionSaved}{' '}
+                              {report.action.response === 'we_did_it' && report.action.effect
+                                ? actionEffectText(report.action.effect.status, language)
+                                : report.action.response === 'we_did_it'
+                                  ? copy.actionWaiting
+                                  : ''}
+                            </p>
+                          )}
+                        </>
+                      ) : (
+                        <p className="mt-2 text-slate-700">{copy.noAction}</p>
+                      )}
+                    </section>
+                  </>
+                ) : null}
+              </article>
+            )
+          })}
+        </section>
       )}
-      <div className="flex items-center gap-2 text-xs text-slate-500"><Clock3 className="h-4 w-4" /> Time spent is calculated from recorded quiz response times.</div>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 print:hidden">
+        <form onSubmit={handleLink} className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="flex-1">
+            <h2 className="mb-2 font-bold text-slate-900">{copy.linkHeading}</h2>
+            <label htmlFor="child-email" className="text-sm font-semibold text-slate-700">{copy.childEmail}</label>
+            <input
+              id="child-email"
+              type="email"
+              value={linkValue}
+              onChange={(event) => setLinkValue(event.target.value)}
+              className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-base outline-none focus:border-emerald-700 sm:max-w-md"
+            />
+          </div>
+          <button type="submit" disabled={linking} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-5 font-bold text-white disabled:opacity-60">
+            {linking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
+            <span className="ml-2">{copy.linkChild}</span>
+          </button>
+        </form>
+      </section>
     </main>
   )
 }

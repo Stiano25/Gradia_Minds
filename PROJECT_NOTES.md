@@ -48,8 +48,8 @@ Open product decisions:
 - Brand: pick one logo concept, confirm the name, pick a mascot.
 - One design system (four colour systems still exist side by side).
 - Lesson model: show, try together, practise, checkpoint.
-- Pass bands (below 60 / 60 to 79 / 80+), placement game, weekly parent summary.
-- Audio and Kiswahili, offline PWA, business model.
+- Pass bands (below 60 / 60 to 79 / 80+), placement game.
+- Audio and broader Kiswahili coverage, offline PWA, business model.
 
 ## Questions for Stiano
 
@@ -97,3 +97,10 @@ Open product decisions:
 - The player exposes no answer keys on GET, records answers and mastery evidence, and updates lesson progress. Family certificates are downloadable SVGs and are offered only after every lesson in that family is mastered.
 - Apply `backend/database/migration_learner_lesson_picker.sql` manually in Supabase before using the catalog/player; do not assume the tables exist until it is applied.
 - Open: there is no school-week ordering field yet, so family order uses existing CBC ordering; agree on the source/field with Stiano before claiming school order. No reliable school-year boundary/trigger exists, so end-of-year grade accomplishments remain unimplemented.
+
+## Parent weekly report (30 Nov 2026)
+- `/parent` shows one alphabetically ordered weekly report per linked child, with English/Kiswahili toggle, family status dots paired with words, likely gaps named, and practice days against a four-day target.
+- The week is Monday–Sunday in `Africa/Nairobi`. A child’s one action is selected from a likely gap, or the most recently practised family when there is no likely gap. `shown_at`, the parent’s `we_did_it` / `not_yet` response, and `tapped_at` are stored once per parent/child/week.
+- After `we_did_it`, the report compares eligible attempts after the tap with the saved baseline; retry, guided, and twist attempts are excluded. This is a practice comparison, not proof that the parent action caused a change.
+- Apply `backend/database/migration_parent_weekly_actions.sql` manually after `migration_parent_child_links.sql`. The report also reads existing `skill_attempts`, `skill_mastery`, and `learner_step_state` data; ensure their migrations, including attempt-evidence and twin-consistency columns, are applied.
+- Not verified against live Supabase data. English labels and common Kiswahili family/topic labels are provided locally; unrecognized stored skill names may still appear in English.
