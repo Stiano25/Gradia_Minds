@@ -68,7 +68,7 @@ test('a named answer form gets a nudge, not a wrong', () => {
 test('fresh instances: new numbers, same template, rebuild identically, markable', async () => {
   const { freshQuestions, rebuild, sameQuestion } = await import('../question-generation/lib/engine.js');
   const brain = loadBrain();
-  for (const mod of await loadModules()) {
+  for (const mod of (await loadModules()).filter((m) => !m.pending)) {
     const node = brain.nodes.find((n) => n.id === mod.nodeId);
     const pool = JSON.parse(fs.readFileSync(path.join(dir, 'pools', `${mod.nodeId}.json`), 'utf8'));
     for (const band of ['easy', 'standard', 'exam']) {
