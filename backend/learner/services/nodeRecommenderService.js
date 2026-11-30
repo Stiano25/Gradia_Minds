@@ -12,33 +12,19 @@
  * All progress is read through getNodeLevels() so that, when server-side level
  * data lands, only that function changes.
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { allNodes, getNode, getFamily } from '../../concept-brain/index.js';
 import { parseGradeNumber } from '../../utils/complexityBands.js';
 import { getNodeLevels as defaultGetNodeLevels } from './nodeLevelsService.js';
-
-const DIR = path.dirname(fileURLToPath(import.meta.url));
-// The lessons the player can actually open (written by `npm run player:export`).
-const PLAYER_INDEX = path.join(
-  DIR,
-  '..',
-  '..',
-  '..',
-  'frontend',
-  'public',
-  'player-data',
-  'index.json'
-);
+import playerIndex from '../../../frontend/public/player-data/index.json' with { type: 'json' };
 
 // node id -> index in nodes.json. The placeholder "school order" sorts by this.
 const nodeIndexById = new Map(allNodes().map((n, i) => [n.id, i]));
 
-function playableNodeIds() {
-  const list = JSON.parse(fs.readFileSync(PLAYER_INDEX, 'utf8'));
-  return new Set((list || []).map((entry) => entry && entry.nodeId).filter(Boolean));
-}
+// The lessons the player can actually open (written by `npm run player:export`).
+// Imported statically so it also works where only backend/** is bundled (Vercel).
+const playableNodeIds = new Set(
+  (playerIndex || []).map((entry) => entry && entry.nodeId).filter(Boolean)
+);
 
 /**
  * Placeholder school order: grade first, then the node's position in nodes.json.
@@ -85,22 +71,20 @@ export const recommendNodeTask = async (learnerId, grade, options = {}) => {
   const getLevels = options.getLevels || defaultGetNodeLevels;
   const levels = await getLevels(learnerId);
   const targetGrade = parseGradeNumber(grade);
-  const playable = playableNodeIds();
 
-  // Only nodes a learner may open, of their grade, on the main path.
+  // All nodes a learner may open, on the main path (any grade).
   const candidates = [];
-  for (const id of playable) {
+  for (const id of playableNodeIds) {
     const node = getNode(id);
     if (!node) continue;
     if (node.kind !== 'node' && node.kind !== 'refresher') continue;
     if (!node.onMainPath) continue;
-    if (node.grade !== targetGrade) continue;
     candidates.push(node);
   }
 
   const ordered = sortBySchoolOrder(candidates);
 
-  // 1. Continue a started, not-yet-Learned node.
+  // 1. Continue a started, not-yet-Learned node (any grade).
   const started = ordered.find((n) => isStartedNotLearned(levels[n.id]));
   if (started) return toResponse(started, 'continue');
 
@@ -112,8 +96,9 @@ export const recommendNodeTask = async (learnerId, grade, options = {}) => {
   const refresh = await findRefresh(learnerId, ordered, levels);
   if (refresh) return toResponse(refresh, 'refresh');
 
-  // 4. Next new.
-  const nextNew = ordered.find((n) => !isLearned(levels[n.id]));
+  // 4. Next new: the first not-Learned node of the learner's grade.
+  const gradeNodes = ordered.filter((n) => n.grade === targetGrade);
+  const nextNew = gradeNodes.find((n) => !isLearned(levels[n.id]));
   if (nextNew) return toResponse(nextNew, 'next_new');
 
   return { nodeId: null, reason: 'none' };

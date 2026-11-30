@@ -1,6 +1,8 @@
+import '../config/loadEnv.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { recommendNodeTask, sortBySchoolOrder } from '../learner/services/nodeRecommenderService.js';
+import { getNextTask, nextTaskResolvers } from '../learner/controllers/nextTaskController.js';
 
 // The six nodes with a playable lesson today (frontend/public/player-data/index.json).
 const PLAYABLE_GRADE_7 = ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03'];
@@ -8,22 +10,38 @@ const PLAYABLE_GRADE_7 = ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03'];
 const noLevels = async () => ({});
 
 test('rule 1: continue a node the learner started but has not Learned', async () => {
-  const levels = async () => ({ 'WHL-7.15': { level: 0 } }); // started, not Learned
+  const levels = async () => ({ 'DEC-7.03': { level: 0 } }); // started, not Learned
   const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });
+
+  assert.equal(result.nodeId, 'DEC-7.03');
+  assert.equal(result.reason, 'continue');
+  assert.equal(result.href, '/learner/player/DEC-7.03');
+});
+
+test('rule 1: continue looks across grades, not only the learner grade', async () => {
+  const levels = async () => ({ 'WHL-7.15': { level: 0 } }); // Grade 7 node, started
+  const result = await recommendNodeTask('learner-8', 8, { getLevels: levels });
 
   assert.equal(result.nodeId, 'WHL-7.15');
   assert.equal(result.reason, 'continue');
-  assert.equal(result.href, '/learner/player/WHL-7.15');
 });
 
 test('rule 4: a fresh learner gets the first node of their grade that has a lesson', async () => {
   const result = await recommendNodeTask('learner-1', 7, { getLevels: noLevels });
 
+  assert.equal(result.nodeId, 'WHL-7.15');
   assert.equal(result.reason, 'next_new');
-  assert.ok(PLAYABLE_GRADE_7.includes(result.nodeId), `got ${result.nodeId}`);
   assert.equal(result.grade, 7);
   assert.equal(result.step, null);
   assert.equal(result.estimatedMinutes, null);
+});
+
+test('rule 4: skips a Learned node and picks the next playable grade node', async () => {
+  const levels = async () => ({ 'WHL-7.15': { level: 1 } });
+  const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });
+
+  assert.equal(result.nodeId, 'FRAC-7.02');
+  assert.equal(result.reason, 'next_new');
 });
 
 test('skips nodes without a playable lesson', async () => {
@@ -84,4 +102,47 @@ test('sortBySchoolOrder sorts by grade, then by position in nodes.json', () => {
     sorted.map((n) => n.id),
     ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03', 'POW-9.04']
   );
+});
+
+// --- controller tests (no database) ---
+
+const makeRes = () => {
+  const res = {
+    statusCode: 200,
+    body: null,
+    status(code) {
+      this.statusCode = code;
+      return this;
+    },
+    json(payload) {
+      this.body = payload;
+      return this;
+    }
+  };
+  return res;
+};
+
+test('controller: a Grade 7 learner gets a body with a nodeId', async () => {
+  const res = makeRes();
+
+  await getNextTask({ user: { id: 'learner-1', grade: 7 } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.ok(res.body && res.body.nodeId, 'Grade 7 response has a nodeId');
+});
+
+test('controller: a Grade 3 learner still uses the old resolveNextTask path', async (t) => {
+  const stub = t.mock.method(nextTaskResolvers, 'resolveNextTask', async (userId, grade) => ({
+    navigationMode: 'browse',
+    grade,
+    task: { lessonId: 'legacy-lesson' }
+  }));
+  const res = makeRes();
+
+  await getNextTask({ user: { id: 'learner-1', grade: 3 } }, res);
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body && res.body.task && res.body.task.lessonId, 'legacy-lesson');
+  assert.equal(stub.mock.calls.length, 1);
+  assert.deepEqual(stub.mock.calls[0].arguments, ['learner-1', 3]);
 });

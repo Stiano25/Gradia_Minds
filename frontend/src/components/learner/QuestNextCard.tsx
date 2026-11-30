@@ -211,7 +211,7 @@ export const QuestNextCard = ({
     // Grade 7-9 concept-brain node: open our player, not the old lesson route.
     const href = node.href
     const label = node.reason === 'continue' ? 'Continue' : QUEST_COPY.start
-    const animationKey = animationKeyForSubjectName(node.familyName || 'mathematics')
+    const animationKey = animationKeyForSubjectName('mathematics')
     return (
       <HeroShell state="task" animationKey={animationKey}>
         <div className="min-w-0 flex-1 pr-24 md:pr-0">
