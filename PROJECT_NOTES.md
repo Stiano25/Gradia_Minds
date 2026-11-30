@@ -48,8 +48,8 @@ Open product decisions:
 - Brand: pick one logo concept, confirm the name, pick a mascot.
 - One design system (four colour systems still exist side by side).
 - Lesson model: show, try together, practise, checkpoint.
-- Pass bands (below 60 / 60 to 79 / 80+), placement game, weekly parent summary.
-- Audio and Kiswahili, offline PWA, business model.
+- Pass bands (below 60 / 60 to 79 / 80+), placement game.
+- Audio and broader Kiswahili coverage, offline PWA, business model.
 
 ## Questions for Stiano
 
@@ -85,3 +85,22 @@ Open product decisions:
 - Use `<Logo variant tone>` from `frontend/src/components/brand/Logo.tsx` for the logo; do not hard-code logo file paths.
 - Mascots (Vibe, Kai, Remy) are retired; remove mascot elements and speaker text when found.
 - Not renamed on purpose (could break running config): `admin@eduvibe.com` / `parent@eduvibe.com` / `john@eduvibe.com` accounts, `eduvibe_quiz_sound` localStorage key, `eduvibe_backup_*` backup file names, `eduvibe-session-signing` signing fallback, `'eduvibe'` art-source tag in `engine/things/catalog.ts`.
+
+## Learner recommender (30 Nov 2026)
+- Agreed: the learner dashboard shows one recommended lesson for Grades 1–3 too, replacing the guided journey board there. The lesson picker remains available; `/learner/learn` stays accessible from Learn.
+- Implemented first slice: continue a started, unfinished lesson before selecting the first unlocked lesson in current CBC order. Mastery/attempt history no longer auto-skips lessons.
+- Still open: real school-week sequence across families (CBC fallback still gates by family); gap detection/remediation and return-to-stuck lesson; lesson refresh scheduling; background-only level check; evidence signals and learner check-ins. Do not treat these as implemented.
+
+## Database lesson chooser (30 Nov 2026)
+- `/learner/lessons` now lists approved lessons by the learner's grade by default, with earlier/next grade navigation, family grouping, ladder order, and Recommended / Continue / Mastered marks only. Grades are derived from approved lesson data.
+- Lesson cards remain open. Unfinished hard prerequisites trigger a warning with “Do that first” / “Start anyway”; each choice is recorded. The selected lesson opens at `/learner/lessons/:id` in the database lesson player.
+- The player exposes no answer keys on GET, records answers and mastery evidence, and updates lesson progress. Family certificates are downloadable SVGs and are offered only after every lesson in that family is mastered.
+- Apply `backend/database/migration_learner_lesson_picker.sql` manually in Supabase before using the catalog/player; do not assume the tables exist until it is applied.
+- Open: there is no school-week ordering field yet, so family order uses existing CBC ordering; agree on the source/field with Stiano before claiming school order. No reliable school-year boundary/trigger exists, so end-of-year grade accomplishments remain unimplemented.
+
+## Parent weekly report (30 Nov 2026)
+- `/parent` shows one alphabetically ordered weekly report per linked child, with English/Kiswahili toggle, family status dots paired with words, likely gaps named, and practice days against a four-day target.
+- The week is Monday–Sunday in `Africa/Nairobi`. A child’s one action is selected from a likely gap, or the most recently practised family when there is no likely gap. `shown_at`, the parent’s `we_did_it` / `not_yet` response, and `tapped_at` are stored once per parent/child/week.
+- After `we_did_it`, the report compares eligible attempts after the tap with the saved baseline; retry, guided, and twist attempts are excluded. This is a practice comparison, not proof that the parent action caused a change.
+- Apply `backend/database/migration_parent_weekly_actions.sql` manually after `migration_parent_child_links.sql`. The report also reads existing `skill_attempts`, `skill_mastery`, and `learner_step_state` data; ensure their migrations, including attempt-evidence and twin-consistency columns, are applied.
+- Not verified against live Supabase data. English labels and common Kiswahili family/topic labels are provided locally; unrecognized stored skill names may still appear in English.

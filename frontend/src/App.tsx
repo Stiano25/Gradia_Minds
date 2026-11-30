@@ -16,8 +16,11 @@ import { ToastContainer } from '@/components/ui/ToastContainer'
 const AdminDashboard = lazy(() =>
   import('@/pages/admin/Dashboard').then((m) => ({ default: m.AdminDashboard }))
 )
-const PathMapPage = lazy(() =>
-  import('@/components/learner/journey/PathMapPage').then((m) => ({ default: m.PathMapPage }))
+const LessonCatalog = lazy(() =>
+  import('@/pages/learner/LessonCatalog').then((m) => ({ default: m.LessonCatalog }))
+)
+const DatabaseLessonPlayer = lazy(() =>
+  import('@/pages/learner/DatabaseLessonPlayer').then((m) => ({ default: m.DatabaseLessonPlayer }))
 )
 const AdminUsers = lazy(() =>
   import('@/pages/admin/Users').then((m) => ({ default: m.AdminUsers }))
@@ -322,7 +325,7 @@ function App() {
           element={
             <ProtectedRoute requiredRole="learner">
               <LearnerPage width="wide">
-                <PathMapPage />
+                <LessonCatalog />
               </LearnerPage>
             </ProtectedRoute>
           }
@@ -331,7 +334,9 @@ function App() {
           path="/learner/lessons/:id"
           element={
             <ProtectedRoute requiredRole="learner">
-              <Navigate to="/learner/learn" replace />
+              <LearnerPage width="wide">
+                <DatabaseLessonPlayer />
+              </LearnerPage>
             </ProtectedRoute>
           }
         />

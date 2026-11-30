@@ -68,6 +68,110 @@ export interface SubscriptionStatus {
   plan: { name: string } | null;
 }
 
+export interface LearnerLessonChoice {
+  lessonId: string
+  title: string
+  grade: string
+  subjectName: string
+  strandName: string
+  familyId: string
+  familyName: string
+  lessonOrder: number
+  duration: number | null
+  progress: number
+  completed: boolean
+  inProgress: boolean
+  mastered: boolean
+  isRecommended: boolean
+  prerequisites: { lessonId: string; title: string; completed: boolean }[]
+}
+
+export interface LearnerLessonCatalog {
+  ownGrade: string | null
+  grades: string[]
+  lessons: LearnerLessonChoice[]
+  recommendedLessonId: string | null
+}
+
+export interface LearnerLessonPlayerData {
+  lesson: {
+    id: string
+    title: string
+    grade: string
+    description: string
+    content: string
+    summary: string
+    keyConcepts: string[]
+    examples: unknown[]
+    contentBlocks: { type: 'text'; text: string }[]
+    passingScore: number
+    questions: {
+      id: string
+      question: string
+      type: string
+      answerMode: 'choice-index' | 'choice-value' | 'pairs' | 'text'
+      interactionType: string | null
+      options: string[]
+      left: string[]
+      right: string[]
+      skillFocus: string | null
+      learningOutcomeKey: string | null
+      modality: string
+    }[]
+  }
+  state: { answers: Record<string, { response: { optionIndex?: number; value?: string | number | boolean; pairs?: [number, number][] }; correct: boolean; answeredAt: string }> }
+  progress: { progress: number; completed: boolean }
+}
+
+export interface LearnerLessonAnswerResult {
+  correct: boolean
+  explanation: string
+  correctAnswer: unknown
+  score?: number
+  answeredCount?: number
+  totalQuestions?: number
+  completed: boolean
+  progress: number
+  duplicate?: boolean
+}
+
+export interface FamilyCertificate {
+  familyName: string
+  grade: string
+  learnerName: string
+  issuedAt: string
+}
+
+export interface ParentWeeklyReport {
+  child: Pick<ParentChild, 'id' | 'name' | 'grade'>
+  weekStart: string
+  weekEnd: string
+  practiceDays: number
+  targetDays: number
+  families: {
+    familyId: string
+    familyName: string
+    familyNameSw: string
+    status: 'on_track' | 'likely_gap' | 'not_enough_data'
+    gapSkills: string[]
+    latestActivityAt: string
+  }[]
+  action: {
+    id: string
+    familyName: string
+    focusName: string
+    text: { en: string; sw: string }
+    shownAt: string
+    response: 'we_did_it' | 'not_yet' | null
+    tappedAt: string | null
+    effect: {
+      status: 'waiting' | 'not_enough_data' | 'improved' | 'not_improved' | 'same'
+      before: { correct: number; total: number }
+      after: { correct: number; total: number }
+    } | null
+  } | null
+}
+
 export type SkillMapStep = {
   id: string
   grade: number
@@ -441,6 +545,26 @@ class ApiClient {
       }),
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
     getNextTask: () => this.request<unknown>('/learner/next-task'),
+    getLessonCatalog: () => this.request<LearnerLessonCatalog>('/learner/lesson-catalog'),
+    recordLessonSelection: (body: { lessonId: string; destinationLessonId?: string; decision: 'open' | 'start_anyway' | 'do_first'; selectedGrade: string }) =>
+      this.request<{ recorded: boolean }>('/learner/lesson-selections', {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    getLesson: (lessonId: string) =>
+      this.request<LearnerLessonPlayerData>(`/learner/lessons/${encodeURIComponent(lessonId)}`),
+    startLesson: (lessonId: string) =>
+      this.request<{ progress: number; completed: boolean }>(`/learner/lessons/${encodeURIComponent(lessonId)}/start`, {
+        method: 'POST',
+        body: JSON.stringify({}),
+      }),
+    answerLessonQuestion: (lessonId: string, body: { questionId: string; response: { optionIndex?: number; value?: string | number | boolean; pairs?: [number, number][] } }) =>
+      this.request<LearnerLessonAnswerResult>(`/learner/lessons/${encodeURIComponent(lessonId)}/answer`, {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    getFamilyCertificate: (grade: string, familyId: string) =>
+      this.request<FamilyCertificate>(`/learner/family-certificate?grade=${encodeURIComponent(grade)}&familyId=${encodeURIComponent(familyId)}`),
     getPath: () => this.request<any>('/learner/path'),
     // System-driven lesson player (step path)
     getPathNext: () => this.request<any>('/learner/path/next'),
@@ -467,6 +591,13 @@ class ApiClient {
     getChildren: () => this.request<{ children: ParentChild[] }>('/parent/children'),
     getChildProgress: (childId: string) =>
       this.request<ParentChildProgress>(`/parent/child/${childId}/progress`),
+    getChildWeeklyReport: (childId: string) =>
+      this.request<ParentWeeklyReport>(`/parent/child/${encodeURIComponent(childId)}/weekly-report`),
+    respondToWeeklyAction: (childId: string, response: 'we_did_it' | 'not_yet') =>
+      this.request<{ recorded: boolean; alreadyRecorded: boolean }>(
+        `/parent/child/${encodeURIComponent(childId)}/weekly-action`,
+        { method: 'POST', body: JSON.stringify({ response }) },
+      ),
   };
 
   profiles = {

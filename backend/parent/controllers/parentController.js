@@ -3,6 +3,10 @@ import {
   linkChild,
   listLinkedChildren
 } from '../services/parentDashboardService.js';
+import {
+  getChildWeeklyReport,
+  recordParentWeeklyActionResponse
+} from '../services/parentWeeklyReportService.js';
 
 const parentId = (req) => req.user?.id || null;
 
@@ -31,5 +35,28 @@ export const getParentChildProgress = async (req, res) => {
   } catch (error) {
     console.error('Error loading parent child progress:', error);
     res.status(error.status || 500).json({ error: error.message || 'Failed to load child progress' });
+  }
+};
+
+export const getParentChildWeeklyReport = async (req, res) => {
+  try {
+    res.json(await getChildWeeklyReport(parentId(req), req.params.id));
+  } catch (error) {
+    console.error('Error loading weekly parent report:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to load weekly report' });
+  }
+};
+
+export const postParentWeeklyActionResponse = async (req, res) => {
+  try {
+    const result = await recordParentWeeklyActionResponse(
+      parentId(req),
+      req.params.id,
+      req.body?.response
+    );
+    res.json(result);
+  } catch (error) {
+    console.error('Error recording parent action:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to record parent action' });
   }
 };
