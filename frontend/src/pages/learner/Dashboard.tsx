@@ -7,14 +7,10 @@ import { WelcomeHeader } from '@/components/learner/WelcomeHeader'
 import { SubjectNavigation } from '@/components/learner/SubjectNavigation'
 import { DailyExerciseCard } from '@/components/learner/DailyExerciseCard'
 import { QuestNextCard, type NextTaskResponse } from '@/components/learner/QuestNextCard'
-import { LearnerPathBoard } from '@/components/learner/LearnerPath'
-import { UnitCompleteCelebration } from '@/components/learner/UnitCompleteCelebration'
 import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
-import { flattenPathLessons, useLearnerPath } from '@/hooks/useLearnerPath'
-import { isGrade1to3, usesQuestNavigation } from '@/lib/complexityBands'
-import { JourneyHome } from '@/components/learner/journey/JourneyHome'
+import { usesQuestNavigation } from '@/lib/complexityBands'
 
 type ProgressReport = {
   learner: { name?: string | null; grade?: string | null; email?: string | null }
@@ -46,16 +42,12 @@ type ProgressReport = {
 export const LearnerDashboard = () => {
   const user = useAuthStore((s) => s.user)
   const questNav = usesQuestNavigation(user?.grade)
-  const journeyMap = isGrade1to3(user?.grade)
   const [report, setReport] = useState<ProgressReport | null>(null)
   const [reportError, setReportError] = useState<string | null>(null)
   const [loadingReport, setLoadingReport] = useState(true)
   const [nextTask, setNextTask] = useState<NextTaskResponse | null>(null)
-  const [loadingNextTask, setLoadingNextTask] = useState(questNav && !journeyMap)
-  // Grades 1-3 use the engine (path/next + path/map); the legacy road is Grade 4+ only.
-  const { path, loading: loadingPath } = useLearnerPath({ enabled: questNav && !journeyMap })
-  const pathLessons = flattenPathLessons(path.subjects)
-  const hasOpenLessons = pathLessons.some(({ lesson }) => lesson.isUnlocked && !lesson.isDone)
+  const [nextTaskError, setNextTaskError] = useState<string | null>(null)
+  const [loadingNextTask, setLoadingNextTask] = useState(questNav)
 
   useEffect(() => {
     if (questNav) {
@@ -84,15 +76,19 @@ export const LearnerDashboard = () => {
   }, [])
 
   useEffect(() => {
-    if (!questNav || journeyMap) return
+    if (!questNav) return
     let cancelled = false
     const load = async () => {
       setLoadingNextTask(true)
+      setNextTaskError(null)
       try {
         const data = (await api.learner.getNextTask()) as NextTaskResponse
         if (!cancelled) setNextTask(data)
-      } catch {
-        if (!cancelled) setNextTask(null)
+      } catch (err) {
+        if (!cancelled) {
+          setNextTask(null)
+          setNextTaskError(err instanceof Error ? err.message : 'Could not load your next lesson.')
+        }
       } finally {
         if (!cancelled) setLoadingNextTask(false)
       }
@@ -101,7 +97,7 @@ export const LearnerDashboard = () => {
     return () => {
       cancelled = true
     }
-  }, [questNav, journeyMap])
+  }, [questNav])
 
   const handlePrintReport = () => {
     window.print()
@@ -116,20 +112,9 @@ export const LearnerDashboard = () => {
                   <QuestNextCard
                     data={nextTask}
                     loading={loadingNextTask}
-                    showPickerLink={false}
-                    hasOpenLessons={hasOpenLessons}
+                    error={nextTaskError}
                     showGreeting
                   />
-                  {journeyMap ? (
-                    <JourneyHome />
-                  ) : path.subjects.length > 0 || loadingPath ? (
-                    <LearnerPathBoard
-                      subjects={path.subjects}
-                      currentLessonId={path.currentLessonId}
-                      loading={loadingPath}
-                    />
-                  ) : null}
-                  {!journeyMap ? <UnitCompleteCelebration subjects={path.subjects} /> : null}
                 </div>
               ) : (
                 <>

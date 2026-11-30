@@ -85,3 +85,8 @@ Open product decisions:
 - Use `<Logo variant tone>` from `frontend/src/components/brand/Logo.tsx` for the logo; do not hard-code logo file paths.
 - Mascots (Vibe, Kai, Remy) are retired; remove mascot elements and speaker text when found.
 - Not renamed on purpose (could break running config): `admin@eduvibe.com` / `parent@eduvibe.com` / `john@eduvibe.com` accounts, `eduvibe_quiz_sound` localStorage key, `eduvibe_backup_*` backup file names, `eduvibe-session-signing` signing fallback, `'eduvibe'` art-source tag in `engine/things/catalog.ts`.
+
+## Learner recommender (30 Nov 2026)
+- Agreed: the learner dashboard shows one recommended lesson for Grades 1–3 too, replacing the guided journey board there. The lesson picker remains available; `/learner/learn` stays accessible from Learn.
+- Implemented first slice: continue a started, unfinished lesson before selecting the first unlocked lesson in current CBC order. Mastery/attempt history no longer auto-skips lessons.
+- Still open: real school-week sequence across families (CBC fallback still gates by family); gap detection/remediation and return-to-stuck lesson; lesson refresh scheduling; background-only level check; evidence signals and learner check-ins. Do not treat these as implemented.

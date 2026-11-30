@@ -1,12 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { LazyLottie } from '@/components/ui/LazyLottie'
 import { animationKeyForSubjectName } from '@/lib/lottieAnimations'
-import { QUEST_COPY, isGrade1to3 } from '@/lib/complexityBands'
+import { QUEST_COPY } from '@/lib/complexityBands'
 import { greetingForNow, givenName } from '@/components/learner/WelcomeHeader'
 import { useAuthStore } from '@/store/useAuthStore'
-import { getPathNextCached } from '@/lib/learnerEngineCache'
 
 export type NextTaskPayload = {
   lessonId: string
@@ -39,6 +38,7 @@ export type NextTaskResponse = {
 type QuestNextCardProps = {
   data: NextTaskResponse | null
   loading?: boolean
+  error?: string | null
   showPickerLink?: boolean
   hasOpenLessons?: boolean
   /** Dashboard only — greeting lives in this hero, not a second card. */
@@ -148,40 +148,13 @@ const Title = ({ name }: { name: string }) => {
 export const QuestNextCard = ({
   data,
   loading,
+  error,
   showPickerLink = true,
   hasOpenLessons = false,
   showGreeting = false,
 }: QuestNextCardProps) => {
   const user = useAuthStore((s) => s.user)
   const nextCls = 'text-[14px] max-md:line-clamp-2 md:text-[max(15px,calc(16_*_var(--ev-s)))]'
-  const engine = isGrade1to3(user?.grade)
-  const [engineTitle, setEngineTitle] = useState<string | null>(null)
-
-  const [engineLoading, setEngineLoading] = useState(engine)
-
-  useEffect(() => {
-    if (!engine) {
-      setEngineTitle(null)
-      setEngineLoading(false)
-      return
-    }
-    let cancelled = false
-    setEngineLoading(true)
-    getPathNextCached()
-      .then((next: { type?: string; childTitle?: string; title?: string }) => {
-        if (cancelled) return
-        setEngineTitle(next && next.type !== 'none' ? next.childTitle || next.title || null : null)
-      })
-      .catch(() => {
-        if (!cancelled) setEngineTitle(null)
-      })
-      .finally(() => {
-        if (!cancelled) setEngineLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [engine])
 
   const intro = showGreeting ? (
     <div className="mb-[calc(4_*_var(--ev-s))]">
@@ -189,44 +162,6 @@ export const QuestNextCard = ({
       <Title name={givenName(user?.name)} />
     </div>
   ) : null
-
-  if (engine) {
-    // Continue always goes to /learner/learn, so it shows at once; only the "Next up" line waits.
-    return (
-      <HeroShell state={engineLoading ? 'loading' : engineTitle ? 'task' : 'done'} animationKey="happyBoy">
-        <div className="min-w-0 flex-1 pr-20 md:pr-0">
-        {intro}
-        {engineLoading ? (
-          <div
-            aria-busy="true"
-            aria-label="Finding your next step"
-            className="h-[calc(26_*_var(--ev-s))] w-[calc(256_*_var(--ev-s))] max-w-full animate-pulse rounded-full bg-white/30"
-          />
-        ) : engineTitle ? (
-          <p className={`${nextCls} leading-snug text-white`}>
-            Next up: <b>{engineTitle}</b>
-          </p>
-        ) : (
-          <p className={`${nextCls} text-white`}>{hasOpenLessons ? QUEST_COPY.chooseAny : QUEST_COPY.done}</p>
-        )}
-        </div>
-        <div className="flex flex-col gap-3 md:shrink-0 md:flex-row md:flex-wrap md:items-center md:gap-[calc(16_*_var(--ev-s))]">
-          <Link to="/learner/learn" className={sunButtonClass}>
-            Continue
-            <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
-          </Link>
-          {showPickerLink ? (
-            <Link
-              to="/learner/lessons"
-              className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#FFD959]"
-            >
-              {QUEST_COPY.pick}
-            </Link>
-          ) : null}
-        </div>
-      </HeroShell>
-    )
-  }
 
   if (loading) {
     return (
@@ -237,12 +172,11 @@ export const QuestNextCard = ({
     )
   }
 
-  const task = data?.task
-  if (!task && !engineTitle) {
+  if (error) {
     return (
       <HeroShell state="done" animationKey="happyBoy">
         {intro}
-        <p className={`${nextCls} text-white`}>{hasOpenLessons ? QUEST_COPY.chooseAny : QUEST_COPY.done}</p>
+        <p className={`${nextCls} text-white`}>{error}</p>
         {showPickerLink ? (
           <Link to="/learner/lessons" className={`${sunButtonClass} mt-[calc(16_*_var(--ev-s))]`}>
             {QUEST_COPY.pick}
@@ -253,23 +187,39 @@ export const QuestNextCard = ({
     )
   }
 
-  const useEngine = engine && !!engineTitle
-  const href = useEngine
-    ? '/learner/learn'
-    : `/learner/lessons/${task!.lessonId}${task!.retake ? '?retake=1' : ''}`
-  const nextTitle = useEngine ? engineTitle : task!.title
-  const unit = !useEngine && task ? task.subStrandName : ''
-  const label = useEngine || (task && task.progress > 0) ? 'Continue' : QUEST_COPY.start
-  const animationKey = task ? animationKeyForSubjectName(task.subjectName) : 'happyBoy'
-  const progress = useEngine || !task ? 0 : Math.max(0, Math.min(100, task.progress || 0))
+  const task = data?.task
+  if (!task) {
+    const emptyMessage = data?.catalog?.subjectCount === 0
+      ? data.catalog.limitation || 'No lessons are ready for this grade yet.'
+      : hasOpenLessons
+        ? QUEST_COPY.chooseAny
+        : QUEST_COPY.done
+    return (
+      <HeroShell state="done" animationKey="happyBoy">
+        {intro}
+        <p className={`${nextCls} text-white`}>{emptyMessage}</p>
+        {showPickerLink ? (
+          <Link to="/learner/lessons" className={`${sunButtonClass} mt-[calc(16_*_var(--ev-s))]`}>
+            {QUEST_COPY.pick}
+            <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
+          </Link>
+        ) : null}
+      </HeroShell>
+    )
+  }
+
+  const href = `/learner/lessons/${task.lessonId}${task.retake ? '?retake=1' : ''}`
+  const label = task.reason === 'continue' ? 'Continue' : QUEST_COPY.start
+  const animationKey = animationKeyForSubjectName(task.subjectName)
+  const progress = Math.max(0, Math.min(100, task.progress || 0))
 
   return (
     <HeroShell state="task" animationKey={animationKey}>
       <div className="min-w-0 flex-1 pr-24 md:pr-0">
       {intro}
       <p className={`${nextCls} leading-snug text-white`}>
-        Next up: <b>{nextTitle}</b>
-        {unit ? ` · ${unit}` : ''}
+        Next up: <b>{task.title}</b>
+        {task.subStrandName ? ` · ${task.subStrandName}` : ''}
       </p>
       {progress > 0 ? (
         <div className="mt-[calc(12_*_var(--ev-s))] h-[calc(10_*_var(--ev-s))] w-[calc(144_*_var(--ev-s))] overflow-hidden rounded-full bg-white/30">
