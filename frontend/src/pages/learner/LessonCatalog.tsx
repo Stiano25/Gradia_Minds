@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice } from '@/lib/api'
+import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
+import { parseGradeNumber } from '@/lib/complexityBands'
 
 const escapeXml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({
@@ -35,8 +36,22 @@ const downloadCertificate = (certificate: FamilyCertificate) => {
   URL.revokeObjectURL(url)
 }
 
-const familyGroups = (lessons: LearnerLessonChoice[]) => {
-  const groups = new Map<string, LearnerLessonChoice[]>()
+type CatalogLesson = {
+  id: string
+  title: string
+  grade: string
+  familyId: string
+  familyName: string
+  subjectName?: string
+  strandName?: string
+  isRecommended: boolean
+  inProgress: boolean
+  mastered: boolean
+  prerequisites: { id: string; title: string }[]
+}
+
+const familyGroups = (lessons: CatalogLesson[]) => {
+  const groups = new Map<string, CatalogLesson[]>()
   for (const lesson of lessons) {
     const key = `${lesson.familyId}:${lesson.grade}`
     if (!groups.has(key)) groups.set(key, [])
@@ -45,17 +60,49 @@ const familyGroups = (lessons: LearnerLessonChoice[]) => {
   return [...groups.entries()].map(([key, rows]) => ({ key, lessons: rows }))
 }
 
+const fromLegacyLessons = (lessons: LearnerLessonChoice[]): CatalogLesson[] =>
+  lessons.map((lesson) => ({
+    id: lesson.lessonId,
+    title: lesson.title,
+    grade: lesson.grade,
+    familyId: lesson.familyId,
+    familyName: lesson.familyName,
+    subjectName: lesson.subjectName,
+    strandName: lesson.strandName,
+    isRecommended: lesson.isRecommended,
+    inProgress: lesson.inProgress,
+    mastered: lesson.mastered,
+    prerequisites: lesson.prerequisites
+      .filter((prerequisite) => !prerequisite.completed)
+      .map((prerequisite) => ({ id: prerequisite.lessonId, title: prerequisite.title })),
+  }))
+
+const fromNodeLessons = (lessons: LearnerNodeChoice[]): CatalogLesson[] =>
+  lessons.map((lesson) => ({
+    id: lesson.nodeId,
+    title: lesson.title,
+    grade: lesson.grade,
+    familyId: lesson.familyId,
+    familyName: lesson.familyName,
+    isRecommended: lesson.isRecommended,
+    inProgress: lesson.inProgress,
+    mastered: lesson.mastered,
+    prerequisites: lesson.prerequisites.map((prerequisite) => ({ id: prerequisite.nodeId, title: prerequisite.title })),
+  }))
+
 export const LessonCatalog = () => {
   const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
-  const [catalog, setCatalog] = useState<LearnerLessonCatalog | null>(null)
+  const gradeNumber = parseGradeNumber(user?.grade)
+  const isGrade7to9 = Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9
+  const [catalog, setCatalog] = useState<LearnerLessonCatalog | LearnerNodeCatalog | null>(null)
   const [selectedGrade, setSelectedGrade] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [busyCertificate, setBusyCertificate] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-  const [pendingLesson, setPendingLesson] = useState<LearnerLessonChoice | null>(null)
+  const [pendingLesson, setPendingLesson] = useState<CatalogLesson | null>(null)
 
   useEffect(() => {
     let active = true
@@ -63,7 +110,9 @@ export const LessonCatalog = () => {
       try {
         setLoading(true)
         setError(null)
-        const result = await api.learner.getLessonCatalog()
+        const result = isGrade7to9
+          ? await api.learner.getNodeCatalog()
+          : await api.learner.getLessonCatalog()
         if (active) {
           setCatalog(result)
           setSelectedGrade((current) => current || result.ownGrade || user?.grade || result.grades[0] || null)
@@ -76,7 +125,7 @@ export const LessonCatalog = () => {
     }
     void load()
     return () => { active = false }
-  }, [user?.grade])
+  }, [isGrade7to9, user?.grade])
 
   const grades = catalog?.grades || []
   const grade = selectedGrade || catalog?.ownGrade || user?.grade || ''
@@ -85,27 +134,45 @@ export const LessonCatalog = () => {
   const nextGrade = currentGradeIndex >= 0 && currentGradeIndex < grades.length - 1
     ? grades[currentGradeIndex + 1]
     : null
-  const lessons = useMemo(
-    () => (catalog?.lessons || []).filter((lesson) => lesson.grade === grade),
-    [catalog, grade],
+  const lessons = useMemo<CatalogLesson[]>(
+    () => {
+      if (!catalog) return []
+      const all = isGrade7to9
+        ? fromNodeLessons((catalog as LearnerNodeCatalog).lessons)
+        : fromLegacyLessons((catalog as LearnerLessonCatalog).lessons)
+      return all.filter((lesson) => lesson.grade === grade)
+    },
+    [catalog, grade, isGrade7to9],
   )
   const groups = useMemo(() => familyGroups(lessons), [lessons])
-  const gradeSummary = grades.length
-    ? `Published lessons currently cover ${grades.length > 1 ? `Grades ${grades.join(', ')}` : `Grade ${grades[0]}`}.`
-    : 'No grades have published lessons yet.'
+  const gradeSummary = isGrade7to9
+    ? 'Only Grades 7 to 9 are available for now.'
+    : grades.length
+      ? `Published lessons currently cover ${grades.length > 1 ? `Grades ${grades.join(', ')}` : `Grade ${grades[0]}`}.`
+      : 'No grades have published lessons yet.'
 
-  const openLesson = async (lesson: LearnerLessonChoice, decision: 'open' | 'start_anyway' | 'do_first', destinationLessonId?: string) => {
+  const openLesson = async (lesson: CatalogLesson, decision: 'open' | 'start_anyway' | 'do_first', destinationId?: string) => {
     try {
       setBusy(true)
       setNotice(null)
-      await api.learner.recordLessonSelection({
-        lessonId: lesson.lessonId,
-        destinationLessonId,
-        decision,
-        selectedGrade: grade,
-      })
+      if (isGrade7to9) {
+        api.learner.recordNodeSelection({
+          nodeId: lesson.id,
+          destinationNodeId: destinationId,
+          decision,
+          selectedGrade: grade,
+        }).catch(() => {})
+      } else {
+        await api.learner.recordLessonSelection({
+          lessonId: lesson.id,
+          destinationLessonId: destinationId,
+          decision,
+          selectedGrade: grade,
+        })
+      }
       setPendingLesson(null)
-      navigate(`/learner/lessons/${encodeURIComponent(destinationLessonId || lesson.lessonId)}`)
+      const target = destinationId || lesson.id
+      navigate(isGrade7to9 ? `/learner/player/${encodeURIComponent(target)}` : `/learner/lessons/${encodeURIComponent(target)}`)
     } catch (openError) {
       setNotice(openError instanceof Error ? openError.message : 'Could not open this lesson')
     } finally {
@@ -113,16 +180,15 @@ export const LessonCatalog = () => {
     }
   }
 
-  const selectLesson = (lesson: LearnerLessonChoice) => {
-    const missing = lesson.prerequisites.filter((prerequisite) => !prerequisite.completed)
-    if (missing.length) {
+  const selectLesson = (lesson: CatalogLesson) => {
+    if (lesson.prerequisites.length) {
       setPendingLesson(lesson)
       return
     }
     void openLesson(lesson, 'open')
   }
 
-  const downloadFamilyCertificate = async (groupKey: string, familyLessons: LearnerLessonChoice[]) => {
+  const downloadFamilyCertificate = async (groupKey: string, familyLessons: CatalogLesson[]) => {
     try {
       setBusyCertificate(groupKey)
       const certificate = await api.learner.getFamilyCertificate(grade, familyLessons[0].familyId)
@@ -185,7 +251,9 @@ export const LessonCatalog = () => {
             <section key={key} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <header className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm text-slate-500">{family.subjectName} · {family.strandName}</p>
+                  {(family.subjectName || family.strandName) ? (
+                    <p className="text-sm text-slate-500">{family.subjectName} · {family.strandName}</p>
+                  ) : null}
                   <h2 className="text-xl font-bold text-slate-900">{family.familyName}</h2>
                 </div>
                 {familyMastered && (
@@ -201,7 +269,7 @@ export const LessonCatalog = () => {
               </header>
               <ol className="divide-y divide-slate-100">
                 {familyLessons.map((lesson) => (
-                  <li key={lesson.lessonId} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                  <li key={lesson.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                     <div className="min-w-0">
                       <h3 className="font-semibold text-slate-900">{lesson.title}</h3>
                       <div className="mt-1 flex flex-wrap gap-2">
@@ -235,7 +303,7 @@ export const LessonCatalog = () => {
             className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-xl"
           >
             <h2 id="prerequisite-title" className="text-xl font-bold text-slate-900">A lesson that may help first</h2>
-            <p className="text-slate-700">This uses {pendingLesson.prerequisites.filter((item) => !item.completed).map((item) => item.title).join(', ')}, which you haven’t done yet.</p>
+            <p className="text-slate-700">This uses {pendingLesson.prerequisites.map((item) => item.title).join(', ')}, which you haven’t done yet.</p>
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 type="button"
@@ -249,8 +317,8 @@ export const LessonCatalog = () => {
                 type="button"
                 disabled={busy}
                 onClick={() => {
-                  const prerequisite = pendingLesson.prerequisites.find((item) => !item.completed)
-                  if (prerequisite) void openLesson(pendingLesson, 'do_first', prerequisite.lessonId)
+                  const prerequisite = pendingLesson.prerequisites[0]
+                  if (prerequisite) void openLesson(pendingLesson, 'do_first', prerequisite.id)
                 }}
                 className="min-h-11 rounded-xl bg-emerald-700 px-4 font-semibold text-white disabled:opacity-50"
               >

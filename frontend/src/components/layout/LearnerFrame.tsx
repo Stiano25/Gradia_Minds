@@ -9,7 +9,7 @@ import { useRewardsStore } from '@/store/useRewardsStore'
 import { earnedUnitBadges, useLearnerPath } from '@/hooks/useLearnerPath'
 import { useLearnerPathMap } from '@/hooks/useLearnerPathMap'
 import { prefetchEngine } from '@/lib/learnerEngineCache'
-import { isGrade1to3 } from '@/lib/complexityBands'
+import { isGrade1to3, isGrade7to9 } from '@/lib/complexityBands'
 import { LearnerSearch } from './LearnerSearch'
 
 type NavItem = { label: string; path: string; icon: LucideIcon; exact: boolean; color: string }
@@ -77,7 +77,8 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   }, [acctOpen])
   const { totalStars, loaded, load } = useRewardsStore()
   const engineGrade = isGrade1to3(user?.grade)
-  const { path, loading: loadingLegacy } = useLearnerPath({ enabled: !engineGrade })
+  const nodeGrade = isGrade7to9(user?.grade)
+  const { path, loading: loadingLegacy } = useLearnerPath({ enabled: !engineGrade && !nodeGrade })
   const { data: pathMap, loading: loadingMap } = useLearnerPathMap({ enabled: engineGrade })
   const loading = engineGrade ? loadingMap : loadingLegacy
 
@@ -90,7 +91,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
     if (engineGrade) prefetchEngine()
   }, [engineGrade, user?.id])
 
-  const navItems = [HOME, LEARN, BADGES]
+  const navItems = [HOME, nodeGrade ? { ...LEARN, path: '/learner/lessons' } : LEARN, BADGES]
 
   const handleLogout = () => {
     logout()

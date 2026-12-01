@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
+import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
 import type { PlayerIndexEntry, PlayerNode } from './types'
 
 async function loadIndex(): Promise<PlayerIndexEntry[]> {
@@ -21,6 +22,7 @@ export function LessonPlayerIndex() {
   }, [])
   return (
     <div className="mx-auto w-full max-w-xl px-4 py-6 font-sans text-[#14111F]">
+      <ReadLogGate />
       <h1 className="text-2xl font-semibold">Maths lessons</h1>
       {index === null ? (
         <p className="mt-4">Loading…</p>
@@ -50,9 +52,11 @@ export function LessonPlayerPage() {
   const [node, setNode] = useState<PlayerNode | null>(null)
   const [index, setIndex] = useState<PlayerIndexEntry[]>([])
   const [error, setError] = useState(false)
+  const [loadMs, setLoadMs] = useState<number | null>(null)
 
   useEffect(() => {
     let live = true
+    const t0 = performance.now()
     setNode(null)
     setError(false)
     fetch(`/player-data/${nodeId}.json`)
@@ -60,7 +64,11 @@ export function LessonPlayerPage() {
         if (!r.ok) throw new Error('missing')
         return r.json()
       })
-      .then((j: PlayerNode) => live && setNode(j))
+      .then((j: PlayerNode) => {
+        if (!live) return
+        setLoadMs(Math.round(performance.now() - t0))
+        setNode(j)
+      })
       .catch(() => live && setError(true))
     loadIndex().then((i) => live && setIndex(i))
     return () => {
@@ -79,5 +87,10 @@ export function LessonPlayerPage() {
     )
   }
   if (!node) return <p className="px-4 py-6 font-sans">Loading…</p>
-  return <LessonPlayer key={node.nodeId} node={node} index={index} />
+  return (
+    <>
+      <ReadLogGate />
+      <LessonPlayer key={node.nodeId} node={node} index={index} loadMs={loadMs} />
+    </>
+  )
 }

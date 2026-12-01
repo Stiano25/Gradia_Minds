@@ -1,0 +1,1130 @@
+{
+  "iDoScreens": [
+    {
+      "instruction": "@tap Don't solve it yet. [[Tap]] the big numbers.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "base",
+        "done": "Hold that thought.",
+        "notes": [
+          "base",
+          "same base!"
+        ],
+        "say": "Both bases are 2. Same base!",
+        "wrong": "That one is small. Tap the BIG numbers."
+      }
+    },
+    {
+      "instruction": "@tap Make 2³. [[Tap]] the {2} tile.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "2",
+        "count": 3,
+        "slots": true,
+        "counter": true,
+        "color": "green",
+        "done": "The small 3 counts the 2s.",
+        "note": {
+          "text": "three 2s",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "right",
+          "tone": "green",
+          "tilt": 4,
+          "dist": 34
+        },
+        "full": "Full! 2³ means three 2s."
+      }
+    },
+    {
+      "instruction": "@tap Your turn. [[Build]] 5⁴. No slots this time.",
+      "big": [
+        [
+          {
+            "t": "5",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^4",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ]
+      ],
+      "build": {
+        "base": "5",
+        "count": 4,
+        "slots": false,
+        "counter": false,
+        "color": "plum",
+        "done": "Four 5s. You got it."
+      }
+    },
+    {
+      "instruction": "@tap Guess first. [[Join]] them: how many 2s?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "join": {
+        "groups": [
+          {
+            "base": "2",
+            "n": 3,
+            "color": "green"
+          },
+          {
+            "base": "2",
+            "n": 2,
+            "color": "green"
+          }
+        ],
+        "predict": [
+          4,
+          5,
+          6
+        ],
+        "locked": "Locked in. Now drag the small group onto the big one.",
+        "right": "Five 2s. You called it!",
+        "wrong": "You guessed {g}. Count again: only {total}.",
+        "note": {
+          "text": "five 2s!",
+          "side": "below",
+          "tone": "green",
+          "tilt": -3,
+          "dist": 58
+        }
+      }
+    },
+    {
+      "instruction": "3 twos and 2 twos made 5. What did we do?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx",
+            "tone": "green"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx",
+            "tone": "green"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "added",
+            "ok": true,
+            "why": "Yes. 3 + 2 = 5."
+          },
+          {
+            "t": "multiplied",
+            "why": "3 × 2 is 6. We counted 5."
+          },
+          {
+            "t": "subtracted",
+            "why": "3 − 2 is 1. We counted 5."
+          }
+        ]
+      },
+      "result": [
+        {
+          "t": "2",
+          "role": "base",
+          "id": "r-base"
+        },
+        {
+          "t": "^3+2",
+          "role": "index",
+          "id": "r-idx",
+          "tone": "green",
+          "rollTo": "5"
+        }
+      ],
+      "rule": {
+        "text": "Same base?\nCount them up.",
+        "say": "That is the rule. You found it."
+      }
+    },
+    {
+      "instruction": "@tap Same sum. Two different jobs. [[Tap]] each word.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Simplify",
+          "rows": [
+            [
+              {
+                "t": "Simplify"
+              }
+            ]
+          ],
+          "lines": [
+            "make it one power, then stop"
+          ]
+        },
+        {
+          "button": "Evaluate",
+          "rows": [
+            [
+              {
+                "t": "Evaluate"
+              }
+            ]
+          ],
+          "lines": [
+            "keep going until it's a plain number"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "[[Simplify]] means stop at one power.",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ],
+        [
+          {
+            "t": "="
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "r-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "r-idx"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "STOP. one power. done.",
+          "targets": [
+            "r-idx"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -3,
+          "show": 1
+        }
+      ]
+    },
+    {
+      "instruction": "[[Evaluate]] means work it out to a number.",
+      "size": "sm",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "a-idx"
+          }
+        ],
+        [
+          {
+            "t": "2 × 2 × 2 × 2 × 2",
+            "id": "w"
+          }
+        ],
+        [
+          {
+            "t": "="
+          },
+          {
+            "t": "32",
+            "id": "val"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "five 2s",
+          "targets": [
+            "a-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "a plain number. done.",
+          "targets": [
+            "val"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": -3,
+          "show": 2
+        }
+      ]
+    },
+    {
+      "instruction": "@point [[Simplify]] 3^2 × 3^4.",
+      "check": {
+        "choices": [
+          {
+            "t": "3^6",
+            "ok": true,
+            "why": "Yes. 2 + 4 = 6, and Simplify stops at one power."
+          },
+          {
+            "t": "3^8",
+            "why": "Same base: add the small numbers, 2 + 4."
+          },
+          {
+            "t": "9^6",
+            "why": "The base stays 3. Only the small numbers are added."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the question that stops at a power.",
+      "check": {
+        "choices": [
+          {
+            "t": "Evaluate 2^2 × 2^1",
+            "why": "Evaluate goes on to a number."
+          },
+          {
+            "t": "Write as a single power 3^2 × 3^3",
+            "ok": true,
+            "why": "Yes. A single power means stop at a power."
+          },
+          {
+            "t": "Work out 3^1 × 3^1",
+            "why": "Work out goes on to a number."
+          }
+        ]
+      },
+      "rule": {
+        "text": "stop at a power:\nsimplify, write as a single power,\nexpress as one power"
+      }
+    },
+    {
+      "instruction": "@point [[Pick]] the question that goes to a number.",
+      "check": {
+        "choices": [
+          {
+            "t": "Simplify 5^2 × 5^3",
+            "why": "Simplify stops at a power."
+          },
+          {
+            "t": "Work out 3^1 × 3^1",
+            "ok": true,
+            "why": "Yes. Work out means a plain number."
+          },
+          {
+            "t": "Write as a single power 3^2 × 3^3",
+            "why": "A single power stops at a power."
+          }
+        ]
+      },
+      "rule": {
+        "text": "go to a number:\nevaluate, work out,\nfind the value, calculate"
+      }
+    },
+    {
+      "instruction": "@point [[Evaluate]] 2^2 × 2^1.",
+      "check": {
+        "choices": [
+          {
+            "t": "2^3",
+            "why": "2^3 is right! But evaluate wants a number. Keep going: 2 × 2 × 2 = ?"
+          },
+          {
+            "t": "8",
+            "ok": true,
+            "why": "Yes. 2 + 1 = 3, so 2^3, and Evaluate goes on to 8."
+          },
+          {
+            "t": "6",
+            "why": "2 × 3 = 6 is a slip. Count the 2s first: 2 + 1, then work out the number."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@point Is Ama finished? [[Pick]] one.",
+      "check": {
+        "question": "Ama wrote: Evaluate 3^1 × 3^2 = 3^3.",
+        "choices": [
+          {
+            "t": "Yes",
+            "why": "3^3 is right, but evaluate wants a number. Not finished yet."
+          },
+          {
+            "t": "No, keep going",
+            "ok": true,
+            "why": "Yes. Evaluate goes all the way to a number."
+          }
+        ]
+      },
+      "rule": {
+        "text": "3^3 is right,\njust not finished."
+      }
+    },
+    {
+      "instruction": "@point Keep going. [[Pick]] the number.",
+      "check": {
+        "question": "3^3 = ?",
+        "choices": [
+          {
+            "t": "27",
+            "ok": true,
+            "why": "Yes. 3 × 3 × 3 = 27."
+          },
+          {
+            "t": "9",
+            "why": "3 × 3 = 9 is only two 3s. 3^3 is three 3s."
+          },
+          {
+            "t": "6",
+            "why": "3^3 is three 3s multiplied: 3 × 3 × 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@drag Try this one. [[Drag]] the 3s onto the 2s.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          }
+        ]
+      ],
+      "join": {
+        "groups": [
+          {
+            "base": "2",
+            "n": 3,
+            "color": "green"
+          },
+          {
+            "base": "3",
+            "n": 2,
+            "color": "yellow"
+          }
+        ],
+        "bounce": "They bounce off. Why?",
+        "note": {
+          "text": "nope!",
+          "side": "right",
+          "tone": "red",
+          "tilt": 6,
+          "dist": 30
+        }
+      },
+      "check": {
+        "choices": [
+          {
+            "t": "The bases are different",
+            "ok": true,
+            "why": "Yes. A 2 and a 3 are different bases."
+          },
+          {
+            "t": "The small numbers are different",
+            "why": "2² × 2³ joins fine. Look at the big numbers."
+          }
+        ],
+        "say": "Different bases: the rule stops. Work each one out."
+      }
+    },
+    {
+      "id": "same-base-twin",
+      "twinOf": "different-bases-lure",
+      "instruction": "@point [[Pick]] the pair with the same base.",
+      "check": {
+        "choices": [
+          {
+            "t": "3^2 × 4^2",
+            "why": "3 and 4 are different bases."
+          },
+          {
+            "t": "5^2 × 5^3",
+            "ok": true,
+            "why": "Yes. Both bases are 5."
+          },
+          {
+            "t": "2^3 × 6^3",
+            "why": "2 and 6 are different bases."
+          }
+        ]
+      }
+    },
+    {
+      "id": "different-bases-lure",
+      "lure": true,
+      "instruction": "@point [[Pick]] the pair with different bases.",
+      "check": {
+        "choices": [
+          {
+            "t": "6^2 × 6^3",
+            "lure": true,
+            "why": "Both bases are 6. That is the same, not different."
+          },
+          {
+            "t": "2^4 × 2^1",
+            "lure": true,
+            "why": "Both bases are 2. Same again."
+          },
+          {
+            "t": "4^3 × 7^3",
+            "ok": true,
+            "why": "Yes. 4 and 7 are different bases."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Wanjiru wrote a^3 × a^2 = a^6. Is she right?",
+        "choices": [
+          {
+            "t": "Right",
+            "why": "Count the a's: 3 a's and then 2 more a's. That is 5 a's, not 6."
+          },
+          {
+            "t": "Wrong",
+            "ok": true,
+            "why": "Yes. Count the a's: there are 5, so the answer is a^5."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "a^3 × a^2 = a^6",
+        "note": "(a·a·a) × (a·a) has five a's, not six."
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "What did Wanjiru do wrong?",
+        "choices": [
+          {
+            "t": "She multiplied 3 × 2 instead of adding",
+            "ok": true,
+            "why": "Yes. 3 × 2 = 6 is the slip. The indices are added: 3 + 2 = 5."
+          },
+          {
+            "t": "The bases are different",
+            "why": "Both bases are a, so they are the same."
+          },
+          {
+            "t": "a^6 is too small",
+            "why": "It is actually too big: the row has 5 a's."
+          }
+        ]
+      }
+    },
+    {
+      "id": "each-twin",
+      "twinOf": "each-lure",
+      "instruction": "How many 3s do both groups make?",
+      "big": [
+        [
+          {
+            "t": "3",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "role": "base"
+          },
+          {
+            "t": "^4",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "6",
+            "ok": true,
+            "why": "Yes. 2 threes and 4 threes make 6."
+          },
+          {
+            "t": "8",
+            "why": "2 × 4 = 8 is a slip. We add: 2 + 4."
+          },
+          {
+            "t": "5",
+            "why": "2 + 4 is 6, not 5."
+          }
+        ]
+      }
+    },
+    {
+      "id": "each-lure",
+      "lure": true,
+      "instruction": "Each power is a group. How many 4s in all?",
+      "big": [
+        [
+          {
+            "t": "4",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "4",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "2",
+            "lure": true,
+            "why": "2 is only the first group. Count both groups."
+          },
+          {
+            "t": "3",
+            "lure": true,
+            "why": "3 is only the second group. Count both groups."
+          },
+          {
+            "t": "5",
+            "ok": true,
+            "why": "Yes. 2 fours and 3 fours make 5."
+          },
+          {
+            "t": "6",
+            "why": "2 × 3 = 6 is a slip. We add: 2 + 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Why do we add the small numbers?",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "They count the 2s, so we add the counts",
+            "ok": true,
+            "why": "Yes. 3 twos and 2 twos is 5 twos."
+          },
+          {
+            "t": "They sit on top of the 2s",
+            "why": "Where they sit does not matter. What they count does."
+          },
+          {
+            "t": "Adding is easier than multiplying",
+            "why": "The small numbers count the 2s. That is why we add."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "@tap Letters work the same way. [[Press]] the buttons.",
+      "reveal": [
+        {
+          "button": "Unfold both groups",
+          "rows": [
+            [
+              {
+                "t": "(p × p × p × p) × (p × p × p)"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Join and count the p's",
+          "rows": [
+            [
+              {
+                "t": "p × p × p × p × p × p × p"
+              }
+            ]
+          ],
+          "lines": [
+            "4 p's and 3 more p's make 7 p's."
+          ]
+        },
+        {
+          "button": "Write it as a power",
+          "rows": [
+            [
+              {
+                "t": "p^4 × p^3 = p^(4+3) = p^7"
+              }
+            ]
+          ]
+        }
+      ],
+      "big": [
+        [
+          {
+            "t": "p",
+            "role": "base"
+          },
+          {
+            "t": "^4",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "p",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "right-answer-twin",
+      "twinOf": "not-right-lure",
+      "instruction": "@point [[Pick]] the right answer.",
+      "big": [
+        [
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^3",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "a^5",
+            "ok": true,
+            "why": "Yes. 3 + 2 = 5."
+          },
+          {
+            "t": "a^6",
+            "why": "3 × 2 = 6 is the slip. We add: 3 + 2."
+          },
+          {
+            "t": "a^1",
+            "why": "3 − 2 = 1 is a slip. We add: 3 + 2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-right-lure",
+      "lure": true,
+      "instruction": "@point [[Pick]] the one that is NOT right.",
+      "big": [
+        [
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^4",
+            "role": "index"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "a",
+            "role": "base"
+          },
+          {
+            "t": "^2",
+            "role": "index"
+          }
+        ]
+      ],
+      "check": {
+        "choices": [
+          {
+            "t": "a^6",
+            "lure": true,
+            "why": "That one is right: 4 + 2 = 6. We want the one that is NOT right."
+          },
+          {
+            "t": "a×a×a×a×a×a",
+            "lure": true,
+            "why": "Six a’s: that is right too. We want the one that is NOT right."
+          },
+          {
+            "t": "a^8",
+            "ok": true,
+            "why": "Yes. 4 × 2 = 8 is a slip. The answer is a^6."
+          }
+        ]
+      }
+    },
+    {
+      "id": "works-twin",
+      "twinOf": "not-works-lure",
+      "instruction": "@point [[Pick]] the pair the rule works for.",
+      "check": {
+        "choices": [
+          {
+            "t": "8^2 × 3^2",
+            "why": "8 and 3 are different bases."
+          },
+          {
+            "t": "4^3 × 4^2",
+            "ok": true,
+            "why": "Yes. Both bases are 4."
+          },
+          {
+            "t": "9^3 × 2^3",
+            "why": "9 and 2 are different bases."
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-works-lure",
+      "lure": true,
+      "instruction": "@point [[Pick]] the pair the rule does NOT work for.",
+      "check": {
+        "choices": [
+          {
+            "t": "5^3 × 5^1",
+            "lure": true,
+            "why": "Both bases are 5, so the rule works. We want the one that does NOT."
+          },
+          {
+            "t": "8^2 × 8^2",
+            "lure": true,
+            "why": "Both bases are 8, so the rule works. We want the one that does NOT."
+          },
+          {
+            "t": "7^2 × 9^2",
+            "ok": true,
+            "why": "Yes. 7 and 9 are different bases."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Stage done. Here is what you found.",
+      "big": [
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "a-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "a-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "b-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "b-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "2",
+            "role": "base",
+            "id": "r-base"
+          },
+          {
+            "t": "^5",
+            "role": "index",
+            "id": "r-idx"
+          }
+        ],
+        [
+          {
+            "t": "2",
+            "role": "base",
+            "id": "c-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "c-idx"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3",
+            "role": "base",
+            "id": "d-base"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "d-idx"
+          }
+        ]
+      ],
+      "recap": [
+        {
+          "text": "the small number counts the 2s",
+          "targets": [
+            "a-idx",
+            "b-idx"
+          ],
+          "side": "above",
+          "tilt": -3
+        },
+        {
+          "text": "same base, so add: 3 + 2 = 5",
+          "targets": [
+            "a-base",
+            "b-base"
+          ],
+          "highlight": [
+            "a-base",
+            "b-base",
+            "r-idx"
+          ],
+          "tone": "green",
+          "side": "below",
+          "tilt": 2
+        },
+        {
+          "text": "different bases, the rule stops",
+          "targets": [
+            "c-base",
+            "d-base"
+          ],
+          "tone": "red",
+          "side": "below",
+          "tilt": -2,
+          "show": 1
+        }
+      ]
+    }
+  ],
+  "youDoInstruction": "Simplify. Write your answer as one power of p.",
+  "weDoInstructions": [
+    "Simplify. Write your answer as one power of a.",
+    "Simplify. Multiply the numbers in front, then the letters.",
+    "Work it out. Check the bases first."
+  ]
+}

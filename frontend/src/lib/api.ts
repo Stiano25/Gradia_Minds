@@ -93,6 +93,25 @@ export interface LearnerLessonCatalog {
   recommendedLessonId: string | null
 }
 
+export interface LearnerNodeChoice {
+  nodeId: string
+  title: string
+  grade: string
+  familyId: string
+  familyName: string
+  isRecommended: boolean
+  inProgress: boolean
+  mastered: boolean
+  prerequisites: { nodeId: string; title: string }[]
+}
+
+export interface LearnerNodeCatalog {
+  ownGrade: string | null
+  grades: string[]
+  lessons: LearnerNodeChoice[]
+  recommendedNodeId: string | null
+}
+
 export interface LearnerLessonPlayerData {
   lesson: {
     id: string
@@ -164,11 +183,6 @@ export interface ParentWeeklyReport {
     shownAt: string
     response: 'we_did_it' | 'not_yet' | null
     tappedAt: string | null
-    effect: {
-      status: 'waiting' | 'not_enough_data' | 'improved' | 'not_improved' | 'same'
-      before: { correct: number; total: number }
-      after: { correct: number; total: number }
-    } | null
   } | null
 }
 
@@ -263,6 +277,7 @@ class ApiClient {
       if (
         response.status === 402 &&
         endpoint.startsWith('/learner/') &&
+        endpoint !== '/learner/answers' &&
         typeof window !== 'undefined'
       ) {
         window.dispatchEvent(new Event('subscription:required'));
@@ -546,10 +561,26 @@ class ApiClient {
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
     getNextTask: () => this.request<unknown>('/learner/next-task'),
     getLessonCatalog: () => this.request<LearnerLessonCatalog>('/learner/lesson-catalog'),
+    getNodeCatalog: () => this.request<LearnerNodeCatalog>('/learner/lesson-catalog'),
     recordLessonSelection: (body: { lessonId: string; destinationLessonId?: string; decision: 'open' | 'start_anyway' | 'do_first'; selectedGrade: string }) =>
       this.request<{ recorded: boolean }>('/learner/lesson-selections', {
         method: 'POST',
         body: JSON.stringify(body),
+      }),
+    recordNodeSelection: (body: { nodeId: string; destinationNodeId?: string; decision: 'open' | 'start_anyway' | 'do_first'; selectedGrade: string }) =>
+      this.request<{ recorded: boolean }>('/learner/lesson-selections', {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    saveAnswers: (answers: unknown[]) =>
+      this.request<{ saved: string[]; rejected: { clientAnswerId: string | null; reason: string }[] }>('/learner/answers', {
+        method: 'POST',
+        body: JSON.stringify({ answers }),
+      }),
+    saveRoundCheckins: (checkins: unknown[]) =>
+      this.request<{ saved: string[]; rejected: { clientCheckinId: string | null; reason: string }[] }>('/learner/round-checkins', {
+        method: 'POST',
+        body: JSON.stringify({ checkins }),
       }),
     getLesson: (lessonId: string) =>
       this.request<LearnerLessonPlayerData>(`/learner/lessons/${encodeURIComponent(lessonId)}`),

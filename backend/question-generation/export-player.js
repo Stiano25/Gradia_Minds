@@ -251,7 +251,135 @@ function keysFor(bundle) {
 // ---------- validation ----------
 function must(cond, msg) { if (!cond) throw new Error(msg); }
 const isStr = (x) => typeof x === 'string' && x.length > 0;
-export function validateBundle(b) {
+// ---------- tile lesson style (see concept-brain/gold-lessons/UNDERSTAND-FIRST-SCREENS.md) ----------
+const MAX_WORDS = 12; // an instruction line is about 8 words; more than this is a paragraph
+const RESERVED_TARGETS = ['tiles', 'tile-last']; // tiles on a build or join screen
+const wordCount = (t) => String(t).trim().split(/\s+/).filter(Boolean).length;
+const TILE_FIELDS = ['build', 'join', 'counters', 'notes', 'highlights', 'rule', 'recap', 'result'];
+const usesTileStyle = (sc) => TILE_FIELDS.some((k) => sc[k] !== undefined);
+
+function validateTileScreen(sc, at, strict, longLines) {
+  // Part ids: unique inside a screen, and every note or highlight must point at one.
+  const idRows = [...(sc.big || []), ...(sc.result ? [sc.result] : []), ...(sc.reveal || []).flatMap((r) => r.rows || [])];
+  const ids = new Set();
+  (sc.big || []).concat(sc.result ? [sc.result] : []).forEach((row) => row.forEach((p) => {
+    if (p.id === undefined) return;
+    must(isStr(p.id), `${at}: part id must be a non-empty string`);
+    ids.add(p.id);
+  }));
+  (sc.big || []).forEach((row) => { const own = row.map((p) => p.id).filter(Boolean); must(new Set(own).size === own.length, `${at}: duplicate part id in a row`); });
+  const tiles = !!(sc.build || sc.join || sc.counters);
+  const checkTargets = (targets, what) => {
+    must(Array.isArray(targets) && targets.length > 0, `${at}: ${what} needs at least one target`);
+    targets.forEach((t) => must(ids.has(t) || (tiles && RESERVED_TARGETS.includes(t)), `${at}: ${what} target "${t}" is not a part id on this screen`));
+  };
+  void idRows;
+  (sc.notes || []).forEach((n) => { must(isStr(n.text), `${at}: note needs text`); checkTargets(n.targets, 'note'); });
+  (sc.highlights || []).forEach((h) => checkTargets(h.targets, 'highlight'));
+  if (sc.build) {
+    const bd = sc.build;
+    must(isStr(bd.base) && Number.isInteger(bd.count) && bd.count > 0 && typeof bd.slots === 'boolean' && typeof bd.counter === 'boolean' && isStr(bd.done), `${at}: build needs base, count, slots, counter and done`);
+    must(!bd.counter || (sc.big || []).flat().some((p) => p.role === 'index' || String(p.t).startsWith('^')), `${at}: build counter needs a raised number in big`);
+    if (bd.note) { must(isStr(bd.note.text), `${at}: build.note needs text`); checkTargets(bd.note.targets, 'build note'); }
+    must(isDigit(bd.base) || bd.base.length <= 2, `${at}: build tile text too long`);
+  }
+  if (sc.join) {
+    const j = sc.join;
+    must(Array.isArray(j.groups) && j.groups.length === 2 && j.groups.every((g) => isStr(g.base) && Number.isInteger(g.n) && g.n > 0), `${at}: join needs two groups {base, n}`);
+    const same = j.groups[0].base === j.groups[1].base;
+    if (same) must(isStr(j.right), `${at}: join of the same base needs a "right" line`);
+    else must(isStr(j.bounce) && sc.check, `${at}: join of different bases needs a "bounce" line and a check that asks why`);
+    if (j.predict) must(Array.isArray(j.predict) && j.predict.length >= 2 && j.predict.every(Number.isInteger), `${at}: join.predict must list 2+ whole numbers`);
+    if (j.note) must(isStr(j.note.text), `${at}: join.note needs text`);
+  }
+  if (sc.counters) validateCounters(sc.counters, at);
+  if (sc.rule) must(isStr(sc.rule.text), `${at}: rule needs text`);
+  if (sc.result) must(Array.isArray(sc.result) && sc.result.every((p) => typeof p.t === 'string') && sc.check, `${at}: result needs parts and a check`);
+  if (sc.recap) {
+    must(Array.isArray(sc.recap) && sc.recap.length >= 1 && sc.recap.length <= 3, `${at}: recap needs 1 to 3 checkpoints`);
+    sc.recap.forEach((r) => {
+      must(isStr(r.text), `${at}: recap checkpoint needs text`);
+      checkTargets(r.targets, 'recap');
+      if (r.highlight) checkTargets(r.highlight, 'recap highlight');
+      if (r.show !== undefined) must(Number.isInteger(r.show) && r.show >= 0 && r.show < (sc.big || []).length, `${at}: recap show must be a row of big`);
+    });
+  }
+  // Short lines only: no paragraphs on screen.
+  const lines = [['instruction', sc.instruction], ['tap.say', sc.tap?.say], ['build.done', sc.build?.done], ['join.locked', sc.join?.locked], ['join.right', sc.join?.right], ['join.wrong', sc.join?.wrong], ['join.bounce', sc.join?.bounce], ['check.say', sc.check?.say], ['rule.say', sc.rule?.say], ['counters.locked', sc.counters?.locked], ['counters.flip', sc.counters?.flip], ['counters.done', sc.counters?.done], ['counters.wrong', sc.counters?.wrong]];
+  for (const [name, text] of lines) {
+    if (text === undefined || wordCount(text) <= MAX_WORDS) continue;
+    must(!strict, `${at}: ${name} has ${wordCount(text)} words (max about ${MAX_WORDS}): "${text}"`);
+    longLines.push(`${at} ${name}`);
+  }
+}
+const isDigit = (x) => /^\d$/.test(x);
+
+// Plus and minus counters: small single-digit groups, and a predict list that holds the real total.
+function validateCounters(c, at) {
+  const small = (n) => Number.isInteger(n) && n >= 1 && n <= 5;
+  must(['build', 'check', 'flip'].includes(c.mode), `${at}: counters.mode must be build, check or flip`);
+  must(small(c.groups) && small(c.size), `${at}: counters needs groups and size from 1 to 5`);
+  must(c.sign === 'pos' || c.sign === 'neg', `${at}: counters.sign must be pos or neg`);
+  must(isStr(c.done), `${at}: counters needs a done line`);
+  must(c.make === undefined || (c.mode === 'flip' && typeof c.make === 'boolean'), `${at}: counters.make is only for flip mode`);
+  must(c.mode === 'flip' || c.flip === undefined, `${at}: counters.flip is only for flip mode`);
+  if (c.predict !== undefined) {
+    const total = c.groups * c.size * (c.sign === 'neg' ? -1 : 1) * (c.mode === 'flip' ? -1 : 1);
+    const shown = total < 0 ? `\u2212${-total}` : `${total}`;
+    must(Array.isArray(c.predict) && c.predict.length >= 2 && c.predict.every(isStr) && c.predict.includes(shown), `${at}: counters.predict needs 2+ guesses, one of them the total ${shown}`);
+    must(isStr(c.wrong), `${at}: counters with predict needs a "wrong" line`);
+  }
+  if (c.note) must(isStr(c.note.text), `${at}: counters.note needs text`);
+}
+
+// Lesson-level rules. A lesson that uses the tile style must meet all of them; older screens only get warnings.
+function validateTileLesson(screens, id, warnings) {
+  const tile = screens.some(usesTileStyle);
+  const recaps = screens.map((s, i) => (s.recap ? i : -1)).filter((i) => i >= 0);
+  const handsOn = screens.some((s) => s.build || s.join || s.counters);
+  if (!tile) {
+    warnings.push(`${id}: screens are the older read-and-tap style (no build, join or counters, no recap)`);
+    return;
+  }
+  must(recaps.length >= 1, `${id}: needs at least one recap screen`);
+  must(recaps.at(-1) === screens.length - 1, `${id}: the last screen must be a recap`);
+  must(handsOn, `${id}: needs at least one build, join or counters screen`);
+}
+
+// ---------- reading-first pilot: lure and twin screens (see UNDERSTAND-FIRST-SCREENS.md) ----------
+// A lure screen has a wrong answer that only someone who did not read the instruction would pick (choice.lure).
+// Its twin asks the same kind of thing in plain words with no lure. The player logs the pair; it never scores them.
+function validateReadScreen(sc, at) {
+  must(sc.id === undefined || isStr(sc.id), `${at}: id must be a non-empty string`);
+  must(sc.lure === undefined || typeof sc.lure === 'boolean', `${at}: lure must be true or false`);
+  must(sc.twinOf === undefined || isStr(sc.twinOf), `${at}: twinOf must be the id of a lure screen`);
+  const choices = sc.check?.choices || [];
+  const lureChoices = choices.filter((c) => c.lure !== undefined);
+  must(lureChoices.every((c) => c.lure === true && !c.ok), `${at}: choice.lure must be true and only on a wrong choice`);
+  if (sc.lure) {
+    must(isStr(sc.id), `${at}: a lure screen needs an id`);
+    must(sc.check && choices.some((c) => c.lure), `${at}: a lure screen needs a check with at least one lure choice`);
+    must(sc.twinOf === undefined, `${at}: a screen cannot be both a lure and a twin`);
+  } else {
+    must(lureChoices.length === 0, `${at}: choice.lure is only allowed on a lure screen`);
+  }
+  if (sc.twinOf !== undefined) must(sc.check, `${at}: a twin needs a check`);
+}
+
+function validateReadPairs(screens, id) {
+  const ids = new Set();
+  screens.forEach((s) => { if (s.id !== undefined) { must(!ids.has(s.id), `${id}: duplicate screen id ${s.id}`); ids.add(s.id); } });
+  for (const lure of screens.filter((s) => s.lure)) {
+    const twins = screens.filter((s) => s.twinOf === lure.id);
+    must(twins.length === 1, `${id}: lure screen ${lure.id} needs exactly one twin (found ${twins.length})`);
+  }
+  for (const tw of screens.filter((s) => s.twinOf !== undefined)) {
+    const target = screens.find((s) => s.id === tw.twinOf);
+    must(target && target.lure, `${id}: twinOf "${tw.twinOf}" is not a lure screen`);
+  }
+}
+
+export function validateBundle(b, warnings = []) {
   const id = b?.nodeId;
   for (const k of ['nodeId', 'title', 'why']) must(isStr(b[k]), `${id}: missing ${k}`);
   must(b.prereqNodeId === null || isStr(b.prereqNodeId), `${id}: bad prereqNodeId`);
@@ -261,6 +389,30 @@ export function validateBundle(b) {
   must(isStr(b.iDo?.heading) && Array.isArray(b.iDo.lines) && b.iDo.lines.length > 0, `${id}: iDo`);
   b.iDo.lines.forEach((l) => must(['say', 'work', 'result'].includes(l.kind) && isStr(l.text), `${id}: iDo line`));
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);
+  if (b.iDoScreens !== undefined) {
+    must(Array.isArray(b.iDoScreens) && b.iDoScreens.length >= 6, `${id}: iDoScreens needs at least 6 screens`);
+    const strict = b.iDoScreens.some(usesTileStyle), longLines = [];
+    b.iDoScreens.forEach((sc, i) => {
+      const at = `${id}: iDoScreens[${i}]`;
+      must(isStr(sc.instruction), `${at}: instruction (every screen needs a plain instruction line)`);
+      const rows = [...(sc.big || []), ...(sc.reveal || []).flatMap((r) => r.rows || [])];
+      rows.forEach((row) => must(Array.isArray(row) && row.every((p) => typeof p.t === 'string'), `${at}: bad row`));
+      if (sc.tap) must(isStr(sc.tap.role) && isStr(sc.tap.done) && (sc.big || []).flat().some((p) => p.role === sc.tap.role), `${at}: tap needs a role, a done line and parts with that role`);
+      if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length), `${at}: reveal step`));
+      if (sc.check) {
+        const ch = sc.check.choices || [];
+        must((sc.check.question === undefined || isStr(sc.check.question)) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
+      }
+      validateTileScreen(sc, at, strict, longLines);
+      validateReadScreen(sc, at);
+    });
+    validateReadPairs(b.iDoScreens, id);
+    if (longLines.length) warnings.push(`${id}: ${longLines.length} on-screen lines are longer than ${MAX_WORDS} words (older style, not enforced)`);
+    validateTileLesson(b.iDoScreens, id, warnings);
+    must(b.iDoScreens.some((sc) => sc.check), `${id}: iDoScreens needs at least one check`);
+    must(isStr(b.youDoCheck?.instruction), `${id}: youDoCheck.instruction (plain instruction line)`);
+    must(b.weDo.every((w) => isStr(w.instruction)), `${id}: every weDo item needs an instruction`);
+  }
   const c = b.youDoCheck;
   must(c && isStr(c.prompt) && isStr(c.answer) && Array.isArray(c.accepted) && c.accepted.includes(c.answer) && 'form' in c, `${id}: youDoCheck`);
   must(Array.isArray(c.distractors) && c.distractors.every((d) => isStr(d.value) && isStr(d.mistakeId) && isStr(d.failingStep)), `${id}: youDoCheck.distractors`);
@@ -302,6 +454,12 @@ function findLesson(nodeId) {
   return null;
 }
 
+// Understand-first I do: <NODE>.screens.json beside the lesson markdown (see concept-brain/gold-lessons/README.md).
+function loadScreens(file) {
+  const sp = file.replace(/\.md$/, '.screens.json');
+  return fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, 'utf8')) : null;
+}
+
 function buildNode(mod, node, byId, edges, warnings, nodes) {
   const file = findLesson(mod.nodeId);
   if (!file) throw new Error(`${mod.nodeId}: no lesson markdown`);
@@ -325,6 +483,11 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     if (!stepIds.has(m.step)) warnings.push(`${mod.nodeId}: mistake ${m.id} step ${m.step} not in lesson steps`);
     return { id: m.id, did: m.did, stepId: m.step, prereqNodeId: (m.reveals || []).find((r) => r !== mod.nodeId) ?? null, feedback: m.feedback };
   });
+  const sc = loadScreens(file);
+  if (sc) {
+    if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
+    (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
+  } else warnings.push(`${mod.nodeId}: no understand-first screens (legacy watch-only I do)`);
   const bundle = {
     nodeId: mod.nodeId,
     title: title || byId.get(mod.nodeId).name,
@@ -335,6 +498,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     nextNodeTitle: next ? next.name : null,
     steps,
     iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
+    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens } : {}),
     youDoCheck,
     weDo,
     mistakes,
@@ -344,7 +508,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   };
   bundle.keys = keysFor(bundle);
   for (const w of weDo) if (w.answer === null) warnings.push(`${mod.nodeId}: We do "${w.prompt}" has no readable answer`);
-  validateBundle(bundle);
+  validateBundle(bundle, warnings);
   return bundle;
 }
 
@@ -353,7 +517,7 @@ export async function exportAll() {
   const edges = JSON.parse(fs.readFileSync(path.join(BRAIN, 'edges.json'), 'utf8'));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   fs.mkdirSync(OUT, { recursive: true });
-  const index = [], warnings = [];
+  const index = [], warnings = [], mistakePrereqs = {};
   for (const mod of await loadModules()) {
     if (mod.pending) continue;
     if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
@@ -362,10 +526,19 @@ export async function exportAll() {
     const bundle = buildNode(mod, node, byId, edges, warnings, nodes);
     fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
     index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
+    for (const mistake of bundle.mistakes) {
+      if (mistake.prereqNodeId != null) mistakePrereqs[mistake.id] = mistake.prereqNodeId;
+    }
     const c = BAND_NAMES.map((b) => `${b} ${bundle.bands[b].length}`).join(', ');
     console.log(`${bundle.nodeId}: ${c}; keys [${bundle.keys.join(', ')}]; nudges ${bundle.nudges.length}`);
   }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  const MISTAKE_PREREQS_OUT = path.join(DIR, '..', 'learner', 'data', 'mistake-prereqs.json');
+  fs.mkdirSync(path.dirname(MISTAKE_PREREQS_OUT), { recursive: true });
+  const sortedMistakePrereqs = Object.fromEntries(
+    Object.entries(mistakePrereqs).sort(([a], [b]) => a.localeCompare(b))
+  );
+  fs.writeFileSync(MISTAKE_PREREQS_OUT, `${JSON.stringify(sortedMistakePrereqs, null, 2)}\n`);
   for (const w of warnings) console.warn(`warning: ${w}`);
   return index;
 }

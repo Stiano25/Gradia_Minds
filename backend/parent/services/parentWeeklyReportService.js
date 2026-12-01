@@ -1,6 +1,11 @@
 import { getDbClient } from '../../config/supabase.js';
 import { User } from '../../models/User.js';
 import * as skillMap from '../../engine/skillMap/index.js';
+import { PARENT_WEEKLY_TARGET_DAYS } from '../../config/parentWeeklyReport.js';
+import {
+  shapeActionForParent,
+  swahiliFamilyLabel
+} from './parentWeeklyReportShape.js';
 import {
   compareActionPractice,
   nairobiDateKey,
@@ -8,25 +13,11 @@ import {
   parentFamilyStatus,
   summarizeAttemptAccuracy
 } from './parentWeeklyReportLogic.js';
+import { parseGradeNumber } from '../../utils/complexityBands.js';
+import { getNodeParentReport } from './nodeParentReportService.js';
 
 const ACTION_TABLE = 'parent_weekly_actions';
 const PAGE_SIZE = 1000;
-const TARGET_DAYS = 4;
-
-const FAMILY_SWAHILI = {
-  addition: 'Kujumlisha',
-  algebra: 'Aljebra',
-  concept: 'Dhana za nambari',
-  data: 'Data',
-  division: 'Kugawanya',
-  fractions: 'Sehemu',
-  geometry: 'Jiometria',
-  measurement: 'Vipimo',
-  multiplication: 'Kuzidisha',
-  ratio: 'Uwiano',
-  subtraction: 'Kutoa',
-  whole_numbers: 'Nambari kamili'
-};
 
 const SKILL_SWAHILI = {
   'equivalent fractions': 'sehemu sawa',
@@ -66,11 +57,6 @@ const stepFamilyLabel = (subStrand = '') => {
   if (subStrand === 'concept') return 'Number ideas';
   return String(subStrand || 'Numbers').replace(/_/g, ' ')
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
-};
-
-const swahiliFamilyLabel = (familyName = '') => {
-  const key = String(familyName).trim().toLowerCase().replace(/[\s-]+/g, '_');
-  return FAMILY_SWAHILI[key] || familyName;
 };
 
 const swahiliSkillLabel = (skillName = '') => {
@@ -126,7 +112,7 @@ const addFamily = (families, familyId, familyName, at) => {
     families.set(familyId, {
       familyId,
       familyName,
-      familyNameSw: swahiliFamilyLabel(familyName),
+      familyNameSw: swahiliFamilyLabel(familyId, familyName),
       activityKeys: new Set(),
       gapSkills: new Set(),
       candidates: [],
@@ -241,6 +227,38 @@ const actionEffect = async (db, learnerId, action, stepStates) => {
 export const getChildWeeklyReport = async (parentId, childId) => {
   const { db, child } = await linkedChild(parentId, childId);
   const week = nairobiWeekWindow();
+  const gradeNumber = parseGradeNumber(child.grade);
+  if (Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9) {
+    const nodeReport = await getNodeParentReport(childId);
+    let action = null;
+    if (nodeReport.focus) {
+      const focus = nodeReport.focus;
+      const family = {
+        familyId: focus.familyId,
+        familyName: focus.familyName,
+        familyNameSw: swahiliFamilyLabel(focus.familyId, focus.familyName)
+      };
+      const actionRow = await getOrCreateWeeklyAction({
+        db,
+        parentId,
+        child,
+        weekStartDate: week.weekStartDate,
+        family,
+        focus,
+        stepStates: new Map()
+      });
+      action = shapeActionForParent(actionRow);
+    }
+    return {
+      child: { id: child.id, name: child.name, grade: child.grade || null },
+      weekStart: week.weekStartDate,
+      weekEnd: week.weekEndDate,
+      practiceDays: nodeReport.practiceDays,
+      targetDays: PARENT_WEEKLY_TARGET_DAYS,
+      families: nodeReport.families,
+      action
+    };
+  }
   const [stepRows, attempts, masteryRows] = await Promise.all([
     allRows(db.from('learner_step_state')
       .select('step_id, state')
@@ -391,17 +409,10 @@ export const getChildWeeklyReport = async (parentId, childId) => {
       focus,
       stepStates
     });
-    const effect = await actionEffect(db, childId, actionRow, stepStates);
-    action = {
-      id: actionRow.id,
-      familyName: actionRow.family_name,
-      focusName: actionRow.focus_name,
-      text: { en: actionRow.action_en, sw: actionRow.action_sw },
-      shownAt: actionRow.shown_at,
-      response: actionRow.response,
-      tappedAt: actionRow.tapped_at,
-      effect
-    };
+    // The before/after effect is still calculated and stored server-side, but
+    // it is never sent to the parent (parents must not see raw counts).
+    await actionEffect(db, childId, actionRow, stepStates);
+    action = shapeActionForParent(actionRow);
   }
 
   return {
@@ -409,7 +420,7 @@ export const getChildWeeklyReport = async (parentId, childId) => {
     weekStart: week.weekStartDate,
     weekEnd: week.weekEndDate,
     practiceDays: practiceDays.size,
-    targetDays: TARGET_DAYS,
+    targetDays: PARENT_WEEKLY_TARGET_DAYS,
     families: familyList,
     action
   };

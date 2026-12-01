@@ -51,6 +51,26 @@ function shortFamilyName(name) {
   return name.replace(/\s*\([^)]*\)\s*$/, '');
 }
 
+// The KICD sub-strand code a family lists for one grade, e.g. "7: 1.3 · 8: 1.2"
+// gives "1.2" for grade 8. Bracketed notes are ignored, and when a grade lists
+// several codes the first one is used.
+function kicdCodeForGrade(kicd, grade) {
+  if (typeof kicd !== 'string') return null;
+  for (const seg of kicd.split('·')) {
+    const m = seg.trim().match(/^(\d+):\s*(.+)$/);
+    if (!m || Number(m[1]) !== grade) continue;
+    const cleaned = m[2].replace(/\([^)]*\)/g, '');
+    return cleaned.split(',')[0].trim();
+  }
+  return null;
+}
+
+// "1.3" -> [1, 3]; null when the code is not two dotted numbers.
+function subStrandParts(code) {
+  const m = /^(\d+)\.(\d+)$/.exec(code);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+
 // Split on a separator character at parenthesis depth 0.
 function splitTopLevel(text, sep) {
   const parts = [];
@@ -288,12 +308,52 @@ function build() {
         name,
         onMainPath,
         sourceCheck: unchecked ? 'innodems-unchecked' : 'kicd',
+        schoolOrder: null,
         bands: { ...BANDS[kind] },
         status: 'draft',
       };
       nodes.push(node);
       nodeById.set(id, node);
       levelToId.set(`${fam.id}|${row.level}`, id);
+    }
+  }
+
+  // ---- school order (KICD sub-strand order within each grade) ----
+  // The number restarts in each grade: sub-strand 1.1, then 1.2, and so on.
+  // Inside one sub-strand, families break ties by family order, then node order
+  // (level order), so a family's nodes in a grade always stay in level order.
+  {
+    const famById = new Map(families.map((f) => [f.id, f]));
+    const schoolKey = new Map(); // node id -> { strand, sub, famOrder, nodeOrder }
+    for (const n of nodes) {
+      if (n.grade === 6) continue; // Grade 6 refreshers keep schoolOrder null.
+      const fam = famById.get(n.familyId);
+      const code = kicdCodeForGrade(fam.kicd, n.grade);
+      if (!code) {
+        errors.push(`${n.id}: family ${fam.id} (${fam.name}) has no KICD sub-strand code for grade ${n.grade}`);
+        continue;
+      }
+      const parts = subStrandParts(code);
+      if (!parts) {
+        errors.push(`${n.id}: cannot read KICD sub-strand code "${code}" for grade ${n.grade}`);
+        continue;
+      }
+      schoolKey.set(n.id, { strand: parts[0], sub: parts[1], famOrder: fam.order, nodeOrder: n.order });
+    }
+    if (!errors.length) {
+      const byGrade = new Map();
+      for (const n of nodes) if (schoolKey.has(n.id)) {
+        if (!byGrade.has(n.grade)) byGrade.set(n.grade, []);
+        byGrade.get(n.grade).push(n);
+      }
+      for (const list of byGrade.values()) {
+        list.sort((a, b) => {
+          const ka = schoolKey.get(a.id);
+          const kb = schoolKey.get(b.id);
+          return ka.strand - kb.strand || ka.sub - kb.sub || ka.famOrder - kb.famOrder || ka.nodeOrder - kb.nodeOrder;
+        });
+        list.forEach((n, i) => { n.schoolOrder = i + 1; });
+      }
     }
   }
 
@@ -508,6 +568,7 @@ function build() {
       name,
       onMainPath: true,
       sourceCheck: null,
+      schoolOrder: null,
       gap: stub.gap,
       status: 'draft',
     });

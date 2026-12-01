@@ -5,6 +5,19 @@ import { rat, mono, primes } from '../lib/answers.js';
 const N = 'POW-9.04';
 const M = (n) => `${N}/m${n}`;
 const LETTERS = ['a', 'p', 'x', 'y', 'm', 'k'];
+// Number answers must be small enough to work out in the head.
+const CAP = 125;
+const span = (lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+const EVALUATE = [2, 3, 4, 5].flatMap((base) => span(1, 5).flatMap((m) => span(1, 5)
+  .map((n) => ({ base, m, n })))).filter((x) => x.base ** (x.m + x.n) <= CAP);
+const DIFFERENT_BASES = [2, 3, 5].flatMap((b1) => [2, 3, 5].filter((b2) => b2 !== b1).flatMap((b2) => span(1, 5).flatMap((m) => span(1, 5)
+  .map((n) => ({ b1, b2, m, n }))))).filter((x) => x.b1 ** x.m * x.b2 ** x.n <= CAP);
+const VALUE_AT = ['x', 'y'].flatMap((v) => span(2, 5).flatMap((c1) => span(2, 4).flatMap((c2) => span(1, 2).flatMap((m) => span(1, 2).flatMap((n) => span(2, 3)
+  .map((at) => ({ v, c1, c2, m, n, at })))))))
+  .filter((x) => x.c1 * x.c2 * x.at ** (x.m + x.n + 1) <= CAP);
+const PHOTOS = span(2, 4).flatMap((a) => span(2, 4).map((b) => ({ a, b }))).filter((x) => 2 ** (x.a + x.b) <= CAP);
+// A letter on its own is written without ^1.
+const pw = (v, e) => (e === 1 ? v : `${v}^${e}`);
 
 export default {
   nodeId: N,
@@ -70,7 +83,8 @@ export default {
     },
     {
       id: `${N}/t-easy-evaluate`, band: 'easy', kind: 'plain', wording: 'Evaluate',
-      sample: (rng) => { const base = rng.pick([2, 3, 4, 5]); return { base, m: rng.int(2, 3), n: rng.int(2, 3) }; },
+      // pick the base first so every base turns up about equally often
+      sample: (rng) => { const base = rng.pick([2, 3, 4, 5]); return { ...rng.pick(EVALUATE.filter((x) => x.base === base)) }; },
       build({ base, m, n }) {
         let check = 1; for (let i = 0; i < m + n; i++) check *= base;
         return {
@@ -145,18 +159,20 @@ export default {
     },
     {
       id: `${N}/t-std-different-bases`, band: 'standard', kind: 'plain', wording: 'Work out',
-      sample: (rng) => { const [b1, b2] = rng.shuffle([2, 3, 5]).slice(0, 2); return { b1, b2, m: rng.int(2, 3), n: rng.int(2, 3) }; },
+      sample: (rng) => ({ ...rng.pick(DIFFERENT_BASES) }),
       build({ b1, b2, m, n }) {
+        const right = b1 ** m * b2 ** n;
+        const slip = b1 ** m * (b2 ** n + 1) <= CAP ? b2 ** n + 1 : b2 ** n - 1; // one group too many, or too few
         let check = 1; for (let i = 0; i < m; i++) check *= b1; for (let i = 0; i < n; i++) check *= b2;
         return {
           wording: 'Work out',
           parts: [{
             prompt: `Work out ${b1}^${m} × ${b2}^${n}. Careful: the bases are different.`,
-            answer: rat(b1 ** m * b2 ** n), check: rat(check),
+            answer: rat(right), check: rat(check),
             distractors: [
               { value: rat((b1 * b2) ** (m + n)), mistake: M(6) },
               { value: rat(b1 * m * b2 * n), mistake: M(5) },
-              { value: rat(b1 ** m * (b2 ** n + 1)), mistake: M(12) },
+              { value: rat(b1 ** m * slip), mistake: M(12) },
             ],
           }],
         };
@@ -236,7 +252,7 @@ export default {
     },
     {
       id: `${N}/t-exam-value-at`, band: 'exam', kind: 'plain', wording: 'Simplify, then evaluate',
-      sample: (rng) => ({ v: rng.pick(['x', 'y']), c1: rng.int(2, 5), c2: rng.int(2, 4), m: rng.int(2, 3), n: rng.int(2, 3), at: rng.int(2, 3) }),
+      sample: (rng) => ({ ...rng.pick(VALUE_AT) }),
       build({ v, c1, c2, m, n, at }) {
         const k = m + n + 1;
         let check = c1 * c2; for (let i = 0; i < k; i++) check *= at;
@@ -245,7 +261,7 @@ export default {
           parts: [
             {
               label: '(a)', marks: 2,
-              prompt: `Simplify ${c1}${v}^${m} × ${c2}${v}^${n} × ${v}.`,
+              prompt: `Simplify ${c1}${pw(v, m)} × ${c2}${pw(v, n)} × ${v}.`,
               answer: mono(c1 * c2, { [v]: k }), check: mono(c1 * c2, { [v]: (v.repeat(m) + v.repeat(n) + v).length }),
               distractors: [
                 { value: mono(c1 * c2, { [v]: m + n }), mistake: M(8) },
@@ -269,7 +285,7 @@ export default {
     },
     {
       id: `${N}/t-exam-photos-word`, band: 'exam', kind: 'word', wording: 'Write as a single power, then work out',
-      sample: (rng) => ({ a: rng.int(3, 6), b: rng.int(2, 4) }),
+      sample: (rng) => ({ ...rng.pick(PHOTOS) }),
       build({ a, b }) {
         let check = 1; for (let i = 0; i < a + b; i++) check *= 2;
         return {

@@ -20,6 +20,7 @@
     "questions:build": "node question-generation/build.js",
     "questions:validate": "node question-generation/validate.js",
     "player:export": "node question-generation/export-player.js",
+    "player:export-mistakes": "node question-generation/export-mistake-prereqs.js",
     "lessons:validate": "node concept-brain/lessons/validate.js",
     "lessons:modules": "node concept-brain/lessons/build-modules.js"
   },
