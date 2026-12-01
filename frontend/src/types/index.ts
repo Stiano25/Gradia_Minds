@@ -33,6 +33,8 @@ export interface ParentChild {
   name: string
   email: string
   grade: string | null
+  birthMonth?: number | null
+  birthYear?: number | null
   linkedAt?: string
   needsHelp?: Array<{ stepId: string; title: string; waitingForGrownUp?: boolean }>
 }
