@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertCircle, Loader2, Link2, Printer, Settings } from 'lucide-react'
+import { AlertCircle, Loader2, Printer, Settings } from 'lucide-react'
 import { api, type ParentWeeklyReport } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { ParentChild } from '@/types'
@@ -33,18 +33,11 @@ const COPY = {
     actionHeading: 'One small thing you can do',
     weDidIt: 'We did it',
     notYet: 'Not yet',
-    actionSaved: 'Thanks for telling us.',
+    didItMessage: 'Great, keep it up!',
+    notYetMessage: 'No problem, try it this week.',
     noAction: 'No action to do this week.',
-    actionWaiting: 'We’ll check after the next practice.',
-    actionNoBaseline: 'Not enough data yet to compare.',
-    actionImproved: 'The next practice went better.',
-    actionNotImproved: 'The next practice still needs support.',
-    actionSame: 'Practice was about the same.',
     loadError: 'Could not load this child’s report.',
-    linkHeading: 'Add a child',
-    childEmail: 'Child email address',
-    linkChild: 'Link child',
-    noChildren: 'Link a child account to see a weekly report.',
+    noChildren: 'Add a child in Family settings to see their weekly report.',
   },
   sw: {
     portal: 'Ripoti ya mzazi',
@@ -71,27 +64,31 @@ const COPY = {
     actionHeading: 'Jambo moja dogo unaloweza kufanya',
     weDidIt: 'Tumefanya',
     notYet: 'Bado',
-    actionSaved: 'Asante kwa kutujulisha.',
+    didItMessage: 'Vizuri, endelea hivyo!',
+    notYetMessage: 'Hakuna shida, jaribu wiki hii.',
     noAction: 'Hakuna jambo la kufanya wiki hii.',
-    actionWaiting: 'Tutaangalia baada ya mazoezi yajayo.',
-    actionNoBaseline: 'Bado hakuna taarifa za kutosha kulinganisha.',
-    actionImproved: 'Mazoezi yaliyofuata yalikuwa bora zaidi.',
-    actionNotImproved: 'Mazoezi yanahitaji msaada zaidi.',
-    actionSame: 'Mazoezi yalikuwa karibu sawa.',
     loadError: 'Ripoti ya mtoto huyu haikuweza kupakiwa.',
-    linkHeading: 'Ongeza mtoto',
-    childEmail: 'Barua pepe ya mtoto',
-    linkChild: 'Unganisha mtoto',
-    noChildren: 'Unganisha akaunti ya mtoto kuona ripoti ya wiki.',
+    noChildren: 'Ongeza mtoto katika Mipangilio ya familia kuona ripoti yake ya wiki.',
   },
 } as const
 
 const sortChildren = (children: ParentChild[]) =>
-  [...children].sort((a, b) =>
-    a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
-    String(a.grade || '').localeCompare(String(b.grade || ''), undefined, { numeric: true }) ||
-    a.id.localeCompare(b.id)
-  )
+  [...children].sort((a, b) => {
+    const aYear = a.birthYear ?? null
+    const bYear = b.birthYear ?? null
+    if (aYear !== bYear) {
+      if (aYear == null) return 1
+      if (bYear == null) return -1
+      return aYear - bYear
+    }
+    if (aYear != null) {
+      const aMonth = a.birthMonth ?? 0
+      const bMonth = b.birthMonth ?? 0
+      if (aMonth !== bMonth) return aMonth - bMonth
+    }
+    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
+      a.id.localeCompare(b.id)
+  })
 
 const joinNames = (names: string[]) => {
   if (names.length < 2) return names[0] || ''
@@ -157,20 +154,6 @@ const familyDetails = (
   return { visible, remainder }
 }
 
-const actionEffectText = (
-  status: NonNullable<ParentWeeklyReport['action']>['effect'] extends infer E
-    ? E extends { status: infer S } ? S : never
-    : never,
-  language: Language,
-) => {
-  const copy = COPY[language]
-  if (status === 'waiting') return copy.actionWaiting
-  if (status === 'not_enough_data') return copy.actionNoBaseline
-  if (status === 'improved') return copy.actionImproved
-  if (status === 'not_improved') return copy.actionNotImproved
-  return copy.actionSame
-}
-
 export const ParentDashboard = () => {
   const user = useAuthStore((state) => state.user)
   const [language, setLanguage] = useState<Language>(() => {
@@ -182,8 +165,6 @@ export const ParentDashboard = () => {
   const [reportErrors, setReportErrors] = useState<Record<string, boolean>>({})
   const [loading, setLoading] = useState(true)
   const [loadingReports, setLoadingReports] = useState(false)
-  const [linkValue, setLinkValue] = useState('')
-  const [linking, setLinking] = useState(false)
   const [savingAction, setSavingAction] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const copy = COPY[language]
@@ -225,24 +206,6 @@ export const ParentDashboard = () => {
   useEffect(() => {
     void loadChildren()
   }, [])
-
-  const handleLink = async (event: React.FormEvent) => {
-    event.preventDefault()
-    if (!linkValue.trim()) return
-    setLinking(true)
-    setError(null)
-    try {
-      const child = await api.parent.linkChild({ childEmail: linkValue.trim() })
-      const ordered = sortChildren([child, ...children.filter((item) => item.id !== child.id)])
-      setChildren(ordered)
-      setLinkValue('')
-      await loadReports(ordered)
-    } catch (linkError) {
-      setError(linkError instanceof Error ? linkError.message : 'Failed to link child')
-    } finally {
-      setLinking(false)
-    }
-  }
 
   const answerAction = async (childId: string, response: 'we_did_it' | 'not_yet') => {
     setSavingAction(childId)
@@ -356,12 +319,7 @@ export const ParentDashboard = () => {
                             </div>
                           ) : (
                             <p className="mt-3 text-sm font-medium text-slate-700">
-                              {copy.actionSaved}{' '}
-                              {report.action.response === 'we_did_it' && report.action.effect
-                                ? actionEffectText(report.action.effect.status, language)
-                                : report.action.response === 'we_did_it'
-                                  ? copy.actionWaiting
-                                  : ''}
+                              {report.action.response === 'we_did_it' ? copy.didItMessage : copy.notYetMessage}
                             </p>
                           )}
                         </>
@@ -376,26 +334,6 @@ export const ParentDashboard = () => {
           })}
         </section>
       )}
-
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 print:hidden">
-        <form onSubmit={handleLink} className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <div className="flex-1">
-            <h2 className="mb-2 font-bold text-slate-900">{copy.linkHeading}</h2>
-            <label htmlFor="child-email" className="text-sm font-semibold text-slate-700">{copy.childEmail}</label>
-            <input
-              id="child-email"
-              type="email"
-              value={linkValue}
-              onChange={(event) => setLinkValue(event.target.value)}
-              className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-base outline-none focus:border-emerald-700 sm:max-w-md"
-            />
-          </div>
-          <button type="submit" disabled={linking} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-5 font-bold text-white disabled:opacity-60">
-            {linking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Link2 className="h-4 w-4" />}
-            <span className="ml-2">{copy.linkChild}</span>
-          </button>
-        </form>
-      </section>
     </main>
   )
 }

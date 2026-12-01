@@ -164,11 +164,6 @@ export interface ParentWeeklyReport {
     shownAt: string
     response: 'we_did_it' | 'not_yet' | null
     tappedAt: string | null
-    effect: {
-      status: 'waiting' | 'not_enough_data' | 'improved' | 'not_improved' | 'same'
-      before: { correct: number; total: number }
-      after: { correct: number; total: number }
-    } | null
   } | null
 }
 

@@ -10,7 +10,9 @@ const publicChild = (child) => ({
   id: child.id,
   name: child.name,
   email: child.email,
-  grade: child.grade || null
+  grade: child.grade || null,
+  birthMonth: child.birthMonth || null,
+  birthYear: child.birthYear || null
 });
 
 /** Steps each child was moved on from (state.needsHelp), as short notes. Any failure means no notes. */
