@@ -51,7 +51,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
           <button
             type="button"
             onClick={onRetry}
-            className="h-12 w-full rounded-xl bg-[#05BE55] text-base font-semibold text-white active:bg-[#038A43] md:hidden"
+            className="h-12 w-full rounded-xl bg-[#05BE55] font-heading text-base font-bold text-white active:bg-[#038A43] md:hidden"
           >
             Retry
           </button>
@@ -62,7 +62,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
             type="button"
             disabled={disabled || !value.trim()}
             onClick={onSubmit}
-            className="mt-2 h-12 min-h-[48px] w-full rounded-xl bg-[#05BE55] text-base font-semibold text-white active:bg-[#038A43] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 md:mt-3"
+            className="mt-2 h-12 min-h-[48px] w-full rounded-xl bg-[#05BE55] font-heading text-base font-bold text-white active:bg-[#038A43] disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 md:mt-3"
           >
             {submitLabel}
           </button>

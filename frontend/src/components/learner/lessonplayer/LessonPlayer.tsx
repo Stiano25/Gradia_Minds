@@ -1,22 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ListNumbers, PencilSimple, WarningCircle } from '@phosphor-icons/react'
 import { AnswerInput } from './AnswerInput'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
+import { MathText } from './MathText'
+import { SignedMath } from './signedMath'
+import { IDoScreens } from './IDoScreens'
+import { RouteLine } from './RouteLine'
+import { GlossLine, HearButton, plainInstruction } from './ReadAid'
+import './tile.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
-import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
+import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
+import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
+import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 
 interface Props {
   node: PlayerNode
   index: PlayerIndexEntry[]
+  /** How long the lesson file took to load (ms). Slow loads make the review log ignore timings. */
+  loadMs?: number | null
 }
 
 const primary =
-  'h-12 w-full rounded-xl bg-[#05BE55] px-4 text-base font-semibold text-white active:bg-[#038A43]'
+  'h-12 w-full rounded-xl bg-[#05BE55] px-4 font-heading text-base font-bold text-white shadow-[0_4px_0_#038A43] active:translate-y-[3px] active:shadow-[0_1px_0_#038A43]'
 const secondary =
-  'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 text-base font-semibold text-[#038A43] flex items-center justify-center'
+  'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 font-heading text-base font-bold text-[#038A43] flex items-center justify-center'
 
 const BAND_LABEL = { easy: 'Easy', standard: 'Standard', exam: 'Exam-style' } as const
 
@@ -26,6 +37,38 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
     if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
   }, [f])
   if (!f) return null
+  if (f.kind === 'wrong' && f.lead) {
+    const L = f.lead
+    const ink = { textAlign: 'center' as const, transform: 'none', color: '#14111F' }
+    return (
+      <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} className="mt-1 text-center">
+        <svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true" className="mx-auto block">
+          <g className="tl-annog">
+            <path d="M23 34 C 23 26, 23 16, 23 6" />
+            <path d="M14 14 L23 5 L32 14" />
+          </g>
+        </svg>
+        {L.saw && (
+          <p className="tl-note" style={{ ...ink, fontSize: '1.7rem', transform: 'rotate(-0.8deg)' }}>
+            <MathText text={L.saw} />
+          </p>
+        )}
+        {L.stepNo !== null && (
+          <div className="my-1 flex justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
+              <ListNumbers size={18} weight="bold" aria-hidden />
+              Step {L.stepNo}
+            </span>
+          </div>
+        )}
+        <p className="tl-note" style={{ ...ink, fontSize: '1.7rem' }}><MathText text={L.nudge} /></p>
+        <p className="tl-note mt-1 flex items-center justify-center gap-1.5" style={{ ...ink, fontSize: '1.7rem' }}>
+          <PencilSimple size={24} weight="bold" aria-hidden />
+          Have another go
+        </p>
+      </div>
+    )
+  }
   const tone =
     f.kind === 'correct'
       ? 'bg-[#E7F9EE] border-[#05BE55]'
@@ -34,23 +77,102 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
         : 'bg-[#FFF8E1] border-[#FFC81E]'
   return (
     <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
-      className={`mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${tone}`}>
+      className={`tl-bodytext mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${f.kind === 'correct' ? '' : 'tl-onyellow'} ${tone}`}>
       {f.wrote?.trim() && (
-        <p className="text-sm">You wrote {pp(f.wrote.trim().replace(/\.+$/, ''))}.</p>
+        <p className="text-sm">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
       )}
       {f.did && (
         <p className="text-sm font-semibold">
-          The slip: {pp(f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, ''))}.
+          The slip: <MathText text={f.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, '')} />.
         </p>
       )}
-      <p>{pp(f.text)}</p>
+      <p><MathText text={f.text} /></p>
     </div>
   )
 }
 
-export function LessonPlayer({ node, index }: Props) {
+/** "Let's fix it": the lesson steps one at a time in handwriting, the slipped step highlighted, the answer only on the last screen. */
+function FixWalk({ fix }: { fix: Fix }) {
+  const total = fix.steps.length
+  const shown = Math.min(fix.idx, total)
+  const done = fix.idx > total
+  const endRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    endRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [fix.idx])
+  return (
+    <div className="mt-2">
+      <GlossLine text="Let's fix it step by step" />
+      <ol className="mt-3 space-y-3">
+        {fix.steps.slice(0, shown).map((st, i) => {
+          const slip = i === fix.slipIdx
+          return (
+            <li
+              key={st.id}
+              className={`rounded-xl p-3 ${slip ? 'tl-onyellow border-2 border-[#FFC81E] bg-[#FFF4CF] ring-2 ring-[#FFC81E]' : 'border border-gray-200 bg-white'}`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
+                  <ListNumbers size={18} weight="bold" aria-hidden />
+                  Step {i + 1}
+                </span>
+                <p className="tl-note min-w-0" style={{ textAlign: 'left', transform: 'none' }}>
+                  <MathText text={st.label} />
+                </p>
+              </div>
+              {st.lines?.map((ln, k) => (
+                <p key={k} className="tl-note mt-1" style={{ textAlign: 'left', transform: 'none' }}>
+                  <MathText text={ln} />
+                </p>
+              ))}
+              {slip && (
+                <div className="mt-2 flex items-start gap-2">
+                  <WarningCircle size={26} weight="fill" aria-hidden className="mt-1 shrink-0 text-[#14111F]" />
+                  <div className="min-w-0">
+                    <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                      This is where it slipped.
+                    </p>
+                    {fix.did && (
+                      <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                        <MathText text={fix.did.trim().replace(/^./, (c) => c.toUpperCase()).replace(/\.+$/, '')} />.
+                      </p>
+                    )}
+                    {fix.text && (
+                      <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
+                        <MathText text={fix.text} />
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+      {done && (
+        <div role="status" className="mt-4 rounded-xl border-l-4 border-[#05BE55] bg-[#E7F9EE] p-4 text-center">
+          <p className="tl-label">The answer</p>
+          <p className="mt-1 font-accent text-4xl font-extrabold text-[#14111F]"><MathText text={fix.answer} /></p>
+        </div>
+      )}
+      <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />
+    </div>
+  )
+}
+
+export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const p = useLessonPlayer(node, index)
   const topRef = useRef<HTMLDivElement>(null)
+  // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
+  const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
+  const [helping, setHelpingState] = useState(isHelping)
+  const sessionStarted = useRef(false)
+  useEffect(() => {
+    if (sessionStarted.current) return
+    sessionStarted.current = true
+    startSession(node.nodeId, loadMs)
+  }, [node.nodeId, loadMs])
+  useEffect(() => startAnswerQueue(), [])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -65,7 +187,7 @@ export function LessonPlayer({ node, index }: Props) {
 
   const prereqEntry = (id: string | null) => (id ? index.find((e) => e.nodeId === id) : undefined)
   const failedSteps = p.round?.failedSteps ?? []
-  const showSteps = p.phase !== 'intro'
+  const showSteps = p.phase !== 'intro' && !(p.phase === 'iDo' && node.iDoScreens)
 
   const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
   const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
@@ -76,12 +198,41 @@ export function LessonPlayer({ node, index }: Props) {
   const nextHas = p.hasBundle(node.nextNodeId)
   const friendly = (t: string | null | undefined, id: string | null | undefined) =>
     t && !/^ROOT/i.test(t) ? t : id && !/^ROOT/i.test(id) && prereqEntry(id)?.title ? prereqEntry(id)?.title : 'an earlier skill'
+  const fixing = p.phase === 'round' && p.round?.status === 'revealed' && !!p.fix
+  const fixDone = !!p.fix && p.fix.idx > p.fix.steps.length
   const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
   const idoLines = node.iDo.lines.slice(0, p.iDoShown)
+  // Route line: one stop per I do screen, then You do, We do and the rounds.
+  const nScreens = node.iDoScreens?.length ?? 0
+  const routeStops = nScreens ? nScreens + 3 : 6
+  const routeAt = nScreens
+    ? p.phase === 'intro' ? 0
+      : p.phase === 'iDo' ? p.iDoShown - 1
+      : p.phase === 'youDo' ? nScreens
+      : p.phase === 'confirm' || p.phase === 'weDo' || p.phase === 'practice' ? nScreens + 1
+      : nScreens + 2
+    : Math.round((p.progress / 100) * (routeStops - 1))
+  // Review-only step jump: dev builds, I do screens only. Learners never get clickable stops.
+  const canJump = import.meta.env.DEV && p.phase === 'iDo' && nScreens > 0
+  const jumped = useRef(false)
+  useEffect(() => {
+    if (canJump && !jumped.current && typeof location !== 'undefined' && location.hash === '#end') {
+      jumped.current = true
+      p.jumpIDo(nScreens)
+    }
+  }, [canJump, nScreens, p])
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
+  // Counter lessons work with signed numbers, so their corrections set those in the maths pill too.
+  const signedMath = !!node.iDoScreens?.some((sc) => sc.counters)
+
   return (
-    <div ref={rootRef} className="fixed inset-0 z-[110] overflow-y-auto bg-[#E7F9EE]">
+    <SignedMath.Provider value={signedMath}>
+    <div
+      ref={rootRef}
+      className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-[#F2F1F6]"
+      style={{ backgroundImage: 'radial-gradient(circle at 0% 0%, #E7F9EE 0, transparent 40%), radial-gradient(circle at 100% 100%, #FFF4CF 0, transparent 38%)', backgroundAttachment: 'fixed' }}
+    >
     <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-4 font-sans text-[#14111F] md:min-h-0 md:pb-10">
     <div className="flex-1 pb-3">
       <div className="flex items-center justify-between gap-3">
@@ -90,15 +241,12 @@ export function LessonPlayer({ node, index }: Props) {
         </Link>
         <span className="text-xs text-gray-500">{node.nodeId}</span>
       </div>
-      <div
-        className="mb-4 h-2 w-full overflow-hidden rounded-full bg-gray-200"
-        role="progressbar"
-        aria-valuenow={Math.round(p.progress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <div className="h-full bg-[#05BE55] transition-all duration-300" style={{ width: `${p.progress}%` }} />
-      </div>
+      <RouteLine
+        stops={routeStops}
+        at={Math.min(routeAt, routeStops - 1)}
+        label="Lesson progress"
+        onJump={canJump ? (k) => p.jumpIDo(Math.min(k + 1, nScreens)) : undefined}
+      />
 
       {showSteps && (
         <div className="mb-4">
@@ -114,6 +262,24 @@ export function LessonPlayer({ node, index }: Props) {
           </p>
           <h2 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-[#038A43]">The steps</h2>
           <StepBoxes steps={node.steps} />
+          {pilot && (
+            <div className="tl-helper">
+              <b>For a parent or helper</b>
+              <p>Before your child answers, ask what the top line wants them to do.</p>
+              <p>Wait, and do not give the answer.</p>
+              <label className="tl-switch">
+                <input
+                  type="checkbox"
+                  checked={helping}
+                  onChange={(e) => {
+                    setHelping(e.target.checked)
+                    setHelpingState(e.target.checked)
+                  }}
+                />
+                I'm helping today
+              </label>
+            </div>
+          )}
           <Dock el={dockEl}>
             <button type="button" className={primary} onClick={p.begin}>
               Start
@@ -127,7 +293,20 @@ export function LessonPlayer({ node, index }: Props) {
         </section>
       )}
 
-      {p.phase === 'iDo' && (
+      {p.phase === 'iDo' && node.iDoScreens && node.iDoScreens[p.iDoShown - 1] && (
+        <IDoScreens
+          key={p.iDoShown}
+          screen={node.iDoScreens[p.iDoShown - 1]}
+          pos={p.iDoShown}
+          total={node.iDoScreens.length}
+          dockEl={dockEl}
+          onNext={p.nextIDo}
+          onBack={p.prevIDo}
+          onAnswer={p.recordIDoAnswer}
+        />
+      )}
+
+      {p.phase === 'iDo' && !node.iDoScreens && (
         <section
           onClick={(e) => {
             if (p.auto && p.iDoShown < p.iDoTotal && !(e.target as HTMLElement).closest('button')) p.showAllIDo()
@@ -185,7 +364,11 @@ export function LessonPlayer({ node, index }: Props) {
 
       {p.phase === 'youDo' && (
         <section>
-          <p className="mb-3 text-lg">{pp(node.youDoCheck.prompt)}</p>
+          <div className="tl-instrrow">
+            <GlossLine text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} />
+            <HearButton text={plainInstruction(node.youDoCheck.instruction ?? 'Work it out and type your answer.')} label="Hear the top line" />
+          </div>
+          <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(node.youDoCheck.prompt)}</p>
           <AnswerInput
             value={p.input}
             onChange={p.setInput}
@@ -224,10 +407,11 @@ export function LessonPlayer({ node, index }: Props) {
 
       {(p.phase === 'weDo' || p.phase === 'practice') && weItem && (
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
-            {p.phase === 'practice' ? `Practise this step, ${p.practiceIdx + 1} of ${weTotal}` : `Together, ${p.weIdx + 1} of ${weTotal}`}
-          </h2>
-          <p className="mb-3 mt-1 text-lg">{pp(weItem.prompt)}</p>
+          <div className="tl-instrrow">
+            <GlossLine text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} />
+            <HearButton text={plainInstruction(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')} label="Hear the top line" />
+          </div>
+          <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(weItem.prompt)}</p>
           {weItem.answer === null ? (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
@@ -236,6 +420,9 @@ export function LessonPlayer({ node, index }: Props) {
             </Dock>
           ) : (
             <>
+              {p.weFix ? (
+                <FixWalk fix={p.weFix} />
+              ) : (
               <AnswerInput
                 value={p.input}
                 onChange={p.setInput}
@@ -248,7 +435,15 @@ export function LessonPlayer({ node, index }: Props) {
                 onRetry={() => p.setInput(p.input)}
                 dockEl={dockEl}
               />
-              {p.locked && (
+              )}
+              {p.locked && p.weFix && p.weFix.idx <= p.weFix.steps.length && (
+                <Dock el={dockEl}>
+                  <button type="button" className={primary} onClick={p.fixNext}>
+                    Next
+                  </button>
+                </Dock>
+              )}
+              {p.locked && !(p.weFix && p.weFix.idx <= p.weFix.steps.length) && (
                 <Dock el={dockEl}>
                   <button type="button" className={primary} onClick={p.next}>
                     {p.phase === 'practice'
@@ -274,21 +469,32 @@ export function LessonPlayer({ node, index }: Props) {
               : `Question ${p.round.idx + 1} of ${p.roundSize}`}
           </h2>
           <p className="mb-3 mt-1 whitespace-pre-line text-lg">{pp(curQ.prompt)}</p>
-          <AnswerInput
-            key={ext ? 'ext' : curQ.id}
-            value={p.input}
-            onChange={p.setInput}
-            onSubmit={p.submit}
-            keys={curKeys}
-            form={curQ.form}
-            disabled={p.locked}
-            prompt={curQ.prompt}
-            feedback={<FeedbackBox f={p.feedback} />}
-            collapse={collapseKeys}
-            onRetry={() => p.setInput(p.input)}
-            dockEl={dockEl}
-          />
-          {p.locked && (
+          {fixing ? (
+            <FixWalk fix={p.fix as Fix} />
+          ) : (
+            <AnswerInput
+              key={ext ? 'ext' : curQ.id}
+              value={p.input}
+              onChange={p.setInput}
+              onSubmit={p.submit}
+              keys={curKeys}
+              form={curQ.form}
+              disabled={p.locked}
+              prompt={curQ.prompt}
+              feedback={<FeedbackBox f={p.feedback} />}
+              collapse={collapseKeys}
+              onRetry={() => p.setInput(p.input)}
+              dockEl={dockEl}
+            />
+          )}
+          {p.locked && fixing && !fixDone && (
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.fixNext}>
+                Next
+              </button>
+            </Dock>
+          )}
+          {p.locked && !(fixing && !fixDone) && (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
                 {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'
@@ -358,19 +564,19 @@ export function LessonPlayer({ node, index }: Props) {
               return (
                 <li
                   key={st.id}
-                  aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'no misses' : `${n} ${n === 1 ? 'miss' : 'misses'}`}`}
+                  aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'got it' : 'one to practise'}`}
                   className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold ${
                     n === 0 ? 'border-[#05BE55] bg-[#E7F9EE] text-[#038A43]' : 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F]'
                   }`}
                 >
-                  {i + 1} {n === 0 ? '\u2713' : `\u2717 ${n}`}
+                  {i + 1} {n === 0 ? '\u2713' : 'practise'}
                 </li>
               )
             })}
           </ol>
           {failedSteps.length > 0 && (
             <div className="mt-3">
-              <p className="text-base">Steps to look at again:</p>
+              <p className="text-base">Steps to practise:</p>
               <ul className="mt-2 list-disc pl-5">
                 {failedSteps.map((id) => {
                   const i = node.steps.findIndex((x) => x.id === id)
@@ -408,9 +614,10 @@ export function LessonPlayer({ node, index }: Props) {
     </div>
     <div
       ref={setDockEl}
-      className="sticky bottom-0 -mx-4 flex flex-col gap-2 border-t border-gray-200 bg-white px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0"
+      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'bg-transparent' : 'border-t border-gray-200 bg-white'}`}
     />
     </div>
     </div>
+    </SignedMath.Provider>
   )
 }

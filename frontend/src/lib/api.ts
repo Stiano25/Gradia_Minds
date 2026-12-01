@@ -277,6 +277,7 @@ class ApiClient {
       if (
         response.status === 402 &&
         endpoint.startsWith('/learner/') &&
+        endpoint !== '/learner/answers' &&
         typeof window !== 'undefined'
       ) {
         window.dispatchEvent(new Event('subscription:required'));
@@ -570,6 +571,11 @@ class ApiClient {
       this.request<{ recorded: boolean }>('/learner/lesson-selections', {
         method: 'POST',
         body: JSON.stringify(body),
+      }),
+    saveAnswers: (answers: unknown[]) =>
+      this.request<{ saved: string[]; rejected: { clientAnswerId: string | null; reason: string }[] }>('/learner/answers', {
+        method: 'POST',
+        body: JSON.stringify({ answers }),
       }),
     getLesson: (lessonId: string) =>
       this.request<LearnerLessonPlayerData>(`/learner/lessons/${encodeURIComponent(lessonId)}`),
