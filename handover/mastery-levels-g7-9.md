@@ -15,6 +15,10 @@ the learner or parent app.
   (BKT). It starts at `pInit`, goes up with right answers and down with wrong ones.
 - A **right answer after a hint counts half** evidence. A right **We do** answer
   counts half (it is guided); a wrong We do answer counts fully.
+- A question counts once per **showing**: same session, question, phase, slot and
+  round number. The first correct/wrong of a showing is the first try; a later
+  correct after a wrong first try counts half, and only once per showing. A later
+  record after a right first try changes nothing.
 - **I do** taps are multiple choice: they mark a node as "started" but never move
   the estimate.
 - A **probe** answer never changes the level and never marks a node started; it is
@@ -25,16 +29,19 @@ the learner or parent app.
 - Levels go 0 (started) up to 5:
   - **1 Learned** — passes the lesson in ONE sitting: estimate at least 95%,
     5 practice answers in that sitting, at least 1 right at standard or exam band.
-    Answers spread over several sittings stay at level 0.
+    The 5 answers are counted per sitting (session), so a new sitting starts from
+    zero; answers spread over several sittings stay at level 0.
   - **2 Remembering**, **3 Holding**, **4 Strong** — later right checks, spread out.
   - **5 Mastered** — one more right check after about a month. The gap then keeps
     growing (x1.5) up to 120 days.
   - **Needs refresh** — two wrong checks in a row. The level number is kept, but
-    the node is flagged. It clears only by passing the lesson again in one sitting.
+    the node is flagged. It clears only by passing the lesson again in one sitting
+    that starts after the refresh began.
 - **Wrong check** drops one level (never below 1) and the next check is in 2 days.
 - **Fade** (read time only): for each full 21 days without practice, the estimate
-  drops 0.05 (never below `pInit`) and `nextCheckAt` is pulled back to at most
-  21 days after the last answer. Fade never changes the level.
+  drops 0.05 (never below `pInit`, and never raising an estimate already below
+  `pInit`) and `nextCheckAt` is pulled back to at most 21 days after the last
+  answer. Fade never changes the level.
 - **Stuck** (for "fix a gap"): true when the last 3 node answers are all wrong
   (`misses_in_a_row`), or 12 counted node answers without reaching Learned
   (`many_answers`).
@@ -63,7 +70,7 @@ the learner or parent app.
 | `stuck.missesInARow` | 3 | wrong node answers in a row |
 | `fade.afterDays` | 21 | not practised for this long |
 | `fade.amount` | 0.05 | estimate drop per 21-day period without practice, never below `pInit` |
-| `futureToleranceMinutes` | 5 | an answer this far in the future still counts as now (clock skew) |
+| `recentMistakesLimit` | 10 | keep this many wrong first tries for the recentMistakes summary |
 
 ## Worked example: Learned to Mastered (dates after Learned = day 0)
 
@@ -84,7 +91,7 @@ So Mastered comes about 80 days or more after Learned.
 - **Wrong review check** -> level 2, next check in 2 days.
 - **Wrong review check again** -> level 1 (never below 1). Two wrong checks in a
   row -> **Needs refresh**.
-- To clear it, the learner passes the lesson again in one sitting (5 practice
+- To clear it, the learner passes the lesson again in a new sitting (5 practice
   answers, at least 1 standard/exam right, estimate at least 95%) -> back to
   **Learned** (level 1) with a fresh `learnedAt` and next check.
 

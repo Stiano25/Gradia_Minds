@@ -32,7 +32,7 @@ export const masteryConfig = Object.freeze({
     afterDays: 21, // not practised for this long
     amount: 0.05 // estimate drop per afterDays period without practice, never below pInit
   },
-  futureToleranceMinutes: 5 // an answer this many minutes in the future still counts as now (clock skew)
+  recentMistakesLimit: 10 // keep this many wrong first tries for the recentMistakes summary
 });
 
 export default masteryConfig;

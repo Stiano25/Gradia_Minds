@@ -9,7 +9,7 @@ import { masteryConfig } from '../../config/mastery.js';
 const TABLE = 'learner_node_answers';
 const PAGE_SIZE = 1000;
 const COLUMNS =
-  'id,session_id,node_id,question_id,phase,slot,band,is_word_question,result,mistake_id,failing_step_id,answered_at,received_at';
+  'id,session_id,node_id,question_id,phase,slot,band,is_word_question,result,mistake_id,failing_step_id,round_number,answered_at,received_at';
 
 /**
  * Read every answer for one learner, paged because Supabase returns at most
@@ -25,6 +25,7 @@ export const loadLearnerAnswers = async (learnerId, client) => {
       .select(COLUMNS)
       .eq('learner_id', learnerId)
       .order('answered_at', { ascending: true })
+      .order('id', { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
     if (error) throw error;
     rows.push(...(data || []));

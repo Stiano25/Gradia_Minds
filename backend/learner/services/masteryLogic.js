@@ -5,9 +5,7 @@
 import { masteryConfig as defaultConfig } from '../../config/mastery.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const MINUTE_MS = 60 * 1000;
 const HARDER_BANDS = new Set(['standard', 'exam']);
-const RECENT_MISTAKES_LIMIT = 10;
 
 const toMs = (value) => (value instanceof Date ? value.getTime() : new Date(value).getTime());
 
@@ -50,7 +48,35 @@ export function applyEvidence(estimate, correct, weight, config = defaultConfig)
   return estimate + weight * (target - estimate);
 }
 
-const keyOf = (row) => `${row.session_id}\u0000${row.question_id}`;
+// One showing of a question = same session, question, phase, slot and round.
+const showingKeyOf = (row) =>
+  `${row.session_id}\u0000${row.question_id}\u0000${row.phase}\u0000${row.slot}\u0000${row.round_number ?? null}`;
+
+/**
+ * Decide how one record counts. Returns 'first-try' (the first correct/wrong of
+ * its showing), 'hinted-correct' (a later correct after a wrong first try, only
+ * once per showing) or 'ignore'. wrong_form counts for nothing and never marks a
+ * showing.
+ */
+function classifyEvidence(showings, row) {
+  const result = row.result;
+  if (result !== 'correct' && result !== 'wrong') return 'ignore';
+  const key = showingKeyOf(row);
+  let showing = showings.get(key);
+  if (!showing) {
+    showing = { firstTry: null, hintedCounted: false };
+    showings.set(key, showing);
+  }
+  if (showing.firstTry === null) {
+    showing.firstTry = result;
+    return 'first-try';
+  }
+  if (result === 'correct' && showing.firstTry === 'wrong' && !showing.hintedCounted) {
+    showing.hintedCounted = true;
+    return 'hinted-correct';
+  }
+  return 'ignore';
+}
 
 function createNodeState(config) {
   return {
@@ -68,9 +94,8 @@ function createNodeState(config) {
     levelProgress: 0,
     masteredGap: null,
     missStreak: 0,
-    sessionId: null,
-    sessionRoundCount: 0,
-    sessionHarderRight: 0,
+    refreshBeganAt: null,
+    sittings: new Map(), // session_id -> { roundCount, harderRight, startedAt }
     plainRight: 0,
     plainWrong: 0,
     wordRight: 0,
@@ -102,14 +127,27 @@ function gapDaysFor(state, config) {
   return config.levels[state.level].gapDays;
 }
 
-function checkLearned(state, t, config) {
+function getSitting(state, sessionId, t) {
+  let sitting = state.sittings.get(sessionId);
+  if (!sitting) {
+    sitting = { roundCount: 0, harderRight: 0, startedAt: t };
+    state.sittings.set(sessionId, sitting);
+  }
+  return sitting;
+}
+
+function checkLearned(state, t, config, sitting) {
   if (state.level !== 0 && !state.needsRefresh) return;
+  // Only a sitting whose first counted node answer came after Needs refresh
+  // began can clear it; a sitting already running then cannot.
+  if (state.needsRefresh && state.refreshBeganAt != null && sitting.startedAt <= state.refreshBeganAt) return;
   if (state.estimate < config.learned.minEstimate) return;
-  if (state.sessionRoundCount < config.learned.minPracticeAnswers) return;
-  if (state.sessionHarderRight < config.learned.minHarderBandRight) return;
+  if (sitting.roundCount < config.learned.minPracticeAnswers) return;
+  if (sitting.harderRight < config.learned.minHarderBandRight) return;
 
   state.level = 1;
   state.needsRefresh = false;
+  state.refreshBeganAt = null;
   state.learnedAt = t;
   state.nextCheckAt = t + config.levels[1].gapDays * DAY_MS;
   state.wrongInARow = 0;
@@ -117,16 +155,13 @@ function checkLearned(state, t, config) {
   state.masteredGap = null;
 }
 
-function processNodeAnswer(state, row, isFirstTry, t, config) {
+function processNodeAnswer(state, row, evidence, t, config) {
   const result = row.result; // 'correct' | 'wrong'
 
-  if (!isFirstTry) {
-    // A later record on the same question after a wrong first try: a hinted
-    // correct counts as half evidence; a hinted wrong is ignored.
-    if (result === 'correct') {
-      state.estimate = applyEvidence(state.estimate, true, config.hintedCorrectWeight, config);
-      state.lastSeenAt = t;
-    }
+  if (evidence === 'hinted-correct') {
+    // A later correct after a wrong first try in the same showing: half evidence.
+    state.estimate = applyEvidence(state.estimate, true, config.hintedCorrectWeight, config);
+    state.lastSeenAt = t;
     return;
   }
 
@@ -140,7 +175,7 @@ function processNodeAnswer(state, row, isFirstTry, t, config) {
       mistakeId: row.mistake_id ?? null,
       failingStepId: row.failing_step_id ?? null
     });
-    if (state.recentWrongFirstTries.length > RECENT_MISTAKES_LIMIT) {
+    if (state.recentWrongFirstTries.length > config.recentMistakesLimit) {
       state.recentWrongFirstTries.shift();
     }
   } else {
@@ -159,19 +194,15 @@ function processNodeAnswer(state, row, isFirstTry, t, config) {
   state.estimate = applyEvidence(state.estimate, result === 'correct', weight, config);
   state.lastSeenAt = t;
 
-  // The Learned rule only counts effective first tries with phase `round` in
-  // this one sitting (one session_id).
+  // The Learned rule only counts effective first tries with phase `round`, and
+  // only within the same sitting (session_id).
+  const sitting = getSitting(state, row.session_id, t);
   if (row.phase === 'round') {
-    if (row.session_id !== state.sessionId) {
-      state.sessionId = row.session_id;
-      state.sessionRoundCount = 0;
-      state.sessionHarderRight = 0;
-    }
-    state.sessionRoundCount += 1;
-    if (result === 'correct' && HARDER_BANDS.has(row.band)) state.sessionHarderRight += 1;
+    sitting.roundCount += 1;
+    if (result === 'correct' && HARDER_BANDS.has(row.band)) sitting.harderRight += 1;
   }
 
-  checkLearned(state, t, config);
+  checkLearned(state, t, config, sitting);
 }
 
 function processRightDueCheck(state, t, config) {
@@ -199,6 +230,12 @@ function processWrongCheck(state, t, config) {
   state.wrongInARow += 1;
   if (!state.needsRefresh && state.wrongInARow >= config.wrongChecksForRefresh) {
     state.needsRefresh = true;
+    state.refreshBeganAt = t;
+    // Clear every sitting's counters so only answers after this moment count.
+    for (const sitting of state.sittings.values()) {
+      sitting.roundCount = 0;
+      sitting.harderRight = 0;
+    }
     state.stuckAnswerCount = 0; // "since Needs refresh began"
   }
   state.level = Math.max(1, state.level - 1);
@@ -206,20 +243,18 @@ function processWrongCheck(state, t, config) {
   state.nextCheckAt = t + config.wrongCheckRetryDays * DAY_MS;
 }
 
-function processReviewAnswer(state, row, isFirstTry, t, config) {
+function processReviewAnswer(state, row, evidence, t, config) {
   // Reviews are checks on a node at level 1 or above; before that they are
   // ignored (a review answer alone never marks a node started).
   if (state.level < 1) return;
 
   const result = row.result; // 'correct' | 'wrong'
 
-  if (!isFirstTry) {
+  if (evidence === 'hinted-correct') {
     // Hinted correct check: counts half (estimate only), does not move the level.
-    if (result === 'correct') {
-      state.estimate = applyEvidence(state.estimate, true, config.hintedCorrectWeight, config);
-      state.lastSeenAt = t;
-    }
-    return; // hinted wrong ignored
+    state.estimate = applyEvidence(state.estimate, true, config.hintedCorrectWeight, config);
+    state.lastSeenAt = t;
+    return;
   }
 
   if (result === 'correct') {
@@ -243,7 +278,10 @@ function applyFade(state, nowMs, config) {
   const periods = Math.floor(elapsed / DAY_MS / config.fade.afterDays);
   if (periods <= 0) return;
 
-  state.estimate = Math.max(config.bkt.pInit, state.estimate - periods * config.fade.amount);
+  // Fade never raises an estimate: only lower it (and never below pInit).
+  if (state.estimate > config.bkt.pInit) {
+    state.estimate = Math.max(config.bkt.pInit, state.estimate - periods * config.fade.amount);
+  }
 
   if (state.nextCheckAt != null) {
     const cap = state.lastSeenAt + config.fade.afterDays * DAY_MS;
@@ -261,6 +299,8 @@ function computeStuck(state, config) {
 function buildRecentMistakes(list) {
   const counts = new Map();
   for (const item of list) {
+    // Leave out mistakes with neither a mistake id nor a failing step.
+    if (item.mistakeId == null && item.failingStepId == null) continue;
     const key = `${item.mistakeId ?? ''}\u0000${item.failingStepId ?? ''}`;
     const existing = counts.get(key);
     counts.set(key, {
@@ -318,17 +358,18 @@ function buildSummary(nodeId, state, probeCounts, config) {
  */
 export function computeNodeSummaries(rows, { now, config = defaultConfig } = {}) {
   const nowMs = now instanceof Date ? now.getTime() : toMs(now);
-  const toleranceMs = config.futureToleranceMinutes * MINUTE_MS;
 
   const nodes = new Map();
   const probeCounts = new Map();
-  const firstTrySeen = new Set();
+  const showings = new Map();
 
   for (const row of sortRows(rows || [])) {
-    const t = effectiveAnswerTime(row);
-    // A device or server clock set forward must not fake spacing: skip answers
-    // still more than the tolerance ahead of now.
-    if (t > nowMs + toleranceMs) continue;
+    // An answer with an effective time after now counts at now, never dropped.
+    let t = effectiveAnswerTime(row);
+    if (t > nowMs) t = nowMs;
+
+    const evidence = classifyEvidence(showings, row);
+    if (evidence === 'ignore') continue;
 
     const slot = row.slot;
     const result = row.result;
@@ -336,25 +377,14 @@ export function computeNodeSummaries(rows, { now, config = defaultConfig } = {})
     if (slot === 'probe') {
       // Probes never change a level and never mark a node started; they only
       // feed the background "level check guess" in the summary.
-      if (result === 'correct' || result === 'wrong') {
-        const key = keyOf(row);
-        if (!firstTrySeen.has(key)) {
-          firstTrySeen.add(key);
-          const probe = probeCounts.get(row.node_id) || { asked: 0, firstTryRight: 0 };
-          probe.asked += 1;
-          if (result === 'correct') probe.firstTryRight += 1;
-          probeCounts.set(row.node_id, probe);
-        }
+      if (evidence === 'first-try') {
+        const probe = probeCounts.get(row.node_id) || { asked: 0, firstTryRight: 0 };
+        probe.asked += 1;
+        if (result === 'correct') probe.firstTryRight += 1;
+        probeCounts.set(row.node_id, probe);
       }
       continue;
     }
-
-    // wrong_form counts for nothing (and does not make the next try "hinted").
-    if (result !== 'correct' && result !== 'wrong') continue;
-
-    const key = keyOf(row);
-    const isFirstTry = !firstTrySeen.has(key);
-    if (isFirstTry) firstTrySeen.add(key);
 
     if (slot === 'node') {
       let state = nodes.get(row.node_id);
@@ -364,11 +394,11 @@ export function computeNodeSummaries(rows, { now, config = defaultConfig } = {})
       }
       // i_do taps (multiple choice) mark the node started but never change the estimate.
       if (row.phase !== 'i_do') {
-        processNodeAnswer(state, row, isFirstTry, t, config);
+        processNodeAnswer(state, row, evidence, t, config);
       }
     } else if (slot === 'review') {
       const state = nodes.get(row.node_id);
-      if (state) processReviewAnswer(state, row, isFirstTry, t, config);
+      if (state) processReviewAnswer(state, row, evidence, t, config);
     }
   }
 

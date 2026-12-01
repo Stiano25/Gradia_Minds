@@ -312,31 +312,191 @@ test('getNodeLevels returns {} when the loader throws', async () => {
   assert.deepEqual(levels, {});
 });
 
+test('Needs refresh is not cleared by one right you_do_check in a new session', () => {
+  const rows = learnedRows('s1', 0);
+  rows.push(...rightChecks([2, 9, 16])); // level 3
+  rows.push(reviewRow({ day: 33, session: 'w1', result: 'wrong' })); // -> level 2
+  rows.push(reviewRow({ day: 35, session: 'w2', result: 'wrong' })); // -> level 1, refresh
+  rows.push(
+    row({
+      session_id: 's2',
+      question_id: 'check-s2',
+      phase: 'you_do_check',
+      slot: 'node',
+      result: 'correct',
+      answered_at: at(40),
+      received_at: at(40)
+    })
+  );
+  const s = computeNodeSummaries(rows, { now: now(41) })['POW-9.04'];
+  assert.equal(s.needsRefresh, true);
+  assert.equal(s.level, 1);
+});
+
+test('practise answers without round answers do not make a node Learned', () => {
+  const rows = [];
+  for (let i = 0; i < 6; i++) {
+    rows.push(
+      row({
+        session_id: 's1',
+        question_id: `s1-q${i}`,
+        phase: 'round',
+        slot: 'node',
+        band: i < 2 ? 'standard' : 'easy',
+        result: i < 2 ? 'correct' : 'wrong',
+        answered_at: at(0, i),
+        received_at: at(0, i)
+      })
+    );
+  }
+  for (let i = 0; i < 3; i++) {
+    rows.push(
+      row({
+        session_id: 's2',
+        question_id: `s2-p${i}`,
+        phase: 'practise',
+        slot: 'node',
+        result: 'correct',
+        answered_at: at(1, i),
+        received_at: at(1, i)
+      })
+    );
+  }
+  const s = computeNodeSummaries(rows, { now: now(2) })['POW-9.04'];
+  assert.equal(s.level, 0);
+});
+
+test('a sitting already running when Needs refresh began cannot clear it', () => {
+  const rows = learnedRows('s1', 0);
+  rows.push(...rightChecks([2, 9, 16])); // level 3, nextCheckAt day 33
+  rows.push(row({ session_id: 'ongoing', question_id: 'og-1', phase: 'round', slot: 'node', band: 'standard', answered_at: at(33), received_at: at(33) }));
+  rows.push(row({ session_id: 'ongoing', question_id: 'og-2', phase: 'round', slot: 'node', band: 'standard', answered_at: at(33, 1), received_at: at(33, 1) }));
+  rows.push(reviewRow({ day: 34, session: 'w1', question_id: 'w1-q', result: 'wrong' })); // -> level 2
+  rows.push(reviewRow({ day: 36, session: 'w2', question_id: 'w2-q', result: 'wrong' })); // -> level 1, refresh
+  for (let i = 3; i <= 7; i++) {
+    rows.push(row({ session_id: 'ongoing', question_id: `og-${i}`, phase: 'round', slot: 'node', band: 'standard', answered_at: at(40, i), received_at: at(40, i) }));
+  }
+  const s = computeNodeSummaries(rows, { now: now(41) })['POW-9.04'];
+  assert.equal(s.needsRefresh, true);
+});
+
+test('interleaved sessions are counted separately and both can reach Learned', () => {
+  const rows = [];
+  for (let i = 0; i < 10; i++) {
+    const session = i % 2 === 0 ? 'a' : 'b';
+    const q = Math.floor(i / 2);
+    rows.push(
+      row({
+        session_id: session,
+        question_id: `${session}-q${q}`,
+        phase: 'round',
+        slot: 'node',
+        band: 'standard',
+        answered_at: at(0, i),
+        received_at: at(0, i)
+      })
+    );
+  }
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  assert.equal(s.level, 1); // one sitting reached its own 5 round answers
+});
+
+test('we_do wrong then practise wrong on the same question_id both count', () => {
+  const rows = [
+    row({ session_id: 's1', question_id: 'POW-9.04/we-1', phase: 'we_do', slot: 'node', result: 'wrong', answered_at: at(0), received_at: at(0) }),
+    row({ session_id: 's1', question_id: 'POW-9.04/we-1', phase: 'practise', slot: 'node', result: 'wrong', answered_at: at(0, 1), received_at: at(0, 1) })
+  ];
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  assert.equal(s.nodeAnswers, 2);
+});
+
+test('the same question in round 1 and round 2 counts twice', () => {
+  const rows = [
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', round_number: 1, answered_at: at(0), received_at: at(0) }),
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', round_number: 2, answered_at: at(0, 1), received_at: at(0, 1) })
+  ];
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  assert.equal(s.nodeAnswers, 2);
+});
+
+test('a right record after a right first try changes nothing', () => {
+  const rows = [
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', result: 'correct', answered_at: at(0), received_at: at(0) }),
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', result: 'correct', answered_at: at(0, 1), received_at: at(0, 1) })
+  ];
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  assert.equal(s.nodeAnswers, 1);
+  assert.ok(Math.abs(s.estimate - bktUpdate(masteryConfig.bkt.pInit, true)) < 1e-9);
+});
+
+test('two right retries after one miss count once', () => {
+  const rows = [
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', result: 'wrong', answered_at: at(0), received_at: at(0) }),
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', result: 'correct', answered_at: at(0, 1), received_at: at(0, 1) }),
+    row({ session_id: 's1', question_id: 'q-1', phase: 'round', slot: 'node', result: 'correct', answered_at: at(0, 2), received_at: at(0, 2) })
+  ];
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  const expected = applyEvidence(bktUpdate(masteryConfig.bkt.pInit, false), true, masteryConfig.hintedCorrectWeight);
+  assert.equal(s.nodeAnswers, 1);
+  assert.ok(Math.abs(s.estimate - expected) < 1e-9);
+});
+
+test('recentMistakes leaves out entries with no mistake and no failing step', () => {
+  const rows = [
+    row({ question_id: 'q1', session_id: 's1', result: 'wrong', mistake_id: 'M1', failing_step_id: null, answered_at: at(0), received_at: at(0) }),
+    row({ question_id: 'q2', session_id: 's1', result: 'wrong', mistake_id: null, failing_step_id: 'S2', answered_at: at(0, 1), received_at: at(0, 1) }),
+    row({ question_id: 'q3', session_id: 's1', result: 'wrong', mistake_id: null, failing_step_id: null, answered_at: at(0, 2), received_at: at(0, 2) })
+  ];
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  assert.deepEqual(s.recentMistakes, [
+    { failingStepId: 'S2', count: 1 },
+    { mistakeId: 'M1', count: 1 }
+  ]);
+});
+
+test('fade never raises an estimate that is already below pInit', () => {
+  const rows = [row({ question_id: 'q1', session_id: 's1', result: 'wrong', answered_at: at(0), received_at: at(0) })];
+  const s = computeNodeSummaries(rows, { now: now(22) })['POW-9.04'];
+  const below = bktUpdate(masteryConfig.bkt.pInit, false); // < pInit
+  assert.ok(below < masteryConfig.bkt.pInit);
+  assert.equal(s.estimate, below); // unchanged, not raised to pInit
+});
+
+test('an answer later than now is counted at now, not dropped', () => {
+  const rows = [
+    row({ session_id: 's1', question_id: 'q-future', phase: 'round', slot: 'node', band: 'standard', answered_at: at(10), received_at: at(10) }),
+    ...learnedRows('s1', 0).slice(0, 4)
+  ];
+  const s = computeNodeSummaries(rows, { now: now(1) })['POW-9.04'];
+  assert.equal(s.level, 1);
+});
+
 test('loadLearnerAnswers reads every page when there are more than 1000 rows', async () => {
   const TOTAL = 2500;
   const calls = [];
+  const orderCols = [];
   const fakeClient = {
     from(table) {
       assert.equal(table, 'learner_node_answers');
+      const query = {
+        order(col) {
+          orderCols.push(col);
+          return query;
+        },
+        async range(from, to) {
+          calls.push([from, to]);
+          const data = [];
+          for (let i = from; i <= to && i < TOTAL; i++) data.push({ id: `row-${i}` });
+          return { data, error: null };
+        }
+      };
       return {
         select() {
           return {
             eq(field, value) {
               assert.equal(field, 'learner_id');
               assert.equal(value, 'learner-1');
-              return {
-                order(col) {
-                  assert.equal(col, 'answered_at');
-                  return {
-                    async range(from, to) {
-                      calls.push([from, to]);
-                      const data = [];
-                      for (let i = from; i <= to && i < TOTAL; i++) data.push({ id: `row-${i}` });
-                      return { data, error: null };
-                    }
-                  };
-                }
-              };
+              return query;
             }
           };
         }
@@ -351,4 +511,5 @@ test('loadLearnerAnswers reads every page when there are more than 1000 rows', a
     [1000, 1999],
     [2000, 2999]
   ]);
+  assert.deepEqual([...new Set(orderCols)], ['answered_at', 'id']);
 });
