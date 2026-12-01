@@ -1,4 +1,6 @@
 import { listLessonChoices, resolveNextTask } from '../services/nextTaskService.js';
+import { recommendNodeTask } from '../services/nodeRecommenderService.js';
+import { parseGradeNumber } from '../../utils/complexityBands.js';
 import { User } from '../../models/User.js';
 
 const getUserId = (req) => req.user?.id || null;
@@ -18,6 +20,12 @@ const getUserGrade = async (req) => {
   }
 };
 
+// Mutable so tests can stub a resolver without touching the database.
+export const nextTaskResolvers = {
+  recommendNodeTask,
+  resolveNextTask
+};
+
 export const getNextTask = async (req, res) => {
   try {
     const userId = getUserId(req);
@@ -28,7 +36,12 @@ export const getNextTask = async (req, res) => {
       return res.status(400).json({ error: 'Grade not set for user' });
     }
 
-    const result = await resolveNextTask(userId, grade);
+    // Grades 7-9 run on concept-brain nodes; every other grade keeps the old path.
+    const gradeNumber = parseGradeNumber(grade);
+    const isGrade7to9 = Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9;
+    const result = isGrade7to9
+      ? await nextTaskResolvers.recommendNodeTask(userId, gradeNumber)
+      : await nextTaskResolvers.resolveNextTask(userId, grade);
     res.json(result);
   } catch (error) {
     console.error('Error resolving next task:', error);

@@ -52,6 +52,12 @@ function ladder(familyId) {
   return NODES.filter((n) => n.familyId === familyId).sort(byLevel);
 }
 
+// Every node in file order (nodes.json is generated already sorted). Used as the
+// placeholder "school order" until Stiano adds a real school-order number.
+function allNodes() {
+  return NODES.slice();
+}
+
 function filterType(list, opts) {
   const type = opts && opts.type;
   return type ? list.filter((e) => e.type === type) : list.slice();
@@ -129,6 +135,7 @@ export {
   getNode,
   getFamily,
   ladder,
+  allNodes,
   prerequisites,
   dependents,
   allPrerequisites,

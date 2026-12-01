@@ -6,11 +6,11 @@ import { LearnerPage } from '@/components/layout/LearnerPage'
 import { WelcomeHeader } from '@/components/learner/WelcomeHeader'
 import { SubjectNavigation } from '@/components/learner/SubjectNavigation'
 import { DailyExerciseCard } from '@/components/learner/DailyExerciseCard'
-import { QuestNextCard, type NextTaskResponse } from '@/components/learner/QuestNextCard'
+import { QuestNextCard, type NextTaskResponse, type NextNodeTask } from '@/components/learner/QuestNextCard'
 import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
-import { usesQuestNavigation } from '@/lib/complexityBands'
+import { usesQuestNavigation, parseGradeNumber } from '@/lib/complexityBands'
 
 type ProgressReport = {
   learner: { name?: string | null; grade?: string | null; email?: string | null }
@@ -42,12 +42,14 @@ type ProgressReport = {
 export const LearnerDashboard = () => {
   const user = useAuthStore((s) => s.user)
   const questNav = usesQuestNavigation(user?.grade)
+  const gradeNumber = parseGradeNumber(user?.grade)
+  const isGrade7to9 = Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9
   const [report, setReport] = useState<ProgressReport | null>(null)
   const [reportError, setReportError] = useState<string | null>(null)
   const [loadingReport, setLoadingReport] = useState(true)
-  const [nextTask, setNextTask] = useState<NextTaskResponse | null>(null)
+  const [nextTask, setNextTask] = useState<NextTaskResponse | NextNodeTask | null>(null)
   const [nextTaskError, setNextTaskError] = useState<string | null>(null)
-  const [loadingNextTask, setLoadingNextTask] = useState(questNav)
+  const [loadingNextTask, setLoadingNextTask] = useState(questNav || isGrade7to9)
 
   useEffect(() => {
     if (questNav) {
@@ -76,13 +78,13 @@ export const LearnerDashboard = () => {
   }, [])
 
   useEffect(() => {
-    if (!questNav) return
+    if (!questNav && !isGrade7to9) return
     let cancelled = false
     const load = async () => {
       setLoadingNextTask(true)
       setNextTaskError(null)
       try {
-        const data = (await api.learner.getNextTask()) as NextTaskResponse
+        const data = (await api.learner.getNextTask()) as NextTaskResponse | NextNodeTask
         if (!cancelled) setNextTask(data)
       } catch (err) {
         if (!cancelled) {
@@ -97,7 +99,7 @@ export const LearnerDashboard = () => {
     return () => {
       cancelled = true
     }
-  }, [questNav])
+  }, [questNav, isGrade7to9])
 
   const handlePrintReport = () => {
     window.print()
@@ -118,6 +120,15 @@ export const LearnerDashboard = () => {
                 </div>
               ) : (
                 <>
+                  {isGrade7to9 ? (
+                    <div className="space-y-3 sm:space-y-[calc(16_*_var(--ev-s))] mb-4">
+                      <QuestNextCard
+                        data={nextTask}
+                        loading={loadingNextTask}
+                        error={nextTaskError}
+                      />
+                    </div>
+                  ) : null}
                   <WelcomeHeader />
                   <SubjectNavigation />
                   <DailyExerciseCard />
