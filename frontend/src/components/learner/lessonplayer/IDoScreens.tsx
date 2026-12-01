@@ -23,6 +23,15 @@ interface Props {
   dockEl: HTMLElement | null
   onNext: () => void
   onBack: () => void
+  onAnswer?: (info: {
+    screenId: string | undefined
+    pos: number
+    prompt: string
+    typedAnswer: string
+    result: 'correct' | 'wrong'
+    attemptNumber: number
+    timeMs: number
+  }) => void
 }
 
 const isIdx = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
@@ -57,8 +66,9 @@ const FAST_MS = 4000
 /** How long the gentle "read the top line again" highlight stays. */
 const REREAD_MS = 5000
 
-export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props) {
+export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswer }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
+  const answerT0 = useRef(performance.now())
   const [say, setSay] = useState(screen.instruction)
   const [tapped, setTapped] = useState<string[]>([])
   const [revealed, setRevealed] = useState(0)
@@ -392,6 +402,15 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props
                       const firstAnswer = !r || r.row.first === 'none'
                       if (r && firstAnswer) log({ first: c.ok ? 'correct' : c.lure ? 'lure' : 'other-wrong', firstTapMs: r.row.firstTapMs ?? ms })
                       setPicked(i)
+                      onAnswer?.({
+                        screenId: screen.id,
+                        pos,
+                        prompt: screen.check?.question ?? screen.instruction,
+                        typedAnswer: c.t,
+                        result: c.ok ? 'correct' : 'wrong',
+                        attemptNumber: wrongSeen.size + 1,
+                        timeMs: Math.round(performance.now() - answerT0.current),
+                      })
                       if (!c.ok) {
                         log({ wrong: (rec.current?.row.wrong ?? 0) + 1 })
                         setWrongSeen((w) => new Set(w).add(i))

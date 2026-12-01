@@ -24,6 +24,7 @@ import { getLearnerPath } from '../controllers/pathController.js';
 import { getPathNext, getPathMap, postPathRound, postPathReview, postPathWhy } from '../controllers/stepPathController.js';
 import { getRewards } from '../controllers/rewardsController.js';
 import { registerLearner, loginLearner, refreshToken } from '../controllers/authController.js';
+import { postAnswers } from '../controllers/answerController.js';
 import { authenticate, requireRole } from '../../middleware/auth.js';
 import { subscriptionGate } from '../../middleware/subscriptionGate.js';
 import { authLimiter } from '../../middleware/rateLimiter.js';
@@ -41,6 +42,7 @@ router.get('/health', (req, res) => {
 
 // Authenticated learner routes
 router.use(authenticate, requireRole('learner'), subscriptionGate);
+router.post('/answers', postAnswers);
 
 // Learner model / adaptive
 router.get('/profile', getLearnerProfile);

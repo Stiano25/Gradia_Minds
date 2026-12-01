@@ -15,6 +15,7 @@ import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
+import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 
 interface Props {
   node: PlayerNode
@@ -171,6 +172,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     sessionStarted.current = true
     startSession(node.nodeId, loadMs)
   }, [node.nodeId, loadMs])
+  useEffect(() => startAnswerQueue(), [])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -300,6 +302,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           dockEl={dockEl}
           onNext={p.nextIDo}
           onBack={p.prevIDo}
+          onAnswer={p.recordIDoAnswer}
         />
       )}
 
