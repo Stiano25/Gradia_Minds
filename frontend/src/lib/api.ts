@@ -263,6 +263,7 @@ class ApiClient {
       if (
         response.status === 402 &&
         endpoint.startsWith('/learner/') &&
+        endpoint !== '/learner/answers' &&
         typeof window !== 'undefined'
       ) {
         window.dispatchEvent(new Event('subscription:required'));

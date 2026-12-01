@@ -513,9 +513,15 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       qr.at = performance.now()
       qr.attempt = 1
     }
-    const attempt = qr.attempt
+    const stateAttempt =
+      opts.phase === 'round'
+        ? (s.round?.attempt ?? 0) + 1
+        : opts.phase === 'we_do' || opts.phase === 'practise'
+          ? s.weMisses + 1
+          : 1
+    const attempt = Math.max(qr.attempt, stateAttempt)
     const timeMs = capMs(performance.now() - qr.at)
-    qr.attempt += 1
+    qr.attempt = attempt + 1
     qr.at = performance.now()
     void recordAnswer({
       session_id: sessionId,

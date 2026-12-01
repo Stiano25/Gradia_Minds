@@ -115,3 +115,58 @@ test('a database error returns a 500 so the device keeps the answers and retries
 
   assert.equal(statusCode, 500);
 });
+
+test('attempt_number above smallint is rejected', () => {
+  const r = validateAnswer('learner-1', goodItem({ attempt_number: 32768 }));
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'invalid attempt_number');
+});
+
+test('time_ms above 3600000 is rejected', () => {
+  const r = validateAnswer('learner-1', goodItem({ time_ms: 3600001 }));
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'invalid time_ms');
+});
+
+test('round_number outside 0..2147483647 is rejected', () => {
+  assert.equal(validateAnswer('learner-1', goodItem({ round_number: -1 })).ok, false);
+  assert.equal(validateAnswer('learner-1', goodItem({ round_number: 2147483648 })).ok, false);
+});
+
+test('position_in_round outside 0..32767 is rejected', () => {
+  assert.equal(validateAnswer('learner-1', goodItem({ position_in_round: -1 })).ok, false);
+  assert.equal(validateAnswer('learner-1', goodItem({ position_in_round: 32768 })).ok, false);
+});
+
+test('tapped_line over 200 characters is rejected', () => {
+  const r = validateAnswer('learner-1', goodItem({ tapped_line: 'x'.repeat(201) }));
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'invalid tapped_line');
+});
+
+test('a text field containing the NUL character is rejected', () => {
+  const r = validateAnswer('learner-1', goodItem({ question_prompt: 'bad\u0000char' }));
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, 'invalid question_prompt');
+});
+
+test('answered_at must be a full ISO datetime and is normalised to UTC', () => {
+  assert.equal(validateAnswer('learner-1', goodItem({ answered_at: '2026-12-01 10:00:00' })).ok, false);
+  const r = validateAnswer('learner-1', goodItem({ answered_at: '2026-12-01T10:00:00+03:00' }));
+  assert.equal(r.ok, true);
+  assert.equal(r.row.answered_at, '2026-12-01T07:00:00.000Z');
+});
+
+test('two items with the same client_answer_id are de-duplicated and reported once', async () => {
+  const logic = validateAnswers('learner-1', [goodItem(), goodItem({ typed_answer: '26' })]);
+  assert.equal(logic.rows.length, 1);
+  assert.deepEqual(logic.rows.map((r) => r.client_answer_id), ['aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa']);
+  assert.deepEqual(logic.rejected, []);
+
+  const handler = createAnswerHandler(async () => {});
+  const { body } = await run(handler, {
+    user: { id: 'learner-1' },
+    body: { answers: [goodItem(), goodItem({ typed_answer: '26' })] },
+  });
+  assert.deepEqual(body.saved, ['aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa']);
+});

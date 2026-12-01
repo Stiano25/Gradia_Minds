@@ -149,20 +149,24 @@ export async function recordAnswer(input: AnswerInput): Promise<void> {
   void flush()
 }
 
-/** Send one batch (at most BATCH_SIZE) for the logged-in learner. One send at a time. */
+/** Send batches (at most BATCH_SIZE each) for the logged-in learner. One send at a time. */
 export async function flush(): Promise<void> {
   if (sending) return
   const userId = await currentUserId()
   if (!userId) return
-  const waiting = readStored(userId)
-  if (!waiting.length) return
-  const batch = waiting.slice(0, BATCH_SIZE)
   sending = true
   try {
     const { api } = await import('@/lib/api')
-    const reply = await api.learner.saveAnswers(batch)
-    const acked = acknowledgedIds(reply)
-    writeStored(userId, removeAcknowledged(readStored(userId), acked))
+    // Drain the queue: keep sending while the last reply made progress.
+    while (true) {
+      const waiting = readStored(userId)
+      if (!waiting.length) break
+      const batch = waiting.slice(0, BATCH_SIZE)
+      const reply = await api.learner.saveAnswers(batch)
+      const acked = acknowledgedIds(reply)
+      writeStored(userId, removeAcknowledged(readStored(userId), acked))
+      if (!acked.length) break
+    }
   } catch {
     // offline, 401, 402, 404, 429, 500 or a network error: keep everything and retry later.
   } finally {

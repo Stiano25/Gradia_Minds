@@ -68,7 +68,8 @@ const REREAD_MS = 5000
 
 export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswer }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
-  const answerT0 = useRef(performance.now())
+  const tryCountRef = useRef(0)
+  const checkT0Ref = useRef<number | null>(null)
   const [say, setSay] = useState(screen.instruction)
   const [tapped, setTapped] = useState<string[]>([])
   const [revealed, setRevealed] = useState(0)
@@ -306,6 +307,10 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
   const showCheck = !!screen.check && (!screen.join || bounced) && resultStage < 2
   const eqProps = { size, hl, tapRole, onTap: onTapPart, onWrong: onWrongPart, rings: new Set(tapped) }
 
+  useEffect(() => {
+    if (showCheck && checkT0Ref.current === null) checkT0Ref.current = performance.now()
+  }, [showCheck])
+
   return (
     <section
       className="tl-root"
@@ -402,15 +407,19 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                       const firstAnswer = !r || r.row.first === 'none'
                       if (r && firstAnswer) log({ first: c.ok ? 'correct' : c.lure ? 'lure' : 'other-wrong', firstTapMs: r.row.firstTapMs ?? ms })
                       setPicked(i)
+                      const timeMs = Math.round(performance.now() - (checkT0Ref.current ?? performance.now()))
+                      const attemptNumber = tryCountRef.current + 1
                       onAnswer?.({
                         screenId: screen.id,
                         pos,
                         prompt: screen.check?.question ?? screen.instruction,
                         typedAnswer: c.t,
                         result: c.ok ? 'correct' : 'wrong',
-                        attemptNumber: wrongSeen.size + 1,
-                        timeMs: Math.round(performance.now() - answerT0.current),
+                        attemptNumber,
+                        timeMs,
                       })
+                      tryCountRef.current = attemptNumber
+                      checkT0Ref.current = performance.now()
                       if (!c.ok) {
                         log({ wrong: (rec.current?.row.wrong ?? 0) + 1 })
                         setWrongSeen((w) => new Set(w).add(i))

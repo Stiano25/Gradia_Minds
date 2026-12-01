@@ -8,6 +8,6 @@ export const saveAnswers = async (rows) => {
   const { getDbClient } = await import('../../config/supabase.js');
   const { error } = await getDbClient()
     .from(TABLE)
-    .upsert(rows, { onConflict: 'learner_id,client_answer_id' });
+    .upsert(rows, { onConflict: 'learner_id,client_answer_id', ignoreDuplicates: true });
   if (error) throw error;
 };
