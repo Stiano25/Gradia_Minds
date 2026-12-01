@@ -1,0 +1,106 @@
+// Run: node --experimental-strip-types src/pages/learner/player/roundPlan.check.mjs  (from frontend/)
+import assert from 'node:assert/strict'
+import { planRound, parseNodeId, scoreRoundAnswer } from './roundPlan.ts'
+
+const practised = (nodeId, lastReviewedAt = null) => ({ nodeId, lastPractisedAt: 1000, lastReviewedAt })
+
+// parseNodeId reads family and grade from the node id
+assert.deepEqual(parseNodeId('POW-9.04'), { family: 'POW', grade: 9 })
+assert.equal(parseNodeId('nope'), null)
+
+// First round: all 5 from this lesson
+{
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 1,
+    practised: [practised('FRAC-7.02')],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'INT-9.02'],
+    random: () => 0.5,
+  })
+  assert.equal(plan.length, 5)
+  assert.ok(plan.every((s) => s.kind === 'node' && s.nodeId === 'POW-9.04'))
+}
+
+// Second round: 3 node + 1 review + 1 probe
+{
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [practised('FRAC-7.02')],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'INT-9.02'],
+    random: () => 0.5,
+  })
+  assert.deepEqual(plan.map((s) => s.kind).sort(), ['node', 'node', 'node', 'probe', 'review'])
+  assert.deepEqual(plan[0], { kind: 'node', nodeId: 'POW-9.04' })
+  assert.equal(plan.find((s) => s.kind === 'review').nodeId, 'FRAC-7.02')
+  assert.equal(plan.find((s) => s.kind === 'probe').nodeId, 'INT-9.02')
+}
+
+// Review picks the one reviewed longest ago (never reviewed comes first)
+{
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [practised('FRAC-7.02', 500), practised('WHL-7.15', null)],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'WHL-7.15'],
+    random: () => 0.5,
+  })
+  assert.equal(plan.find((s) => s.kind === 'review').nodeId, 'WHL-7.15')
+}
+
+// No probe candidate but two practised lessons: the probe slot becomes a second review from a different lesson
+{
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [practised('FRAC-7.02'), practised('WHL-7.15')],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'WHL-7.15'], // both grade 7, so no grade-9 probe
+    random: () => 0.5,
+  })
+  const reviews = plan.filter((s) => s.kind === 'review')
+  assert.equal(reviews.length, 2)
+  assert.equal(new Set(reviews.map((s) => s.nodeId)).size, 2)
+  assert.equal(plan.filter((s) => s.kind === 'probe').length, 0)
+  assert.equal(plan.filter((s) => s.kind === 'node').length, 3)
+}
+
+// One practised lesson, no probe candidate: 4 node + 1 review
+{
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [practised('FRAC-7.02')],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02'],
+    random: () => 0.5,
+  })
+  assert.equal(plan.filter((s) => s.kind === 'review').length, 1)
+  assert.equal(plan.filter((s) => s.kind === 'node').length, 4)
+  assert.equal(plan.filter((s) => s.kind === 'probe').length, 0)
+}
+
+// No practised and no playable probe: every slot falls back to this lesson
+{
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [],
+    playableNodeIds: ['POW-9.04'],
+    random: () => 0.5,
+  })
+  assert.ok(plan.every((s) => s.kind === 'node' && s.nodeId === 'POW-9.04'))
+}
+
+// Extra questions never land in position 1 (many random seeds)
+for (let i = 0; i < 200; i++) {
+  const plan = planRound({
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [practised('FRAC-7.02')],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'INT-9.02'],
+    random: Math.random,
+  })
+  assert.equal(plan[0].kind, 'node')
+}
+
+// Score rule: a missed probe is left out of both score and total
+assert.deepEqual(scoreRoundAnswer('node', true), { score: 1, total: 1 })
+assert.deepEqual(scoreRoundAnswer('node', false), { score: 0, total: 1 })
+assert.deepEqual(scoreRoundAnswer('review', true), { score: 1, total: 1 })
+assert.deepEqual(scoreRoundAnswer('review', false), { score: 0, total: 1 })
+assert.deepEqual(scoreRoundAnswer('probe', true), { score: 1, total: 1 })
+assert.deepEqual(scoreRoundAnswer('probe', false), { score: 0, total: 0 })
+
+console.log('roundPlan sanity check OK')

@@ -16,6 +16,7 @@ import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
+import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
 
 interface Props {
   node: PlayerNode
@@ -172,7 +173,14 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     sessionStarted.current = true
     startSession(node.nodeId, loadMs)
   }, [node.nodeId, loadMs])
-  useEffect(() => startAnswerQueue(), [])
+  useEffect(() => {
+    const stopAnswers = startAnswerQueue()
+    const stopCheckins = startCheckinQueue()
+    return () => {
+      stopAnswers()
+      stopCheckins()
+    }
+  }, [])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -191,11 +199,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
   const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
   const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
-  const ext = p.round?.inExt ? p.round.ext : null
-  const curQ = ext ? ext.q : p.round?.current
-  const curKeys = ext ? ext.node.keys : node.keys
-  const prereqHas = p.hasBundle(node.prereqNodeId)
-  const nextHas = p.hasBundle(node.nextNodeId)
+  const slot = p.round?.plan?.[p.round.idx]
+  const isExtra = !!slot && slot.kind !== 'node'
+  const qNode = isExtra && slot ? p.extraNodes[slot.nodeId] : node
+  const curQ = p.round?.current
+  const curKeys = qNode ? qNode.keys : node.keys
   const friendly = (t: string | null | undefined, id: string | null | undefined) =>
     t && !/^ROOT/i.test(t) ? t : id && !/^ROOT/i.test(id) && prereqEntry(id)?.title ? prereqEntry(id)?.title : 'an earlier skill'
   const fixing = p.phase === 'round' && p.round?.status === 'revealed' && !!p.fix
@@ -208,7 +216,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const routeAt = nScreens
     ? p.phase === 'intro' ? 0
       : p.phase === 'iDo' ? p.iDoShown - 1
-      : p.phase === 'youDo' ? nScreens
+      : p.phase === 'hardestLine' || p.phase === 'youDo' ? nScreens
       : p.phase === 'confirm' || p.phase === 'weDo' || p.phase === 'practice' ? nScreens + 1
       : nScreens + 2
     : Math.round((p.progress / 100) * (routeStops - 1))
@@ -362,7 +370,35 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         </section>
       )}
 
-      {p.phase === 'youDo' && (
+      {p.phase === 'hardestLine' && (
+        <section>
+          <h2 className="text-xl font-semibold">Tap the step that was hardest to follow.</h2>
+          <ol className="mt-3 space-y-2">
+            {node.steps.map((st, i) => (
+              <li key={st.id}>
+                <button
+                  type="button"
+                  className="flex min-h-[44px] w-full items-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-base font-semibold text-[#14111F] active:bg-[#E7F9EE]"
+                  onClick={() => p.tapHardestLine(st.id)}
+                >
+                  Step {i + 1}: {pp(st.label)}
+                </button>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                className="flex min-h-[44px] w-full items-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-base font-semibold text-[#14111F] active:bg-[#E7F9EE]"
+                onClick={() => p.tapHardestLine(null)}
+              >
+                All clear
+              </button>
+            </li>
+          </ol>
+        </section>
+      )}
+
+      {p.phase === 'youDo' && !p.confidencePending && (
         <section>
           <div className="tl-instrrow">
             <GlossLine text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} />
@@ -389,6 +425,35 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </button>
             </Dock>
           )}
+        </section>
+      )}
+
+      {p.phase === 'youDo' && p.confidencePending && (
+        <section>
+          <h2 className="text-xl font-semibold">How sure are you?</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
+              onClick={() => p.submitConfidence(1)}
+            >
+              {'\u2605'} Not sure
+            </button>
+            <button
+              type="button"
+              className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
+              onClick={() => p.submitConfidence(2)}
+            >
+              {'\u2605\u2605'} Quite sure
+            </button>
+            <button
+              type="button"
+              className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
+              onClick={() => p.submitConfidence(3)}
+            >
+              {'\u2605\u2605\u2605'} Very sure
+            </button>
+          </div>
         </section>
       )}
 
@@ -461,19 +526,17 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         </section>
       )}
 
-      {p.phase === 'round' && p.round && curQ && (
+      {p.phase === 'round' && p.round && curQ && qNode && (
         <section>
           <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
-            {ext
-              ? `${ext.kind === 'probe' ? 'Probe' : 'Review'}: ${pp(ext.node.title)}`
-              : `Question ${p.round.idx + 1} of ${p.roundSize}`}
+            Question {p.round.idx + 1} of {p.roundSize}
           </h2>
           <p className="mb-3 mt-1 whitespace-pre-line text-lg">{pp(curQ.prompt)}</p>
           {fixing ? (
             <FixWalk fix={p.fix as Fix} />
           ) : (
             <AnswerInput
-              key={ext ? 'ext' : curQ.id}
+              key={curQ.id}
               value={p.input}
               onChange={p.setInput}
               onSubmit={p.submit}
@@ -497,11 +560,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           {p.locked && !(fixing && !fixDone) && (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
-                {!ext && p.round.idx + 1 >= p.roundSize && p.round.ext?.kind !== 'probe'
-                  ? 'See results'
-                  : ext && ext.kind === 'probe'
-                    ? 'See results'
-                    : 'Next'}
+                {p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'}
               </button>
               {p.practiceAvailable && (
                 <button type="button" className={secondary} onClick={p.startPractice}>
@@ -551,7 +610,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       {p.phase === 'summary' && (
         <section>
           <h2 className="text-2xl font-semibold">
-            {p.round ? p.round.score : 0} out of {p.roundSize}
+            {p.round ? p.round.score : 0} out of {p.round ? p.round.total : p.roundSize}
           </h2>
           {p.round && (
             <p className="mt-2 text-base">
@@ -585,26 +644,29 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </ul>
             </div>
           )}
-          {p.carry === 'probe' && (
-            <p className="mt-4 text-base">
-              {nextHas
-                ? `Strong round. Next round has one question from ${pp(node.nextNodeTitle ?? 'the next lesson')}.`
-                : node.nextNodeTitle
-                  ? `Next up: ${pp(node.nextNodeTitle)}. Coming soon.`
-                  : null}
-            </p>
-          )}
-          {p.carry === 'review' && (
-            <p className="mt-4 text-base">
-              {prereqHas
-                ? `Next round starts with a quick review of ${friendly(node.prereqTitle, node.prereqNodeId)}.`
-                : `Review of ${friendly(node.prereqTitle, node.prereqNodeId)} is coming soon.`}
-            </p>
+          {p.roundCount === 1 && !p.roundCheckinAsked && (
+            <div className="mt-4">
+              <h3 className="text-base font-semibold">How was this round?</h3>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {(['too_easy', 'just_right', 'too_hard'] as const).map((rating) => (
+                  <button
+                    key={rating}
+                    type="button"
+                    className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
+                    onClick={() => p.submitRoundCheckin(rating)}
+                  >
+                    {rating === 'too_easy' ? 'Too easy' : rating === 'just_right' ? 'Just right' : 'Too hard'}
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
           <Dock el={dockEl}>
-            <button type="button" className={primary} onClick={p.another}>
-              Another round
-            </button>
+            {!(p.roundCount === 1 && !p.roundCheckinAsked) && (
+              <button type="button" className={primary} onClick={p.another}>
+                Another round
+              </button>
+            )}
             <Link to="/learner/player" className={secondary}>
               Back
             </Link>

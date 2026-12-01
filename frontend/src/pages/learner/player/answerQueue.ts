@@ -25,8 +25,8 @@ export interface AnswerRecord {
   mistake_id: string | null
   failing_step_id: string | null
   time_ms: number | null
-  confidence_stars: null
-  tapped_line: null
+  confidence_stars: number | null
+  tapped_line: string | null
   round_number: number | null
   position_in_round: number | null
   answered_at: string

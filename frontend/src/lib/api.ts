@@ -577,6 +577,11 @@ class ApiClient {
         method: 'POST',
         body: JSON.stringify({ answers }),
       }),
+    saveRoundCheckins: (checkins: unknown[]) =>
+      this.request<{ saved: string[]; rejected: { clientCheckinId: string | null; reason: string }[] }>('/learner/round-checkins', {
+        method: 'POST',
+        body: JSON.stringify({ checkins }),
+      }),
     getLesson: (lessonId: string) =>
       this.request<LearnerLessonPlayerData>(`/learner/lessons/${encodeURIComponent(lessonId)}`),
     startLesson: (lessonId: string) =>
