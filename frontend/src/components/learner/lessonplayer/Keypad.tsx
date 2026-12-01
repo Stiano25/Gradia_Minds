@@ -50,6 +50,7 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
     'h-11 min-h-[44px] min-w-[44px] md:h-12 rounded-xl border border-gray-200 bg-white text-lg font-semibold text-[#14111F] active:bg-[#E7F9EE] disabled:opacity-50'
 
   return (
+    <div>
     <div className="grid grid-cols-5 gap-2" role="group" aria-label="Keypad">
       {DIGITS.map((d) => (
         <button key={d} type="button" disabled={disabled} className={btn} onClick={() => add(d)}>
@@ -64,10 +65,11 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
             type="button"
             disabled={disabled}
             aria-label={e.aria}
-            className={`${btn} bg-[#E7F9EE]`}
+            className={e.id === 'caret' ? `${btn} flex flex-col items-center justify-center !border-[#C99A06] !bg-[#FFC81E] font-extrabold leading-none` : `${btn} bg-[#E7F9EE]`}
             onClick={e.action}
           >
             {e.label}
+            {e.id === 'caret' && <span className="mt-0.5 text-[10px] font-bold leading-none">power</span>}
           </button>
         ))}
       {letters.map((l) => (
@@ -91,6 +93,7 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
       >
         ⌫
       </button>
+    </div>
     </div>
   )
 }

@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
-import { buildRoundHint } from './hint'
+import { useAuthStore } from '@/store/useAuthStore'
+import { usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
+import { verifiedWorkedSteps } from './workedSteps'
+import { firstMissLead, leadText } from './firstMissLead'
+import type { Lead } from './firstMissLead'
 import { BANDS } from './types'
 import type { Band, PQ, PlayerIndexEntry, PlayerNode, WeDoItem } from './types'
 
@@ -18,6 +22,21 @@ export interface Feedback {
   text: string
   did?: string
   wrote?: string
+  /** First miss in a typed question: the handwritten teacher's note (kind 'wrong' only). */
+  lead?: Lead
+}
+
+/** The "Let's fix it" walkthrough shown instead of a plain reveal. idx = screens shown; one past the last step is the answer screen. */
+export interface Fix {
+  stepId: string | null
+  did?: string
+  text?: string
+  /** One screen each. label is the short title; lines are the worked lines with the real numbers (when known). */
+  steps: { id: string; label: string; lines?: string[] }[]
+  /** Index in steps of the step where the learner slipped, or -1. */
+  slipIdx: number
+  answer: string
+  idx: number
 }
 
 export interface RoundState {
@@ -179,6 +198,179 @@ interface S {
   auto: boolean
   carry: ExtKind | null
   extNode: { kind: ExtKind; node: PlayerNode } | null
+  fix: Fix | null
+  /** Same walkthrough for the Together and Practise typed questions. */
+  weFix: Fix | null
+}
+
+// ---- Resume after refresh: this device only, never sent anywhere ----
+const RESUME_VERSION = 1
+const RESUME_PHASES: Phase[] = ['iDo', 'youDo', 'confirm', 'weDo', 'practice', 'round', 'stepDown']
+
+type RoundSnap = Omit<RoundState, 'current' | 'qs' | 'ext'> & { currentId: string | null; qIds: string[] }
+
+function resumeKey(nodeId: string): string {
+  let uid = 'anon'
+  try {
+    const id = useAuthStore.getState().user?.id
+    if (id !== undefined && id !== null) uid = String(id)
+  } catch {
+    /* ignore */
+  }
+  return `gradia-resume:v${RESUME_VERSION}:${uid}:${nodeId}`
+}
+
+/** Changes when the lesson content changes, so an old snapshot is ignored. */
+function nodeSig(node: PlayerNode): string {
+  return [
+    node.nodeId,
+    node.steps.map((x) => x.id).join(','),
+    node.iDoScreens?.length ?? node.iDo.lines.length,
+    node.weDo.length,
+    BANDS.map((b) => (node.bands[b] ?? []).map((q) => q.id).join(',')).join('/'),
+    node.youDoCheck.prompt,
+  ].join('|')
+}
+
+export function clearResume(nodeId: string) {
+  try {
+    localStorage.removeItem(resumeKey(nodeId))
+  } catch {
+    /* ignore */
+  }
+}
+
+function writeResume(node: PlayerNode, s: S) {
+  try {
+    // Nothing to resume at the start; a finished lesson starts again from the top.
+    if (s.phase === 'intro' || s.phase === 'summary') return clearResume(node.nodeId)
+    const r = s.round
+    if (r?.inExt) return // the probe/review question is not restored; keep the last main snapshot
+    const round = r ? { ...r, current: null, qs: [], ext: null, currentId: r.current?.id ?? null, qIds: r.qs.map((q) => q.id) } : null
+    const snap = {
+      v: RESUME_VERSION,
+      sig: nodeSig(node),
+      s: {
+        phase: s.phase,
+        iDoShown: s.iDoShown,
+        input: s.input,
+        feedback: s.feedback,
+        locked: s.locked,
+        activeStep: s.activeStep,
+        weIdx: s.weIdx,
+        weMisses: s.weMisses,
+        round,
+        roundCount: s.roundCount,
+        stepMisses: s.stepMisses,
+        lastBand: s.lastBand,
+        checked: s.checked,
+        confirmVia: s.confirmVia,
+        cursors: s.cursors,
+        practiceIdxs: s.practice ? s.practice.map((it) => node.weDo.indexOf(it)) : null,
+        practiceIdx: s.practiceIdx,
+        fix: s.fix,
+        weFix: s.weFix,
+      },
+    }
+    localStorage.setItem(resumeKey(node.nodeId), JSON.stringify(snap))
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Validated snapshot, or null when missing, corrupt, from another version or from different lesson content. */
+function readResume(node: PlayerNode): Partial<S> | null {
+  try {
+    const raw = localStorage.getItem(resumeKey(node.nodeId))
+    if (!raw) return null
+    const d = JSON.parse(raw) as { v?: unknown; sig?: unknown; s?: Record<string, unknown> }
+    if (!d || d.v !== RESUME_VERSION || d.sig !== nodeSig(node) || !d.s || typeof d.s !== 'object') return null
+    const x = d.s
+    const nat = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0
+    const isBand = (b: unknown): b is Band => typeof b === 'string' && (BANDS as string[]).includes(b)
+    const strOrNull = (v: unknown) => v === null || typeof v === 'string'
+    const counts = (o: unknown): o is Record<string, number> =>
+      !!o && typeof o === 'object' && Object.values(o as Record<string, unknown>).every(nat)
+    const phase = x.phase as Phase
+    if (!RESUME_PHASES.includes(phase)) return null
+    if (!nat(x.iDoShown) || x.iDoShown < 1 || !nat(x.weIdx) || !nat(x.weMisses) || !nat(x.roundCount) || !nat(x.practiceIdx)) return null
+    if (typeof x.input !== 'string' || typeof x.locked !== 'boolean' || typeof x.checked !== 'boolean') return null
+    if (!isBand(x.lastBand) || !strOrNull(x.activeStep) || !counts(x.stepMisses)) return null
+    if (x.confirmVia !== 'check' && x.confirmVia !== 'weDo') return null
+    const cur = x.cursors as Record<string, unknown> | null
+    if (!cur || !nat(cur.easy) || !nat(cur.standard) || !nat(cur.exam)) return null
+    const iDoTotal = node.iDoScreens?.length ?? node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
+    if (x.iDoShown > iDoTotal || x.weIdx >= Math.max(1, node.weDo.length)) return null
+
+    const fb = x.feedback as Feedback | null
+    if (fb !== null && (typeof fb !== 'object' || typeof fb.kind !== 'string' || typeof fb.text !== 'string')) return null
+    const okFix = (f: unknown): f is Fix | null => {
+      if (f === null) return true
+      const g = f as Fix
+      return !!g && typeof g === 'object' && Array.isArray(g.steps) && nat(g.idx) && typeof g.answer === 'string' && typeof g.slipIdx === 'number'
+    }
+    if (!okFix(x.fix) || !okFix(x.weFix)) return null
+
+    let round: RoundState | null = null
+    if (x.round) {
+      const rs = x.round as RoundSnap
+      const byId = new Map<string, PQ>()
+      for (const b of BANDS) for (const q of node.bands[b] ?? []) byId.set(q.id, q)
+      const qs = Array.isArray(rs.qIds) ? rs.qIds.map((id) => byId.get(id)) : []
+      const current = rs.currentId ? byId.get(rs.currentId) : undefined
+      if (!current || !qs.length || qs.some((q) => !q)) return null
+      if (!nat(rs.idx) || rs.idx >= ROUND_SIZE || !nat(rs.score) || !nat(rs.streak) || !nat(rs.missStreak) || !nat(rs.misses) || !nat(rs.worstMiss)) return null
+      if (!isBand(rs.band) || !isBand(rs.maxBand) || (rs.attempt !== 0 && rs.attempt !== 1)) return null
+      if (rs.status !== 'asking' && rs.status !== 'correct' && rs.status !== 'revealed') return null
+      if (!Array.isArray(rs.asked) || !Array.isArray(rs.failedSteps) || !counts(rs.missCounts)) return null
+      round = {
+        ...rs,
+        current,
+        qs: qs as PQ[],
+        ext: null,
+        inExt: false,
+        extDone: true,
+        lastTemplate: rs.lastTemplate ?? null,
+        lastMissStep: rs.lastMissStep ?? null,
+      } as RoundState
+    }
+    if ((phase === 'round' || phase === 'stepDown' || phase === 'practice') && !round) return null
+
+    let practice: WeDoItem[] | null = null
+    if (phase === 'practice') {
+      const idxs = x.practiceIdxs
+      if (!Array.isArray(idxs) || !idxs.length) return null
+      const items = idxs.map((i) => (nat(i) ? node.weDo[i] : undefined))
+      if (items.some((it) => !it)) return null
+      practice = items as WeDoItem[]
+      if (x.practiceIdx >= practice.length) return null
+    }
+
+    return {
+      phase,
+      iDoShown: x.iDoShown,
+      input: x.input,
+      feedback: fb,
+      locked: x.locked,
+      activeStep: x.activeStep as string | null,
+      weIdx: x.weIdx,
+      weMisses: x.weMisses,
+      round,
+      roundCount: x.roundCount,
+      stepMisses: x.stepMisses,
+      lastBand: x.lastBand,
+      checked: x.checked,
+      confirmVia: x.confirmVia,
+      cursors: { easy: cur.easy, standard: cur.standard, exam: cur.exam },
+      practice,
+      practiceIdx: x.practiceIdx,
+      fix: x.fix as Fix | null,
+      weFix: x.weFix as Fix | null,
+      auto: false,
+    }
+  } catch {
+    return null
+  }
 }
 
 const reducedMotion = () =>
@@ -199,7 +391,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const n = node.bands[b]?.length ?? 0
       return n ? Math.floor(Math.random() * n) : 0
     }
-    return {
+    const base: S = {
       phase: 'intro',
       iDoShown: 1,
       input: '',
@@ -221,8 +413,18 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       auto: false,
       carry: null,
       extNode: null,
+      fix: null,
+      weFix: null,
     }
+    const restored = readResume(node)
+    return restored ? { ...base, ...restored } : base
   })
+
+  // Save progress on this device so a refresh resumes where the learner was.
+  useEffect(() => {
+    writeResume(node, s)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s])
 
   useEffect(() => {
     save(node.nodeId, {
@@ -254,17 +456,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.carry, index])
 
-  const iDoTotal = node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
+  const iDoTotal = node.iDoScreens?.length ?? node.iDo.lines.length + (node.iDo.mistake ? 1 : 0)
   const set = (p: Partial<S>) => setS((prev) => ({ ...prev, ...p }))
 
   function stepIndexLabel(stepId: string | null): string {
     const i = node.steps.findIndex((x) => x.id === stepId)
     return i >= 0 ? `Check step ${i + 1}` : 'Have another look'
-  }
-
-  function stepHint(stepId: string | null): string {
-    const i = node.steps.findIndex((x) => x.id === stepId)
-    return i >= 0 ? `Check step ${i + 1}: ${node.steps[i].label.trim().replace(/[.\s]+$/, '')}.` : 'Have another look.'
   }
 
   function findMiss(input: string, q: { distractors: PQ['distractors']; form: string }, n: PlayerNode = node) {
@@ -275,6 +472,78 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const prereq =
       m?.prereqNodeId ?? n.steps.find((x) => x.id === stepId)?.prereq ?? n.prereqNodeId
     return { text: m?.feedback ?? stepIndexLabel(stepId), did: m?.did, stepId, prereq }
+  }
+
+  /** First-miss feedback: a handwritten note naming what the learner did, with this question's own numbers. */
+  function missFeedback(
+    q: { prompt: string; answer: string | null; accepted?: string[]; templateId?: string | null },
+    input: string,
+    miss: ReturnType<typeof findMiss>,
+    stepId: string | null,
+    n: PlayerNode = node
+  ): Feedback {
+    const did = miss?.did && usesOnlyKnownTokens(miss.did, q.prompt, input) ? miss.did : undefined
+    const lead = firstMissLead({
+      prompt: q.prompt,
+      wrote: input,
+      did,
+      matched: !!miss,
+      stepId,
+      steps: n.steps,
+      worked: verifiedWorkedSteps(q),
+      answer: q.answer,
+    })
+    return { kind: 'wrong', text: leadText(lead), wrote: input, lead }
+  }
+
+  /** Walkthrough for a revealed question. Wrong step comes from the learner's wrong input (distractor/mistake match), else the first-miss step. Mistake text is only kept when it uses numbers already on screen. */
+  function buildFix(input: string, q: PQ, n: PlayerNode, fallbackStep: string | null): Fix {
+    const d = q.distractors.find((x) => sameValue(x.value, input, q.form))
+    let m = d ? n.mistakes.find((x) => x.id === d.mistakeId) : undefined
+    const stepId = m?.stepId ?? d?.failingStep ?? fallbackStep
+    if (!m && stepId) m = n.mistakes.find((x) => x.stepId === stepId)
+    const safe = (t?: string | null) => (t && usesOnlyKnownTokens(t, q.prompt, input) ? t : undefined)
+    const worked = verifiedWorkedSteps(q)
+    const known = stepId && n.steps.some((x) => x.id === stepId) ? stepId : null
+    return {
+      stepId: known,
+      did: safe(m?.did),
+      text: safe(m?.feedback),
+      ...fixSteps(worked, known, n),
+      answer: q.answer,
+      idx: 1,
+    }
+  }
+
+  /** Steps and slipped-step index: the worked steps with the real numbers, else the lesson's general steps. */
+  function fixSteps(worked: ReturnType<typeof verifiedWorkedSteps>, stepId: string | null, n: PlayerNode) {
+    if (worked) {
+      const short = stepId ? stepId.split('/').pop() : undefined
+      return {
+        steps: worked.map((w, i) => ({ id: `w${i}`, label: w.title, lines: w.lines })),
+        slipIdx: short ? worked.findIndex((w) => w.stepId === short) : -1,
+      }
+    }
+    return {
+      steps: n.steps.map((x) => ({ id: x.id, label: x.label })),
+      slipIdx: stepId ? n.steps.findIndex((x) => x.id === stepId) : -1,
+    }
+  }
+
+  /** Walkthrough for a Together / Practise question the learner missed twice. Never a bare answer. */
+  function buildWeFix(item: WeDoItem): Fix {
+    const worked = verifiedWorkedSteps({ prompt: item.prompt, answer: item.answer, accepted: item.accepted })
+    const own = node.steps.find((x) => x.id === item.stepId)
+    if (worked) {
+      return { stepId: own?.id ?? null, ...fixSteps(worked, own?.id ?? null, node), answer: item.answer ?? '', idx: 1 }
+    }
+    return {
+      stepId: own?.id ?? null,
+      steps: own ? [{ id: own.id, label: own.label }] : node.steps.map((x) => ({ id: x.id, label: x.label })),
+      slipIdx: own ? 0 : -1,
+      answer: item.answer ?? '',
+      idx: 1,
+    }
   }
 
   function bumpStep(stepId: string | null, base: Record<string, number>) {
@@ -389,11 +658,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     }
   }
 
-  const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1, auto: !reducedMotion() }))
+  const begin = () => setS((p) => ({ ...p, phase: 'iDo', iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() }))
   const skipToRounds = () => setS((p) => newRound(p, p.lastBand))
   const continueFromConfirm = () => setS((p) => newRound(p, p.lastBand))
   const startRound = () => setS((p) => newRound(p, p.lastBand))
   const advanceIDo = (from: number) => {
+    if (node.iDoScreens) return from + 1
     const lines = node.iDo.lines
     let n = from + 1
     if (lines[from]?.kind === 'work') {
@@ -405,8 +675,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     if (s.iDoShown < iDoTotal) set({ iDoShown: advanceIDo(s.iDoShown) })
     else set({ phase: 'youDo', auto: false, input: '', feedback: null, locked: false, activeStep: null })
   }
+  const prevIDo = () => set({ iDoShown: Math.max(1, s.iDoShown - 1) })
+  /** Dev-only review: jump straight to I do screen n (1-based). Never wired to learner controls. */
+  const jumpIDo = (n: number) => set({ iDoShown: Math.min(Math.max(1, n), iDoTotal), auto: false })
   const showAllIDo = () => set({ iDoShown: iDoTotal, auto: false })
-  const replayIDo = () => set({ iDoShown: 1, auto: !reducedMotion() })
+  const replayIDo = () => set({ iDoShown: 1, auto: node.iDoScreens ? false : !reducedMotion() })
 
   useEffect(() => {
     if (s.phase !== 'iDo' || !s.auto || s.iDoShown >= iDoTotal) return
@@ -439,9 +712,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         findMiss(s.input, { distractors: c.distractors ?? [], form: c.form }) ??
         findMiss(s.input, { distractors: allDistractors, form: c.form })
       const stepId = miss?.stepId ?? first?.stepId ?? null
-      const text = miss?.text ?? 'Not quite. Let us work through it together.'
       set({
-        feedback: { kind: 'wrong', text, did: miss?.did, wrote: s.input },
+        feedback: missFeedback(c, s.input, miss, stepId),
         locked: true,
         activeStep: stepId,
         stepMisses: bumpStep(stepId, s.stepMisses),
@@ -459,11 +731,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
       if (misses >= 2) {
-        return set({ weMisses: misses, locked: true, feedback: { kind: 'reveal', text: `The answer is ${item.answer}.` }, stepMisses })
+        return set({ weMisses: misses, locked: true, feedback: null, weFix: buildWeFix(item), stepMisses })
       }
       return set({
         weMisses: misses,
-        feedback: { kind: 'wrong', text: stepHint(item.stepId), wrote: s.input },
+        feedback: missFeedback(item, s.input, null, item.stepId),
         activeStep: item.stepId,
         stepMisses,
       })
@@ -485,20 +757,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         if (r.attempt === 0) {
           tally(ext.node.nodeId, true)
           const m = findMiss(s.input, q, ext.node)
-          const h = buildRoundHint({
-            did: m?.did,
-            stepNumber: m ? ext.node.steps.findIndex((x) => x.id === m.stepId) + 1 : null,
-            stepLabel: m ? (ext.node.steps.find((x) => x.id === m.stepId)?.label ?? null) : null,
-            prompt: q.prompt,
-            wrongAnswer: s.input,
-          })
           return set({
             round: { ...r, attempt: 1 },
-            feedback: { kind: 'wrong', text: (m ? h.text : 'Not quite.') + ' Try once more.', did: m ? h.did : undefined, wrote: s.input },
+            feedback: missFeedback(q, s.input, m, m?.stepId ?? null, ext.node),
             input: '',
           })
         }
-        return set({ round: { ...r, status: 'revealed' }, feedback: { kind: 'reveal', text: `The answer is ${q.answer}.` }, locked: true })
+        return set({ round: { ...r, status: 'revealed' }, feedback: null, fix: buildFix(s.input, q, ext.node, null), locked: true })
       }
       if (res.status === 'correct') {
         if (r.attempt === 0) {
@@ -518,15 +783,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       if (r.attempt === 0) {
         const miss = findMiss(s.input, q)
+        const fb = missFeedback(q, s.input, miss, miss?.stepId ?? null)
+        if (fb.lead?.kind === 'sameValue') {
+          // Right value, wrong form ("stopped early"): not a maths slip. Another go on the same item, nothing counted against the learner.
+          return set({ round: { ...r, attempt: 1 }, feedback: fb, input: '' })
+        }
         const band = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
-        const si = miss?.stepId ? node.steps.findIndex((x) => x.id === miss.stepId) : -1
-        const hint = buildRoundHint({
-          did: miss?.did,
-          stepNumber: si >= 0 ? si + 1 : null,
-          stepLabel: si >= 0 ? node.steps[si].label : null,
-          prompt: q.prompt,
-          wrongAnswer: s.input,
-        })
         return set({
           round: {
             ...r,
@@ -540,7 +802,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
             lastMissStep: miss?.stepId ?? null,
           },
-          feedback: { kind: 'wrong', text: (miss ? hint.text : 'Not quite.') + ' Try once more.', did: miss ? hint.did : undefined, wrote: s.input },
+          feedback: fb,
           activeStep: miss?.stepId ?? null,
           stepMisses: bumpStep(miss?.stepId ?? null, s.stepMisses),
           prereqId: miss?.prereq ?? node.prereqNodeId,
@@ -549,7 +811,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       return set({
         round: { ...r, status: 'revealed' },
-        feedback: { kind: 'reveal', text: `The answer is ${q.answer}.` },
+        feedback: null,
+        fix: buildFix(s.input, q, node, r.lastMissStep),
         locked: true,
       })
     }
@@ -562,17 +825,18 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     if (s.phase === 'practice') {
       const i = s.practiceIdx + 1
       if (!s.practice || i >= s.practice.length) return backToRound()
-      return set({ practiceIdx: i, weMisses: 0, input: '', feedback: null, locked: false, activeStep: s.practice[i].stepId })
+      return set({ practiceIdx: i, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: s.practice[i].stepId })
     }
     if (s.phase === 'weDo') {
       const i = s.weIdx + 1
       if (i >= node.weDo.length) {
-        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', feedback: null, locked: false, activeStep: null })
+        return set({ phase: 'confirm', confirmVia: 'weDo', checked: true, input: '', feedback: null, weFix: null, locked: false, activeStep: null })
       }
-      return set({ weIdx: i, weMisses: 0, input: '', feedback: null, locked: false, activeStep: node.weDo[i].stepId })
+      return set({ weIdx: i, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: node.weDo[i].stepId })
     }
     if (s.phase === 'round' && s.round) {
       const r = s.round
+      if (s.fix) set({ fix: null })
       if (r.inExt && r.ext) {
         if (r.ext.kind === 'review') {
           return setS((p) => ({
@@ -609,7 +873,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   const startPractice = () => {
     const items = practiceItems()
     if (!items.length) return
-    set({ phase: 'practice', practice: items, practiceIdx: 0, weMisses: 0, input: '', feedback: null, locked: false, activeStep: items[0].stepId })
+    set({ phase: 'practice', practice: items, practiceIdx: 0, weMisses: 0, input: '', feedback: null, weFix: null, locked: false, activeStep: items[0].stepId })
   }
   function backToRound() {
     const q = s.round?.current
@@ -617,12 +881,24 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       phase: 'round',
       practice: null,
       practiceIdx: 0,
+      weFix: null,
       input: '',
       locked: true,
       activeStep: null,
-      feedback: q ? { kind: 'reveal', text: `The answer is ${q.answer}.` } : null,
+      feedback: null,
+      fix: q && s.fix ? { ...s.fix, idx: s.fix.steps.length + 1 } : null,
     })
   }
+  const fixNext = () =>
+    setS((p) =>
+      p.phase === 'weDo' || p.phase === 'practice'
+        ? p.weFix
+          ? { ...p, weFix: { ...p.weFix, idx: p.weFix.idx + 1 } }
+          : p
+        : p.fix
+          ? { ...p, fix: { ...p.fix, idx: p.fix.idx + 1 } }
+          : p
+    )
 
   const continueAfterStepDown = () => {
     if (s.round) setS((p) => proceed(p, p.round as RoundState))
@@ -651,10 +927,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     continueFromConfirm,
     startRound,
     nextIDo,
+    prevIDo,
+    jumpIDo,
     showAllIDo,
     setInput,
     submit,
     next,
+    fixNext,
     replayIDo,
     practiceAvailable,
     startPractice,

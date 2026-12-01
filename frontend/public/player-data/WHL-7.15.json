@@ -61,6 +61,341 @@
       "note": "216 is a common multiple, but not the lowest. 36 fits both and is smaller."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "lines": [
+        "LCM stands for Lowest Common Multiple. Next we take the three words one at a time."
+      ],
+      "big": [
+        [
+          {
+            "t": "Find the LCM of 12 and 18."
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "What is a multiple? Press the buttons.",
+      "reveal": [
+        {
+          "button": "Count in 12s",
+          "rows": [
+            [
+              {
+                "t": "12, 24, 36, 48, 60, 72"
+              }
+            ]
+          ],
+          "lines": [
+            "These are multiples of 12: what you get when you count in 12s."
+          ]
+        },
+        {
+          "button": "Count in 18s",
+          "rows": [
+            [
+              {
+                "t": "18, 36, 54, 72"
+              }
+            ]
+          ],
+          "lines": [
+            "These are multiples of 18."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Common means in both lists.",
+      "check": {
+        "question": "Which numbers are in both lists?",
+        "choices": [
+          {
+            "t": "36 and 72",
+            "ok": true,
+            "why": "Yes. 36 and 72 are in the list of 12s and in the list of 18s. They are common multiples."
+          },
+          {
+            "t": "12 and 18",
+            "why": "12 is not in the list of 18s, and 18 is not in the list of 12s."
+          },
+          {
+            "t": "48 and 54",
+            "why": "48 is only in the 12s and 54 is only in the 18s."
+          }
+        ]
+      },
+      "big": [
+        [
+          {
+            "t": "12, 24, "
+          },
+          {
+            "t": "36",
+            "role": "x"
+          },
+          {
+            "t": ", 48, 60, "
+          },
+          {
+            "t": "72",
+            "role": "x"
+          }
+        ],
+        [
+          {
+            "t": "18, "
+          },
+          {
+            "t": "36",
+            "role": "x"
+          },
+          {
+            "t": ", 54, "
+          },
+          {
+            "t": "72",
+            "role": "x"
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "Lowest means the smallest one.",
+      "check": {
+        "question": "Which is the Lowest Common Multiple of 12 and 18?",
+        "choices": [
+          {
+            "t": "36",
+            "ok": true,
+            "why": "Yes. 36 is the smallest number in both lists."
+          },
+          {
+            "t": "72",
+            "why": "72 is common, but 36 is smaller."
+          },
+          {
+            "t": "216",
+            "why": "12 × 18 = 216 is a common multiple, but it is far from the lowest."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Why not just multiply 12 × 18?",
+      "lines": [
+        "Multiplying gives a number both fit into, but not the lowest one."
+      ],
+      "big": [
+        [
+          {
+            "t": "12 × 18 = 216"
+          }
+        ]
+      ],
+      "mistake": {
+        "wrong": "12 × 18 = 216",
+        "note": "216 is a common multiple, but not the lowest. 36 fits both and is smaller."
+      }
+    },
+    {
+      "instruction": "Listing is slow for big numbers. There is a smarter way: break each number into primes. Press the buttons.",
+      "reveal": [
+        {
+          "button": "Break 12 into primes",
+          "rows": [
+            [
+              {
+                "t": "12 = 2 × 2 × 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Break 18 into primes",
+          "rows": [
+            [
+              {
+                "t": "18 = 2 × 3 × 3"
+              }
+            ]
+          ],
+          "lines": [
+            "A multiple of 12 must contain 2 × 2 × 3. A multiple of 18 must contain 2 × 3 × 3."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Think about the 2s.",
+      "check": {
+        "question": "A number that is a multiple of both 12 and 18 needs at least how many 2s?",
+        "choices": [
+          {
+            "t": "Two",
+            "ok": true,
+            "why": "12 needs two 2s. 18 only needs one, and two 2s cover that too."
+          },
+          {
+            "t": "One",
+            "why": "One 2 is enough for 18, but 12 = 2 × 2 × 3 needs two."
+          },
+          {
+            "t": "Three",
+            "why": "Three would work, but it is more than needed. We want the lowest."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Now the 3s.",
+      "check": {
+        "question": "At least how many 3s?",
+        "choices": [
+          {
+            "t": "Two",
+            "ok": true,
+            "why": "18 = 2 × 3 × 3 needs two 3s. 12 only needs one, and two cover that too."
+          },
+          {
+            "t": "One",
+            "why": "One 3 is enough for 12, but 18 needs two."
+          },
+          {
+            "t": "Three",
+            "why": "Three is more than needed."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Put the rule together. Press the buttons.",
+      "reveal": [
+        {
+          "button": "Take the highest power of each prime",
+          "rows": [
+            [
+              {
+                "t": "2^2 and 3^2"
+              }
+            ]
+          ],
+          "lines": [
+            "For each prime, keep the highest power. 2^2 beats 2. 3^2 beats 3."
+          ]
+        },
+        {
+          "button": "Multiply",
+          "rows": [
+            [
+              {
+                "t": "2^2 × 3^2 = 4 × 9 = 36"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "36 ÷ 12 = 3"
+              }
+            ],
+            [
+              {
+                "t": "36 ÷ 18 = 2"
+              }
+            ]
+          ],
+          "lines": [
+            "Both divide exactly, so 36 is a multiple of both."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Baraka took the lowest powers instead: 2 × 3 = 6. What is wrong with 6?",
+        "choices": [
+          {
+            "t": "6 is not a multiple of 12 or of 18",
+            "ok": true,
+            "why": "An LCM must be a multiple of both numbers. 6 is too small. It is a factor of both, not a multiple."
+          },
+          {
+            "t": "6 is not a prime",
+            "why": "The answer does not have to be prime."
+          },
+          {
+            "t": "6 is too big",
+            "why": "It is too small. 12 does not even fit into 6."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "LCM = 2 × 3 = 6",
+        "note": "6 is smaller than 12. An LCM can never be smaller than the biggest number."
+      }
+    },
+    {
+      "instruction": "The same idea works with three numbers. Press the buttons.",
+      "reveal": [
+        {
+          "button": "Break them into primes",
+          "rows": [
+            [
+              {
+                "t": "20 = 2^2 × 5"
+              }
+            ],
+            [
+              {
+                "t": "30 = 2 × 3 × 5"
+              }
+            ],
+            [
+              {
+                "t": "45 = 3^2 × 5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Highest power of each prime",
+          "rows": [
+            [
+              {
+                "t": "2^2, 3^2, 5"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Multiply",
+          "rows": [
+            [
+              {
+                "t": "4 × 9 × 5 = 180"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 180 ÷ 20 = 9, 180 ÷ 30 = 6, 180 ÷ 45 = 4."
+          ]
+        }
+      ],
+      "big": [
+        [
+          {
+            "t": "Find the LCM of 20, 30 and 45."
+          }
+        ]
+      ]
+    }
+  ],
   "youDoCheck": {
     "prompt": "Find the LCM of 24 and 36.",
     "answer": "72",
@@ -82,7 +417,8 @@
         "mistakeId": "WHL-7.15/m2",
         "failingStep": "WHL-7.15/s3"
       }
-    ]
+    ],
+    "instruction": "Find the LCM. Type your answer as one number."
   },
   "weDo": [
     {
@@ -94,7 +430,8 @@
         "24.0",
         "+24",
         "24.00"
-      ]
+      ],
+      "instruction": "Find the LCM. Type one number."
     },
     {
       "prompt": "LCM of 10 and 25",
@@ -105,7 +442,8 @@
         "50.0",
         "+50",
         "50.00"
-      ]
+      ],
+      "instruction": "Find the LCM of the three numbers. Type one number."
     },
     {
       "prompt": "LCM of 4, 6 and 10",
@@ -116,7 +454,8 @@
         "60.0",
         "+60",
         "60.00"
-      ]
+      ],
+      "instruction": "Find the LCM. Type one number."
     }
   ],
   "mistakes": [

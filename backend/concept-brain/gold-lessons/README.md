@@ -35,3 +35,6 @@ One lesson per pilot family, drafted by AI for Stiano to fix. They are the templ
 7. Pilot children start at the first node of their grade, so none of these mid-ladder nodes may be seen on day one for Grade 7 learners (WHL-7.15, FRAC-7.02, DEC-7.03 are Grade 7; INT-9.02 and POW-9.04 are Grade 9; RATIO-8.05 is Grade 8). Fine for the template, flag for the player.
 
 Arithmetic in every worked example, check question and band illustration was checked with a script; the numbers are correct.
+
+## Understand-first I do (28 Nov 2026)
+Each gold lesson now also has `<NODE>.screens.json` (the I do as one-idea screens with Next, taps and checks). Format and rules for the generator: UNDERSTAND-FIRST-SCREENS.md. The older I do text above stays as the plain outline and as the fallback when no screens file exists.

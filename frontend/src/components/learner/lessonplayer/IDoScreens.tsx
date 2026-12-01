@@ -1,0 +1,453 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Eye } from '@phosphor-icons/react'
+import { Dock } from './Dock'
+import { MathText } from './MathText'
+import { Build, Join } from './BuildJoin'
+import type { StageApi } from './BuildJoin'
+import { Counters } from './Counters'
+import { NoteLayer } from './Notes'
+import type { NoteSpec } from './Notes'
+import { Eq, pidOf, replay, wait } from './TileParts'
+import { GlossLine, HearButton, plainInstruction } from './ReadAid'
+import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { SLOW_LOAD_MS, currentSession, upsertRow } from '@/pages/learner/player/readLog'
+import type { ReadRow } from '@/pages/learner/player/readLog'
+import type { IDoScreen, ScreenPart } from '@/pages/learner/player/types'
+import './tile.css'
+
+interface Props {
+  screen: IDoScreen
+  /** 1-based position, for the "n of N" label. */
+  pos: number
+  total: number
+  dockEl: HTMLElement | null
+  onNext: () => void
+  onBack: () => void
+}
+
+const isIdx = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
+
+/** The handwritten rule: green Caveat with an underline that draws itself. */
+function Rule({ text }: { text: string }) {
+  const lines = text.split('\n')
+  return (
+    <div className="tl-rule">
+      {lines.map((l, i) => (
+        <span key={i}>
+          {i > 0 && <br />}
+          {pp(l)}
+        </span>
+      ))}
+      <svg className="ul" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 9 C 50 3, 110 14, 196 6 M20 14 C 80 9, 140 13, 180 11" />
+      </svg>
+    </div>
+  )
+}
+
+let seq = 0
+let visits = 0
+
+/** What kind of task this screen is, for the review log. */
+const kindOf = (s: IDoScreen) =>
+  s.build ? 'build' : s.join ? 'join' : s.counters ? 'counters' : s.tap ? 'tap' : s.reveal ? 'reveal' : s.recap ? 'recap' : s.check ? 'check' : 'read'
+
+/** A correct first answer faster than this gets only the short reply, no extra praise. */
+const FAST_MS = 4000
+/** How long the gentle "read the top line again" highlight stays. */
+const REREAD_MS = 5000
+
+export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack }: Props) {
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [say, setSay] = useState(screen.instruction)
+  const [tapped, setTapped] = useState<string[]>([])
+  const [revealed, setRevealed] = useState(0)
+  const [picked, setPicked] = useState<number | null>(null)
+  const [wrongSeen, setWrongSeen] = useState<Set<number>>(new Set())
+  const [notes, setNotes] = useState<NoteSpec[]>([])
+  const [toast, setToast] = useState<{ id: number; text: string } | null>(null)
+  const [hl, setHl] = useState<Record<string, 'y' | 'r'>>({})
+  const [stageDone, setStageDone] = useState(false)
+  const [bounced, setBounced] = useState(false)
+  const [resultStage, setResultStage] = useState<0 | 1 | 2>(0)
+  const [rolled, setRolled] = useState(false)
+  const [ruleShown, setRuleShown] = useState(false)
+  const [settled, setSettled] = useState(false)
+  const [hiddenRows, setHiddenRows] = useState<Set<number>>(
+    () => new Set((screen.recap ?? []).flatMap((r) => (r.show !== undefined ? [r.show] : [])))
+  )
+  const [fadeRows, setFadeRows] = useState<Set<number>>(new Set())
+  const [values, setValues] = useState<Record<string, string>>({})
+  const lastRef = useRef<HTMLDivElement>(null)
+  const checkRef = useRef<HTMLDivElement>(null)
+  const instrRef = useRef<HTMLDivElement>(null)
+  const [reread, setReread] = useState(false)
+  const rereadTimer = useRef<number | undefined>(undefined)
+  const [praise, setPraise] = useState('')
+
+  // Review log: one row for this visit to the screen. Counts and one timing only; stored in this browser.
+  const rec = useRef<{ row: ReadRow; t0: number } | null>(null)
+  const log = (patch: Partial<ReadRow>) => {
+    const r = rec.current
+    if (!r) return
+    r.row = { ...r.row, ...patch, at: new Date().toISOString() }
+    upsertRow(r.row)
+  }
+  useEffect(() => {
+    const ses = currentSession()
+    if (!ses) return
+    if (!rec.current) {
+      const row: ReadRow = {
+        key: `${ses.sid}:${pos}:${++visits}`,
+        sid: ses.sid,
+        lesson: ses.lesson,
+        screenIdx: pos - 1,
+        screenId: screen.id ?? `s${pos}`,
+        kind: kindOf(screen),
+        lure: !!screen.lure,
+        twin: !!screen.twinOf,
+        firstTapMs: null,
+        first: 'none',
+        wrong: 0,
+        rereadShown: 0,
+        hear: 0,
+        gloss: 0,
+        hidden: false,
+        slowLoad: ses.loadMs !== null && ses.loadMs > SLOW_LOAD_MS,
+        at: new Date().toISOString(),
+    }
+    rec.current = { row, t0: performance.now() }
+    upsertRow(row)
+    }
+    const onVis = () => {
+      if (document.hidden && rec.current) log({ hidden: true })
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const firstTap = () => {
+    const r = rec.current
+    if (r && r.row.firstTapMs === null) log({ firstTapMs: Math.round(performance.now() - r.t0) })
+  }
+
+  const rows = screen.big ?? []
+  const hasActivity = !!(screen.build || screen.join || screen.counters || screen.recap)
+  const size = screen.size ?? (hasActivity ? 'sm' : 'lg')
+  const idxPid = useMemo(() => {
+    const r = rows[0] ?? []
+    const i = r.findIndex(isIdx)
+    return i >= 0 ? pidOf(0, i, r[i]) : null
+  }, [rows])
+
+  const tapRole = screen.tap?.role
+  const tapTotal = tapRole ? rows.flat().filter((x) => x.role === tapRole).length : 0
+  const tapDone = !!tapRole && tapped.length >= tapTotal
+  const checkOk = !!screen.check && picked !== null && !!screen.check.choices[picked]?.ok
+  const last = pos >= total
+
+  const addNote = (n: Omit<NoteSpec, 'key'>, replaceKey?: string) =>
+    setNotes((prev) => [...prev.filter((x) => !replaceKey || !x.key.startsWith(replaceKey)), { ...n, key: `${replaceKey ?? 'n'}-${++seq}` }])
+  const showToast = (text: string) => {
+    const id = ++seq
+    setToast({ id, text })
+    window.setTimeout(() => setToast((t) => (t && t.id === id ? null : t)), 2300)
+  }
+  const api: StageApi = {
+    say: setSay,
+    toast: showToast,
+    addNote: (n) => addNote(n),
+    setValue: (pid, v) => setValues((p) => ({ ...p, [pid]: v })),
+    stageRoot: () => stageRef.current,
+    done: () => setStageDone(true),
+  }
+
+  /** Gentle, unscored: after a lure answer the top line is highlighted. Every time it fires is counted. */
+  const showReread = () => {
+    setReread(true)
+    log({ rereadShown: (rec.current?.row.rereadShown ?? 0) + 1 })
+    instrRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+    if (rereadTimer.current) window.clearTimeout(rereadTimer.current)
+    rereadTimer.current = window.setTimeout(() => setReread(false), REREAD_MS)
+  }
+  const endReread = () => {
+    if (rereadTimer.current) window.clearTimeout(rereadTimer.current)
+    setReread(false)
+  }
+
+  // Screen start: build counter at zero, authored notes and highlights, the rule when there is nothing to find first.
+  useEffect(() => {
+    if (screen.build?.counter && idxPid) setValues({ [idxPid]: '0' })
+    const h: Record<string, 'y' | 'r'> = {}
+    screen.highlights?.forEach((x) => x.targets.forEach((t) => { h[t] = x.tone === 'red' ? 'r' : 'y' }))
+    if (Object.keys(h).length) setHl(h)
+    let live = true
+    ;(async () => {
+      if (screen.notes?.length) {
+        await wait(300)
+        if (live) screen.notes.forEach((n) => addNote(n))
+      }
+      if (screen.rule && !screen.check) {
+        await wait(400)
+        if (live) {
+          setRuleShown(true)
+          if (screen.rule.say) setSay(screen.rule.say)
+        }
+      }
+    })()
+    return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Recap: write each checkpoint as a note on the maths, highlight its parts, one after another.
+  useEffect(() => {
+    const recap = screen.recap
+    if (!recap) return
+    let live = true
+    ;(async () => {
+      await wait(500)
+      for (let k = 0; k < recap.length && live; k++) {
+        const r = recap[k]
+        if (r.show !== undefined) {
+          setHiddenRows((p) => { const n = new Set(p); n.delete(r.show!); return n })
+          setFadeRows((p) => new Set(p).add(r.show!))
+          await wait(400)
+        }
+        if (!live) return
+        const hlTone = r.tone === 'red' ? 'r' : 'y'
+        setHl((p) => {
+          const n = { ...p }
+          ;(r.highlight ?? r.targets).forEach((t) => { n[t] = hlTone })
+          return n
+        })
+        addNote({ text: r.text, targets: r.targets, side: r.side ?? 'above', tone: r.tone, tilt: r.tilt ?? -3, dist: 44 })
+        await wait(k === recap.length - 1 ? 900 : 1700)
+      }
+      if (live) setStageDone(true)
+    })()
+    return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // A right check can unfold the result (the maths changes, the raised number rolls) and then write the rule.
+  useEffect(() => {
+    if (!checkOk) return
+    let live = true
+    ;(async () => {
+      if (screen.result) {
+        setResultStage(1)
+        await wait(300)
+        if (!live) return
+        setResultStage(2)
+        await wait(900)
+        if (!live) return
+        setRolled(true)
+        await wait(700)
+        if (!live) return
+      }
+      if (screen.check?.say) setSay(screen.check.say)
+      if (screen.rule) {
+        setRuleShown(true)
+        if (screen.rule.say) setSay(screen.rule.say)
+      }
+      setSettled(true)
+    })()
+    return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkOk])
+
+  const showCheckNow = !!screen.check && (!screen.join || bounced) && resultStage < 2
+  useEffect(() => {
+    if (showCheckNow) checkRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [showCheckNow])
+  const lastRevealRef = lastRef
+  useEffect(() => {
+    if (revealed > 0) lastRevealRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [revealed, lastRevealRef])
+
+  const onTapPart = (pid: string) => {
+    if (tapped.includes(pid)) return
+    const next = [...tapped, pid]
+    setTapped(next)
+    const k = next.length
+    const text = screen.tap?.notes?.[k - 1]
+    if (text) addNote({ text, targets: next, side: 'above', dist: k === 1 ? 44 : 50, tilt: k === 1 ? -6 : -3 }, 'tap')
+    if (k >= tapTotal && screen.tap?.say) {
+      window.setTimeout(() => setSay(screen.tap!.say!), 500)
+    }
+  }
+  const onWrongPart = (_pid: string, el: HTMLElement) => {
+    replay(el, 'tl-shake')
+    showToast(screen.tap?.wrong ?? 'Not that one. Try another number.')
+  }
+
+  const resultRows = screen.result ? [screen.result] : null
+  const resultVals: Record<string, string> = {}
+  if (resultRows && rolled) resultRows[0].forEach((p, i) => { if (p.rollTo) resultVals[pidOf(0, i, p)] = p.rollTo })
+
+  const needsStage = hasActivity
+  const ready =
+    (!screen.tap || tapDone) &&
+    (!screen.reveal || revealed >= screen.reveal.length) &&
+    (!screen.check || (checkOk && settled)) &&
+    (!needsStage || stageDone) &&
+    (!screen.rule || ruleShown)
+
+  const showCheck = !!screen.check && (!screen.join || bounced) && resultStage < 2
+  const eqProps = { size, hl, tapRole, onTap: onTapPart, onWrong: onWrongPart, rings: new Set(tapped) }
+
+  return (
+    <section
+      className="tl-root"
+      onPointerDownCapture={(e) => {
+        const el = e.target as HTMLElement
+        if (el.closest('[data-nolog], .tl-next, .tl-back')) return
+        if (el.closest('button, .tl-base.tap, .tl-idx.tap, .tl-grp, .tl-tile, .tl-cg')) firstTap()
+      }}
+    >
+      {pos > 1 && (
+        <div className="tl-top">
+          <button type="button" className="tl-back" onClick={onBack}>
+            Back
+          </button>
+        </div>
+      )}
+      <div ref={instrRef} className="tl-instrrow" onClick={() => reread && endReread()}>
+        <GlossLine
+          key={say}
+          text={say}
+          animate
+          highlight={reread}
+          onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
+        />
+        <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
+      </div>
+      {reread && (
+        <p className="tl-readagain" role="status">
+          <Eye weight="bold" aria-hidden="true" />
+          Read the top line again
+        </p>
+      )}
+
+      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''}`}>
+        {screen.lines?.map((l, i) => (
+          <p key={i} className="tl-line">
+            {pp(l)}
+          </p>
+        ))}
+
+        {rows.length > 0 && resultStage < 2 && (
+          <div className={screen.recap ? 'tl-recap' : undefined} style={screen.recap ? undefined : { display: 'contents' }}>
+          <Eq rows={rows} values={values} hiddenRows={hiddenRows} fadeRows={fadeRows} className={resultStage === 1 ? 'fade' : ''} {...eqProps} />
+          </div>
+        )}
+        {resultRows && resultStage === 2 && <Eq rows={resultRows} values={resultVals} size={size} hl={hl} className="pop" />}
+
+        {tapDone && screen.tap?.done && <p className="tl-note">{pp(screen.tap.done)}</p>}
+
+        {screen.reveal && (
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {screen.reveal.slice(0, revealed).map((r, i) => (
+              <div key={i} ref={i === revealed - 1 ? lastRef : undefined} className="tl-card" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}>
+                {r.rows && <Eq rows={r.rows} rowOffset={100 * (i + 1)} size="md" fresh />}
+                {r.lines?.map((l, j) => (
+                  <p key={j} className="tl-line">
+                    {pp(l)}
+                  </p>
+                ))}
+              </div>
+            ))}
+            {revealed < screen.reveal.length && (
+              <button type="button" className="tl-chip small" onClick={() => setRevealed((n) => n + 1)}>
+                {pp(screen.reveal[revealed].button)}
+              </button>
+            )}
+          </div>
+        )}
+
+        {screen.build && <Build cfg={screen.build} idxPid={idxPid} api={api} />}
+        {screen.join && <Join cfg={screen.join} api={api} onBounced={() => setBounced(true)} />}
+        {screen.counters && <Counters cfg={screen.counters} api={api} />}
+
+        {showCheck && screen.check && (
+          <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+            {screen.check.question && (
+              <div className="tl-qrow">
+                <p className="tl-eq xs" style={{ textAlign: 'center' }}>{pp(screen.check.question)}</p>
+                <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
+              </div>
+            )}
+            <div className="tl-chips" role="group" aria-label="Choices">
+              {screen.check.choices.map((c, i) => {
+                const isPicked = picked === i && !!c.ok
+                const wrong = wrongSeen.has(i)
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    disabled={checkOk}
+                    onClick={(e) => {
+                      const r = rec.current
+                      const ms = r ? Math.round(performance.now() - r.t0) : 0
+                      const firstAnswer = !r || r.row.first === 'none'
+                      if (r && firstAnswer) log({ first: c.ok ? 'correct' : c.lure ? 'lure' : 'other-wrong', firstTapMs: r.row.firstTapMs ?? ms })
+                      setPicked(i)
+                      if (!c.ok) {
+                        log({ wrong: (rec.current?.row.wrong ?? 0) + 1 })
+                        setWrongSeen((w) => new Set(w).add(i))
+                        replay(e.currentTarget, 'tl-shake')
+                        if (c.lure) showReread()
+                      } else {
+                        setPraise(!firstAnswer ? 'You worked it out.' : ms < FAST_MS ? '' : screen.lure ? 'Good reading.' : 'Nice thinking.')
+                      }
+                    }}
+                    className={`tl-chip ${c.t.length > 8 ? 'small' : ''} ${isPicked ? 'picked' : wrong && !c.ok ? 'wrong' : ''}`}
+                  >
+                    {pp(c.t)}
+                  </button>
+                )
+              })}
+            </div>
+            {picked !== null && (
+              <div role="status" className={`tl-note ${checkOk ? 'green' : 'sun'}`}>
+                {checkOk ? pp(screen.check.choices[picked].why) : <MathText text={screen.check.choices[picked].why} />}
+                {!checkOk && <span className="tl-kind">A mistake shows us what to practise.</span>}
+                {checkOk && praise && <span className="tl-kind">{praise}</span>}
+              </div>
+            )}
+          </div>
+        )}
+
+        {ruleShown && screen.rule && <Rule text={screen.rule.text} />}
+
+        {screen.mistake && (!screen.check || checkOk) && (
+          <div className="tl-mistake">
+            <div className="tl-label">A common mistake</div>
+            <div className="wrongtxt"><MathText text={screen.mistake.wrong} /></div>
+            <div className="why"><MathText text={screen.mistake.note} /></div>
+          </div>
+        )}
+
+        <NoteLayer stageRef={stageRef} notes={notes} />
+        {toast && (
+          <div key={toast.id} className="tl-toast" role="status">
+            {toast.text}
+          </div>
+        )}
+      </div>
+
+      <Dock el={dockEl}>
+        <button
+          type="button"
+          className={`tl-next ${ready ? 'show' : ''}`}
+          disabled={!ready}
+          aria-hidden={!ready}
+          tabIndex={ready ? 0 : -1}
+          onClick={onNext}
+        >
+          {last ? 'Your turn' : 'Next'}
+        </button>
+      </Dock>
+    </section>
+  )
+}

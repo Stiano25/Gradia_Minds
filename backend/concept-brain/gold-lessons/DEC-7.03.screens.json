@@ -1,0 +1,347 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "0.4 × 0.3"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Tap the decimal points.",
+   "big": [
+    [
+     {
+      "t": "0"
+     },
+     {
+      "t": ".",
+      "role": "dp"
+     },
+     {
+      "t": "4 × 0"
+     },
+     {
+      "t": ".",
+      "role": "dp"
+     },
+     {
+      "t": "3"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "dp",
+    "done": "The decimal point sits between the whole numbers and the parts. Digits after it are parts of one: tenths, hundredths and so on."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "In 0.4, what does the 4 stand for?",
+    "choices": [
+     {
+      "t": "4 tenths",
+      "ok": true,
+      "why": "Yes. 0.4 is 4 tenths: 4 out of 10 equal parts of one."
+     },
+     {
+      "t": "4 ones",
+      "why": "4 ones would be written 4. The 4 here is after the point, so it is parts of one."
+     },
+     {
+      "t": "4 hundredths",
+      "why": "That would be 0.04. The 4 is in the first place after the point: tenths."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Think before calculating.",
+   "check": {
+    "question": "0.4 × 0.3 means 4 tenths of 3 tenths. Will the answer be bigger or smaller than 0.3?",
+    "choices": [
+     {
+      "t": "Smaller",
+      "ok": true,
+      "why": "Taking only part of 0.3 gives less than 0.3."
+     },
+     {
+      "t": "Bigger",
+      "why": "That happens when you multiply by more than 1. 0.4 is less than 1, so the answer is smaller."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Why does ignoring the points work? Press the buttons.",
+   "reveal": [
+    {
+     "button": "Write both as tenths",
+     "rows": [
+      [
+       {
+        "t": "0.4 = 4/10 and 0.3 = 3/10"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Multiply tops and bottoms",
+     "rows": [
+      [
+       {
+        "t": "4/10 × 3/10 = 12/100"
+       }
+      ]
+     ],
+     "lines": [
+      "4 × 3 = 12 on top. 10 × 10 = 100 on the bottom."
+     ]
+    },
+    {
+     "button": "Say it as a decimal",
+     "rows": [
+      [
+       {
+        "t": "12/100 = 0.12"
+       }
+      ]
+     ],
+     "lines": [
+      "12 hundredths is 0.12."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "10 × 10 = 100. So the answer is measured in which kind of pieces?",
+    "choices": [
+     {
+      "t": "Hundredths",
+      "ok": true,
+      "why": "Yes. Two places after the point means hundredths."
+     },
+     {
+      "t": "Tenths",
+      "why": "Tenths would be 1 place. Tenths of tenths are hundredths."
+     },
+     {
+      "t": "Thousandths",
+      "why": "Thousandths would be 3 places."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Count the digits after the points. Tap each one.",
+   "big": [
+    [
+     {
+      "t": "0."
+     },
+     {
+      "t": "4",
+      "role": "dp"
+     },
+     {
+      "t": " × 0."
+     },
+     {
+      "t": "3",
+      "role": "dp"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "dp",
+    "done": "One digit after the point in 0.4 and one in 0.3. 1 + 1 = 2 places: hundredths. It matches!"
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "How many decimal places will the answer have?",
+    "choices": [
+     {
+      "t": "2",
+      "ok": true,
+      "why": "1 + 1 = 2 places."
+     },
+     {
+      "t": "1",
+      "why": "Add the places from both numbers: 1 + 1."
+     },
+     {
+      "t": "12",
+      "why": "12 is the digits, not the places. Places is how many digits go after the point."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Here is the rule. Press the buttons.",
+   "reveal": [
+    {
+     "button": "The rule",
+     "rows": [
+      [
+       {
+        "t": "Multiply as whole numbers. Then put in as many decimal places as both numbers have together."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Use it",
+     "rows": [
+      [
+       {
+        "t": "4 × 3 = 12"
+       }
+      ],
+      [
+       {
+        "t": "1 + 1 = 2 places → 0.12"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Sense check",
+     "rows": [
+      [
+       {
+        "t": "0.12 is smaller than 0.3 ✓"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Which answer fits 0.4 × 0.3?",
+    "choices": [
+     {
+      "t": "1.2",
+      "why": "That is too big. A part of 0.3 cannot be bigger than 0.3."
+     },
+     {
+      "t": "0.12",
+      "ok": true,
+      "why": "Yes. Two places and smaller than 0.3."
+     },
+     {
+      "t": "12",
+      "why": "12 forgets the decimal point."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "0.4 × 0.3 = 1.2",
+    "note": "Too big. A part of 0.3 cannot be bigger than 0.3."
+   }
+  },
+  {
+   "instruction": "Try a harder one. Press the buttons.",
+   "reveal": [
+    {
+     "button": "0.6 × 0.07: the digits",
+     "rows": [
+      [
+       {
+        "t": "6 × 7 = 42"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Count the places",
+     "rows": [
+      [
+       {
+        "t": "0.6 has 1 place, 0.07 has 2"
+       }
+      ],
+      [
+       {
+        "t": "1 + 2 = 3 places"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Put them in",
+     "rows": [
+      [
+       {
+        "t": "0.042"
+       }
+      ]
+     ],
+     "lines": [
+      "42 needs 3 places, so a 0 goes in front of the 4."
+     ]
+    }
+   ],
+   "big": [
+    [
+     {
+      "t": "0.6 × 0.07"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Someone got 0.42 for 0.6 × 0.07. What did they do?",
+    "choices": [
+     {
+      "t": "Counted only 2 places",
+      "ok": true,
+      "why": "They used the longer number's places only. Add the places from both numbers: 1 + 2 = 3."
+     },
+     {
+      "t": "Multiplied wrongly",
+      "why": "6 × 7 = 42 is right. It is the decimal places that went wrong."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "A word question.",
+   "check": {
+    "question": "Ribbon costs KES 12.50 per metre. Wanjiku buys 0.4 m. Which sum finds the cost?",
+    "choices": [
+     {
+      "t": "12.5 × 0.4",
+      "ok": true,
+      "why": "Yes. Cost per metre times the number of metres. 125 × 4 = 500, 2 places → 5.00, so KES 5."
+     },
+     {
+      "t": "12.5 + 0.4",
+      "why": "Adding would not give a cost for part of a metre."
+     },
+     {
+      "t": "0.4 × 4",
+      "why": "12.5 is the price per metre. It must be used."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Multiply. Type your answer as a decimal.",
+ "weDoInstructions": [
+  "Multiply. Type your answer as a decimal.",
+  "Multiply. Type your answer as a decimal.",
+  "Multiply. Type your answer as a decimal."
+ ]
+}

@@ -49,6 +49,387 @@
       "note": "2/5 is smaller than 1/2. Adding can't make a number smaller."
     }
   },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "big": [
+        [
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "2",
+            "role": "d"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "3",
+            "role": "d"
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "Tap the bottom numbers.",
+      "big": [
+        [
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "2",
+            "role": "d"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "3",
+            "role": "d"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "d",
+        "done": "These are the denominators. The bottom number says how big each piece is: halves are made by cutting into 2 pieces, thirds by cutting into 3."
+      }
+    },
+    {
+      "instruction": "Now tap the top numbers.",
+      "big": [
+        [
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "2",
+            "role": "d"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "3",
+            "role": "d"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "n",
+        "done": "These are the numerators. The top number says how many pieces you have."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "In 3/5, how many pieces do you have?",
+        "choices": [
+          {
+            "t": "3",
+            "ok": true,
+            "why": "The top number counts the pieces you have."
+          },
+          {
+            "t": "5",
+            "why": "5 is how many equal pieces make a whole. It tells the size of each piece."
+          },
+          {
+            "t": "8",
+            "why": "You do not add the top and bottom. Top = pieces you have."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Look at the bottoms: 2 and 3.",
+      "check": {
+        "question": "Why can we not simply add 1/2 + 1/3 as they are?",
+        "choices": [
+          {
+            "t": "Halves and thirds are different-sized pieces",
+            "ok": true,
+            "why": "Yes. You cannot count different-sized pieces together, just as you cannot add 1 metre and 1 foot without changing to the same unit."
+          },
+          {
+            "t": "Because the tops are the same",
+            "why": "The tops are the same, but that is not the problem. The sizes of the pieces are different."
+          },
+          {
+            "t": "Because 3 is odd",
+            "why": "That does not matter. The problem is that halves and thirds are different sizes."
+          }
+        ]
+      },
+      "big": [
+        [
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "2",
+            "role": "d"
+          },
+          {
+            "t": " + "
+          },
+          {
+            "t": "1",
+            "role": "n"
+          },
+          {
+            "t": "/"
+          },
+          {
+            "t": "3",
+            "role": "d"
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "A common slip. Think about it before it happens to you.",
+      "check": {
+        "question": "Someone added the tops and added the bottoms: 1/2 + 1/3 = 2/5. Is 2/5 more or less than 1/2?",
+        "choices": [
+          {
+            "t": "Less than 1/2",
+            "ok": true,
+            "why": "2/5 is less than 1/2. Adding something to 1/2 can never make it smaller, so 2/5 cannot be right."
+          },
+          {
+            "t": "More than 1/2",
+            "why": "Look at it on a bar: 2 out of 5 pieces is less than half. So the answer cannot be 2/5."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "1/2 + 1/3 = 2/5",
+        "note": "2/5 is smaller than 1/2. Adding can never make a number smaller."
+      }
+    },
+    {
+      "instruction": "So cut both into the same-sized pieces. Press the buttons.",
+      "reveal": [
+        {
+          "button": "Cut halves into sixths",
+          "rows": [
+            [
+              {
+                "t": "1/2 = 3/6"
+              }
+            ]
+          ],
+          "lines": [
+            "Each half is 3 sixths."
+          ]
+        },
+        {
+          "button": "Cut thirds into sixths",
+          "rows": [
+            [
+              {
+                "t": "1/3 = 2/6"
+              }
+            ]
+          ],
+          "lines": [
+            "Each third is 2 sixths."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "Why did we pick sixths?",
+        "choices": [
+          {
+            "t": "6 is the smallest number that both 2 and 3 go into",
+            "ok": true,
+            "why": "Yes. That number is the LCM of 2 and 3, so both halves and thirds can be cut into sixths."
+          },
+          {
+            "t": "Because 2 + 3 = 5 and we added one",
+            "why": "We do not add the bottoms. We find a size that fits both."
+          },
+          {
+            "t": "Because 6 is bigger than 3",
+            "why": "It has to be a number that both 2 and 3 divide into."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Now the pieces are the same size. Count them. Press the buttons.",
+      "reveal": [
+        {
+          "button": "Add the pieces",
+          "rows": [
+            [
+              {
+                "t": "3/6 + 2/6 = 5/6"
+              }
+            ]
+          ],
+          "lines": [
+            "3 sixths and 2 sixths make 5 sixths."
+          ]
+        },
+        {
+          "button": "Sense check",
+          "rows": [
+            [
+              {
+                "t": "5/6 is more than 1/2 ✓"
+              }
+            ]
+          ],
+          "lines": [
+            "The answer is bigger than 1/2, as it should be."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "In 3/6 + 2/6 = 5/6, why does the bottom number stay 6?",
+        "choices": [
+          {
+            "t": "The pieces are still sixths. Only the count changed.",
+            "ok": true,
+            "why": "Yes. We counted pieces. The size of the pieces did not change."
+          },
+          {
+            "t": "Because 6 + 6 = 12",
+            "why": "Adding the bottoms is the slip we crossed out. The size stays sixths."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Here is the rule. Press the buttons.",
+      "reveal": [
+        {
+          "button": "The rule",
+          "rows": [
+            [
+              {
+                "t": "Same bottoms: add the tops, keep the bottom."
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Mixed numbers: 2 3/4 + 1 5/6",
+          "rows": [
+            [
+              {
+                "t": "LCM of 4 and 6 is 12"
+              }
+            ],
+            [
+              {
+                "t": "3/4 = 9/12 and 5/6 = 10/12"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Add wholes, then fractions",
+          "rows": [
+            [
+              {
+                "t": "2 + 1 = 3"
+              }
+            ],
+            [
+              {
+                "t": "9/12 + 10/12 = 19/12 = 1 7/12"
+              }
+            ]
+          ],
+          "lines": [
+            "19/12 is more than one whole, so one whole moves across."
+          ]
+        },
+        {
+          "button": "Carry the extra whole",
+          "rows": [
+            [
+              {
+                "t": "3 + 1 7/12 = 4 7/12"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Tabitha wrote 3/4 + 2/3 = 5/7. What did she do?",
+        "choices": [
+          {
+            "t": "Added the tops and added the bottoms",
+            "ok": true,
+            "why": "Yes. 3 + 2 = 5 and 4 + 3 = 7. But the pieces were different sizes. The answer should be 17/12."
+          },
+          {
+            "t": "Found a common bottom of 12",
+            "why": "She did not. Her bottom is 7, which comes from 4 + 3."
+          },
+          {
+            "t": "Forgot to simplify",
+            "why": "5/7 is already simple. The slip is earlier."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "3/4 + 2/3 = 5/7",
+        "note": "Quarters and thirds are different sizes. First cut both into twelfths."
+      }
+    }
+  ],
   "youDoCheck": {
     "prompt": "3/4 + 2/3",
     "answer": "17/12",
@@ -73,7 +454,8 @@
         "mistakeId": "FRAC-7.02/m3",
         "failingStep": "FRAC-7.02/s2"
       }
-    ]
+    ],
+    "instruction": "Add the fractions. Type one fraction or a mixed number."
   },
   "weDo": [
     {
@@ -84,7 +466,8 @@
         "1/2",
         "0.5",
         "0.50"
-      ]
+      ],
+      "instruction": "Add the fractions. Type one fraction or a mixed number."
     },
     {
       "prompt": "5/6 + 3/8",
@@ -93,7 +476,8 @@
       "accepted": [
         "29/24",
         "1 5/24"
-      ]
+      ],
+      "instruction": "Add the fractions. Type one fraction or a mixed number."
     },
     {
       "prompt": "1 2/3 + 2 3/4",
@@ -102,7 +486,8 @@
       "accepted": [
         "53/12",
         "4 5/12"
-      ]
+      ],
+      "instruction": "Add the mixed numbers. Type one mixed number."
     }
   ],
   "mistakes": [
