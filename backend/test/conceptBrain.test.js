@@ -23,6 +23,37 @@ test('real concept brain data passes the validator', () => {
   assert.equal(result.summary.sourceNodes, 335);
 });
 
+test('schoolOrder is present, unique per grade, and level order is kept inside families', () => {
+  const byGrade = new Map();
+  const byFamGrade = new Map();
+  for (const n of brain.allNodes()) {
+    if (n.kind === 'root') continue;
+    if (n.grade >= 7 && n.grade <= 9) {
+      assert.ok(Number.isInteger(n.schoolOrder) && n.schoolOrder >= 1, `${n.id} needs a positive schoolOrder`);
+      if (!byGrade.has(n.grade)) byGrade.set(n.grade, new Set());
+      assert.ok(!byGrade.get(n.grade).has(n.schoolOrder), `${n.id}: duplicate schoolOrder ${n.schoolOrder} in grade ${n.grade}`);
+      byGrade.get(n.grade).add(n.schoolOrder);
+      const fg = `${n.familyId}|${n.grade}`;
+      if (!byFamGrade.has(fg)) byFamGrade.set(fg, []);
+      byFamGrade.get(fg).push(n);
+    } else if (n.grade === 6) {
+      assert.equal(n.schoolOrder, null, `${n.id}: refresher schoolOrder must be null`);
+    }
+  }
+  for (const list of byFamGrade.values()) {
+    const sorted = [...list].sort((a, b) => a.order - b.order);
+    for (let i = 1; i < sorted.length; i++) {
+      assert.ok(sorted[i - 1].schoolOrder < sorted[i].schoolOrder, `${sorted[i].id}: level order broken in ${sorted[i].familyId} grade ${sorted[i].grade}`);
+    }
+  }
+});
+
+test('schoolOrder follows KICD sub-strand order within a grade', () => {
+  const byId = new Map(brain.allNodes().map((n) => [n.id, n]));
+  // Grade 8: Integers is sub-strand 1.1, Fractions is 1.2.
+  assert.ok(byId.get('INT-8.01').schoolOrder < byId.get('FRAC-8.01').schoolOrder);
+});
+
 test('the JSON files are exactly what build.js produces from the source', () => {
   const out = build();
   assert.deepEqual(out.errors, []);

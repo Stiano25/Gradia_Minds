@@ -37,14 +37,21 @@ export const getPlayableNodes = () =>
     .filter((node) => node && (node.kind === 'node' || node.kind === 'refresher') && node.onMainPath);
 
 /**
- * Placeholder school order: grade first, then the node's position in nodes.json.
- * Stiano will add a real school-order number; keep this in one place so it can
- * be swapped in one line.
+ * School order: grade first, then the node's KICD sub-strand order (schoolOrder,
+ * nulls last), then the node's position in nodes.json as a final tie-breaker.
+ * Works on objects that hold only `id` and `grade` by looking the node up by id.
  */
 export const sortBySchoolOrder = (nodes = []) =>
   [...nodes].sort((a, b) => {
     const byGrade = (a?.grade ?? 0) - (b?.grade ?? 0);
     if (byGrade !== 0) return byGrade;
+    const an = a?.id ? getNode(a.id) : null;
+    const bn = b?.id ? getNode(b.id) : null;
+    const ao = an?.schoolOrder ?? null;
+    const bo = bn?.schoolOrder ?? null;
+    if (ao !== null && bo !== null && ao !== bo) return ao - bo;
+    if (ao !== null && bo === null) return -1; // nulls last
+    if (ao === null && bo !== null) return 1;
     const ai = nodeIndexById.get(a?.id) ?? Number.MAX_SAFE_INTEGER;
     const bi = nodeIndexById.get(b?.id) ?? Number.MAX_SAFE_INTEGER;
     return ai - bi;

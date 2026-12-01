@@ -90,18 +90,34 @@ test('the response carries only the agreed fields (no levels, scores or check da
   assert.equal(result.step, null);
 });
 
-test('sortBySchoolOrder sorts by grade, then by position in nodes.json', () => {
+test('sortBySchoolOrder sorts by grade, then schoolOrder', () => {
   const sorted = sortBySchoolOrder([
     { id: 'POW-9.04', grade: 9 },
     { id: 'WHL-7.15', grade: 7 },
     { id: 'DEC-7.03', grade: 7 },
     { id: 'FRAC-7.02', grade: 7 }
   ]);
-  // Grade 7 before Grade 9; within Grade 7, WHL (family order 1) before FRAC (2) before DEC (3).
+  // Grade 7 before Grade 9; within Grade 7, WHL (1.1) before FRAC (1.3) before DEC (1.4).
   assert.deepEqual(
     sorted.map((n) => n.id),
     ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03', 'POW-9.04']
   );
+});
+
+test('sortBySchoolOrder puts Grade 8 Integers (1.1) before Grade 8 Fractions (1.2)', () => {
+  const sorted = sortBySchoolOrder([
+    { id: 'FRAC-8.01', grade: 8 },
+    { id: 'INT-8.01', grade: 8 }
+  ]);
+  assert.deepEqual(sorted.map((n) => n.id), ['INT-8.01', 'FRAC-8.01']);
+});
+
+test('sortBySchoolOrder works on id+grade objects and puts unknown ids last', () => {
+  const sorted = sortBySchoolOrder([
+    { id: 'NOPE-7.99', grade: 7 },
+    { id: 'WHL-7.15', grade: 7 }
+  ]);
+  assert.deepEqual(sorted.map((n) => n.id), ['WHL-7.15', 'NOPE-7.99']);
 });
 
 // --- controller tests (no database) ---

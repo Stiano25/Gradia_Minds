@@ -290,6 +290,45 @@ function validate(data) {
     if (bad) err('order', `nodes.json is not sorted (family, grade, order, roots last): ${bad[0]} before ${bad[1]}`, bad);
   }
 
+  // school order (KICD sub-strand order within each grade)
+  {
+    const byGrade = new Map(); // grade -> Map(schoolOrder -> node id)
+    const byFamGrade = new Map(); // `${familyId}|${grade}` -> nodes[]
+    for (const n of nodes) {
+      if (!n || typeof n !== 'object' || !isStr(n.id)) continue;
+      if (n.kind === 'root') continue;
+      if (n.grade >= 7 && n.grade <= 9) {
+        if (!isInt(n.schoolOrder) || n.schoolOrder < 1) {
+          err('school-order', `${n.id}: grade ${n.grade} node has no valid schoolOrder`, [n.id]);
+          continue;
+        }
+        if (!byGrade.has(n.grade)) byGrade.set(n.grade, new Map());
+        const m = byGrade.get(n.grade);
+        if (m.has(n.schoolOrder)) {
+          err('school-order', `grade ${n.grade}: schoolOrder ${n.schoolOrder} is shared by ${m.get(n.schoolOrder)} and ${n.id}`, [m.get(n.schoolOrder), n.id]);
+        } else {
+          m.set(n.schoolOrder, n.id);
+        }
+        const fg = `${n.familyId}|${n.grade}`;
+        if (!byFamGrade.has(fg)) byFamGrade.set(fg, []);
+        byFamGrade.get(fg).push(n);
+      } else if (n.grade === 6) {
+        if (n.schoolOrder !== null) err('school-order', `${n.id}: a refresher must have schoolOrder null`, [n.id]);
+      }
+    }
+    for (const list of byFamGrade.values()) {
+      const sorted = [...list].sort((a, b) => a.order - b.order);
+      for (let i = 1; i < sorted.length; i++) {
+        const a = sorted[i - 1];
+        const b = sorted[i];
+        if (a.schoolOrder >= b.schoolOrder) {
+          err('school-order', `${b.id}: schoolOrder goes against level order in family ${b.familyId} grade ${b.grade}`, [a.id, b.id]);
+          break;
+        }
+      }
+    }
+  }
+
   // edge schema
   edges.forEach((e, i) => {
     const w = `edge #${i + 1}`;
