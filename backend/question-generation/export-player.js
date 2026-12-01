@@ -517,7 +517,7 @@ export async function exportAll() {
   const edges = JSON.parse(fs.readFileSync(path.join(BRAIN, 'edges.json'), 'utf8'));
   const byId = new Map(nodes.map((n) => [n.id, n]));
   fs.mkdirSync(OUT, { recursive: true });
-  const index = [], warnings = [];
+  const index = [], warnings = [], mistakePrereqs = {};
   for (const mod of await loadModules()) {
     if (mod.pending) continue;
     if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
@@ -526,10 +526,19 @@ export async function exportAll() {
     const bundle = buildNode(mod, node, byId, edges, warnings, nodes);
     fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
     index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
+    for (const mistake of bundle.mistakes) {
+      if (mistake.prereqNodeId != null) mistakePrereqs[mistake.id] = mistake.prereqNodeId;
+    }
     const c = BAND_NAMES.map((b) => `${b} ${bundle.bands[b].length}`).join(', ');
     console.log(`${bundle.nodeId}: ${c}; keys [${bundle.keys.join(', ')}]; nudges ${bundle.nudges.length}`);
   }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  const MISTAKE_PREREQS_OUT = path.join(DIR, '..', 'learner', 'data', 'mistake-prereqs.json');
+  fs.mkdirSync(path.dirname(MISTAKE_PREREQS_OUT), { recursive: true });
+  const sortedMistakePrereqs = Object.fromEntries(
+    Object.entries(mistakePrereqs).sort(([a], [b]) => a.localeCompare(b))
+  );
+  fs.writeFileSync(MISTAKE_PREREQS_OUT, `${JSON.stringify(sortedMistakePrereqs, null, 2)}\n`);
   for (const w of warnings) console.warn(`warning: ${w}`);
   return index;
 }
