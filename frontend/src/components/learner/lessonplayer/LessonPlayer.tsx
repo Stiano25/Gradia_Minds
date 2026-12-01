@@ -644,7 +644,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </ul>
             </div>
           )}
-          {p.roundCount === 1 && !p.roundCheckinAsked && (
+          {p.visitRoundCount === 1 && !p.roundCheckinAsked && (
             <div className="mt-4">
               <h3 className="text-base font-semibold">How was this round?</h3>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -662,7 +662,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             </div>
           )}
           <Dock el={dockEl}>
-            {!(p.roundCount === 1 && !p.roundCheckinAsked) && (
+            {!(p.visitRoundCount === 1 && !p.roundCheckinAsked) && (
               <button type="button" className={primary} onClick={p.another}>
                 Another round
               </button>

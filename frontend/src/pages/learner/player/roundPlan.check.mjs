@@ -1,6 +1,6 @@
 // Run: node --experimental-strip-types src/pages/learner/player/roundPlan.check.mjs  (from frontend/)
 import assert from 'node:assert/strict'
-import { planRound, parseNodeId, scoreRoundAnswer } from './roundPlan.ts'
+import { planRound, parseNodeId, recordPractised, scoreRoundAnswer } from './roundPlan.ts'
 
 const practised = (nodeId, lastReviewedAt = null) => ({ nodeId, lastPractisedAt: 1000, lastReviewedAt })
 
@@ -95,12 +95,28 @@ for (let i = 0; i < 200; i++) {
   assert.equal(plan[0].kind, 'node')
 }
 
-// Score rule: a missed probe is left out of both score and total
-assert.deepEqual(scoreRoundAnswer('node', true), { score: 1, total: 1 })
-assert.deepEqual(scoreRoundAnswer('node', false), { score: 0, total: 1 })
-assert.deepEqual(scoreRoundAnswer('review', true), { score: 1, total: 1 })
-assert.deepEqual(scoreRoundAnswer('review', false), { score: 0, total: 1 })
-assert.deepEqual(scoreRoundAnswer('probe', true), { score: 1, total: 1 })
-assert.deepEqual(scoreRoundAnswer('probe', false), { score: 0, total: 0 })
+// Score rule: a node/review question always counts once in the total.
+assert.deepEqual(scoreRoundAnswer('node', 0, 'correct'), { score: 1, total: 1 })
+assert.deepEqual(scoreRoundAnswer('node', 0, 'wrong'), { score: 0, total: 1 })
+assert.deepEqual(scoreRoundAnswer('node', 0, 'wrong_form'), { score: 0, total: 1 })
+assert.deepEqual(scoreRoundAnswer('node', 1, 'correct'), { score: 0, total: 0 })
+assert.deepEqual(scoreRoundAnswer('node', 1, 'wrong'), { score: 0, total: 0 })
+assert.deepEqual(scoreRoundAnswer('review', 0, 'correct'), { score: 1, total: 1 })
+assert.deepEqual(scoreRoundAnswer('review', 0, 'wrong'), { score: 0, total: 1 })
+assert.deepEqual(scoreRoundAnswer('review', 0, 'wrong_form'), { score: 0, total: 1 })
+assert.deepEqual(scoreRoundAnswer('review', 1, 'correct'), { score: 0, total: 0 })
+// A probe counts only when right on the first try.
+assert.deepEqual(scoreRoundAnswer('probe', 0, 'correct'), { score: 1, total: 1 })
+assert.deepEqual(scoreRoundAnswer('probe', 0, 'wrong'), { score: 0, total: 0 })
+assert.deepEqual(scoreRoundAnswer('probe', 0, 'wrong_form'), { score: 0, total: 0 })
+assert.deepEqual(scoreRoundAnswer('probe', 1, 'correct'), { score: 0, total: 0 })
+assert.deepEqual(scoreRoundAnswer('probe', 1, 'wrong'), { score: 0, total: 0 })
+
+// recordPractised keeps the previous lastReviewedAt.
+assert.deepEqual(recordPractised([], 'POW-9.04', 2000), [{ nodeId: 'POW-9.04', lastPractisedAt: 2000, lastReviewedAt: null }])
+assert.deepEqual(
+  recordPractised([practised('POW-9.04', 500), practised('FRAC-7.02')], 'POW-9.04', 2000),
+  [{ nodeId: 'FRAC-7.02', lastPractisedAt: 1000, lastReviewedAt: null }, { nodeId: 'POW-9.04', lastPractisedAt: 2000, lastReviewedAt: 500 }]
+)
 
 console.log('roundPlan sanity check OK')

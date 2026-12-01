@@ -112,17 +112,42 @@ export function planRound(opts: {
   return slots
 }
 
+export type RoundAnswerResult = 'correct' | 'wrong' | 'wrong_form'
+
 /**
  * How one submitted round answer counts towards the visible score and total.
- * A probe counts only when right on the first try; a missed probe is left out of
- * both the score and the total (so the summary may read "4 out of 4").
+ * `attempt` is 0 on the first try and 1 on the retry. A node or review question
+ * always counts once in the total, even when the first try is the right value in
+ * the wrong form; only a first-try correct answer adds to the score. A probe
+ * counts only when right on the first try; a missed probe stays out of both.
  */
 export function scoreRoundAnswer(
   slot: SlotKind,
-  firstTryCorrect: boolean
+  attempt: number,
+  result: RoundAnswerResult
 ): { score: number; total: number } {
   if (slot === 'probe') {
-    return firstTryCorrect ? { score: 1, total: 1 } : { score: 0, total: 0 }
+    return result === 'correct' && attempt === 0 ? { score: 1, total: 1 } : { score: 0, total: 0 }
   }
-  return firstTryCorrect ? { score: 1, total: 1 } : { score: 0, total: 1 }
+  return {
+    score: result === 'correct' && attempt === 0 ? 1 : 0,
+    total: attempt === 0 ? 1 : 0,
+  }
+}
+
+/**
+ * Return the practised list with `nodeId` marked as practised at `now`, keeping
+ * its existing `lastReviewedAt` (finishing a round must not make a lesson look
+ * "never reviewed").
+ */
+export function recordPractised(
+  practised: PractisedLesson[],
+  nodeId: string,
+  now: number
+): PractisedLesson[] {
+  const prev = practised.find((p) => p.nodeId === nodeId)
+  return [
+    ...practised.filter((p) => p.nodeId !== nodeId),
+    { nodeId, lastPractisedAt: now, lastReviewedAt: prev?.lastReviewedAt ?? null },
+  ]
 }
