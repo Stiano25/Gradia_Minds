@@ -30,6 +30,7 @@ import { authenticate, requireRole } from '../../middleware/auth.js';
 import { subscriptionGate } from '../../middleware/subscriptionGate.js';
 import { authLimiter } from '../../middleware/rateLimiter.js';
 import { validateRegister, validateLogin, sanitizeBody } from '../../middleware/validate.js';
+import { blockOldPlayerForNodeGrades } from '../middleware/blockOldPlayerForNodeGrades.js';
 
 const router = express.Router();
 
@@ -56,6 +57,7 @@ router.get('/lesson-choices', getLessonChoices);
 router.get('/lesson-catalog', getLessonCatalog);
 router.post('/lesson-selections', postLessonSelection);
 router.get('/family-certificate', getLessonFamilyCertificate);
+router.use('/lessons', blockOldPlayerForNodeGrades);
 router.get('/lessons/:lessonId', getLesson);
 router.post('/lessons/:lessonId/start', postLessonStart);
 router.post('/lessons/:lessonId/answer', postLessonAnswer);
