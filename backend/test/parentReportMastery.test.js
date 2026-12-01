@@ -217,6 +217,25 @@ test('focus: the most recently worked-on node when there is no gap', () => {
   assert.equal(report.focus.isGap, false);
 });
 
+test('focus: a stuck node with no target falls back to the stuck node itself (isGap true)', () => {
+  const report = buildNodeParentReport(threeWrong('DEC-7.03', 'a'), { now: now(1), weekStart });
+  assert.equal(report.focus.kind, 'outcome');
+  assert.equal(report.focus.key, 'DEC-7.03');
+  assert.equal(report.focus.name, 'Multiply a decimal by a decimal');
+  assert.equal(report.focus.isGap, true);
+});
+
+test('gapSkills: a Needs-refresh-only node names itself, not its unlearned prerequisite', () => {
+  const rows = rowsForLevel('FRAC-7.02', 'refresh');
+  const report = buildNodeParentReport(rows, {
+    now: now(36),
+    weekStart: nairobiWeekWindow(now(36)).weekStart
+  });
+  const frac = report.families.find((f) => f.familyId === 'FRAC');
+  assert.equal(frac.status, 'likely_gap');
+  assert.deepEqual(frac.gapSkills, ['Add fractions and mixed numbers']);
+});
+
 test('the output carries no level number, estimate or schedule date', () => {
   const rows = [...threeWrong('FRAC-7.02', 'a'), ...learnedRows('WHL-7.15', 'learn', 0)];
   const report = buildNodeParentReport(rows, { now: now(1), weekStart });

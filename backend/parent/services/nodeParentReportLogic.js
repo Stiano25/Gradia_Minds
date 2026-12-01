@@ -110,9 +110,14 @@ export function buildNodeParentReport(
     const gapNodes = entries.filter((entry) => entry.summary.stuck || entry.summary.needsRefresh);
     for (const entry of gapNodes) {
       if (gapSkills.length >= config.gapMaxListed) break;
-      const targetId = findGapTarget(entry.node.id, { summaries, isPlayable, mistakePrereqs });
-      const targetNode = targetId ? getNode(targetId) : null;
-      const title = targetNode ? targetNode.name : entry.node.name;
+      // Only a stuck lesson follows its gap target; a Needs-refresh lesson is
+      // refreshed as itself, so the report names the lesson itself.
+      let title = entry.node.name;
+      if (entry.summary.stuck) {
+        const targetId = findGapTarget(entry.node.id, { summaries, isPlayable, mistakePrereqs });
+        const targetNode = targetId ? getNode(targetId) : null;
+        if (targetNode) title = targetNode.name;
+      }
       if (!gapSkills.includes(title)) gapSkills.push(title);
     }
 
@@ -137,23 +142,23 @@ export function buildNodeParentReport(
   families.sort((a, b) => b.latestActivityAt.localeCompare(a.latestActivityAt));
 
   // The highlighted parent action comes from the gap the app is working on:
-  // the target of the first stuck node (school order), else the first Needs
-  // refresh node, else the most recently worked-on node.
+  // the target of the first stuck node (school order), or the stuck node itself
+  // when it has no target, else the first Needs refresh node, else the most
+  // recently worked-on node.
   let focus = null;
   const firstStuck = orderedNodes.find((node) => entryByNodeId.get(node.id).summary.stuck);
   if (firstStuck) {
     const targetId = findGapTarget(firstStuck.id, { summaries, isPlayable, mistakePrereqs });
     const targetNode = targetId ? getNode(targetId) : null;
-    if (targetNode) {
-      focus = {
-        kind: 'outcome',
-        key: targetNode.id,
-        name: targetNode.name,
-        isGap: true,
-        familyId: targetNode.familyId,
-        familyName: familyNameOf(targetNode)
-      };
-    }
+    const focusNode = targetNode || firstStuck;
+    focus = {
+      kind: 'outcome',
+      key: focusNode.id,
+      name: focusNode.name,
+      isGap: true,
+      familyId: focusNode.familyId,
+      familyName: familyNameOf(focusNode)
+    };
   }
   if (!focus) {
     const firstRefresh = orderedNodes.find((node) => entryByNodeId.get(node.id).summary.needsRefresh);

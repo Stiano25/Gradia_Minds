@@ -13,7 +13,7 @@ and the recommender — is committed and tested.
 ```diff
 --- a/backend/parent/services/parentWeeklyReportService.js
 +++ b/backend/parent/services/parentWeeklyReportService.js
-@@ -9,6 +9,8 @@ import {
+@@ -13,6 +13,8 @@ import {
    parentFamilyStatus,
    summarizeAttemptAccuracy
  } from './parentWeeklyReportLogic.js';
@@ -21,7 +21,9 @@ and the recommender — is committed and tested.
 +import { getNodeParentReport } from './nodeParentReportService.js';
  
  const ACTION_TABLE = 'parent_weekly_actions';
-@@ -225,6 +227,35 @@ export const getChildWeeklyReport = async (parentId, childId) => {
+ const PAGE_SIZE = 1000;
+@@ -225,6 +227,38 @@ const actionEffect = async (db, learnerId, action, stepStates) => {
+ export const getChildWeeklyReport = async (parentId, childId) => {
    const { db, child } = await linkedChild(parentId, childId);
    const week = nairobiWeekWindow();
 +  const gradeNumber = parseGradeNumber(child.grade);
@@ -57,6 +59,8 @@ and the recommender — is committed and tested.
 +    };
 +  }
    const [stepRows, attempts, masteryRows] = await Promise.all([
+     allRows(db.from('learner_step_state')
+       .select('step_id, state')
 ```
 
 ### What it does
