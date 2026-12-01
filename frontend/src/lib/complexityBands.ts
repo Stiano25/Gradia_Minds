@@ -18,6 +18,12 @@ export const isGrade1to3 = (grade?: string | null) => {
   return n >= 1 && n <= 3
 }
 
+/** Grades 7-9 run on concept-brain nodes and our player (no old lesson tables). */
+export const isGrade7to9 = (grade?: string | null) => {
+  const n = parseGradeNumber(grade)
+  return Number.isFinite(n) && n >= 7 && n <= 9
+}
+
 /** Learner-facing quest copy — all within the very_young 12-word / 1-sentence ceiling. */
 export const QUEST_COPY = {
   next: 'Next',

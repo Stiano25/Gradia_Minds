@@ -130,7 +130,7 @@ export const LearnerDashboard = () => {
                     </div>
                   ) : null}
                   <WelcomeHeader />
-                  <SubjectNavigation />
+                  {isGrade7to9 ? null : <SubjectNavigation />}
                   <DailyExerciseCard />
                 </>
               )}
@@ -254,7 +254,7 @@ export const LearnerDashboard = () => {
                         {report.recentLessons.slice(0, 12).map((row) => (
                           <Link
                             key={row.lessonId}
-                            to={`/learner/lessons/${row.lessonId}`}
+                            to={isGrade7to9 ? `/learner/player/${row.lessonId}` : `/learner/lessons/${row.lessonId}`}
                             className="flex items-center justify-between gap-3 p-3 rounded-ev-sm border border-ev-line bg-white hover:border-ev-blue transition-all print:border-ev-line"
                           >
                             <div className="min-w-0">

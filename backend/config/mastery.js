@@ -35,4 +35,15 @@ export const masteryConfig = Object.freeze({
   recentMistakesLimit: 10 // keep this many wrong first tries for the recentMistakes summary
 });
 
+// Human-facing name for each mastery level, keyed by level number. Reports and,
+// later, screens read these names (1 = Learned, 5 = Mastered). "Needs refresh"
+// is a state, not a level.
+export const levelNames = Object.freeze({
+  1: 'Learned',
+  2: 'Remembering',
+  3: 'Holding',
+  4: 'Strong',
+  5: 'Mastered'
+});
+
 export default masteryConfig;

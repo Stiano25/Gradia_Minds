@@ -19,8 +19,8 @@ const AdminDashboard = lazy(() =>
 const LessonCatalog = lazy(() =>
   import('@/pages/learner/LessonCatalog').then((m) => ({ default: m.LessonCatalog }))
 )
-const DatabaseLessonPlayer = lazy(() =>
-  import('@/pages/learner/DatabaseLessonPlayer').then((m) => ({ default: m.DatabaseLessonPlayer }))
+const OldPlayerGate = lazy(() =>
+  import('@/pages/learner/OldPlayerGate').then((m) => ({ default: m.OldPlayerGate }))
 )
 const AdminUsers = lazy(() =>
   import('@/pages/admin/Users').then((m) => ({ default: m.AdminUsers }))
@@ -76,8 +76,8 @@ const LearnerBadges = lazy(() =>
 const LearnerProgress = lazy(() =>
   import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
 )
-const LearnPath = lazy(() =>
-  import('@/pages/learner/LearnPath').then((m) => ({ default: m.LearnPath }))
+const LearnPathGate = lazy(() =>
+  import('@/pages/learner/LearnPathGate').then((m) => ({ default: m.LearnPathGate }))
 )
 const LessonPlayerPage = lazy(() =>
   import('@/pages/learner/player/LessonPlayerPage').then((m) => ({ default: m.LessonPlayerPage }))
@@ -341,7 +341,7 @@ function App() {
           element={
             <ProtectedRoute requiredRole="learner">
               <LearnerPage width="wide">
-                <DatabaseLessonPlayer />
+                <OldPlayerGate />
               </LearnerPage>
             </ProtectedRoute>
           }
@@ -350,7 +350,7 @@ function App() {
           path="/learner/learn"
           element={
             <ProtectedRoute requiredRole="learner">
-              <LearnPath />
+              <LearnPathGate />
             </ProtectedRoute>
           }
         />

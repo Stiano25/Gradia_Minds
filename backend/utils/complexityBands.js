@@ -30,3 +30,9 @@ export const isGrade1to3 = (grade) => {
   const n = parseGradeNumber(grade);
   return n >= 1 && n <= 3;
 };
+
+/** Grades 7-9 run on concept-brain nodes and our player (no old lesson tables). */
+export const isGrade7to9 = (grade) => {
+  const n = parseGradeNumber(grade);
+  return Number.isFinite(n) && n >= 7 && n <= 9;
+};
