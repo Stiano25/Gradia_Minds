@@ -263,7 +263,8 @@ class ApiClient {
       headers['Content-Type'] = headers['Content-Type'] || 'application/json';
     }
 
-    if (token) {
+    // A caller may pass its own Authorization header (e.g. a parent PIN unlock token)
+    if (token && !headers.Authorization) {
       headers.Authorization = `Bearer ${token}`;
     }
 
@@ -668,10 +669,11 @@ class ApiClient {
       avatar?: string;
       pin: string;
       consent: boolean;
-    }) =>
+    }, parentProfileToken?: string) =>
       this.request<{ message: string; child: FamilyProfile }>('/profiles/children', {
         method: 'POST',
         body: JSON.stringify(data),
+        ...(parentProfileToken ? { headers: { Authorization: `Bearer ${parentProfileToken}` } } : {}),
       }),
 
     updateChild: (
