@@ -13,6 +13,8 @@ import {
   parentFamilyStatus,
   summarizeAttemptAccuracy
 } from './parentWeeklyReportLogic.js';
+import { parseGradeNumber } from '../../utils/complexityBands.js';
+import { getNodeParentReport } from './nodeParentReportService.js';
 
 const ACTION_TABLE = 'parent_weekly_actions';
 const PAGE_SIZE = 1000;
@@ -225,6 +227,38 @@ const actionEffect = async (db, learnerId, action, stepStates) => {
 export const getChildWeeklyReport = async (parentId, childId) => {
   const { db, child } = await linkedChild(parentId, childId);
   const week = nairobiWeekWindow();
+  const gradeNumber = parseGradeNumber(child.grade);
+  if (Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9) {
+    const nodeReport = await getNodeParentReport(childId);
+    let action = null;
+    if (nodeReport.focus) {
+      const focus = nodeReport.focus;
+      const family = {
+        familyId: focus.familyId,
+        familyName: focus.familyName,
+        familyNameSw: swahiliFamilyLabel(focus.familyId, focus.familyName)
+      };
+      const actionRow = await getOrCreateWeeklyAction({
+        db,
+        parentId,
+        child,
+        weekStartDate: week.weekStartDate,
+        family,
+        focus,
+        stepStates: new Map()
+      });
+      action = shapeActionForParent(actionRow);
+    }
+    return {
+      child: { id: child.id, name: child.name, grade: child.grade || null },
+      weekStart: week.weekStartDate,
+      weekEnd: week.weekEndDate,
+      practiceDays: nodeReport.practiceDays,
+      targetDays: PARENT_WEEKLY_TARGET_DAYS,
+      families: nodeReport.families,
+      action
+    };
+  }
   const [stepRows, attempts, masteryRows] = await Promise.all([
     allRows(db.from('learner_step_state')
       .select('step_id, state')
