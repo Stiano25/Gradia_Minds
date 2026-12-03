@@ -29,9 +29,9 @@ Family: Powers and roots (POW) · Level 9.02 · Hard prerequisites: POW-9.01 (cu
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. ∛64 (s2) → 64 = 2⁶; 6 ÷ 3 = 2, so 2² = **4**.
-2. ∛3375 (s1) → 3375 = 3³ × 5³ (divide by 3 three times, then by 5 three times); 3 × 5 = **15**.
-3. ∛729 (s3) → 729 = 3⁶; 6 ÷ 3 = 2, so 3² = **9**.
+1. ∛64 → (s2) 64 = 2⁶; 6 ÷ 3 = 2, so 2² = **4**.
+2. ∛3375 → (s1) 3375 = 3³ × 5³ (divide by 3 three times, then by 5 three times); 3 × 5 = **15**.
+3. ∛729 → (s3) 729 = 3⁶; 6 ÷ 3 = 2, so 3² = **9**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

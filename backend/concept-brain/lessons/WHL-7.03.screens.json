@@ -1,0 +1,125 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [ { "t": "Round 4,350 to the nearest hundred." } ]
+   ]
+  },
+  {
+   "instruction": "Find the place. Press the buttons.",
+   "reveal": [
+    { "button": "Underline the hundreds", "rows": [ [ { "t": "4,350 → the 3" } ] ] },
+    { "button": "Look to the right", "rows": [ [ { "t": "the 5" } ] ], "lines": [ "The digit to the right decides." ] }
+   ]
+  },
+  {
+   "instruction": "Check. Which digit decides?",
+   "check": {
+    "question": "Which digit decides whether to round up or down?",
+    "choices": [
+     { "t": "The 5 to the right of the 3", "ok": true, "why": "The digit just to the right of the rounding place decides." },
+     { "t": "The 3 itself", "why": "The 3 is what may change, but it is not the decider." },
+     { "t": "The 4", "why": "The 4 is in the thousands place and does not decide this rounding." }
+    ]
+   }
+  },
+  {
+   "instruction": "5 or more rounds up.",
+   "check": {
+    "question": "The next digit is 5. What do you do?",
+    "choices": [
+     { "t": "Round the 3 up to 4", "ok": true, "why": "5 or more means add 1 to the underlined digit." },
+     { "t": "Keep the 3", "why": "The next digit is 5, so the 3 must go up." },
+     { "t": "Make the 5 into 0", "why": "Only the digits to the right of the 3 become 0." }
+    ]
+   }
+  },
+  {
+   "instruction": "Finish the rounding. Press the buttons.",
+   "reveal": [
+    { "button": "Add 1 to the 3", "rows": [ [ { "t": "3 goes up to 4" } ] ] },
+    { "button": "Zeros after", "rows": [ [ { "t": "4,400" } ] ] }
+   ]
+  },
+  {
+   "instruction": "A common mistake.",
+   "big": [
+    [ { "t": "4,350 to the nearest hundred" } ]
+   ],
+   "mistake": { "wrong": "4,350 → 4,000", "note": "4,000 is the nearest thousand. It is 350 away; 4,400 is only 50 away." }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Baraka rounded 4,350 to 4,000. What is wrong?",
+    "choices": [
+     { "t": "4,000 is the nearest thousand, not hundred", "ok": true, "why": "He rounded to the wrong place. The question asks for hundreds." },
+     { "t": "It is right", "why": "It is not. The nearest hundred is 4,400." },
+     { "t": "It should be 4,300", "why": "4,350 is halfway, and the rule sends halfway numbers up." }
+    ]
+   }
+  },
+  {
+   "instruction": "The rule can also round down.",
+   "check": {
+    "question": "Round 7,349 to the nearest hundred. The next digit is 4. What do you do?",
+    "choices": [
+     { "t": "Keep the 3, so 7,300", "ok": true, "why": "4 or less means leave the underlined digit." },
+     { "t": "Round up to 7,400", "why": "The next digit is 4, which is 4 or less, so it stays." },
+     { "t": "Cut off to 7,000", "why": "That rounds to the nearest thousand, not hundred." }
+    ]
+   }
+  },
+  {
+   "instruction": "A carry when a 9 rounds up. Press the buttons.",
+   "big": [
+    [ { "t": "Round 36,950 to the nearest hundred." } ]
+   ],
+   "reveal": [
+    { "button": "Underline the 9", "rows": [ [ { "t": "36,950" } ] ] },
+    { "button": "Next digit is 5", "rows": [ [ { "t": "9 goes up to 10, carry" } ] ] },
+    { "button": "Result", "rows": [ [ { "t": "37,000" } ] ] }
+   ]
+  },
+  {
+   "instruction": "Round from the original number.",
+   "check": {
+    "question": "Imagine 74,596 people. To the nearest ten thousand?",
+    "choices": [
+     { "t": "70,000", "ok": true, "why": "The ten thousands digit is 7 and the next digit is 4, so it stays." },
+     { "t": "75,000", "why": "That is the nearest thousand, not the nearest ten thousand." },
+     { "t": "80,000", "why": "That rounds 75,000 again. Always round from the original number." }
+    ]
+   }
+  },
+  {
+   "instruction": "State the rule.",
+   "check": {
+    "question": "When do you round a digit up?",
+    "choices": [
+     { "t": "When the next digit is 5 or more", "ok": true, "why": "5, 6, 7, 8 and 9 round up; 0 to 4 round down." },
+     { "t": "When the next digit is 4 or less", "why": "That is when you round down, not up." },
+     { "t": "Always", "why": "Only when the next digit is 5 or more." }
+    ]
+   }
+  },
+  {
+   "instruction": "Ready to try alone?",
+   "check": {
+    "question": "Round 6,485,372 to the nearest hundred thousand. The deciding digit is?",
+    "choices": [
+     { "t": "8, so round up", "ok": true, "why": "The hundred thousands digit is 4 and the next digit is 8, so round up to 6,500,000." },
+     { "t": "4, so round down", "why": "4 is the digit to be rounded, not the one to its right." },
+     { "t": "7, so round up", "why": "The 7 is in the ten thousands place, but it is not the decider here." }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Round to the nearest hundred thousand.",
+ "weDoInstructions": [
+  "Round to the nearest million.",
+  "Round to the nearest hundred.",
+  "Round to the nearest thousand."
+ ]
+}

@@ -39,7 +39,7 @@ Family: Integers (INT) · Level 8.02 · Hard prerequisites: INT-8.01 (identify i
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: "Which is greater, −3 or −8?" (−3)
 - Standard: "Write −6, 5, −1, 0, −9 in order, smallest first." (−9, −6, −1, 0, 5)
-- Exam-style: "At 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 4 °C, Mt Kenya −11 °C, Mombasa 22 °C. (a) Write the places in order, coldest first. [2 marks] (b) How many steps on the number line are there from the coldest place to the next one on your list? [1 mark] (c) How many steps from the coldest place to the warmest? Use your answer to (b) if it helps. [1 mark]" (Mt Kenya, Nyahururu, Kericho, Mombasa; 8; 33). [4 marks]
+- Exam-style: "Imagine at 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 4 °C, Mt Kenya −11 °C, Mombasa 22 °C. (a) Write the places in order, coldest first. [2 marks] (b) How many steps on the number line are there from the coldest place to the next one on your list? [1 mark] (c) How many steps from the coldest place to the warmest? Use your answer to (b) if it helps. [1 mark]" (Mt Kenya, Nyahururu, Kericho, Mombasa; 8; 33). [4 marks]
 
 ## Re-teach
 - **Diagram (for "bigger digit means bigger number" answers): horizontal number line with the cold-to-hot colour band.** Left is cold and small, right is warm and large. Drag each number to its place. Template: `numberLineDrag`.
@@ -52,7 +52,8 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | INT-8.02/m1 | −2 | thought −5 is bigger than −2 because 5 is bigger than 2 | INT-8.02/s3 | INT-8.02 | "Which is further left, −5 or −2? Which is colder?" |
 | INT-8.02/m2 | 0 | picked the number with the smallest size, ignoring signs | INT-8.02/s3 | INT-8.02 | "Is any number on your line to the left of 0?" |
 | INT-8.02/m3 | 4 | read the line from the right and chose the largest | INT-8.02/s3 | INT-8.02 | "Smallest is on the left. Which end did you read from?" |
-| INT-8.02/m4 | 5 | placed −5 on the right side of 0 (dropped the sign) | INT-8.02/s2 | INT-8.01 | "Is −5 above zero or below zero? Which side does it go?" |
+| INT-8.02/m4 | 5 | dropped the minus sign on −5 and wrote it as 5 | INT-8.02/s2 | INT-8.01 | "Is −5 above zero or below zero? Which side does it go?" |
+| INT-8.02/m5 | (for "how many steps" questions: 14 for −11 to −3) | combined the sizes the wrong way: added them when both numbers are on the same side of 0, or gave only one of the sizes | INT-8.02/s2 | INT-8.02 | "Count the steps from the first number to the second, not from 0. Are they on the same side of 0?" |
 
 ## Wording variations
 "Arrange in ascending order", "Arrange in descending order", "Write in order of size, smallest first", "Which is greater, −3 or −8?", "Use < or > to compare", "Mark −4 on the number line", "Which number is 3 to the left of 1?".
@@ -77,6 +78,8 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 -5 != 0
 -5 != 4
 -5 != 5
+11+3 = 14
+-3-(-11) = 8
 -3-(-11) = 8
 22-(-11) = 33
 -2-(-5) = 3

@@ -1,0 +1,635 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "∛8"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Tap the cube root sign.",
+   "big": [
+    [
+     {
+      "t": "∛",
+      "role": "sign"
+     },
+     {
+      "t": "8"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "sign",
+    "done": "This sign asks for a cube root."
+   }
+  },
+  {
+   "instruction": "Now tap the number under it.",
+   "big": [
+    [
+     {
+      "t": "∛"
+     },
+     {
+      "t": "8",
+      "role": "num"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "num",
+    "done": "8 is the number we start with."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "What is ∛8 asking?",
+    "choices": [
+     {
+      "t": "n × n × n = 8. Find n",
+      "ok": true,
+      "why": "Yes. Three equal factors that multiply to 8."
+     },
+     {
+      "t": "Share 8 into 3 parts",
+      "why": "Sharing is dividing. A cube root asks for three equal factors."
+     },
+     {
+      "t": "n × n = 8. Find n",
+      "why": "Two factors is a square root. A cube root has three."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Guess and test. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "∛8"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Try 1",
+     "rows": [
+      [
+       {
+        "t": "1 × 1 × 1 = 1"
+       }
+      ]
+     ],
+     "lines": [
+      "Too small. We need 8."
+     ]
+    },
+    {
+     "button": "Try 2",
+     "rows": [
+      [
+       {
+        "t": "2 × 2 × 2 = 8"
+       }
+      ]
+     ],
+     "lines": [
+      "It fits! So ∛8 = 2."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "What is ∛27?",
+    "choices": [
+     {
+      "t": "3",
+      "ok": true,
+      "why": "Yes. 3 × 3 × 3 = 27."
+     },
+     {
+      "t": "9",
+      "why": "9 is 27 ÷ 3. A cube root is a different job: 9 × 9 × 9 is far too big."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Big numbers need a better way. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "∛216"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Write 216 as primes",
+     "rows": [
+      [
+       {
+        "t": "216 = "
+       },
+       {
+        "t": "2"
+       },
+       {
+        "t": "^3"
+       },
+       {
+        "t": " × "
+       },
+       {
+        "t": "3"
+       },
+       {
+        "t": "^3"
+       }
+      ]
+     ],
+     "lines": [
+      "2 × 2 × 2 × 3 × 3 × 3 = 216"
+     ]
+    },
+    {
+     "button": "Share into 3 equal piles",
+     "rows": [
+      [
+       {
+        "t": "(2 × 3)   (2 × 3)   (2 × 3)"
+       }
+      ]
+     ],
+     "lines": [
+      "Each pile gets one 2 and one 3."
+     ]
+    },
+    {
+     "button": "One pile is the root",
+     "rows": [
+      [
+       {
+        "t": "2 × 3 = 6"
+       }
+      ]
+     ],
+     "lines": [
+      "So ∛216 = 6."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "How many equal piles does a cube root need?",
+    "choices": [
+     {
+      "t": "3",
+      "ok": true,
+      "why": "Yes. Cube means three equal piles."
+     },
+     {
+      "t": "2",
+      "why": "Two piles belong to a square root."
+     },
+     {
+      "t": "6",
+      "why": "6 is how many primes there are. We share them into 3 piles."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Count the 2s in each pile.",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ],
+   "check": {
+    "question": "How many 2s go in each pile?",
+    "choices": [
+     {
+      "t": "1",
+      "ok": true,
+      "why": "Yes. Three 2s shared into 3 piles: 1 each."
+     },
+     {
+      "t": "3",
+      "why": "All three are shared out. Each pile gets only one."
+     },
+     {
+      "t": "2",
+      "why": "Halving is for two piles. We share in threes: 3 ÷ 3 = 1."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Find the rule. What happened to the indices?",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^3"
+     },
+     {
+      "t": " → "
+     },
+     {
+      "t": "2"
+     },
+     {
+      "t": "^1"
+     },
+     {
+      "t": "     "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": "^3"
+     },
+     {
+      "t": " → "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": "^1"
+     }
+    ]
+   ],
+   "check": {
+    "question": "Each index 3 became 1. What did we do?",
+    "choices": [
+     {
+      "t": "Divided by 3",
+      "ok": true,
+      "why": "Yes. 3 ÷ 3 = 1."
+     },
+     {
+      "t": "Halved it",
+      "why": "Halving belongs to a square root. For a cube root, divide by 3."
+     },
+     {
+      "t": "Kept it the same",
+      "why": "Then each pile would still hold three 2s. We share them out."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "You found the rule. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "∛64"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "The rule",
+     "rows": [
+      [
+       {
+        "t": "Cube root: divide each index by 3"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Try ∛64: primes",
+     "rows": [
+      [
+       {
+        "t": "64 = "
+       },
+       {
+        "t": "2"
+       },
+       {
+        "t": "^6"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Divide the index by 3",
+     "rows": [
+      [
+       {
+        "t": "6 ÷ 3 = 2"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "The answer",
+     "rows": [
+      [
+       {
+        "t": "∛64 = "
+       },
+       {
+        "t": "2"
+       },
+       {
+        "t": "^2"
+       },
+       {
+        "t": " = 4"
+       }
+      ]
+     ],
+     "lines": [
+      "Check: 4 × 4 × 4 = 64 ✓"
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^6"
+     }
+    ]
+   ],
+   "check": {
+    "question": "Divide the index of 2^6 by 3. What is left?",
+    "choices": [
+     {
+      "t": "2^2",
+      "ok": true,
+      "why": "6 ÷ 3 = 2."
+     },
+     {
+      "t": "2^3",
+      "why": "That halves 6. For a cube root, divide by 3."
+     },
+     {
+      "t": "2^6",
+      "why": "The index must change. Divide it by 3."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "When does this NOT work? Think.",
+   "big": [
+    [
+     {
+      "t": "∛16"
+     },
+     {
+      "t": "   "
+     },
+     {
+      "t": "16 = "
+     },
+     {
+      "t": "2"
+     },
+     {
+      "t": "^4"
+     }
+    ]
+   ],
+   "check": {
+    "question": "Can four 2s make 3 equal piles?",
+    "choices": [
+     {
+      "t": "No. 4 ÷ 3 is not a whole number",
+      "ok": true,
+      "why": "Right. 16 is not a perfect cube, so the rule gives no whole answer."
+     },
+     {
+      "t": "Yes. 1 each",
+      "why": "That leaves one 2 over. The piles must be equal."
+     },
+     {
+      "t": "Yes. 2 each",
+      "why": "2 each needs six 2s. There are only four."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Njeri wrote ∛216 = 72. What did she do?",
+    "choices": [
+     {
+      "t": "Divided 216 by 3",
+      "ok": true,
+      "why": "Yes. 216 ÷ 3 = 72. A cube root is not dividing by 3."
+     },
+     {
+      "t": "Multiplied 216 by 3",
+      "why": "216 × 3 is 648, not 72."
+     },
+     {
+      "t": "Halved 216",
+      "why": "Half of 216 is 108, not 72."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "∛216 = 216 ÷ 3 = 72",
+    "note": "72 × 72 × 72 is far bigger than 216. A cube root is a number multiplied by itself three times."
+   }
+  },
+  {
+   "instruction": "Find ∛1728. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "∛1728"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Write 1728 as primes",
+     "rows": [
+      [
+       {
+        "t": "1728 = "
+       },
+       {
+        "t": "2"
+       },
+       {
+        "t": "^6"
+       },
+       {
+        "t": " × "
+       },
+       {
+        "t": "3"
+       },
+       {
+        "t": "^3"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Divide each index by 3",
+     "rows": [
+      [
+       {
+        "t": "2"
+       },
+       {
+        "t": "^2"
+       },
+       {
+        "t": " × "
+       },
+       {
+        "t": "3"
+       },
+       {
+        "t": "^1"
+       }
+      ]
+     ],
+     "lines": [
+      "6 ÷ 3 = 2 and 3 ÷ 3 = 1"
+     ]
+    },
+    {
+     "button": "Multiply what is left",
+     "rows": [
+      [
+       {
+        "t": "4 × 3 = 12"
+       }
+      ]
+     ],
+     "lines": [
+      "Keep every prime. Do not drop the 3."
+     ]
+    },
+    {
+     "button": "Check",
+     "rows": [
+      [
+       {
+        "t": "12 × 12 × 12 = 1728 ✓"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Your turn. Find this cube root.",
+   "big": [
+    [
+     {
+      "t": "∛("
+     },
+     {
+      "t": "2"
+     },
+     {
+      "t": "^3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "5"
+     },
+     {
+      "t": "^3"
+     },
+     {
+      "t": ")"
+     }
+    ]
+   ],
+   "check": {
+    "question": "What is ∛(2^3 × 5^3)?",
+    "choices": [
+     {
+      "t": "10",
+      "ok": true,
+      "why": "Yes. One 2 and one 5 in each pile: 2 × 5."
+     },
+     {
+      "t": "100",
+      "why": "Do not square. Divide each index by 3: 2^3 becomes 2."
+     },
+     {
+      "t": "2",
+      "why": "5^3 gives a group too: one 5. Multiply every prime you keep."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Last check. Pick the cube root method.",
+   "check": {
+    "question": "How do we find a cube root?",
+    "choices": [
+     {
+      "t": "Primes, divide each index by 3",
+      "ok": true,
+      "why": "Yes. Then multiply what is left."
+     },
+     {
+      "t": "Divide the number by 3",
+      "why": "That shares the number. It does not find three equal factors."
+     },
+     {
+      "t": "Halve each index",
+      "why": "Halving is for a square root."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Find the cube root. Write a whole number.",
+ "weDoInstructions": [
+  "Find the cube root. Divide the index by 3.",
+  "Find the cube root. Break it into primes first.",
+  "Find the cube root. Keep every prime you have."
+ ]
+}

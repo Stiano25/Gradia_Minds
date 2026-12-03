@@ -12,10 +12,82 @@
     "prereqTitle": "Compare fractions (unlike denominators)"
   },
   {
+    "nodeId": "FRAC-8.01",
+    "title": "Reciprocals of whole numbers and mixed numbers; product with reciprocal is 1",
+    "prereqNodeId": "FRAC-7.06",
+    "prereqTitle": "Multiply mixed numbers"
+  },
+  {
+    "nodeId": "FRAC-8.02",
+    "title": "Combined operations on fractions without brackets (order of operations)",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "INT-8.01",
+    "title": "Identify integers in real situations (debt, temperature below zero, floors below ground)",
+    "prereqNodeId": "ROOT-whole-number-line-and-subtraction",
+    "prereqTitle": "whole-number line and subtraction"
+  },
+  {
+    "nodeId": "INT-8.02",
+    "title": "Represent and order integers on a number line",
+    "prereqNodeId": "INT-8.01",
+    "prereqTitle": "Identify integers in real situations (debt, temperature below zero, floors below ground)"
+  },
+  {
+    "nodeId": "INT-8.03",
+    "title": "Add integers on a number line",
+    "prereqNodeId": "INT-8.02",
+    "prereqTitle": "Represent and order integers on a number line"
+  },
+  {
+    "nodeId": "INT-8.04",
+    "title": "Subtract integers on a number line",
+    "prereqNodeId": "INT-8.03",
+    "prereqTitle": "Add integers on a number line"
+  },
+  {
+    "nodeId": "INT-9.01",
+    "title": "Add and subtract integers without a number line",
+    "prereqNodeId": "INT-8.03",
+    "prereqTitle": "Add integers on a number line"
+  },
+  {
     "nodeId": "INT-9.02",
     "title": "Multiply integers",
     "prereqNodeId": "INT-9.01",
     "prereqTitle": "Add and subtract integers without a number line"
+  },
+  {
+    "nodeId": "INT-9.03",
+    "title": "Divide integers",
+    "prereqNodeId": "INT-9.02",
+    "prereqTitle": "Multiply integers"
+  },
+  {
+    "nodeId": "INT-9.04",
+    "title": "Combined operations on integers in the correct order, in real life",
+    "prereqNodeId": "INT-9.01",
+    "prereqTitle": "Add and subtract integers without a number line"
+  },
+  {
+    "nodeId": "POW-9.01",
+    "title": "Cubes",
+    "prereqNodeId": "POW-7.01",
+    "prereqTitle": "Square a whole number"
+  },
+  {
+    "nodeId": "POW-9.02",
+    "title": "Cube root by factor method",
+    "prereqNodeId": "POW-9.01",
+    "prereqTitle": "Cubes"
+  },
+  {
+    "nodeId": "POW-9.03",
+    "title": "Write repeated multiplication as a power",
+    "prereqNodeId": "POW-7.01",
+    "prereqTitle": "Square a whole number"
   },
   {
     "nodeId": "POW-9.04",
@@ -28,6 +100,42 @@
     "title": "Divide a quantity in a given ratio",
     "prereqNodeId": "FRAC-7.04",
     "prereqTitle": "Multiply a fraction by a whole number"
+  },
+  {
+    "nodeId": "WHL-7.01",
+    "title": "Place value and total value up to hundreds of millions",
+    "prereqNodeId": "ROOT-place-value-of-4-6-digit-numbers",
+    "prereqTitle": "place value of 4-6 digit numbers"
+  },
+  {
+    "nodeId": "WHL-7.02",
+    "title": "Read and write whole numbers in numerals and words",
+    "prereqNodeId": "WHL-7.01",
+    "prereqTitle": "Place value and total value up to hundreds of millions"
+  },
+  {
+    "nodeId": "WHL-7.03",
+    "title": "Round whole numbers to a given place",
+    "prereqNodeId": "WHL-7.01",
+    "prereqTitle": "Place value and total value up to hundreds of millions"
+  },
+  {
+    "nodeId": "WHL-7.04",
+    "title": "Operations on large whole numbers in real life",
+    "prereqNodeId": "ROOT-long-division",
+    "prereqTitle": "long division"
+  },
+  {
+    "nodeId": "WHL-7.05",
+    "title": "Number sequences with whole numbers",
+    "prereqNodeId": "WHL-7.04",
+    "prereqTitle": "Operations on large whole numbers in real life"
+  },
+  {
+    "nodeId": "WHL-7.06",
+    "title": "Even and odd numbers",
+    "prereqNodeId": "ROOT-skip-counting-in-2s",
+    "prereqTitle": "skip counting in 2s"
   },
   {
     "nodeId": "WHL-7.15",

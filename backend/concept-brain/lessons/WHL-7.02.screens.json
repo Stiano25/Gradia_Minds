@@ -1,0 +1,126 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [ { "t": "Write in numerals: three million, two hundred and five thousand, six hundred." } ]
+   ]
+  },
+  {
+   "instruction": "Split at the words. Press the buttons.",
+   "reveal": [
+    { "button": "Millions part", "rows": [ [ { "t": "3 million" } ] ] },
+    { "button": "Thousands part", "rows": [ [ { "t": "205 thousand" } ] ] },
+    { "button": "Rest part", "rows": [ [ { "t": "600" } ] ], "lines": [ "Each word names one group." ] }
+   ]
+  },
+  {
+   "instruction": "Check. Which word marks the thousands part?",
+   "check": {
+    "question": "Which word marks the thousands part?",
+    "choices": [
+     { "t": "thousand", "ok": true, "why": "The word \"thousand\" names the middle group." },
+     { "t": "million", "why": "\"Million\" names the biggest group, one above thousand." },
+     { "t": "hundred", "why": "\"Hundred\" is inside a group, not a group name." }
+    ]
+   }
+  },
+  {
+   "instruction": "Each part becomes three digits. Press the buttons.",
+   "reveal": [
+    { "button": "Millions", "rows": [ [ { "t": "3" } ] ] },
+    { "button": "Thousands", "rows": [ [ { "t": "205" } ] ] },
+    { "button": "Rest", "rows": [ [ { "t": "600" } ] ], "lines": [ "An empty place gets a 0." ] }
+   ]
+  },
+  {
+   "instruction": "Check. Why 205?",
+   "check": {
+    "question": "Two hundred and five thousand. What goes in the thousands group?",
+    "choices": [
+     { "t": "205", "ok": true, "why": "Two hundred and five is 205, and the group is thousand." },
+     { "t": "250", "why": "Two hundred and five is 205, not 250." },
+     { "t": "25", "why": "That is twenty-five. Five must be in the ones place of the group." }
+    ]
+   }
+  },
+  {
+   "instruction": "Join the groups. Press the buttons.",
+   "reveal": [
+    {
+     "button": "Join",
+     "rows": [ [ { "t": "3 | 205 | 600 = 3,205,600" } ] ],
+     "lines": [ "Seven digits, because it has a millions group." ]
+    }
+   ]
+  },
+  {
+   "instruction": "A common mistake.",
+   "big": [
+    [ { "t": "three million, two hundred and five thousand, six hundred" } ]
+   ],
+   "mistake": { "wrong": "3,000,000 + 205 + 600 = 3,000,805", "note": "205 thousand is 205 × 1,000. Adding plain 205 makes the number far too small." }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Wanjiru wrote 3,000,805. What went wrong?",
+    "choices": [
+     { "t": "She added 205 instead of 205 thousand", "ok": true, "why": "Thousand means times 1,000, so it is 205,000, not 205." },
+     { "t": "It is right", "why": "It is not. Check the number of digits: a millions number has seven digits." },
+     { "t": "She used too many zeros", "why": "The problem is the thousand group, not extra zeros." }
+    ]
+   }
+  },
+  {
+   "instruction": "Other way: digits to words. Press the buttons.",
+   "big": [
+    [ { "t": "Write 40,507,060 in words." } ]
+   ],
+   "reveal": [
+    { "button": "Groups", "rows": [ [ { "t": "40 | 507 | 060" } ] ] },
+    { "button": "Words", "rows": [ [ { "t": "forty million, five hundred and seven thousand, and sixty" } ] ] }
+   ]
+  },
+  {
+   "instruction": "Check. Read a group.",
+   "check": {
+    "question": "In 40,507,060, what does the 507 say?",
+    "choices": [
+     { "t": "five hundred and seven thousand", "ok": true, "why": "507 is in the thousands group, so it is five hundred and seven thousand." },
+     { "t": "five hundred and seven", "why": "That drops the word thousand, so the number is far too small." },
+     { "t": "five thousand and seven", "why": "That would be 5 in the thousands and 7 in the ones, not 507." }
+    ]
+   }
+  },
+  {
+   "instruction": "State the rule.",
+   "check": {
+    "question": "How do you turn words into digits?",
+    "choices": [
+     { "t": "Split at million and thousand, write each part, join", "ok": true, "why": "Each part fills a group of three digits, then they join from left to right." },
+     { "t": "Write the numbers in order with no groups", "why": "Without groups, empty places lose their zeros and the value changes." },
+     { "t": "Add the numbers together", "why": "Adding ignores thousand and million, which mean times 1,000 and 1,000,000." }
+    ]
+   }
+  },
+  {
+   "instruction": "Ready to try alone?",
+   "check": {
+    "question": "Four million, twenty-six thousand and eight. The thousands group is?",
+    "choices": [
+     { "t": "026", "ok": true, "why": "Twenty-six thousand is 26, written as three digits: 026." },
+     { "t": "26", "why": "It must fill three digits, so the 0 holds the hundred thousands place." },
+     { "t": "260", "why": "260 would be two hundred and sixty thousand, not twenty-six." },
+     { "t": "008", "why": "Eight is the rest group, not the thousands group." }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Write the number in numerals.",
+ "weDoInstructions": [
+  "Write in numerals.",
+  "Write in numerals.",
+  "What number comes just before thousand? Type it."
+ ]
+}

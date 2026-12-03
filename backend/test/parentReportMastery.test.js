@@ -218,10 +218,10 @@ test('focus: the most recently worked-on node when there is no gap', () => {
 });
 
 test('focus: a stuck node with no target falls back to the stuck node itself (isGap true)', () => {
-  const report = buildNodeParentReport(threeWrong('DEC-7.03', 'a'), { now: now(1), weekStart });
+  const report = buildNodeParentReport(threeWrong('WHL-7.01', 'a'), { now: now(1), weekStart });
   assert.equal(report.focus.kind, 'outcome');
-  assert.equal(report.focus.key, 'DEC-7.03');
-  assert.equal(report.focus.name, 'Multiply a decimal by a decimal');
+  assert.equal(report.focus.key, 'WHL-7.01');
+  assert.equal(report.focus.name, 'Place value and total value up to hundreds of millions');
   assert.equal(report.focus.isGap, true);
 });
 

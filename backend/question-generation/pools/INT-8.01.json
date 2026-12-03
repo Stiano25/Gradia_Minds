@@ -1,0 +1,1353 @@
+{
+  "nodeId": "INT-8.01",
+  "seed": 2472857532,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-8.01/s1",
+    "INT-8.01/s2",
+    "INT-8.01/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-8.01/m1",
+      "did": "found the size but left off the minus sign",
+      "step": "INT-8.01/s3",
+      "reveals": [
+        "INT-8.01"
+      ],
+      "feedback": "Does Amina have more than she owes, or less? Which side of zero is that?"
+    },
+    {
+      "id": "INT-8.01/m2",
+      "did": "added the two amounts instead of finding the gap",
+      "step": "INT-8.01/s2",
+      "reveals": [
+        "ROOT-whole-number-line-and-subtraction"
+      ],
+      "feedback": "Her KSh 200 pays back part of the debt. How much is left to pay?"
+    },
+    {
+      "id": "INT-8.01/m3",
+      "did": "added the amounts, then put a minus on the total",
+      "step": "INT-8.01/s2",
+      "reveals": [
+        "ROOT-whole-number-line-and-subtraction"
+      ],
+      "feedback": "Her KSh 200 is not extra debt. It cancels part of it."
+    },
+    {
+      "id": "INT-8.01/m4",
+      "did": "used only the debt and forgot the money she has",
+      "step": "INT-8.01/s2",
+      "reveals": [
+        "INT-8.01"
+      ],
+      "feedback": "She has KSh 200 too. Use both amounts."
+    },
+    {
+      "id": "INT-8.01/m5",
+      "did": "used only the money she has and forgot the debt",
+      "step": "INT-8.01/s1",
+      "reveals": [
+        "INT-8.01"
+      ],
+      "feedback": "Zero means no money and no debt. Where is she compared with that?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-8.01/q01",
+      "nodeId": "INT-8.01",
+      "band": "easy",
+      "templateId": "INT-8.01/t-easy-money",
+      "kind": "word",
+      "wording": "Write it as an integer",
+      "context": "money",
+      "params": {
+        "name": "Zawadi",
+        "other": "Wekesa",
+        "has": 60,
+        "owes": 70
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Zawadi has KSh 60 and owes Wekesa KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 130,
+                "d": 1
+              },
+              "display": "130",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -130,
+                "d": 1
+              },
+              "display": "-130",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q02",
+      "nodeId": "INT-8.01",
+      "band": "easy",
+      "templateId": "INT-8.01/t-easy-lift",
+      "kind": "plain",
+      "wording": "Which floor does it stop at?",
+      "context": null,
+      "params": {
+        "s": 2,
+        "d": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The ground floor is 0. Floors below it have a minus sign. A lift starts on floor 2 and goes down 4 floors. Which floor does it stop at? Write it as an integer.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q03",
+      "nodeId": "INT-8.01",
+      "band": "easy",
+      "templateId": "INT-8.01/t-easy-temperature",
+      "kind": "word",
+      "wording": "Represent using a positive or negative number",
+      "context": "temperature",
+      "params": {
+        "s": 4,
+        "d": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine the temperature at dawn in Nakuru is 4 °C and it falls by 5 degrees. Represent the new temperature using a positive or negative number. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -1,
+              "d": 1
+            },
+            "display": "-1",
+            "display_sup": "-1"
+          },
+          "accepted": [
+            "-1",
+            "-1.0",
+            "-1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.01/m5",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 1
+              },
+              "display": "-9",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q04",
+      "nodeId": "INT-8.01",
+      "band": "easy",
+      "templateId": "INT-8.01/t-easy-purse",
+      "kind": "word",
+      "wording": "What number shows ...",
+      "context": "purse",
+      "params": {
+        "name": "Zawadi",
+        "other": "Mwangi",
+        "owes": 60,
+        "has": 90
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Zawadi has KSh 90 in her purse and owes Mwangi KSh 60. What number shows her money position? Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 30,
+              "d": 1
+            },
+            "display": "30",
+            "display_sup": "30"
+          },
+          "accepted": [
+            "30",
+            "30.0",
+            "+30",
+            "30.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -60,
+                "d": 1
+              },
+              "display": "-60",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -150,
+                "d": 1
+              },
+              "display": "-150",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q05",
+      "nodeId": "INT-8.01",
+      "band": "standard",
+      "templateId": "INT-8.01/t-std-lift-tall",
+      "kind": "plain",
+      "wording": "Write the floor as an integer",
+      "context": null,
+      "params": {
+        "s": 7,
+        "d": 11
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "A tower has floors above the ground and basements below it. The ground floor is 0. A lift starts on floor 7 and goes down 11 floors. Write the floor where it stops as an integer.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -11,
+                "d": 1
+              },
+              "display": "-11",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q06",
+      "nodeId": "INT-8.01",
+      "band": "standard",
+      "templateId": "INT-8.01/t-std-hawker",
+      "kind": "word",
+      "wording": "Write her position as an integer",
+      "context": "hawker",
+      "params": {
+        "name": "Wanjiru",
+        "t": 280,
+        "o": 380
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiru, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -100,
+              "d": 1
+            },
+            "display": "-100",
+            "display_sup": "-100"
+          },
+          "accepted": [
+            "-100",
+            "-100.0",
+            "-100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 660,
+                "d": 1
+              },
+              "display": "660",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -380,
+                "d": 1
+              },
+              "display": "-380",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q07",
+      "nodeId": "INT-8.01",
+      "band": "standard",
+      "templateId": "INT-8.01/t-std-diver",
+      "kind": "word",
+      "wording": "Represent using a positive or negative number",
+      "context": "diver",
+      "params": {
+        "name": "Wanjiku",
+        "s": 3,
+        "d": 13
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiku is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-8.01/m5",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q08",
+      "nodeId": "INT-8.01",
+      "band": "standard",
+      "templateId": "INT-8.01/t-std-mountain",
+      "kind": "word",
+      "wording": "What number shows ...",
+      "context": "mountain",
+      "params": {
+        "s": 5,
+        "d": 12
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine the temperature on Mt Kenya at sunset is 5 °C. By morning it has fallen by 12 degrees. What number shows the morning temperature? Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -17,
+                "d": 1
+              },
+              "display": "-17",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -12,
+                "d": 1
+              },
+              "display": "-12",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q09",
+      "nodeId": "INT-8.01",
+      "band": "standard",
+      "templateId": "INT-8.01/t-std-overdrawn",
+      "kind": "word",
+      "wording": "Write the balance as an integer",
+      "context": "overdrawn",
+      "params": {
+        "name": "Zawadi",
+        "bal": 50,
+        "send": 90
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Zawadi's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -40,
+              "d": 1
+            },
+            "display": "-40",
+            "display_sup": "-40"
+          },
+          "accepted": [
+            "-40",
+            "-40.0",
+            "-40.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 140,
+                "d": 1
+              },
+              "display": "140",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -140,
+                "d": 1
+              },
+              "display": "-140",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.01/q10",
+      "nodeId": "INT-8.01",
+      "band": "exam",
+      "templateId": "INT-8.01/t-exam-debts",
+      "kind": "word",
+      "wording": "Write her money position, then compare",
+      "context": "debts",
+      "params": {
+        "a": "Wanjiru",
+        "b": "Otieno",
+        "has": 70,
+        "owes": 140,
+        "P": 60
+      },
+      "stem": "Imagine Wanjiru has KSh 70 and owes KSh 140. A money position is the money a person has minus the money they owe.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write Wanjiru's money position as an integer. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -70,
+              "d": 1
+            },
+            "display": "-70",
+            "display_sup": "-70"
+          },
+          "accepted": [
+            "-70",
+            "-70.0",
+            "-70.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 70,
+                "d": 1
+              },
+              "display": "70",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 210,
+                "d": 1
+              },
+              "display": "210",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -210,
+                "d": 1
+              },
+              "display": "-210",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Imagine Otieno owes KSh 60 and has no money. Write his money position as an integer.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -60,
+              "d": 1
+            },
+            "display": "-60",
+            "display_sup": "-60"
+          },
+          "accepted": [
+            "-60",
+            "-60.0",
+            "-60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "INT-8.01/m5",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "By how many shillings is Wanjiru's position lower than Otieno's? Use your answers to (a) and (b).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 130,
+                "d": 1
+              },
+              "display": "130",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -130,
+                "d": 1
+              },
+              "display": "-130",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 70,
+                "d": 1
+              },
+              "display": "70",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.01/q11",
+      "nodeId": "INT-8.01",
+      "band": "exam",
+      "templateId": "INT-8.01/t-exam-kiosk",
+      "kind": "word",
+      "wording": "Find her money position, then use it",
+      "context": "kiosk",
+      "params": {
+        "name": "Zawadi",
+        "has": 90,
+        "owes": 170,
+        "G": 90
+      },
+      "stem": "Imagine Zawadi runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write her money position as an integer. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -80,
+              "d": 1
+            },
+            "display": "-80",
+            "display_sup": "-80"
+          },
+          "accepted": [
+            "-80",
+            "-80.0",
+            "-80.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 260,
+                "d": 1
+              },
+              "display": "260",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -170,
+                "d": 1
+              },
+              "display": "-170",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The next day customers pay her KSh 90. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 170,
+                "d": 1
+              },
+              "display": "170",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -80,
+                "d": 1
+              },
+              "display": "-80",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -170,
+                "d": 1
+              },
+              "display": "-170",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.01/q12",
+      "nodeId": "INT-8.01",
+      "band": "exam",
+      "templateId": "INT-8.01/t-exam-night",
+      "kind": "word",
+      "wording": "Write the temperature, then use it",
+      "context": "night-warming",
+      "params": {
+        "s": 4,
+        "d": 9,
+        "G": 8
+      },
+      "stem": "Imagine the temperature in Nyahururu at 6 p.m. is 4 °C. By midnight it has fallen by 9 degrees.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.01/m5",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -13,
+                "d": 1
+              },
+              "display": "-13",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "By noon the next day it has warmed up by 8 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "INT-8.01/m5",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.01/q13",
+      "nodeId": "INT-8.01",
+      "band": "exam",
+      "templateId": "INT-8.01/t-exam-basement",
+      "kind": "word",
+      "wording": "Find the floor, then use it",
+      "context": "basement-lift",
+      "params": {
+        "name": "Kamau",
+        "s": 4,
+        "d": 7,
+        "G": 4
+      },
+      "stem": "The ground floor of a building is 0. Floors below it have a minus sign. Kamau's lift starts on floor 4 and goes down 7 floors.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the floor where the lift stops as an integer.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-8.01/m1",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -7,
+                "d": 1
+              },
+              "display": "-7",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Kamau then goes up 4 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.01/m2",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -7,
+                "d": 1
+              },
+              "display": "-7",
+              "mistakeId": "INT-8.01/m3",
+              "reveals": [
+                "ROOT-whole-number-line-and-subtraction"
+              ],
+              "failingStep": "INT-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-8.01/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

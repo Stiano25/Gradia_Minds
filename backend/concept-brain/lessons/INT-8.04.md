@@ -50,7 +50,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for (−3) − 4) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-8.04/m1 | 1 | treated it as 4 − 3, or moved right from −3 | INT-8.04/s2 | INT-8.03, INT-9.01 | "You take away 4, a positive. Which way does that move you?" |
+| INT-8.04/m1 | 1 | treated it as 4 − 3, or moved right from −3 | INT-8.04/s2 | INT-8.03 | "You take away 4, a positive. Which way does that move you?" |
 | INT-8.04/m2 | −1 | ignored the minus on 3 and worked out 3 − 4 | INT-8.04/s1 | INT-8.02 | "Where does the dot start? Is −3 left or right of 0?" |
 | INT-8.04/m3 | 7 | added the sizes 3 + 4 and lost the sign | INT-8.04/s4 | INT-8.02 | "Which side of 0 did you finish? Is your answer less than −3?" |
 | INT-8.04/m4 | −6 | counted the starting dot as step 1, so moved only 3 steps | INT-8.04/s3 | ROOT-whole-number-line | "Count jumps, not dots. 4 jumps left from −3 lands where?" |

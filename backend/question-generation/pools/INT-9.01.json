@@ -1,0 +1,1212 @@
+{
+  "nodeId": "INT-9.01",
+  "seed": 3867656605,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-9.01/s1",
+    "INT-9.01/s2",
+    "INT-9.01/s3",
+    "INT-9.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-9.01/m1",
+      "did": "read − (−3) as −3, so 4 − 9 − 3",
+      "step": "INT-9.01/s1",
+      "reveals": [
+        "INT-8.04"
+      ],
+      "feedback": "Taking away a negative makes the answer go up. Is −8 lower than where 4 − 9 already is?"
+    },
+    {
+      "id": "INT-9.01/m2",
+      "did": "added all the sizes, 4 + 9 + 3",
+      "step": "INT-9.01/s3",
+      "reveals": [
+        "INT-8.03"
+      ],
+      "feedback": "4 and 9 have different signs. Add only when the signs match."
+    },
+    {
+      "id": "INT-9.01/m3",
+      "did": "swapped 4 − 9 to 9 − 4 = 5, then took away 3",
+      "step": "INT-9.01/s4",
+      "reveals": [
+        "INT-8.04"
+      ],
+      "feedback": "4 − 9: you owe more than you have. Is the result above zero?"
+    },
+    {
+      "id": "INT-9.01/m4",
+      "did": "swapped 4 − 9 to 9 − 4 = 5, then added 3",
+      "step": "INT-9.01/s4",
+      "reveals": [
+        "INT-8.04"
+      ],
+      "feedback": "The bigger size in 4 − 9 is 9, and it is the minus one. What sign does the answer get?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-9.01/q01",
+      "nodeId": "INT-9.01",
+      "band": "easy",
+      "templateId": "INT-9.01/t-easy-different-signs",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "big": 9,
+        "small": 2,
+        "negFirst": false
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2 + (-9).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q02",
+      "nodeId": "INT-9.01",
+      "band": "easy",
+      "templateId": "INT-9.01/t-easy-both-negative",
+      "kind": "plain",
+      "wording": "Find the value of",
+      "context": null,
+      "params": {
+        "a": 7,
+        "b": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the value of -7 - 3.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q03",
+      "nodeId": "INT-9.01",
+      "band": "easy",
+      "templateId": "INT-9.01/t-easy-minus-negative",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate -4 - (-5).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 1
+              },
+              "display": "-9",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q04",
+      "nodeId": "INT-9.01",
+      "band": "easy",
+      "templateId": "INT-9.01/t-easy-take-away-bigger",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "a": 6,
+        "b": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate 6 - (-8).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 14,
+              "d": 1
+            },
+            "display": "14",
+            "display_sup": "14"
+          },
+          "accepted": [
+            "14",
+            "14.0",
+            "+14",
+            "14.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q05",
+      "nodeId": "INT-9.01",
+      "band": "standard",
+      "templateId": "INT-9.01/t-std-three-numbers",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": 7,
+        "b": 10,
+        "c": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 7 - 10 - (-2).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -1,
+              "d": 1
+            },
+            "display": "-1",
+            "display_sup": "-1"
+          },
+          "accepted": [
+            "-1",
+            "-1.0",
+            "-1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "INT-9.01/m4",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 1
+              },
+              "display": "19",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q06",
+      "nodeId": "INT-9.01",
+      "band": "standard",
+      "templateId": "INT-9.01/t-std-plus-minus",
+      "kind": "plain",
+      "wording": "Simplify",
+      "context": null,
+      "params": {
+        "a": 10,
+        "b": 8,
+        "c": 9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify -10 + 8 - 9.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -11,
+              "d": 1
+            },
+            "display": "-11",
+            "display_sup": "-11"
+          },
+          "accepted": [
+            "-11",
+            "-11.0",
+            "-11.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -7,
+                "d": 1
+              },
+              "display": "-7",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q07",
+      "nodeId": "INT-9.01",
+      "band": "standard",
+      "templateId": "INT-9.01/t-std-subtract-from",
+      "kind": "plain",
+      "wording": "Subtract ... from ...",
+      "context": null,
+      "params": {
+        "m": 5,
+        "n": 19
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Subtract -5 from -19.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -14,
+              "d": 1
+            },
+            "display": "-14",
+            "display_sup": "-14"
+          },
+          "accepted": [
+            "-14",
+            "-14.0",
+            "-14.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -24,
+                "d": 1
+              },
+              "display": "-24",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q08",
+      "nodeId": "INT-9.01",
+      "band": "standard",
+      "templateId": "INT-9.01/t-std-lift",
+      "kind": "word",
+      "wording": "Find the floor",
+      "context": "lift",
+      "params": {
+        "f": 4,
+        "down": 9,
+        "up": 1
+      },
+      "stem": "Imagine a lift is on floor 4 of a building with basement floors below the ground. It goes down 9 floors, then up 1 floors.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q09",
+      "nodeId": "INT-9.01",
+      "band": "standard",
+      "templateId": "INT-9.01/t-std-cancelled-debt",
+      "kind": "word",
+      "wording": "Work out the balance",
+      "context": "cancelled-debt",
+      "params": {
+        "name": "Wanjiku",
+        "a": 28,
+        "b": 17,
+        "c": 53
+      },
+      "stem": "Imagine Wanjiku's account owes KSh 28, so her balance is -28. A shop cancels a debt of KSh 17, which takes away -17. She then pays out KSh 53.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out -28 - (-17) - 53 to find her balance. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -64,
+              "d": 1
+            },
+            "display": "-64",
+            "display_sup": "-64"
+          },
+          "accepted": [
+            "-64",
+            "-64.0",
+            "-64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -98,
+                "d": 1
+              },
+              "display": "-98",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 98,
+                "d": 1
+              },
+              "display": "98",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -42,
+                "d": 1
+              },
+              "display": "-42",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.01/q10",
+      "nodeId": "INT-9.01",
+      "band": "exam",
+      "templateId": "INT-9.01/t-exam-temperature",
+      "kind": "word",
+      "wording": "Find the temperature, then compare",
+      "context": "temperature",
+      "params": {
+        "m": 6,
+        "f": 6,
+        "r": 13
+      },
+      "stem": "Imagine the temperature in a town at midnight is -6 °C.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -12,
+              "d": 1
+            },
+            "display": "-12",
+            "display_sup": "-12"
+          },
+          "accepted": [
+            "-12",
+            "-12.0",
+            "-12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 1
+              },
+              "display": "31",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-9.01/q11",
+      "nodeId": "INT-9.01",
+      "band": "exam",
+      "templateId": "INT-9.01/t-exam-robot",
+      "kind": "word",
+      "wording": "Find the depth, then the distance",
+      "context": "robot",
+      "params": {
+        "d": 12,
+        "u": 2,
+        "s": 28
+      },
+      "stem": "Imagine a diving robot is at -12 m. The sea bed is at -28 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The robot rises 2 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find how far the robot is above the sea bed now. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -38,
+                "d": 1
+              },
+              "display": "-38",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 38,
+                "d": 1
+              },
+              "display": "38",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "INT-9.01/q12",
+      "nodeId": "INT-9.01",
+      "band": "exam",
+      "templateId": "INT-9.01/t-exam-chain",
+      "kind": "plain",
+      "wording": "Work out, then use your answer",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 8,
+        "c": 5,
+        "k": 9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 2 - 8 - (-5).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -1,
+              "d": 1
+            },
+            "display": "-1",
+            "display_sup": "-1"
+          },
+          "accepted": [
+            "-1",
+            "-1.0",
+            "-1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -11,
+                "d": 1
+              },
+              "display": "-11",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to work out 2 - 8 - (-5) - 9.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -20,
+                "d": 1
+              },
+              "display": "-20",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-9.01/q13",
+      "nodeId": "INT-9.01",
+      "band": "exam",
+      "templateId": "INT-9.01/t-exam-two-steps",
+      "kind": "plain",
+      "wording": "Find the value of, then extend",
+      "context": null,
+      "params": {
+        "a": 6,
+        "b": 3,
+        "c": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the value of -6 + 3.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find the value of -6 + 3 - (-6).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 1
+              },
+              "display": "-9",
+              "mistakeId": "INT-9.01/m1",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "INT-9.01/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-9.01/m3",
+              "reveals": [
+                "INT-8.04"
+              ],
+              "failingStep": "INT-9.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

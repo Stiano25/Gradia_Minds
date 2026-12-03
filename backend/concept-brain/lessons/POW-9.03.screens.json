@@ -1,0 +1,673 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Tap every number that repeats.",
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "base"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3",
+      "role": "base"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3",
+      "role": "base"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3",
+      "role": "base"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3",
+      "role": "base"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "base",
+    "done": "All five are 3. The repeated number is the base."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "big": [
+    [
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     }
+    ]
+   ],
+   "check": {
+    "question": "Which number is repeated?",
+    "choices": [
+     {
+      "t": "3",
+      "ok": true,
+      "why": "Yes. 3 is written again and again."
+     },
+     {
+      "t": "5",
+      "why": "5 is how many 3s there are. The repeated number is 3."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Now tap every times sign.",
+   "big": [
+    [
+     {
+      "t": "3"
+     },
+     {
+      "t": " × ",
+      "role": "sign"
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × ",
+      "role": "sign"
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × ",
+      "role": "sign"
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × ",
+      "role": "sign"
+     },
+     {
+      "t": "3"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "sign",
+    "done": "That is 4 signs. We count the 3s, not the signs."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "big": [
+    [
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     }
+    ]
+   ],
+   "check": {
+    "question": "How many 3s are written?",
+    "choices": [
+     {
+      "t": "5",
+      "ok": true,
+      "why": "Yes. Five 3s. This count is the index."
+     },
+     {
+      "t": "4",
+      "why": "4 is the number of × signs. Count the 3s."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Write it short. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Write the base",
+     "rows": [
+      [
+       {
+        "t": "3"
+       }
+      ]
+     ],
+     "lines": [
+      "The repeated number goes big."
+     ]
+    },
+    {
+     "button": "Add the count, small and raised",
+     "rows": [
+      [
+       {
+        "t": "3"
+       },
+       {
+        "t": "^5"
+       }
+      ]
+     ],
+     "lines": [
+      "3^5 means five 3s multiplied."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "Which one is 3 × 3 × 3 × 3 × 3?",
+    "choices": [
+     {
+      "t": "3^5",
+      "ok": true,
+      "why": "Yes. Base 3, index 5."
+     },
+     {
+      "t": "15",
+      "why": "3 × 5 = 15 adds five 3s. Here the five 3s are multiplied."
+     },
+     {
+      "t": "5^3",
+      "why": "That swaps them: three 5s. The repeated number goes big."
+     },
+     {
+      "t": "35",
+      "why": "35 is thirty-five. The 5 must sit small and raised."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Read it the other way round.",
+   "check": {
+    "question": "What does 2^4 mean?",
+    "choices": [
+     {
+      "t": "2 × 2 × 2 × 2",
+      "ok": true,
+      "why": "Yes. Four 2s multiplied."
+     },
+     {
+      "t": "2 × 4",
+      "why": "That is only two numbers. The 4 says how many 2s."
+     },
+     {
+      "t": "4 × 4",
+      "why": "The big number is the one repeated: 2."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "You found the rule. Press the buttons.",
+   "reveal": [
+    {
+     "button": "Base",
+     "rows": [
+      [
+       {
+        "t": "the number that repeats"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Index",
+     "rows": [
+      [
+       {
+        "t": "how many times it is written"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Write it",
+     "rows": [
+      [
+       {
+        "t": "base, with the index small and raised"
+       }
+      ]
+     ],
+     "lines": [
+      "Check by writing it both ways. They must match."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Two different numbers? Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "2 × 2 × 3 × 3 × 3"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Count the 2s",
+     "rows": [
+      [
+       {
+        "t": "2 × 2 → "
+       },
+       {
+        "t": "2"
+       },
+       {
+        "t": "^2"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Count the 3s",
+     "rows": [
+      [
+       {
+        "t": "3 × 3 × 3 → "
+       },
+       {
+        "t": "3"
+       },
+       {
+        "t": "^3"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Put them together",
+     "rows": [
+      [
+       {
+        "t": "2"
+       },
+       {
+        "t": "^2"
+       },
+       {
+        "t": " × "
+       },
+       {
+        "t": "3"
+       },
+       {
+        "t": "^3"
+       }
+      ]
+     ],
+     "lines": [
+      "Each number gets its own power."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "Which one is 2 × 2 × 2 × 5 × 5?",
+    "choices": [
+     {
+      "t": "2^3 × 5^2",
+      "ok": true,
+      "why": "Yes. Three 2s and two 5s."
+     },
+     {
+      "t": "2^2 × 5^3",
+      "why": "That swaps the counts. There are three 2s and two 5s."
+     },
+     {
+      "t": "2^3 × 5^3",
+      "why": "There are only two 5s."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "When does this NOT work? Think.",
+   "check": {
+    "question": "Is 4 + 4 + 4 the same as 4^3?",
+    "choices": [
+     {
+      "t": "No. 4^3 multiplies the 4s",
+      "ok": true,
+      "why": "Yes. 4 + 4 + 4 = 12 but 4^3 = 64."
+     },
+     {
+      "t": "Yes. Three 4s means 4^3",
+      "why": "Three 4s added is 12. 4^3 multiplies them: 64."
+     },
+     {
+      "t": "Yes. It is 4 × 3",
+      "why": "4 × 3 = 12 is adding. 4^3 is 4 × 4 × 4 = 64."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Achieng wrote 2 × 2 × 2 × 2 = 2 × 4 = 8. What went wrong?",
+    "choices": [
+     {
+      "t": "She multiplied 2 by 4",
+      "ok": true,
+      "why": "Yes. Four 2s multiplied make 16, not 8."
+     },
+     {
+      "t": "She counted the 2s wrongly",
+      "why": "She counted four 2s correctly. The next step went wrong."
+     },
+     {
+      "t": "Nothing. 8 is right",
+      "why": "Four 2s: 2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "2 × 2 × 2 × 2 = 2 × 4 = 8",
+    "note": "2 × 4 is 8, but multiplying four 2s gives 16. Check: 2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16."
+   }
+  },
+  {
+   "instruction": "Letters work the same way. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "m × m × m × n × n"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Count the m's",
+     "rows": [
+      [
+       {
+        "t": "m × m × m → m"
+       },
+       {
+        "t": "^3"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Count the n's",
+     "rows": [
+      [
+       {
+        "t": "n × n → n"
+       },
+       {
+        "t": "^2"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Put them together",
+     "rows": [
+      [
+       {
+        "t": "m"
+       },
+       {
+        "t": "^3"
+       },
+       {
+        "t": "n"
+       },
+       {
+        "t": "^2"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "Write a × a × a × a as a power.",
+    "choices": [
+     {
+      "t": "a^4",
+      "ok": true,
+      "why": "Yes. Four a's multiplied."
+     },
+     {
+      "t": "4a",
+      "why": "4a means a added four times. Raise the count: a^4."
+     },
+     {
+      "t": "a^3",
+      "why": "That counts the three × signs. There are four a's."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Now work out 2^2 × 3^3. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^2"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "3"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Work out 2^2",
+     "rows": [
+      [
+       {
+        "t": "2 × 2 = 4"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Work out 3^3",
+     "rows": [
+      [
+       {
+        "t": "3 × 3 × 3 = 27"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Multiply",
+     "rows": [
+      [
+       {
+        "t": "4 × 27 = 108"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Check",
+     "rows": [
+      [
+       {
+        "t": "2 × 2 = 4, 4 × 3 = 12, 12 × 3 = 36, 36 × 3 = 108 ✓"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Last check. Pick the true line.",
+   "check": {
+    "question": "Which line is true?",
+    "choices": [
+     {
+      "t": "5 × 5 × 5 = 5^3",
+      "ok": true,
+      "why": "Yes. Three 5s multiplied."
+     },
+     {
+      "t": "5 × 5 × 5 = 5 × 3",
+      "why": "5 × 3 is only 15. Three 5s multiplied make 125."
+     },
+     {
+      "t": "5 × 5 × 5 = 3^5",
+      "why": "That swaps them. The repeated 5 goes big."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Write it as a power. Use the ^ key.",
+ "weDoInstructions": [
+  "Write it as a power. Count the 10s.",
+  "Write it as powers. Each letter gets its own power.",
+  "Write it as powers. Each number gets its own power."
+ ]
+}

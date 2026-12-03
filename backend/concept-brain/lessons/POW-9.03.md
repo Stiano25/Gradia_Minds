@@ -29,9 +29,9 @@ Family: Powers and roots (POW) · Level 9.03 · Hard prerequisites: POW-7.01 (sq
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. 10 × 10 × 10 × 10 (s2) → count the 10s: there are 4 → **10^4** (= 10 000).
-2. m × m × m × n × n (s1, s3) → two bases, m three times and n twice → **m^3 n^2**.
-3. 0.5 × 0.5 × 0.5 (s3) → base 0.5, three of them → **0.5^3** (= 0.125).
+1. 10 × 10 × 10 × 10 → (s2) count the 10s: there are 4 → **10^4** (= 10 000).
+2. m × m × m × n × n → (s1, s3) two bases, m three times and n twice → **m^3 n^2**.
+3. 2 × 2 × 2 × 5 × 5 → (s3) two bases, 2 three times and 5 twice → **2^3 × 5^2** (= 8 × 25 = 200).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -83,8 +83,9 @@ Kenya-ambitious: Imagine each mobile-money message is forwarded to 2 people, dou
 3^4 != 243
 35 != 243
 10^4 = 10000
-0.5^3 = 0.125
-0.5*0.5*0.5 = 0.125
+2^3*5^2 = 200
+8*25 = 200
+2*2*2*5*5 = 200
 4^3 = 64
 5^4 = 625
 2^2*5^4 = 2500

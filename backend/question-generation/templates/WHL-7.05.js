@@ -1,73 +1,252 @@
-// WHL-7.05: generated from concept-brain/lessons/WHL-7.05.md by build-modules.js. Do not edit by hand.
+// WHL-7.05 Number sequences with whole numbers.
+// answer = formula (first term + steps x gap); check = write the terms out one by one, adding the gap each time.
+import { rat, list } from '../lib/answers.js';
+
+const N = 'WHL-7.05';
+const M = (n) => `${N}/m${n}`;
+const S = (n) => `${N}/s${n}`;
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function take(answer, cands, n = 3) {
+  const out = [];
+  for (const c of cands) {
+    if (!c || same(c.value, answer)) continue;
+    if (out.some((o) => same(o.value, c.value))) continue;
+    out.push(c);
+    if (out.length === n) break;
+  }
+  return out;
+}
+const pick = (rng, xs) => rng.pick(xs);
+const ord = (n) => {
+  const r = n % 100;
+  if (r >= 11 && r <= 13) return `${n}th`;
+  return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th'}`;
+};
+
+// ---- the two routes ----
+const termFormula = (a, d, n) => a + (n - 1) * d;
+const termWalk = (a, d, n) => { let t = a; for (let i = 1; i < n; i++) t += d; return t; };
+const shown = (a, d, k) => Array.from({ length: k }, (_, i) => a + i * d);
+const showSeq = (xs) => `${xs.join(', ')}, ...`;
+
+const dd = (id, v) => (Number.isInteger(v) && v >= 0 ? { value: rat(v), mistake: M(id) } : null);
+const dl = (id, x, y) => (Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 ? { value: list(rat(x), rat(y)), mistake: M(id) } : null);
+const sgn = (d) => (d < 0 ? -1 : 1);
+
+// the next term after k shown terms
+function nextPart(a, d, k, prompt, extra = {}) {
+  const L = termFormula(a, d, k), s = sgn(d);
+  return {
+    ...extra, prompt,
+    answer: rat(L + d), check: rat(termWalk(a, d, k + 1)),
+    distractors: take(rat(L + d), [dd(1, L + a), dd(2, 2 * L), dd(3, L + d + s), dd(4, L + 2 * d)]),
+  };
+}
+// the next two terms after k shown terms
+function nextTwoPart(a, d, k, prompt, extra = {}) {
+  const L = termFormula(a, d, k), s = sgn(d);
+  const ans = list(rat(L + d), rat(L + 2 * d));
+  return {
+    ...extra, prompt,
+    answer: ans, check: list(rat(termWalk(a, d, k + 1)), rat(termWalk(a, d, k + 2))),
+    distractors: take(ans, [dl(1, L + a, L + 2 * a), dl(2, 2 * L, 4 * L), dl(3, L + d + s, L + 2 * d + 3 * s), dl(4, L + 2 * d, L + 3 * d)]),
+  };
+}
+// the n-th term
+function nthPart(a, d, n, prompt, extra = {}) {
+  const A = termFormula(a, d, n), s = sgn(d);
+  const grow = a + (n - 1) * d + s * ((n - 1) * (n - 2)) / 2;
+  return {
+    ...extra, prompt,
+    answer: rat(A), check: rat(termWalk(a, d, n)),
+    distractors: take(rat(A), [dd(4, a + n * d), dd(4, a + (n - 2) * d), dd(1, n * a), dd(3, grow)]),
+  };
+}
+// which term number is X
+function whichPart(a, d, m, prompt, extra = {}) {
+  const X = a + (m - 1) * d;
+  let n = 1, t = a; while (t < X) { t += d; n++; }
+  return {
+    ...extra, prompt,
+    answer: rat(m), check: rat(n),
+    distractors: take(rat(m), [dd(4, m - 1), dd(4, m + 1), dd(1, Math.round(X / a)), dd(4, (X - a) / d + 2)]),
+  };
+}
+
 export default {
-  "nodeId": "WHL-7.05",
-  "pending": true,
-  "source": "lesson",
-  "steps": [
-    "WHL-7.05/s1",
-    "WHL-7.05/s2",
-    "WHL-7.05/s3",
-    "WHL-7.05/s4"
-  ],
-  "stepBoxes": [
-    {
-      "id": "WHL-7.05/s1",
-      "text": "Find the gap between each pair of neighbours (subtract the earlier from the later)",
-      "stepDown": "ROOT-number-patterns"
-    },
-    {
-      "id": "WHL-7.05/s2",
-      "text": "Check the gap is the same for every pair. If not, try dividing",
-      "stepDown": "stay (WHL-7.05)"
-    },
-    {
-      "id": "WHL-7.05/s3",
-      "text": "Say the rule in words, for example \"add 7\"",
-      "stepDown": "ROOT-number-patterns"
-    },
-    {
-      "id": "WHL-7.05/s4",
-      "text": "Use the rule to find the term you want",
-      "stepDown": "WHL-7.04"
-    }
-  ],
-  "mistakes": {
-    "WHL-7.05/m1": {
-      "id": "WHL-7.05/m1",
-      "did": "kept adding the first term, 4",
-      "step": "WHL-7.05/s1",
-      "reveals": [
-        "ROOT-number-patterns"
-      ],
-      "feedback": "Is 25 + 4 the same jump as 18 to 25? Work out the gap between neighbours."
-    },
-    "WHL-7.05/m2": {
-      "id": "WHL-7.05/m2",
-      "did": "guessed doubling without testing it",
-      "step": "WHL-7.05/s2",
-      "reveals": [
-        "WHL-7.05"
-      ],
-      "feedback": "Does 4 doubled give 11? Check the rule on the first pair."
-    },
-    "WHL-7.05/m3": {
-      "id": "WHL-7.05/m3",
-      "did": "let the gap grow each time (8, then 9)",
-      "step": "WHL-7.05/s3",
-      "reveals": [
-        "ROOT-number-patterns"
-      ],
-      "feedback": "The gaps so far are 7, 7, 7. Why would the next one change?"
-    },
-    "WHL-7.05/m4": {
-      "id": "WHL-7.05/m4",
-      "did": "jumped a whole gap twice, skipping a term",
-      "step": "WHL-7.05/s4",
-      "reveals": [
-        "WHL-7.05"
-      ],
-      "feedback": "The next term is one step after 25. How many steps did you take?"
-    }
+  nodeId: N,
+  steps: [S(1), S(2), S(3), S(4)],
+  mistakes: {
+    [M(1)]: { id: M(1), did: 'kept adding the first term, 4', step: S(1), reveals: ['ROOT-number-patterns'], feedback: 'Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time.' },
+    [M(2)]: { id: M(2), did: 'guessed doubling without testing it', step: S(2), reveals: ['WHL-7.05'], feedback: 'Test your rule on the first pair of terms. Does it turn the first term into the second?' },
+    [M(3)]: { id: M(3), did: 'let the gap grow each time (8, then 9)', step: S(3), reveals: ['ROOT-number-patterns'], feedback: 'Look at the gaps so far. If they are all the same, why would the next one change?' },
+    [M(4)]: { id: M(4), did: 'jumped a whole gap twice, skipping a term', step: S(4), reveals: ['WHL-7.05'], feedback: 'The next term is one step after the last term shown. How many steps did you take?' },
   },
-  "templates": []
+  templates: [
+    // ---------------- easy (4) ----------------
+    {
+      id: `${N}/t-easy-next`, band: 'easy', kind: 'plain', wording: 'Write the next term',
+      sample: (rng) => ({ a: rng.int(2, 9), d: rng.int(2, 9) }),
+      build({ a, d }) {
+        return { wording: 'Write the next term', parts: [nextPart(a, d, 4, `Write the next term of ${showSeq(shown(a, d, 4))}`)] };
+      },
+    },
+    {
+      id: `${N}/t-easy-next-two`, band: 'easy', kind: 'plain', wording: 'Write the next two terms',
+      sample: (rng) => ({ a: rng.int(3, 12), d: rng.int(3, 9) }),
+      build({ a, d }) {
+        return { wording: 'Write the next two terms', parts: [nextTwoPart(a, d, 4, `Write the next two terms of ${showSeq(shown(a, d, 4))}`)] };
+      },
+    },
+    {
+      id: `${N}/t-easy-savings`, band: 'easy', kind: 'word', wording: 'Continue the pattern',
+      sample: (rng) => ({ a: pick(rng, [50, 60, 100, 120]), d: pick(rng, [20, 30, 40, 50]) }),
+      build({ a, d }) {
+        const t = shown(a, d, 3);
+        return {
+          wording: 'Continue the pattern', context: 'savings',
+          parts: [nextPart(a, d, 3, `Imagine Wanjiru saves KSh ${t[0]} in week 1, KSh ${t[1]} in week 2 and KSh ${t[2]} in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)`)],
+        };
+      },
+    },
+    {
+      id: `${N}/t-easy-rule`, band: 'easy', kind: 'plain', wording: 'State the rule',
+      sample: (rng) => ({ a: rng.int(2, 12), d: rng.int(3, 9) }),
+      build({ a, d }) {
+        return {
+          wording: 'State the rule',
+          parts: [{
+            prompt: `Each term of ${showSeq(shown(a, d, 4))} is found by adding the same number to the term before it. State the number that is added.`,
+            answer: rat(d), check: rat(shown(a, d, 4)[3] - shown(a, d, 4)[2]),
+            distractors: take(rat(d), [dd(1, a), dd(3, d + 1), dd(4, 2 * d)]),
+          }],
+        };
+      },
+    },
+    // ---------------- standard (5) ----------------
+    {
+      id: `${N}/t-std-down`, band: 'standard', kind: 'plain', wording: 'Find the next term',
+      sample: (rng) => ({ a: rng.int(60, 120), d: -rng.int(3, 9) }),
+      build({ a, d }) {
+        return { wording: 'Find the next term', parts: [nextPart(a, d, 4, `Find the next term of ${showSeq(shown(a, d, 4))}`)] };
+      },
+    },
+    {
+      id: `${N}/t-std-missing`, band: 'standard', kind: 'plain', wording: 'Find the missing term',
+      sample: (rng) => ({ a: rng.int(5, 20), d: rng.int(4, 9) }),
+      build({ a, d }) {
+        const t = shown(a, d, 5);
+        const prev = t[1];
+        const ans = rat(t[2]);
+        return {
+          wording: 'Find the missing term',
+          parts: [{
+            prompt: `Find the missing term in ${t[0]}, ${t[1]}, __, ${t[3]}, ${t[4]}`,
+            answer: ans, check: rat(t[3] - d),
+            distractors: take(ans, [dd(1, prev + a), dd(2, 2 * prev), dd(3, prev + d + 1), dd(4, prev + 2 * d)]),
+          }],
+        };
+      },
+    },
+    {
+      id: `${N}/t-std-nth`, band: 'standard', kind: 'plain', wording: 'Find the 10th term',
+      sample: (rng) => ({ a: rng.int(3, 15), d: rng.int(3, 9), n: rng.int(8, 15) }),
+      build({ a, d, n }) {
+        return { wording: 'Find the 10th term', parts: [nthPart(a, d, n, `The sequence ${showSeq(shown(a, d, 4))} goes on in the same way. Find the ${ord(n)} term.`)] };
+      },
+    },
+    {
+      id: `${N}/t-std-rover`, band: 'standard', kind: 'word', wording: 'Continue the pattern',
+      sample: (rng) => ({ a: rng.int(6, 15), d: rng.int(4, 9), n: rng.int(7, 12) }),
+      build({ a, d, n }) {
+        const t = shown(a, d, 3);
+        return {
+          wording: 'Continue the pattern', context: 'rover',
+          parts: [nthPart(a, d, n, `Imagine a rover travels ${t[0]} km on day 1, ${t[1]} km on day 2 and ${t[2]} km on day 3. It keeps the same pattern. How many kilometres does it travel on day ${n}? (Leave out the units when you type.)`)],
+        };
+      },
+    },
+    {
+      id: `${N}/t-std-geometric`, band: 'standard', kind: 'plain', wording: 'Continue the pattern',
+      sample: (rng) => ({ a: rng.int(2, 5), r: rng.int(2, 3) }),
+      build({ a, r }) {
+        const t = [a, a * r, a * r * r, a * r * r * r];
+        const L = t[3], gap = t[3] - t[2];
+        const A = L * r;
+        let walk = a; for (let i = 0; i < 4; i++) walk *= r;
+        return {
+          wording: 'Continue the pattern',
+          parts: [{
+            prompt: `Find the next term of ${showSeq(t)}`,
+            answer: rat(A), check: rat(walk),
+            distractors: take(rat(A), [dd(2, L + gap), dd(2, 2 * L), dd(1, L + a), dd(4, L * r * r)]),
+          }],
+        };
+      },
+    },
+    // ---------------- exam (4) ----------------
+    {
+      id: `${N}/t-exam-terms`, band: 'exam', kind: 'plain', wording: 'Write the next two terms',
+      sample: (rng) => ({ a: rng.int(3, 12), d: rng.int(4, 9), m: rng.int(12, 20) }),
+      build({ a, d, m }) {
+        const X = a + (m - 1) * d;
+        return {
+          wording: 'Write the next two terms',
+          stem: `The first four terms of a sequence are ${shown(a, d, 4).join(', ')}.`,
+          parts: [
+            nextTwoPart(a, d, 4, 'Write the next two terms.', { label: '(a)', marks: 2 }),
+            nthPart(a, d, 10, 'Hence find the 10th term.', { label: '(b)', marks: 2 }),
+            whichPart(a, d, m, `Hence find which term of the sequence is ${X}.`, { label: '(c)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-seats`, band: 'exam', kind: 'word', wording: 'Find the number of seats',
+      sample: (rng) => ({ a: rng.int(10, 20), d: rng.int(2, 5), m: rng.int(14, 24) }),
+      build({ a, d, m }) {
+        const t = shown(a, d, 3);
+        const X = a + (m - 1) * d;
+        return {
+          wording: 'Find the number of seats', context: 'seats',
+          stem: `Imagine a hall has rows of seats. Row 1 has ${t[0]} seats, row 2 has ${t[1]} seats and row 3 has ${t[2]} seats. The pattern carries on.`,
+          parts: [
+            nextPart(a, d, 3, 'How many seats are in row 4?', { label: '(a)', marks: 1 }),
+            nthPart(a, d, 12, 'Hence find how many seats are in row 12.', { label: '(b)', marks: 2 }),
+            whichPart(a, d, m, `The back row has ${X} seats. Which row is the back row?`, { label: '(c)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-houses`, band: 'exam', kind: 'word', wording: 'Find the house number',
+      sample: (rng) => ({ a: pick(rng, [1, 3, 5, 7]), d: pick(rng, [2, 4]), n: rng.int(18, 30) }),
+      build({ a, d, n }) {
+        const t = shown(a, d, 4);
+        return {
+          wording: 'Find the house number', context: 'house-numbers',
+          stem: `Imagine the houses on one side of a street are numbered ${showSeq(t)}`,
+          parts: [
+            nthPart(a, d, 6, 'What is the number of the 6th house?', { label: '(a)', marks: 2 }),
+            nthPart(a, d, n, `Hence find the number of the ${ord(n)} house.`, { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-battery`, band: 'exam', kind: 'word', wording: 'Continue the pattern',
+      sample: (rng) => ({ a: rng.int(90, 100), d: -rng.int(5, 8), n: rng.int(7, 10) }),
+      build({ a, d, n }) {
+        return {
+          wording: 'Continue the pattern', context: 'battery',
+          stem: `Imagine a rover's battery reads ${shown(a, d, 4).join('%, ')}% at the end of each hour, and the pattern carries on.`,
+          parts: [
+            nextTwoPart(a, d, 4, 'Write the next two readings. (Leave out the % sign when you type.)', { label: '(a)', marks: 2 }),
+            nthPart(a, d, n, `Hence find the reading at the end of hour ${n}. (Leave out the % sign when you type.)`, { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+  ],
 };

@@ -1,0 +1,6731 @@
+{
+  "nodeId": "POW-9.02",
+  "title": "Cube root by factor method",
+  "why": "a cube root is found by sharing the prime factors into three equal groups. The famous wrong answers are dividing by 3 and treating the cube root like a square root (halving the indices). It feeds fractional indices (9.09) and the volume of cubes and spheres.",
+  "prereqNodeId": "POW-9.01",
+  "prereqTitle": "Cubes",
+  "nextNodeId": "POW-9.03",
+  "nextNodeTitle": "Write repeated multiplication as a power",
+  "steps": [
+    {
+      "id": "POW-9.02/s1",
+      "label": "Write the number as a product of primes in index form",
+      "prereq": "WHL-7.13"
+    },
+    {
+      "id": "POW-9.02/s2",
+      "label": "Divide each index by 3 (group each prime in threes)",
+      "prereq": "POW-9.01"
+    },
+    {
+      "id": "POW-9.02/s3",
+      "label": "Multiply the primes that are left, using the new indices",
+      "prereq": "ROOT-multiplication-facts"
+    }
+  ],
+  "iDo": {
+    "heading": "Example A (plain): Find ∛216.",
+    "lines": [
+      {
+        "kind": "work",
+        "text": "216 = 2³ × 3³"
+      },
+      {
+        "kind": "say",
+        "text": "Each index is already 3, so each prime makes one group of three: 2 and 3."
+      },
+      {
+        "kind": "result",
+        "text": "∛216 = 2 × 3 = 6"
+      },
+      {
+        "kind": "say",
+        "text": "Check: 6 × 6 × 6 = 216. ✓"
+      }
+    ],
+    "mistake": {
+      "wrong": "∛216 = 216 ÷ 3 = 72",
+      "note": "72 × 72 × 72 is far bigger than 216. A cube root is the number that is multiplied by itself three times to make 216."
+    }
+  },
+  "iDoScreens": [
+    {
+      "instruction": "Here is today's question. Don't solve it yet. Just look.",
+      "big": [
+        [
+          {
+            "t": "∛8"
+          }
+        ]
+      ]
+    },
+    {
+      "instruction": "Tap the cube root sign.",
+      "big": [
+        [
+          {
+            "t": "∛",
+            "role": "sign"
+          },
+          {
+            "t": "8"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "sign",
+        "done": "This sign asks for a cube root."
+      }
+    },
+    {
+      "instruction": "Now tap the number under it.",
+      "big": [
+        [
+          {
+            "t": "∛"
+          },
+          {
+            "t": "8",
+            "role": "num"
+          }
+        ]
+      ],
+      "tap": {
+        "role": "num",
+        "done": "8 is the number we start with."
+      }
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "What is ∛8 asking?",
+        "choices": [
+          {
+            "t": "n × n × n = 8. Find n",
+            "ok": true,
+            "why": "Yes. Three equal factors that multiply to 8."
+          },
+          {
+            "t": "Share 8 into 3 parts",
+            "why": "Sharing is dividing. A cube root asks for three equal factors."
+          },
+          {
+            "t": "n × n = 8. Find n",
+            "why": "Two factors is a square root. A cube root has three."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Guess and test. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "∛8"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Try 1",
+          "rows": [
+            [
+              {
+                "t": "1 × 1 × 1 = 1"
+              }
+            ]
+          ],
+          "lines": [
+            "Too small. We need 8."
+          ]
+        },
+        {
+          "button": "Try 2",
+          "rows": [
+            [
+              {
+                "t": "2 × 2 × 2 = 8"
+              }
+            ]
+          ],
+          "lines": [
+            "It fits! So ∛8 = 2."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "What is ∛27?",
+        "choices": [
+          {
+            "t": "3",
+            "ok": true,
+            "why": "Yes. 3 × 3 × 3 = 27."
+          },
+          {
+            "t": "9",
+            "why": "9 is 27 ÷ 3. A cube root is a different job: 9 × 9 × 9 is far too big."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Big numbers need a better way. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "∛216"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write 216 as primes",
+          "rows": [
+            [
+              {
+                "t": "216 = "
+              },
+              {
+                "t": "2"
+              },
+              {
+                "t": "^3"
+              },
+              {
+                "t": " × "
+              },
+              {
+                "t": "3"
+              },
+              {
+                "t": "^3"
+              }
+            ]
+          ],
+          "lines": [
+            "2 × 2 × 2 × 3 × 3 × 3 = 216"
+          ]
+        },
+        {
+          "button": "Share into 3 equal piles",
+          "rows": [
+            [
+              {
+                "t": "(2 × 3)   (2 × 3)   (2 × 3)"
+              }
+            ]
+          ],
+          "lines": [
+            "Each pile gets one 2 and one 3."
+          ]
+        },
+        {
+          "button": "One pile is the root",
+          "rows": [
+            [
+              {
+                "t": "2 × 3 = 6"
+              }
+            ]
+          ],
+          "lines": [
+            "So ∛216 = 6."
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "check": {
+        "question": "How many equal piles does a cube root need?",
+        "choices": [
+          {
+            "t": "3",
+            "ok": true,
+            "why": "Yes. Cube means three equal piles."
+          },
+          {
+            "t": "2",
+            "why": "Two piles belong to a square root."
+          },
+          {
+            "t": "6",
+            "why": "6 is how many primes there are. We share them into 3 piles."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Count the 2s in each pile.",
+      "big": [
+        [
+          {
+            "t": "2"
+          },
+          {
+            "t": "^3"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "3"
+          },
+          {
+            "t": "^3"
+          }
+        ]
+      ],
+      "check": {
+        "question": "How many 2s go in each pile?",
+        "choices": [
+          {
+            "t": "1",
+            "ok": true,
+            "why": "Yes. Three 2s shared into 3 piles: 1 each."
+          },
+          {
+            "t": "3",
+            "why": "All three are shared out. Each pile gets only one."
+          },
+          {
+            "t": "2",
+            "why": "Halving is for two piles. We share in threes: 3 ÷ 3 = 1."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Find the rule. What happened to the indices?",
+      "big": [
+        [
+          {
+            "t": "2"
+          },
+          {
+            "t": "^3"
+          },
+          {
+            "t": " → "
+          },
+          {
+            "t": "2"
+          },
+          {
+            "t": "^1"
+          },
+          {
+            "t": "     "
+          },
+          {
+            "t": "3"
+          },
+          {
+            "t": "^3"
+          },
+          {
+            "t": " → "
+          },
+          {
+            "t": "3"
+          },
+          {
+            "t": "^1"
+          }
+        ]
+      ],
+      "check": {
+        "question": "Each index 3 became 1. What did we do?",
+        "choices": [
+          {
+            "t": "Divided by 3",
+            "ok": true,
+            "why": "Yes. 3 ÷ 3 = 1."
+          },
+          {
+            "t": "Halved it",
+            "why": "Halving belongs to a square root. For a cube root, divide by 3."
+          },
+          {
+            "t": "Kept it the same",
+            "why": "Then each pile would still hold three 2s. We share them out."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "You found the rule. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "∛64"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "The rule",
+          "rows": [
+            [
+              {
+                "t": "Cube root: divide each index by 3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Try ∛64: primes",
+          "rows": [
+            [
+              {
+                "t": "64 = "
+              },
+              {
+                "t": "2"
+              },
+              {
+                "t": "^6"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Divide the index by 3",
+          "rows": [
+            [
+              {
+                "t": "6 ÷ 3 = 2"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "The answer",
+          "rows": [
+            [
+              {
+                "t": "∛64 = "
+              },
+              {
+                "t": "2"
+              },
+              {
+                "t": "^2"
+              },
+              {
+                "t": " = 4"
+              }
+            ]
+          ],
+          "lines": [
+            "Check: 4 × 4 × 4 = 64 ✓"
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Quick check.",
+      "big": [
+        [
+          {
+            "t": "2"
+          },
+          {
+            "t": "^6"
+          }
+        ]
+      ],
+      "check": {
+        "question": "Divide the index of 2^6 by 3. What is left?",
+        "choices": [
+          {
+            "t": "2^2",
+            "ok": true,
+            "why": "6 ÷ 3 = 2."
+          },
+          {
+            "t": "2^3",
+            "why": "That halves 6. For a cube root, divide by 3."
+          },
+          {
+            "t": "2^6",
+            "why": "The index must change. Divide it by 3."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "When does this NOT work? Think.",
+      "big": [
+        [
+          {
+            "t": "∛16"
+          },
+          {
+            "t": "   "
+          },
+          {
+            "t": "16 = "
+          },
+          {
+            "t": "2"
+          },
+          {
+            "t": "^4"
+          }
+        ]
+      ],
+      "check": {
+        "question": "Can four 2s make 3 equal piles?",
+        "choices": [
+          {
+            "t": "No. 4 ÷ 3 is not a whole number",
+            "ok": true,
+            "why": "Right. 16 is not a perfect cube, so the rule gives no whole answer."
+          },
+          {
+            "t": "Yes. 1 each",
+            "why": "That leaves one 2 over. The piles must be equal."
+          },
+          {
+            "t": "Yes. 2 each",
+            "why": "2 each needs six 2s. There are only four."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Spot the mistake.",
+      "check": {
+        "question": "Njeri wrote ∛216 = 72. What did she do?",
+        "choices": [
+          {
+            "t": "Divided 216 by 3",
+            "ok": true,
+            "why": "Yes. 216 ÷ 3 = 72. A cube root is not dividing by 3."
+          },
+          {
+            "t": "Multiplied 216 by 3",
+            "why": "216 × 3 is 648, not 72."
+          },
+          {
+            "t": "Halved 216",
+            "why": "Half of 216 is 108, not 72."
+          }
+        ]
+      },
+      "mistake": {
+        "wrong": "∛216 = 216 ÷ 3 = 72",
+        "note": "72 × 72 × 72 is far bigger than 216. A cube root is a number multiplied by itself three times."
+      }
+    },
+    {
+      "instruction": "Find ∛1728. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "∛1728"
+          }
+        ]
+      ],
+      "reveal": [
+        {
+          "button": "Write 1728 as primes",
+          "rows": [
+            [
+              {
+                "t": "1728 = "
+              },
+              {
+                "t": "2"
+              },
+              {
+                "t": "^6"
+              },
+              {
+                "t": " × "
+              },
+              {
+                "t": "3"
+              },
+              {
+                "t": "^3"
+              }
+            ]
+          ]
+        },
+        {
+          "button": "Divide each index by 3",
+          "rows": [
+            [
+              {
+                "t": "2"
+              },
+              {
+                "t": "^2"
+              },
+              {
+                "t": " × "
+              },
+              {
+                "t": "3"
+              },
+              {
+                "t": "^1"
+              }
+            ]
+          ],
+          "lines": [
+            "6 ÷ 3 = 2 and 3 ÷ 3 = 1"
+          ]
+        },
+        {
+          "button": "Multiply what is left",
+          "rows": [
+            [
+              {
+                "t": "4 × 3 = 12"
+              }
+            ]
+          ],
+          "lines": [
+            "Keep every prime. Do not drop the 3."
+          ]
+        },
+        {
+          "button": "Check",
+          "rows": [
+            [
+              {
+                "t": "12 × 12 × 12 = 1728 ✓"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "instruction": "Your turn. Find this cube root.",
+      "big": [
+        [
+          {
+            "t": "∛("
+          },
+          {
+            "t": "2"
+          },
+          {
+            "t": "^3"
+          },
+          {
+            "t": " × "
+          },
+          {
+            "t": "5"
+          },
+          {
+            "t": "^3"
+          },
+          {
+            "t": ")"
+          }
+        ]
+      ],
+      "check": {
+        "question": "What is ∛(2^3 × 5^3)?",
+        "choices": [
+          {
+            "t": "10",
+            "ok": true,
+            "why": "Yes. One 2 and one 5 in each pile: 2 × 5."
+          },
+          {
+            "t": "100",
+            "why": "Do not square. Divide each index by 3: 2^3 becomes 2."
+          },
+          {
+            "t": "2",
+            "why": "5^3 gives a group too: one 5. Multiply every prime you keep."
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Last check. Pick the cube root method.",
+      "check": {
+        "question": "How do we find a cube root?",
+        "choices": [
+          {
+            "t": "Primes, divide each index by 3",
+            "ok": true,
+            "why": "Yes. Then multiply what is left."
+          },
+          {
+            "t": "Divide the number by 3",
+            "why": "That shares the number. It does not find three equal factors."
+          },
+          {
+            "t": "Halve each index",
+            "why": "Halving is for a square root."
+          }
+        ]
+      }
+    }
+  ],
+  "youDoCheck": {
+    "prompt": "Find ∛1728.",
+    "answer": "12",
+    "accepted": [
+      "12",
+      "12.0",
+      "+12",
+      "12.00"
+    ],
+    "form": null,
+    "distractors": [
+      {
+        "value": "576",
+        "mistakeId": "POW-9.02/m1",
+        "failingStep": "POW-9.02/s2"
+      },
+      {
+        "value": "6",
+        "mistakeId": "POW-9.02/m2",
+        "failingStep": "POW-9.02/s2"
+      },
+      {
+        "value": "24",
+        "mistakeId": "POW-9.02/m3",
+        "failingStep": "POW-9.02/s2"
+      },
+      {
+        "value": "4",
+        "mistakeId": "POW-9.02/m4",
+        "failingStep": "POW-9.02/s3"
+      },
+      {
+        "value": "36",
+        "mistakeId": "POW-9.02/m5",
+        "failingStep": "POW-9.02/s2"
+      }
+    ],
+    "instruction": "Find the cube root. Write a whole number."
+  },
+  "weDo": [
+    {
+      "prompt": "∛64",
+      "stepId": "POW-9.02/s2",
+      "answer": "4",
+      "accepted": [
+        "4",
+        "4.0",
+        "+4",
+        "4.00"
+      ],
+      "instruction": "Find the cube root. Divide the index by 3."
+    },
+    {
+      "prompt": "∛3375",
+      "stepId": "POW-9.02/s1",
+      "answer": "15",
+      "accepted": [
+        "15",
+        "15.0",
+        "+15",
+        "15.00"
+      ],
+      "instruction": "Find the cube root. Break it into primes first."
+    },
+    {
+      "prompt": "∛729",
+      "stepId": "POW-9.02/s3",
+      "answer": "9",
+      "accepted": [
+        "9",
+        "9.0",
+        "+9",
+        "9.00"
+      ],
+      "instruction": "Find the cube root. Keep every prime you have."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.02/m1",
+      "did": "divided the number by 3",
+      "stepId": "POW-9.02/s2",
+      "prereqNodeId": "POW-9.01",
+      "feedback": "∛1728 is the number that, multiplied by itself three times, makes 1728. Is 576 × 576 × 576 close?"
+    },
+    {
+      "id": "POW-9.02/m2",
+      "did": "kept each prime once and ignored the indices (2 × 3)",
+      "stepId": "POW-9.02/s2",
+      "prereqNodeId": "WHL-7.13",
+      "feedback": "2⁶ has six 2s, so more than one 2 goes in each group. Divide the index by 3."
+    },
+    {
+      "id": "POW-9.02/m3",
+      "did": "halved the indices, as for a square root (2³ × 3)",
+      "stepId": "POW-9.02/s2",
+      "prereqNodeId": "POW-9.01",
+      "feedback": "For a cube root the indices are divided by 3, not 2. Try 24 × 24 × 24."
+    },
+    {
+      "id": "POW-9.02/m4",
+      "did": "worked out 2² and dropped the 3",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": null,
+      "feedback": "3³ also gives a group: one 3. Multiply every prime you kept."
+    },
+    {
+      "id": "POW-9.02/m5",
+      "did": "squared the 2 and the 3 instead of dividing the indices (2² × 3²)",
+      "stepId": "POW-9.02/s2",
+      "prereqNodeId": "POW-9.01",
+      "feedback": "Divide each index by 3. 3³ becomes 3¹, not 3²."
+    },
+    {
+      "id": "POW-9.02/m6",
+      "did": "forgot that 1 litre is 1000 cm³, so the edge is in the wrong unit",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": "ROOT-measure-length-in-cm-and-m",
+      "feedback": "Change the litres into cm³ first (× 1000). Then take the cube root."
+    },
+    {
+      "id": "POW-9.02/m7",
+      "did": "changed litres to cm³ but stopped before the cube root",
+      "stepId": "POW-9.02/s2",
+      "prereqNodeId": null,
+      "feedback": "The edge is the cube root of the volume. Take the cube root of the cm³."
+    },
+    {
+      "id": "POW-9.02/m8",
+      "did": "multiplied the root by the extra factor itself instead of its cube root",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": null,
+      "feedback": "The extra factor also needs its own cube root. For 1000 that is 10, not 1000."
+    },
+    {
+      "id": "POW-9.02/m9",
+      "did": "added the cube root of the extra factor instead of multiplying",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": "ROOT-multiplication-facts",
+      "feedback": "The root of a product is the product of the roots. Multiply, do not add."
+    },
+    {
+      "id": "POW-9.02/m10",
+      "did": "added the extra length to the volume instead of to the edge",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": "POW-9.01",
+      "feedback": "The edge grows by 1 m. Add 1 to the edge first, then cube it."
+    },
+    {
+      "id": "POW-9.02/m11",
+      "did": "multiplied the new edge by 3 instead of cubing it",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": "POW-9.01",
+      "feedback": "Volume of a cube is edge × edge × edge, not edge × 3."
+    },
+    {
+      "id": "POW-9.02/m12",
+      "did": "squared the new edge instead of cubing it",
+      "stepId": "POW-9.02/s3",
+      "prereqNodeId": "POW-9.01",
+      "feedback": "Squaring gives the floor only. A cube needs one more factor of the edge."
+    }
+  ],
+  "nudges": [],
+  "bands": {
+    "easy": [
+      {
+        "id": "POW-9.02/f1-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 1000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "1000",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f2-01",
+        "prompt": "Find the cube root of 216.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "216"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f3-01",
+        "prompt": "Given that 1000 = 2^3 × 5^3, find ∛1000.",
+        "context": null,
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-given-primes",
+        "numbers": [
+          "1000",
+          "2",
+          "3",
+          "5",
+          "3",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f4-01",
+        "prompt": "Evaluate ∛512.",
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "512"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f5-01",
+        "prompt": "Given that 19683 = 3^9, find ∛19683.",
+        "context": null,
+        "answer": "27",
+        "accepted": [
+          "27",
+          "27.0",
+          "+27",
+          "27.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-prime-power",
+        "numbers": [
+          "19683",
+          "3",
+          "9",
+          "19683"
+        ],
+        "distractors": [
+          {
+            "value": "6561",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "81",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f6-01",
+        "prompt": "Given that 216 = 2^3 × 3^3, find ∛216.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-given-primes",
+        "numbers": [
+          "216",
+          "2",
+          "3",
+          "3",
+          "3",
+          "216"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f7-01",
+        "prompt": "Find the cube root of 1000.",
+        "context": null,
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f8-01",
+        "prompt": "Evaluate ∛3375.",
+        "context": null,
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f9-01",
+        "prompt": "Given that 729 = 3^6, find ∛729.",
+        "context": null,
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-prime-power",
+        "numbers": [
+          "729",
+          "3",
+          "6",
+          "729"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f11-01",
+        "prompt": "Evaluate ∛1000.",
+        "context": null,
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f12-01",
+        "prompt": "Given that 3375 = 3^3 × 5^3, find ∛3375.",
+        "context": null,
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-given-primes",
+        "numbers": [
+          "3375",
+          "3",
+          "3",
+          "5",
+          "3",
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f14-01",
+        "prompt": "Given that 64 = 2^6, find ∛64.",
+        "context": null,
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-prime-power",
+        "numbers": [
+          "64",
+          "2",
+          "6",
+          "64"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f15-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 3375 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "3375",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f16-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 2744 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "2744",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f17-01",
+        "prompt": "Given that 15625 = 5^6, find ∛15625.",
+        "context": null,
+        "answer": "25",
+        "accepted": [
+          "25",
+          "25.0",
+          "+25",
+          "25.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-prime-power",
+        "numbers": [
+          "15625",
+          "5",
+          "6",
+          "15625"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "125",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f18-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 729 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "729",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f19-01",
+        "prompt": "Find the cube root of 512.",
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "512"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f20-01",
+        "prompt": "Evaluate ∛729.",
+        "context": null,
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "729"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f22-01",
+        "prompt": "Find the cube root of 3375.",
+        "context": null,
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f24-01",
+        "prompt": "Find the cube root of 1728.",
+        "context": null,
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "1728"
+        ],
+        "distractors": [
+          {
+            "value": "576",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f30-01",
+        "prompt": "Given that 512 = 2^9, find ∛512.",
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-prime-power",
+        "numbers": [
+          "512",
+          "2",
+          "9",
+          "512"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f31-01",
+        "prompt": "Evaluate ∛64.",
+        "context": null,
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "64"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f32-01",
+        "prompt": "Given that 42875 = 5^3 × 7^3, find ∛42875.",
+        "context": null,
+        "answer": "35",
+        "accepted": [
+          "35",
+          "35.0",
+          "+35",
+          "35.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-given-primes",
+        "numbers": [
+          "42875",
+          "5",
+          "3",
+          "7",
+          "3",
+          "42875"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "1225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f34-01",
+        "prompt": "Evaluate ∛1728.",
+        "context": null,
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "1728"
+        ],
+        "distractors": [
+          {
+            "value": "576",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f38-01",
+        "prompt": "Evaluate ∛2744.",
+        "context": null,
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "2744"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f41-01",
+        "prompt": "Find the cube root of 64.",
+        "context": null,
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "64"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f48-01",
+        "prompt": "Find the cube root of 2744.",
+        "context": null,
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "2744"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f55-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 64 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "64",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f68-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 1728 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "1728",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "576",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f77-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 216 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "216",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f89-01",
+        "prompt": "Evaluate ∛216.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-evaluate",
+        "numbers": [
+          "216"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f93-01",
+        "prompt": "Given that 2744 = 2^3 × 7^3, find ∛2744.",
+        "context": null,
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-given-primes",
+        "numbers": [
+          "2744",
+          "2",
+          "3",
+          "7",
+          "3",
+          "2744"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f143-01",
+        "prompt": "Find the cube root of 729.",
+        "context": null,
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-find-root",
+        "numbers": [
+          "729"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f163-01",
+        "prompt": "Given that 9261 = 3^3 × 7^3, find ∛9261.",
+        "context": null,
+        "answer": "21",
+        "accepted": [
+          "21",
+          "21.0",
+          "+21",
+          "21.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-given-primes",
+        "numbers": [
+          "9261",
+          "3",
+          "3",
+          "7",
+          "3",
+          "9261"
+        ],
+        "distractors": [
+          {
+            "value": "3087",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "441",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f172-01",
+        "prompt": "Imagine a cube-shaped store has a volume of 512 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "store",
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-easy-store-word",
+        "numbers": [
+          "512",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      }
+    ],
+    "standard": [
+      {
+        "id": "POW-9.02/f1-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 8000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "8000",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f2-01",
+        "prompt": "Find the cube root of 3375.",
+        "context": null,
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f3-01",
+        "prompt": "Evaluate ∛(2^6 × 7^3).",
+        "context": null,
+        "answer": "28",
+        "accepted": [
+          "28",
+          "28.0",
+          "+28",
+          "28.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "2",
+          "6",
+          "7",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "14",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "56",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f4-01",
+        "prompt": "Work out ∛(3^6).",
+        "context": null,
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "3",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f5-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 10648 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "22",
+        "accepted": [
+          "22",
+          "22.0",
+          "+22",
+          "22.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "10648",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "484",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f6-01",
+        "prompt": "Evaluate ∛(2^6 × 5^3).",
+        "context": null,
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "2",
+          "6",
+          "5",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f7-01",
+        "prompt": "Find the cube root of 8000.",
+        "context": null,
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "8000"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f8-01",
+        "prompt": "Work out ∛(7^6).",
+        "context": null,
+        "answer": "49",
+        "accepted": [
+          "49",
+          "49.0",
+          "+49",
+          "49.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "7",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "7",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "343",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f9-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 5832 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "5832",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1944",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "54",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f11-01",
+        "prompt": "Work out ∛(3^12).",
+        "context": null,
+        "answer": "81",
+        "accepted": [
+          "81",
+          "81.0",
+          "+81",
+          "81.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "3",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "177147",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "729",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f12-01",
+        "prompt": "Evaluate ∛(3^6 × 7^3).",
+        "context": null,
+        "answer": "63",
+        "accepted": [
+          "63",
+          "63.0",
+          "+63",
+          "63.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "3",
+          "6",
+          "7",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "83349",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "21",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "189",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f14-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 2744 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "2744",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f15-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 13824 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "13824",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "4608",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f16-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 10648 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "22",
+        "accepted": [
+          "22",
+          "22.0",
+          "+22",
+          "22.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "10648",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "484",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f17-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 13824 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "13824",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "4608",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f18-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 5832 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "5832",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1944",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "54",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f19-01",
+        "prompt": "Find the cube root of 4096.",
+        "context": null,
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "4096"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f20-01",
+        "prompt": "Work out ∛(3^9).",
+        "context": null,
+        "answer": "27",
+        "accepted": [
+          "27",
+          "27.0",
+          "+27",
+          "27.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "3",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "6561",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "81",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f22-01",
+        "prompt": "Find the cube root of 13824.",
+        "context": null,
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "13824"
+        ],
+        "distractors": [
+          {
+            "value": "4608",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f24-01",
+        "prompt": "Find the cube root of 9261.",
+        "context": null,
+        "answer": "21",
+        "accepted": [
+          "21",
+          "21.0",
+          "+21",
+          "21.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "9261"
+        ],
+        "distractors": [
+          {
+            "value": "3087",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "441",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f30-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 4096 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "4096",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f31-01",
+        "prompt": "Work out ∛(2^6).",
+        "context": null,
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "2",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f34-01",
+        "prompt": "Work out ∛(5^6).",
+        "context": null,
+        "answer": "25",
+        "accepted": [
+          "25",
+          "25.0",
+          "+25",
+          "25.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "125",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f38-01",
+        "prompt": "Work out ∛(5^9).",
+        "context": null,
+        "answer": "125",
+        "accepted": [
+          "125",
+          "125.0",
+          "+125",
+          "125.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "5",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "625",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "25",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f39-01",
+        "prompt": "Evaluate ∛(2^3 × 3^6).",
+        "context": null,
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "2",
+          "3",
+          "3",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1944",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "54",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f41-01",
+        "prompt": "Find the cube root of 2744.",
+        "context": null,
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "2744"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f47-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 8000 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "8000",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f48-01",
+        "prompt": "Find the cube root of 10648.",
+        "context": null,
+        "answer": "22",
+        "accepted": [
+          "22",
+          "22.0",
+          "+22",
+          "22.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "10648"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "484",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f55-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 2744 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "2744",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f59-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 9261 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "21",
+        "accepted": [
+          "21",
+          "21.0",
+          "+21",
+          "21.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "9261",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "3087",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "441",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f62-01",
+        "prompt": "Evaluate ∛(3^3 × 5^6).",
+        "context": null,
+        "answer": "75",
+        "accepted": [
+          "75",
+          "75.0",
+          "+75",
+          "75.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "3",
+          "3",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "140625",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "15",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "375",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f63-01",
+        "prompt": "Evaluate ∛(2^6 × 3^6).",
+        "context": null,
+        "answer": "36",
+        "accepted": [
+          "36",
+          "36.0",
+          "+36",
+          "36.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "2",
+          "6",
+          "3",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "15552",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "216",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f68-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 9261 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "21",
+        "accepted": [
+          "21",
+          "21.0",
+          "+21",
+          "21.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "9261",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "3087",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "441",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f77-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 3375 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "3375",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f89-01",
+        "prompt": "Work out ∛(2^9).",
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "2",
+          "9"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f143-01",
+        "prompt": "Find the cube root of 5832.",
+        "context": null,
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-find-root",
+        "numbers": [
+          "5832"
+        ],
+        "distractors": [
+          {
+            "value": "1944",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "54",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f144-01",
+        "prompt": "Imagine a cube-shaped water tank can hold 3375 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+        "context": "water-tank",
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-tank-word",
+        "numbers": [
+          "3375",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f163-01",
+        "prompt": "Evaluate ∛(5^6 × 2^6).",
+        "context": null,
+        "answer": "100",
+        "accepted": [
+          "100",
+          "100.0",
+          "+100",
+          "100.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-form",
+        "numbers": [
+          "5",
+          "6",
+          "2",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "1000",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f172-01",
+        "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 4096 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+        "context": "habitat",
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-habitat-word",
+        "numbers": [
+          "4096",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f228-01",
+        "prompt": "Work out ∛(2^12).",
+        "context": null,
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-std-prime-power",
+        "numbers": [
+          "2",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      }
+    ],
+    "exam": [
+      {
+        "id": "POW-9.02/f1-01.1",
+        "prompt": "(a) Find the cube root of 4096.",
+        "context": null,
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "4096"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f1-01.2",
+        "prompt": "(a) Answer: 16\n(b) Use your answer to (a) to find the cube root of 4096 × 1000.",
+        "context": null,
+        "answer": "160",
+        "accepted": [
+          "160",
+          "160.0",
+          "+160",
+          "160.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "16",
+          "4096",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "16000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "26",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f2-01.1",
+        "prompt": "Given that N = 2^6 × 5^3.\n(a) Find ∛N. (N is 8000.)",
+        "context": null,
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "2",
+          "6",
+          "5",
+          "3",
+          "8000"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f2-01.2",
+        "prompt": "Given that N = 2^6 × 5^3.\n(a) Answer: 20\n(b) Use your answer to (a) to find ∛(8N).",
+        "context": null,
+        "answer": "40",
+        "accepted": [
+          "40",
+          "40.0",
+          "+40",
+          "40.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "2",
+          "6",
+          "5",
+          "3",
+          "20",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "160",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "22",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f3-01.1",
+        "prompt": "Given that N = 2^6 × 3^3.\n(a) Find ∛N. (N is 1728.)",
+        "context": null,
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "2",
+          "6",
+          "3",
+          "3",
+          "1728"
+        ],
+        "distractors": [
+          {
+            "value": "576",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f3-01.2",
+        "prompt": "Given that N = 2^6 × 3^3.\n(a) Answer: 12\n(b) Use your answer to (a) to find ∛(8N).",
+        "context": null,
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "2",
+          "6",
+          "3",
+          "3",
+          "12",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "96",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "14",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f4-01.1",
+        "prompt": "(a) Find the cube root of 1000.",
+        "context": null,
+        "answer": "10",
+        "accepted": [
+          "10",
+          "10.0",
+          "+10",
+          "10.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f4-01.2",
+        "prompt": "(a) Answer: 10\n(b) Use your answer to (a) to find the cube root of 1000 × 1000.",
+        "context": null,
+        "answer": "100",
+        "accepted": [
+          "100",
+          "100.0",
+          "+100",
+          "100.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "10",
+          "1000",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "10000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "20",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f5-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Express 2744 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "2^3 × 7^3",
+        "accepted": [
+          "2^3 × 7^3",
+          "2³ × 7³",
+          "2^3 x 7^3"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "2744",
+          "1000",
+          "3",
+          "2744"
+        ],
+        "distractors": [
+          {
+            "value": "2 × 7",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "2^2 × 7^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f5-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 7^3\n(b) Hence find the cube root of 2744.",
+        "context": "litre-tank",
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "2744",
+          "1000",
+          "3",
+          "2",
+          "3",
+          "7",
+          "3",
+          "2744"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f5-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 2744 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 7^3\n(b) Answer: 14\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "140",
+        "accepted": [
+          "140",
+          "140.0",
+          "+140",
+          "140.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "2744",
+          "1000",
+          "3",
+          "2",
+          "3",
+          "7",
+          "3",
+          "14"
+        ],
+        "distractors": [
+          {
+            "value": "14",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "2744000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f6-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 3375 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "3375",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f6-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 3375 m^3.\n(a) Answer: 15\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "4096",
+        "accepted": [
+          "4096",
+          "4096.0",
+          "+4096",
+          "4096.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "3375",
+          "3",
+          "15",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "3376",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "256",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f7-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Express 4096 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "2^12",
+        "accepted": [
+          "2^12",
+          "2¹²"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "4096",
+          "1000",
+          "3",
+          "4096"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "2^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f7-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Answer: 2^12\n(b) Hence find the cube root of 4096.",
+        "context": "litre-tank",
+        "answer": "16",
+        "accepted": [
+          "16",
+          "16.0",
+          "+16",
+          "16.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "4096",
+          "1000",
+          "3",
+          "2",
+          "12",
+          "4096"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "64",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f7-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 4096 litres. One litre is 1000 cm^3.\n(a) Answer: 2^12\n(b) Answer: 16\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "160",
+        "accepted": [
+          "160",
+          "160.0",
+          "+160",
+          "160.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "4096",
+          "1000",
+          "3",
+          "2",
+          "12",
+          "16"
+        ],
+        "distractors": [
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "4096000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f8-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 216 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "216",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f8-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 216 m^3.\n(a) Answer: 6\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "343",
+        "accepted": [
+          "343",
+          "343.0",
+          "+343",
+          "343.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "216",
+          "3",
+          "6",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "217",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "21",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "49",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f10-01.1",
+        "prompt": "Given that N = 2^6 × 7^3.\n(a) Find ∛N. (N is 21952.)",
+        "context": null,
+        "answer": "28",
+        "accepted": [
+          "28",
+          "28.0",
+          "+28",
+          "28.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "2",
+          "6",
+          "7",
+          "3",
+          "21952"
+        ],
+        "distractors": [
+          {
+            "value": "14",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "56",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f10-01.2",
+        "prompt": "Given that N = 2^6 × 7^3.\n(a) Answer: 28\n(b) Use your answer to (a) to find ∛(8N).",
+        "context": null,
+        "answer": "56",
+        "accepted": [
+          "56",
+          "56.0",
+          "+56",
+          "56.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "2",
+          "6",
+          "7",
+          "3",
+          "28",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "224",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "30",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f11-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Express 10648 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "2^3 × 11^3",
+        "accepted": [
+          "2^3 × 11^3",
+          "2³ × 11³",
+          "2^3 x 11^3"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "10648",
+          "1000",
+          "3",
+          "10648"
+        ],
+        "distractors": [
+          {
+            "value": "2 × 11",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "2^2 × 11^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f11-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 11^3\n(b) Hence find the cube root of 10648.",
+        "context": "litre-tank",
+        "answer": "22",
+        "accepted": [
+          "22",
+          "22.0",
+          "+22",
+          "22.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "10648",
+          "1000",
+          "3",
+          "2",
+          "3",
+          "11",
+          "3",
+          "10648"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "484",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f11-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 10648 litres. One litre is 1000 cm^3.\n(a) Answer: 2^3 × 11^3\n(b) Answer: 22\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "220",
+        "accepted": [
+          "220",
+          "220.0",
+          "+220",
+          "220.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "10648",
+          "1000",
+          "3",
+          "2",
+          "3",
+          "11",
+          "3",
+          "22"
+        ],
+        "distractors": [
+          {
+            "value": "22",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "10648000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f13-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 1728 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "1728",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "576",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "24",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f13-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 1728 m^3.\n(a) Answer: 12\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "2197",
+        "accepted": [
+          "2197",
+          "2197.0",
+          "+2197",
+          "2197.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "1728",
+          "3",
+          "12",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1729",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "39",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "169",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f15-01.1",
+        "prompt": "(a) Find the cube root of 512.",
+        "context": null,
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "512"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f15-01.2",
+        "prompt": "(a) Answer: 8\n(b) Use your answer to (a) to find the cube root of 512 × 1000.",
+        "context": null,
+        "answer": "80",
+        "accepted": [
+          "80",
+          "80.0",
+          "+80",
+          "80.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "8",
+          "512",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "8000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "18",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f16-01.1",
+        "prompt": "Given that N = 3^6 × 5^3.\n(a) Find ∛N. (N is 91125.)",
+        "context": null,
+        "answer": "45",
+        "accepted": [
+          "45",
+          "45.0",
+          "+45",
+          "45.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "3",
+          "6",
+          "5",
+          "3",
+          "91125"
+        ],
+        "distractors": [
+          {
+            "value": "30375",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "15",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "135",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f16-01.2",
+        "prompt": "Given that N = 3^6 × 5^3.\n(a) Answer: 45\n(b) Use your answer to (a) to find ∛(8N).",
+        "context": null,
+        "answer": "90",
+        "accepted": [
+          "90",
+          "90.0",
+          "+90",
+          "90.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "3",
+          "6",
+          "5",
+          "3",
+          "45",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "360",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "47",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f18-01.1",
+        "prompt": "Given that N = 3^6 × 2^3.\n(a) Find ∛N. (N is 5832.)",
+        "context": null,
+        "answer": "18",
+        "accepted": [
+          "18",
+          "18.0",
+          "+18",
+          "18.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "3",
+          "6",
+          "2",
+          "3",
+          "5832"
+        ],
+        "distractors": [
+          {
+            "value": "1944",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "54",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f18-01.2",
+        "prompt": "Given that N = 3^6 × 2^3.\n(a) Answer: 18\n(b) Use your answer to (a) to find ∛(8N).",
+        "context": null,
+        "answer": "36",
+        "accepted": [
+          "36",
+          "36.0",
+          "+36",
+          "36.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-given-primes",
+        "numbers": [
+          "3",
+          "6",
+          "2",
+          "3",
+          "18",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "144",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "20",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f21-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Express 8000 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "2^6 × 5^3",
+        "accepted": [
+          "2^6 × 5^3",
+          "2⁶ × 5³",
+          "2^6 x 5^3"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "8000",
+          "1000",
+          "3",
+          "8000"
+        ],
+        "distractors": [
+          {
+            "value": "2 × 5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "2^2 × 5^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f21-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Answer: 2^6 × 5^3\n(b) Hence find the cube root of 8000.",
+        "context": "litre-tank",
+        "answer": "20",
+        "accepted": [
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "8000",
+          "1000",
+          "3",
+          "2",
+          "6",
+          "5",
+          "3",
+          "8000"
+        ],
+        "distractors": [
+          {
+            "value": "10",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "40",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f21-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 8000 litres. One litre is 1000 cm^3.\n(a) Answer: 2^6 × 5^3\n(b) Answer: 20\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "200",
+        "accepted": [
+          "200",
+          "200.0",
+          "+200",
+          "200.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "8000",
+          "1000",
+          "3",
+          "2",
+          "6",
+          "5",
+          "3",
+          "20"
+        ],
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "8000000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f24-01.1",
+        "prompt": "(a) Find the cube root of 64.",
+        "context": null,
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "64"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f24-01.2",
+        "prompt": "(a) Answer: 4\n(b) Use your answer to (a) to find the cube root of 64 × 1000.",
+        "context": null,
+        "answer": "40",
+        "accepted": [
+          "40",
+          "40.0",
+          "+40",
+          "40.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "4",
+          "64",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "4000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "14",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f25-01.1",
+        "prompt": "(a) Find the cube root of 3375.",
+        "context": null,
+        "answer": "15",
+        "accepted": [
+          "15",
+          "15.0",
+          "+15",
+          "15.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "1125",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f25-01.2",
+        "prompt": "(a) Answer: 15\n(b) Use your answer to (a) to find the cube root of 3375 × 1000.",
+        "context": null,
+        "answer": "150",
+        "accepted": [
+          "150",
+          "150.0",
+          "+150",
+          "150.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "15",
+          "3375",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "15000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "25",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f27-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Express 13824 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "2^9 × 3^3",
+        "accepted": [
+          "2^9 × 3^3",
+          "2⁹ × 3³",
+          "2^9 x 3^3"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "13824",
+          "1000",
+          "3",
+          "13824"
+        ],
+        "distractors": [
+          {
+            "value": "2 × 3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "2^2 × 3^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f27-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Answer: 2^9 × 3^3\n(b) Hence find the cube root of 13824.",
+        "context": "litre-tank",
+        "answer": "24",
+        "accepted": [
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "13824",
+          "1000",
+          "3",
+          "2",
+          "9",
+          "3",
+          "3",
+          "13824"
+        ],
+        "distractors": [
+          {
+            "value": "4608",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "48",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f27-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 13824 litres. One litre is 1000 cm^3.\n(a) Answer: 2^9 × 3^3\n(b) Answer: 24\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "240",
+        "accepted": [
+          "240",
+          "240.0",
+          "+240",
+          "240.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "13824",
+          "1000",
+          "3",
+          "2",
+          "9",
+          "3",
+          "3",
+          "24"
+        ],
+        "distractors": [
+          {
+            "value": "24",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "13824000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f28-01.1",
+        "prompt": "(a) Find the cube root of 216.",
+        "context": null,
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "216"
+        ],
+        "distractors": [
+          {
+            "value": "72",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "36",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f28-01.2",
+        "prompt": "(a) Answer: 6\n(b) Use your answer to (a) to find the cube root of 216 × 1000.",
+        "context": null,
+        "answer": "60",
+        "accepted": [
+          "60",
+          "60.0",
+          "+60",
+          "60.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "6",
+          "216",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "6000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f35-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 2744 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "14",
+        "accepted": [
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "2744",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "196",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f35-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 2744 m^3.\n(a) Answer: 14\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "3375",
+        "accepted": [
+          "3375",
+          "3375.0",
+          "+3375",
+          "3375.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "2744",
+          "3",
+          "14",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2745",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "45",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "225",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f36-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Express 9261 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "3^3 × 7^3",
+        "accepted": [
+          "3^3 × 7^3",
+          "3³ × 7³",
+          "3^3 x 7^3"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "9261",
+          "1000",
+          "3",
+          "9261"
+        ],
+        "distractors": [
+          {
+            "value": "3 × 7",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "3^2 × 7^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f36-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Answer: 3^3 × 7^3\n(b) Hence find the cube root of 9261.",
+        "context": "litre-tank",
+        "answer": "21",
+        "accepted": [
+          "21",
+          "21.0",
+          "+21",
+          "21.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "9261",
+          "1000",
+          "3",
+          "3",
+          "3",
+          "7",
+          "3",
+          "9261"
+        ],
+        "distractors": [
+          {
+            "value": "3087",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m4",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "441",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f36-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 9261 litres. One litre is 1000 cm^3.\n(a) Answer: 3^3 × 7^3\n(b) Answer: 21\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "210",
+        "accepted": [
+          "210",
+          "210.0",
+          "+210",
+          "210.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "9261",
+          "1000",
+          "3",
+          "3",
+          "3",
+          "7",
+          "3",
+          "21"
+        ],
+        "distractors": [
+          {
+            "value": "21",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "9261000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f40-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Express 15625 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "5^6",
+        "accepted": [
+          "5^6",
+          "5⁶"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "15625",
+          "1000",
+          "3",
+          "15625"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "5^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f40-01.2",
+        "prompt": "Imagine a cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Answer: 5^6\n(b) Hence find the cube root of 15625.",
+        "context": "litre-tank",
+        "answer": "25",
+        "accepted": [
+          "25",
+          "25.0",
+          "+25",
+          "25.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "15625",
+          "1000",
+          "3",
+          "5",
+          "6",
+          "15625"
+        ],
+        "distractors": [
+          {
+            "value": "5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "125",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f40-01.3",
+        "prompt": "Imagine a cube-shaped tank holds 15625 litres. One litre is 1000 cm^3.\n(a) Answer: 5^6\n(b) Answer: 25\n(c) Find the length of one edge of the tank in cm.",
+        "context": "litre-tank",
+        "answer": "250",
+        "accepted": [
+          "250",
+          "250.0",
+          "+250",
+          "250.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "15625",
+          "1000",
+          "3",
+          "5",
+          "6",
+          "25"
+        ],
+        "distractors": [
+          {
+            "value": "25",
+            "mistakeId": "POW-9.02/m6",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-measure-length-in-cm-and-m"
+            ]
+          },
+          {
+            "value": "15625000",
+            "mistakeId": "POW-9.02/m7",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f43-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 729 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "729",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f43-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 729 m^3.\n(a) Answer: 9\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "1000",
+        "accepted": [
+          "1000",
+          "1000.0",
+          "+1000",
+          "1000.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "729",
+          "3",
+          "9",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "730",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "30",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f47-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 64 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "64",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f47-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 64 m^3.\n(a) Answer: 4\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "125",
+        "accepted": [
+          "125",
+          "125.0",
+          "+125",
+          "125.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "64",
+          "3",
+          "4",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "65",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "15",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "25",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f48-01.1",
+        "prompt": "Imagine a cube-shaped container has a volume of 512 m^3.\n(a) Find the length of one edge in m.",
+        "context": "container",
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "512",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "16",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f48-01.2",
+        "prompt": "Imagine a cube-shaped container has a volume of 512 m^3.\n(a) Answer: 8\n(b) A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+        "context": "container",
+        "answer": "729",
+        "accepted": [
+          "729",
+          "729.0",
+          "+729",
+          "729.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-container-word",
+        "numbers": [
+          "512",
+          "3",
+          "8",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "513",
+            "mistakeId": "POW-9.02/m10",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m11",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "81",
+            "mistakeId": "POW-9.02/m12",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f51-01.1",
+        "prompt": "(a) Find the cube root of 729.",
+        "context": null,
+        "answer": "9",
+        "accepted": [
+          "9",
+          "9.0",
+          "+9",
+          "9.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "729"
+        ],
+        "distractors": [
+          {
+            "value": "243",
+            "mistakeId": "POW-9.02/m1",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "POW-9.02/m3",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f51-01.2",
+        "prompt": "(a) Answer: 9\n(b) Use your answer to (a) to find the cube root of 729 × 1000.",
+        "context": null,
+        "answer": "90",
+        "accepted": [
+          "90",
+          "90.0",
+          "+90",
+          "90.00"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-times-1000",
+        "numbers": [
+          "9",
+          "729",
+          "1000"
+        ],
+        "distractors": [
+          {
+            "value": "9000",
+            "mistakeId": "POW-9.02/m8",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "POW-9.02"
+            ]
+          },
+          {
+            "value": "19",
+            "mistakeId": "POW-9.02/m9",
+            "failingStep": "POW-9.02/s3",
+            "reveals": [
+              "ROOT-multiplication-facts"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "POW-9.02/f54-01.1",
+        "prompt": "Imagine a cube-shaped tank holds 3375 litres. One litre is 1000 cm^3.\n(a) Express 3375 as a product of prime factors, in index form.",
+        "context": "litre-tank",
+        "answer": "3^3 × 5^3",
+        "accepted": [
+          "3^3 × 5^3",
+          "3³ × 5³",
+          "3^3 x 5^3"
+        ],
+        "form": null,
+        "templateId": "POW-9.02/t-exam-litres-word",
+        "numbers": [
+          "3375",
+          "1000",
+          "3",
+          "3375"
+        ],
+        "distractors": [
+          {
+            "value": "3 × 5",
+            "mistakeId": "POW-9.02/m2",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "3^2 × 5^2",
+            "mistakeId": "POW-9.02/m5",
+            "failingStep": "POW-9.02/s2",
+            "reveals": [
+              "POW-9.01"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keys": [
+    "caret"
+  ]
+}

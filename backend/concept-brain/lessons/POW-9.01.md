@@ -29,9 +29,9 @@ Family: Powers and roots (POW) · Level 9.01 · Hard prerequisites: POW-7.01 (sq
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. 9³ (s2) → 9 × 9 = 81, then 81 × 9 = **729**.
-2. 10³ (s3) → 10 × 10 = 100, then 100 × 10 = **1000**. Stop after three 10s.
-3. 0.3³ (s2) → 0.3 × 0.3 = 0.09, then 0.09 × 0.3 = **0.027**.
+1. 9³ → (s2) 9 × 9 = 81, then 81 × 9 = **729**.
+2. 10³ → (s3) 10 × 10 = 100, then 100 × 10 = **1000**. Stop after three 10s.
+3. 0.3³ → (s2) 0.3 × 0.3 = 0.09, then 0.09 × 0.3 = **0.027**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

@@ -1,73 +1,245 @@
-// FRAC-8.01: generated from concept-brain/lessons/FRAC-8.01.md by build-modules.js. Do not edit by hand.
+// FRAC-8.01 Reciprocals of whole numbers and mixed numbers; product with reciprocal is 1.
+// answer = flip the improper fraction; check = 1 divided by the number, worked as a rational division (and the product must be 1).
+import { rat } from '../lib/answers.js';
+
+const N = 'FRAC-8.01';
+const M = (n) => `${N}/m${n}`;
+const S = (n) => `${N}/s${n}`;
+
+const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function take(answer, cands, n = 3) {
+  const out = [];
+  for (const c of cands) {
+    if (same(c.value, answer)) continue;
+    if (out.some((o) => same(o.value, c.value))) continue;
+    out.push(c);
+    if (out.length === n) break;
+  }
+  return out;
+}
+const rot = (arr, k) => arr.map((_, i) => arr[(i + k) % arr.length]);
+
+// exact rational helpers for the independent checks
+const mulR = (a, b) => rat(a.n * b.n, a.d * b.d);
+const divR = (a, b) => rat(a.n * b.d, a.d * b.n);
+const addR = (a, b) => rat(a.n * b.d + b.n * a.d, a.d * b.d);
+
+// an operand is { w, n, d }: whole part, top, bottom. A whole number k is { w: k, n: 0, d: 1 }.
+const show = ({ w, n, d }) => (n === 0 ? `${w}` : w ? `${w} ${n}/${d}` : `${n}/${d}`);
+const whole = (k) => ({ w: k, n: 0, d: 1 });
+const isMixed = (o) => o.w > 0 && o.n > 0;
+const topOf = (o) => o.w * o.d + o.n; // improper top
+const valueOf = (o) => rat(topOf(o), o.d);
+function fracOp(rng, ds, minTop = 1, w = 0) {
+  for (let i = 0; i < 300; i++) {
+    const d = rng.pick(ds);
+    const n = rng.int(minTop, d - 1);
+    if (n >= 1 && gcd(n, d) === 1) return { w, n, d };
+  }
+  return { w, n: 1, d: ds[0] };
+}
+
+// reciprocal of an operand, with its wrong answers
+function recipPart(op, prompt, extra = {}) {
+  const ans = rat(op.d, topOf(op));
+  const v = addR(rat(op.w), rat(op.n, op.d));
+  const check = divR(rat(1), v);
+  if (!same(mulR(ans, valueOf(op)), rat(1))) throw new Error('product with the reciprocal is not 1');
+  let cands;
+  if (isMixed(op)) {
+    cands = rot([
+      { value: rat(op.d, op.n), mistake: M(1) },
+      { value: valueOf(op), mistake: M(2) },
+      { value: rat(op.d, op.w * op.n + op.d), mistake: M(3) },
+      { value: rat(op.d, op.w + op.n), mistake: M(4) },
+      { value: rat(-topOf(op), op.d), mistake: M(5) },
+    ], (op.w + op.n + op.d) % 5);
+  } else {
+    cands = [
+      { value: valueOf(op), mistake: M(2) },
+      { value: rat(-topOf(op), op.d), mistake: M(5) },
+    ];
+  }
+  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+}
+
+// first ÷ second, worked as first × reciprocal of second, with its wrong answers
+function divPart(first, second, prompt, extra = {}) {
+  const f = valueOf(first), s = valueOf(second);
+  const ans = mulR(f, rat(second.d, topOf(second)));
+  const check = divR(f, s);
+  const cands = [
+    { value: mulR(f, s), mistake: M(6) },
+    { value: mulR(rat(first.d, topOf(first)), s), mistake: M(7) },
+  ];
+  if (isMixed(second)) cands.push({ value: mulR(f, rat(second.d, second.n)), mistake: M(1) });
+  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+}
+
+// a number written as an improper fraction (the first step of the method)
+function improperPart(op, prompt, extra = {}) {
+  const ans = rat(topOf(op), op.d);
+  const check = addR(rat(op.w), rat(op.n, op.d));
+  const cands = [
+    { value: rat(op.w * op.n + op.d, op.d), mistake: M(3) },
+    { value: rat(op.w + op.n, op.d), mistake: M(4) },
+  ];
+  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+}
+
+const NAMES = ['Wanjiru', 'Otieno', 'Achieng', 'Kiprono', 'Mwajuma', 'Njoroge', 'Chebet', 'Barasa'];
+// mixed numbers with a small top once improper, so a whole number of items divides cleanly
+const SMALL_MIXED = [
+  { w: 1, n: 1, d: 2 }, { w: 1, n: 1, d: 4 }, { w: 2, n: 1, d: 2 }, { w: 1, n: 3, d: 4 },
+  { w: 2, n: 1, d: 4 }, { w: 1, n: 2, d: 3 }, { w: 1, n: 1, d: 3 }, { w: 2, n: 2, d: 3 },
+];
+
 export default {
-  "nodeId": "FRAC-8.01",
-  "pending": true,
-  "source": "lesson",
-  "steps": [
-    "FRAC-8.01/s1",
-    "FRAC-8.01/s2",
-    "FRAC-8.01/s3",
-    "FRAC-8.01/s4"
-  ],
-  "stepBoxes": [
-    {
-      "id": "FRAC-8.01/s1",
-      "text": "Write the number as one fraction (a whole number n is n/1; a mixed number becomes improper)",
-      "stepDown": "ROOT-mixed-numbers-to-improper-fractions"
-    },
-    {
-      "id": "FRAC-8.01/s2",
-      "text": "Flip it: the top and bottom swap places",
-      "stepDown": "FRAC-7.07"
-    },
-    {
-      "id": "FRAC-8.01/s3",
-      "text": "Check: the number times its reciprocal must be 1",
-      "stepDown": "stay (FRAC-8.01)"
-    },
-    {
-      "id": "FRAC-8.01/s4",
-      "text": "To divide by the number, multiply by its reciprocal",
-      "stepDown": "FRAC-7.09"
-    }
-  ],
-  "mistakes": {
-    "FRAC-8.01/m1": {
-      "id": "FRAC-8.01/m1",
-      "did": "flipped only the fraction part 3/5 and dropped the whole",
-      "step": "FRAC-8.01/s1",
-      "reveals": [
-        "ROOT-mixed-numbers-to-improper-fractions"
-      ],
-      "feedback": "The reciprocal of a number bigger than 2 must be small. Is 5/3 small? Write 2 3/5 as one fraction first."
-    },
-    "FRAC-8.01/m2": {
-      "id": "FRAC-8.01/m2",
-      "did": "converted to an improper fraction but did not flip",
-      "step": "FRAC-8.01/s2",
-      "reveals": [
-        "FRAC-7.07"
-      ],
-      "feedback": "13/5 is 2 3/5 again. Flip it so the 5 goes on top."
-    },
-    "FRAC-8.01/m3": {
-      "id": "FRAC-8.01/m3",
-      "did": "built the improper fraction as (2 × 3 + 5)/5",
-      "step": "FRAC-8.01/s1",
-      "reveals": [
-        "ROOT-mixed-numbers-to-improper-fractions"
-      ],
-      "feedback": "Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom."
-    },
-    "FRAC-8.01/m4": {
-      "id": "FRAC-8.01/m4",
-      "did": "added the whole to the top, (2 + 3)/5 = 1, then flipped",
-      "step": "FRAC-8.01/s1",
-      "reveals": [
-        "FRAC-7.06"
-      ],
-      "feedback": "A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top."
-    }
+  displayStyle: 'mixed',
+  nodeId: N,
+  steps: [S(1), S(2), S(3), S(4)],
+  mistakes: {
+    [M(1)]: { id: M(1), did: 'flipped only the fraction part 3/5 and dropped the whole', step: S(1), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'The reciprocal of a number bigger than 1 is smaller than 1. Is 5/3 smaller than 1? Write 2 3/5 as one fraction first.' },
+    [M(2)]: { id: M(2), did: 'converted to an improper fraction but did not flip', step: S(2), reveals: ['FRAC-7.07'], feedback: '13/5 is 2 3/5 again. Flip it so the 5 goes on top.' },
+    [M(3)]: { id: M(3), did: 'built the improper fraction as (2 × 3 + 5)/5', step: S(1), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom.' },
+    [M(4)]: { id: M(4), did: 'added the whole to the top, (2 + 3)/5 = 1, then flipped', step: S(1), reveals: ['FRAC-7.06'], feedback: 'A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top.' },
+    [M(5)]: { id: M(5), did: 'wrote the opposite (the negative) instead of the reciprocal', step: S(2), reveals: ['FRAC-7.07'], feedback: 'The opposite changes the sign. The reciprocal flips the fraction. Which one gives 1 when you multiply it by the number?' },
+    [M(6)]: { id: M(6), did: 'multiplied by the number itself instead of its reciprocal', step: S(4), reveals: ['FRAC-7.07'], feedback: 'Dividing by 2 3/5 means multiplying by its reciprocal. Flip 13/5 first.' },
+    [M(7)]: { id: M(7), did: 'flipped the number being divided (6) instead of the number divided by', step: S(4), reveals: ['FRAC-7.07'], feedback: 'Only the number you divide by is flipped. Leave the 6 as it is.' },
   },
-  "templates": []
+  templates: [
+    // ---------------- easy (4) ----------------
+    {
+      id: `${N}/t-easy-whole`, band: 'easy', kind: 'plain', wording: 'Write down the reciprocal of',
+      sample: (rng) => ({ k: rng.int(2, 15) }),
+      build({ k }) {
+        return { wording: 'Write down the reciprocal of', parts: [recipPart(whole(k), `Write down the reciprocal of ${k}.`)] };
+      },
+    },
+    {
+      id: `${N}/t-easy-fraction`, band: 'easy', kind: 'plain', wording: 'Find the reciprocal of',
+      sample: (rng) => ({ x: fracOp(rng, [3, 4, 5, 7, 8, 9], 2) }),
+      build({ x }) {
+        return { wording: 'Find the reciprocal of', parts: [recipPart(x, `Find the reciprocal of ${show(x)}.`)] };
+      },
+    },
+    {
+      id: `${N}/t-easy-product`, band: 'easy', kind: 'plain', wording: 'What number multiplied by _ gives 1',
+      sample: (rng) => ({ x: rng.int(0, 1) ? whole(rng.int(2, 12)) : { w: 0, n: 1, d: rng.int(2, 12) } }),
+      build({ x }) {
+        return { wording: 'What number multiplied by _ gives 1', parts: [recipPart(x, `What number multiplied by ${show(x)} gives 1?`)] };
+      },
+    },
+    {
+      id: `${N}/t-easy-mixed-form`, band: 'easy', kind: 'plain', wording: 'Give the answer as a mixed number',
+      sample: (rng) => ({ x: fracOp(rng, [3, 4, 5, 7, 8, 9, 10], 2) }),
+      build({ x }) {
+        return { wording: 'Give the answer as a mixed number', parts: [recipPart(x, `Find the reciprocal of ${show(x)}. Give your answer as a mixed number.`)] };
+      },
+    },
+    // ---------------- standard (5) ----------------
+    {
+      id: `${N}/t-std-mixed`, band: 'standard', kind: 'plain', wording: 'Write down the reciprocal of',
+      sample: (rng) => ({ x: fracOp(rng, [2, 3, 4, 5, 6, 7, 8, 9], 1, rng.int(1, 5)) }),
+      build({ x }) {
+        return { wording: 'Write down the reciprocal of', parts: [recipPart(x, `Write down the reciprocal of ${show(x)}.`)] };
+      },
+    },
+    {
+      id: `${N}/t-std-inverse`, band: 'standard', kind: 'plain', wording: 'Find the multiplicative inverse of',
+      sample: (rng) => ({ x: fracOp(rng, [3, 4, 5, 6, 7, 8], 1, rng.int(2, 6)) }),
+      build({ x }) {
+        return { wording: 'Find the multiplicative inverse of', parts: [recipPart(x, `Find the multiplicative inverse of ${show(x)}.`)] };
+      },
+    },
+    {
+      id: `${N}/t-std-product`, band: 'standard', kind: 'plain', wording: 'What number multiplied by _ gives 1',
+      sample: (rng) => ({ x: fracOp(rng, [2, 3, 4, 5, 6, 7, 8, 9], 1, rng.int(1, 4)) }),
+      build({ x }) {
+        return { wording: 'What number multiplied by _ gives 1', parts: [recipPart(x, `What number multiplied by ${show(x)} gives 1?`)] };
+      },
+    },
+    {
+      id: `${N}/t-std-one-divided`, band: 'standard', kind: 'plain', wording: 'Find 1 divided by',
+      sample: (rng) => ({ x: fracOp(rng, [3, 4, 5, 6, 7, 8, 9], 1, rng.int(1, 3)) }),
+      build({ x }) {
+        return { wording: 'Find 1 divided by', parts: [recipPart(x, `Find 1 divided by ${show(x)}.`)] };
+      },
+    },
+    {
+      id: `${N}/t-std-divide-whole`, band: 'standard', kind: 'plain', wording: 'Work out',
+      sample: (rng) => ({ k: rng.int(2, 12), x: fracOp(rng, [2, 3, 4, 5], 1, rng.int(1, 3)) }),
+      build({ k, x }) {
+        return { wording: 'Work out', parts: [divPart(whole(k), x, `Work out ${k} ÷ ${show(x)}.`)] };
+      },
+    },
+    // ---------------- exam (4) ----------------
+    {
+      id: `${N}/t-exam-hence-divide`, band: 'exam', kind: 'plain', wording: 'Write down the reciprocal of',
+      sample: (rng) => ({ x: fracOp(rng, [2, 3, 4, 5, 6, 7, 8, 9], 1, rng.int(1, 4)), k: rng.int(2, 12) }),
+      build({ x, k }) {
+        return {
+          wording: 'Write down the reciprocal of',
+          parts: [
+            recipPart(x, `Write down the reciprocal of ${show(x)}.`, { label: '(a)', marks: 2 }),
+            divPart(whole(k), x, `Use your answer to (a) to work out ${k} ÷ ${show(x)}.`, { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-three-parts`, band: 'exam', kind: 'plain', wording: 'Write as an improper fraction',
+      sample: (rng) => ({
+        x: fracOp(rng, [3, 4, 5, 6, 7, 8], 1, rng.int(2, 5)),
+        y: fracOp(rng, [3, 4, 5, 7, 8], 2),
+      }),
+      build({ x, y }) {
+        return {
+          wording: 'Write as an improper fraction',
+          parts: [
+            improperPart(x, `Write ${show(x)} as an improper fraction.`, { label: '(a)', marks: 1 }),
+            recipPart(x, `Write down the reciprocal of ${show(x)}.`, { label: '(b)', marks: 1 }),
+            divPart(y, x, `Use your answers to work out ${show(y)} ÷ ${show(x)}.`, { label: '(c)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-printer-word`, band: 'exam', kind: 'word', wording: 'How long does it take',
+      sample: (rng) => {
+        const x = rng.pick(SMALL_MIXED);
+        return { name: rng.pick(NAMES), x, k: topOf(x) * rng.int(1, 2) };
+      },
+      build({ name, x, k }) {
+        return {
+          wording: 'How long does it take',
+          context: 'printer',
+          stem: `Imagine ${name}'s printer prints ${show(x)} pages every second. (Leave out the units when you type.)`,
+          parts: [
+            recipPart(x, 'How many seconds does it take to print 1 page?', { label: '(a)', marks: 2 }),
+            divPart(whole(k), x, `Use your answer to (a) to find how many seconds it takes to print ${k} pages.`, { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-cloth-word`, band: 'exam', kind: 'word', wording: 'How many can be made',
+      sample: (rng) => {
+        const x = rng.pick(SMALL_MIXED);
+        return { name: rng.pick(NAMES), x, k: topOf(x) * rng.int(1, 2) };
+      },
+      build({ name, x, k }) {
+        return {
+          wording: 'How many can be made',
+          context: 'cloth',
+          stem: `Imagine ${name} has ${k} metres of cloth. One dress needs ${show(x)} metres of cloth. (Leave out the units when you type.)`,
+          parts: [
+            recipPart(x, `Write down the reciprocal of ${show(x)}.`, { label: '(a)', marks: 2 }),
+            divPart(whole(k), x, `Use your answer to (a) to find how many dresses ${name} can make.`, { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+  ],
 };

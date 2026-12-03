@@ -1,0 +1,1269 @@
+{
+  "nodeId": "WHL-7.03",
+  "seed": 3936450377,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.03/s1",
+    "WHL-7.03/s2",
+    "WHL-7.03/s3",
+    "WHL-7.03/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.03/m1",
+      "did": "cut the number off and never rounded up",
+      "step": "WHL-7.03/s3",
+      "reveals": [
+        "WHL-7.03"
+      ],
+      "feedback": "The next digit is 8. Is the number nearer the lower or the higher hundred thousand?"
+    },
+    {
+      "id": "WHL-7.03/m2",
+      "did": "rounded to the nearest million, the wrong place",
+      "step": "WHL-7.03/s1",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "The question asks for hundred thousands. Underline that digit first."
+    },
+    {
+      "id": "WHL-7.03/m3",
+      "did": "rounded to the nearest ten thousand, the wrong place",
+      "step": "WHL-7.03/s1",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands."
+    },
+    {
+      "id": "WHL-7.03/m4",
+      "did": "rounded to the nearest thousand, the wrong place",
+      "step": "WHL-7.03/s1",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "How many zeros should a number rounded to hundred thousands end with?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.03/q01",
+      "nodeId": "WHL-7.03",
+      "band": "easy",
+      "templateId": "WHL-7.03/t-easy-round",
+      "kind": "plain",
+      "wording": "Round to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 36493923
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Round 36,493,923 to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36500000,
+              "d": 1
+            },
+            "display": "36500000",
+            "display_sup": "36500000"
+          },
+          "accepted": [
+            "36500000",
+            "36500000.0",
+            "+36500000",
+            "36500000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36400000,
+                "d": 1
+              },
+              "display": "36400000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36000000,
+                "d": 1
+              },
+              "display": "36000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36490000,
+                "d": 1
+              },
+              "display": "36490000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q02",
+      "nodeId": "WHL-7.03",
+      "band": "easy",
+      "templateId": "WHL-7.03/t-easy-round-off",
+      "kind": "plain",
+      "wording": "Round off to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 1265939
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Round off 1,265,939 to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1300000,
+              "d": 1
+            },
+            "display": "1300000",
+            "display_sup": "1300000"
+          },
+          "accepted": [
+            "1300000",
+            "1300000.0",
+            "+1300000",
+            "1300000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000000,
+                "d": 1
+              },
+              "display": "1000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1200000,
+                "d": 1
+              },
+              "display": "1200000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1270000,
+                "d": 1
+              },
+              "display": "1270000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q03",
+      "nodeId": "WHL-7.03",
+      "band": "easy",
+      "templateId": "WHL-7.03/t-easy-correct-to",
+      "kind": "plain",
+      "wording": "Give the answer correct to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 90552012
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Give the answer correct to the nearest hundred thousand: 90,552,012.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 90600000,
+              "d": 1
+            },
+            "display": "90600000",
+            "display_sup": "90600000"
+          },
+          "accepted": [
+            "90600000",
+            "90600000.0",
+            "+90600000",
+            "90600000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 90550000,
+                "d": 1
+              },
+              "display": "90550000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90552000,
+                "d": 1
+              },
+              "display": "90552000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90500000,
+                "d": 1
+              },
+              "display": "90500000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q04",
+      "nodeId": "WHL-7.03",
+      "band": "easy",
+      "templateId": "WHL-7.03/t-easy-stadium",
+      "kind": "word",
+      "wording": "Round the number of people",
+      "context": "stadium",
+      "params": {
+        "n": 54759241
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine 54,759,241 people came to a football match. Round the number of people to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 54800000,
+              "d": 1
+            },
+            "display": "54800000",
+            "display_sup": "54800000"
+          },
+          "accepted": [
+            "54800000",
+            "54800000.0",
+            "+54800000",
+            "54800000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 54700000,
+                "d": 1
+              },
+              "display": "54700000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54760000,
+                "d": 1
+              },
+              "display": "54760000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 55000000,
+                "d": 1
+              },
+              "display": "55000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q05",
+      "nodeId": "WHL-7.03",
+      "band": "standard",
+      "templateId": "WHL-7.03/t-std-approximate",
+      "kind": "plain",
+      "wording": "Approximate to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 9394658
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Approximate 9,394,658 to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9400000,
+              "d": 1
+            },
+            "display": "9400000",
+            "display_sup": "9400000"
+          },
+          "accepted": [
+            "9400000",
+            "9400000.0",
+            "+9400000",
+            "9400000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9390000,
+                "d": 1
+              },
+              "display": "9390000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9300000,
+                "d": 1
+              },
+              "display": "9300000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9395000,
+                "d": 1
+              },
+              "display": "9395000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q06",
+      "nodeId": "WHL-7.03",
+      "band": "standard",
+      "templateId": "WHL-7.03/t-std-town",
+      "kind": "word",
+      "wording": "Round the number of people",
+      "context": "town",
+      "params": {
+        "n": 33265270
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a town has 33,265,270 people. Round the number to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 33300000,
+              "d": 1
+            },
+            "display": "33300000",
+            "display_sup": "33300000"
+          },
+          "accepted": [
+            "33300000",
+            "33300000.0",
+            "+33300000",
+            "33300000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 33000000,
+                "d": 1
+              },
+              "display": "33000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 33265000,
+                "d": 1
+              },
+              "display": "33265000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 33200000,
+                "d": 1
+              },
+              "display": "33200000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q07",
+      "nodeId": "WHL-7.03",
+      "band": "standard",
+      "templateId": "WHL-7.03/t-std-crowd",
+      "kind": "word",
+      "wording": "Write the number correct to the nearest hundred thousand",
+      "context": "crowd",
+      "params": {
+        "n": 21654738
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine 21,654,738 people packed a ground. Write the number correct to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 21700000,
+              "d": 1
+            },
+            "display": "21700000",
+            "display_sup": "21700000"
+          },
+          "accepted": [
+            "21700000",
+            "21700000.0",
+            "+21700000",
+            "21700000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 21655000,
+                "d": 1
+              },
+              "display": "21655000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 22000000,
+                "d": 1
+              },
+              "display": "22000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21650000,
+                "d": 1
+              },
+              "display": "21650000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q08",
+      "nodeId": "WHL-7.03",
+      "band": "standard",
+      "templateId": "WHL-7.03/t-std-plain-8",
+      "kind": "plain",
+      "wording": "Round to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 8459132
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Round 8,459,132 to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8500000,
+              "d": 1
+            },
+            "display": "8500000",
+            "display_sup": "8500000"
+          },
+          "accepted": [
+            "8500000",
+            "8500000.0",
+            "+8500000",
+            "8500000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8000000,
+                "d": 1
+              },
+              "display": "8000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8460000,
+                "d": 1
+              },
+              "display": "8460000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8400000,
+                "d": 1
+              },
+              "display": "8400000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q09",
+      "nodeId": "WHL-7.03",
+      "band": "standard",
+      "templateId": "WHL-7.03/t-std-word-probe",
+      "kind": "word",
+      "wording": "Round the reading to the nearest hundred thousand",
+      "context": "probe",
+      "params": {
+        "n": 35771473
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a space probe's counter reads 35,771,473 km. Round the reading to the nearest hundred thousand.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 35800000,
+              "d": 1
+            },
+            "display": "35800000",
+            "display_sup": "35800000"
+          },
+          "accepted": [
+            "35800000",
+            "35800000.0",
+            "+35800000",
+            "35800000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 35700000,
+                "d": 1
+              },
+              "display": "35700000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35771000,
+                "d": 1
+              },
+              "display": "35771000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35770000,
+                "d": 1
+              },
+              "display": "35770000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.03/q10",
+      "nodeId": "WHL-7.03",
+      "band": "exam",
+      "templateId": "WHL-7.03/t-exam-plus",
+      "kind": "plain",
+      "wording": "Round to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 3296400
+      },
+      "stem": "The number is 3,296,400.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Round the number to the nearest hundred thousand.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3300000,
+              "d": 1
+            },
+            "display": "3300000",
+            "display_sup": "3300000"
+          },
+          "accepted": [
+            "3300000",
+            "3300000.0",
+            "+3300000",
+            "3300000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3000000,
+                "d": 1
+              },
+              "display": "3000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3200000,
+                "d": 1
+              },
+              "display": "3200000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3296000,
+                "d": 1
+              },
+              "display": "3296000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the number that is 1,000,000 more than your answer.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4300000,
+              "d": 1
+            },
+            "display": "4300000",
+            "display_sup": "4300000"
+          },
+          "accepted": [
+            "4300000",
+            "4300000.0",
+            "+4300000",
+            "4300000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3300000,
+                "d": 1
+              },
+              "display": "3300000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3400000,
+                "d": 1
+              },
+              "display": "3400000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13300000,
+                "d": 1
+              },
+              "display": "13300000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "WHL-7.03/q11",
+      "nodeId": "WHL-7.03",
+      "band": "exam",
+      "templateId": "WHL-7.03/t-exam-county",
+      "kind": "word",
+      "wording": "Round the number of people",
+      "context": "county",
+      "params": {
+        "n": 69165316
+      },
+      "stem": "Imagine a county has 69,165,316 people.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Round the number of people to the nearest hundred thousand.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 69200000,
+              "d": 1
+            },
+            "display": "69200000",
+            "display_sup": "69200000"
+          },
+          "accepted": [
+            "69200000",
+            "69200000.0",
+            "+69200000",
+            "69200000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 69170000,
+                "d": 1
+              },
+              "display": "69170000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 69000000,
+                "d": 1
+              },
+              "display": "69000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 69100000,
+                "d": 1
+              },
+              "display": "69100000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find how much the rounded number is above the real number.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 34684,
+              "d": 1
+            },
+            "display": "34684",
+            "display_sup": "34684"
+          },
+          "accepted": [
+            "34684",
+            "34684.0",
+            "+34684",
+            "34684.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 69200000,
+                "d": 1
+              },
+              "display": "69200000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44684,
+                "d": 1
+              },
+              "display": "44684",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 134684,
+                "d": 1
+              },
+              "display": "134684",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.03/q12",
+      "nodeId": "WHL-7.03",
+      "band": "exam",
+      "templateId": "WHL-7.03/t-exam-stadium",
+      "kind": "word",
+      "wording": "Round the number of people",
+      "context": "match",
+      "params": {
+        "n": 46879931
+      },
+      "stem": "Imagine 46,879,931 people came to a national match.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Round the number of people to the nearest hundred thousand.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 46900000,
+              "d": 1
+            },
+            "display": "46900000",
+            "display_sup": "46900000"
+          },
+          "accepted": [
+            "46900000",
+            "46900000.0",
+            "+46900000",
+            "46900000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46880000,
+                "d": 1
+              },
+              "display": "46880000",
+              "mistakeId": "WHL-7.03/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47000000,
+                "d": 1
+              },
+              "display": "47000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 46800000,
+                "d": 1
+              },
+              "display": "46800000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence estimate how many groups of 50 people there are.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 938000,
+              "d": 1
+            },
+            "display": "938000",
+            "display_sup": "938000"
+          },
+          "accepted": [
+            "938000",
+            "938000.0",
+            "+938000",
+            "938000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 469000,
+                "d": 1
+              },
+              "display": "469000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 937600,
+                "d": 1
+              },
+              "display": "937600",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 940000,
+                "d": 1
+              },
+              "display": "940000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.03/q13",
+      "nodeId": "WHL-7.03",
+      "band": "exam",
+      "templateId": "WHL-7.03/t-exam-million",
+      "kind": "plain",
+      "wording": "Round to the nearest hundred thousand",
+      "context": null,
+      "params": {
+        "n": 4466692
+      },
+      "stem": "The number is 4,466,692.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Round the number to the nearest hundred thousand.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4500000,
+              "d": 1
+            },
+            "display": "4500000",
+            "display_sup": "4500000"
+          },
+          "accepted": [
+            "4500000",
+            "4500000.0",
+            "+4500000",
+            "4500000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4400000,
+                "d": 1
+              },
+              "display": "4400000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4470000,
+                "d": 1
+              },
+              "display": "4470000",
+              "mistakeId": "WHL-7.03/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4000000,
+                "d": 1
+              },
+              "display": "4000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence round your answer to (a) to the nearest million.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5000000,
+              "d": 1
+            },
+            "display": "5000000",
+            "display_sup": "5000000"
+          },
+          "accepted": [
+            "5000000",
+            "5000000.0",
+            "+5000000",
+            "5000000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4500000,
+                "d": 1
+              },
+              "display": "4500000",
+              "mistakeId": "WHL-7.03/m1",
+              "reveals": [
+                "WHL-7.03"
+              ],
+              "failingStep": "WHL-7.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4000000,
+                "d": 1
+              },
+              "display": "4000000",
+              "mistakeId": "WHL-7.03/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

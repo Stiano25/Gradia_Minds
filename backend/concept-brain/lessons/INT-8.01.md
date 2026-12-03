@@ -10,7 +10,7 @@ Family: Integers (INT) · Level 8.01 · Hard prerequisites: ROOT-whole-number-li
 | INT-8.01/s3 | Above zero or below zero? Write + (or nothing) for above, − for below | stay (INT-8.01) |
 
 ## I do
-**Example A (plain): At dawn in Nakuru it is 4 degrees below zero. Write the temperature as an integer.**
+**Example A (plain): Imagine at dawn in Nakuru it is 4 degrees below zero. Write the temperature as an integer.**
 1. Zero point: 0 °C.
 2. Size: 4 degrees away from zero.
 3. "Below zero" means the number goes under zero, so it needs a minus sign.
@@ -31,15 +31,15 @@ Family: Integers (INT) · Level 8.01 · Hard prerequisites: ROOT-whole-number-li
 - Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. A shop cellar is 2 floors below the ground floor (s1) → zero is the ground floor, size 2, below → **−2**.
-2. Imagine Kamau has KSh 500 and owes KSh 800 (s2) → size is 800 − 500 = 300, and he owes more than he has, so below zero → **−300**.
-3. A kite flies 25 m above the ground (s3) → above zero, so the sign is plus → **+25** (or just 25).
+1. A shop cellar is 2 floors below the ground floor. Write its floor as an integer (s1) → zero is the ground floor, size 2, below → **−2**.
+2. Imagine Kamau has KSh 500 and owes KSh 800. Write his money position as an integer (s2) → size is 800 − 500 = 300, and he owes more than he has, so below zero → **−300**.
+3. Imagine a kite flies 25 m above the ground. Write its height as an integer (s3) → above zero, so the sign is plus → **+25** (or just 25).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
-- Easy: "A diver is 6 m below sea level. Write it as an integer." (−6)
+- Easy: "Imagine a diver is 6 m below sea level. Write it as an integer." (−6)
 - Standard: "Imagine Otieno has KSh 90 and owes KSh 140. Write his money position as an integer." (−50)
-- Exam-style: "Imagine Zawadi has KSh 120 and owes KSh 200. (a) Write her money position as an integer. [2 marks] (b) Imagine Kamau owes KSh 60 and has no money. Write his position as an integer. [1 mark] (c) Who is worse off, and by how much? Use (a) and (b). [1 mark]" (−80; −60; Zawadi, KSh 20). [4 marks]
+- Exam-style: "Imagine Zawadi has KSh 120 and owes KSh 200. (a) Write her money position as an integer. [2 marks] (b) Imagine Kamau owes KSh 60 and has no money. Write his position as an integer. [1 mark] (c) By how many shillings is Zawadi's position lower than Kamau's? Use (a) and (b). [1 mark]" (−80; −60; 20). [4 marks]
 
 ## Re-teach
 - **Diagram (for dropped-sign answers): vertical thermometer with a zero line.** Above the line is +, below is −. "4 below zero" goes 4 marks under the line. Template: `verticalNumberLine`.

@@ -1,0 +1,399 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "2 − 6"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Tap the number you start with.",
+   "big": [
+    [
+     {
+      "t": "2",
+      "role": "start",
+      "id": "st"
+     },
+     {
+      "t": " − 6"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "start",
+    "done": "Put a dot on 2 on the number line."
+   }
+  },
+  {
+   "instruction": "Tap the number you take away.",
+   "big": [
+    [
+     {
+      "t": "2 − "
+     },
+     {
+      "t": "6",
+      "role": "take",
+      "id": "tk"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "take",
+    "done": "6 is the number you take away. It is a positive 6."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "Adding a positive moves right. Taking away a positive moves which way?",
+    "choices": [
+     {
+      "t": "Left",
+      "ok": true,
+      "why": "Taking away is the opposite of adding, so the opposite direction."
+     },
+     {
+      "t": "Right",
+      "why": "Right is for adding a positive."
+     },
+     {
+      "t": "Nowhere",
+      "why": "You do move. You take away 6, so you move 6 steps."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Think before counting.",
+   "check": {
+    "question": "Start at 2 and move left 6. Will you land bigger or smaller than 2?",
+    "choices": [
+     {
+      "t": "Smaller",
+      "ok": true,
+      "why": "Moving left always gives a smaller number."
+     },
+     {
+      "t": "Bigger",
+      "why": "Bigger numbers are to the right."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Press the buttons to jump along the line.",
+   "reveal": [
+    {
+     "button": "Jumps 1 and 2",
+     "rows": [
+      [
+       {
+        "t": "2 → 1 → 0"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Jumps 3 to 6",
+     "rows": [
+      [
+       {
+        "t": "0 → −1 → −2 → −3 → −4"
+       }
+      ]
+     ],
+     "lines": [
+      "Keep going past zero."
+     ]
+    },
+    {
+     "button": "Read the landing",
+     "rows": [
+      [
+       {
+        "t": "2 − 6 = −4"
+       }
+      ]
+     ],
+     "lines": [
+      "6 jumps left from 2 lands on −4."
+     ]
+    }
+   ],
+   "big": [
+    [
+     {
+      "t": "2 − 6"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Count jumps, not dots.",
+   "check": {
+    "question": "How many jumps did we make from 2 to −4?",
+    "choices": [
+     {
+      "t": "6",
+      "ok": true,
+      "why": "Yes. 6 jumps. The dot you start on is not a jump."
+     },
+     {
+      "t": "7",
+      "why": "That counts the dots. Count the jumps instead."
+     },
+     {
+      "t": "4",
+      "why": "We take away 6, so there are 6 jumps."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "A new kind. Tap the number being taken away.",
+   "big": [
+    [
+     {
+      "t": "3 − "
+     },
+     {
+      "t": "(−4)",
+      "role": "neg",
+      "id": "ng"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "neg",
+    "done": "It is a negative number: −4. Taking away a negative works the other way."
+   }
+  },
+  {
+   "instruction": "Think about debt.",
+   "check": {
+    "question": "Imagine you owe KSh 4 and a friend takes the debt away. Are you richer or poorer?",
+    "choices": [
+     {
+      "t": "Richer",
+      "ok": true,
+      "why": "Taking away a debt is good news. You are KSh 4 richer."
+     },
+     {
+      "t": "Poorer",
+      "why": "Losing a debt makes you better off, not poorer."
+     },
+     {
+      "t": "The same",
+      "why": "You no longer owe KSh 4, so you are better off."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Find the rule yourself.",
+   "check": {
+    "question": "Taking away a positive goes left. Taking away a negative goes which way?",
+    "choices": [
+     {
+      "t": "Right",
+      "ok": true,
+      "why": "The opposite way to a positive: right."
+     },
+     {
+      "t": "Left",
+      "why": "Left is for taking away a positive."
+     },
+     {
+      "t": "Nowhere",
+      "why": "You still move 4 steps."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Work out 3 − (−4). Press the buttons.",
+   "reveal": [
+    {
+     "button": "Dot and direction",
+     "rows": [
+      [
+       {
+        "t": "Dot on 3. Take away a negative: move right."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Jump 4 times",
+     "rows": [
+      [
+       {
+        "t": "3 → 4 → 5 → 6 → 7"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Read the landing",
+     "rows": [
+      [
+       {
+        "t": "3 − (−4) = 7"
+       }
+      ]
+     ],
+     "lines": [
+      "7 is bigger than 3, as expected."
+     ]
+    }
+   ],
+   "big": [
+    [
+     {
+      "t": "3 − (−4)"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Taking away can make bigger.",
+   "check": {
+    "question": "Is 3 − (−4) bigger or smaller than 3?",
+    "choices": [
+     {
+      "t": "Bigger",
+      "ok": true,
+      "why": "You took away a negative, so you moved right."
+     },
+     {
+      "t": "Smaller",
+      "why": "That is true only when you take away a positive."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Here is the rule. Press the buttons.",
+   "reveal": [
+    {
+     "button": "Step 1",
+     "rows": [
+      [
+       {
+        "t": "Put a dot on the first number."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Step 2",
+     "rows": [
+      [
+       {
+        "t": "Take away a positive: move left."
+       }
+      ],
+      [
+       {
+        "t": "Take away a negative: move right."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Step 3",
+     "rows": [
+      [
+       {
+        "t": "Count the jumps. Read where you land."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Try one.",
+   "check": {
+    "question": "What is (−3) − 4?",
+    "choices": [
+     {
+      "t": "−7",
+      "ok": true,
+      "why": "Start at −3 and move left 4: −4, −5, −6, −7."
+     },
+     {
+      "t": "1",
+      "why": "That moves right. You take away a positive 4, so go left."
+     },
+     {
+      "t": "−1",
+      "why": "The dot starts on −3, left of 0. Do not drop its minus."
+     },
+     {
+      "t": "7",
+      "why": "You moved left from −3, so the answer is less than −3."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Someone wrote 2 − 6 = 4. What went wrong?",
+    "choices": [
+     {
+      "t": "They did 6 − 2, the wrong way round",
+      "ok": true,
+      "why": "Moving left from 2 can never land on a number bigger than 2."
+     },
+     {
+      "t": "They took away a negative",
+      "why": "6 is positive, so you move left."
+     },
+     {
+      "t": "Nothing, it is right",
+      "why": "2 − 6 is below zero."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "2 − 6 = 4",
+    "note": "That is 6 − 2 the wrong way round. Moving left from 2 can never land above 2."
+   }
+  },
+  {
+   "instruction": "Last check.",
+   "check": {
+    "question": "Which sentence is true?",
+    "choices": [
+     {
+      "t": "Take away a negative number: move right.",
+      "ok": true,
+      "why": "Yes. It is the opposite of taking away a positive."
+     },
+     {
+      "t": "Take away a negative number: move left.",
+      "why": "Left is for taking away a positive."
+     },
+     {
+      "t": "The answer is always smaller.",
+      "why": "Taking away a negative makes the answer bigger."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Work out the subtraction. Type your answer with its sign.",
+ "weDoInstructions": [
+  "Work out the subtraction. Take away a positive.",
+  "Work out the subtraction. Take away a negative.",
+  "Work out the subtraction. Start left of zero."
+ ]
+}

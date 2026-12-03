@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { recommendNodeTask, sortBySchoolOrder } from '../learner/services/nodeRecommenderService.js';
 import { getNextTask, nextTaskResolvers } from '../learner/controllers/nextTaskController.js';
 
-// The six nodes with a playable lesson today (frontend/public/player-data/index.json).
-const PLAYABLE_GRADE_7 = ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03'];
+// The Grade 7 nodes with a playable lesson today (frontend/public/player-data/index.json).
+const PLAYABLE_GRADE_7 = ['WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15', 'FRAC-7.02', 'DEC-7.03'];
 
 const noLevels = async () => ({});
 
@@ -29,7 +29,7 @@ test('rule 1: continue looks across grades, not only the learner grade', async (
 test('rule 4: a fresh learner gets the first node of their grade that has a lesson', async () => {
   const result = await recommendNodeTask('learner-1', 7, { getLevels: noLevels });
 
-  assert.equal(result.nodeId, 'WHL-7.15');
+  assert.equal(result.nodeId, 'WHL-7.01');
   assert.equal(result.reason, 'next_new');
   assert.equal(result.grade, 7);
   assert.equal(result.step, null);
@@ -37,18 +37,18 @@ test('rule 4: a fresh learner gets the first node of their grade that has a less
 });
 
 test('rule 4: skips a Learned node and picks the next playable grade node', async () => {
-  const levels = async () => ({ 'WHL-7.15': { level: 1 } });
+  const levels = async () => ({ 'WHL-7.01': { level: 1 } });
   const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });
 
-  assert.equal(result.nodeId, 'FRAC-7.02');
+  assert.equal(result.nodeId, 'WHL-7.02');
   assert.equal(result.reason, 'next_new');
 });
 
 test('skips nodes without a playable lesson', async () => {
   const result = await recommendNodeTask('learner-1', 7, { getLevels: noLevels });
 
-  // WHL-7.01 is the first Grade 7 node in school order but has no lesson today.
-  assert.notEqual(result.nodeId, 'WHL-7.01');
+  // WHL-7.07 is a real Grade 7 node but has no lesson today.
+  assert.notEqual(result.nodeId, 'WHL-7.07');
   assert.ok(PLAYABLE_GRADE_7.includes(result.nodeId), `got ${result.nodeId}`);
 });
 
@@ -56,16 +56,19 @@ test('a Grade 9 learner gets a Grade 9 node with a lesson', async () => {
   const result = await recommendNodeTask('learner-9', 9, { getLevels: noLevels });
 
   assert.equal(result.grade, 9);
-  assert.ok(['INT-9.02', 'POW-9.04'].includes(result.nodeId), `got ${result.nodeId}`);
+  assert.ok(['INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'].includes(result.nodeId), `got ${result.nodeId}`);
   assert.equal(result.reason, 'next_new');
 });
 
 test('returns none when every playable node of the grade is Learned', async () => {
-  const levels = async () => ({
-    'WHL-7.15': { level: 1 },
-    'FRAC-7.02': { level: 1 },
-    'DEC-7.03': { level: 1 }
-  });
+  // All 24 playable nodes across grades 7, 8 and 9 are Learned.
+  const ids = [
+    ...PLAYABLE_GRADE_7,
+    'FRAC-7.02', 'DEC-7.03',
+    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'RATIO-8.05',
+    'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'
+  ];
+  const levels = async () => Object.fromEntries(ids.map((id) => [id, { level: 5 }]));
   const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });
 
   assert.deepEqual(result, { nodeId: null, reason: 'none' });

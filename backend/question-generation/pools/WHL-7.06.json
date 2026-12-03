@@ -1,0 +1,1444 @@
+{
+  "nodeId": "WHL-7.06",
+  "seed": 3986783234,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.06/s1",
+    "WHL-7.06/s2",
+    "WHL-7.06/s3",
+    "WHL-7.06/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.06/m1",
+      "did": "mixed up the two cases: added 2 to an odd number (or 1 to an even number)",
+      "step": "WHL-7.06/s4",
+      "reveals": [
+        "WHL-7.06",
+        "ROOT-skip-counting-in-2s"
+      ],
+      "feedback": "Adding 2 to an odd number gives another odd number. Check the ones digit of your answer: is it even?"
+    },
+    {
+      "id": "WHL-7.06/m2",
+      "did": "went to the even number below, not after",
+      "step": "WHL-7.06/s4",
+      "reveals": [
+        "WHL-7.06"
+      ],
+      "feedback": "Your answer comes before the number in the question. \"After\" means bigger. Which even number is bigger?"
+    },
+    {
+      "id": "WHL-7.06/m3",
+      "did": "thought only numbers ending in 0 are even",
+      "step": "WHL-7.06/s2",
+      "reveals": [
+        "WHL-7.06",
+        "ROOT-skip-counting-in-2s"
+      ],
+      "feedback": "Even numbers end in 0, 2, 4, 6 or 8. Is there an even number sooner than yours?"
+    },
+    {
+      "id": "WHL-7.06/m4",
+      "did": "halved the number instead of looking at the ones digit",
+      "step": "WHL-7.06/s1",
+      "reveals": [
+        "WHL-7.06"
+      ],
+      "feedback": "You only need the ones digit. Which digit is in the ones place?"
+    },
+    {
+      "id": "WHL-7.06/m5",
+      "did": "looked at the first digit, saw it was even, and kept the number",
+      "step": "WHL-7.06/s1",
+      "reveals": [
+        "WHL-7.06"
+      ],
+      "feedback": "Only the ones digit decides, not the first digit. Which digit is in the ones place?"
+    },
+    {
+      "id": "WHL-7.06/m6",
+      "did": "used a wrong sum rule, for example odd + odd = odd",
+      "step": "WHL-7.06/s3",
+      "reveals": [
+        "WHL-7.06"
+      ],
+      "feedback": "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try 3 + 5."
+    },
+    {
+      "id": "WHL-7.06/m7",
+      "did": "mixed up the sum rules and the product rules",
+      "step": "WHL-7.06/s3",
+      "reveals": [
+        "WHL-7.06"
+      ],
+      "feedback": "A sum is odd only when exactly one number is odd. A product is odd only when both are odd. Test with small numbers."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.06/q01",
+      "nodeId": "WHL-7.06",
+      "band": "easy",
+      "templateId": "WHL-7.06/t-easy-next-even",
+      "kind": "plain",
+      "wording": "Write the next even number",
+      "context": null,
+      "params": {
+        "n": 25
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next even number after 25.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 26,
+              "d": 1
+            },
+            "display": "26",
+            "display_sup": "26"
+          },
+          "accepted": [
+            "26",
+            "26.0",
+            "+26",
+            "26.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q02",
+      "nodeId": "WHL-7.06",
+      "band": "easy",
+      "templateId": "WHL-7.06/t-easy-next-odd",
+      "kind": "plain",
+      "wording": "Write the next odd number",
+      "context": null,
+      "params": {
+        "n": 62
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next odd number after 62.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 63,
+              "d": 1
+            },
+            "display": "63",
+            "display_sup": "63"
+          },
+          "accepted": [
+            "63",
+            "63.0",
+            "+63",
+            "63.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 1
+              },
+              "display": "61",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 62,
+                "d": 1
+              },
+              "display": "62",
+              "mistakeId": "WHL-7.06/m5",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q03",
+      "nodeId": "WHL-7.06",
+      "band": "easy",
+      "templateId": "WHL-7.06/t-easy-sums",
+      "kind": "plain",
+      "wording": "How many of these sums are even",
+      "context": null,
+      "params": {
+        "pairs": [
+          [
+            74,
+            69
+          ],
+          [
+            75,
+            85
+          ],
+          [
+            55,
+            19
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Without adding, how many of these sums are even: 74 + 69, 75 + 85, 55 + 19?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.06/m6",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q04",
+      "nodeId": "WHL-7.06",
+      "band": "easy",
+      "templateId": "WHL-7.06/t-easy-tickets",
+      "kind": "word",
+      "wording": "Write the next even number",
+      "context": "tickets",
+      "params": {
+        "n": 993
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiru numbers 993 match tickets. Write the next even ticket number.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 994,
+              "d": 1
+            },
+            "display": "994",
+            "display_sup": "994"
+          },
+          "accepted": [
+            "994",
+            "994.0",
+            "+994",
+            "994.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 995,
+                "d": 1
+              },
+              "display": "995",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 992,
+                "d": 1
+              },
+              "display": "992",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000,
+                "d": 1
+              },
+              "display": "1000",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q05",
+      "nodeId": "WHL-7.06",
+      "band": "standard",
+      "templateId": "WHL-7.06/t-std-next-even",
+      "kind": "plain",
+      "wording": "Write the next even number",
+      "context": null,
+      "params": {
+        "n": 9933
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next even number after 9933.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9934,
+              "d": 1
+            },
+            "display": "9934",
+            "display_sup": "9934"
+          },
+          "accepted": [
+            "9934",
+            "9934.0",
+            "+9934",
+            "9934.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9935,
+                "d": 1
+              },
+              "display": "9935",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9932,
+                "d": 1
+              },
+              "display": "9932",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9940,
+                "d": 1
+              },
+              "display": "9940",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q06",
+      "nodeId": "WHL-7.06",
+      "band": "standard",
+      "templateId": "WHL-7.06/t-std-products",
+      "kind": "plain",
+      "wording": "How many of these products are odd",
+      "context": null,
+      "params": {
+        "pairs": [
+          [
+            16,
+            42
+          ],
+          [
+            70,
+            69
+          ],
+          [
+            57,
+            62
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Without multiplying, how many of these products are odd: 16 × 42, 70 × 69, 57 × 62?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 0,
+              "d": 1
+            },
+            "display": "0",
+            "display_sup": "0"
+          },
+          "accepted": [
+            "0",
+            "0.0",
+            "0.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q07",
+      "nodeId": "WHL-7.06",
+      "band": "standard",
+      "templateId": "WHL-7.06/t-std-largest-below",
+      "kind": "plain",
+      "wording": "Write the largest even number smaller than",
+      "context": null,
+      "params": {
+        "n": 6791
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the largest even number smaller than 6791.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6790,
+              "d": 1
+            },
+            "display": "6790",
+            "display_sup": "6790"
+          },
+          "accepted": [
+            "6790",
+            "6790.0",
+            "+6790",
+            "6790.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6792,
+                "d": 1
+              },
+              "display": "6792",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6791,
+                "d": 1
+              },
+              "display": "6791",
+              "mistakeId": "WHL-7.06/m5",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6791,
+                "d": 2
+              },
+              "display": "6791/2",
+              "mistakeId": "WHL-7.06/m4",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q08",
+      "nodeId": "WHL-7.06",
+      "band": "standard",
+      "templateId": "WHL-7.06/t-std-next-odd",
+      "kind": "plain",
+      "wording": "Write the next odd number",
+      "context": null,
+      "params": {
+        "n": 3486
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next odd number after 3486.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3487,
+              "d": 1
+            },
+            "display": "3487",
+            "display_sup": "3487"
+          },
+          "accepted": [
+            "3487",
+            "3487.0",
+            "+3487",
+            "3487.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3488,
+                "d": 1
+              },
+              "display": "3488",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3485,
+                "d": 1
+              },
+              "display": "3485",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3486,
+                "d": 1
+              },
+              "display": "3486",
+              "mistakeId": "WHL-7.06/m5",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q09",
+      "nodeId": "WHL-7.06",
+      "band": "standard",
+      "templateId": "WHL-7.06/t-std-crates",
+      "kind": "word",
+      "wording": "How many of these sums are even",
+      "context": "crates",
+      "params": {
+        "pairs": [
+          [
+            67,
+            38
+          ],
+          [
+            42,
+            70
+          ],
+          [
+            58,
+            45
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a robot sorts crates. Without adding, how many of these sums are even: 67 + 38, 42 + 70, 58 + 45?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.06/m6",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.06/m6",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.06/q10",
+      "nodeId": "WHL-7.06",
+      "band": "exam",
+      "templateId": "WHL-7.06/t-exam-chain",
+      "kind": "plain",
+      "wording": "Write the next even number",
+      "context": null,
+      "params": {
+        "a": 95,
+        "b": 65
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the next even number after 95.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 96,
+              "d": 1
+            },
+            "display": "96",
+            "display_sup": "96"
+          },
+          "accepted": [
+            "96",
+            "96.0",
+            "+96",
+            "96.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 97,
+                "d": 1
+              },
+              "display": "97",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 94,
+                "d": 1
+              },
+              "display": "94",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the next even number after 65.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 66,
+              "d": 1
+            },
+            "display": "66",
+            "display_sup": "66"
+          },
+          "accepted": [
+            "66",
+            "66.0",
+            "+66",
+            "66.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 67,
+                "d": 1
+              },
+              "display": "67",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 70,
+                "d": 1
+              },
+              "display": "70",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence find the sum of your two answers.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 162,
+              "d": 1
+            },
+            "display": "162",
+            "display_sup": "162"
+          },
+          "accepted": [
+            "162",
+            "162.0",
+            "+162",
+            "162.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 96,
+                "d": 1
+              },
+              "display": "96",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 66,
+                "d": 1
+              },
+              "display": "66",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.06/q11",
+      "nodeId": "WHL-7.06",
+      "band": "exam",
+      "templateId": "WHL-7.06/t-exam-count",
+      "kind": "plain",
+      "wording": "How many of these are even or odd",
+      "context": null,
+      "params": {
+        "sums": [
+          [
+            24,
+            54
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            48,
+            74
+          ]
+        ],
+        "prods": [
+          [
+            55,
+            89
+          ],
+          [
+            91,
+            67
+          ],
+          [
+            68,
+            15
+          ]
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Without adding, how many of these sums are even: 24 + 54, 31 + 24, 48 + 74?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.06/m6",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Without multiplying, how many of these products are odd: 55 × 89, 91 × 67, 68 × 15?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.06/m7",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.06/m6",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "WHL-7.06/m6",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.06/q12",
+      "nodeId": "WHL-7.06",
+      "band": "exam",
+      "templateId": "WHL-7.06/t-exam-tickets",
+      "kind": "word",
+      "wording": "Write the largest even number smaller than",
+      "context": "match",
+      "params": {
+        "n": 4325
+      },
+      "stem": "Imagine a match sells 4325 tickets.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the largest even number smaller than the number of tickets.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4324,
+              "d": 1
+            },
+            "display": "4324",
+            "display_sup": "4324"
+          },
+          "accepted": [
+            "4324",
+            "4324.0",
+            "+4324",
+            "4324.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4326,
+                "d": 1
+              },
+              "display": "4326",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4325,
+                "d": 1
+              },
+              "display": "4325",
+              "mistakeId": "WHL-7.06/m5",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4325,
+                "d": 2
+              },
+              "display": "4325/2",
+              "mistakeId": "WHL-7.06/m4",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the next even number after your answer.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4326,
+              "d": 1
+            },
+            "display": "4326",
+            "display_sup": "4326"
+          },
+          "accepted": [
+            "4326",
+            "4326.0",
+            "+4326",
+            "4326.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4324,
+                "d": 1
+              },
+              "display": "4324",
+              "mistakeId": "WHL-7.06/m5",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4325,
+                "d": 1
+              },
+              "display": "4325",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4322,
+                "d": 1
+              },
+              "display": "4322",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.06/q13",
+      "nodeId": "WHL-7.06",
+      "band": "exam",
+      "templateId": "WHL-7.06/t-exam-pairs",
+      "kind": "word",
+      "wording": "Write the next even number",
+      "context": "pairs",
+      "params": {
+        "a": 607,
+        "b": 6043
+      },
+      "stem": "Imagine 607 learners line up in twos and 6043 more are waiting.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the next even number after 607.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 608,
+              "d": 1
+            },
+            "display": "608",
+            "display_sup": "608"
+          },
+          "accepted": [
+            "608",
+            "608.0",
+            "+608",
+            "608.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 609,
+                "d": 1
+              },
+              "display": "609",
+              "mistakeId": "WHL-7.06/m1",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 606,
+                "d": 1
+              },
+              "display": "606",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 610,
+                "d": 1
+              },
+              "display": "610",
+              "mistakeId": "WHL-7.06/m3",
+              "reveals": [
+                "WHL-7.06",
+                "ROOT-skip-counting-in-2s"
+              ],
+              "failingStep": "WHL-7.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the largest even number smaller than 6043.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6042,
+              "d": 1
+            },
+            "display": "6042",
+            "display_sup": "6042"
+          },
+          "accepted": [
+            "6042",
+            "6042.0",
+            "+6042",
+            "6042.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6044,
+                "d": 1
+              },
+              "display": "6044",
+              "mistakeId": "WHL-7.06/m2",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6043,
+                "d": 1
+              },
+              "display": "6043",
+              "mistakeId": "WHL-7.06/m5",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6043,
+                "d": 2
+              },
+              "display": "6043/2",
+              "mistakeId": "WHL-7.06/m4",
+              "reveals": [
+                "WHL-7.06"
+              ],
+              "failingStep": "WHL-7.06/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

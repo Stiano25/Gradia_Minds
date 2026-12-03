@@ -147,7 +147,8 @@ function parseWeDo(body) {
     const t = itemText(l);
     if (t === null || !/^\d+\./.test(l.trim())) continue;
     const parts = t.split('→');
-    const prompt = strip(parts[0]).replace(/[.:]$/, '');
+    const aimed = /\((?:aimed at )?(s\d+)[^)]*\)/i.exec(strip(t));
+    const prompt = strip(parts[0]).replace(/\s*\((?:aimed at )?s\d+[^)]*\)\s*/i, ' ').trim().replace(/[.:]$/, '');
     const bold = [...t.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
     let ansRaw = null;
     if (bold.length) ansRaw = bold[bold.length - 1];
@@ -158,7 +159,7 @@ function parseWeDo(body) {
     const accepted = ansRaw ? lessonAccepted(ansRaw) : null;
     let answer = null;
     if (accepted) { answer = ansRaw.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').split(/\s+or\s+/)[0].trim(); if (!accepted.includes(answer)) accepted.unshift(answer); }
-    out.push({ prompt, stepId: null, answer, accepted: accepted || [] });
+    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: accepted || [] });
   }
   return out;
 }
@@ -172,8 +173,10 @@ function parseCheckDistractors(body, mod, warnings) {
   let row = -1;
   for (const l of (body || '').split('\n')) {
     if (!l.startsWith('|')) continue;
-    const cells = l.split('|').map((c) => c.trim());
-    if (cells.length < 5 || /^[-\s:]+$/.test(cells[1]) || /^wrong answer/i.test(cells[1])) continue;
+    let cells = l.split('|').map((c) => c.trim());
+    // generated lessons have a 6-column table with an ID column first (NODE/m1 | wrong answer | ...); gold lessons have 5
+    if (cells.length > 6 && /\/m\d+$/.test(cells[1])) cells = [cells[0], ...cells.slice(2)];
+    if (cells.length < 5 || /^[-\s:]+$/.test(cells[1]) || /^(id$|wrong answer)/i.test(cells[1])) continue;
     row++;
     const m = mods[row];
     if (!m) continue;
@@ -472,9 +475,10 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '');
   youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
   const weDo = parseWeDo(section(md, 'We do') || '');
-  const wsteps = WE_DO_STEPS[mod.nodeId];
+  // gold lessons use the hand-set map; generated lessons mark each line "(aimed at sN)"
+  const wsteps = WE_DO_STEPS[mod.nodeId] || (weDo.every((w) => w.aimed) ? weDo.map((w) => w.aimed) : null);
   if (!wsteps || wsteps.length !== weDo.length) throw new Error(`${mod.nodeId}: no We do step assignment for ${weDo.length} lines`);
-  weDo.forEach((w, i) => { w.stepId = `${mod.nodeId}/${wsteps[i]}`; });
+  weDo.forEach((w, i) => { w.stepId = `${mod.nodeId}/${wsteps[i]}`; delete w.aimed; });
   const ladder = nodes.filter((n) => n.familyId === byId.get(mod.nodeId).familyId && n.kind === 'node').sort((a, b) => a.grade - b.grade || a.order - b.order);
   const next = ladder[ladder.findIndex((n) => n.id === mod.nodeId) + 1] ?? null;
   if (!iDoParsed.chosenIsA) warnings.push(`${mod.nodeId}: Example A has no crossed-out mistake; used Example B for I do`);

@@ -1,0 +1,1305 @@
+{
+  "nodeId": "INT-9.03",
+  "seed": 3834101367,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-9.03/s1",
+    "INT-9.03/s2",
+    "INT-9.03/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-9.03/m1",
+      "did": "two negatives stay negative",
+      "step": "INT-9.03/s2",
+      "reveals": [
+        "INT-9.02"
+      ],
+      "feedback": "Multiply back: (−8) × (−7) = 56, not −56. What sign makes it work?"
+    },
+    {
+      "id": "INT-9.03/m2",
+      "did": "took the sizes away, 56 − 7, instead of dividing",
+      "step": "INT-9.03/s1",
+      "reveals": [
+        "ROOT-whole-numbers-divide"
+      ],
+      "feedback": "Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56."
+    },
+    {
+      "id": "INT-9.03/m3",
+      "did": "multiplied instead of dividing",
+      "step": "INT-9.03/s1",
+      "reveals": [
+        "INT-9.02"
+      ],
+      "feedback": "The question says divide. Check: 392 × (−7) is far bigger than −56."
+    },
+    {
+      "id": "INT-9.03/m4",
+      "did": "worked out (−56) − (−7) by mixing up the signs",
+      "step": "INT-9.03/s1",
+      "reveals": [
+        "INT-9.01"
+      ],
+      "feedback": "Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check."
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-9.03/q01",
+      "nodeId": "INT-9.03",
+      "band": "easy",
+      "templateId": "INT-9.03/t-easy-one-negative",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "q": 8,
+        "b": 7,
+        "negFirst": true
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (-56) ÷ 7.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -8,
+              "d": 1
+            },
+            "display": "-8",
+            "display_sup": "-8"
+          },
+          "accepted": [
+            "-8",
+            "-8.0",
+            "-8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 1
+              },
+              "display": "49",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -392,
+                "d": 1
+              },
+              "display": "-392",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -63,
+                "d": 1
+              },
+              "display": "-63",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q02",
+      "nodeId": "INT-9.03",
+      "band": "easy",
+      "templateId": "INT-9.03/t-easy-two-negatives",
+      "kind": "plain",
+      "wording": "Divide",
+      "context": null,
+      "params": {
+        "q": 3,
+        "b": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide (-9) by (-3).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q03",
+      "nodeId": "INT-9.03",
+      "band": "easy",
+      "templateId": "INT-9.03/t-easy-quotient-of",
+      "kind": "plain",
+      "wording": "Find the quotient of",
+      "context": null,
+      "params": {
+        "q": 3,
+        "b": 7,
+        "sa": -1,
+        "sb": -1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the quotient of (-21) and (-7).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 147,
+                "d": 1
+              },
+              "display": "147",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q04",
+      "nodeId": "INT-9.03",
+      "band": "easy",
+      "templateId": "INT-9.03/t-easy-fraction-bar",
+      "kind": "plain",
+      "wording": "Work out the fraction bar",
+      "context": null,
+      "params": {
+        "q": 5,
+        "b": 5,
+        "sa": 1,
+        "sb": -1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "A fraction bar means divide. Work out 25 ÷ (-5), written as 25/(-5).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -125,
+                "d": 1
+              },
+              "display": "-125",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q05",
+      "nodeId": "INT-9.03",
+      "band": "standard",
+      "templateId": "INT-9.03/t-std-two-digit",
+      "kind": "plain",
+      "wording": "What is ... divided by ...",
+      "context": null,
+      "params": {
+        "q": 6,
+        "b": 9,
+        "sa": -1,
+        "sb": -1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is (-54) divided by (-9)?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 486,
+                "d": 1
+              },
+              "display": "486",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q06",
+      "nodeId": "INT-9.03",
+      "band": "standard",
+      "templateId": "INT-9.03/t-std-big-two-negatives",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "q": 5,
+        "b": 15
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (-75) ÷ (-15).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -60,
+                "d": 1
+              },
+              "display": "-60",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q07",
+      "nodeId": "INT-9.03",
+      "band": "standard",
+      "templateId": "INT-9.03/t-std-three-numbers",
+      "kind": "plain",
+      "wording": "Work out, left to right",
+      "context": null,
+      "params": {
+        "m": 2,
+        "b": 6,
+        "c": 3,
+        "sa": 1,
+        "sb": 1,
+        "sc": -1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 36 ÷ 6 ÷ (-3).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -648,
+                "d": 1
+              },
+              "display": "-648",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q08",
+      "nodeId": "INT-9.03",
+      "band": "standard",
+      "templateId": "INT-9.03/t-std-shared-debt",
+      "kind": "word",
+      "wording": "Write a division and work out",
+      "context": "shared-debt",
+      "params": {
+        "name": "Wanjiku",
+        "n": 5,
+        "q": 9
+      },
+      "stem": "Imagine 5 friends, including Wanjiku, share a debt of KSh 45 equally.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -9,
+              "d": 1
+            },
+            "display": "-9",
+            "display_sup": "-9"
+          },
+          "accepted": [
+            "-9",
+            "-9.0",
+            "-9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -225,
+                "d": 1
+              },
+              "display": "-225",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -50,
+                "d": 1
+              },
+              "display": "-50",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q09",
+      "nodeId": "INT-9.03",
+      "band": "standard",
+      "templateId": "INT-9.03/t-std-tank",
+      "kind": "word",
+      "wording": "Write a division and work out",
+      "context": "tank",
+      "params": {
+        "q": 8,
+        "b": 3
+      },
+      "stem": "Imagine a water tank loses 24 litres in total, so its change is -24 litres. It loses 3 litres every hour, a change of -3 litres each hour.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write a division and work out the number of hours. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 72,
+                "d": 1
+              },
+              "display": "72",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.03/q10",
+      "nodeId": "INT-9.03",
+      "band": "exam",
+      "templateId": "INT-9.03/t-exam-freezer",
+      "kind": "word",
+      "wording": "Find the change each hour, then the time",
+      "context": "freezer",
+      "params": {
+        "h": 8,
+        "r": 4,
+        "u": 4
+      },
+      "stem": "Imagine the temperature in a freezer falls by 32 °C in 8 hours, at an even rate. A fall is a negative change.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the total change as a negative number, then find the change each hour. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -256,
+                "d": 1
+              },
+              "display": "-256",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -40,
+                "d": 1
+              },
+              "display": "-40",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The temperature must fall a further 16 °C at the same rate. Find the number of hours. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-9.03/q11",
+      "nodeId": "INT-9.03",
+      "band": "exam",
+      "templateId": "INT-9.03/t-exam-fees",
+      "kind": "word",
+      "wording": "Find the fee each month, then the time",
+      "context": "fees",
+      "params": {
+        "name": "Akinyi",
+        "e": 5,
+        "r": 2,
+        "u": 4
+      },
+      "stem": "Imagine bank fees take KSh 50 from Akinyi's account in total, spread over 5 equal months. Each fee is a negative change.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -250,
+                "d": 1
+              },
+              "display": "-250",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -55,
+                "d": 1
+              },
+              "display": "-55",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "At the same monthly change, the fees reach KSh 40 in total. Find the number of months. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "INT-9.03/m1",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 400,
+                "d": 1
+              },
+              "display": "400",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-9.03/q12",
+      "nodeId": "INT-9.03",
+      "band": "exam",
+      "templateId": "INT-9.03/t-exam-use-answer",
+      "kind": "plain",
+      "wording": "Work out, then use your answer",
+      "context": null,
+      "params": {
+        "q": 3,
+        "b": 8,
+        "m": 5,
+        "neg": false
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out (-24) ÷ 8.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -192,
+                "d": 1
+              },
+              "display": "-192",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -32,
+                "d": 1
+              },
+              "display": "-32",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to work out 15 ÷ ((-24) ÷ 8).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -45,
+                "d": 1
+              },
+              "display": "-45",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "INT-9.03/q13",
+      "nodeId": "INT-9.03",
+      "band": "exam",
+      "templateId": "INT-9.03/t-exam-divide-again",
+      "kind": "plain",
+      "wording": "Divide, then divide again",
+      "context": null,
+      "params": {
+        "q": 3,
+        "b": 6,
+        "c": 3,
+        "sa": 1,
+        "sb": -1,
+        "sc": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 54 ÷ (-6).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -9,
+              "d": 1
+            },
+            "display": "-9",
+            "display_sup": "-9"
+          },
+          "accepted": [
+            "-9",
+            "-9.0",
+            "-9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 48,
+                "d": 1
+              },
+              "display": "48",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -324,
+                "d": 1
+              },
+              "display": "-324",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to work out 54 ÷ (-6) ÷ 3.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-9.03/m2",
+              "reveals": [
+                "ROOT-whole-numbers-divide"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -27,
+                "d": 1
+              },
+              "display": "-27",
+              "mistakeId": "INT-9.03/m3",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -12,
+                "d": 1
+              },
+              "display": "-12",
+              "mistakeId": "INT-9.03/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

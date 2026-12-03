@@ -1,0 +1,748 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "@tap Just look. [[Tap]] the number below zero.",
+   "big": [
+    [
+     {
+      "t": "−3",
+      "role": "neg",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "4",
+      "role": "plain",
+      "id": "b"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "neg",
+    "done": "Hold that thought.",
+    "notes": [
+     "minus: below zero"
+    ],
+    "say": "−3 is below zero.",
+    "wrong": "That one is not below zero."
+   }
+  },
+  {
+   "instruction": "@tap Make −3. [[Tap]] the {−1} counter.",
+   "counters": {
+    "mode": "build",
+    "groups": 3,
+    "size": 1,
+    "sign": "neg",
+    "done": "Three minus counters show −3.",
+    "note": {
+     "text": "each one is −1, like owing 1",
+     "side": "above",
+     "tone": "plum",
+     "tilt": -3,
+     "dist": 30
+    },
+    "full": "Full! −3 needs three."
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] the counters that show −7.",
+   "check": {
+    "choices": [
+     {
+      "t": "7 minus counters",
+      "ok": true,
+      "why": "Yes. Seven lots of −1 make −7."
+     },
+     {
+      "t": "7 plus counters",
+      "why": "Those show 7. A minus sign needs minus counters."
+     },
+     {
+      "t": "3 minus counters",
+      "why": "That is only −3."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Guess first. [[Pick]] where it ends.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−3",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "start here",
+     "targets": [
+      "a"
+     ],
+     "side": "above",
+     "tilt": -4
+    },
+    {
+     "text": "4 more minus",
+     "targets": [
+      "b"
+     ],
+     "side": "below",
+     "tilt": 3,
+     "dist": 30
+    }
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−7",
+      "ok": true,
+      "why": "Yes. 3 minus counters and 4 more make 7 minus."
+     },
+     {
+      "t": "1",
+      "why": "Going colder from −3 stays below zero. 1 is above it."
+     },
+     {
+      "t": "−1",
+      "why": "−1 is warmer than −3. Colder means lower."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "−3 − 4 = 1",
+    "note": "1 is above zero. Colder ends below −3."
+   }
+  },
+  {
+   "instruction": "@tap Your turn. [[Build]] −2 − 3.",
+   "big": [
+    [
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "3",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "counters": {
+    "mode": "check",
+    "groups": 5,
+    "size": 1,
+    "sign": "neg",
+    "predict": [
+     "−5",
+     "5",
+     "−1"
+    ],
+    "locked": "Now make the counters, then press Done.",
+    "done": "−2 and 3 more make −5.",
+    "wrong": "You guessed {g}. Count them: {total}."
+   }
+  },
+  {
+   "instruction": "@point Look at the sizes. [[Pick]] the rule.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−3 − 4 = −7",
+      "role": "num",
+      "id": "x"
+     }
+    ],
+    [
+     {
+      "t": "−2 − 3 = −5",
+      "role": "num",
+      "id": "y"
+     }
+    ]
+   ],
+   "check": {
+    "question": "Both are minus. What happens to the sizes?",
+    "choices": [
+     {
+      "t": "add them, keep the minus",
+      "ok": true,
+      "why": "Yes. 3 and 4 make 7, and it stays minus."
+     },
+     {
+      "t": "take them away",
+      "why": "−3 − 4 goes 7 below zero. 3 and 4 add up."
+     },
+     {
+      "t": "add them, drop the minus",
+      "why": "−7 has a minus. It stays."
+     }
+    ]
+   },
+   "rule": {
+    "text": "same signs:\nadd sizes, keep the sign",
+    "say": "Same signs add up. You found it."
+   }
+  },
+  {
+   "instruction": "@tap Different signs. [[Tap]] the bigger size.",
+   "big": [
+    [
+     {
+      "t": "−9",
+      "role": "big",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "4",
+      "role": "small",
+      "id": "b"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "big",
+    "done": "Hold that thought.",
+    "notes": [
+     "bigger size wins"
+    ],
+    "say": "9 is bigger. It is minus.",
+    "wrong": "Look at the sizes. 9 is more than 4."
+   }
+  },
+  {
+   "instruction": "@point You owe 9, pay back 4. [[Pick]].",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−9",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−5",
+      "ok": true,
+      "why": "Yes. You still owe 5. The bigger size is minus."
+     },
+     {
+      "t": "13",
+      "why": "That adds the sizes. Different signs take away."
+     },
+     {
+      "t": "5",
+      "why": "You still owe. The bigger size, 9, is minus."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Now try. [[Pick]] the answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−4",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "9",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "5",
+      "ok": true,
+      "why": "Yes. 9 is bigger and it is plus."
+     },
+     {
+      "t": "−5",
+      "why": "The bigger size, 9, is plus. So the answer is plus."
+     },
+     {
+      "t": "13",
+      "why": "Different signs take away. They do not add."
+     }
+    ]
+   },
+   "rule": {
+    "text": "different signs:\ntake away, bigger sign",
+    "say": "Take away. The bigger size picks the sign."
+   }
+  },
+  {
+   "instruction": "@point Guess first. [[Pick]] more or less than 6.",
+   "size": "sm",
+   "lines": [
+    "We take away a debt of 5."
+   ],
+   "big": [
+    [
+     {
+      "t": "6",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−5)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "more than 6",
+      "ok": true,
+      "why": "Yes. Losing a debt makes you richer."
+     },
+     {
+      "t": "less than 6",
+      "why": "A debt taken away helps you. You end with more."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point So what is it? [[Pick]] the answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "6",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−5)",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "11",
+      "ok": true,
+      "why": "Yes. Minus a negative is plus: 6 + 5."
+     },
+     {
+      "t": "1",
+      "why": "That takes 5 away. We take away a debt of 5."
+     }
+    ]
+   },
+   "rule": {
+    "text": "minus a negative\nbecomes plus",
+    "say": "Two minus signs make a plus."
+   }
+  },
+  {
+   "instruction": "@point Times now. [[Pick]] the answer.",
+   "big": [
+    [
+     {
+      "t": "(−3)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "12",
+      "ok": true,
+      "why": "Yes. Times has its own sign rule."
+     },
+     {
+      "t": "−7",
+      "why": "That is adding. This one is times."
+     },
+     {
+      "t": "−12",
+      "why": "Two minus signs in a times give plus."
+     }
+    ]
+   },
+   "rule": {
+    "text": "add-and-keep rule\nis not for ×",
+    "say": "Times has its own sign rule."
+   }
+  },
+  {
+   "instruction": "@point Three numbers. [[Start]] with two.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "4",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "9",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−3)",
+      "role": "num",
+      "id": "c"
+     }
+    ]
+   ],
+   "highlights": [
+    {
+     "targets": [
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "check": {
+    "question": "4 − 9 = ?",
+    "choices": [
+     {
+      "t": "−5",
+      "ok": true,
+      "why": "Yes. 9 is bigger and it has the minus."
+     },
+     {
+      "t": "5",
+      "why": "9 is the bigger size, and it is minus."
+     },
+     {
+      "t": "13",
+      "why": "4 and 9 have different signs. Take away."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Now finish it. [[Pick]].",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−5",
+      "role": "num",
+      "id": "a",
+      "tone": "green"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−3)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "from the first two",
+     "targets": [
+      "a"
+     ],
+     "side": "above",
+     "tilt": -4,
+     "tone": "green"
+    }
+   ],
+   "check": {
+    "question": "−5 − (−3) = ?",
+    "choices": [
+     {
+      "t": "−2",
+      "ok": true,
+      "why": "Yes. Minus a negative is plus: −5 + 3."
+     },
+     {
+      "t": "−8",
+      "why": "Taking away a negative makes it go up."
+     },
+     {
+      "t": "2",
+      "why": "−5 is below zero. Adding 3 cannot reach above zero."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Is Brian right? [[Pick]] one.",
+   "check": {
+    "question": "Brian wrote 4 − 9 − (−3) = 2.",
+    "choices": [
+     {
+      "t": "Right",
+      "why": "4 − 9 is below zero. Adding 3 stays below zero."
+     },
+     {
+      "t": "Wrong",
+      "ok": true,
+      "why": "Yes. The answer is −2."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "4 − 9 − (−3) = 2",
+    "note": "4 − 9 is −5. Then −5 + 3 = −2."
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] what Brian missed.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "4",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "9",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−3)",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "2",
+      "role": "num",
+      "id": "r",
+      "tone": "red"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "4 − 9 is below zero",
+      "ok": true,
+      "why": "Yes. He swapped it to 9 − 4 and lost the minus."
+     },
+     {
+      "t": "he added all the sizes",
+      "why": "That gives 16. He got 2."
+     },
+     {
+      "t": "he should have divided",
+      "why": "The signs here are minus, not divide."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Stage done. Here is what you found.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−3",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−7",
+      "role": "num",
+      "id": "r"
+     }
+    ],
+    [
+     {
+      "t": "−9",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "d"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−5",
+      "role": "num",
+      "id": "s"
+     }
+    ],
+    [
+     {
+      "t": "6",
+      "role": "num",
+      "id": "e"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−5)",
+      "role": "num",
+      "id": "f"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "11",
+      "role": "num",
+      "id": "t"
+     }
+    ]
+   ],
+   "recap": [
+    {
+     "text": "same signs: add",
+     "targets": [
+      "r"
+     ],
+     "side": "above",
+     "tilt": -3
+    },
+    {
+     "text": "different: take away",
+     "targets": [
+      "s"
+     ],
+     "highlight": [
+      "c",
+      "d",
+      "s"
+     ],
+     "tone": "green",
+     "side": "above",
+     "tilt": 2,
+     "show": 1
+    },
+    {
+     "text": "minus a negative: plus",
+     "targets": [
+      "t"
+     ],
+     "highlight": [
+      "e",
+      "f",
+      "t"
+     ],
+     "tone": "green",
+     "side": "above",
+     "tilt": -2,
+     "show": 2
+    }
+   ]
+  }
+ ],
+ "youDoInstruction": "@tap [[Work out]] the sum. Type your answer with its sign.",
+ "weDoInstructions": [
+  "@tap [[Add]]. Different signs: take away.",
+  "@tap [[Work out]]. Minus a negative is plus.",
+  "@tap Three numbers. [[Work]] left to right."
+ ]
+}

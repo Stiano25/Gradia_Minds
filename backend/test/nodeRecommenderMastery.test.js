@@ -45,16 +45,16 @@ test('once the target is Learned the learner returns to the stuck node (continue
 });
 
 test('stuck with no target falls back to continue', async () => {
-  const summaries = { 'DEC-7.03': summary(0, { stuck: true }) };
+  const summaries = { 'WHL-7.01': summary(0, { stuck: true }) };
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => summaries });
-  assert.equal(result.nodeId, 'DEC-7.03');
+  assert.equal(result.nodeId, 'WHL-7.01');
   assert.equal(result.reason, 'continue');
 });
 
 test('stuck in Needs refresh with no target falls back to refresh', async () => {
-  const summaries = { 'DEC-7.03': summary(1, { stuck: true, needsRefresh: true }) };
+  const summaries = { 'WHL-7.01': summary(1, { stuck: true, needsRefresh: true }) };
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => summaries });
-  assert.equal(result.nodeId, 'DEC-7.03');
+  assert.equal(result.nodeId, 'WHL-7.01');
   assert.equal(result.reason, 'refresh');
 });
 
@@ -97,7 +97,7 @@ test('Needs refresh nodes are handled by refresh, never re-picked as next_new', 
 
 test('no data behaves exactly as before', async () => {
   const result = await recommendNodeTask('learner-1', 7, { getSummaries: async () => ({}) });
-  assert.equal(result.nodeId, 'WHL-7.15');
+  assert.equal(result.nodeId, 'WHL-7.01');
   assert.equal(result.reason, 'next_new');
 });
 
@@ -119,8 +119,8 @@ test('the response has only the existing keys', async () => {
 });
 
 test('with only getLevels given, the existing behaviour holds', async () => {
-  const levels = async () => ({ 'WHL-7.15': { level: 1 } });
+  const levels = async () => ({ 'WHL-7.01': { level: 1 } });
   const result = await recommendNodeTask('learner-1', 7, { getLevels: levels });
-  assert.equal(result.nodeId, 'FRAC-7.02');
+  assert.equal(result.nodeId, 'WHL-7.02');
   assert.equal(result.reason, 'next_new');
 });
