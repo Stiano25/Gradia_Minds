@@ -1,4 +1,4 @@
-import { MonitorPlay, MousePointerClick, UserRoundCheck } from 'lucide-react'
+import { Link as LinkIcon, MonitorPlay, MousePointerClick, UserRoundCheck } from 'lucide-react'
 import './player.css'
 
 /** Three groups of four segments: Show me (yellow), Try it (green), On my own (ink). */
@@ -19,13 +19,29 @@ interface Props {
   onJump?: (segment: number) => void
   /** Show the group names (Show me, Try it, On my own) under the bar. Used on the lesson opening. */
   labels?: boolean
+  /** Right answers in a row. From 1 a yellow counter chip sits at the right end of the row; at 3, 5 and 10 it widens to "5 in a row!" for 2 s. */
+  streak?: number
+}
+
+/** The streak counter. Springs on each right answer (the key restarts it); at 3, 5 and 10 it widens to the words for 2 s, then shrinks back. */
+function StreakChip({ n }: { n: number }) {
+  const big = n === 3 || n === 5 || n === 10
+  return (
+    <span key={n} className={`tl-schip ${big ? 'big' : ''}`} style={{ ['--w' as string]: `${n >= 10 ? 124 : 112}px` }} role="status" aria-label={`${n} in a row`}>
+      <span className="cn">
+        <LinkIcon size={15} strokeWidth={2.6} aria-hidden="true" />
+        {n}
+      </span>
+      {big && <span className="cl">{n} in a row!</span>}
+    </span>
+  )
 }
 
 /**
  * The lesson progress bar: 12 segments in three coloured groups, each group headed by its step icon in a coloured square.
  * Done segments are solid, the current one is outlined, later ones are pale.
  */
-export function RouteLine({ at, label, onJump, labels = false }: Props) {
+export function RouteLine({ at, label, onJump, labels = false, streak = 0 }: Props) {
   const done = Math.min(SEGMENTS, Math.max(0, at))
   const bar = (
     <div className="tl-prog" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={SEGMENTS} aria-valuenow={done}>
@@ -47,6 +63,7 @@ export function RouteLine({ at, label, onJump, labels = false }: Props) {
           </div>
         </div>
       ))}
+      {streak >= 1 && <StreakChip n={streak} />}
     </div>
   )
   if (!labels) return bar

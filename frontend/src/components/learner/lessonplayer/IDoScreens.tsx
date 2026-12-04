@@ -7,7 +7,7 @@ import type { StageApi } from './BuildJoin'
 import { Counters } from './Counters'
 import { NoteLayer } from './Notes'
 import { Hand } from './handwritten'
-import { InlineYes } from './FeedbackSheet'
+import { InlineYes, QuickBar } from './FeedbackSheet'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
 import { GlossLine, HearButton, VerbIcon, plainInstruction, verbOf } from './ReadAid'
@@ -481,17 +481,21 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
       </div>
 
       <Dock el={dockEl}>
-        <button
-          type="button"
-          className={`tl-next ${ready ? 'show' : ''}`}
-          disabled={!ready}
-          aria-hidden={!ready}
-          tabIndex={ready ? 0 : -1}
-          onClick={onNext}
-        >
-          {last ? 'Your turn' : 'Next'}
-          <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-        </button>
+        {screen.check && picked !== null ? (
+          <QuickBar key={picked} ok={checkOk} onNext={ready ? onNext : undefined} />
+        ) : (
+          <button
+            type="button"
+            className={`tl-next ${ready ? 'show' : ''}`}
+            disabled={!ready}
+            aria-hidden={!ready}
+            tabIndex={ready ? 0 : -1}
+            onClick={onNext}
+          >
+            {last ? 'Your turn' : 'Next'}
+            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
+          </button>
+        )}
       </Dock>
     </section>
   )

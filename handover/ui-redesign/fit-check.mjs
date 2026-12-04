@@ -125,7 +125,7 @@ async function waitReady(cdp, timeoutMs = 30000) {
 }
 
 
-const STATES = ['right','right3','wrong-lead','wrong-plain','answer-typed','choices','round','summary','summary-ask','notes','show','intro']
+const STATES = ['right','right3','streak5','streak10','close','close-round','close-whole','check-right','check-wrong','wrong-lead','wrong-plain','answer-typed','choices','round','summary','summary-ask','notes','show','intro']
 const SIZES = [[360,640],[390,844]]
 const only = process.argv[2] && process.argv[2] !== 'all' ? process.argv[2].split(',') : null
 const onlySize = process.argv[3] || null

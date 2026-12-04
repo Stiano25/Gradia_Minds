@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
-import { CornerDownLeft } from 'lucide-react'
+import { CornerDownLeft, Pencil } from 'lucide-react'
+import { StatusIcon } from './FeedbackSheet'
+import type { AnswerStatus } from './FeedbackSheet'
 import { Keypad } from './Keypad'
 import { Dock } from './Dock'
 import type { KeyName } from '@/pages/learner/player/types'
@@ -21,39 +23,94 @@ interface Props {
   dockEl?: HTMLElement | null
   /** The right-answer sheet is up: the keypad steps out of the way. */
   hideKeys?: boolean
+  /** The verdict on this answer: a coloured disc, a label tab and a tinted box (Correct / Close / Wrong). */
+  status?: AnswerStatus | null
+  /** Close only: where the slip is in the typed answer (start equal to end is a missing character). Unknown: the whole answer is circled. */
+  slip?: { start: number; end: number }
 }
 
-export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false }: Props) {
+const LABEL: Record<AnswerStatus, string> = { right: 'Correct', close: 'Close', wrong: 'Wrong' }
+
+/** Close: the learner's own answer with a yellow pen circle drawn round the slip and a small ink caret under it. */
+function SlipView({ value, slip }: { value: string; slip?: { start: number; end: number } }) {
+  const ring = (
+    <svg className="tl-cir" viewBox="0 0 64 58" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength={1} d="M40 5C18 0 4 14 5 30c1 17 20 26 40 20 15-5 18-22 8-33-5-5-12-8-22-8" />
+    </svg>
+  )
+  const caret = (
+    <svg className="tl-car" viewBox="0 0 16 10" aria-hidden="true">
+      <path d="M2 9l6-7 6 7" />
+    </svg>
+  )
+  const valid = slip && slip.start >= 0 && slip.end >= slip.start && slip.end <= value.length
+  if (!valid) {
+    return (
+      <span className="tl-slipv" aria-hidden="true">
+        <span className="tl-slp">
+          {ring}
+          {value}
+        </span>
+      </span>
+    )
+  }
+  const gap = slip.start === slip.end
+  return (
+    <span className="tl-slipv" aria-hidden="true">
+      {value.slice(0, slip.start)}
+      <span className={`tl-slp ${gap ? 'gap' : ''}`}>
+        {ring}
+        {caret}
+        {value.slice(slip.start, slip.end)}
+      </span>
+      {value.slice(slip.end)}
+    </span>
+  )
+}
+
+export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip }: Props) {
   const money = isMoneyForm(form)
   return (
     <div>
       <div className="flex items-center gap-3">
         {money && <span className="tl-ksh">KSh</span>}
-        <input
-          type="text"
-          inputMode="none"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          aria-label="Your answer"
-          disabled={disabled}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault()
-              onSubmit()
-            }
-          }}
-          className="tl-answer"
-        />
+        <div className={`tl-ansbox ${status ? `sc sc-${status}` : ''}`}>
+          <input
+            type="text"
+            inputMode="none"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            aria-label="Your answer"
+            disabled={disabled}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                onSubmit()
+              }
+            }}
+            className="tl-answer"
+          />
+          {status && (
+            <>
+              <i className="tl-sdisc" aria-hidden="true">
+                <StatusIcon status={status} size={22} />
+              </i>
+              <b className="tl-stab">{LABEL[status]}</b>
+              {status === 'close' && <SlipView value={value} slip={slip} />}
+            </>
+          )}
+        </div>
       </div>
       {feedback}
       <Dock el={dockEl}>
         {collapse && onRetry && !disabled && (
           <button type="button" onClick={onRetry} className="tl-enter green md:hidden">
-            Retry
+            <Pencil size={20} strokeWidth={2.6} aria-hidden="true" />
+            Have another go
           </button>
         )}
         {!hideKeys && (

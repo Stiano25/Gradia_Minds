@@ -6,7 +6,8 @@ import { ArrowRight, CircleAlert, CircleHelp, Check, ListOrdered, Pencil, PenLin
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { AnswerInput } from './AnswerInput'
-import { CorrectSheet, SheetNext } from './FeedbackSheet'
+import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
+import { playSignalSound } from '@/lib/quizSound'
 import { QuestionPaper } from './QuestionPaper'
 import { splitDigits } from './handwritten'
 import { StepBoxes } from './StepBoxes'
@@ -45,21 +46,32 @@ interface Cta {
   extra?: { label: string; onClick: () => void }
 }
 
+/** Put the cursor back in the answer box, at the slip when it is known. */
+function reopenAnswer(at?: number) {
+  const el = document.querySelector<HTMLInputElement>('.tl-answer')
+  if (!el) return
+  el.focus()
+  const pos = at !== undefined && at <= el.value.length ? at : el.value.length
+  el.setSelectionRange(pos, pos)
+}
+
 /**
- * Feedback under the answer box.
- * Right: the green bottom sheet (with the Next button inside it). Wrong: the same sheet language in ink and warm yellow,
- * with the teacher's handwritten lead, the step pill and "Have another go" kept as they were.
+ * Feedback under the answer box. The verdict itself (disc, label tab, tinted box) is drawn on the answer box by AnswerInput.
+ * Right: the green bottom sheet (Teacher's mark) with the Next button inside it. Close: the yellow "So close!" sheet.
+ * Wrong: the teacher's note, plain on the page with no sheet.
  */
-export function FeedbackBox({ f, streak, cta }: { f: Feedback | null; streak: number; cta: Cta | null }) {
+export function FeedbackBox({ f, cta, answer }: { f: Feedback | null; cta: Cta | null; answer?: string }) {
   const ref = useRef<HTMLDivElement>(null)
+  const [fixed, setFixed] = useState<Feedback | null>(null)
   useEffect(() => {
     if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+    if (f && (f.kind === 'wrong' || f.kind === 'reveal')) playSignalSound('wrong')
   }, [f])
   if (!f) return null
   if (f.kind === 'correct') {
     return (
       <div ref={ref}>
-        <CorrectSheet streak={streak}>
+        <CorrectSheet answer={f.answer ?? answer} why={f.why}>
           {cta && <SheetNext label={cta.label} onClick={cta.onClick} />}
           {cta?.extra && (
             <button type="button" className="tl-yes-ghost" onClick={cta.extra.onClick}>
@@ -70,25 +82,33 @@ export function FeedbackBox({ f, streak, cta }: { f: Feedback | null; streak: nu
       </div>
     )
   }
-  const grain = (
-    <span className="tl-sheet-bg" aria-hidden="true">
-      <span className="tl-sheet-grain" />
-    </span>
-  )
+  if (f.kind === 'close') {
+    if (fixed === f) return null
+    return (
+      <div ref={ref}>
+        <CloseSheet
+          hint={f.hint ?? f.text}
+          picture={f.picture}
+          onFix={() => {
+            setFixed(f)
+            reopenAnswer(f.slip?.end)
+          }}
+        />
+      </div>
+    )
+  }
   if (f.kind === 'wrong' && f.lead) {
     const L = f.lead
-    const ink = { textAlign: 'center' as const, transform: 'none', color: '#14111F' }
     return (
-      <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} className="tl-sheet-no">
-        {grain}
+      <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} className="tl-wnote">
         <svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true" className="mx-auto block">
           <g className="tl-annog">
-            <path d="M23 34 C 23 26, 23 16, 23 6" />
-            <path d="M14 14 L23 5 L32 14" />
+            <path pathLength={1} d="M23 34 C 23 26, 23 16, 23 6" />
+            <path pathLength={1} d="M14 14 L23 5 L32 14" />
           </g>
         </svg>
         {L.saw && (
-          <p className="tl-note" style={{ ...ink, fontSize: '1.7rem', transform: 'rotate(-0.8deg)' }}>
+          <p className="tl-note tl-w-lead">
             <MathText text={L.saw} />
           </p>
         )}
@@ -100,18 +120,17 @@ export function FeedbackBox({ f, streak, cta }: { f: Feedback | null; streak: nu
             </span>
           </div>
         )}
-        <p className="tl-note" style={{ ...ink, fontSize: '1.7rem' }}><MathText text={L.nudge} /></p>
-        <p className="tl-note mt-1 flex items-center justify-center gap-1.5" style={{ ...ink, fontSize: '1.7rem' }}>
-          <Pencil size={24} strokeWidth={2.6} aria-hidden />
+        <p className="tl-w-line"><MathText text={L.nudge} /></p>
+        <button type="button" className="tl-btn tl-another" onClick={() => reopenAnswer()}>
+          <Pencil size={22} strokeWidth={2.6} aria-hidden />
           Have another go
-        </p>
+        </button>
       </div>
     )
   }
   return (
     <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
-      className="tl-sheet-no plain tl-bodytext tl-onyellow">
-      {grain}
+      className="tl-wnote plain tl-bodytext">
       {f.wrote?.trim() && (
         <p className="text-sm">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
       )}
@@ -427,6 +446,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       at={segAt}
       labels={intro}
       label="Lesson progress"
+      streak={intro ? 0 : streak}
       onJump={canJump ? (seg) => p.jumpIDo(Math.min(Math.floor((seg * nScreens) / 4) + 1, nScreens)) : undefined}
     />
   )
@@ -445,7 +465,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         <>
           <div className="flex items-center justify-between gap-3">
             <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
-              <X size={22} strokeWidth={2.6} aria-hidden="true" />
+              <X size={30} strokeWidth={3.6} aria-hidden="true" />
             </Link>
             <span className="tl-nodeid">{node.nodeId}</span>
           </div>
@@ -468,7 +488,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             </span>
             <div className="tl-band-in">
               <Link to="/learner/player" className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
-                <X size={22} strokeWidth={2.6} aria-hidden="true" />
+                <X size={30} strokeWidth={3.6} aria-hidden="true" />
               </Link>
               <div className="tl-band-text">
                 <span className="tl-band-kicker">{node.nodeId}</span>
@@ -636,10 +656,12 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             form={node.youDoCheck.form}
             disabled={p.locked}
             prompt={node.youDoCheck.prompt}
-            feedback={<FeedbackBox f={p.feedback} streak={streak} cta={null} />}
+            feedback={<FeedbackBox f={p.feedback} cta={null} answer={p.input} />}
             collapse={collapseKeys}
             onRetry={() => p.setInput(p.input)}
             dockEl={dockEl}
+            status={answerStatus(p.feedback)}
+            slip={p.feedback?.slip}
           />
           {p.locked && (
             <Dock el={dockEl}>
@@ -681,7 +703,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </button>
             </Dock>
           ) : (
-            <CorrectSheet streak={Math.max(1, streak)}>
+            <CorrectSheet>
               <SheetNext label="Continue" onClick={p.continueFromConfirm} />
             </CorrectSheet>
           )}
@@ -713,11 +735,13 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 keys={node.keys}
                 disabled={p.locked}
                 prompt={weItem.prompt}
-                feedback={<FeedbackBox f={p.feedback} streak={streak} cta={{ label: weNextLabel, onClick: p.next }} />}
+                feedback={<FeedbackBox f={p.feedback} answer={p.input} cta={{ label: weNextLabel, onClick: p.next }} />}
                 collapse={collapseKeys}
                 hideKeys={sheetUp}
                 onRetry={() => p.setInput(p.input)}
                 dockEl={dockEl}
+                status={answerStatus(p.feedback)}
+                slip={p.feedback?.slip}
               />
               )}
               {p.locked && p.weFix && p.weFix.idx <= p.weFix.steps.length && (
@@ -754,11 +778,13 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               form={curQ.form}
               disabled={p.locked}
               prompt={curQ.prompt}
-              feedback={<FeedbackBox f={p.feedback} streak={streak} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
+              feedback={<FeedbackBox f={p.feedback} answer={p.input} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
               collapse={collapseKeys}
               hideKeys={sheetUp}
               onRetry={() => p.setInput(p.input)}
               dockEl={dockEl}
+              status={answerStatus(p.feedback)}
+              slip={p.feedback?.slip}
             />
           )}
           {p.locked && fixing && !fixDone && (

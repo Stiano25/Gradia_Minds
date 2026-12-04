@@ -47,6 +47,21 @@ const tone = (ctx: AudioContext, frequency: number, startAt: number, duration: n
   osc.stop(startAt + duration + 0.02)
 }
 
+/** Ding (right), hmm (close), thud (wrong). Same soft triangle tones as the answer sound. */
+export const playSignalSound = (kind: 'right' | 'close' | 'wrong') => {
+  if (kind === 'right') return playAnswerSound(true)
+  if (!isQuizSoundOn()) return
+  const ctx = getContext()
+  if (!ctx) return
+  const now = ctx.currentTime
+  if (kind === 'close') {
+    tone(ctx, 392, now, 0.16, 0.13)
+    tone(ctx, 349.23, now + 0.14, 0.24, 0.12)
+  } else {
+    tone(ctx, 164.81, now, 0.28, 0.16)
+  }
+}
+
 export const playAnswerSound = (correct: boolean) => {
   if (!isQuizSoundOn()) return
   const ctx = getContext()

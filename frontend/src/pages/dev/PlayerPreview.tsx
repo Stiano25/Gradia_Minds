@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAutoFit } from '@/components/learner/lessonplayer/useAutoFit'
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -7,7 +7,7 @@ import { AnswerInput } from '@/components/learner/lessonplayer/AnswerInput'
 import { GlossLine } from '@/components/learner/lessonplayer/ReadAid'
 import { FeedbackBox, SummaryView } from '@/components/learner/lessonplayer/LessonPlayer'
 import { IDoScreens, Rule } from '@/components/learner/lessonplayer/IDoScreens'
-import { InlineYes } from '@/components/learner/lessonplayer/FeedbackSheet'
+import { InlineYes, answerStatus } from '@/components/learner/lessonplayer/FeedbackSheet'
 import { NoteLayer } from '@/components/learner/lessonplayer/Notes'
 import type { NoteSpec } from '@/components/learner/lessonplayer/Notes'
 import { QuestionPaper } from '@/components/learner/lessonplayer/QuestionPaper'
@@ -29,7 +29,7 @@ import '@/components/learner/lessonplayer/player.css'
  * Registered in App.tsx only when import.meta.env.DEV is true.
  */
 
-const STATES = ['right', 'right3', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup'] as const
+const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup'] as const
 
 const noop = () => {}
 const ALL_KEYS: KeyName[] = ['minus', 'plus', 'dot', 'fraction', 'caret', 'times10', 'recurring']
@@ -43,7 +43,7 @@ const STEPS: PlayerStep[] = [
 const PROMPT = 'What is 2^3 ?'
 
 /** The page the player draws on: same root, header, progress and dock as the real player. */
-function Frame({ at = 5, active = null, failed = [], width, children }: { at?: number; active?: string | null; failed?: string[]; width?: number; children: (dockEl: HTMLDivElement | null) => ReactNode }) {
+function Frame({ at = 5, active = null, failed = [], width, streak = 0, children }: { at?: number; active?: string | null; failed?: string[]; width?: number; streak?: number; children: (dockEl: HTMLDivElement | null) => ReactNode }) {
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const topRef = useRef<HTMLDivElement>(null)
@@ -54,11 +54,11 @@ function Frame({ at = 5, active = null, failed = [], width, children }: { at?: n
         <div className="flex-1 pb-3">
           <div className="flex items-center justify-between gap-3">
             <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
-              <X size={22} strokeWidth={2.6} aria-hidden="true" />
+              <X size={30} strokeWidth={3.6} aria-hidden="true" />
             </Link>
             <span className="tl-nodeid">POW-9.04</span>
           </div>
-          <RouteLine at={at} label="Lesson progress" />
+          <RouteLine at={at} label="Lesson progress" streak={streak} />
           <div className="tl-stepswrap mb-4">
             <StepBoxes steps={STEPS} active={active} failed={failed} />
           </div>
@@ -70,10 +70,12 @@ function Frame({ at = 5, active = null, failed = [], width, children }: { at?: n
   )
 }
 
-function Round({ feedback, streak = 1, value = '8', disabled = false, collapse = false, hideKeys = false, extra = false, nextLabel = 'Next', width }: {
+function Round({ feedback, streak = 0, value = '8', prompt = PROMPT, slip, disabled = false, collapse = false, hideKeys = false, extra = false, nextLabel = 'Next', width }: {
   feedback: Feedback
   streak?: number
   value?: string
+  prompt?: string
+  slip?: { start: number; end: number }
   disabled?: boolean
   collapse?: boolean
   hideKeys?: boolean
@@ -82,21 +84,20 @@ function Round({ feedback, streak = 1, value = '8', disabled = false, collapse =
   width?: number
 }) {
   return (
-    <Frame at={9} active="b" failed={feedback.kind === 'correct' ? [] : ['b']} width={width}>
+    <Frame at={9} active="b" failed={feedback.kind === 'correct' ? [] : ['b']} width={width} streak={streak}>
       {(dockEl) => (
         <section>
-          <QuestionPaper icon={CircleHelp} tagText="Question 2 of 5" prompt={PROMPT} />
+          <QuestionPaper icon={CircleHelp} tagText="Question 2 of 5" prompt={prompt} />
           <AnswerInput
             value={value}
             onChange={noop}
             onSubmit={noop}
             keys={ALL_KEYS}
             disabled={disabled}
-            prompt={PROMPT}
+            prompt={prompt}
             feedback={
               <FeedbackBox
                 f={feedback}
-                streak={streak}
                 cta={{ label: nextLabel, onClick: noop, extra: extra ? { label: 'Practise this step', onClick: noop } : undefined }}
               />
             }
@@ -104,9 +105,38 @@ function Round({ feedback, streak = 1, value = '8', disabled = false, collapse =
             hideKeys={hideKeys}
             onRetry={noop}
             dockEl={dockEl}
+            status={answerStatus(feedback)}
+            slip={slip}
           />
         </section>
       )}
+    </Frame>
+  )
+}
+
+const CHECK_SCREEN: IDoScreen = {
+  id: 'preview-check',
+  instruction: 'Which one is the power 2^3 ?',
+  check: {
+    question: 'Which one means 2 × 2 × 2 ?',
+    choices: [
+      { t: '2 + 2 + 2', why: 'That adds. A power multiplies.' },
+      { t: '2^3', ok: true, why: '2^3 means three 2s multiplied: 2 × 2 × 2 = 8.' },
+      { t: '3^2', why: 'That is two 3s. The base is 3.' },
+      { t: '2 × 3', why: 'That is 6, not a power.' },
+    ],
+  },
+}
+
+/** The real quick check (I do check screen). `pick` is the choice tapped on load: 1 is right, 0 is wrong. */
+function CheckState({ pick, width }: { pick: number; width?: number }) {
+  useEffect(() => {
+    const t = window.setTimeout(() => document.querySelectorAll<HTMLButtonElement>('.tl-chip')[pick]?.click(), 500)
+    return () => window.clearTimeout(t)
+  }, [pick])
+  return (
+    <Frame at={3} width={width}>
+      {(dockEl) => <IDoScreens screen={CHECK_SCREEN} pos={3} total={5} dockEl={dockEl} onNext={noop} onBack={noop} />}
     </Frame>
   )
 }
@@ -281,7 +311,7 @@ function IntroState() {
               </span>
               <div className="tl-band-in">
                 <Link to="/learner/player" className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
-                  <X size={22} strokeWidth={2.6} aria-hidden="true" />
+                  <X size={30} strokeWidth={3.6} aria-hidden="true" />
                 </Link>
                 <div className="tl-band-text">
                   <span className="tl-band-kicker">POW-9.04</span>
@@ -340,13 +370,27 @@ export function PlayerPreview() {
     wrote: '6',
     did: 'multiplied the base by the power',
   }
-  const correct: Feedback = { kind: 'correct', text: '' }
+  const correct: Feedback = { kind: 'correct', text: '', answer: '8', why: "you multiplied 2 × 2 × 2, you didn't add" }
 
   switch (s) {
     case 'right':
       return <Round feedback={correct} streak={1} disabled hideKeys extra nextLabel="Next" width={width} />
     case 'right3':
       return <Round feedback={correct} streak={3} disabled hideKeys nextLabel="See results" width={width} />
+    case 'streak5':
+      return <Round feedback={correct} streak={5} disabled hideKeys width={width} />
+    case 'streak10':
+      return <Round feedback={correct} streak={10} disabled hideKeys width={width} />
+    case 'close':
+      return <Round feedback={{ kind: 'close', text: '', hint: 'Your number is right. Check the sign.', picture: 'sign', slip: { start: 0, end: 0 } }} prompt="What is (−2)^3 ?" value="8" slip={{ start: 0, end: 0 }} collapse width={width} />
+    case 'close-round':
+      return <Round feedback={{ kind: 'close', text: '', hint: 'Look at the next digit. Does it round up?', picture: 'rounding', slip: { start: 2, end: 3 } }} prompt="Round 3.46 to 1 decimal place" value="3.4" slip={{ start: 2, end: 3 }} collapse width={width} />
+    case 'close-whole':
+      return <Round feedback={{ kind: 'close', text: 'Your number is right. Check the sign.' }} prompt="What is (−2)^3 ?" value="8" collapse width={width} />
+    case 'check-right':
+      return <CheckState pick={1} width={width} />
+    case 'check-wrong':
+      return <CheckState pick={0} width={width} />
     case 'wrong-lead':
       return <Round feedback={wrongLead} value="6" collapse width={width} />
     case 'wrong-plain':

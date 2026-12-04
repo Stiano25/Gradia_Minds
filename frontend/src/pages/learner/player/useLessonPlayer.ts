@@ -15,8 +15,18 @@ import type { RoundSlot, SlotKind, PractisedLesson } from './roundPlan'
 export type Phase = 'intro' | 'iDo' | 'hardestLine' | 'youDo' | 'confirm' | 'weDo' | 'practice' | 'round' | 'summary' | 'stepDown'
 
 export interface Feedback {
-  kind: 'nudge' | 'wrong' | 'correct' | 'reveal'
+  kind: 'nudge' | 'wrong' | 'correct' | 'reveal' | 'close'
   text: string
+  /** Right answer: the answer to name in "Yes, it's 8!" (falls back to what the learner typed). */
+  answer?: string
+  /** Right answer: one line on what the learner understood, from the step data (falls back to the effort lines). */
+  why?: string
+  /** Close: where the slip is in what the learner typed (character range; start equal to end means a missing character). Unknown: the whole answer is circled. */
+  slip?: { start: number; end: number }
+  /** Close: the one-line hint under "So close!". */
+  hint?: string
+  /** Close: which small number line to draw, if a picture helps. */
+  picture?: 'sign' | 'rounding'
   did?: string
   wrote?: string
   /** First miss in a typed question: the handwritten teacher's note (kind 'wrong' only). */
