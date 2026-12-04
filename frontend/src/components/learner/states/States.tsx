@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, CloudCheck, Lock, WifiOff, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
+import { getQueueStatus, subscribeQueueStatus } from '@/pages/learner/player/answerQueue'
 import './states.css'
 
 /*
@@ -291,6 +292,17 @@ export function PlayerStrip({ kind, flush = false }: { kind: StripKind; flush?: 
 
 /** Offline and back-online for the player. "Back online" goes away by itself after a few seconds. */
 export function usePlayerStrip(): StripKind | null {
+  const queue = useSyncExternalStore(subscribeQueueStatus, getQueueStatus)
+  const net = useNetworkStrip()
+  return net ?? (queue.failed ? 'saving' : null)
+}
+
+/** True while an answer is being sent to the server. */
+export function useAnswerSaving(): boolean {
+  return useSyncExternalStore(subscribeQueueStatus, getQueueStatus).sending
+}
+
+function useNetworkStrip(): StripKind | null {
   const [kind, setKind] = useState<StripKind | null>(() => (typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : null))
   useEffect(() => {
     let timer = 0

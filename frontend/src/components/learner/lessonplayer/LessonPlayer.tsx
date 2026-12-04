@@ -25,7 +25,7 @@ import { isHelping, setHelping, startSession } from '@/pages/learner/player/read
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
-import { LeaveSheet, PlayerStrip, usePlayerStrip } from '@/components/learner/states/States'
+import { LeaveSheet, PlayerStrip, useAnswerSaving, usePlayerStrip } from '@/components/learner/states/States'
 
 interface Props {
   node: PlayerNode
@@ -300,6 +300,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const [leaving, setLeaving] = useState(false)
   const strip = usePlayerStrip()
+  const savingAnswer = useAnswerSaving()
   const navigateOut = useNavigate()
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -592,6 +593,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             prompt={node.youDoCheck.prompt}
           />
           <AnswerInput
+            saving={savingAnswer}
             value={p.input}
             onChange={p.setInput}
             onSubmit={p.submit}
@@ -672,6 +674,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 <FixWalk fix={p.weFix} />
               ) : (
               <AnswerInput
+                saving={savingAnswer}
                 value={p.input}
                 onChange={p.setInput}
                 onSubmit={p.submit}
@@ -713,6 +716,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             <FixWalk fix={p.fix as Fix} />
           ) : (
             <AnswerInput
+              saving={savingAnswer}
               key={curQ.id}
               value={p.input}
               onChange={p.setInput}

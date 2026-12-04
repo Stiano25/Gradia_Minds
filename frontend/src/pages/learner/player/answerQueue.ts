@@ -128,6 +128,34 @@ async function currentUserId(): Promise<string | null> {
   }
 }
 
+// ---- save status, for the saving mark and the "hasn't saved yet" strip ----
+
+export interface QueueStatus {
+  /** A send is in flight. */
+  sending: boolean
+  /** The last send failed while answers were waiting (offline shows its own strip). */
+  failed: boolean
+}
+let status: QueueStatus = { sending: false, failed: false }
+const statusListeners = new Set<() => void>()
+
+function setStatus(next: Partial<QueueStatus>): void {
+  if ((next.sending ?? status.sending) === status.sending && (next.failed ?? status.failed) === status.failed) return
+  status = { ...status, ...next }
+  statusListeners.forEach((l) => l())
+}
+
+export function getQueueStatus(): QueueStatus {
+  return status
+}
+
+export function subscribeQueueStatus(listener: () => void): () => void {
+  statusListeners.add(listener)
+  return () => {
+    statusListeners.delete(listener)
+  }
+}
+
 let sending = false
 let sendTimer: ReturnType<typeof setInterval> | null = null
 let started = false
@@ -155,6 +183,7 @@ export async function flush(): Promise<void> {
   const userId = await currentUserId()
   if (!userId) return
   sending = true
+  let failed = false
   try {
     const { api } = await import('@/lib/api')
     // Drain the queue: keep sending while the last reply made progress.
@@ -162,15 +191,21 @@ export async function flush(): Promise<void> {
       const waiting = readStored(userId)
       if (!waiting.length) break
       const batch = waiting.slice(0, BATCH_SIZE)
+      setStatus({ sending: true })
       const reply = await api.learner.saveAnswers(batch)
       const acked = acknowledgedIds(reply)
       writeStored(userId, removeAcknowledged(readStored(userId), acked))
-      if (!acked.length) break
+      if (!acked.length) {
+        failed = true
+        break
+      }
     }
   } catch {
     // offline, 401, 402, 404, 429, 500 or a network error: keep everything and retry later.
+    failed = true
   } finally {
     sending = false
+    setStatus({ sending: false, failed })
   }
 }
 
