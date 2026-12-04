@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useAutoFit } from './useAutoFit'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
-import { ArrowRight, CircleAlert, CircleHelp, Check, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
-import { Avatar } from '@/components/avatars'
-import { useAuthStore } from '@/store/useAuthStore'
+import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
+import { RoundDoneStage } from '@/components/learner/celebrations/Celebrations'
 import { AnswerInput } from './AnswerInput'
 import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
 import { playSignalSound } from '@/lib/quizSound'
@@ -239,13 +238,11 @@ function FitTitle({ text }: { text: string }) {
   )
 }
 
-/** The end-of-round screen: green sheet with the score, avatar, step chips and the next buttons. */
+/** The end-of-round screen: the green "score in a star" stage over the dimmed lesson (full screen on a phone). */
 export function SummaryView({
   score,
   total,
-  maxBand,
   steps,
-  missCounts,
   failedSteps,
   askCheckin,
   onRate,
@@ -257,84 +254,25 @@ export function SummaryView({
   steps: PlayerStep[]
   missCounts: Record<string, number>
   failedSteps: string[]
-  /** Show the "How was this round?" question instead of Another round. */
+  /** Show the "How was this round?" question instead of the primary button. */
   askCheckin: boolean
   onRate: (rating: 'too_easy' | 'just_right' | 'too_hard') => void
   onAnother: () => void
 }) {
-  const user = useAuthStore((s) => s.user)
+  const navigate = useNavigate()
+  const firstFailed = failedSteps.map((id) => steps.findIndex((x) => x.id === id)).find((i) => i >= 0)
   return (
-    <section className="tl-sum">
-      <span className="tl-sheet-bg" aria-hidden="true">
-        <span className="tl-sheet-glow" />
-        <span className="tl-sheet-grain" />
-      </span>
-      <div className="tl-sum-top">
-        <h2 className="tl-sum-score">
-          <span className="tl-sn">{score}</span>
-          <span className="tl-of">
-            out of <span className="tl-sn">{total}</span>
-          </span>
-        </h2>
-        <div className="tl-sum-avatar" aria-hidden="true">
-          <Avatar id={user?.avatar} name={user?.name} size={76} />
-        </div>
-      </div>
-      {maxBand && (
-        <p className="tl-sum-level">
-          Highest level reached: <strong>{BAND_LABEL[maxBand]}</strong>
-        </p>
-      )}
-      <ol className="tl-sum-steps" aria-label="Steps this round">
-        {steps.map((st, i) => {
-          const n = missCounts[st.id] ?? 0
-          return (
-            <li
-              key={st.id}
-              aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'got it' : 'one to practise'}`}
-              className={`tl-sum-chip ${n === 0 ? '' : 'again'}`}
-            >
-              {n === 0 ? <Check size={16} strokeWidth={3} aria-hidden /> : <Pencil size={16} strokeWidth={2.6} aria-hidden />}
-              {i + 1} {n === 0 ? '' : 'practise'}
-            </li>
-          )
-        })}
-      </ol>
-      {failedSteps.length > 0 && (
-        <div className="tl-sum-todo">
-          <p>Steps to practise:</p>
-          <ul>
-            {failedSteps.map((id) => {
-              const i = steps.findIndex((x) => x.id === id)
-              return <li key={id}>{i >= 0 ? `Step ${i + 1}: ${pp(steps[i].label)}` : id}</li>
-            })}
-          </ul>
-        </div>
-      )}
-      {askCheckin && (
-        <div className="tl-sum-ask">
-          <h3>How was this round?</h3>
-          <div className="tl-sum-rate">
-            {(['too_easy', 'just_right', 'too_hard'] as const).map((rating) => (
-              <button key={rating} type="button" onClick={() => onRate(rating)}>
-                {rating === 'too_easy' ? 'Too easy' : rating === 'just_right' ? 'Just right' : 'Too hard'}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      <div className="tl-yes-actions">
-        {!askCheckin && (
-          <button type="button" className="tl-yes-next" onClick={onAnother}>
-            Another round
-            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-          </button>
-        )}
-        <Link to="/learner/player" className="tl-yes-ghost">
-          Back
-        </Link>
-      </div>
-    </section>
+    <RoundDoneStage
+      score={score}
+      total={total}
+      practiseStepNo={firstFailed !== undefined ? firstFailed + 1 : null}
+      askCheckin={askCheckin}
+      onRate={onRate}
+      onPrimary={onAnother}
+      // The lesson opens at its start again when the page is reloaded after a finished round.
+      onShowAgain={() => window.location.reload()}
+      onBack={() => navigate('/learner/player')}
+    />
   )
 }
 

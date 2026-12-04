@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useAutoFit } from '@/components/learner/lessonplayer/useAutoFit'
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CircleHelp, PenLine, Play, X } from 'lucide-react'
+import { BookOpen, CircleHelp, PenLine, Play, Shuffle, X } from 'lucide-react'
+import { BigWinStage, LockedRow, PlanCard, RoundDoneStage, UnlockRow, type WinKind } from '@/components/learner/celebrations/Celebrations'
 import { AnswerInput } from '@/components/learner/lessonplayer/AnswerInput'
 import { GlossLine } from '@/components/learner/lessonplayer/ReadAid'
 import { FeedbackBox, SummaryView } from '@/components/learner/lessonplayer/LessonPlayer'
@@ -29,7 +30,7 @@ import '@/components/learner/lessonplayer/player.css'
  * Registered in App.tsx only when import.meta.env.DEV is true.
  */
 
-const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup'] as const
+const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup', 'round-strong', 'round-mixed', 'round-tough', 'round-ask', 'win-lesson', 'win-level', 'win-mastered', 'win-badge', 'win-nonext', 'lock-locked', 'lock-unlock', 'lock-plan'] as const
 
 const noop = () => {}
 const ALL_KEYS: KeyName[] = ['minus', 'plus', 'dot', 'fraction', 'caret', 'times10', 'recurring']
@@ -296,6 +297,65 @@ function SummaryState({ ask, width }: { ask: boolean; width?: number }) {
   )
 }
 
+
+/** Round done (Score in a star) over the dimmed lesson. */
+function RoundDoneState({ score, ask = false, width }: { score: number; ask?: boolean; width?: number }) {
+  return (
+    <Frame at={12} width={width}>
+      {() => (
+        <RoundDoneStage score={score} total={5} practiseStepNo={score === 3 ? 2 : null} askCheckin={ask} onRate={noop} onPrimary={noop} onShowAgain={noop} onBack={noop} />
+      )}
+    </Frame>
+  )
+}
+
+/** A big win (Earned, then next) over the dimmed lesson. */
+function WinState({ kind, detail, withNext = true, width }: { kind: WinKind; detail?: string; withNext?: boolean; width?: number }) {
+  return (
+    <Frame at={12} width={width}>
+      {() => (
+        <BigWinStage
+          kind={kind}
+          detail={detail}
+          next={withNext ? { title: 'Powers of 10', meta: 'Grade 9 · 3 steps' } : null}
+          onPrimary={noop}
+          secondaryLabel={kind === 'badge' ? 'Keep going' : undefined}
+          onSecondary={noop}
+        />
+      )}
+    </Frame>
+  )
+}
+
+/** The locked row, the unlock celebration and the plan card, on a plain page. */
+function LockState({ which }: { which: 'locked' | 'unlock' | 'plan' }) {
+  const lesson = (
+    <div className="cel-row" style={{ marginTop: 14 }}>
+      <i className="cel-ri"><BookOpen size={24} strokeWidth={2.2} aria-hidden="true" /></i>
+      <div><b>Rounding whole numbers</b><small>Grade 9 · Step 2</small></div>
+    </div>
+  )
+  const quick = { icon: <Shuffle size={22} strokeWidth={2.2} aria-hidden="true" />, round: true, title: 'Quick round', sub: 'Opens after 1 lesson' }
+  return (
+    <div className="fixed inset-0 overflow-y-auto bg-[#F2F1F6]">
+      <div className="mx-auto w-full max-w-xl px-4 pt-8 font-sans text-[#14111F]">
+        {which === 'plan' ? (
+          <PlanCard icon={<BookOpen size={24} strokeWidth={2.2} aria-hidden="true" />} title="Rounding whole numbers" sub="Grade 9 · Step 2" onAsk={noop} />
+        ) : (
+          <>
+            {lesson}
+            {which === 'locked' ? (
+              <LockedRow {...quick} progress="0/1" />
+            ) : (
+              <UnlockRow {...quick} unlockedTitle="Quick round is open!" unlockedSub="5 quick questions to keep it fresh." onTry={noop} />
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
 /** The lesson opening (band, progress, step list, Start and Skip), same markup as the real intro. */
 function IntroState() {
   const labels = ['Write the power as repeated times.', 'Multiply the twos one at a time, carefully.', 'Write the answer and check it.', 'Try one on your own.']
@@ -415,6 +475,30 @@ export function PlayerPreview() {
       return <IntroState />
     case 'popup':
       return <PopupState />
+    case 'round-strong':
+      return <RoundDoneState score={5} width={width} />
+    case 'round-mixed':
+      return <RoundDoneState score={3} width={width} />
+    case 'round-tough':
+      return <RoundDoneState score={1} width={width} />
+    case 'round-ask':
+      return <RoundDoneState score={3} ask width={width} />
+    case 'win-lesson':
+      return <WinState kind="lesson" detail="multiply powers of the same number" width={width} />
+    case 'win-level':
+      return <WinState kind="level" detail="You're ready for harder questions on powers." width={width} />
+    case 'win-mastered':
+      return <WinState kind="mastered" detail="Powers of numbers" width={width} />
+    case 'win-badge':
+      return <WinState kind="badge" detail="Steady climber: 5 lessons finished." width={width} />
+    case 'win-nonext':
+      return <WinState kind="lesson" withNext={false} width={width} />
+    case 'lock-locked':
+      return <LockState which="locked" />
+    case 'lock-unlock':
+      return <LockState which="unlock" />
+    case 'lock-plan':
+      return <LockState which="plan" />
     default:
       return (
         <div style={{ padding: 24, fontFamily: 'sans-serif' }}>

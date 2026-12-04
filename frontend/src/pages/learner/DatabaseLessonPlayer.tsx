@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { BigWinStage } from '@/components/learner/celebrations/Celebrations'
 import { api, type LearnerLessonAnswerResult, type LearnerLessonPlayerData } from '@/lib/api'
 
 type AnswerResponse = { optionIndex?: number; value?: string | number | boolean; pairs?: [number, number][] }
@@ -33,6 +34,8 @@ export const DatabaseLessonPlayer = () => {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [celebrate, setCelebrate] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     let active = true
@@ -69,6 +72,7 @@ export const DatabaseLessonPlayer = () => {
       const result = await api.learner.answerLessonQuestion(id, { questionId, response })
       const answeredAt = new Date().toISOString()
       setResults((current) => ({ ...current, [questionId]: result }))
+      if (result.completed && !data.progress.completed) setCelebrate(true)
       setData((current) => current ? {
         ...current,
         state: {
@@ -100,6 +104,15 @@ export const DatabaseLessonPlayer = () => {
 
   return (
     <article className="mx-auto max-w-3xl space-y-6 p-4 pb-12 sm:p-6">
+      {celebrate && (
+        <BigWinStage
+          kind="lesson"
+          primaryLabel="Back to lessons"
+          onPrimary={() => navigate('/learner/lessons')}
+          secondaryLabel="Stay here"
+          onSecondary={() => setCelebrate(false)}
+        />
+      )}
       <Link to="/learner/lessons" className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline">
         ← All lessons
       </Link>
