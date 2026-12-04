@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useAutoFit } from './useAutoFit'
 import { Link } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { ArrowRight, CircleAlert, CircleHelp, Check, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
@@ -346,6 +347,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     ro.observe(dockEl)
     return () => ro.disconnect()
   }, [dockEl])
+  useAutoFit(rootRef, topRef)
   useEffect(() => {
     topRef.current?.scrollIntoView?.({ block: 'start' })
   }, [p.phase, p.round?.idx])

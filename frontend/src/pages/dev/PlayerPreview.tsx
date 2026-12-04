@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useAutoFit } from '@/components/learner/lessonplayer/useAutoFit'
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CircleHelp, PenLine, Play, X } from 'lucide-react'
@@ -28,7 +29,7 @@ import '@/components/learner/lessonplayer/player.css'
  * Registered in App.tsx only when import.meta.env.DEV is true.
  */
 
-const STATES = ['right', 'right3', 'wrong-lead', 'wrong-plain', 'answer-typed', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup'] as const
+const STATES = ['right', 'right3', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup'] as const
 
 const noop = () => {}
 const ALL_KEYS: KeyName[] = ['minus', 'plus', 'dot', 'fraction', 'caret', 'times10', 'recurring']
@@ -44,9 +45,12 @@ const PROMPT = 'What is 2^3 ?'
 /** The page the player draws on: same root, header, progress and dock as the real player. */
 function Frame({ at = 5, active = null, failed = [], width, children }: { at?: number; active?: string | null; failed?: string[]; width?: number; children: (dockEl: HTMLDivElement | null) => ReactNode }) {
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const topRef = useRef<HTMLDivElement>(null)
+  useAutoFit(rootRef, topRef)
   return (
-    <div className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white" style={{ boxShadow: 'inset 0 6px 0 #05BE55' }}>
-      <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-5 font-sans text-[#14111F] md:min-h-0 md:pb-10" style={width ? { maxWidth: width } : undefined}>
+    <div ref={rootRef} className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white" style={{ boxShadow: 'inset 0 6px 0 #05BE55' }}>
+      <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-5 font-sans text-[#14111F] md:min-h-0 md:pb-10" style={width ? { maxWidth: width } : undefined}>
         <div className="flex-1 pb-3">
           <div className="flex items-center justify-between gap-3">
             <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
@@ -216,6 +220,19 @@ function AnswerTyped({ width }: { width?: number }) {
   )
 }
 
+function LongTyped({ width }: { width?: number }) {
+  return (
+    <Frame at={6} active="b" width={width}>
+      {(dockEl) => (
+        <section>
+          <QuestionPaper icon={PenLine} instruction="Work it out. Type your answer." prompt={'A farmer plants 3 rows of 4 maize seeds in the morning and 5 rows of 6 maize seeds in the afternoon, then shares all the seeds equally between 2 neighbours. How many seeds does each neighbour get, and can you write the total as a product of prime powers too?'} />
+          <AnswerInput value="12" onChange={noop} onSubmit={noop} keys={ALL_KEYS} prompt="seeds" onRetry={noop} dockEl={dockEl} />
+        </section>
+      )}
+    </Frame>
+  )
+}
+
 function RoundState({ width }: { width?: number }) {
   return (
     <Frame at={8} active="c" failed={['a']} width={width}>
@@ -334,6 +351,8 @@ export function PlayerPreview() {
       return <Round feedback={wrongLead} value="6" collapse width={width} />
     case 'wrong-plain':
       return <Round feedback={wrongPlain} value="6" collapse width={width} />
+    case 'long':
+      return <LongTyped width={width} />
     case 'answer-typed':
       return <AnswerTyped width={width} />
     case 'choices':

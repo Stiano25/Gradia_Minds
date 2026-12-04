@@ -1,0 +1,55 @@
+import { useEffect, type RefObject } from 'react'
+
+export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: RefObject<HTMLDivElement | null>) {
+  // Phone auto-fit: if a screen is taller than the viewport, shrink the whole content (text, icons, notes, spacing) a step at a time
+  // until it fits, down to a readable floor. Below the floor the frame scrolls as a last resort.
+  useEffect(() => {
+    const root = rootRef.current
+    const top = topRef.current
+    if (!root || !top || typeof MutationObserver === 'undefined') return
+    const mq = window.matchMedia('(max-width: 767px)')
+    const MIN = 0.8
+    const STEP = 0.02
+    let raf = 0
+    let timer = 0
+    const apply = (f: number) => {
+      if (f >= 1) {
+        top.style.removeProperty('zoom')
+        top.style.removeProperty('min-height')
+      } else {
+        top.style.setProperty('zoom', String(f))
+        top.style.setProperty('min-height', `calc(100dvh / ${f})`)
+      }
+    }
+    const fit = () => {
+      if (!mq.matches) {
+        apply(1)
+        root.removeAttribute('data-fit')
+        return
+      }
+      let f = 1
+      apply(f)
+      while (root.scrollHeight > root.clientHeight + 1 && f > MIN + 0.001) {
+        f = Math.round((f - STEP) * 100) / 100
+        apply(f)
+      }
+      root.setAttribute('data-fit', root.scrollHeight > root.clientHeight + 1 ? 'scroll' : String(f))
+    }
+    const schedule = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(fit)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(fit, 450)
+    }
+    const mo = new MutationObserver(schedule)
+    mo.observe(top, { childList: true, subtree: true, characterData: true })
+    window.addEventListener('resize', schedule)
+    schedule()
+    return () => {
+      mo.disconnect()
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(raf)
+      window.clearTimeout(timer)
+    }
+  }, [rootRef, topRef])
+}
