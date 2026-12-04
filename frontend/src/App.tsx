@@ -104,6 +104,10 @@ const ProfilePicker = lazy(() =>
 const Privacy = lazy(() =>
   import('@/pages/legal/Privacy').then((m) => ({ default: m.Privacy }))
 )
+// Dev-only: renders lesson-player states with fake data, no API calls. Not registered in production builds.
+const PlayerPreview = import.meta.env.DEV
+  ? lazy(() => import('@/pages/dev/PlayerPreview').then((m) => ({ default: m.PlayerPreview })))
+  : null
 
 const PageFallback = () => (
   <div className="ls-fb" role="status" aria-label="Loading">
@@ -197,6 +201,16 @@ function App() {
             </Suspense>
           }
         />
+        {import.meta.env.DEV && PlayerPreview && (
+          <Route
+            path="/dev/player-preview"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <PlayerPreview />
+              </Suspense>
+            }
+          />
+        )}
         <Route
           path="/profiles"
           element={

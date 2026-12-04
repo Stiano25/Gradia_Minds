@@ -57,37 +57,50 @@ export const ModalityPreferencePrompt = () => {
 
   if (!open) return null
 
-  return (
-    <Sheet labelledBy="modality-title" modalPrompt>
-      <h2 id="modality-title" className="lp-mh">
-        How do you like to learn?
-      </h2>
-      <p className="lp-mp">Pick one. You can change this later — we also learn from how you do on quizzes.</p>
-      <div className="lp-opts">
-        {OPTIONS.map((opt) => {
-          const Icon = opt.icon
-          return (
-            <button key={opt.id} type="button" className="lp-opt" aria-pressed={selected === opt.id} onClick={() => setSelected(opt.id)}>
-              <span className={`lp-oi ${opt.tone}`}>
-                <Icon strokeWidth={2} aria-hidden />
-              </span>
-              <span className="lp-ot">
-                <b>{opt.label}</b>
-                <small>{opt.hint}</small>
-              </span>
-              <span className="lp-ock" aria-hidden>
-                <Check strokeWidth={3} />
-              </span>
-            </button>
-          )
-        })}
-      </div>
-      <button type="button" className="lp-cta" disabled={saving} onClick={() => save(selected)}>
-        {saving ? 'Saving...' : 'Continue'}
-        <span className="ar">
-          <ArrowRight strokeWidth={2.4} aria-hidden />
-        </span>
-      </button>
-    </Sheet>
-  )
+  return <ModalityPromptSheet selected={selected} saving={saving} onSelect={setSelected} onContinue={() => save(selected)} />
 }
+
+/** The sheet itself, with no profile loading or saving. The real prompt wraps this; the dev preview page renders it with fake props. */
+export const ModalityPromptSheet = ({
+  selected,
+  saving,
+  onSelect,
+  onContinue,
+}: {
+  selected: LearnerModality
+  saving: boolean
+  onSelect: (id: LearnerModality) => void
+  onContinue: () => void
+}) => (
+  <Sheet labelledBy="modality-title" modalPrompt>
+    <h2 id="modality-title" className="lp-mh">
+      How do you like to learn?
+    </h2>
+    <p className="lp-mp">Pick one. You can change this later — we also learn from how you do on quizzes.</p>
+    <div className="lp-opts">
+      {OPTIONS.map((opt) => {
+        const Icon = opt.icon
+        return (
+          <button key={opt.id} type="button" className="lp-opt" aria-pressed={selected === opt.id} onClick={() => onSelect(opt.id)}>
+            <span className={`lp-oi ${opt.tone}`}>
+              <Icon strokeWidth={2} aria-hidden />
+            </span>
+            <span className="lp-ot">
+              <b>{opt.label}</b>
+              <small>{opt.hint}</small>
+            </span>
+            <span className="lp-ock" aria-hidden>
+              <Check strokeWidth={3} />
+            </span>
+          </button>
+        )
+      })}
+    </div>
+    <button type="button" className="lp-cta" disabled={saving} onClick={onContinue}>
+      {saving ? 'Saving...' : 'Continue'}
+      <span className="ar">
+        <ArrowRight strokeWidth={2.4} aria-hidden />
+      </span>
+    </button>
+  </Sheet>
+)

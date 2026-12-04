@@ -17,10 +17,10 @@
 @keyframes tl-wordIn { from { opacity: 0; transform: translateY(12px) rotate(4deg); } }
 
 /* The working area of a Show me / We do screen: the same pale mint dotted stage as the lesson card on the learner home. */
-.tl-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; box-sizing: border-box; min-height: max(22rem, 44vh); margin-top: 12px; padding: 56px 14px 40px; border-radius: 22px; background-color: #F1FAF4; background-image: radial-gradient(rgba(3, 138, 67, .13) 1.2px, transparent 1.5px); background-size: 20px 20px; box-shadow: inset 0 2px 8px rgba(3, 138, 67, .1), inset 0 0 0 1px rgba(3, 138, 67, .09), 0 2px 4px rgba(20, 17, 31, .05), 0 22px 34px -16px rgba(20, 17, 31, .22); }
+.tl-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; box-sizing: border-box; min-height: max(22rem, 44vh); margin-top: 12px; padding: 128px 14px 40px; border-radius: 22px; background-color: #F1FAF4; background-image: radial-gradient(rgba(3, 138, 67, .13) 1.2px, transparent 1.5px); background-size: 20px 20px; box-shadow: inset 0 2px 8px rgba(3, 138, 67, .1), inset 0 0 0 1px rgba(3, 138, 67, .09), 0 2px 4px rgba(20, 17, 31, .05), 0 22px 34px -16px rgba(20, 17, 31, .22); }
 .tl-stage-tag { position: absolute; left: 14px; top: 14px; z-index: 5; padding: 4px 12px; border-radius: 99px; background: #fff; color: var(--greenEdge); font: 600 .8rem/1.3 var(--body); box-shadow: 0 2px 6px rgba(3, 138, 67, .14); pointer-events: none; }
 @media (min-width: 900px) {
-  .tl-stage { min-height: 46vh; padding: 60px 28px 44px; }
+  .tl-stage { min-height: 46vh; padding: 100px 28px 44px; }
   .tl-stage-tag { left: 18px; top: 16px; font-size: .85rem; padding: 5px 13px; }
 }
 
@@ -44,7 +44,7 @@
 .tl-next.show:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge), 0 20px 30px -10px rgba(5, 190, 85, .6); }
 .tl-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--greenEdge); }
 /* Back: a small outline pill. */
-.tl-back { font: 600 .9rem/1 var(--head); display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--lineEdge); border-radius: 999px; color: var(--ink); min-height: 40px; margin: 0 0 6px; padding: 0 16px 0 12px; cursor: pointer; transition: border-color .15s, color .15s; }
+.tl-back { font: 600 .9rem/1 var(--head); display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--lineEdge); border-radius: 999px; color: var(--ink); min-height: 44px; margin: 0 0 6px; padding: 0 16px 0 12px; cursor: pointer; transition: border-color .15s, color .15s; }
 .tl-back:hover { color: var(--greenEdge); border-color: var(--green); }
 .tl-top { display: flex; justify-content: flex-start; align-items: center; margin-top: 4px; }
 .tl-next:focus-visible, .tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
@@ -79,12 +79,19 @@
 .tl-txt { white-space: pre-wrap; }
 /* Circle round a number: behind the digits (z-index -1 inside the number's own stacking context), reaching 14px past the
    number left and right and 12px above and below, so the stroke never crosses a glyph. Drawn as an ellipse that hugs that box. */
-.tl-ring { position: absolute; left: -14px; top: -12px; width: calc(100% + 28px); height: calc(100% + 24px); z-index: -1; pointer-events: none; overflow: visible; }
+/* The ellipse is sized to circle the whole glyph box (not sit inside it): every side keeps at least 10px clear of the digit, corners included. */
+.tl-ring { position: absolute; left: calc(-20.7% - 12px); top: calc(-20.7% - 12px); width: calc(141.4% + 24px); height: calc(141.4% + 24px); z-index: -1; pointer-events: none; overflow: visible; }
+/* Room for the rings: a ringed number keeps its neighbours well clear, and a base and its raised number slide apart so their two rings never meet. */
+.tl-base.ring-on { margin-inline: 24px; }
+.tl-idx.ring-on { margin-inline: 20px 12px; }
+.tl-pw > .tl-base.ring-on { margin-right: 0; }
+.tl-pw > .tl-base.ring-on ~ .tl-idx { margin-left: 28px; }
+.tl-pw > .tl-base.ring-on ~ .tl-idx.ring-on { margin-left: 52px; }
 .tl-ring ellipse { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tl-draw1 .55s ease-out forwards; }
 @keyframes tl-draw1 { to { stroke-dashoffset: 0; } }
 @keyframes tl-draw { to { stroke-dashoffset: 0; } }
 
-.tl-anno { position: absolute; z-index: 4; font: 700 1.6rem/1.1 var(--hand); color: var(--plum); width: max-content; text-align: center; pointer-events: none; transform: rotate(var(--r, -4deg)); animation: tl-scribble .5s ease-out both; }
+.tl-anno { position: absolute; z-index: 4; font: 700 1.6rem/1.1 var(--hand); color: var(--plum); width: max-content; text-align: center; text-wrap: balance; pointer-events: none; transform: rotate(var(--r, -4deg)); animation: tl-scribble .5s ease-out both; }
 .tl-anno.green { color: var(--greenEdge); }
 .tl-anno.red { color: var(--red); }
 .tl-annosvg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 4; }
@@ -94,9 +101,13 @@
 .tl-annog path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes tl-scribble { from { clip-path: inset(-30px 100% -50px -30px); transform: rotate(var(--r, -8deg)) translateY(4px); } to { clip-path: inset(-30px -30px -50px -30px); transform: rotate(var(--r, -8deg)); } }
 
-.tl-hl { background: linear-gradient(transparent 52%, var(--yellow) 52%, var(--yellow) 92%, transparent 92%) no-repeat; background-size: 0% 100%; animation: tl-hl .55s ease-out forwards; border-radius: 3px; }
-.tl-hlr { background: linear-gradient(transparent 52%, #F6B3BA 52%, #F6B3BA 92%, transparent 92%) no-repeat; background-size: 0% 100%; animation: tl-hl .55s ease-out forwards; border-radius: 3px; }
-@keyframes tl-hl { to { background-size: 100% 100%; } }
+/* A marker pen over the whole digit: 8px of padding all round, rounded, behind the glyph. */
+.tl-hl, .tl-hlr { position: relative; isolation: isolate; }
+.tl-hl::before, .tl-hlr::before { content: ''; position: absolute; z-index: -1; left: -8px; right: -8px; top: calc(27% - 8px); bottom: calc(12% - 8px); border-radius: 12px; background: var(--yellow); transform-origin: left center; animation: tl-hlin .55s ease-out both; pointer-events: none; }
+.tl-hlr::before { background: #F6B3BA; }
+.tl-idx.tl-hl, .tl-idx.tl-hlr { overflow: visible; }
+.tl-idx.tl-hl::before, .tl-idx.tl-hlr::before { top: calc(12% - 8px); bottom: calc(14% - 8px); left: -6px; right: -6px; }
+@keyframes tl-hlin { from { transform: scaleX(0); } }
 
 .tl-tile { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font: 800 1.7rem/1 var(--fun); background: var(--green); color: #fff; box-shadow: 0 6px 0 var(--greenEdge), inset 0 2px 0 rgba(255, 255, 255, .35); border: 0; flex: 0 0 auto; position: relative; padding: 4px 0 0; box-sizing: border-box; }
 .tl-tile.c-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 6px 0 var(--yellowEdge), inset 0 2px 0 rgba(255, 255, 255, .5); }
@@ -138,7 +149,7 @@
 .tl-dg { font: 600 .8em/1 var(--body); letter-spacing: 0; }
 .tl-note.panel { transform: none; }
 /* A wrong choice: a calm, kind panel in ink and warm yellow. */
-.tl-note.sun.panel { width: 100%; max-width: 34rem; box-sizing: border-box; background: var(--yellowSoft); border-top: 4px solid var(--ink); padding: 12px 16px 14px; text-align: center; animation: tl-fadeUp .35s both; }
+.tl-note.sun.panel { width: 100%; max-width: 34rem; box-sizing: border-box; background: var(--yellowSoft); border-top: 4px solid var(--ink); border-radius: 4px 4px 18px 18px; box-shadow: inset 0 0 0 1px rgba(245, 165, 36, .28), 0 2px 4px rgba(20, 17, 31, .06), 0 18px 28px -14px rgba(20, 17, 31, .28); padding: 12px 16px 14px; text-align: center; animation: tl-fadeUp .35s both; }
 .tl-label { font: 600 .8rem/1 var(--head); letter-spacing: .06em; text-transform: uppercase; color: var(--greenEdge); }
 .tl-line { font: 400 1rem/1.45 var(--body); text-align: center; }
 .tl-card { background: var(--card); border-radius: 18px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(46, 58, 69, .06); width: 100%; box-sizing: border-box; animation: tl-fadeUp .4s both; }

@@ -40,7 +40,7 @@ interface Props {
 const isIdx = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
 
 /** The handwritten rule: green Caveat with an underline that draws itself. */
-function Rule({ text }: { text: string }) {
+export function Rule({ text }: { text: string }) {
   const lines = text.split('\n')
   return (
     <div className="tl-rule">

@@ -44,9 +44,26 @@ const TIP_GAP = 10
 
 const hits = (a: Box, o: Box, clr: number) => a.l < o.r + clr && a.r > o.l - clr && a.t < o.b + clr && a.b > o.t - clr
 
+/** Does the segment (x1,y1)-(x2,y2) pass through the box (shrunk a little)? */
+function segHitsBox(x1: number, y1: number, x2: number, y2: number, o: Box): boolean {
+  const l = o.l + 3, r = o.r - 3, t = o.t + 3, b = o.b - 3
+  if (r <= l || b <= t) return false
+  let t0 = 0, t1 = 1
+  const dx = x2 - x1, dy = y2 - y1
+  for (const [p, q] of [[-dx, x1 - l], [dx, r - x1], [-dy, y1 - t], [dy, b - y1]] as const) {
+    if (p === 0) { if (q < 0) return false }
+    else {
+      const k = q / p
+      if (p < 0) { if (k > t1) return false; if (k > t0) t0 = k }
+      else { if (k < t0) return false; if (k < t1) t1 = k }
+    }
+  }
+  return true
+}
+
 /** Everything a note must stay clear of, in stage coordinates: the maths parts, tiles, choices, groups, inputs and other notes. */
 function obstacles(stage: HTMLElement, sr: DOMRect, self: HTMLElement): Box[] {
-  const sel = '[data-pid], [data-tile], .tl-tile, .tl-grp, .tl-cg, .tl-csrc, .tl-tray, .tl-ctray, .tl-chip, .tl-qrow, input, textarea, [data-avoid], [data-note]'
+  const sel = '[data-pid], [data-tile], .tl-tile, .tl-grp, .tl-cg, .tl-csrc, .tl-tray, .tl-ctray, .tl-chip, .tl-qrow, .tl-rule, .tl-mistake, input, textarea, [data-avoid], [data-note]'
   const seen = new Set<Element>()
   const out: Box[] = []
   const add = (e: Element) => {
@@ -120,8 +137,28 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   // Keep the whole note inside the stage so nothing is cropped.
   x = Math.max(2, Math.min(maxX, x))
   y = Math.max(0, y)
-  const moved = nudge(x, y, w, h, obstacles(stage, sr, noteEl), maxX)
+  const obs = obstacles(stage, sr, noteEl)
+  const moved = nudge(x, y, w, h, obs, maxX)
   if (moved) { x = moved.x; y = moved.y }
+  // The arrow must not cross any other text or number on its way to the target. If it would (or the note still overlaps
+  // something), look for the nearest free spot where the box is clear and the straight line to every target is clear.
+  const blockers = obs.filter((o) => !rs.some((r) => o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1))
+  const clear = (cx: number, cy: number) =>
+    !obs.some((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR)) &&
+    rs.every((r) => !blockers.some((o) => segHitsBox(cx + w / 2, cy + h / 2, r.cx, (r.t + r.b) / 2, o)))
+  if (!clear(x, y)) {
+    const top = Math.max(0, sr.height - h - 2)
+    let best: { x: number; y: number } | null = null, bestD = Infinity
+    for (let cy = 0; cy <= top; cy += 6) {
+      for (let cx = 2; cx <= maxX; cx += 6) {
+        const d = Math.hypot(cx - x, cy - y)
+        if (d < bestD && clear(cx, cy)) { best = { x: cx, y: cy }; bestD = d }
+      }
+    }
+    if (best) { x = best.x; y = best.y }
+  }
+  // Never let a nudge push the note out of the bottom of the stage.
+  y = Math.max(0, Math.min(y, sr.height - h - 2))
   // The note may have ended up on another side of its targets: the arrows leave from the side it is really on.
   const side: 'above' | 'below' | 'right' | 'left' =
     y + h <= U.t + 2 ? 'above' : y >= U.b - 2 ? 'below' : x >= U.r - 2 ? 'right' : x + w <= U.l + 2 ? 'left' : want

@@ -17,3 +17,8 @@ Branch feat/ui-redesign (from fix/profiles-page). Not merged, not deployed. Buil
 - Home: half-done state shows 0 pieces for grades 7-9 (no progress data). Lesson picture on the card is generic. Welcome plays on every Home visit.
 - Landing page "/" and admin pages untouched. Phosphor still used in admin and a few leftovers.
 - Edge leftover processes make capture login flaky: run one capture at a time with CAPTURE_PORT set.
+
+## Update (answer screens checked)
+- Dev-only preview page /dev/player-preview (DEV builds only, fake data, no API): ?s=right|right3|wrong-lead|wrong-plain|answer-typed|choices|round|summary|summary-ask|notes|show|popup. Screenshots pv-*-laptop/phone.png in handover/ui-redesign/screens/. Fixed from it: flat sheets now rounded with depth, rings clear of digits (12px), highlight covers whole digit, notes avoid text.
+- Still unchecked: Learn path for grades 1-6 (needs a grade 1-6 account), the real wrong-answer flow end to end, no "selected" tile style for choices.
+- Backend GET /learner/path takes ~89 s for the test learner (Frank's area, untouched). Badges shows an error with Try again after 20 s. For Stiano/Frank to look at.
