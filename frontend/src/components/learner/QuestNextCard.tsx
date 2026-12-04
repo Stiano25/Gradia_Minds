@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Check, Clock, MonitorPlay, MousePointerClick, PartyPopper, Play, RefreshCw, UserRoundCheck, WifiOff } from 'lucide-react'
+import { ArrowRight, Check, Clock, MonitorPlay, MousePointerClick, Play, UserRoundCheck } from 'lucide-react'
 import { LessonScreen } from '@/components/learner/home/LessonScreen'
 import { prefersReducedMotion } from '@/components/learner/home/FrameContext'
 import { LAPTOP_QUERY, type HomeLesson, type HomeView } from '@/components/learner/home/homeData'
+import { Arriving, EmptyPage, Piece, ProblemPage, ResumeBlock } from '@/components/learner/states/States'
+import { clearResume } from '@/pages/learner/player/useLessonPlayer'
 
 export type { NextTaskPayload, NextTaskResponse, NextNodeTask } from '@/components/learner/home/homeData'
 
@@ -90,6 +92,13 @@ const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
     return () => clearTimeout(t)
   }, [launch, navigate, lesson.href])
 
+  // "Start again" only for the lessons that save a resume point on this device (the lesson player).
+  const playerId = /^\/learner\/player\/([^/?#]+)/.exec(lesson.href)?.[1] ?? null
+  const startAgain = () => {
+    if (playerId) clearResume(playerId)
+    navigate(lesson.href)
+  }
+
   const start = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
     e.preventDefault()
@@ -123,12 +132,22 @@ const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
             </span>
           ) : null}
         </div>
-        <Pieces at={lesson.at} />
-        <Steps at={lesson.at} />
-        <div className="lh-scr">
-          <span className="lh-tag">{lesson.tag}</span>
-          <LessonScreen note={lesson.note} />
-        </div>
+        {lesson.status === 'half' ? (
+          <ResumeBlock
+            stopped={lesson.at > 0 ? Math.floor(lesson.at / 4) + 1 : null}
+            done={Math.floor(lesson.at / 4)}
+            total={3}
+          />
+        ) : (
+          <>
+            <Pieces at={lesson.at} />
+            <Steps at={lesson.at} />
+            <div className="lh-scr">
+              <span className="lh-tag">{lesson.tag}</span>
+              <LessonScreen note={lesson.note} />
+            </div>
+          </>
+        )}
         <div className="lh-wf">
           <Link to={lesson.href} className="lh-btn" onClick={start}>
             {lesson.arrow ? <ArrowRight strokeWidth={2.5} aria-hidden /> : <Play fill="currentColor" aria-hidden />}
@@ -136,6 +155,11 @@ const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
             <span className="st">{lesson.btnShort}</span>
           </Link>
         </div>
+        {lesson.status === 'half' && playerId ? (
+          <button type="button" className="st-again" onClick={startAgain}>
+            Start again
+          </button>
+        ) : null}
       </div>
       {launch
         ? createPortal(
@@ -162,34 +186,15 @@ const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
   )
 }
 
-const StatusBody = ({ tone, title, text, onRetry }: { tone: 'err' | 'ok'; title: string; text: string; onRetry?: () => void }) => (
-  <div className="lh-win stc">
-    <span className={`lh-sti ${tone}`} aria-hidden>
-      {tone === 'err' ? <WifiOff strokeWidth={2.2} /> : <PartyPopper strokeWidth={2.2} />}
-    </span>
-    <h2 className="lh-wt">{title}</h2>
-    <p className="lh-stp">{text}</p>
-    {onRetry ? (
-      <div className="lh-wf">
-        <button type="button" className="lh-btn" onClick={onRetry}>
-          <RefreshCw strokeWidth={2.5} aria-hidden />
-          <span className="lt">Try again</span>
-          <span className="st">Try again</span>
-        </button>
-      </div>
-    ) : null}
-  </div>
-)
-
 const LoadingBody = () => (
   <div className="lh-win" aria-busy="true">
-    <div className="lh-shim" style={{ width: '40%', height: 14 }} />
-    <div className="lh-shim" style={{ width: '65%', height: 30, marginTop: 10 }} />
-    <div className="lh-shim" style={{ height: 8, marginTop: 20 }} />
-    <div className="lh-shim" style={{ height: 150, marginTop: 34, borderRadius: 22 }} />
-    <div className="lh-wf">
-      <div className="lh-shim" style={{ width: '100%', maxWidth: 230, height: 54, borderRadius: 18 }} />
-    </div>
+    <Arriving>
+      <Piece style={{ width: '40%', height: 16 }} />
+      <Piece style={{ width: '65%', height: 32, marginTop: 10 }} />
+      <Piece style={{ height: 12, marginTop: 20 }} />
+      <Piece style={{ height: 150, marginTop: 28, borderRadius: 22 }} />
+      <Piece style={{ width: '100%', maxWidth: 230, height: 54, marginTop: 18, borderRadius: 18 }} />
+    </Arriving>
   </div>
 )
 
@@ -200,9 +205,13 @@ export const QuestNextCard = ({ view, onRetry }: { view: HomeView; onRetry: () =
     {view.kind === 'load' ? (
       <LoadingBody />
     ) : view.kind === 'err' ? (
-      <StatusBody tone="err" title="Couldn't load your lesson" text="Check your internet, then try again." onRetry={onRetry} />
+      <div className="lh-win stc">
+        <ProblemPage kind="load" onRetry={onRetry} homeTo={null} />
+      </div>
     ) : view.kind === 'none' ? (
-      <StatusBody tone="ok" title="All caught up!" text="New lessons are on the way. A quick round keeps it sharp." />
+      <div className="lh-win stc">
+        <EmptyPage art="flag" title="You've done everything for now!" text="New lessons are coming." />
+      </div>
     ) : (
       <LessonBody key={view.lesson.href} lesson={view.lesson} />
     )}

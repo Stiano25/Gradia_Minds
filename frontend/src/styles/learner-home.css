@@ -118,6 +118,15 @@ button.lh-av { cursor: pointer; }
 .lh-bub.ldb { min-width: 90px; }
 .lh-tdots { display: flex; gap: 8px; padding: 6px 0; }
 .lh-bub.settled { animation: none; }
+/* phone: the greeting is bigger and sits centred under the avatar */
+@media (max-width: 899px) {
+  .lh-greet { text-align: center; }
+  .lh-bub { padding: 18px 22px; border-radius: 26px; max-width: min(560px, 100%); }
+  .lh-bub::before { left: 50%; margin-left: -11px; }
+  .lh-bub .lh-l1 { font-size: 28px; line-height: 1.1; text-align: center; justify-self: center; }
+  .lh-bub .lh-l2 { font-size: 21px; line-height: 1.15; text-align: center; justify-self: center; }
+  .lh-dots, .lh-tdots { justify-self: center; justify-content: center; }
+}
 @keyframes lh-bnc { 0%, 100% { transform: none; opacity: .5; } 50% { transform: translateY(-6px); opacity: 1; } }
 @keyframes lh-fo { to { opacity: 0; } }
 @keyframes lh-sh { to { opacity: 1; } }

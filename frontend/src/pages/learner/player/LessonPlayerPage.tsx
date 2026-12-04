@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
 import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
+import { Arriving, Piece, ProblemPage } from '@/components/learner/states/States'
 import type { PlayerIndexEntry, PlayerNode } from './types'
 
 async function loadIndex(): Promise<PlayerIndexEntry[]> {
@@ -79,14 +80,21 @@ export function LessonPlayerPage() {
   if (error) {
     return (
       <div className="mx-auto max-w-xl px-4 py-6 font-sans text-[#14111F]">
-        <p>That lesson could not be found.</p>
-        <Link to="/learner/player" className="mt-3 flex min-h-[44px] items-center text-[#038A43] underline">
-          Back to lessons
-        </Link>
+        <ProblemPage kind="notfound" text="That lesson could not be found. Let's get you back home." />
       </div>
     )
   }
-  if (!node) return <p className="px-4 py-6 font-sans">Loading…</p>
+  if (!node)
+    return (
+      <div className="mx-auto max-w-xl px-4 py-6 font-sans">
+        <Arriving>
+          <Piece style={{ height: 120, borderRadius: 22 }} />
+          <Piece style={{ height: 12, marginTop: 20 }} />
+          <Piece style={{ height: 150, marginTop: 20, borderRadius: 22 }} />
+          <Piece style={{ height: 56, marginTop: 20, borderRadius: 18 }} />
+        </Arriving>
+      </div>
+    )
   return (
     <>
       <ReadLogGate />

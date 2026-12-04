@@ -25,6 +25,7 @@ import { isHelping, setHelping, startSession } from '@/pages/learner/player/read
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
+import { LeaveSheet, PlayerStrip, usePlayerStrip } from '@/components/learner/states/States'
 
 interface Props {
   node: PlayerNode
@@ -297,6 +298,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     }
   }, [])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
+  const [leaving, setLeaving] = useState(false)
+  const strip = usePlayerStrip()
+  const navigateOut = useNavigate()
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!dockEl || typeof ResizeObserver === 'undefined') return
@@ -398,13 +402,14 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       style={intro ? undefined : { boxShadow: 'inset 0 6px 0 #05BE55' }}
     >
     <div ref={topRef} className={`mx-auto flex min-h-full w-full flex-col font-sans text-[#14111F] ${intro ? '' : 'max-w-xl px-4 pt-5 md:min-h-0 md:pb-10'}`}>
+    {strip && <PlayerStrip kind={strip} flush={intro} />}
     <div className={`flex-1 ${intro ? 'flex flex-col' : 'pb-3'}`}>
       {!intro && (
         <>
           <div className="flex items-center justify-between gap-3">
-            <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
+            <button type="button" className="tl-exit" aria-label="Exit lesson" title="Exit" onClick={() => setLeaving(true)}>
               <X size={30} strokeWidth={3.6} aria-hidden="true" />
-            </Link>
+            </button>
             <span className="tl-nodeid">{node.nodeId}</span>
           </div>
           {routeLine}
@@ -802,6 +807,14 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     />
     </div>
     </div>
+    {leaving && (
+      <LeaveSheet
+        done={Math.max(0, node.steps.findIndex((x) => x.id === p.activeStep))}
+        total={node.steps.length}
+        onKeep={() => setLeaving(false)}
+        onLeave={() => navigateOut('/learner/player')}
+      />
+    )}
     </SignedMath.Provider>,
     document.body,
   )

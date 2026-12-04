@@ -1,67 +1,44 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, CircleAlert, RefreshCw, type LucideIcon } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { EmptyPage, ProblemPage, useSlow, type DrawnKind, type EmptyProps } from '@/components/learner/states/States'
 import '@/styles/learner-pages.css'
 
-/** Calm grey pulse shape (loading). */
+/** A piece of the screen that has not arrived yet (loading C: pieces arrive, one after another). */
 export const Pulse = ({ className = '', style }: { className?: string; style?: CSSProperties }) => (
   <div className={`lp-pulse ${className}`.trim()} style={style} aria-hidden />
 )
 
-/** Calm ink-on-yellow panel with an alert icon and a Try again button. */
+/** Couldn't load: the board's "Problems A" page (drawing in a mint circle, one line, ink button, Go home link, a 5 second countdown). */
 export const StateError = ({
-  title = "We couldn't load this.",
-  text = 'Check your internet and try again.',
+  title,
+  text,
   onRetry,
 }: {
   title?: string
   text?: string
   onRetry: () => void
-}) => (
-  <div className="lp-state lp-err" role="alert">
-    <span className="lp-sti">
-      <CircleAlert strokeWidth={2} aria-hidden />
-    </span>
-    <h2>{title}</h2>
-    {text ? <p>{text}</p> : null}
-    <button type="button" className="lp-btn" onClick={onRetry}>
-      <RefreshCw strokeWidth={2.2} aria-hidden />
-      Try again
-    </button>
-  </div>
-)
+}) => <ProblemPage kind="load" title={title} text={text} onRetry={onRetry} />
 
-/** Icon, one short line and a button. */
+/** Empty C: a drawing, one headline, how close you are to the first reward, then the button. */
 export const StateEmpty = ({
-  icon: Icon,
+  art,
   title,
   text,
+  progress,
   action,
 }: {
-  icon: LucideIcon
+  art: DrawnKind
   title: string
   text?: string
+  progress?: EmptyProps['progress']
   action?: { label: string; to?: string; onClick?: () => void }
-}) => (
-  <div className="lp-state lp-empty">
-    <span className="lp-sti">
-      <Icon strokeWidth={2} aria-hidden />
-    </span>
-    <h2>{title}</h2>
-    {text ? <p>{text}</p> : null}
-    {action?.to ? (
-      <Link to={action.to} className="lp-btn2">
-        {action.label}
-        <ArrowRight strokeWidth={2.2} aria-hidden />
-      </Link>
-    ) : action ? (
-      <button type="button" className="lp-btn2" onClick={action.onClick}>
-        {action.label}
-        <ArrowRight strokeWidth={2.2} aria-hidden />
-      </button>
-    ) : null}
-  </div>
-)
+}) => <EmptyPage art={art} title={title} text={text} progress={progress} action={action} />
+
+/** The "Getting your lesson ready…" words, shown once loading has taken about 3 seconds. */
+export const SlowNote = ({ label = 'Getting your lesson ready…' }: { label?: string }) => {
+  const slow = useSlow(3000)
+  return slow ? <p className="st-root st-slow">{label}</p> : null
+}
 
 /** Yellow button with an ink arrow chip. */
 export const Cta = ({ children, onClick, disabled }: { children: ReactNode; onClick?: () => void; disabled?: boolean }) => (

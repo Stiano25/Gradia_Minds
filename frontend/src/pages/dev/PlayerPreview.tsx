@@ -11,6 +11,12 @@ import { IDoScreens, Rule } from '@/components/learner/lessonplayer/IDoScreens'
 import { InlineYes, answerStatus } from '@/components/learner/lessonplayer/FeedbackSheet'
 import { NoteLayer } from '@/components/learner/lessonplayer/Notes'
 import type { NoteSpec } from '@/components/learner/lessonplayer/Notes'
+import { QuestNextCard } from '@/components/learner/QuestNextCard'
+import { Arriving, EmptyPage, LeaveSheet, Piece, PlayerStrip, ProblemPage, StatusTile, type StripKind, type DrawnKind } from '@/components/learner/states/States'
+import type { HomeLesson } from '@/components/learner/home/homeData'
+import { WelcomeBubble } from '@/components/learner/WelcomeHeader'
+import { LearnerPage } from '@/components/layout/LearnerPage'
+import { Avatar } from '@/components/avatars'
 import { QuestionPaper } from '@/components/learner/lessonplayer/QuestionPaper'
 import { RouteLine } from '@/components/learner/lessonplayer/RouteLine'
 import { StepBoxes } from '@/components/learner/lessonplayer/StepBoxes'
@@ -30,7 +36,7 @@ import '@/components/learner/lessonplayer/player.css'
  * Registered in App.tsx only when import.meta.env.DEV is true.
  */
 
-const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup', 'round-strong', 'round-mixed', 'round-tough', 'round-ask', 'win-lesson', 'win-level', 'win-mastered', 'win-badge', 'win-nonext', 'lock-locked', 'lock-unlock', 'lock-plan'] as const
+const STATES = ['right', 'right3', 'streak5', 'streak10', 'close', 'close-round', 'close-whole', 'check-right', 'check-wrong', 'wrong-lead', 'wrong-plain', 'answer-typed', 'long', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup', 'round-strong', 'round-mixed', 'round-tough', 'round-ask', 'win-lesson', 'win-level', 'win-mastered', 'win-badge', 'win-nonext', 'lock-locked', 'lock-unlock', 'lock-plan', 'load-home', 'load-slow', 'load-player', 'save', 'prob-load', 'prob-notfound', 'prob-signedout', 'prob-saving', 'prob-offline', 'prob-online', 'empty-badges', 'empty-progress', 'empty-tips', 'empty-done', 'resume', 'resume-plain', 'leave', 'icons', 'greet', 'greet-ask'] as const
 
 const noop = () => {}
 const ALL_KEYS: KeyName[] = ['minus', 'plus', 'dot', 'fraction', 'caret', 'times10', 'recurring']
@@ -44,7 +50,7 @@ const STEPS: PlayerStep[] = [
 const PROMPT = 'What is 2^3 ?'
 
 /** The page the player draws on: same root, header, progress and dock as the real player. */
-function Frame({ at = 5, active = null, failed = [], width, streak = 0, children }: { at?: number; active?: string | null; failed?: string[]; width?: number; streak?: number; children: (dockEl: HTMLDivElement | null) => ReactNode }) {
+function Frame({ at = 5, active = null, failed = [], width, streak = 0, strip, children }: { at?: number; active?: string | null; failed?: string[]; width?: number; streak?: number; strip?: StripKind; children: (dockEl: HTMLDivElement | null) => ReactNode }) {
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const topRef = useRef<HTMLDivElement>(null)
@@ -52,6 +58,7 @@ function Frame({ at = 5, active = null, failed = [], width, streak = 0, children
   return (
     <div ref={rootRef} className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white" style={{ boxShadow: 'inset 0 6px 0 #05BE55' }}>
       <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-5 font-sans text-[#14111F] md:min-h-0 md:pb-10" style={width ? { maxWidth: width } : undefined}>
+        {strip && <PlayerStrip kind={strip} />}
         <div className="flex-1 pb-3">
           <div className="flex items-center justify-between gap-3">
             <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
@@ -71,7 +78,7 @@ function Frame({ at = 5, active = null, failed = [], width, streak = 0, children
   )
 }
 
-function Round({ feedback, streak = 0, value = '8', prompt = PROMPT, slip, disabled = false, collapse = false, hideKeys = false, extra = false, nextLabel = 'Next', width }: {
+function Round({ feedback, streak = 0, value = '8', prompt = PROMPT, slip, disabled = false, collapse = false, hideKeys = false, extra = false, nextLabel = 'Next', width, strip, saving = false }: {
   feedback: Feedback
   streak?: number
   value?: string
@@ -83,9 +90,11 @@ function Round({ feedback, streak = 0, value = '8', prompt = PROMPT, slip, disab
   extra?: boolean
   nextLabel?: string
   width?: number
+  strip?: StripKind
+  saving?: boolean
 }) {
   return (
-    <Frame at={9} active="b" failed={feedback.kind === 'correct' ? [] : ['b']} width={width} streak={streak}>
+    <Frame at={9} active="b" failed={feedback.kind === 'correct' ? [] : ['b']} width={width} streak={streak} strip={strip}>
       {(dockEl) => (
         <section>
           <QuestionPaper icon={CircleHelp} tagText="Question 2 of 5" prompt={prompt} />
@@ -108,6 +117,7 @@ function Round({ feedback, streak = 0, value = '8', prompt = PROMPT, slip, disab
             dockEl={dockEl}
             status={answerStatus(feedback)}
             slip={slip}
+            saving={saving}
           />
         </section>
       )}
@@ -248,6 +258,23 @@ function AnswerTyped({ width }: { width?: number }) {
         </section>
       )}
     </Frame>
+  )
+}
+
+/** A question with the learner's answer typed in and no verdict yet: the saving mark, the strip and the leave sheet sit on this. */
+function Typed8({ strip, saving = false, leave = false, width }: { strip?: StripKind; saving?: boolean; leave?: boolean; width?: number }) {
+  return (
+    <>
+      <Frame at={9} active="b" width={width} strip={strip}>
+        {(dockEl) => (
+          <section>
+            <QuestionPaper icon={CircleHelp} tagText="Question 2 of 5" prompt={PROMPT} />
+            <AnswerInput value="8" onChange={noop} onSubmit={noop} keys={ALL_KEYS} prompt={PROMPT} onRetry={noop} dockEl={dockEl} saving={saving} />
+          </section>
+        )}
+      </Frame>
+      {leave && <LeaveSheet done={2} total={5} onKeep={noop} onLeave={noop} />}
+    </>
   )
 }
 
@@ -412,6 +439,111 @@ function PopupState() {
   return <ModalityPromptSheet selected={selected} saving={false} onSelect={setSelected} onContinue={noop} />
 }
 
+/** A page on the learner pages' white sheet, for the page states. */
+function PageFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="fixed inset-0 overflow-y-auto bg-white">
+      <div className="mx-auto w-full max-w-xl px-4 pt-8 font-sans text-[#14111F]">{children}</div>
+    </div>
+  )
+}
+
+const HOME_LESSON: HomeLesson = {
+  status: 'half',
+  title: 'Rounding whole numbers',
+  href: '/learner/player/POW-9.04',
+  kicker: 'Lesson 2 of 5 · Whole numbers',
+  tag: 'Where you stopped',
+  minutes: 8,
+  at: 4,
+  btnLong: 'Carry on',
+  btnShort: 'Carry on',
+  arrow: true,
+  note: 'welcome back!',
+  ask: 'Want to finish Rounding whole numbers?',
+}
+
+/** The home lesson card on its own (no band), with the home page's own variables. */
+function HomeCard({ view }: { view: Parameters<typeof QuestNextCard>[0]['view'] }) {
+  return (
+    <div className="fixed inset-0 overflow-y-auto bg-[#F2F1F6]">
+      <div className="lh-vars mx-auto w-full max-w-xl px-4 pt-8">
+        <div className="lh-lesson">
+          <QuestNextCard view={view} onRetry={noop} />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** The learner home band with the avatar's greeting, same markup and classes as the real frame (no login needed). */
+function GreetState({ mode }: { mode: 'conv' | 'settled' }) {
+  return (
+    <div className="lh" data-home="1">
+      <div className="lh-wash" aria-hidden />
+      <header className="lh-band">
+        <div className="lh-band-bg" aria-hidden>
+          <i className="lh-gl" />
+          <i className="lh-grain" />
+          <i className="lh-lip" />
+        </div>
+        <div className="lh-band-in">
+          <span className="lh-av">
+            <Avatar id="engineer-m" name="Amani" size={76} />
+          </span>
+          <div className="lh-who">
+            <b>Amani</b>
+            <span>Grade 9</span>
+          </div>
+          <div className="lh-slot">
+            <WelcomeBubble mode={mode} line1="Welcome back, Amani!" line2="Ready for Rounding whole numbers?" convKey={1} />
+          </div>
+        </div>
+      </header>
+      <main className="lh-main">
+        <LearnerPage home>
+          <div className="lh-cards">
+            <div className="lh-lesson">
+              <QuestNextCard view={{ kind: 'lesson', lesson: { ...HOME_LESSON, status: 'next', at: 0, kicker: 'Lesson 2 of 5 · Whole numbers', btnLong: 'Start lesson', btnShort: 'Start lesson', arrow: false } }} onRetry={noop} />
+            </div>
+          </div>
+        </LearnerPage>
+      </main>
+    </div>
+  )
+}
+
+function IconsState() {
+  return (
+    <PageFrame>
+      <h2 style={{ font: "800 28px 'Baloo 2'", margin: '0 0 14px' }}>Icons: a tile only means a status</h2>
+      <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap' }}>
+        {(['right', 'wrong', 'locked', 'offline', 'saved'] as const).map((k) => (
+          <div key={k} style={{ display: 'grid', placeItems: 'center', gap: 6, font: '500 13px Lexend' }}>
+            <StatusTile status={k} size={44} />
+            {k}
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'flex', gap: 22, marginTop: 22, alignItems: 'center' }}>
+        <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center', font: '600 16px Lexend' }}>
+          <Play size={28} strokeWidth={2.4} aria-hidden="true" /> plain ink
+        </span>
+        <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center', padding: '10px 16px', borderRadius: 14, background: '#05BE55', color: '#fff', font: '600 16px Lexend' }}>
+          <PenLine size={22} strokeWidth={2.4} aria-hidden="true" /> white on green
+        </span>
+      </div>
+    </PageFrame>
+  )
+}
+
+const EMPTY_STATES: Record<string, { art: DrawnKind; title: string; text: string; progress: { done: number; total: number; words: string }; label: string }> = {
+  'empty-badges': { art: 'ribbon', title: 'No badges yet', text: 'Finish your first lesson to earn one.', progress: { done: 0, total: 1, words: 'lesson to your first badge' }, label: 'Start a lesson' },
+  'empty-progress': { art: 'sprout', title: 'Nothing here yet', text: 'Your progress grows here after each lesson.', progress: { done: 0, total: 1, words: 'lesson to start your graph' }, label: 'Start a lesson' },
+  'empty-tips': { art: 'bulb', title: 'No tips yet', text: "Finish a lesson and I'll suggest what's next.", progress: { done: 0, total: 1, words: 'lesson to get your first tip' }, label: 'Start a lesson' },
+  'empty-done': { art: 'flag', title: "You've done everything for now!", text: 'New lessons are coming. Want a quick round?', progress: { done: 5, total: 5, words: 'lessons done' }, label: 'Quick round' },
+}
+
 export function PlayerPreview() {
   const [params] = useSearchParams()
   const s = params.get('s') ?? ''
@@ -499,6 +631,65 @@ export function PlayerPreview() {
       return <LockState which="unlock" />
     case 'lock-plan':
       return <LockState which="plan" />
+    case 'load-home':
+      return <HomeCard view={{ kind: 'load' }} />
+    case 'load-slow':
+      return (
+        <PageFrame>
+          <Arriving slowMs={700}>
+            <Piece style={{ height: 120, borderRadius: 22 }} />
+            <Piece style={{ height: 12, marginTop: 20 }} />
+            <Piece style={{ height: 150, marginTop: 20, borderRadius: 22 }} />
+            <Piece style={{ height: 56, marginTop: 20, borderRadius: 18 }} />
+          </Arriving>
+        </PageFrame>
+      )
+    case 'load-player':
+      return (
+        <PageFrame>
+          <Arriving>
+            <Piece style={{ height: 120, borderRadius: 22 }} />
+            <Piece style={{ height: 12, marginTop: 20 }} />
+            <Piece style={{ height: 150, marginTop: 20, borderRadius: 22 }} />
+            <Piece style={{ height: 56, marginTop: 20, borderRadius: 18 }} />
+          </Arriving>
+        </PageFrame>
+      )
+    case 'save':
+      return <Typed8 saving width={width} />
+    case 'prob-load':
+      return <PageFrame><ProblemPage kind="load" onRetry={noop} /></PageFrame>
+    case 'prob-notfound':
+      return <PageFrame><ProblemPage kind="notfound" /></PageFrame>
+    case 'prob-signedout':
+      return <PageFrame><ProblemPage kind="signedout" onSignIn={noop} /></PageFrame>
+    case 'prob-saving':
+      return <Typed8 strip="saving" width={width} />
+    case 'prob-offline':
+      return <Typed8 strip="offline" width={width} />
+    case 'prob-online':
+      return <Typed8 strip="online" width={width} />
+    case 'empty-badges':
+    case 'empty-progress':
+    case 'empty-tips':
+    case 'empty-done': {
+      const e = EMPTY_STATES[s]
+      return <PageFrame><EmptyPage art={e.art} title={e.title} text={e.text} progress={e.progress} action={{ label: e.label, onClick: noop }} /></PageFrame>
+    }
+    case 'resume':
+      return <HomeCard view={{ kind: 'lesson', lesson: HOME_LESSON }} />
+    case 'resume-plain':
+      return <HomeCard view={{ kind: 'lesson', lesson: { ...HOME_LESSON, at: 0 } }} />
+    case 'leave':
+      return (
+        <Typed8 leave width={width} />
+      )
+    case 'icons':
+      return <IconsState />
+    case 'greet':
+      return <GreetState mode="conv" />
+    case 'greet-ask':
+      return <GreetState mode="settled" />
     default:
       return (
         <div style={{ padding: 24, fontFamily: 'sans-serif' }}>

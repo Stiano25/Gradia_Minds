@@ -6,6 +6,7 @@ import { Keypad } from './Keypad'
 import { Dock } from './Dock'
 import type { KeyName } from '@/pages/learner/player/types'
 import { isMoneyForm } from '@/pages/learner/player/marking'
+import { SavingMark } from '@/components/learner/states/States'
 import './player.css'
 
 interface Props {
@@ -27,6 +28,8 @@ interface Props {
   status?: AnswerStatus | null
   /** Close only: where the slip is in the typed answer (start equal to end is a missing character). Unknown: the whole answer is circled. */
   slip?: { start: number; end: number }
+  /** The answer is being saved: a green line runs once round the box, then a tick inside it. */
+  saving?: boolean
 }
 
 const LABEL: Record<AnswerStatus, string> = { right: 'Correct', close: 'Close', wrong: 'Wrong' }
@@ -68,13 +71,13 @@ function SlipView({ value, slip }: { value: string; slip?: { start: number; end:
   )
 }
 
-export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip }: Props) {
+export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, submitLabel = 'Check', prompt, feedback, collapse, onRetry, dockEl = null, hideKeys = false, status = null, slip, saving = false }: Props) {
   const money = isMoneyForm(form)
   return (
     <div>
       <div className="flex items-center gap-3">
         {money && <span className="tl-ksh">KSh</span>}
-        <div className={`tl-ansbox ${status ? `sc sc-${status}` : ''}`}>
+        <div className={`tl-ansbox ${status ? `sc sc-${status}` : ''}${saving && !status ? ' st-saving' : ''}`}>
           <input
             type="text"
             inputMode="none"
@@ -103,6 +106,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
               {status === 'close' && <SlipView value={value} slip={slip} />}
             </>
           )}
+          {saving && !status && <SavingMark />}
         </div>
       </div>
       {feedback}

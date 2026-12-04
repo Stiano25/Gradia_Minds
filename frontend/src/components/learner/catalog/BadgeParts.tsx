@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Lock } from 'lucide-react'
 import { SolidBadgeCheck } from '@/components/learner/home/icons'
-import { Pulse } from './PageStates'
+import { Pulse, SlowNote } from './PageStates'
 import '@/styles/learner-pages.css'
 
 /** Big "X of Y earned" summary at the top of the badges page. */
@@ -67,6 +67,7 @@ export const BadgeCard = ({
 export const BadgesSkeleton = ({ label }: { label: string }) => (
   <div className="lp" role="status" aria-busy="true">
     <span className="lp-sr">{label}</span>
+    <SlowNote label="Getting your badges ready…" />
     <Pulse style={{ height: 130, borderRadius: 26, marginBottom: 30 }} />
     <div className="lp-bgrid">
       {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => (

@@ -1,4 +1,3 @@
-import { BadgeCheck } from 'lucide-react'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { unitBadgeKey, useLearnerPath } from '@/hooks/useLearnerPath'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -35,13 +34,13 @@ const LegacyBadges = () => {
         <BadgesSkeleton label="Loading your badges" />
       ) : error && total === 0 ? (
         <div className="lp">
-          <StateError title="We couldn't load your badges." onRetry={refetch} />
+          <StateError onRetry={refetch} />
         </div>
       ) : total === 0 ? (
         <div className="lp">
           <StateEmpty
-            icon={BadgeCheck}
-            title="No badges yet."
+            art="ribbon"
+            title="No badges yet"
             text="Finish every lesson in a unit to earn one."
             action={{ label: 'Start a lesson', to: '/learner' }}
           />
@@ -107,7 +106,7 @@ const EngineBadges = () => {
         <BadgesSkeleton label="Loading your badges" />
       ) : error || !data ? (
         <div className="lp">
-          <StateError title="We couldn't load your badges." onRetry={refetch} />
+          <StateError onRetry={refetch} />
         </div>
       ) : (
         <EngineBadgesView sections={data.sections} currentId={data.currentStepId} />

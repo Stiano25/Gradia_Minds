@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { parseGradeNumber } from '@/lib/complexityBands'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleAlert, Download, Layers, Play } from 'lucide-react'
-import { Cta, Pulse, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleAlert, Download, Play } from 'lucide-react'
+import { Cta, Pulse, SlowNote, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
 import { Sheet } from '@/components/learner/catalog/Sheet'
 import '@/styles/learner-pages.css'
 
@@ -209,6 +209,7 @@ export const LessonCatalog = () => {
     return (
       <div className="lp" role="status" aria-busy="true">
         <span className="lp-sr">Loading lessons…</span>
+        <SlowNote />
         <div className="lp-top">
           <Pulse style={{ height: 44, width: 44, borderRadius: 99 }} />
           <Pulse style={{ height: 44, width: 150, borderRadius: 99 }} />
@@ -231,7 +232,7 @@ export const LessonCatalog = () => {
   if (error) {
     return (
       <div className="lp">
-        <StateError title="We couldn't load your lessons." onRetry={() => setAttempt((n) => n + 1)} />
+        <StateError onRetry={() => setAttempt((n) => n + 1)} />
       </div>
     )
   }
@@ -270,8 +271,8 @@ export const LessonCatalog = () => {
 
       {!lessons.length && (
         <StateEmpty
-          icon={Layers}
-          title={`No lessons for Grade ${grade || '—'} yet.`}
+          art="sprout"
+          title={`No lessons for Grade ${grade || '—'} yet`}
           action={otherGrade ? { label: `See Grade ${otherGrade}`, onClick: () => setSelectedGrade(otherGrade) } : { label: 'Back home', to: '/learner' }}
         />
       )}

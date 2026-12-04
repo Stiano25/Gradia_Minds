@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EngineLessonBlock, registry, type EngineLessonItem, type EngineLessonPlan, type ItemResult } from '@/engine'
 import { FocusShell, ModePill, ProgressDots, SunButton, focusText } from '@/components/learner/FocusShell'
-import { Check, CircleCheck } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { LearnerPage } from '@/components/layout/LearnerPage'
-import { Cta, Pulse, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
+import { Cta, Pulse, SlowNote, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
 import '@/styles/learner-pages.css'
 import { SectionCelebrationCard } from '@/components/learner/journey/SectionCelebration'
 import { markSectionCelebrated, newlyCompletedSection, readCelebrated } from '@/lib/sectionCelebrated'
@@ -145,7 +145,7 @@ export const LearnPath = () => {
   const gradeNum = parseGradeNumber(userGrade)
   const young = !(gradeNum >= 3)
   const [phase, setPhase] = useState<Phase>('loading')
-  const [error, setError] = useState('')
+  const [, setError] = useState('')
   const [activity, setActivity] = useState<Activity | null>(null)
   const [round, setRound] = useState(0)
   const [result, setResult] = useState<Result | null>(null)
@@ -364,18 +364,19 @@ export const LearnPath = () => {
               <Pulse style={{ height: 30, width: '45%' }} />
               <Pulse style={{ height: 220, borderRadius: 26 }} />
               <Pulse style={{ height: 56, width: 220, borderRadius: 18 }} />
+              <SlowNote />
             </div>
           ) : null}
 
           {phase === 'error' ? (
-            <StateError title="Oops, let's try that again." text={error} onRetry={() => void (saveFailed ? finishItems() : load())} />
+            <StateError onRetry={() => void (saveFailed ? finishItems() : load())} />
           ) : null}
 
           {phase === 'none' ? (
             <StateEmpty
-              icon={CircleCheck}
-              title="You've finished everything for now"
-              text="Great work! Come back soon for more."
+              art="flag"
+              title="You've done everything for now!"
+              text="New lessons are coming."
               action={{ label: 'Back to home', to: '/learner' }}
             />
           ) : null}
