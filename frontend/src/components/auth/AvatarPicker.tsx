@@ -33,10 +33,10 @@ interface AvatarPickerProps {
 export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSelect }) => {
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-semibold text-slate-700">Choose Profile Avatar</label>
+      <span className="block text-[13px] font-semibold text-[#14111F]">Choose avatar</span>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {AVATAR_GROUPS.map((group) => (
-          <div key={group.career} className="rounded-3xl bg-slate-50 p-2 text-center">
+          <div key={group.career} className="rounded-[14px] bg-[#F2F1F6] p-2 text-center">
             <div className="flex justify-center gap-1.5">
               {group.options.map((avatar) => {
                 const isSelected = resolveAvatarId(selectedAvatar) === avatar.id
@@ -50,13 +50,13 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSe
                     whileHover={{ y: -3 }}
                     whileTap={{ scale: 0.96 }}
                     onClick={() => onSelect(avatar.id)}
-                    className={`relative rounded-3xl border-2 p-0.5 transition-all cursor-pointer bg-white ${
-                      isSelected ? 'border-emerald-600 shadow-md' : 'border-transparent opacity-90 hover:opacity-100'
+                    className={`relative rounded-[30%] border-[3px] p-0.5 transition-all cursor-pointer bg-white focus-visible:outline-3 focus-visible:outline-[#038A43] focus-visible:outline-offset-2 ${
+                      isSelected ? 'border-[#05BE55]' : 'border-transparent opacity-90 hover:opacity-100'
                     }`}
                   >
                     <Avatar id={avatar.id} size={64} />
                     {isSelected && (
-                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 text-white rounded-full flex items-center justify-center shadow">
+                      <div className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-[#05BE55] text-[#14111F] rounded-full flex items-center justify-center">
                         <Check className="w-3 h-3 stroke-[3]" />
                       </div>
                     )}
@@ -64,7 +64,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSe
                 )
               })}
             </div>
-            <span className="block text-[11px] font-bold text-slate-700 mt-1">{group.label}</span>
+            <span className="block text-xs font-semibold text-[#14111F] mt-1">{group.label}</span>
           </div>
         ))}
       </div>

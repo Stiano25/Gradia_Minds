@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertCircle, Loader2, Printer, Settings } from 'lucide-react'
+import { Check, CircleAlert, Loader2, Plus, Printer, TrendingUp, type LucideIcon } from 'lucide-react'
 import { api, type ParentWeeklyReport } from '@/lib/api'
-import { useAuthStore } from '@/store/useAuthStore'
 import type { ParentChild } from '@/types'
+import { Avatar } from '@/components/avatars'
+import { BandActions, BandTitle } from '@/components/parent/BandSlots'
 
 type Language = 'en' | 'sw'
 
@@ -38,6 +39,11 @@ const COPY = {
     noAction: 'No action to do this week.',
     loadError: 'Could not load this child’s report.',
     noChildren: 'Add a child in Family settings to see their weekly report.',
+    noChildrenTitle: 'No children yet',
+    addChild: 'Add a child',
+    tryAgain: 'Try again',
+    grade: 'Grade',
+    practiceLabel: 'Days practised',
   },
   sw: {
     portal: 'Ripoti ya mzazi',
@@ -69,6 +75,11 @@ const COPY = {
     noAction: 'Hakuna jambo la kufanya wiki hii.',
     loadError: 'Ripoti ya mtoto huyu haikuweza kupakiwa.',
     noChildren: 'Ongeza mtoto katika Mipangilio ya familia kuona ripoti yake ya wiki.',
+    noChildrenTitle: 'Bado hakuna mtoto',
+    addChild: 'Ongeza mtoto',
+    tryAgain: 'Jaribu tena',
+    grade: 'Darasa',
+    practiceLabel: 'Siku za mazoezi',
   },
 } as const
 
@@ -96,10 +107,28 @@ const joinNames = (names: string[]) => {
   return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 }
 
-const statusColor = (status: ParentWeeklyReport['families'][number]['status']) => {
-  if (status === 'likely_gap') return 'bg-amber-500'
-  if (status === 'on_track') return 'bg-emerald-600'
-  return 'bg-slate-400'
+const statusLook = (
+  status: ParentWeeklyReport['families'][number]['status'],
+): { Icon: LucideIcon; className: string } => {
+  if (status === 'likely_gap') return { Icon: CircleAlert, className: 'is-gap' }
+  if (status === 'on_track') return { Icon: Check, className: 'is-ok' }
+  return { Icon: TrendingUp, className: 'is-none' }
+}
+
+/** Seven dots: filled for days practised, a yellow ring on the target day count. */
+const WeekStrip = ({ days, target, label }: { days: number; target: number; label: string }) => {
+  const filled = Math.max(0, Math.min(7, days))
+  const targetIndex = Math.max(1, Math.min(7, target)) - 1
+  return (
+    <div className="gp-dots" role="img" aria-label={label}>
+      {Array.from({ length: 7 }, (_, index) => (
+        <span
+          key={index}
+          className={`gp-dot ${index < filled ? 'is-on' : ''} ${index === targetIndex ? 'is-target' : ''}`}
+        />
+      ))}
+    </div>
+  )
 }
 
 const familyStatusText = (
@@ -155,7 +184,7 @@ const familyDetails = (
 }
 
 export const ParentDashboard = () => {
-  const user = useAuthStore((state) => state.user)
+  const [avatars, setAvatars] = useState<Record<string, string>>({})
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en'
     return localStorage.getItem('parent-report-language') === 'sw' ? 'sw' : 'en'
@@ -207,6 +236,21 @@ export const ParentDashboard = () => {
     void loadChildren()
   }, [])
 
+  // The report data has no avatar, so read the family profiles once for the picture only.
+  // If this fails the child just shows the neutral avatar.
+  useEffect(() => {
+    let active = true
+    api.profiles.getProfiles()
+      .then((data) => {
+        if (!active) return
+        setAvatars(Object.fromEntries((data.children || []).flatMap((profile) => (
+          profile.avatar ? [[profile.id, profile.avatar]] : []
+        ))))
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
+
   const answerAction = async (childId: string, response: 'we_did_it' | 'not_yet') => {
     setSavingAction(childId)
     setError(null)
@@ -221,119 +265,169 @@ export const ParentDashboard = () => {
     }
   }
 
+  const showEmpty = !loading && children.length === 0 && !error
+
   return (
-    <main className="mx-auto min-h-screen max-w-5xl space-y-5 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm font-bold text-emerald-800">{copy.portal}</p>
-          <h1 className="text-3xl font-black text-slate-950">{copy.heading}</h1>
-          <p className="mt-1 text-slate-600">{user?.name ? `${user.name}` : ''}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
-          <div className="flex items-center rounded-xl border border-slate-200 p-1" aria-label={copy.language}>
-            <button type="button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')} className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${language === 'en' ? 'bg-emerald-100 text-emerald-900' : 'text-slate-700'}`}>
-              {copy.english}
-            </button>
-            <button type="button" aria-pressed={language === 'sw'} onClick={() => setLanguage('sw')} className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${language === 'sw' ? 'bg-emerald-100 text-emerald-900' : 'text-slate-700'}`}>
-              {copy.kiswahili}
-            </button>
-          </div>
-          <Link to="/parent/settings" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-800">
-            <Settings className="h-4 w-4" /> {copy.familySettings}
-          </Link>
-          <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 text-sm font-semibold text-slate-800">
-            <Printer className="h-4 w-4" /> {copy.print}
+    <>
+      <BandTitle eyebrow={copy.portal}>{copy.heading}</BandTitle>
+      <BandActions>
+        <div className="gp-lang" role="group" aria-label={copy.language}>
+          <button type="button" aria-pressed={language === 'en'} aria-label={copy.english} lang="en" onClick={() => setLanguage('en')}>
+            EN
+          </button>
+          <button type="button" aria-pressed={language === 'sw'} aria-label={copy.kiswahili} lang="sw" onClick={() => setLanguage('sw')}>
+            SW
           </button>
         </div>
-      </header>
+        <button type="button" onClick={() => window.print()} className="gp-btn gp-btn-onband" aria-label={copy.print}>
+          <Printer className="h-4 w-4" aria-hidden />
+          <span className="hidden sm:inline">{copy.print}</span>
+        </button>
+      </BandActions>
 
-      {error && (
-        <div role="alert" className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">
-          <AlertCircle className="h-4 w-4 shrink-0" /> {error}
-        </div>
-      )}
+      <div className="gp-page space-y-5">
+        <h2 className="gp-h hidden text-3xl print:block">{copy.heading}</h2>
 
-      {loading ? (
-        <div className="flex justify-center p-12"><Loader2 className="h-8 w-8 animate-spin text-emerald-700" /></div>
-      ) : children.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">{copy.noChildren}</div>
-      ) : (
-        <section aria-label={copy.heading} className="space-y-5">
-          {children.map((child) => {
-            const report = reports[child.id]
-            const details = familyDetails(report?.families || [], language)
-            const childName = report?.child.name || child.name
-            return (
-              <article key={child.id} className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                <header className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-baseline sm:justify-between">
-                  <h2 className="text-2xl font-black text-slate-950">{childName}</h2>
-                  <p className="font-semibold text-slate-600">{language === 'en' ? 'Grade' : 'Darasa'} {child.grade || '—'}</p>
-                </header>
+        {error && (
+          <div role="alert" className="gp-notice">
+            <CircleAlert className="gp-notice-ico h-5 w-5" aria-hidden />
+            <span className="min-w-0 flex-1">{error}</span>
+            <button type="button" onClick={() => void loadChildren()} className="gp-btn gp-btn-ink print:hidden">
+              {copy.tryAgain}
+            </button>
+          </div>
+        )}
 
-                {reportErrors[child.id] ? (
-                  <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-800">{copy.loadError}</p>
-                ) : loadingReports && !report ? (
-                  <div className="flex items-center gap-2 py-4 text-slate-600"><Loader2 className="h-5 w-5 animate-spin" /> {copy.heading}…</div>
-                ) : report ? (
-                  <>
-                    <section className="space-y-3">
-                      {report.families.length ? (
+        {loading ? (
+          <div className="space-y-5" aria-busy="true" aria-live="polite">
+            {[0, 1].map((key) => (
+              <div key={key} className="gp-panel flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
+                <div className="gp-pulse h-24 w-24 shrink-0 rounded-[30%]" />
+                <div className="flex-1 space-y-3">
+                  <div className="gp-pulse h-7 w-48 max-w-full" />
+                  <div className="gp-pulse h-5 w-3/4" />
+                  <div className="gp-pulse h-5 w-1/2" />
+                  <div className="gp-pulse h-20 w-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : showEmpty ? (
+          <Link to="/profiles" className="gp-addtile">
+            <span className="gp-addtile-plus"><Plus className="h-7 w-7" aria-hidden /></span>
+            <span>
+              <span className="gp-h block text-xl">{copy.noChildrenTitle}</span>
+              <span className="mt-1 block text-[15px] text-[#4A465C]">{copy.noChildren}</span>
+              <span className="mt-1 block text-[15px] font-semibold text-[#038A43]">{copy.addChild}</span>
+            </span>
+          </Link>
+        ) : (
+          <section aria-label={copy.heading} className="space-y-5">
+            {children.map((child) => {
+              const report = reports[child.id]
+              const details = familyDetails(report?.families || [], language)
+              const childName = report?.child.name || child.name
+              return (
+                <article key={child.id} className="gp-panel p-5 sm:p-6">
+                  <div className="flex flex-col gap-5 md:flex-row md:gap-8">
+                    <div className="flex items-center gap-4 md:w-40 md:shrink-0 md:flex-col md:items-start md:gap-3">
+                      <span className="gp-avtile">
+                        <Avatar id={avatars[child.id]} name={childName} size={96} />
+                      </span>
+                      <div className="min-w-0">
+                        <h2 className="gp-h text-2xl leading-tight">{childName}</h2>
+                        <p className="gp-pill mt-1">{copy.grade} {child.grade || '—'}</p>
+                      </div>
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-5">
+                      {reportErrors[child.id] ? (
+                        <p role="alert" className="gp-notice">
+                          <CircleAlert className="gp-notice-ico h-5 w-5" aria-hidden />
+                          {copy.loadError}
+                        </p>
+                      ) : loadingReports && !report ? (
+                        <div className="space-y-3" aria-busy="true">
+                          <div className="gp-pulse h-6 w-2/3" />
+                          <div className="gp-pulse h-5 w-1/2" />
+                          <div className="gp-pulse h-24 w-full" />
+                        </div>
+                      ) : report ? (
                         <>
-                          <p className="font-semibold text-slate-800">
-                            {childFamiliesSummary(childName, report.families, language, details.visible.length)}
-                          </p>
-                          <ul className="space-y-2">
-                            {details.visible.map((family) => (
-                              <li key={family.familyId} className="flex items-start gap-2 text-slate-800">
-                                <span aria-hidden="true" className={`mt-1.5 h-3 w-3 shrink-0 rounded-full ${statusColor(family.status)}`} />
-                                <span>
-                                  <b>{language === 'sw' ? family.familyNameSw : family.familyName}:</b>{' '}
-                                  {familyStatusText(family, language)}
-                                </span>
-                              </li>
-                            ))}
-                            {details.remainder && <li className="pl-5 text-sm text-slate-600">{details.remainder}</li>}
-                          </ul>
-                        </>
-                      ) : (
-                        <p className="text-slate-700">{copy.noPractice}</p>
-                      )}
-                      <p className="font-semibold text-slate-700">{copy.practiceDays(report.practiceDays, report.targetDays)}</p>
-                    </section>
+                          <section className="space-y-3">
+                            <h3 className="gp-h text-[15px] uppercase tracking-wide text-[#4A465C]">{copy.heading}</h3>
+                            <WeekStrip
+                              days={report.practiceDays}
+                              target={report.targetDays}
+                              label={copy.practiceDays(report.practiceDays, report.targetDays)}
+                            />
+                            <p className="text-[15px] font-medium">{copy.practiceDays(report.practiceDays, report.targetDays)}</p>
+                          </section>
 
-                    <section className="rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 sm:p-5">
-                      <h3 className="font-bold text-amber-950">{copy.actionHeading}</h3>
-                      {report.action ? (
-                        <>
-                          <p className="mt-2 text-lg font-semibold leading-relaxed text-slate-900">
-                            {report.action.text[language]}
-                          </p>
-                          {!report.action.response ? (
-                            <div className="mt-4 flex flex-wrap gap-3">
-                              <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'we_did_it')} className="min-h-11 rounded-xl bg-emerald-700 px-5 font-bold text-white disabled:opacity-50">
-                                {savingAction === child.id ? <Loader2 className="inline h-4 w-4 animate-spin" /> : copy.weDidIt}
-                              </button>
-                              <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'not_yet')} className="min-h-11 rounded-xl border border-slate-300 bg-white px-5 font-bold text-slate-800 disabled:opacity-50">
-                                {copy.notYet}
-                              </button>
-                            </div>
-                          ) : (
-                            <p className="mt-3 text-sm font-medium text-slate-700">
-                              {report.action.response === 'we_did_it' ? copy.didItMessage : copy.notYetMessage}
-                            </p>
-                          )}
+                          <section className="space-y-3">
+                            {report.families.length ? (
+                              <>
+                                <p className="text-[17px] font-medium leading-snug">
+                                  {childFamiliesSummary(childName, report.families, language, details.visible.length)}
+                                </p>
+                                <ul className="space-y-2.5">
+                                  {details.visible.map((family) => {
+                                    const { Icon, className } = statusLook(family.status)
+                                    return (
+                                      <li key={family.familyId} className="gp-status">
+                                        <span aria-hidden="true" className={`gp-status-ico ${className}`}>
+                                          <Icon className="h-4 w-4" strokeWidth={2.5} />
+                                        </span>
+                                        <span className="pt-0.5 text-[15px] leading-snug">
+                                          <b className="font-semibold">{language === 'sw' ? family.familyNameSw : family.familyName}:</b>{' '}
+                                          {familyStatusText(family, language)}
+                                        </span>
+                                      </li>
+                                    )
+                                  })}
+                                  {details.remainder && <li className="pl-9 text-sm text-[#4A465C]">{details.remainder}</li>}
+                                </ul>
+                              </>
+                            ) : (
+                              <p className="text-[15px] text-[#4A465C]">{copy.noPractice}</p>
+                            )}
+                          </section>
+
+                          <section className="gp-sunny">
+                            <h3 className="gp-h text-[13px] uppercase tracking-wider">{copy.actionHeading}</h3>
+                            {report.action ? (
+                              <>
+                                <p className="gp-sunny-ask gp-hand">{report.action.text[language]}</p>
+                                {!report.action.response ? (
+                                  <div className="mt-4 flex flex-wrap gap-3">
+                                    <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'we_did_it')} className="gp-btn gp-btn-white">
+                                      {savingAction === child.id ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden />}
+                                      {copy.weDidIt}
+                                    </button>
+                                    <button type="button" disabled={savingAction === child.id} onClick={() => void answerAction(child.id, 'not_yet')} className="gp-btn gp-btn-white">
+                                      {copy.notYet}
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <p className="mt-3 text-[15px] font-medium">
+                                    {report.action.response === 'we_did_it' ? copy.didItMessage : copy.notYetMessage}
+                                  </p>
+                                )}
+                              </>
+                            ) : (
+                              <p className="mt-2 text-[15px]">{copy.noAction}</p>
+                            )}
+                          </section>
                         </>
-                      ) : (
-                        <p className="mt-2 text-slate-700">{copy.noAction}</p>
-                      )}
-                    </section>
-                  </>
-                ) : null}
-              </article>
-            )
-          })}
-        </section>
-      )}
-    </main>
+                      ) : null}
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </section>
+        )}
+      </div>
+    </>
   )
 }

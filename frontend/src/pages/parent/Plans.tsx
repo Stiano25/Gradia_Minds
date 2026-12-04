@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
-import { ArrowLeft, CheckCircle2, Clock3, CreditCard, LoaderCircle, Smartphone } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { BadgeCheck, Check, CircleAlert, Clock3, LoaderCircle, Smartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
+import { BandTitle } from '@/components/parent/BandSlots'
 
 type PaymentState = 'selecting' | 'waiting' | 'success' | 'failed'
 
@@ -11,13 +12,15 @@ const formatDate = (date: string) =>
   new Intl.DateTimeFormat('en-KE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date))
 
 const confettiPieces = [
-  ['8%', '#22c55e'], ['18%', '#f59e0b'], ['28%', '#6366f1'], ['40%', '#ec4899'],
-  ['52%', '#06b6d4'], ['64%', '#f97316'], ['76%', '#a855f7'], ['88%', '#84cc16'],
-  ['14%', '#f43f5e'], ['34%', '#0ea5e9'], ['58%', '#eab308'], ['82%', '#14b8a6'],
+  ['8%', '#05BE55'], ['18%', '#FFC81E'], ['28%', '#14111F'], ['40%', '#05BE55'],
+  ['52%', '#FFC81E'], ['64%', '#038A43'], ['76%', '#FFC81E'], ['88%', '#05BE55'],
+  ['14%', '#038A43'], ['34%', '#FFC81E'], ['58%', '#14111F'], ['82%', '#05BE55'],
 ]
 
 export const Plans = () => {
   const { accountUser, user } = useAuthStore()
+  const reduceMotion = useReducedMotion()
+  const payFormRef = useRef<HTMLFormElement | null>(null)
   const [plans, setPlans] = useState<PaymentPlan[]>([])
   const [selectedPlan, setSelectedPlan] = useState<PaymentPlan | null>(null)
   const [phone, setPhone] = useState(accountUser?.phone || user?.phone || '')
@@ -111,6 +114,21 @@ export const Plans = () => {
     return savings
   }, [plans])
 
+  // The plan with the biggest saving is the one we point out.
+  const recommendedId = useMemo(() => {
+    let best: { id: string; percent: number } | null = null
+    monthlySavings.forEach((percent, id) => {
+      if (!best || percent > best.percent) best = { id, percent }
+    })
+    return (best as { id: string } | null)?.id ?? null
+  }, [monthlySavings])
+
+  useEffect(() => {
+    if (selectedPlan) {
+      payFormRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' })
+    }
+  }, [selectedPlan, reduceMotion])
+
   const beginPayment = async (event: React.FormEvent) => {
     event.preventDefault()
     if (!selectedPlan) return
@@ -155,190 +173,206 @@ export const Plans = () => {
   }
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-slate-800 pb-16">
-      <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 py-4 px-5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link to="/parent/settings" className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-indigo-600">
-            <ArrowLeft className="w-4 h-4" /> Family settings
-          </Link>
-          <span className="text-sm font-extrabold text-slate-800">EduVibe payments</span>
-        </div>
-      </header>
+    <>
+      <BandTitle eyebrow="Gradia payments">Choose a family plan</BandTitle>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
-        <section>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900">Choose a family plan</h1>
-          <p className="mt-1 text-sm text-slate-600">Pay securely with M-Pesa to keep learning.</p>
-        </section>
+      <div className="gp-page space-y-6">
+        <p className="text-[15px] text-[#4A465C]">Pay securely with M-Pesa to keep learning.</p>
 
         {subscription && (
-          <section className="rounded-2xl border border-indigo-100 bg-indigo-50 p-4 flex flex-wrap items-center justify-between gap-3">
+          <section className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#E7F9EE] p-4">
             <div>
-              <p className="font-bold text-indigo-950">
+              <p className="font-semibold">
                 Current access: {subscription.status === 'active' ? 'Active' : subscription.status}
                 {subscription.plan?.name ? ` · ${subscription.plan.name}` : subscription.is_trial ? ' · Free trial' : ''}
               </p>
-              <p className="text-sm text-indigo-800">
+              <p className="text-[14px] text-[#4A465C]">
                 {subscription.status === 'active' ? 'Expires' : 'Ended'} {formatDate(subscription.ends_at)}
               </p>
             </div>
-            {subscription.status === 'active' && <CheckCircle2 className="w-6 h-6 text-emerald-600" />}
+            {subscription.status === 'active' && <BadgeCheck className="h-7 w-7 text-[#038A43]" aria-hidden />}
           </section>
         )}
 
-        {error && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{error}</div>}
+        {error && (
+          <div role="alert" className="gp-notice">
+            <CircleAlert className="gp-notice-ico h-5 w-5" aria-hidden />
+            <span className="min-w-0 flex-1">{error}</span>
+          </div>
+        )}
 
         {paymentState === 'success' ? (
-          <section className="relative overflow-hidden rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-sm">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-28 overflow-hidden" aria-hidden="true">
-              {confettiPieces.map(([left, color], index) => (
-                <motion.span
-                  key={`${left}-${color}`}
-                  className="absolute top-0 h-3 w-2 rounded-sm"
-                  style={{ left, backgroundColor: color }}
-                  initial={{ y: -16, rotate: 0, opacity: 1 }}
-                  animate={{ y: 120, rotate: 360 + index * 30, opacity: 0 }}
-                  transition={{ duration: 1.4, delay: index * 0.06, repeat: 1 }}
-                />
-              ))}
-            </div>
-            <CheckCircle2 className="relative mx-auto h-14 w-14 text-emerald-600" />
-            <h2 className="mt-4 text-2xl font-black text-slate-900">Payment confirmed!</h2>
-            <p className="mt-2 text-sm text-slate-600">
+          <section className="gp-panel relative overflow-hidden p-8 text-center">
+            {!reduceMotion && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-28 overflow-hidden" aria-hidden="true">
+                {confettiPieces.map(([left, color], index) => (
+                  <motion.span
+                    key={`${left}-${color}-${index}`}
+                    className="absolute top-0 h-3 w-2 rounded-sm"
+                    style={{ left, backgroundColor: color }}
+                    initial={{ y: -16, opacity: 1 }}
+                    animate={{ y: 120, opacity: 0 }}
+                    transition={{ duration: 1.4, delay: index * 0.06, repeat: 1 }}
+                  />
+                ))}
+              </div>
+            )}
+            <BadgeCheck className="relative mx-auto h-14 w-14 text-[#05BE55]" aria-hidden />
+            <h2 className="gp-h mt-4 text-2xl">Payment confirmed</h2>
+            <p className="mt-2 text-[15px] text-[#4A465C]">
               {subscription?.plan?.name || selectedPlan?.name || 'Your plan'} is ready.
             </p>
             {subscription && (
-              <p className="mt-1 text-sm font-semibold text-slate-700">
+              <p className="mt-1 text-[15px] font-semibold">
                 Access until {formatDate(subscription.ends_at)}
               </p>
             )}
-            <Link to="/parent/settings" className="mt-6 inline-flex rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700">
+            <Link to="/parent/settings" className="gp-btn gp-btn-ink mt-6">
               Back to family settings
             </Link>
           </section>
         ) : paymentState === 'waiting' ? (
-          <section className="rounded-3xl border border-indigo-100 bg-white p-7 sm:p-10 text-center shadow-sm">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
-              <Smartphone className="h-8 w-8" />
+          <section className="gp-panel p-7 text-center sm:p-10">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[30%] bg-[#E7F9EE] text-[#038A43]">
+              <Smartphone className="h-8 w-8" aria-hidden />
             </div>
-            <h2 className="mt-5 text-2xl font-black text-slate-900">Check your phone</h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Enter your M-Pesa PIN on the prompt sent to <strong>{phone}</strong>.
+            <h2 className="gp-h mt-5 text-2xl">Check your phone</h2>
+            <p className="mt-2 text-[15px] text-[#4A465C]">
+              Enter your M-Pesa PIN on the prompt sent to <strong className="text-[#14111F]">{phone}</strong>.
             </p>
-            <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-indigo-700">
-              <LoaderCircle className="h-4 w-4 animate-spin" /> Waiting for confirmation
+            <div className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#038A43]">
+              <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> Waiting for confirmation
             </div>
-            {pollMessage && <p role="status" className="mt-3 text-sm text-amber-700">{pollMessage}</p>}
-            <button type="button" onClick={retryPayment} className="mt-6 block mx-auto text-sm font-bold text-slate-500 hover:text-slate-800">
+            {pollMessage && <p role="status" className="mt-3 text-[14px] text-[#7A5C07]">{pollMessage}</p>}
+            <button type="button" onClick={retryPayment} className="gp-btn gp-btn-quiet mx-auto mt-6">
               Back to plan selection
             </button>
           </section>
         ) : paymentState === 'failed' ? (
-          <section className="rounded-3xl border border-rose-200 bg-white p-7 text-center shadow-sm">
-            <Clock3 className="mx-auto h-12 w-12 text-rose-500" />
-            <h2 className="mt-4 text-xl font-black text-slate-900">Payment not completed</h2>
-            <p role="alert" className="mt-2 text-sm text-rose-700">{pollMessage}</p>
-            <button type="button" onClick={retryPayment} className="mt-5 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700">
+          <section className="gp-panel p-7 text-center">
+            <Clock3 className="mx-auto h-12 w-12 text-[#A8232F]" aria-hidden />
+            <h2 className="gp-h mt-4 text-xl">Payment not completed</h2>
+            <p role="alert" className="mt-2 text-[15px] text-[#A8232F]">{pollMessage}</p>
+            <button type="button" onClick={retryPayment} className="gp-btn gp-btn-ink mt-5">
               Try again
             </button>
           </section>
         ) : (
           <>
             {loadingPlans ? (
-              <p className="py-8 text-center text-sm text-slate-500">Loading plans…</p>
+              <div className="gp-plans" aria-busy="true">
+                {[0, 1, 2].map((key) => <div key={key} className="gp-pulse h-64" />)}
+              </div>
             ) : plans.length === 0 ? (
-              <p className="rounded-2xl bg-white p-6 text-sm text-slate-600">No plans are available right now.</p>
+              <p className="gp-panel p-6 text-[15px] text-[#4A465C]">No plans are available right now.</p>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="gp-plans">
                 {plans.map((plan) => {
                   const saving = monthlySavings.get(plan.id)
                   const isSelected = selectedPlan?.id === plan.id
+                  const isRecommended = recommendedId === plan.id
                   const unavailable = plan.per_child && childrenCount < 1
                   const totalPrice = plan.amount_kes * (plan.per_child ? childrenCount : 1)
                   return (
-                    <button
-                      type="button"
+                    <article
                       key={plan.id}
-                      onClick={() => setSelectedPlan(plan)}
-                      aria-pressed={isSelected}
-                      disabled={unavailable}
-                      className={`relative rounded-2xl border-2 bg-white p-5 text-left shadow-sm transition disabled:cursor-not-allowed disabled:opacity-60 ${
-                        isSelected ? 'border-indigo-600 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-indigo-300'
-                      }`}
+                      className={`gp-plan ${isRecommended ? 'is-rec' : ''} ${isSelected ? 'is-picked' : ''}`}
                     >
-                      {saving && (
-                        <span className="absolute right-4 top-4 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
-                          Save {saving}% vs weekly
-                        </span>
+                      {isRecommended && (
+                        <p className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#038A43]">
+                          <BadgeCheck className="h-5 w-5" aria-hidden /> Best value
+                        </p>
                       )}
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                        <CreditCard className="h-5 w-5" />
-                      </span>
-                      <h2 className="mt-4 font-extrabold text-slate-900">{plan.name}</h2>
-                      <p className="mt-1 text-sm text-slate-500">{plan.period_days} days</p>
-                      <p className="mt-4 text-2xl font-black text-slate-900">
-                        KSh {plan.amount_kes.toLocaleString('en-KE')}
-                        <span className="ml-1 text-xs font-semibold text-slate-500">
+                      <h2 className="gp-h text-xl">{plan.name}</h2>
+                      <p className="mt-1 text-[14px] text-[#4A465C]">{plan.period_days} days</p>
+                      <p className="gp-price mt-5">
+                        <span className="mr-1 text-base font-semibold text-[#4A465C]">KSh</span>
+                        {plan.amount_kes.toLocaleString('en-KE')}
+                        <span className="ml-1.5 text-sm font-normal text-[#4A465C]">
                           / {plan.per_child ? 'child' : 'family'}
                         </span>
                       </p>
-                      {plan.per_child && (
-                        <p className="mt-2 text-xs text-slate-500">
-                          {unavailable
-                            ? 'Add a child profile to choose this plan.'
-                            : `KSh ${totalPrice.toLocaleString('en-KE')} total for ${childrenCount} ${childrenCount === 1 ? 'child' : 'children'}.`}
-                        </p>
-                      )}
-                    </button>
+                      <ul className="gp-feat">
+                        <li><Check className="h-4 w-4" strokeWidth={3} aria-hidden />{plan.period_days} days of access</li>
+                        <li>
+                          <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+                          {plan.per_child ? 'Priced for each child' : 'One price for the whole family'}
+                        </li>
+                        {saving && (
+                          <li><Check className="h-4 w-4" strokeWidth={3} aria-hidden />Save {saving}% vs weekly</li>
+                        )}
+                        {plan.per_child && (
+                          <li>
+                            <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+                            {unavailable
+                              ? 'Add a child profile to choose this plan.'
+                              : `KSh ${totalPrice.toLocaleString('en-KE')} total for ${childrenCount} ${childrenCount === 1 ? 'child' : 'children'}`}
+                          </li>
+                        )}
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPlan(plan)}
+                        aria-pressed={isSelected}
+                        disabled={unavailable}
+                        className="gp-btn gp-btn-ink mt-auto w-full"
+                      >
+                        {isSelected ? 'Chosen' : 'Choose'}
+                        <span className="sr-only"> {plan.name}</span>
+                      </button>
+                    </article>
                   )
                 })}
               </div>
             )}
 
             {selectedPlan && (
-              <form onSubmit={beginPayment} className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4">
+              <form ref={payFormRef} onSubmit={beginPayment} className="gp-panel space-y-4 p-5 sm:p-6">
                 <div>
-                  <h2 className="font-extrabold text-slate-900">Pay with M-Pesa</h2>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <h2 className="gp-h text-xl">Pay with M-Pesa</h2>
+                  <p className="mt-1 text-[15px] text-[#4A465C]">
                     {selectedPlan.name} · KSh {
                       (selectedPlan.amount_kes * (selectedPlan.per_child ? childrenCount : 1)).toLocaleString('en-KE')
                     } total
                     {selectedPlan.per_child ? ` (${selectedPlan.amount_kes.toLocaleString('en-KE')} per child)` : ''}
                   </p>
                 </div>
-                <label className="block text-sm font-semibold text-slate-700">
-                  M-Pesa phone number
+                <div>
+                  <label htmlFor="mpesa-phone" className="gp-label">M-Pesa phone number</label>
                   <input
+                    id="mpesa-phone"
                     type="tel"
                     autoComplete="tel"
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
                     placeholder="0712 345 678"
                     required
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="gp-input"
                   />
-                </label>
+                </div>
                 <button
                   type="submit"
                   disabled={startingPayment || !phone.trim()}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 font-bold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="gp-btn gp-btn-green w-full"
                 >
-                  {startingPayment ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Smartphone className="h-4 w-4" />}
+                  {startingPayment ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden /> : <Smartphone className="h-4 w-4" aria-hidden />}
                   {startingPayment ? 'Sending request…' : 'Pay with M-Pesa'}
                 </button>
               </form>
             )}
 
-            <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-              <h2 className="font-bold text-amber-950">One-day free trial</h2>
-              <p className="mt-1 text-sm text-amber-900">
-                Activate your family’s free trial once. It is separate from pilot access.
-              </p>
+            <section className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E0EC] pt-6">
+              <div className="max-w-xl">
+                <h2 className="gp-h text-lg">One-day free trial</h2>
+                <p className="mt-1 text-[14px] text-[#4A465C]">
+                  Try Gradia for a day. You can use it once. It is separate from pilot access.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => void activateTrial()}
                 disabled={activatingTrial}
-                className="mt-3 rounded-xl border border-amber-300 bg-white px-4 py-2.5 text-sm font-bold text-amber-900 hover:bg-amber-100 disabled:opacity-50"
+                className="gp-btn gp-btn-outline"
               >
                 {activatingTrial ? 'Activating…' : 'Activate free trial'}
               </button>
@@ -346,7 +380,7 @@ export const Plans = () => {
           </>
         )}
       </div>
-    </main>
+    </>
   )
 }
 
