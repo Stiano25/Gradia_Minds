@@ -1,15 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ListNumbers, PencilSimple, WarningCircle } from '@phosphor-icons/react'
+import { ArrowRight, CircleAlert, CircleHelp, Check, ListOrdered, Pencil, PenLine, Star, X } from 'lucide-react'
+import { Avatar } from '@/components/avatars'
+import { useAuthStore } from '@/store/useAuthStore'
 import { AnswerInput } from './AnswerInput'
+import { CorrectSheet, SheetNext } from './FeedbackSheet'
+import { QuestionPaper } from './QuestionPaper'
+import { splitDigits } from './handwritten'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
 import { MathText } from './MathText'
 import { SignedMath } from './signedMath'
 import { IDoScreens } from './IDoScreens'
 import { RouteLine } from './RouteLine'
-import { GlossLine, HearButton, plainInstruction } from './ReadAid'
+import { GlossLine } from './ReadAid'
 import './tile.css'
+import './player.css'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
@@ -25,24 +31,54 @@ interface Props {
   loadMs?: number | null
 }
 
-const primary =
-  'h-12 w-full rounded-xl bg-[#05BE55] px-4 font-heading text-base font-bold text-white shadow-[0_4px_0_#038A43] active:translate-y-[3px] active:shadow-[0_1px_0_#038A43]'
-const secondary =
-  'h-12 w-full rounded-xl border-2 border-[#05BE55] bg-white px-4 font-heading text-base font-bold text-[#038A43] flex items-center justify-center'
+const primary = 'tl-btn'
+const secondary = 'tl-btn alt'
 
 const BAND_LABEL = { easy: 'Easy', standard: 'Standard', exam: 'Exam-style' } as const
 
-function FeedbackBox({ f }: { f: Feedback | null }) {
+/** What the right-answer sheet shows as its buttons. */
+interface Cta {
+  label: string
+  onClick: () => void
+  extra?: { label: string; onClick: () => void }
+}
+
+/**
+ * Feedback under the answer box.
+ * Right: the green bottom sheet (with the Next button inside it). Wrong: the same sheet language in ink and warm yellow,
+ * with the teacher's handwritten lead, the step pill and "Have another go" kept as they were.
+ */
+function FeedbackBox({ f, streak, cta }: { f: Feedback | null; streak: number; cta: Cta | null }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (f) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
   }, [f])
   if (!f) return null
+  if (f.kind === 'correct') {
+    return (
+      <div ref={ref}>
+        <CorrectSheet streak={streak}>
+          {cta && <SheetNext label={cta.label} onClick={cta.onClick} />}
+          {cta?.extra && (
+            <button type="button" className="tl-yes-ghost" onClick={cta.extra.onClick}>
+              {cta.extra.label}
+            </button>
+          )}
+        </CorrectSheet>
+      </div>
+    )
+  }
+  const grain = (
+    <span className="tl-sheet-bg" aria-hidden="true">
+      <span className="tl-sheet-grain" />
+    </span>
+  )
   if (f.kind === 'wrong' && f.lead) {
     const L = f.lead
     const ink = { textAlign: 'center' as const, transform: 'none', color: '#14111F' }
     return (
-      <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} className="mt-1 text-center">
+      <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} className="tl-sheet-no">
+        {grain}
         <svg width="46" height="36" viewBox="0 0 46 36" aria-hidden="true" className="mx-auto block">
           <g className="tl-annog">
             <path d="M23 34 C 23 26, 23 16, 23 6" />
@@ -56,29 +92,24 @@ function FeedbackBox({ f }: { f: Feedback | null }) {
         )}
         {L.stepNo !== null && (
           <div className="my-1 flex justify-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
-              <ListNumbers size={18} weight="bold" aria-hidden />
+            <span className="tl-step-pill">
+              <ListOrdered size={18} strokeWidth={2.6} aria-hidden />
               Step {L.stepNo}
             </span>
           </div>
         )}
         <p className="tl-note" style={{ ...ink, fontSize: '1.7rem' }}><MathText text={L.nudge} /></p>
         <p className="tl-note mt-1 flex items-center justify-center gap-1.5" style={{ ...ink, fontSize: '1.7rem' }}>
-          <PencilSimple size={24} weight="bold" aria-hidden />
+          <Pencil size={24} strokeWidth={2.6} aria-hidden />
           Have another go
         </p>
       </div>
     )
   }
-  const tone =
-    f.kind === 'correct'
-      ? 'bg-[#E7F9EE] border-[#05BE55]'
-      : f.kind === 'nudge'
-        ? 'bg-[#FFF8E1] border-[#FFC81E]'
-        : 'bg-[#FFF8E1] border-[#FFC81E]'
   return (
     <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
-      className={`tl-bodytext mt-3 rounded-xl border-l-4 p-3 text-[#14111F] ${f.kind === 'correct' ? '' : 'tl-onyellow'} ${tone}`}>
+      className="tl-sheet-no plain tl-bodytext tl-onyellow">
+      {grain}
       {f.wrote?.trim() && (
         <p className="text-sm">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
       )}
@@ -110,11 +141,11 @@ function FixWalk({ fix }: { fix: Fix }) {
           return (
             <li
               key={st.id}
-              className={`rounded-xl p-3 ${slip ? 'tl-onyellow border-2 border-[#FFC81E] bg-[#FFF4CF] ring-2 ring-[#FFC81E]' : 'border border-gray-200 bg-white'}`}
+              className={`rounded-md p-3 ${slip ? 'tl-onyellow border-2 border-[#14111F] bg-[#FFF4CF]' : 'border border-[#E2E0EC] bg-white'}`}
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#14111F] bg-[#FFC81E] px-3 py-1 font-heading text-sm font-extrabold text-[#14111F]">
-                  <ListNumbers size={18} weight="bold" aria-hidden />
+                <span className="tl-step-pill">
+                  <ListOrdered size={18} strokeWidth={2.6} aria-hidden />
                   Step {i + 1}
                 </span>
                 <p className="tl-note min-w-0" style={{ textAlign: 'left', transform: 'none' }}>
@@ -128,7 +159,7 @@ function FixWalk({ fix }: { fix: Fix }) {
               ))}
               {slip && (
                 <div className="mt-2 flex items-start gap-2">
-                  <WarningCircle size={26} weight="fill" aria-hidden className="mt-1 shrink-0 text-[#14111F]" />
+                  <CircleAlert size={26} strokeWidth={2.4} aria-hidden className="mt-1 shrink-0 text-[#14111F]" />
                   <div className="min-w-0">
                     <p className="tl-note" style={{ textAlign: 'left', transform: 'none' }}>
                       This is where it slipped.
@@ -151,9 +182,9 @@ function FixWalk({ fix }: { fix: Fix }) {
         })}
       </ol>
       {done && (
-        <div role="status" className="mt-4 rounded-xl border-l-4 border-[#05BE55] bg-[#E7F9EE] p-4 text-center">
+        <div role="status" className="mt-4 border-t-4 border-[#14111F] bg-[#E7F9EE] p-4 text-center">
           <p className="tl-label">The answer</p>
-          <p className="mt-1 font-accent text-4xl font-extrabold text-[#14111F]"><MathText text={fix.answer} /></p>
+          <p className="tl-big mt-1 font-heading text-4xl font-bold text-[#14111F]"><MathText text={fix.answer} /></p>
         </div>
       )}
       <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />
@@ -210,16 +241,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const fixDone = !!p.fix && p.fix.idx > p.fix.steps.length
   const collapseKeys = p.feedback?.kind === 'wrong' || p.feedback?.kind === 'reveal' || p.feedback?.kind === 'correct'
   const idoLines = node.iDo.lines.slice(0, p.iDoShown)
-  // Route line: one stop per I do screen, then You do, We do and the rounds.
   const nScreens = node.iDoScreens?.length ?? 0
-  const routeStops = nScreens ? nScreens + 3 : 6
-  const routeAt = nScreens
-    ? p.phase === 'intro' ? 0
-      : p.phase === 'iDo' ? p.iDoShown - 1
-      : p.phase === 'hardestLine' || p.phase === 'youDo' ? nScreens
-      : p.phase === 'confirm' || p.phase === 'weDo' || p.phase === 'practice' ? nScreens + 1
-      : nScreens + 2
-    : Math.round((p.progress / 100) * (routeStops - 1))
   // Review-only step jump: dev builds, I do screens only. Learners never get clickable stops.
   const canJump = import.meta.env.DEV && p.phase === 'iDo' && nScreens > 0
   const jumped = useRef(false)
@@ -231,6 +253,44 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   }, [canJump, nScreens, p])
   const mistakeVisible = node.iDo.mistake && p.iDoShown > node.iDo.lines.length
 
+  // Lesson progress: 12 segments, 4 each for Show me (the I do screens), Try it (you do and we do) and On my own (the rounds).
+  const grp = (g: number, t: number) => g * 4 + Math.max(0, Math.min(3, Math.floor(t * 4)))
+  const segAt =
+    p.phase === 'summary' ? 12
+    : p.phase === 'intro' ? 0
+    : p.phase === 'iDo' ? grp(0, nScreens ? (p.iDoShown - 1) / nScreens : (p.iDoShown - 1) / Math.max(1, p.iDoTotal))
+    : p.phase === 'hardestLine' || p.phase === 'youDo' ? grp(1, 0)
+    : p.phase === 'confirm' ? grp(1, 0.99)
+    : p.phase === 'weDo' ? grp(1, 0.3 + 0.65 * (weTotal ? p.weIdx / weTotal : 0))
+    : p.phase === 'practice' ? grp(1, 0.6)
+    : grp(2, p.round ? p.round.idx / Math.max(1, p.roundSize) : 0)
+
+  // Right answers in a row, for the "3 in a row" badge. A miss, or a walk through the fix, starts the count again.
+  const [streak, setStreak] = useState(0)
+  const lastFb = useRef<Feedback | null>(null)
+  useLayoutEffect(() => {
+    const f = p.feedback
+    if (f === lastFb.current) return
+    lastFb.current = f
+    if (f?.kind === 'correct') setStreak((n) => n + 1)
+    else if (f && (f.kind === 'wrong' || f.kind === 'reveal')) setStreak(0)
+  }, [p.feedback])
+  const slipped = !!(p.fix || p.weFix)
+  useLayoutEffect(() => {
+    if (slipped) setStreak(0)
+  }, [slipped])
+  const sheetUp = p.locked && p.feedback?.kind === 'correct'
+  const weNextLabel =
+    p.phase === 'practice'
+      ? p.practiceIdx + 1 >= weTotal
+        ? 'Back to the question'
+        : 'Next'
+      : p.weIdx + 1 >= weTotal
+        ? 'Start practice'
+        : 'Next'
+  const roundNextLabel = p.round && p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'
+  const user = useAuthStore((s) => s.user)
+
   // Counter lessons work with signed numbers, so their corrections set those in the maths pill too.
   const signedMath = !!node.iDoScreens?.some((sc) => sc.counters)
 
@@ -238,22 +298,21 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     <SignedMath.Provider value={signedMath}>
     <div
       ref={rootRef}
-      className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-[#F2F1F6]"
-      style={{ backgroundImage: 'radial-gradient(circle at 0% 0%, #E7F9EE 0, transparent 40%), radial-gradient(circle at 100% 100%, #FFF4CF 0, transparent 38%)', backgroundAttachment: 'fixed' }}
+      className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white"
+      style={{ boxShadow: 'inset 0 6px 0 #05BE55' }}
     >
-    <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-4 font-sans text-[#14111F] md:min-h-0 md:pb-10">
+    <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-5 font-sans text-[#14111F] md:min-h-0 md:pb-10">
     <div className="flex-1 pb-3">
       <div className="flex items-center justify-between gap-3">
-        <Link to="/learner/player" className="flex min-h-[44px] items-center text-sm text-[#14111F]">
-          {'\u2715'} Exit
+        <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
+          <X size={22} strokeWidth={2.6} aria-hidden="true" />
         </Link>
-        <span className="text-xs text-gray-500">{node.nodeId}</span>
+        <span className="tl-nodeid">{node.nodeId}</span>
       </div>
       <RouteLine
-        stops={routeStops}
-        at={Math.min(routeAt, routeStops - 1)}
+        at={segAt}
         label="Lesson progress"
-        onJump={canJump ? (k) => p.jumpIDo(Math.min(k + 1, nScreens)) : undefined}
+        onJump={canJump ? (seg) => p.jumpIDo(Math.min(Math.floor((seg * nScreens) / 4) + 1, nScreens)) : undefined}
       />
 
       {showSteps && (
@@ -264,7 +323,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'intro' && (
         <section>
-          <h1 className="text-2xl font-semibold">{pp(node.title)}</h1>
+          <h1 className="font-heading text-3xl font-bold leading-tight">{splitDigits(pp(node.title), 'tl-pn')}</h1>
           <p className="mt-3 text-base">
             In this lesson: {pp(node.steps.map((st) => st.label.replace(/[.\s]+$/, '').replace(/^./, (c) => c.toLowerCase())).join(', then '))}.
           </p>
@@ -329,8 +388,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                   l.kind === 'say'
                     ? 'text-base'
                     : l.kind === 'work'
-                      ? 'rounded-lg bg-gray-100 p-2 font-mono text-base'
-                      : 'rounded-lg bg-[#E7F9EE] p-2 text-lg font-semibold text-[#038A43]'
+                      ? 'rounded-md bg-gray-100 p-2 font-mono text-base'
+                      : 'rounded-md bg-[#E7F9EE] p-2 text-lg font-semibold text-[#038A43]'
                 }
               >
                 {pp(l.text)}
@@ -338,7 +397,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             ))}
           </ul>
           {mistakeVisible && node.iDo.mistake && (
-            <div className="mt-4 rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-3">
+            <div className="mt-4 border-t-4 border-[#14111F] bg-[#FFF8E1] p-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#14111F]">A common mistake</p>
               <p className="mt-1 text-lg line-through decoration-2">{pp(node.iDo.mistake.wrong)}</p>
               <p className="mt-1 text-sm">{pp(node.iDo.mistake.note)}</p>
@@ -372,13 +431,13 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'hardestLine' && (
         <section>
-          <h2 className="text-xl font-semibold">Tap the step that was hardest to follow.</h2>
-          <ol className="mt-3 space-y-2">
+          <h2 className="font-heading text-2xl font-bold leading-snug">Tap the step that was hardest to follow.</h2>
+          <ol className="mt-4 space-y-3">
             {node.steps.map((st, i) => (
               <li key={st.id}>
                 <button
                   type="button"
-                  className="flex min-h-[44px] w-full items-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-base font-semibold text-[#14111F] active:bg-[#E7F9EE]"
+                  className="tl-opt w-full"
                   onClick={() => p.tapHardestLine(st.id)}
                 >
                   Step {i + 1}: {pp(st.label)}
@@ -388,7 +447,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             <li>
               <button
                 type="button"
-                className="flex min-h-[44px] w-full items-center rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-base font-semibold text-[#14111F] active:bg-[#E7F9EE]"
+                className="tl-opt w-full"
                 onClick={() => p.tapHardestLine(null)}
               >
                 All clear
@@ -400,11 +459,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'youDo' && !p.confidencePending && (
         <section>
-          <div className="tl-instrrow">
-            <GlossLine text={node.youDoCheck.instruction ?? 'Work it out and type your answer.'} />
-            <HearButton text={plainInstruction(node.youDoCheck.instruction ?? 'Work it out and type your answer.')} label="Hear the top line" />
-          </div>
-          <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(node.youDoCheck.prompt)}</p>
+          <QuestionPaper
+            icon={PenLine}
+            instruction={node.youDoCheck.instruction ?? 'Work it out and type your answer.'}
+            prompt={node.youDoCheck.prompt}
+          />
           <AnswerInput
             value={p.input}
             onChange={p.setInput}
@@ -413,7 +472,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             form={node.youDoCheck.form}
             disabled={p.locked}
             prompt={node.youDoCheck.prompt}
-            feedback={<FeedbackBox f={p.feedback} />}
+            feedback={<FeedbackBox f={p.feedback} streak={streak} cta={null} />}
             collapse={collapseKeys}
             onRetry={() => p.setInput(p.input)}
             dockEl={dockEl}
@@ -430,53 +489,48 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'youDo' && p.confidencePending && (
         <section>
-          <h2 className="text-xl font-semibold">How sure are you?</h2>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
-              onClick={() => p.submitConfidence(1)}
-            >
-              {'\u2605'} Not sure
-            </button>
-            <button
-              type="button"
-              className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
-              onClick={() => p.submitConfidence(2)}
-            >
-              {'\u2605\u2605'} Quite sure
-            </button>
-            <button
-              type="button"
-              className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
-              onClick={() => p.submitConfidence(3)}
-            >
-              {'\u2605\u2605\u2605'} Very sure
-            </button>
+          <h2 className="font-heading text-2xl font-bold leading-snug">How sure are you?</h2>
+          <div className="mt-4 flex flex-col gap-3">
+            {([['Not sure', 1], ['Quite sure', 2], ['Very sure', 3]] as const).map(([text, n]) => (
+              <button key={n} type="button" className="tl-opt" onClick={() => p.submitConfidence(n)}>
+                <span className="inline-flex gap-0.5" aria-hidden="true">
+                  {Array.from({ length: n }, (_, k) => (
+                    <Star key={k} size={20} strokeWidth={2.4} fill="#FFC81E" />
+                  ))}
+                </span>
+                {text}
+              </button>
+            ))}
           </div>
         </section>
       )}
 
       {p.phase === 'confirm' && (
         <section>
-          <h2 className="text-xl font-semibold">
+          <h2 className="font-heading text-2xl font-bold leading-snug">
             {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
           </h2>
-          <Dock el={dockEl}>
-            <button type="button" className={primary} onClick={p.continueFromConfirm}>
-              Continue
-            </button>
-          </Dock>
+          {p.confirmVia === 'weDo' ? (
+            <Dock el={dockEl}>
+              <button type="button" className={primary} onClick={p.continueFromConfirm}>
+                Continue
+              </button>
+            </Dock>
+          ) : (
+            <CorrectSheet streak={Math.max(1, streak)}>
+              <SheetNext label="Continue" onClick={p.continueFromConfirm} />
+            </CorrectSheet>
+          )}
         </section>
       )}
 
       {(p.phase === 'weDo' || p.phase === 'practice') && weItem && (
         <section>
-          <div className="tl-instrrow">
-            <GlossLine text={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'} />
-            <HearButton text={plainInstruction(('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.')} label="Hear the top line" />
-          </div>
-          <p className="mb-3 mt-2 font-accent text-2xl font-extrabold">{pp(weItem.prompt)}</p>
+          <QuestionPaper
+            icon={PenLine}
+            instruction={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'}
+            prompt={weItem.prompt}
+          />
           {weItem.answer === null ? (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
@@ -495,8 +549,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 keys={node.keys}
                 disabled={p.locked}
                 prompt={weItem.prompt}
-                feedback={<FeedbackBox f={p.feedback} />}
+                feedback={<FeedbackBox f={p.feedback} streak={streak} cta={{ label: weNextLabel, onClick: p.next }} />}
                 collapse={collapseKeys}
+                hideKeys={sheetUp}
                 onRetry={() => p.setInput(p.input)}
                 dockEl={dockEl}
               />
@@ -508,16 +563,10 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                   </button>
                 </Dock>
               )}
-              {p.locked && !(p.weFix && p.weFix.idx <= p.weFix.steps.length) && (
+              {p.locked && !sheetUp && !(p.weFix && p.weFix.idx <= p.weFix.steps.length) && (
                 <Dock el={dockEl}>
                   <button type="button" className={primary} onClick={p.next}>
-                    {p.phase === 'practice'
-                      ? p.practiceIdx + 1 >= weTotal
-                        ? 'Back to the question'
-                        : 'Next'
-                      : p.weIdx + 1 >= weTotal
-                        ? 'Start practice'
-                        : 'Next'}
+                    {weNextLabel}
                   </button>
                 </Dock>
               )}
@@ -528,10 +577,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
 
       {p.phase === 'round' && p.round && curQ && qNode && (
         <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[#038A43]">
-            Question {p.round.idx + 1} of {p.roundSize}
-          </h2>
-          <p className="mb-3 mt-1 whitespace-pre-line text-lg">{pp(curQ.prompt)}</p>
+          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} prompt={curQ.prompt} />
           {fixing ? (
             <FixWalk fix={p.fix as Fix} />
           ) : (
@@ -544,8 +590,9 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               form={curQ.form}
               disabled={p.locked}
               prompt={curQ.prompt}
-              feedback={<FeedbackBox f={p.feedback} />}
+              feedback={<FeedbackBox f={p.feedback} streak={streak} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
               collapse={collapseKeys}
+              hideKeys={sheetUp}
               onRetry={() => p.setInput(p.input)}
               dockEl={dockEl}
             />
@@ -557,10 +604,10 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </button>
             </Dock>
           )}
-          {p.locked && !(fixing && !fixDone) && (
+          {p.locked && !sheetUp && !(fixing && !fixDone) && (
             <Dock el={dockEl}>
               <button type="button" className={primary} onClick={p.next}>
-                {p.round.idx + 1 >= p.roundSize ? 'See results' : 'Next'}
+                {roundNextLabel}
               </button>
               {p.practiceAvailable && (
                 <button type="button" className={secondary} onClick={p.startPractice}>
@@ -573,8 +620,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'stepDown' && (
-        <section className="rounded-xl border-l-4 border-[#FFC81E] bg-[#FFF8E1] p-4">
-          <h2 className="text-xl font-semibold">Let us go back a step</h2>
+        <section className="border-t-4 border-[#14111F] bg-[#FFF4CF] p-4">
+          <h2 className="font-heading text-2xl font-bold leading-snug">Let us go back a step</h2>
           {p.prereqId ? (
             (() => {
               const title = friendly(
@@ -608,35 +655,46 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'summary' && (
-        <section>
-          <h2 className="text-2xl font-semibold">
-            {p.round ? p.round.score : 0} out of {p.round ? p.round.total : p.roundSize}
-          </h2>
+        <section className="tl-sum">
+          <span className="tl-sheet-bg" aria-hidden="true">
+            <span className="tl-sheet-glow" />
+            <span className="tl-sheet-grain" />
+          </span>
+          <div className="tl-sum-top">
+            <h2 className="tl-sum-score">
+              <span className="tl-sn">{p.round ? p.round.score : 0}</span>
+              <span className="tl-of">
+                out of <span className="tl-sn">{p.round ? p.round.total : p.roundSize}</span>
+              </span>
+            </h2>
+            <div className="tl-sum-avatar" aria-hidden="true">
+              <Avatar id={user?.avatar} name={user?.name} size={76} />
+            </div>
+          </div>
           {p.round && (
-            <p className="mt-2 text-base">
+            <p className="tl-sum-level">
               Highest level reached: <strong>{BAND_LABEL[p.round.maxBand]}</strong>
             </p>
           )}
-          <ol className="mt-4 flex flex-wrap gap-2" aria-label="Steps this round">
+          <ol className="tl-sum-steps" aria-label="Steps this round">
             {node.steps.map((st, i) => {
               const n = p.round?.missCounts[st.id] ?? 0
               return (
                 <li
                   key={st.id}
                   aria-label={`Step ${i + 1}: ${pp(st.label)}, ${n === 0 ? 'got it' : 'one to practise'}`}
-                  className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold ${
-                    n === 0 ? 'border-[#05BE55] bg-[#E7F9EE] text-[#038A43]' : 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F]'
-                  }`}
+                  className={`tl-sum-chip ${n === 0 ? '' : 'again'}`}
                 >
-                  {i + 1} {n === 0 ? '\u2713' : 'practise'}
+                  {n === 0 ? <Check size={16} strokeWidth={3} aria-hidden /> : <Pencil size={16} strokeWidth={2.6} aria-hidden />}
+                  {i + 1} {n === 0 ? '' : 'practise'}
                 </li>
               )
             })}
           </ol>
           {failedSteps.length > 0 && (
-            <div className="mt-3">
-              <p className="text-base">Steps to practise:</p>
-              <ul className="mt-2 list-disc pl-5">
+            <div className="tl-sum-todo">
+              <p>Steps to practise:</p>
+              <ul>
                 {failedSteps.map((id) => {
                   const i = node.steps.findIndex((x) => x.id === id)
                   return <li key={id}>{i >= 0 ? `Step ${i + 1}: ${pp(node.steps[i].label)}` : id}</li>
@@ -645,38 +703,34 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             </div>
           )}
           {p.visitRoundCount === 1 && !p.roundCheckinAsked && (
-            <div className="mt-4">
-              <h3 className="text-base font-semibold">How was this round?</h3>
-              <div className="mt-2 flex flex-wrap gap-2">
+            <div className="tl-sum-ask">
+              <h3>How was this round?</h3>
+              <div className="tl-sum-rate">
                 {(['too_easy', 'just_right', 'too_hard'] as const).map((rating) => (
-                  <button
-                    key={rating}
-                    type="button"
-                    className="min-h-[44px] rounded-xl border-2 border-[#E2E0EC] bg-white px-4 py-2 font-heading text-base font-bold text-[#14111F] active:bg-[#E7F9EE]"
-                    onClick={() => p.submitRoundCheckin(rating)}
-                  >
+                  <button key={rating} type="button" onClick={() => p.submitRoundCheckin(rating)}>
                     {rating === 'too_easy' ? 'Too easy' : rating === 'just_right' ? 'Just right' : 'Too hard'}
                   </button>
                 ))}
               </div>
             </div>
           )}
-          <Dock el={dockEl}>
+          <div className="tl-yes-actions">
             {!(p.visitRoundCount === 1 && !p.roundCheckinAsked) && (
-              <button type="button" className={primary} onClick={p.another}>
+              <button type="button" className="tl-yes-next" onClick={p.another}>
                 Another round
+                <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
               </button>
             )}
-            <Link to="/learner/player" className={secondary}>
+            <Link to="/learner/player" className="tl-yes-ghost">
               Back
             </Link>
-          </Dock>
+          </div>
         </section>
       )}
     </div>
     <div
       ref={setDockEl}
-      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'bg-transparent' : 'border-t border-gray-200 bg-white'}`}
+      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'bg-transparent' : 'border-t-2 border-[#14111F] bg-white'}`}
     />
     </div>
     </div>

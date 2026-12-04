@@ -1,29 +1,50 @@
+import { MonitorPlay, MousePointerClick, UserRoundCheck } from 'lucide-react'
+import './player.css'
+
+/** Three groups of four segments: Show me (yellow), Try it (green), On my own (ink). */
+export const SEGMENTS = 12
+const PER_GROUP = 4
+
+const GROUPS = [
+  { key: 'show', label: 'Show me', Icon: MonitorPlay },
+  { key: 'try', label: 'Try it', Icon: MousePointerClick },
+  { key: 'own', label: 'On my own', Icon: UserRoundCheck },
+] as const
+
 interface Props {
-  /** Number of stops on the route. */
-  stops: number
-  /** 0-based stop the matatu is at. */
+  /** 0-based segment the learner is on. SEGMENTS (or more) means every segment is done. */
   at: number
-  /** Review-only: stops become buttons. Never pass this for learners. */
-  onJump?: (stop: number) => void
   label: string
+  /** Review-only: segments in the Show me group become buttons. Never pass this for learners. */
+  onJump?: (segment: number) => void
 }
 
-/** Route line with stops and a small yellow matatu that drives to the current stop. Replaces the plain progress bar. */
-export function RouteLine({ stops, at, onJump, label }: Props) {
-  const span = Math.max(1, stops - 1)
-  const pct = (k: number) => `${(k / span) * 100}%`
+/**
+ * The lesson progress bar: 12 segments in three coloured groups, each group headed by its step icon in a coloured square.
+ * Done segments are solid, the current one is outlined, later ones are pale.
+ */
+export function RouteLine({ at, label, onJump }: Props) {
+  const done = Math.min(SEGMENTS, Math.max(0, at))
   return (
-    <div className={`tl-route ${stops > 14 ? 'dense' : ''}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={stops - 1} aria-valuenow={at}>
-      <div className="track" />
-      <div className="done" style={{ width: pct(at) }} />
-      {Array.from({ length: stops }, (_, k) =>
-        onJump ? (
-          <button key={k} type="button" className={`stop ${k <= at ? 'on' : ''}`} style={{ left: pct(k) }} title={`Jump to step ${k + 1}`} aria-label={`Jump to step ${k + 1}`} onClick={() => onJump(k)} />
-        ) : (
-          <div key={k} className={`stop ${k <= at ? 'on' : ''}`} style={{ left: pct(k) }} />
-        )
-      )}
-      <div className="bus" style={{ left: pct(at) }} aria-hidden="true" />
+    <div className="tl-prog" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={SEGMENTS} aria-valuenow={done}>
+      {GROUPS.map(({ key, label: gl, Icon }, g) => (
+        <div key={key} className={`tl-pg ${key}`}>
+          <span className="tl-pg-ico" title={gl} aria-hidden="true">
+            <Icon size={17} strokeWidth={2.4} />
+          </span>
+          <div className="tl-pg-segs">
+            {Array.from({ length: PER_GROUP }, (_, i) => {
+              const n = g * PER_GROUP + i
+              const cls = `tl-seg ${n < at ? 'done' : n === at ? 'cur' : ''}`
+              return onJump && g === 0 ? (
+                <button key={n} type="button" className={cls} title={`Jump to part ${n + 1}`} aria-label={`Jump to part ${n + 1}`} onClick={() => onJump(n)} />
+              ) : (
+                <span key={n} className={cls} />
+              )
+            })}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

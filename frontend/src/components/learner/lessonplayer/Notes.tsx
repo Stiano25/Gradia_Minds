@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Hand } from './handwritten'
 import type { NoteTone } from '@/pages/learner/player/types'
 
 export const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -34,9 +35,67 @@ function qLen(sx: number, sy: number, cx: number, cy: number, ex: number, ey: nu
   return len
 }
 
+interface Box { l: number; t: number; r: number; b: number }
+
+/** Room kept between a note and anything it must not cover. */
+const CLEAR = 12
+/** Arrow tips stop this far short of the edge of what they point at. */
+const TIP_GAP = 10
+
+const hits = (a: Box, o: Box, clr: number) => a.l < o.r + clr && a.r > o.l - clr && a.t < o.b + clr && a.b > o.t - clr
+
+/** Everything a note must stay clear of, in stage coordinates: the maths parts, tiles, choices, groups, inputs and other notes. */
+function obstacles(stage: HTMLElement, sr: DOMRect, self: HTMLElement): Box[] {
+  const sel = '[data-pid], [data-tile], .tl-tile, .tl-grp, .tl-cg, .tl-csrc, .tl-tray, .tl-ctray, .tl-chip, .tl-qrow, input, textarea, [data-avoid], [data-note]'
+  const seen = new Set<Element>()
+  const out: Box[] = []
+  const add = (e: Element) => {
+    if (seen.has(e) || e === self || self.contains(e)) return
+    seen.add(e)
+    // A note that has not been placed yet is hidden at the corner: it is not in anyone's way.
+    if (e.hasAttribute('data-note') && getComputedStyle(e).visibility === 'hidden') return
+    const r = e.getBoundingClientRect()
+    if (r.width < 1 || r.height < 1) return
+    const b = { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top }
+    // Ignore anything wholly outside the stage (page-level inputs scrolled far away).
+    if (b.r < -40 || b.l > sr.width + 40 || b.b < -80 || b.t > sr.height + 80) return
+    out.push(b)
+  }
+  stage.querySelectorAll(sel).forEach(add)
+  stage.ownerDocument.querySelectorAll('input, textarea, [data-avoid]').forEach(add)
+  return out
+}
+
+/**
+ * Move a note until it clears every obstacle by CLEAR px. Tries right, left, above, then below, each time stepping
+ * past whatever it still overlaps. Returns the first position with nothing overlapping, or null if every direction fails.
+ */
+function nudge(x: number, y: number, w: number, h: number, obs: Box[], maxX: number): { x: number; y: number } | null {
+  const free = (cx: number, cy: number) => !obs.some((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR))
+  if (free(x, y)) return { x, y }
+  for (const dir of ['right', 'left', 'above', 'below'] as const) {
+    let cx = x, cy = y
+    for (let i = 0; i < 14; i++) {
+      const hit = obs.find((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR))
+      if (!hit) return { x: cx, y: cy }
+      const px = cx, py = cy
+      if (dir === 'right') cx = hit.r + CLEAR + 1
+      else if (dir === 'left') cx = hit.l - w - CLEAR - 1
+      else if (dir === 'above') cy = hit.t - h - CLEAR - 1
+      else cy = hit.b + CLEAR + 1
+      cx = Math.max(2, Math.min(maxX, cx))
+      cy = Math.max(0, cy)
+      if (cx === px && cy === py) break
+    }
+    if (free(cx, cy)) return { x: cx, y: cy }
+  }
+  return null
+}
+
 /**
  * Place a note beside its targets and compute one curved arrow per target, from the note edge to that
  * target's real position in the DOM. Arrows fan outward: two targets fan left and right, many fan from one point.
+ * The note never covers a number: it is nudged clear of every part, tile and input, and arrows stop short of their target.
  */
 function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed | null {
   const sr = stage.getBoundingClientRect()
@@ -48,25 +107,31 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   })
   const U = { l: Math.min(...rs.map((r) => r.l)), t: Math.min(...rs.map((r) => r.t)), r: Math.max(...rs.map((r) => r.r)), b: Math.max(...rs.map((r) => r.b)), cx: 0 }
   U.cx = (U.l + U.r) / 2
-  const side = spec.side ?? 'above'
   const dist = spec.dist ?? 44
-  const gap = 8
+  const gap = TIP_GAP
   const w = noteEl.offsetWidth, h = noteEl.offsetHeight
+  const maxX = Math.max(2, sr.width - w - 2)
   let x: number, y: number
-  if (side === 'above') { x = U.cx - w / 2; y = U.t - dist - h }
-  else if (side === 'below') { x = U.cx - w / 2; y = U.b + dist }
-  else if (side === 'right') { x = U.r + dist; y = U.t - h * 0.6 }
+  const want = spec.side ?? 'above'
+  if (want === 'above') { x = U.cx - w / 2; y = U.t - dist - h }
+  else if (want === 'below') { x = U.cx - w / 2; y = U.b + dist }
+  else if (want === 'right') { x = U.r + dist; y = U.t - h * 0.6 }
   else { x = U.l - dist - w; y = U.t - h * 0.6 }
   // Keep the whole note inside the stage so nothing is cropped.
-  x = Math.max(2, Math.min(sr.width - w - 2, x))
+  x = Math.max(2, Math.min(maxX, x))
   y = Math.max(0, y)
+  const moved = nudge(x, y, w, h, obstacles(stage, sr, noteEl), maxX)
+  if (moved) { x = moved.x; y = moved.y }
+  // The note may have ended up on another side of its targets: the arrows leave from the side it is really on.
+  const side: 'above' | 'below' | 'right' | 'left' =
+    y + h <= U.t + 2 ? 'above' : y >= U.b - 2 ? 'below' : x >= U.r - 2 ? 'right' : x + w <= U.l + 2 ? 'left' : want
   const arrows: Arrow[] = rs.map((r, k) => {
     const spread = rs.length > 2 ? 0 : rs.length > 1 ? (k / (rs.length - 1) - 0.5) * Math.min(w * 0.7, (U.r - U.l) * 0.8) : 0
     let sx: number, sy: number, ex: number, ey: number
     if (side === 'above') { sx = x + w / 2 + spread; sy = y + h - 2; ex = r.cx; ey = r.t - gap }
     else if (side === 'below') { sx = x + w / 2 + spread; sy = y + 4; ex = r.cx; ey = r.b + gap }
-    else if (side === 'right') { sx = x - 2; sy = y + h * 0.65; ex = r.r + gap * 0.5; ey = r.t + (r.b - r.t) * 0.3 }
-    else { sx = x + w + 2; sy = y + h * 0.65; ex = r.l - gap * 0.5; ey = r.t + (r.b - r.t) * 0.3 }
+    else if (side === 'right') { sx = x - 2; sy = y + h * 0.65; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
+    else { sx = x + w + 2; sy = y + h * 0.65; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
     const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
     let sign: number
     if (side === 'above') sign = dx < -3 ? 1 : dx > 3 ? -1 : 1
@@ -91,27 +156,56 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
   const drawn = useRef(false)
   const [maxW, setMaxW] = useState<number | undefined>(undefined)
 
+  // Only re-render when the note really moved, so observers never feed on their own result.
+  const settle = (p: Placed) =>
+    setPlaced((old) =>
+      old && Math.abs(old.x - p.x) < 0.5 && Math.abs(old.y - p.y) < 0.5 && old.arrows.length === p.arrows.length && old.arrows.every((a, i) => a.d === p.arrows[i].d)
+        ? old
+        : p
+    )
+
   useLayoutEffect(() => {
     const stage = stageRef.current, el = noteRef.current
     if (!stage || !el) return
     setMaxW(stage.clientWidth - 4)
     const p = place(stage, el, spec)
-    if (p) setPlaced(p)
+    if (p) settle(p)
   }, [spec, stageRef, tick, maxW])
 
-  // Targets can move after the note lands (choices appear, groups slide): follow them.
+  // Targets can move after the note lands (choices appear, groups slide) and content can change: follow them.
   useEffect(() => {
     const stage = stageRef.current
-    if (!stage || typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(() => {
-      const el = noteRef.current
-      if (!el) return
-      const p = place(stage, el, spec)
-      if (p) setPlaced(p)
-    })
-    ro.observe(stage)
-    spec.targets.forEach((id) => stage.querySelectorAll(`[data-pid="${id}"]`).forEach((t) => ro.observe(t)))
-    return () => ro.disconnect()
+    if (!stage) return
+    let raf = 0
+    const rerun = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const el = noteRef.current
+        if (!el) return
+        const p = place(stage, el, spec)
+        if (p) settle(p)
+      })
+    }
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(rerun) : null
+    ro?.observe(stage)
+    if (ro) spec.targets.forEach((id) => stage.querySelectorAll(`[data-pid="${id}"]`).forEach((t) => ro.observe(t)))
+    // Content change (tiles added, choices shown, other notes written). Changes made by notes themselves are ignored.
+    const mo = typeof MutationObserver !== 'undefined'
+      ? new MutationObserver((recs) => {
+          const own = (n: Node) => {
+            const e = n instanceof Element ? n : n.parentElement
+            return !!e?.closest('[data-note], .tl-annosvg')
+          }
+          if (recs.every((r) => own(r.target) && [...r.addedNodes, ...r.removedNodes].every(own))) return
+          rerun()
+        })
+      : null
+    mo?.observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'], characterData: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      ro?.disconnect()
+      mo?.disconnect()
+    }
   }, [spec, stageRef])
 
   const arrowRefs = useRef<(SVGPathElement | null)[]>([])
@@ -144,7 +238,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
           maxWidth: maxW,
         }}
       >
-        {pp(spec.text)}
+        <Hand text={pp(spec.text)} />
       </div>
       {placed && (
         <svg className="tl-annosvg" aria-hidden="true">

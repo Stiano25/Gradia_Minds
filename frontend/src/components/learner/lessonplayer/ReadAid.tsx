@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { HandGrabbing, HandPointing, HandTap } from '@phosphor-icons/react'
+import { Grab, MousePointerClick, Pointer } from 'lucide-react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 
 /** Plain-word notes for the words that trip up second-language readers. Matched on whole words, any case. */
@@ -123,7 +123,7 @@ function tokenize(body: string): Tok[] {
   return out
 }
 
-const ICON_PROPS = { weight: 'fill', 'aria-hidden': true } as const
+const ICON_PROPS = { strokeWidth: 2.2, 'aria-hidden': true } as const
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 /** The verb icon. Acts out the verb about half a second after the line appears, again every 4.5 s while idle, and stops at the first touch. */
@@ -152,7 +152,7 @@ function VerbIcon({ verb }: { verb: Verb }) {
       document.removeEventListener('pointerdown', stop, true)
     }
   }, [])
-  const Icon = verb === 'tap' ? HandTap : verb === 'point' ? HandPointing : HandGrabbing
+  const Icon = verb === 'tap' ? MousePointerClick : verb === 'point' ? Pointer : Grab
   return (
     <span ref={ref} className={`tl-act ${verb}`}>
       <Icon {...ICON_PROPS} />
