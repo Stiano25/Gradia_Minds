@@ -59,33 +59,43 @@ export const flattenPathLessons = (subjects = []) => {
 };
 
 export const listLearnerPath = async (userId, grade) => {
-  const next = await resolveNextTask(userId, grade);
-  const currentLessonId = next.task?.lessonId || null;
-
   if (!userId || !grade) {
     return { grade: grade || null, currentLessonId: null, subjects: [] };
   }
+  const nextPromise = resolveNextTask(userId, grade);
+  nextPromise.catch(() => {});
+  const getCurrentLessonId = async () => (await nextPromise).task?.lessonId || null;
 
   const subjects = sortSubjectsByCbc(await Subject.findByGrade(grade));
   if (subjects.length === 0) {
-    return { grade, currentLessonId, subjects: [] };
+    return { grade, currentLessonId: await getCurrentLessonId(), subjects: [] };
   }
   const masteryRows = await SkillMastery.findByUser(userId);
 
   const subjectIdsWithStrands = await Strand.findSubjectIdsHavingAny(subjects.map((s) => s.id));
   const orderedSubjects = subjects.filter((s) => subjectIdsWithStrands.has(s.id));
 
+  const loadedSubjects = await Promise.all(
+    orderedSubjects.map(async (subject) => {
+      const strands = sortStrandsByCbc(
+        Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+      );
+      const loaded = await Promise.all(
+        strands.map((strand) => loadStrandUnitUnlock(userId, strand.id, masteryRows))
+      );
+      return { subject, strands, loaded };
+    })
+  );
+
+  const currentLessonId = await getCurrentLessonId();
   const subjectPayloads = [];
-  for (const subject of orderedSubjects) {
-    const strands = sortStrandsByCbc(
-      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
-    );
+  for (const { subject, strands, loaded } of loadedSubjects) {
     const strandPayloads = [];
 
     for (let si = 0; si < strands.length; si++) {
       const strand = strands[si];
       const { subStrands, lessonsBySub, progressByLessonId, unlockProgress, unitsBySubStrandId } =
-        await loadStrandUnitUnlock(userId, strand.id);
+        loaded[si];
       const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
       const units = [];
 

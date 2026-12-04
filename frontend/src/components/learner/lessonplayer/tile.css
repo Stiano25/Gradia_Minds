@@ -135,6 +135,7 @@
 .tl-chip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background: var(--yellow); border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px; }
 .tl-chip.picked { background: var(--green); color: var(--ink); border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--greenEdge); transform: none; }
 .tl-chip.wrong { border-color: var(--yellowEdge); color: var(--ink); background: var(--yellowSoft); box-shadow: 0 4px 0 var(--yellowEdge); }
+.tl-chip.selected, .tl-chip[aria-pressed="true"] { background: var(--yellow); color: var(--ink); border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); transform: translateY(3px); outline: 2px solid var(--ink); outline-offset: 2px; }
 .tl-chip.small { font: 600 1.05rem/1.25 var(--body); padding: 14px 20px; }
 .tl-chip.fadeout { opacity: .25; transition: opacity .25s; }
 .tl-chip:disabled { cursor: default; }

@@ -5,10 +5,12 @@ import { unlockFlagsForSequence, overlayKnownLessons } from '../../utils/lessonU
 import { SkillMastery } from '../../models/SkillAttempt.js';
 import { sortSubStrandsByCbc, sortLessonsByCbc } from '../../utils/cbcOrdering.js';
 
-export const loadStrandUnitUnlock = async (userId, strandId) => {
-  const rawSubStrands = await SubStrand.findByStrand(strandId);
+export const loadStrandUnitUnlock = async (userId, strandId, preloadedMastery = null) => {
+  const [rawSubStrands, units] = await Promise.all([
+    SubStrand.findByStrand(strandId),
+    strandId ? Unit.findByStrand(strandId) : Promise.resolve([])
+  ]);
   const subStrands = sortSubStrandsByCbc(rawSubStrands);
-  const units = strandId ? await Unit.findByStrand(strandId) : [];
   const unitsBySubStrandId = new Map(units.map((unit) => [unit.subStrandId, unit]));
   if (subStrands.length === 0) {
     return {
@@ -65,7 +67,7 @@ export const loadStrandUnitUnlock = async (userId, strandId) => {
     }
   }
 
-  const masteryRows = userId ? await SkillMastery.findByUser(userId) : [];
+  const masteryRows = preloadedMastery || (userId ? await SkillMastery.findByUser(userId) : []);
   const unlockProgress = overlayKnownLessons(lessonsBySub, progressByLessonId, masteryRows);
   const flags = unlockFlagsForSequence(subStrands, lessonsBySub, unlockProgress);
   const flagsById = new Map(subStrands.map((ss, i) => [ss.id, flags[i]]));

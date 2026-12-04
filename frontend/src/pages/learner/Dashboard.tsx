@@ -2,18 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { WelcomeBubble, givenName, type BubbleMode } from '@/components/learner/WelcomeHeader'
-import { DailyExerciseCard } from '@/components/learner/DailyExerciseCard'
 import { QuestNextCard } from '@/components/learner/QuestNextCard'
 import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
 import { prefersReducedMotion, useLearnerFrame } from '@/components/learner/home/FrameContext'
 import {
   ASK_ERR,
   ASK_NONE,
-  LOCK_FIRST,
-  LOCK_OFFLINE,
   WELCOME,
-  makePracticeQuestion,
-  todayKey,
   toHomeLesson,
   type HomeFlags,
   type HomeView,
@@ -22,7 +17,7 @@ import {
 } from '@/components/learner/home/homeData'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api, type LearnerNodeCatalog } from '@/lib/api'
-import { isGrade7to9, parseGradeNumber } from '@/lib/complexityBands'
+import { isGrade7to9 } from '@/lib/complexityBands'
 
 type Loaded = {
   loading: boolean
@@ -43,7 +38,6 @@ export const LearnerDashboard = () => {
   const user = useAuthStore((s) => s.user)
   const frame = useLearnerFrame()
   const nodeGrade = isGrade7to9(user?.grade)
-  const gradeNumber = parseGradeNumber(user?.grade)
   const [state, setState] = useState<Loaded>(START)
   const [bubble, setBubble] = useState<BubbleMode>('load')
   const [convKey, setConvKey] = useState(0)
@@ -101,10 +95,6 @@ export const LearnerDashboard = () => {
   const line1 = first ? (name ? `Hi ${name}, welcome to Gradia!` : 'Hi, welcome to Gradia!') : name ? `Welcome back, ${name}!` : 'Welcome back!'
   const line2 = view.kind === 'lesson' ? view.lesson.ask : view.kind === 'err' ? ASK_ERR : ASK_NONE
 
-  const offline = view.kind === 'err'
-  const lockText = offline ? LOCK_OFFLINE : first || (view.kind === 'lesson' && state.flags.finished === false) ? LOCK_FIRST : null
-  const href = view.kind === 'lesson' ? view.lesson.href : '/learner/lessons'
-  const question = useMemo(() => makePracticeQuestion(gradeNumber, todayKey()), [gradeNumber])
 
   // The welcome conversation: starts when the lesson is known, folds the band at the end.
   const clearConv = () => {
@@ -171,9 +161,7 @@ export const LearnerDashboard = () => {
           <div className="lh-lesson">
             <QuestNextCard view={view} onRetry={() => void load()} />
           </div>
-          <div className="lh-prac">
-            <DailyExerciseCard loading={view.kind === 'load'} question={question} lockText={lockText} offline={offline} href={href} />
-          </div>
+          {/* Practice card hidden until a real quick-round endpoint exists. */}
         </div>
         <div className="print:hidden">
           <ModalityPreferencePrompt />
