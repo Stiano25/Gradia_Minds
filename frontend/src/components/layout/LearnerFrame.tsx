@@ -22,7 +22,7 @@ const isLearnPath = (p: string) => p.startsWith('/learner/learn') || p.startsWit
 const titleFor = (p: string) => {
   if (isLearnPath(p)) return 'Learn'
   if (p.startsWith('/learner/badges')) return 'Badges'
-  if (p.startsWith('/learner/progress')) return 'Analytics'
+  if (p.startsWith('/learner/progress')) return 'My progress'
   if (p.startsWith('/learner/recommendations')) return 'Recommendations'
   return 'Home'
 }

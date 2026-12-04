@@ -794,7 +794,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     </div>
     <div
       ref={setDockEl}
-      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:mt-2 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'bg-transparent' : 'border-t-2 border-[#14111F] bg-white'}`}
+      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'tl-dockbar bg-white md:mt-5' : 'tl-dockbar solid md:mt-2 bg-white'}`}
     />
     </div>
     </div>

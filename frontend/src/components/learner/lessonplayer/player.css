@@ -68,12 +68,12 @@ button.tl-seg { cursor: pointer; }
 }
 
 /* ---------- The question paper ---------- */
-.tl-paper { background: #fff; border: 1px solid var(--line); border-bottom: 3px solid var(--ink); padding: 14px 18px 20px; margin: 6px 0 18px; box-shadow: 0 14px 26px -18px rgba(20, 17, 31, .35); animation: tl-fadeUp .35s both; }
-.tl-tag { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
-.tl-tag-ico { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 6px; background: var(--mint); color: var(--greenEdge); border: 2px solid var(--ink); }
+.tl-paper { position: relative; background-color: #F1FAF4; background-image: radial-gradient(rgba(3, 138, 67, .13) 1.2px, transparent 1.5px); background-size: 20px 20px; border: 0; border-radius: 22px; padding: 16px 18px 24px; margin: 10px 0 18px; box-shadow: inset 0 2px 8px rgba(3, 138, 67, .1), inset 0 0 0 1px rgba(3, 138, 67, .09), 0 2px 4px rgba(20, 17, 31, .05), 0 22px 34px -16px rgba(20, 17, 31, .22); animation: tl-fadeUp .35s both; }
+.tl-tag { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(3, 138, 67, .25); }
+.tl-tag-ico { flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--greenEdge); }
 .tl-tag .tl-instrwrap { flex: 1 1 0; min-width: 0; }
-.tl-tag .tl-instr { font: 600 1rem/1.4 var(--body); text-align: left; min-height: 0; margin: 3px 0 0; text-wrap: pretty; }
-.tl-tag-text { margin: 3px 0 0; font: 600 .95rem/1.4 var(--body); color: var(--ink); text-transform: none; }
+.tl-tag .tl-instr { font: 600 1rem/1.4 var(--body); text-align: left; min-height: 0; margin: 6px 0 0; text-wrap: pretty; }
+.tl-tag-text { margin: 8px 0 0; font: 600 .95rem/1.4 var(--body); color: var(--ink); text-transform: none; }
 .tl-prompt { margin: 0; font: 700 clamp(1.6rem, 5vw + .5rem, 2.4rem)/1.2 var(--head); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; letter-spacing: -.01em; }
 .tl-prompt.long { font-size: clamp(1.2rem, 3vw + .6rem, 1.55rem); line-height: 1.35; }
 .tl-pn { font: 600 .9em/1 var(--body); letter-spacing: 0; }
@@ -97,13 +97,15 @@ button.tl-seg { cursor: pointer; }
 .tl-enter:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); }
 .tl-enter:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .tl-enter:disabled { background: #E7E5EF; border-color: #C9C6D6; color: #6E6A82; box-shadow: none; cursor: not-allowed; }
-.tl-enter.green { background: var(--green); color: #fff; border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--greenEdge); margin-top: 0; }
+.tl-enter.green { background: var(--green); color: var(--ink); border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--greenEdge); margin-top: 0; }
 
 /* ---------- Buttons in the bottom dock ---------- */
-.tl-btn { width: 100%; min-height: 52px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--greenEdge); background: var(--green); color: #fff; font: 700 1.05rem/1 var(--head); box-shadow: 0 4px 0 var(--greenEdge); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; transition: transform .1s, box-shadow .1s; }
-.tl-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--greenEdge); }
+/* Show me screens: on a phone the dock is a sticky white bar that lifts off the page once Next shows. */
+@media (max-width: 767px) { .tl-dockbar:has(.tl-next.show), .tl-dockbar.solid { box-shadow: 0 -12px 20px -10px rgba(20, 17, 31, .12); } }
+.tl-btn { width: 100%; min-height: 60px; padding: 0 18px; border-radius: 14px; border: 0; background: var(--green); color: var(--ink); font: 700 1.15rem/1 var(--head); box-shadow: 0 5px 0 var(--greenEdge), 0 14px 22px -10px rgba(5, 190, 85, .5); display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; transition: transform .1s, box-shadow .1s; }
+.tl-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge), 0 18px 26px -10px rgba(5, 190, 85, .55); }
 .tl-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--greenEdge); }
-.tl-btn.alt { background: #fff; color: var(--greenEdge); box-shadow: 0 4px 0 var(--lineEdge); border-color: var(--green); }
+.tl-btn.alt { background: #fff; color: var(--greenEdge); box-shadow: 0 4px 0 var(--lineEdge); border: 2px solid var(--green); }
 .tl-btn:focus-visible, .tl-yes-next:focus-visible, .tl-yes-ghost:focus-visible, .tl-enter:focus-visible, .tl-pad-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- Green sheets (right answer, summary) ---------- */
@@ -112,7 +114,7 @@ button.tl-seg { cursor: pointer; }
 .tl-sheet-grain { position: absolute; inset: 0; background: url('/brand/gradia/grain.png'); background-size: 220px; opacity: .45; mix-blend-mode: soft-light; }
 .tl-sheet-yes, .tl-sum, .tl-yesbar { background: linear-gradient(160deg, var(--greenEdge) 0%, #049A4A 55%, var(--green) 140%); color: #fff; }
 
-.tl-sheet-spacer { height: 280px; }
+.tl-sheet-spacer { height: 310px; }
 .tl-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; width: 100%; max-width: 36rem; margin: 0 auto; box-sizing: border-box; padding: 30px 18px calc(env(safe-area-inset-bottom) + 18px); box-shadow: 0 -14px 34px rgba(20, 17, 31, .22); animation: tl-sheetUp .65s cubic-bezier(.2, 1.2, .4, 1) both; }
 @keyframes tl-sheetUp { 0% { transform: translateY(105%); } 60% { transform: translateY(-2.5%); } 100% { transform: translateY(0); } }
 .tl-sheet-in { position: relative; }

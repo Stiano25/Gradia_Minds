@@ -16,20 +16,46 @@
 .tl-instr .w { display: inline-block; animation: tl-wordIn .45s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes tl-wordIn { from { opacity: 0; transform: translateY(12px) rotate(4deg); } }
 
-.tl-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 20rem; padding: 44px 0 52px; }
+/* The working area of a Show me / We do screen: the same pale mint dotted stage as the lesson card on the learner home. */
+.tl-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; box-sizing: border-box; min-height: max(22rem, 44vh); margin-top: 12px; padding: 56px 14px 40px; border-radius: 22px; background-color: #F1FAF4; background-image: radial-gradient(rgba(3, 138, 67, .13) 1.2px, transparent 1.5px); background-size: 20px 20px; box-shadow: inset 0 2px 8px rgba(3, 138, 67, .1), inset 0 0 0 1px rgba(3, 138, 67, .09), 0 2px 4px rgba(20, 17, 31, .05), 0 22px 34px -16px rgba(20, 17, 31, .22); }
+.tl-stage-tag { position: absolute; left: 14px; top: 14px; z-index: 5; padding: 4px 12px; border-radius: 99px; background: #fff; color: var(--greenEdge); font: 600 .8rem/1.3 var(--body); box-shadow: 0 2px 6px rgba(3, 138, 67, .14); pointer-events: none; }
+@media (min-width: 900px) {
+  .tl-stage { min-height: 46vh; padding: 60px 28px 44px; }
+  .tl-stage-tag { left: 18px; top: 16px; font-size: .85rem; padding: 5px 13px; }
+}
 
-.tl-next { font: 700 1.15rem/1 var(--head); border: 0; border-radius: 10px; padding: 18px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--green); color: #fff; box-shadow: 0 5px 0 var(--greenEdge); cursor: pointer; transform: translateY(160%); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .2s; }
+/* The tag line above the stage: the instruction with its icon in a coloured chip. Left aligned on laptop, centred on phone. */
+.tl-instrrow.tl-hd { align-items: center; gap: 12px; margin-top: 6px; }
+.tl-hd .tl-instrwrap { flex: 1 1 0; }
+.tl-hd .tl-instr { text-align: left; min-height: 0; margin: 0; font-size: 1.2rem; line-height: 1.3; }
+.tl-hd-ico { flex: 0 0 auto; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; }
+.tl-hd-ico.look { background: var(--yellow); color: var(--ink); box-shadow: 0 3px 0 var(--yellowEdge); }
+.tl-hd-ico.act { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--greenEdge); }
+.tl-hd-ico .tl-act { width: 22px; height: 22px; margin: 0; vertical-align: 0; color: #fff; }
+@media (max-width: 899px) {
+  .tl-instrrow.tl-hd { flex-direction: column; gap: 8px; }
+  .tl-hd .tl-instrwrap { flex: 0 0 auto; width: 100%; }
+  .tl-hd .tl-instr, .tl-hd .tl-gloss { text-align: center; }
+}
+
+/* Next: the big green button with the darker bottom edge, like Start. Hidden (and keeping its room) until the screen is done. */
+.tl-next { font: 700 1.3rem/1 var(--head); border: 0; border-radius: 14px; min-height: 66px; padding: 0 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--green); color: var(--ink); box-shadow: 0 5px 0 var(--greenEdge), 0 16px 26px -10px rgba(5, 190, 85, .55); cursor: pointer; transform: translateY(160%); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .2s, box-shadow .12s; }
 .tl-next.show { transform: none; opacity: 1; pointer-events: auto; }
+.tl-next.show:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge), 0 20px 30px -10px rgba(5, 190, 85, .6); }
 .tl-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--greenEdge); }
-.tl-back { font: 600 .95rem/1 var(--head); display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--ink); min-height: 44px; margin: -14px 0 -14px auto; padding: 0 4px; cursor: pointer; }
-.tl-back:hover { color: var(--greenEdge); }
-.tl-top { display: flex; justify-content: space-between; align-items: center; }
+/* Back: a small outline pill. */
+.tl-back { font: 600 .9rem/1 var(--head); display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--lineEdge); border-radius: 999px; color: var(--ink); min-height: 40px; margin: 0 0 6px; padding: 0 16px 0 12px; cursor: pointer; transition: border-color .15s, color .15s; }
+.tl-back:hover { color: var(--greenEdge); border-color: var(--green); }
+.tl-top { display: flex; justify-content: flex-start; align-items: center; margin-top: 4px; }
 .tl-next:focus-visible, .tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
-.tl-eq { font: 800 4.6rem/1 var(--fun); display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .16em; user-select: none; color: var(--ink); }
-.tl-eq.sm { font-size: 2.8rem; }
-.tl-eq.md { font-size: 1.9rem; line-height: 1.3; }
-.tl-eq.xs { font-size: 1.4rem; line-height: 1.35; font-weight: 600; }
+/* Big numbers: Lexend, 72px on a phone and 96px on a laptop, with room round them. */
+.tl-eq { font: 600 4.5rem/1.1 var(--body); letter-spacing: -.02em; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .2em; padding: .12em 0; user-select: none; color: var(--ink); -webkit-text-stroke: .022em var(--ink); }
+@media (min-width: 900px) { .tl-eq { font-size: 6rem; } }
+.tl-eq.sm { font-size: 3rem; }
+.tl-eq.md { font-size: 1.9rem; line-height: 1.3; gap: .16em; padding: 0; -webkit-text-stroke: 0; }
+.tl-eq.xs { font-size: 1.4rem; line-height: 1.35; font-weight: 600; gap: .16em; padding: 0; -webkit-text-stroke: 0; }
+.tl-eq.sm { gap: .16em; }
 .tl-eq.fade { transition: opacity .3s, transform .3s; opacity: 0; transform: scale(.8); }
 .tl-eq.hide { opacity: 0; }
 .tl-eq.show { animation: tl-fadeUp .35s both; }
@@ -40,9 +66,9 @@
 .tl-base { position: relative; padding: 0 .08em; border-radius: .2em; isolation: isolate; }
 /* Tappable numbers keep a little extra room, so a circle drawn round them never touches their neighbours. */
 .tl-base.tap { padding: 0 .16em; margin: 0 4px; }
-.tl-idx.tap { padding: 0 .1em; margin: 0 4px; }
+.tl-idx.tap { padding: 0 .1em; margin: -.3em 4px 0 4px; }
 .tl-base.tap, .tl-idx.tap { cursor: pointer; }
-.tl-idx { font-size: .48em; margin-top: -.05em; margin-left: .12em; display: inline-block; overflow: hidden; height: 1.15em; position: relative; isolation: isolate; }
+.tl-idx { font-size: .5em; margin-top: -.3em; margin-left: .1em; display: inline-block; overflow: hidden; height: 1.15em; position: relative; isolation: isolate; }
 .tl-idx .tl-roll { display: block; }
 .tl-idx .tl-roll-out, .tl-idx .tl-roll-in { animation: tl-roll .26s ease-in; }
 .tl-idx.ring-on { overflow: visible; }
@@ -96,7 +122,7 @@
 .tl-chip { font: 600 1.4rem/1.15 var(--body); min-height: 64px; min-width: 88px; padding: 14px 22px; border-radius: 8px; border: 2px solid var(--lineEdge); background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 4px 0 var(--lineEdge); transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, border-color .14s ease; }
 .tl-chip:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 7px 0 var(--lineEdge); border-color: var(--ink); }
 .tl-chip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background: var(--yellow); border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px; }
-.tl-chip.picked { background: var(--green); color: #fff; border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--greenEdge); transform: none; }
+.tl-chip.picked { background: var(--green); color: var(--ink); border-color: var(--greenEdge); box-shadow: 0 4px 0 var(--greenEdge); transform: none; }
 .tl-chip.wrong { border-color: var(--yellowEdge); color: var(--ink); background: var(--yellowSoft); box-shadow: 0 4px 0 var(--yellowEdge); }
 .tl-chip.small { font: 600 1.05rem/1.25 var(--body); padding: 14px 20px; }
 .tl-chip.fadeout { opacity: .25; transition: opacity .25s; }

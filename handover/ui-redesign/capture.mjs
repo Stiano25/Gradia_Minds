@@ -306,7 +306,11 @@ async function main() {
         const ok = await cdp.eval(
           `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.getClientRects().length > 0 && (x.innerText || '').includes(${JSON.stringify(text)})); if (!b) return false; b.click(); return true })()`,
         )
-        if (!ok) fail(`Button not found to click: ${text}`)
+        if (!ok) {
+          const seen = await cdp.eval(`[...document.querySelectorAll('button')].map((x) => (x.innerText || '').trim()).filter(Boolean).join(' | ') + ' @ ' + location.pathname`)
+          console.warn(`Button not found to click: ${text} (${kind}; buttons: ${seen})`)
+          continue
+        }
         await sleep(1200)
       }
       const file = join(OUT, `${p.name}-${kind}.png`)

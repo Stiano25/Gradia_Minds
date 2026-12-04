@@ -12,7 +12,8 @@ import '@/styles/learner-pages.css'
 /* ---------- Grade 4 and up: unit badges ---------- */
 
 const LegacyBadges = () => {
-  const { path, loading } = useLearnerPath()
+  // the path request can be slow; after 20 seconds show the retry state instead of the skeleton
+  const { path, loading, error, refetch } = useLearnerPath({ timeoutMs: 20000 })
 
   // every unit that has lessons can be earned; earned ones come first
   const earned: { key: string; unitName: string; subjectName: string }[] = []
@@ -32,6 +33,10 @@ const LegacyBadges = () => {
     <LearnerPage>
       {loading ? (
         <BadgesSkeleton label="Loading your badges" />
+      ) : error && total === 0 ? (
+        <div className="lp">
+          <StateError title="We couldn't load your badges." onRetry={refetch} />
+        </div>
       ) : total === 0 ? (
         <div className="lp">
           <StateEmpty

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Eye } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CircleHelp, Eye } from 'lucide-react'
 import { Dock } from './Dock'
 import { MathText } from './MathText'
 import { Build, Join } from './BuildJoin'
@@ -10,7 +10,7 @@ import { Hand } from './handwritten'
 import { InlineYes } from './FeedbackSheet'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
-import { GlossLine, HearButton, plainInstruction } from './ReadAid'
+import { GlossLine, HearButton, VerbIcon, plainInstruction, verbOf } from './ReadAid'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { SLOW_LOAD_MS, currentSession, upsertRow } from '@/pages/learner/player/readLog'
 import type { ReadRow } from '@/pages/learner/player/readLog'
@@ -147,6 +147,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     if (r && r.row.firstTapMs === null) log({ firstTapMs: Math.round(performance.now() - r.t0) })
   }
 
+  const sayVerb = verbOf(say).verb
   const rows = screen.big ?? []
   const hasActivity = !!(screen.build || screen.join || screen.counters || screen.recap)
   const size = screen.size ?? (hasActivity ? 'sm' : 'lg')
@@ -333,11 +334,15 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </button>
         </div>
       )}
-      <div ref={instrRef} className="tl-instrrow" onClick={() => reread && endReread()}>
+      <div ref={instrRef} className="tl-instrrow tl-hd" onClick={() => reread && endReread()}>
+        <span className={`tl-hd-ico ${sayVerb ? 'act' : 'look'}`} aria-hidden="true">
+          {sayVerb ? <VerbIcon key={sayVerb} verb={sayVerb} /> : screen.check ? <CircleHelp size={22} strokeWidth={2.4} /> : <Eye size={22} strokeWidth={2.4} />}
+        </span>
         <GlossLine
           key={say}
           text={say}
           animate
+          hideVerb
           highlight={reread}
           onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
         />
@@ -351,6 +356,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
       )}
 
       <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''}`}>
+        <span className="tl-stage-tag" data-avoid>Screen {pos}</span>
         {screen.lines?.map((l, i) => (
           <p key={i} className="tl-line">
             {pp(l)}

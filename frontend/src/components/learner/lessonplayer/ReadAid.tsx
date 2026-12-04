@@ -100,7 +100,7 @@ export function plainInstruction(text: string): string {
     .replace(/\{([^}]+)\}/g, '$1')
 }
 
-function verbOf(text: string): { verb: Verb | null; body: string } {
+export function verbOf(text: string): { verb: Verb | null; body: string } {
   const m = text.match(/^@(tap|point|drag)\s+/)
   if (m) return { verb: m[1] as Verb, body: text.slice(m[0].length) }
   if (/\bdrag\b/i.test(text)) return { verb: 'drag', body: text }
@@ -127,7 +127,7 @@ const ICON_PROPS = { strokeWidth: 2.2, 'aria-hidden': true } as const
 const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 /** The verb icon. Acts out the verb about half a second after the line appears, again every 4.5 s while idle, and stops at the first touch. */
-function VerbIcon({ verb }: { verb: Verb }) {
+export function VerbIcon({ verb }: { verb: Verb }) {
   const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     if (reducedMotion()) return
@@ -170,12 +170,15 @@ export function GlossLine({
   onGloss,
   className,
   highlight,
+  hideVerb,
 }: {
   text: string
   animate?: boolean
   onGloss?: () => void
   className?: string
   highlight?: boolean
+  /** The caller shows the verb icon itself (for example in a chip beside the line). */
+  hideVerb?: boolean
 }) {
   const [open, setOpen] = useState<string | null>(null)
   const { verb, body } = verbOf(text)
@@ -184,7 +187,7 @@ export function GlossLine({
   return (
     <div className="tl-instrwrap">
       <h2 className={`tl-instr ${highlight ? 'tl-reread' : ''} ${className ?? ''}`} aria-live="polite">
-        {verb && <VerbIcon key={verb} verb={verb} />}
+        {verb && !hideVerb && <VerbIcon key={verb} verb={verb} />}
         {toks.map((t, i) => {
           const shown = pp(t.text)
           const k = glossKey(t.text)
