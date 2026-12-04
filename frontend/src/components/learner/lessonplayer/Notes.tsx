@@ -18,7 +18,7 @@ export interface NoteSpec {
 }
 
 interface Arrow { d: string; head: string; len: number; pts: Pt[] }
-interface Placed { x: number; y: number; arrows: Arrow[] }
+interface Placed { x: number; y: number; arrows: Arrow[]; ok: boolean }
 
 type Pt = [number, number]
 const f1 = (n: number) => n.toFixed(1)
@@ -96,7 +96,7 @@ function segHitsBox(x1: number, y1: number, x2: number, y2: number, o: Box): boo
 }
 
 /** Everything a note must stay clear of, in stage coordinates: the maths parts, tiles, choices, groups, inputs and other notes. */
-function obstacles(stage: HTMLElement, sr: DOMRect, self: HTMLElement): Box[] {
+function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement): Box[] {
   const sel = '[data-pid], [data-tile], .tl-tile, .tl-grp, .tl-cg, .tl-csrc, .tl-tray, .tl-ctray, .tl-chip, .tl-qrow, .tl-rule, .tl-mistake, input, textarea, [data-avoid], [data-note]'
   const seen = new Set<Element>()
   const out: Box[] = []
@@ -107,9 +107,9 @@ function obstacles(stage: HTMLElement, sr: DOMRect, self: HTMLElement): Box[] {
     if (e.hasAttribute('data-note') && getComputedStyle(e).visibility === 'hidden') return
     const r = e.getBoundingClientRect()
     if (r.width < 1 || r.height < 1) return
-    const b = { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top }
+    const b = { l: (r.left - sr.left) / z, t: (r.top - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - sr.top) / z }
     // Ignore anything wholly outside the stage (page-level inputs scrolled far away).
-    if (b.r < -40 || b.l > sr.width + 40 || b.b < -80 || b.t > sr.height + 80) return
+    if (b.r < -40 || b.l > sr.width / z + 40 || b.b < -80 || b.t > sr.height / z + 80) return
     out.push(b)
   }
   stage.querySelectorAll(sel).forEach(add)
@@ -150,18 +150,22 @@ function nudge(x: number, y: number, w: number, h: number, obs: Box[], maxX: num
  */
 function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed | null {
   const sr = stage.getBoundingClientRect()
+  // Measurements from getBoundingClientRect are on screen; the note's own left/top and sizes are in the stage's own px.
+  // They differ when an ancestor is zoomed (the phone auto-fit sets CSS zoom), so everything is converted to stage px.
+  const z = stage.offsetWidth > 0 && sr.width > 0 ? sr.width / stage.offsetWidth : 1
+  const SW = sr.width / z, SH = sr.height / z
   const els = spec.targets.flatMap((id) => [...stage.querySelectorAll<HTMLElement>(`[data-pid="${id}"]`)])
   if (!els.length) return null
   const rs = els.map((e) => {
     const r = e.getBoundingClientRect()
-    return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, cx: (r.left + r.right) / 2 - sr.left }
+    return { l: (r.left - sr.left) / z, t: (r.top - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - sr.top) / z, cx: ((r.left + r.right) / 2 - sr.left) / z }
   })
   const U = { l: Math.min(...rs.map((r) => r.l)), t: Math.min(...rs.map((r) => r.t)), r: Math.max(...rs.map((r) => r.r)), b: Math.max(...rs.map((r) => r.b)), cx: 0 }
   U.cx = (U.l + U.r) / 2
   const dist = spec.dist ?? 44
   const gap = TIP_GAP
   const w = noteEl.offsetWidth, h = noteEl.offsetHeight
-  const maxX = Math.max(2, sr.width - w - 2)
+  const maxX = Math.max(2, SW - w - 2)
   let x: number, y: number
   const want = spec.side ?? 'above'
   if (want === 'above') { x = U.cx - w / 2; y = U.t - dist - h }
@@ -171,13 +175,16 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   // Keep the whole note inside the stage so nothing is cropped.
   x = Math.max(2, Math.min(maxX, x))
   y = Math.max(0, y)
-  const obs = obstacles(stage, sr, noteEl)
+  const obs = obstacles(stage, sr, z, noteEl)
   const moved = nudge(x, y, w, h, obs, maxX)
   if (moved) { x = moved.x; y = moved.y }
   // Arrows other notes have already drawn: this note and its arrows keep clear of them.
   const others: Pt[][] = []
   arrowReg.get(stage)?.forEach((lines, el) => { if (el !== noteEl) others.push(...lines) })
   const otherBoxes: Box[] = others.flatMap((l) => l.slice(1).map((p, i) => ({ l: Math.min(p[0], l[i][0]) - 2, t: Math.min(p[1], l[i][1]) - 2, r: Math.max(p[0], l[i][0]) + 2, b: Math.max(p[1], l[i][1]) + 2 })))
+  const otherNotes: Box[] = [...stage.querySelectorAll<HTMLElement>('[data-note]')]
+    .filter((e) => e !== noteEl && getComputedStyle(e).visibility !== 'hidden')
+    .map((e) => { const r = e.getBoundingClientRect(); return { l: (r.left - sr.left) / z, t: (r.top - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - sr.top) / z } })
   const blockers = obs.filter((o) => !rs.some((r) => o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1))
   /** The arrows for a note placed at (px,py). The side they leave from follows where the note really is. */
   const build = (px: number, py: number) => {
@@ -220,7 +227,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   const tier2 = (cx: number, cy: number) =>
     boxFree(cx, cy) && rs.every((r) => !blockers.some((o) => segHitsBox(cx + w / 2, cy + h / 2, r.cx, (r.t + r.b) / 2, o)))
   const search = (ok: (cx: number, cy: number) => boolean) => {
-    const top = Math.max(0, sr.height - h - 2)
+    const top = Math.max(0, SH - h - 2)
     let best: { x: number; y: number } | null = null, bestD = Infinity
     for (let cy = 0; cy <= top; cy += 6) {
       for (let cx = 2; cx <= maxX; cx += 6) {
@@ -230,17 +237,43 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
     }
     return best
   }
+  /** Settled: the note box is clear of everything and no arrow crosses another note or arrow. */
+  const settled = (cx: number, cy: number) =>
+    boxFree(cx, cy) &&
+    build(cx, cy).arrows.every((a) => !otherNotes.some((o) => lineHitsBox(a.pts, o)) && !others.some((l) => linesMeet(a.pts, l, 6)))
   if (!tier1(x, y)) {
     const best = search(tier1) ?? (tier2(x, y) ? null : search(tier2)) ?? (boxFree(x, y) ? null : search(boxFree))
     if (best) { x = best.x; y = best.y }
   }
   // Never let a nudge push the note out of the bottom of the stage.
-  y = Math.max(0, Math.min(y, sr.height - h - 2))
+  y = Math.max(0, Math.min(y, SH - h - 2))
   const { arrows } = build(x, y)
+  const ok = settled(x, y)
   let reg = arrowReg.get(stage)
   if (!reg) arrowReg.set(stage, (reg = new Map()))
   reg.set(noteEl, arrows.map((a) => a.pts))
-  return { x, y, arrows }
+  return { x, y, arrows, ok }
+}
+
+/** Most extra headroom a stage may be given for its notes. */
+const ROOM_MAX = 150
+
+/** A note could not be placed clear of everything: give the stage a little more room above its content. Returns false at the limit. */
+function growRoom(stage: HTMLElement): boolean {
+  const extra = Number(stage.dataset.noteExtra || 0)
+  if (extra >= ROOM_MAX) return false
+  if (!stage.dataset.noteBase) stage.dataset.noteBase = String(parseFloat(getComputedStyle(stage).paddingTop) || 0)
+  const next = extra + 30
+  stage.dataset.noteExtra = String(next)
+  stage.style.paddingTop = `${Number(stage.dataset.noteBase) + next}px`
+  return true
+}
+
+function resetRoom(stage: HTMLElement | null) {
+  if (!stage || !stage.dataset.noteBase) return
+  stage.style.paddingTop = ''
+  delete stage.dataset.noteBase
+  delete stage.dataset.noteExtra
 }
 
 function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObject<HTMLDivElement | null>; tick: number }) {
@@ -262,7 +295,10 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
     if (!stage || !el) return
     setMaxW(stage.clientWidth - 4)
     const p = place(stage, el, spec)
-    if (p) settle(p)
+    if (p) {
+      settle(p)
+      if (!p.ok) growRoom(stage)
+    }
   }, [spec, stageRef, tick, maxW])
 
   // Targets can move after the note lands (choices appear, groups slide) and content can change: follow them.
@@ -277,7 +313,10 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
         const el = noteRef.current
         if (!el) return
         const p = place(stage, el, spec)
-        if (p) settle(p)
+        if (p) {
+          settle(p)
+          if (!p.ok) growRoom(stage)
+        }
       })
     }
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(rerun) : null
@@ -295,7 +334,17 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
         })
       : null
     mo?.observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'], characterData: true })
+    // Things can also slide into place without changing size (centred content, entrance animations): look again when
+    // an animation or transition ends and a few times while the screen settles.
+    stage.addEventListener('animationend', rerun, true)
+    stage.addEventListener('transitionend', rerun, true)
+    const poll = window.setInterval(rerun, 300)
+    const stopPoll = window.setTimeout(() => window.clearInterval(poll), 4500)
     return () => {
+      stage.removeEventListener('animationend', rerun, true)
+      stage.removeEventListener('transitionend', rerun, true)
+      window.clearInterval(poll)
+      window.clearTimeout(stopPoll)
       cancelAnimationFrame(raf)
       if (noteEl) arrowReg.get(stage)?.delete(noteEl)
       ro?.disconnect()
@@ -360,10 +409,10 @@ export function NoteLayer({ stageRef, notes }: { stageRef: RefObject<HTMLDivElem
     const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => live && setReady(true)))
     if (typeof document !== 'undefined' && document.fonts?.ready) document.fonts.ready.then(settle)
     else settle()
-    const onResize = () => setTick((t) => t + 1)
+    const onResize = () => { resetRoom(stageRef.current); setTick((t) => t + 1) }
     window.addEventListener('resize', onResize)
-    return () => { live = false; window.removeEventListener('resize', onResize) }
-  }, [])
+    return () => { live = false; window.removeEventListener('resize', onResize); resetRoom(stageRef.current) }
+  }, [stageRef])
   if (!ready) return null
   return (
     <>
