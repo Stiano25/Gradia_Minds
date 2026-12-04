@@ -452,7 +452,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {showSteps && (
-        <div className="mb-4">
+        <div className="tl-stepswrap mb-4">
           <StepBoxes steps={node.steps} active={p.activeStep} failed={failedSteps} />
         </div>
       )}

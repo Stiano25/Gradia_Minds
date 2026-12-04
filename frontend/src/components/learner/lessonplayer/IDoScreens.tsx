@@ -355,7 +355,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         </p>
       )}
 
-      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         <span className="tl-stage-tag" data-avoid>Screen {pos}</span>
         {screen.lines?.map((l, i) => (
           <p key={i} className="tl-line">

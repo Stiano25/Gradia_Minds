@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CircleHelp, PenLine, X } from 'lucide-react'
+import { CircleHelp, PenLine, Play, X } from 'lucide-react'
 import { AnswerInput } from '@/components/learner/lessonplayer/AnswerInput'
 import { GlossLine } from '@/components/learner/lessonplayer/ReadAid'
 import { FeedbackBox, SummaryView } from '@/components/learner/lessonplayer/LessonPlayer'
@@ -28,7 +28,7 @@ import '@/components/learner/lessonplayer/player.css'
  * Registered in App.tsx only when import.meta.env.DEV is true.
  */
 
-const STATES = ['right', 'right3', 'wrong-lead', 'wrong-plain', 'answer-typed', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'popup'] as const
+const STATES = ['right', 'right3', 'wrong-lead', 'wrong-plain', 'answer-typed', 'choices', 'round', 'summary', 'summary-ask', 'notes', 'show', 'intro', 'popup'] as const
 
 const noop = () => {}
 const ALL_KEYS: KeyName[] = ['minus', 'plus', 'dot', 'fraction', 'caret', 'times10', 'recurring']
@@ -55,7 +55,7 @@ function Frame({ at = 5, active = null, failed = [], width, children }: { at?: n
             <span className="tl-nodeid">POW-9.04</span>
           </div>
           <RouteLine at={at} label="Lesson progress" />
-          <div className="mb-4">
+          <div className="tl-stepswrap mb-4">
             <StepBoxes steps={STEPS} active={active} failed={failed} />
           </div>
           {children(dockEl)}
@@ -170,7 +170,7 @@ function Choices({ width }: { width?: number }) {
     <Frame at={3} width={width}>
       {() => (
         <section>
-          <div className="tl-stage" style={{ gap: 18 }}>
+          <div className="tl-stage tl-stage-plain" style={{ gap: 18 }}>
             <span className="tl-stage-tag" data-avoid>Screen 3</span>
             <div className="tl-qrow">
               <p className="tl-eq xs" style={{ textAlign: 'center' }}>{pp('Which one is 2^3 ?')}</p>
@@ -249,6 +249,57 @@ function SummaryState({ ask, width }: { ask: boolean; width?: number }) {
   )
 }
 
+/** The lesson opening (band, progress, step list, Start and Skip), same markup as the real intro. */
+function IntroState() {
+  const labels = ['Write the power as repeated times.', 'Multiply the twos one at a time, carefully.', 'Write the answer and check it.', 'Try one on your own.']
+  return (
+    <div className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white">
+      <div className="mx-auto flex min-h-full w-full flex-col font-sans text-[#14111F]">
+        <div className="flex flex-1 flex-col">
+          <section className="tl-intro">
+            <header className="tl-band">
+              <span className="tl-sheet-bg tl-band-bg" aria-hidden="true">
+                <span className="tl-sheet-glow" />
+                <span className="tl-sheet-grain" />
+              </span>
+              <div className="tl-band-in">
+                <Link to="/learner/player" className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
+                  <X size={22} strokeWidth={2.6} aria-hidden="true" />
+                </Link>
+                <div className="tl-band-text">
+                  <span className="tl-band-kicker">POW-9.04</span>
+                  <h1 className="tl-band-title">{pp('Powers: 2^3 and more')}</h1>
+                </div>
+              </div>
+            </header>
+            <div className="tl-open-wrap">
+              <div className="tl-open">
+                <RouteLine at={0} labels label="Lesson progress" />
+                <h2 className="tl-open-h">In this lesson</h2>
+                <ol className="tl-path" aria-label="Steps">
+                  {labels.map((l, i) => (
+                    <li key={l}>
+                      <span className={`tl-pc c${i % 3}`} aria-hidden="true">{i + 1}</span>
+                      <span className="tl-path-t">{pp(l.replace(/[.\s]+$/, ''))}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="tl-open-actions">
+                  <button type="button" className="tl-start" onClick={noop}>
+                    <Play size={22} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
+                    Start
+                  </button>
+                  <button type="button" className="tl-btn alt" onClick={noop}>Skip to practice</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function PopupState() {
   const [selected, setSelected] = useState<LearnerModality>('visual')
   return <ModalityPromptSheet selected={selected} saving={false} onSelect={setSelected} onContinue={noop} />
@@ -297,6 +348,8 @@ export function PlayerPreview() {
       return <NotesStage width={width} />
     case 'show':
       return <ShowState width={width} />
+    case 'intro':
+      return <IntroState />
     case 'popup':
       return <PopupState />
     default:
