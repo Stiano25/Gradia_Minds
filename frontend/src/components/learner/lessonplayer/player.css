@@ -234,9 +234,9 @@ button.tl-seg { cursor: pointer; }
 /* The player frame is exactly one dynamic viewport tall (100vh fallback); the page behind it does not scroll. */
 @media (max-width: 767px) {
   html:has(.tl-root.fixed), body:has(.tl-root.fixed) { overflow: hidden; overscroll-behavior: none; }
-  .tl-root.fixed { height: 100vh; height: 100dvh; overflow: hidden !important; }
-  .tl-root.fixed > div { height: 100%; min-height: 0; }
-  .tl-root.fixed > div > div:first-child { min-height: 0; }
+  .tl-root.fixed { height: 100vh; height: 100dvh; overflow-y: auto !important; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  /* Safety net: content that is taller than the screen scrolls inside the frame, so nothing is ever out of reach. */
+  .tl-root.fixed > div { height: auto; min-height: 100%; }
   .tl-dockbar { flex: 0 0 auto; }
   /* Choice screens carry no handwritten notes above the stage, so they do not need the note room; four short tiles share one row. */
   .tl-root .tl-stage.tl-stage-plain { padding-top: 44px; min-height: 0; }
