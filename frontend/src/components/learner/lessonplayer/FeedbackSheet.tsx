@@ -14,58 +14,6 @@ const HEADLINES = ['Yes!', 'You got it!', 'Nice thinking!', "That's the one!", '
 const HAND_LINES = ['you really thought that through', 'that took careful thinking', 'you stuck with it and it paid off', 'your mind is getting stronger']
 let rotate = 0
 
-/** One burst of light dots and four-point sparkles. Fixed positions (no random) so it looks the same on every render. */
-const SPARKS = [
-  { dx: -118, dy: -62, s: 9, d: 0, k: 'dot', c: 'y' },
-  { dx: -86, dy: -108, s: 14, d: 40, k: 'star', c: 'w' },
-  { dx: -30, dy: -126, s: 8, d: 80, k: 'dot', c: 'm' },
-  { dx: 34, dy: -122, s: 12, d: 20, k: 'star', c: 'y' },
-  { dx: 92, dy: -98, s: 8, d: 110, k: 'dot', c: 'w' },
-  { dx: 124, dy: -44, s: 12, d: 60, k: 'star', c: 'm' },
-  { dx: 128, dy: 22, s: 7, d: 130, k: 'dot', c: 'y' },
-  { dx: 96, dy: 82, s: 10, d: 30, k: 'star', c: 'w' },
-  { dx: 40, dy: 112, s: 8, d: 90, k: 'dot', c: 'm' },
-  { dx: -36, dy: 112, s: 12, d: 50, k: 'star', c: 'y' },
-  { dx: -98, dy: 84, s: 8, d: 120, k: 'dot', c: 'w' },
-  { dx: -130, dy: 18, s: 11, d: 70, k: 'star', c: 'm' },
-  { dx: -64, dy: -28, s: 6, d: 150, k: 'dot', c: 'y' },
-  { dx: 70, dy: -20, s: 6, d: 160, k: 'dot', c: 'w' },
-] as const
-
-function Sparks() {
-  return (
-    <span className="tl-sparks" aria-hidden="true">
-      {SPARKS.map((p, i) => (
-        <span
-          key={i}
-          className={`tl-spark ${p.k} c-${p.c}`}
-          style={{ ['--dx' as string]: `${p.dx}px`, ['--dy' as string]: `${p.dy}px`, width: p.s, height: p.s, animationDelay: `${p.d + 120}ms` }}
-        >
-          {p.k === 'star' && (
-            <svg viewBox="0 0 24 24" width="100%" height="100%">
-              <path d="M12 0 C12.8 7.2 16.8 11.2 24 12 C16.8 12.8 12.8 16.8 12 24 C11.2 16.8 7.2 12.8 0 12 C7.2 11.2 11.2 7.2 12 0 Z" fill="currentColor" />
-            </svg>
-          )}
-        </span>
-      ))}
-    </span>
-  )
-}
-
-/** Big white check in a yellow circle, popping in with a ripple ring and a burst of sparkles. */
-export function CheckPop({ small = false }: { small?: boolean }) {
-  return (
-    <span className={`tl-check ${small ? 'sm' : ''}`} aria-hidden="true">
-      <span className="tl-ripple" />
-      <span className="tl-ripple r2" />
-      <Sparks />
-      <span className="tl-check-disc">
-        <Check size={small ? 26 : 46} strokeWidth={3.5} />
-      </span>
-    </span>
-  )
-}
-
 /** The three verdicts the answer box can show. */
 export type AnswerStatus = 'right' | 'close' | 'wrong'
 

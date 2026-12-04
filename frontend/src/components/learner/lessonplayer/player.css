@@ -112,7 +112,7 @@ button.tl-seg { cursor: pointer; }
 .tl-sheet-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .tl-sheet-glow { position: absolute; inset: 0; background: radial-gradient(circle at 16% 38%, rgba(255, 200, 30, .5), transparent 52%), radial-gradient(circle at 90% 0%, rgba(255, 200, 30, .18), transparent 40%); }
 .tl-sheet-grain { position: absolute; inset: 0; background: url('/brand/gradia/grain.png'); background-size: 220px; opacity: .45; mix-blend-mode: soft-light; }
-.tl-sheet-yes, .tl-sum { background: linear-gradient(160deg, var(--greenEdge) 0%, #049A4A 55%, var(--green) 140%); color: #fff; }
+.tl-sheet-yes { background: linear-gradient(160deg, var(--greenEdge) 0%, #049A4A 55%, var(--green) 140%); color: #fff; }
 
 .tl-sheet-spacer { height: 310px; }
 .tl-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; width: 100%; max-width: 36rem; margin: 0 auto; box-sizing: border-box; padding: 30px 18px calc(env(safe-area-inset-bottom) + 18px); border-radius: 22px 22px 0 0; box-shadow: 0 -14px 34px rgba(20, 17, 31, .22); animation: tl-sheetUp .65s cubic-bezier(.2, 1.2, .4, 1) both; }
@@ -272,27 +272,6 @@ button.tl-seg { cursor: pointer; }
 @keyframes tl-barUp { from { transform: translateY(40%); opacity: 0; } }
 
 /* ---------- Summary ---------- */
-.tl-sum { position: relative; margin: 6px 0 0; padding: 28px 20px 24px; border-radius: 22px; box-shadow: 0 2px 4px rgba(20, 17, 31, .08), 0 24px 36px -16px rgba(3, 138, 67, .55); animation: tl-fadeUp .4s both; }
-.tl-sum > :not(.tl-sheet-bg) { position: relative; }
-.tl-sum > .tl-sheet-bg, .tl-yesbar > .tl-sheet-bg, .tl-sheet > .tl-sheet-bg { border-radius: inherit; }
-.tl-sum-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.tl-sum-label { font: 600 .85rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--yellowSoft); margin: 0 0 8px; }
-.tl-sum-score { margin: 0; font: 700 clamp(3.6rem, 17vw, 5.6rem)/1 var(--head); color: #fff; letter-spacing: -.02em; }
-.tl-sum-score .tl-sn { font: 600 .86em/1 var(--body); }
-.tl-sum-score .tl-of { font: 600 1.15rem/1 var(--body); letter-spacing: 0; margin-left: 8px; color: var(--yellowSoft); }
-.tl-sum-avatar { flex: 0 0 auto; width: 76px; height: 76px; border: 3px solid var(--ink); border-radius: 8px; background: #fff; overflow: hidden; animation: tl-hop 1s cubic-bezier(.3, .7, .4, 1) .3s both; }
-.tl-sum-level { margin: 10px 0 0; font: 400 1rem/1.4 var(--body); color: #fff; }
-.tl-sum-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-.tl-sum-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 6px; font: 600 .95rem/1 var(--body); background: #fff; color: var(--greenEdge); }
-.tl-sum-chip.again { background: var(--yellow); color: var(--ink); }
-.tl-sum-todo { margin: 16px 0 0; padding: 12px 14px; background: rgba(20, 17, 31, .22); border-left: 4px solid var(--yellow); font: 400 .95rem/1.5 var(--body); }
-.tl-sum-todo ul { margin: 6px 0 0; padding-left: 18px; list-style: disc; }
-.tl-sum-ask { margin-top: 18px; }
-.tl-sum-ask h3 { margin: 0; font: 700 1.1rem/1.2 var(--head); }
-.tl-sum-rate { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.tl-sum-rate button { flex: 1 1 auto; min-height: 48px; padding: 0 14px; border: 2px solid #fff; border-radius: 8px; background: transparent; color: #fff; font: 600 1rem/1 var(--head); cursor: pointer; }
-.tl-sum-rate button:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-.tl-sum .tl-yes-actions { animation: none; }
 
 /* ---------- Quiet corners: confidence and plain cards ---------- */
 .tl-opt { min-height: 56px; padding: 0 18px; border: 2px solid var(--lineEdge); border-radius: 8px; background: #fff; color: var(--ink); font: 600 1.05rem/1.2 var(--body); box-shadow: 0 4px 0 var(--lineEdge); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform .14s, box-shadow .14s, border-color .14s; text-align: left; }
@@ -303,7 +282,7 @@ button.tl-seg { cursor: pointer; }
 
 /* ---------- Reduced motion: final states, no motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .tl-sheet, .tl-sheet *, .tl-sum, .tl-sum *, .tl-yesbar, .tl-yesbar *, .tl-wnote, .tl-wnote *, .tl-ansbox *, .tl-ckbar, .tl-ckbar *, .tl-schip, .tl-schip *, .tl-uline path, .tl-paper, .tl-prog * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .tl-sheet, .tl-sheet *, .tl-yesbar, .tl-yesbar *, .tl-wnote, .tl-wnote *, .tl-ansbox *, .tl-ckbar, .tl-ckbar *, .tl-schip, .tl-schip *, .tl-uline path, .tl-paper, .tl-prog * { animation-delay: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .tl-chip:hover:not(:disabled), .tl-opt:hover, .tl-btn:hover, .tl-start:hover, .tl-yes-next:hover, .tl-exit:hover { transform: none; }
 }
 .tl-big .tl-dg { font-size: .92em; }
@@ -440,20 +419,6 @@ button.tl-seg { cursor: pointer; }
   .tl-root .tl-schip { height: 28px; font-size: 14px; line-height: 24px; }
 
   /* Summary */
-  .tl-root .tl-sum { margin: 2px 0 0; padding: 16px 16px 14px; border-radius: 18px; }
-  .tl-root .tl-sum-label { margin-bottom: 4px; }
-  .tl-root .tl-sum-score { font-size: clamp(3rem, 14vw, 3.8rem); }
-  .tl-root .tl-sum-avatar { width: 56px; height: 56px; }
-  .tl-root .tl-sum-avatar > * { width: 100% !important; height: 100% !important; }
-  .tl-root .tl-sum-level { margin-top: 6px; font-size: .92rem; line-height: 1.3; }
-  .tl-root .tl-sum-steps { margin-top: 10px; gap: 6px; }
-  .tl-root .tl-sum-chip { min-height: 30px; font-size: .85rem; padding: 0 10px; }
-  .tl-root .tl-sum-todo { margin-top: 10px; padding: 8px 12px; font-size: .88rem; line-height: 1.35; }
-  .tl-root .tl-sum-ask { margin-top: 10px; }
-  .tl-root .tl-sum-ask h3 { font-size: 1rem; }
-  .tl-root .tl-sum-rate { margin-top: 6px; gap: 6px; }
-  .tl-root .tl-sum-rate button { min-height: 40px; font-size: .9rem; padding: 0 10px; }
-  .tl-root .tl-sum .tl-yes-actions { margin-top: 10px; }
 }
 
 /* Feedback lines (right and wrong) are plain centred Lexend text, never in a card or box. */
