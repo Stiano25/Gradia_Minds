@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Settings, LogOut, GraduationCap, Lock, AlertCircle } from 'lucide-react'
+import { Plus, LogOut, Lock, AlertCircle, AlertTriangle, Pencil, X } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import { PinPad } from '@/components/auth/PinPad'
-import { AvatarPicker, getAvatarEmoji } from '@/components/auth/AvatarPicker'
+import { AvatarPicker } from '@/components/auth/AvatarPicker'
+import { Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
+import { Logo } from '@/components/brand/Logo'
 
 export const ProfilePicker = () => {
   const navigate = useNavigate()
@@ -27,7 +29,7 @@ export const ProfilePicker = () => {
   const [childGrade, setChildGrade] = useState<number>(7)
   const [childBirthMonth, setChildBirthMonth] = useState<number>(1)
   const [childBirthYear, setChildBirthYear] = useState<number>(2012)
-  const [childAvatar, setChildAvatar] = useState<string>('lion')
+  const [childAvatar, setChildAvatar] = useState<string>(DEFAULT_AVATAR_ID)
   const [childPin, setChildPin] = useState('')
   const [childConsent, setChildConsent] = useState(true)
   const [submittingChild, setSubmittingChild] = useState(false)
@@ -134,159 +136,155 @@ export const ProfilePicker = () => {
     }
   }
 
-  return (
-    <div className="min-h-screen bg-[#F0F7FF] text-slate-800 flex flex-col justify-between">
-      {/* Top Bar */}
-      <header className="w-full bg-white/70 backdrop-blur-md border-b border-slate-100 py-4 px-6">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shadow-md">
-              <GraduationCap className="w-5 h-5" />
+  const parent = profiles.find((p) => p.role === 'parent') || null
+  const learners = profiles.filter((p) => p.role !== 'parent')
+  const noLearners = !loading && learners.length === 0
+  const canAddChild = profiles.filter((p) => p.role === 'learner').length < 6
+
+  const inputClass =
+    'w-full px-4 py-2.5 rounded-2xl border-2 border-[#E2E0EC] focus:border-[#05BE55] outline-none text-sm text-[#14111F] bg-white'
+  const labelClass = 'block text-xs font-semibold text-[#14111F] mb-1'
+  const overlayClass = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#14111F]/55'
+  const closeClass =
+    'w-14 h-14 rounded-full flex items-center justify-center text-[#14111F] hover:bg-[#F2F1F6] cursor-pointer transition-colors shrink-0'
+
+  const renderTile = (profile: FamilyProfile) => {
+    const isParent = profile.role === 'parent'
+    return (
+      <button
+        key={profile.id}
+        type="button"
+        onClick={() => handleProfileClick(profile)}
+        className="group flex flex-col items-center gap-2.5 cursor-pointer transition-transform duration-200 hover:-translate-y-2 focus-visible:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 focus:outline-none"
+      >
+        <div className="relative w-[104px] h-[104px] md:w-[140px] md:h-[140px] rounded-[26%] transition-shadow duration-200 group-hover:shadow-[0_0_0_4px_#fff] group-focus-visible:shadow-[0_0_0_4px_#fff] drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)]">
+          <Avatar id={profile.avatar} name={profile.name} size={140} className="w-full! h-full! rounded-[26%] overflow-hidden" />
+          {profile.isLocked && (
+            <div className="absolute -right-[7%] -bottom-[7%] w-[32%] h-[32%] rounded-full bg-[#14111F] border-[3px] border-white flex items-center justify-center text-white">
+              <Lock className="w-1/2 h-1/2" />
             </div>
-            <span className="text-xl font-black text-indigo-600 tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-              EduVibe
-            </span>
+          )}
+        </div>
+        <div className="flex flex-col items-center gap-0.5 max-w-[140px]">
+          <span className="font-brand font-semibold text-[18px] md:text-[22px] leading-[1.15] truncate max-w-full">
+            {profile.name}
+          </span>
+          <span className="text-[15px] md:text-[17px] opacity-90 whitespace-nowrap">
+            {isParent ? 'Parent' : `Grade ${profile.grade || 7}`}
+          </span>
+        </div>
+      </button>
+    )
+  }
+
+  const squares = [
+    'w-[210px] h-[210px] -top-10 left-[18%]',
+    'w-[150px] h-[150px] top-[38%] -left-12',
+    'w-[190px] h-[190px] -bottom-14 left-[30%]',
+    'w-[130px] h-[130px] top-[16%] -right-8',
+    'w-[170px] h-[170px] -bottom-10 -right-10',
+  ]
+
+  return (
+    <div
+      className="relative min-h-screen overflow-hidden text-white flex flex-col items-center justify-center gap-6 md:gap-11 px-5 pt-24 pb-7 md:pt-7"
+      style={{ background: 'radial-gradient(120% 90% at 50% 0%, #05BE55 0%, #038A43 75%)' }}
+    >
+      {/* Background squares */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {squares.map((cls, i) => (
+          <div key={i} className={`absolute bg-white/[0.13] rounded-[26%] -rotate-[14deg] ${cls}`} />
+        ))}
+      </div>
+
+      <Logo
+        variant="mark"
+        tone="white"
+        className="absolute top-4 left-4 md:top-7 md:left-7 h-[36px] md:h-[72px] w-auto"
+      />
+
+      <button
+        onClick={() => {
+          logout()
+          navigate('/login')
+        }}
+        className="absolute top-4 right-4 md:top-7 md:right-7 inline-flex items-center gap-2.5 text-[18px] md:text-[22px] font-semibold px-4 py-2.5 rounded-[14px] hover:bg-white/14 transition-colors cursor-pointer"
+      >
+        <LogOut className="w-[1.25em] h-[1.25em]" />
+        Sign out
+      </button>
+
+      <h1 className="relative font-brand font-semibold tracking-[-0.02em] leading-[1.05] text-center text-[30px] md:text-[52px] text-balance">
+        {noLearners ? 'Welcome! Add your first learner.' : 'Who is learning today?'}
+      </h1>
+
+      {error && (
+        <div className="relative p-4 rounded-2xl bg-[#FDE8EA] text-[#A8232F] text-sm flex items-center gap-2 max-w-md">
+          <AlertCircle className="w-5 h-5 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="relative flex flex-col items-center gap-3 py-10">
+          <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+          <p className="text-base font-semibold">Loading family profiles...</p>
+        </div>
+      ) : (
+        <>
+          <div className="relative w-full flex flex-col items-center md:flex-row md:items-start md:justify-center gap-5 md:gap-10">
+            {parent && renderTile(parent)}
+
+            <div className="w-[55%] h-[2px] md:w-[2px] md:h-auto md:self-stretch md:mt-2.5 md:mb-[50px] md:mx-1 bg-white/45" />
+
+            <div
+              className={`grid gap-x-[18px] gap-y-5 justify-items-center md:flex md:flex-wrap md:items-start md:justify-center md:gap-10 ${
+                learners.length === 0 ? 'grid-cols-1' : 'grid-cols-2'
+              }`}
+            >
+              {learners.map(renderTile)}
+
+              {canAddChild && (
+                <button
+                  type="button"
+                  onClick={() => setShowAddChildModal(true)}
+                  className="flex flex-col items-center gap-2.5 cursor-pointer focus:outline-none"
+                >
+                  <div className="w-[104px] h-[104px] md:w-[140px] md:h-[140px] rounded-[26%] border-[3px] border-dashed border-white/75 flex items-center justify-center">
+                    <Plus className="w-[32%] h-[32%]" />
+                  </div>
+                  <div className="flex flex-col items-center gap-0.5 max-w-[140px]">
+                    <span className="font-brand font-semibold text-[18px] md:text-[22px] leading-[1.15]">
+                      {noLearners ? 'Add your first child' : 'Add child'}
+                    </span>
+                    {noLearners && <span className="text-[15px] md:text-[17px] opacity-90">Grades 7 to 9</span>}
+                  </div>
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {parentProfile && parentProfile.hasPin && (
-              <button
-                onClick={() => {
-                  setSelectedProfile(parentProfile)
-                }}
-                className="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl transition-all cursor-pointer shadow-xs"
-              >
-                <Settings className="w-3.5 h-3.5 text-indigo-600" />
-                Parent Settings
-              </button>
-            )}
-
+          {parentProfile && parentProfile.hasPin && (
             <button
               onClick={() => {
-                logout()
-                navigate('/login')
+                setSelectedProfile(parentProfile)
               }}
-              className="flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-xl transition-all cursor-pointer"
+              className="relative inline-flex items-center gap-2 text-[17px] font-semibold px-[22px] py-3 rounded-full border-2 border-white/85 hover:bg-white/14 transition-colors cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              Sign out
+              <Pencil className="w-5 h-5" />
+              Manage profiles
             </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Profile Grid Section */}
-      <main className="flex-1 flex flex-col items-center justify-center px-4 py-12 max-w-5xl mx-auto w-full">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl sm:text-4xl font-black text-indigo-900 tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-            Who is learning today?
-          </h1>
-          <p className="text-sm text-slate-500 mt-2">
-            Select your profile and enter your 4-digit PIN to begin
-          </p>
-        </div>
-
-        {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {loading ? (
-          <div className="flex flex-col items-center gap-3 py-16">
-            <div className="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
-            <p className="text-xs font-bold text-slate-400">Loading family profiles...</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 w-full max-w-4xl">
-            {profiles.map((profile) => {
-              const isParent = profile.role === 'parent'
-              const emoji = getAvatarEmoji(profile.avatar)
-
-              return (
-                <motion.div
-                  key={profile.id}
-                  whileHover={{ y: -5, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleProfileClick(profile)}
-                  className={`relative bg-white rounded-3xl p-5 sm:p-6 border-2 transition-all cursor-pointer shadow-sm hover:shadow-lg flex flex-col items-center text-center group ${
-                    isParent ? 'border-indigo-200 hover:border-indigo-400' : 'border-slate-200 hover:border-indigo-300'
-                  }`}
-                >
-                  {/* Badge */}
-                  <span
-                    className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-3 ${
-                      isParent ? 'bg-indigo-100 text-indigo-700' : 'bg-emerald-100 text-emerald-700'
-                    }`}
-                  >
-                    {isParent ? '👨‍👩‍👧 Parent' : `Grade ${profile.grade || 7}`}
-                  </span>
-
-                  {/* Avatar Circle */}
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-slate-50 border-2 border-slate-100 group-hover:border-indigo-200 flex items-center justify-center text-4xl sm:text-5xl shadow-xs transition-all relative">
-                    {emoji}
-                    {profile.isLocked && (
-                      <div className="absolute inset-0 bg-slate-900/60 rounded-3xl flex items-center justify-center text-white backdrop-blur-xs">
-                        <Lock className="w-6 h-6 text-rose-400" />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Name */}
-                  <p className="mt-3 font-bold text-slate-800 text-base group-hover:text-indigo-600 transition-colors truncate max-w-full">
-                    {profile.name}
-                  </p>
-
-                  {/* Status Indicator */}
-                  <div className="mt-2 flex items-center gap-1 text-[11px] text-slate-400 font-medium">
-                    <Lock className="w-3 h-3 text-slate-400" />
-                    <span>{profile.hasPin ? 'PIN Secured' : 'Set PIN'}</span>
-                  </div>
-                </motion.div>
-              )
-            })}
-
-            {/* Add Child Profile Card */}
-            {profiles.filter((p) => p.role === 'learner').length < 6 && (
-              <motion.button
-                whileHover={{ y: -5, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setShowAddChildModal(true)}
-                className="bg-white/80 hover:bg-white rounded-3xl p-5 sm:p-6 border-2 border-dashed border-indigo-200 hover:border-indigo-400 flex flex-col items-center justify-center text-center cursor-pointer shadow-xs transition-all min-h-[190px]"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 flex items-center justify-center mb-3">
-                  <Plus className="w-7 h-7" />
-                </div>
-                <p className="font-bold text-slate-700 text-sm">Add Child</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Grades 7, 8, or 9</p>
-              </motion.button>
-            )}
-          </div>
-        )}
-      </main>
-
-      {/* Footer */}
-      <footer className="w-full py-4 text-center text-xs text-slate-400 border-t border-slate-100">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© 2026 EduVibe Kenya • Pilot Program</p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="hover:text-indigo-600 font-medium">
-              Privacy Notice (KDPA)
-            </Link>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500 font-medium">Maths Pilot Only</span>
-          </div>
-        </div>
-      </footer>
+          )}
+        </>
+      )}
 
       {/* MODAL 1: Enter PIN Modal */}
       <AnimatePresence>
         {selectedProfile && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className={overlayClass}>
             <PinPad
               title={`Enter PIN for ${selectedProfile.name}`}
-              profileName={selectedProfile.role === 'parent' ? '👨‍👩‍👧 Parent Access' : `🎓 Grade ${selectedProfile.grade} Learner`}
+              profileName={selectedProfile.role === 'parent' ? 'Parent Access' : `Grade ${selectedProfile.grade} Learner`}
               isLocked={selectedProfile.isLocked}
               lockedUntil={selectedProfile.lockedUntil}
               onComplete={handlePinSubmit}
@@ -299,7 +297,7 @@ export const ProfilePicker = () => {
       {/* MODAL 2: Set Parent PIN Modal (First visit) */}
       <AnimatePresence>
         {showSetupParentPinModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className={overlayClass}>
             <PinPad
               title="Create Parent 4-Digit PIN"
               subtitle="Lock payments & child management settings from your children"
@@ -314,52 +312,52 @@ export const ProfilePicker = () => {
       {/* MODAL 3: Add Child Profile Modal */}
       <AnimatePresence>
         {showAddChildModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className={`${overlayClass} overflow-y-auto`}>
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl border-2 border-slate-200 p-6 sm:p-8 shadow-2xl space-y-5 my-8 text-left"
+              className="w-full max-w-lg bg-white rounded-[28px] p-6 sm:p-8 shadow-2xl space-y-5 my-8 text-left text-[#14111F]"
             >
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-start justify-between gap-3 border-b border-[#E2E0EC] pb-4">
                 <div>
-                  <h3 className="text-xl font-black text-slate-900" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-                    Add Child Profile
-                  </h3>
-                  <p className="text-xs text-slate-500">Joining Grade 7, 8, or 9 in January 2027</p>
+                  <h3 className="font-brand font-semibold text-[26px] leading-tight">Add Child Profile</h3>
+                  <p className="text-sm text-[#4A465C] mt-1">Joining Grade 7, 8, or 9 in January 2027</p>
                 </div>
                 <button
                   onClick={() => setShowAddChildModal(false)}
-                  className="text-slate-400 hover:text-slate-700 p-1 rounded-full cursor-pointer"
+                  className={closeClass}
+                  aria-label="Close"
                 >
-                  ✕
+                  <X className="w-[30px] h-[30px]" />
                 </button>
               </div>
 
               {childError && (
-                <div className="p-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
-                  {childError}
+                <div className="p-3 rounded-2xl bg-[#FDE8EA] text-[#A8232F] text-sm font-semibold flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>{childError}</span>
                 </div>
               )}
 
               <form onSubmit={handleCreateChild} className="space-y-4">
                 {/* Child Name */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Child Display Name</label>
+                  <label className={labelClass}>Child Display Name</label>
                   <input
                     type="text"
                     value={childName}
                     onChange={(e) => setChildName(e.target.value)}
                     placeholder="e.g. Brian, Faith, Leo"
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:border-indigo-500 outline-none text-sm"
+                    className={inputClass}
                     required
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">First name or nickname only. No full names required.</p>
+                  <p className="text-xs text-[#4A465C] mt-1">First name or nickname only. No full names required.</p>
                 </div>
 
                 {/* Grade Selection (7, 8, 9) */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Grade (Joining Jan 2027)</label>
+                  <label className={labelClass}>Grade (Joining Jan 2027)</label>
                   <div className="grid grid-cols-3 gap-2">
                     {[7, 8, 9].map((g) => (
                       <button
@@ -368,8 +366,8 @@ export const ProfilePicker = () => {
                         onClick={() => setChildGrade(g)}
                         className={`py-2.5 rounded-2xl font-bold text-sm border-2 transition-all cursor-pointer ${
                           childGrade === g
-                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300'
+                            ? 'bg-[#05BE55] text-white border-[#05BE55]'
+                            : 'bg-[#F2F1F6] text-[#14111F] border-[#E2E0EC] hover:border-[#05BE55]'
                         }`}
                       >
                         Grade {g}
@@ -381,11 +379,11 @@ export const ProfilePicker = () => {
                 {/* Birth Month and Year */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Birth Month</label>
+                    <label className={labelClass}>Birth Month</label>
                     <select
                       value={childBirthMonth}
                       onChange={(e) => setChildBirthMonth(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl border border-slate-200 text-sm bg-white outline-none"
+                      className={inputClass}
                     >
                       {[
                         'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -396,11 +394,11 @@ export const ProfilePicker = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Birth Year</label>
+                    <label className={labelClass}>Birth Year</label>
                     <select
                       value={childBirthYear}
                       onChange={(e) => setChildBirthYear(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl border border-slate-200 text-sm bg-white outline-none"
+                      className={inputClass}
                     >
                       {[2010, 2011, 2012, 2013, 2014, 2015].map((y) => (
                         <option key={y} value={y}>{y}</option>
@@ -414,29 +412,29 @@ export const ProfilePicker = () => {
 
                 {/* Child PIN */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Child 4-Digit PIN</label>
+                  <label className={labelClass}>Child 4-Digit PIN</label>
                   <input
                     type="password"
                     maxLength={4}
                     value={childPin}
                     onChange={(e) => setChildPin(e.target.value.replace(/\D/g, ''))}
                     placeholder="4 digits (e.g. 1234)"
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:border-indigo-500 outline-none text-sm tracking-widest text-center font-mono font-bold"
+                    className={`${inputClass} tracking-widest text-center font-mono font-bold`}
                     required
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">Your child will type this PIN whenever they log in to study.</p>
+                  <p className="text-xs text-[#4A465C] mt-1">Your child will type this PIN whenever they log in to study.</p>
                 </div>
 
                 {/* KDPA Consent Tick */}
-                <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-indigo-50/60 border border-indigo-100 cursor-pointer">
+                <label className="flex items-start gap-2.5 p-3 rounded-2xl bg-[#E7F9EE] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={childConsent}
                     onChange={(e) => setChildConsent(e.target.checked)}
-                    className="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                    className="mt-0.5 w-4 h-4 rounded accent-[#05BE55] cursor-pointer"
                     required
                   />
-                  <span className="text-[11px] text-slate-700 leading-snug">
+                  <span className="text-xs text-[#14111F] leading-snug">
                     I consent to EduVibe processing my child's math learning progress under the Kenya Data Protection Act 2019.
                   </span>
                 </label>
@@ -445,14 +443,14 @@ export const ProfilePicker = () => {
                   <button
                     type="button"
                     onClick={() => setShowAddChildModal(false)}
-                    className="px-4 py-2.5 rounded-2xl text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors"
+                    className="px-4 py-2.5 rounded-2xl text-sm font-bold text-[#4A465C] hover:text-[#14111F] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submittingChild || !childConsent}
-                    className="px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md transition-all disabled:opacity-50"
+                    className="px-6 py-3 rounded-[20px] bg-[#05BE55] text-white font-bold text-sm shadow-[0_5px_0_#038A43] active:translate-y-[3px] active:shadow-[0_2px_0_#038A43] transition-all disabled:opacity-50 cursor-pointer"
                   >
                     {submittingChild ? 'Creating Profile...' : 'Save Child Profile'}
                   </button>
