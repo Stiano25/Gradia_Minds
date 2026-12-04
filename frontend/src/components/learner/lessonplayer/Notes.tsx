@@ -255,25 +255,28 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   return { x, y, arrows, ok }
 }
 
-/** Most extra headroom a stage may be given for its notes. */
+/** Most extra room a stage may be given, on each of its top and bottom, for its notes. */
 const ROOM_MAX = 150
 
-/** A note could not be placed clear of everything: give the stage a little more room above its content. Returns false at the limit. */
-function growRoom(stage: HTMLElement): boolean {
-  const extra = Number(stage.dataset.noteExtra || 0)
+/** A note could not be placed clear of everything: give the stage a little more room on the side the note wants. Returns false at the limit. */
+function growRoom(stage: HTMLElement, below: boolean): boolean {
+  const key = below ? 'noteExtraB' : 'noteExtraT'
+  const extra = Number(stage.dataset[key] || 0)
   if (extra >= ROOM_MAX) return false
-  if (!stage.dataset.noteBase) stage.dataset.noteBase = String(parseFloat(getComputedStyle(stage).paddingTop) || 0)
+  const pad = below ? 'paddingBottom' : 'paddingTop'
+  const baseKey = below ? 'noteBaseB' : 'noteBaseT'
+  if (!stage.dataset[baseKey]) stage.dataset[baseKey] = String(parseFloat(getComputedStyle(stage)[pad]) || 0)
   const next = extra + 30
-  stage.dataset.noteExtra = String(next)
-  stage.style.paddingTop = `${Number(stage.dataset.noteBase) + next}px`
+  stage.dataset[key] = String(next)
+  stage.style[pad] = `${Number(stage.dataset[baseKey]) + next}px`
   return true
 }
 
 function resetRoom(stage: HTMLElement | null) {
-  if (!stage || !stage.dataset.noteBase) return
+  if (!stage || !(stage.dataset.noteBaseT || stage.dataset.noteBaseB)) return
   stage.style.paddingTop = ''
-  delete stage.dataset.noteBase
-  delete stage.dataset.noteExtra
+  stage.style.paddingBottom = ''
+  for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB']) delete stage.dataset[k]
 }
 
 function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObject<HTMLDivElement | null>; tick: number }) {
@@ -297,7 +300,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
     const p = place(stage, el, spec)
     if (p) {
       settle(p)
-      if (!p.ok) growRoom(stage)
+      if (!p.ok) growRoom(stage, spec.side === 'below')
     }
   }, [spec, stageRef, tick, maxW])
 
@@ -315,7 +318,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
         const p = place(stage, el, spec)
         if (p) {
           settle(p)
-          if (!p.ok) growRoom(stage)
+          if (!p.ok) growRoom(stage, spec.side === 'below')
         }
       })
     }
