@@ -9,6 +9,7 @@ import { PinPad } from '@/components/auth/PinPad'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
 import { Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
 import { Logo } from '@/components/brand/Logo'
+import { ProfilesStage } from '@/components/profiles/ProfilesStage'
 
 export const ProfilePicker = () => {
   const navigate = useNavigate()
@@ -76,12 +77,6 @@ export const ProfilePicker = () => {
     const res = await enterProfile(selectedProfile.id, pin)
 
     if (res.success) {
-      setSelectedProfile(null)
-      if (selectedProfile.role === 'parent') {
-        navigate('/parent', { replace: true })
-      } else {
-        navigate('/learner', { replace: true })
-      }
       return { success: true }
     }
 
@@ -90,6 +85,17 @@ export const ProfilePicker = () => {
       message: res.message,
       locked: res.locked,
       remainingAttempts: res.remainingAttempts,
+    }
+  }
+
+  // Runs after the PIN success animation; same steps as before, only the timing moved
+  const handlePinSuccess = () => {
+    if (!selectedProfile) return
+    setSelectedProfile(null)
+    if (selectedProfile.role === 'parent') {
+      navigate('/parent', { replace: true })
+    } else {
+      navigate('/learner', { replace: true })
     }
   }
 
@@ -177,26 +183,8 @@ export const ProfilePicker = () => {
     )
   }
 
-  const squares = [
-    'w-[210px] h-[210px] -top-10 left-[18%]',
-    'w-[150px] h-[150px] top-[38%] -left-12',
-    'w-[190px] h-[190px] -bottom-14 left-[30%]',
-    'w-[130px] h-[130px] top-[16%] -right-8',
-    'w-[170px] h-[170px] -bottom-10 -right-10',
-  ]
-
   return (
-    <div
-      className="relative min-h-screen overflow-hidden text-white flex flex-col items-center justify-center gap-6 md:gap-11 px-5 pt-24 pb-7 md:pt-7"
-      style={{ background: 'radial-gradient(120% 90% at 50% 0%, #05BE55 0%, #038A43 75%)' }}
-    >
-      {/* Background squares */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {squares.map((cls, i) => (
-          <div key={i} className={`absolute bg-white/[0.13] rounded-[26%] -rotate-[14deg] ${cls}`} />
-        ))}
-      </div>
-
+    <ProfilesStage className="min-h-screen overflow-hidden flex flex-col items-center justify-center gap-6 md:gap-11 px-5 pt-24 pb-7 md:pt-7">
       <Logo
         variant="mark"
         tone="white"
@@ -226,12 +214,24 @@ export const ProfilePicker = () => {
       )}
 
       {loading ? (
-        <div className="relative flex flex-col items-center gap-3 py-10">
-          <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" />
-          <p className="text-base font-semibold">Loading family profiles...</p>
+        <div className="relative w-full flex flex-wrap items-start justify-center gap-5 md:gap-10" aria-busy="true">
+          <style>{`
+            @keyframes pf-shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+            @keyframes pf-fade{from{opacity:0}to{opacity:1}}
+            .pf-sweep::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);animation:pf-shim 1.2s infinite}
+            .pf-fadein{animation:pf-fade .45s ease both}
+            @media (prefers-reduced-motion: reduce){.pf-sweep::after,.pf-fadein{animation:none}}
+          `}</style>
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="flex flex-col items-center gap-2.5">
+              <div className="pf-sweep relative overflow-hidden w-[104px] h-[104px] md:w-[140px] md:h-[140px] rounded-[26%] bg-white/14" />
+              <div className="pf-sweep relative overflow-hidden w-[90px] h-4 rounded-lg bg-white/14" />
+            </div>
+          ))}
         </div>
       ) : (
-        <>
+        <div className="pf-fadein relative w-full flex flex-col items-center gap-6 md:gap-11">
+          <style>{`@keyframes pf-fade{from{opacity:0}to{opacity:1}}.pf-fadein{animation:pf-fade .45s ease both}@media (prefers-reduced-motion: reduce){.pf-fadein{animation:none}}`}</style>
           <div className="relative w-full flex flex-col items-center md:flex-row md:items-start md:justify-center gap-5 md:gap-10">
             {parent && renderTile(parent)}
 
@@ -275,37 +275,37 @@ export const ProfilePicker = () => {
               Manage profiles
             </button>
           )}
-        </>
+        </div>
       )}
 
       {/* MODAL 1: Enter PIN Modal */}
       <AnimatePresence>
         {selectedProfile && (
-          <div className={overlayClass}>
-            <PinPad
-              title={`Enter PIN for ${selectedProfile.name}`}
-              profileName={selectedProfile.role === 'parent' ? 'Parent Access' : `Grade ${selectedProfile.grade} Learner`}
-              isLocked={selectedProfile.isLocked}
-              lockedUntil={selectedProfile.lockedUntil}
-              onComplete={handlePinSubmit}
-              onCancel={() => setSelectedProfile(null)}
-            />
-          </div>
+          <PinPad
+            title={`Enter PIN for ${selectedProfile.name}`}
+            profileName={selectedProfile.role === 'parent' ? 'Parent Access' : `Grade ${selectedProfile.grade} Learner`}
+            avatarId={selectedProfile.avatar}
+            name={selectedProfile.name}
+            isParent={selectedProfile.role === 'parent'}
+            isLocked={selectedProfile.isLocked}
+            lockedUntil={selectedProfile.lockedUntil}
+            onComplete={handlePinSubmit}
+            onSuccess={handlePinSuccess}
+            onCancel={() => setSelectedProfile(null)}
+          />
         )}
       </AnimatePresence>
 
       {/* MODAL 2: Set Parent PIN Modal (First visit) */}
       <AnimatePresence>
         {showSetupParentPinModal && (
-          <div className={overlayClass}>
-            <PinPad
-              title="Create Parent 4-Digit PIN"
-              subtitle="Lock payments & child management settings from your children"
-              profileName="Parent Security Setup"
-              onComplete={handleSetupParentPin}
-              onCancel={() => setShowSetupParentPinModal(false)}
-            />
-          </div>
+          <PinPad
+            title="Create Parent 4-Digit PIN"
+            subtitle="Lock payments & child management settings from your children"
+            profileName="Parent Security Setup"
+            onComplete={handleSetupParentPin}
+            onCancel={() => setShowSetupParentPinModal(false)}
+          />
         )}
       </AnimatePresence>
 
@@ -460,7 +460,7 @@ export const ProfilePicker = () => {
           </div>
         )}
       </AnimatePresence>
-    </div>
+    </ProfilesStage>
   )
 }
 

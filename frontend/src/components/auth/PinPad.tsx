@@ -1,72 +1,99 @@
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Delete, Lock, AlertCircle, Clock, X } from 'lucide-react'
+import React, { useState, useEffect, useRef } from 'react'
+import { ArrowLeft, Keyboard } from 'lucide-react'
+import { Avatar } from '@/components/avatars'
+import { ProfilesStage } from '@/components/profiles/ProfilesStage'
 
 interface PinPadProps {
   title?: string
   subtitle?: string
   profileName?: string
+  /** Avatar id of the profile being opened (shown beside the boxes). */
+  avatarId?: string | null
+  /** Name of the profile being opened ("Hi {name},"). */
+  name?: string
+  /** Parent profile: heading reads "Parent area,". Learners also get the "Ask a parent" line. */
+  isParent?: boolean
   isLocked?: boolean
   lockedUntil?: string | null
   onComplete: (pin: string) => Promise<{ success: boolean; message?: string; locked?: boolean; remainingAttempts?: number }>
   onCancel?: () => void
+  /** If given, runs after the success animation (about 1.7s; at once with reduced motion). Use it for navigation. */
+  onSuccess?: () => void
 }
+
+const LOCKED_TEXT = '5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.'
 
 export const PinPad: React.FC<PinPadProps> = ({
   title = 'Enter 4-Digit PIN',
   subtitle,
-  profileName,
+  avatarId,
+  name,
+  isParent = false,
   isLocked = false,
   lockedUntil: _lockedUntil,
   onComplete,
   onCancel,
+  onSuccess,
 }) => {
   const [pin, setPin] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [shake, setShake] = useState(false)
+  const [bad, setBad] = useState(false)
   const [attemptsRemaining, setAttemptsRemaining] = useState<number | null>(null)
   const [lockedState, setLockedState] = useState(isLocked)
+  const [success, setSuccess] = useState(false)
+  const [fly, setFly] = useState<{ left: number; top: number; size: number; go: boolean } | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const avatarRef = useRef<HTMLDivElement>(null)
 
-  // Keyboard support for typing digits
+  const inputDisabled = lockedState || submitting || bad || success
+
+  // Focus the hidden input on open and again whenever it becomes usable
   useEffect(() => {
-    if (lockedState || submitting) return
+    if (!inputDisabled) inputRef.current?.focus()
+  }, [inputDisabled])
 
+  // Escape closes (digits are handled only by the input, so nothing is counted twice)
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key >= '0' && e.key <= '9') {
-        handleDigit(e.key)
-      } else if (e.key === 'Backspace') {
-        handleBackspace()
-      } else if (e.key === 'Escape' && onCancel) {
-        onCancel()
-      }
+      if (e.key === 'Escape' && onCancel && !success) onCancel()
     }
-
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [pin, lockedState, submitting])
+  }, [onCancel, success])
 
-  const handleDigit = (digit: string) => {
-    if (pin.length >= 4 || submitting || lockedState) return
-    const newPin = pin + digit
-    setPin(newPin)
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (inputDisabled) return
+    const next = e.target.value.replace(/\D/g, '').slice(0, 4)
+    setPin(next)
     setError(null)
-
-    if (newPin.length === 4) {
-      submitPin(newPin)
+    if (next.length === 4) {
+      submitPin(next)
     }
   }
 
-  const handleBackspace = () => {
-    if (submitting || lockedState) return
-    setPin((prev) => prev.slice(0, -1))
-    setError(null)
+  const failVisual = () => {
+    setBad(true)
+    setTimeout(() => {
+      setPin('')
+      setBad(false)
+    }, 1400)
   }
 
-  const handleClear = () => {
-    if (submitting || lockedState) return
-    setPin('')
-    setError(null)
+  // Success: boxes go yellow, text fades, avatar flies to the top-left, white layer fades in, then onSuccess runs
+  const runSuccess = () => {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduce || !onSuccess) {
+      onSuccess?.()
+      return
+    }
+    setSuccess(true)
+    const r = avatarRef.current?.getBoundingClientRect()
+    if (r) {
+      setFly({ left: r.left, top: r.top, size: r.width, go: false })
+      requestAnimationFrame(() => requestAnimationFrame(() => setFly((f) => (f ? { ...f, go: true } : f))))
+    }
+    setTimeout(() => onSuccess(), 1700)
   }
 
   const submitPin = async (completedPin: string) => {
@@ -76,10 +103,10 @@ export const PinPad: React.FC<PinPadProps> = ({
     try {
       const res = await onComplete(completedPin)
 
-      if (!res.success) {
-        setShake(true)
-        setTimeout(() => setShake(false), 500)
-        setPin('')
+      if (res.success && onSuccess) {
+        runSuccess()
+      } else if (!res.success) {
+        failVisual()
 
         if (res.locked) {
           setLockedState(true)
@@ -92,140 +119,163 @@ export const PinPad: React.FC<PinPadProps> = ({
         }
       }
     } catch (err: any) {
-      setShake(true)
-      setTimeout(() => setShake(false), 500)
-      setPin('')
+      failVisual()
       setError(err.message || 'Verification failed')
     } finally {
       setSubmitting(false)
     }
   }
 
+  const heading = name ? (
+    <>
+      {isParent ? 'Parent area,' : `Hi ${name},`}
+      <br />
+      type your PIN
+    </>
+  ) : (
+    <>{title}</>
+  )
+
+  const pillText = lockedState
+    ? error || LOCKED_TEXT
+    : bad
+      ? `That's not it. Try again.${
+          attemptsRemaining !== null && attemptsRemaining > 0
+            ? ` ${attemptsRemaining} attempt${attemptsRemaining === 1 ? '' : 's'} left.`
+            : ''
+        }`
+      : null
+
+  const focusInput = () => inputRef.current?.focus()
+  const cur = Math.min(pin.length, 3)
+
   return (
-    <div className="w-full max-w-sm mx-auto p-6 sm:p-8 bg-white rounded-3xl border-2 border-slate-200 shadow-xl relative text-center">
+    <ProfilesStage className="fixed inset-0 z-50 overflow-y-auto">
+      <style>{`
+        @keyframes pin-shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+        @keyframes pin-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+        .pin-shake{animation:pin-shake .4s}
+        .pin-caret{animation:pin-blink 1s steps(1) infinite}
+        @keyframes pin-yb{to{background:#FFC81E;transform:translateY(-6px)}}
+        @keyframes pin-fo{to{opacity:0}}
+        @keyframes pin-fi{from{opacity:0}to{opacity:1}}
+        .pin-yb{animation:pin-yb .25s ease forwards}
+        .pin-fo{animation:pin-fo .4s .8s both}
+        .pin-white{animation:pin-fi .5s 1.1s both}
+        @media (prefers-reduced-motion: reduce){.pin-shake,.pin-caret,.pin-yb,.pin-fo,.pin-white{animation:none}}
+      `}</style>
+
       {onCancel && (
         <button
+          type="button"
           onClick={onCancel}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1 rounded-full cursor-pointer transition-colors"
-          aria-label="Close"
+          className="absolute z-10 top-4 left-3 md:top-7 md:left-7 inline-flex items-center gap-2.5 text-[18px] md:text-[22px] font-semibold px-4 py-2.5 rounded-[14px] hover:bg-white/14 transition-colors cursor-pointer"
         >
-          <X className="w-5 h-5" />
+          <ArrowLeft className="w-[1.3em] h-[1.3em]" />
+          Back
         </button>
       )}
 
-      {/* Lock Icon */}
-      <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600 mx-auto flex items-center justify-center mb-4">
-        {lockedState ? <Clock className="w-6 h-6 text-rose-600 animate-pulse" /> : <Lock className="w-6 h-6" />}
-      </div>
-
-      <h3 className="text-xl font-black text-slate-900" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-        {title}
-      </h3>
-      {profileName && <p className="text-xs font-bold text-indigo-600 mt-0.5">{profileName}</p>}
-      <p className="text-xs text-slate-500 mt-1">
-        {subtitle || (lockedState ? 'This profile is currently locked' : 'Enter your 4-digit security PIN')}
-      </p>
-
-      {/* Locked State Warning */}
-      {lockedState ? (
-        <div className="mt-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs text-left flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-          <div>
-            <p className="font-bold">Profile Locked</p>
-            <p className="text-[11px] text-rose-700 mt-0.5">
-              5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.
-            </p>
+      <div className="min-h-full flex flex-col items-center pt-[84px] pb-8 px-5 gap-5 md:pt-0 md:flex-row md:justify-center md:gap-16">
+        {avatarId ? (
+          <div ref={avatarRef} style={fly ? { visibility: 'hidden' } : undefined} className="shrink-0 rounded-[26%] overflow-hidden drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)] w-24 h-24 md:w-[180px] md:h-[180px]">
+            <Avatar id={avatarId} name={name} size={180} className="w-full! h-full!" />
           </div>
-        </div>
-      ) : (
-        <>
-          {/* PIN Indicators (4 Dots) */}
-          <motion.div
-            animate={shake ? { x: [-10, 10, -10, 10, 0] } : {}}
-            transition={{ duration: 0.4 }}
-            className="flex items-center justify-center gap-4 my-6"
+        ) : null}
+
+        <div className={`flex flex-col items-center md:items-start gap-5 md:gap-7 ${success ? 'pin-fo' : ''}`}>
+          <h2 className="font-brand font-semibold tracking-[-0.02em] leading-[1.1] text-[28px] md:text-[48px] text-center md:text-left">
+            {heading}
+          </h2>
+          {!name && subtitle && <p className="text-base opacity-90 -mt-2 text-center md:text-left max-w-sm">{subtitle}</p>}
+
+          <div
+            className={`flex gap-[10px] md:gap-4 cursor-text ${bad ? 'pin-shake' : ''}`}
+            onClick={focusInput}
           >
             {[0, 1, 2, 3].map((idx) => {
               const filled = pin.length > idx
+              const current = !lockedState && !bad && idx === cur && pin.length < 4
               return (
                 <div
                   key={idx}
-                  className={`w-4 h-4 rounded-full border-2 transition-all ${
-                    filled
-                      ? 'bg-indigo-600 border-indigo-600 scale-110 shadow-sm'
-                      : 'bg-slate-100 border-slate-300'
-                  }`}
-                />
+                  style={success ? { animationDelay: `${idx * 0.15}s` } : undefined}
+                  className={`relative grid place-items-center w-16 h-[76px] md:w-24 md:h-28 rounded-[22px] transition-[background,box-shadow] duration-150 ${
+                    success
+                      ? 'bg-white pin-yb'
+                      : bad
+                      ? 'bg-[rgba(217,59,74,.85)]'
+                      : filled
+                        ? 'bg-white'
+                        : 'bg-white/12 shadow-[inset_0_0_0_2px_rgba(255,255,255,0.35)]'
+                  } ${current ? 'shadow-[inset_0_0_0_3px_#fff,0_0_0_6px_rgba(255,255,255,0.18)]!' : ''}`}
+                >
+                  {filled && (
+                    <span
+                      className={`block w-[22%] aspect-square rounded-full ${bad ? 'bg-white' : 'bg-[#14111F]'}`}
+                    />
+                  )}
+                  {current && <span className="pin-caret absolute w-[3px] h-[40%] bg-white rounded-sm" />}
+                </div>
               )
             })}
-          </motion.div>
-
-          {/* Error Message */}
-          <AnimatePresence>
-            {error && (
-              <motion.div
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="mb-4 text-xs font-bold text-rose-600 flex items-center justify-center gap-1.5"
-              >
-                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>{error}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {attemptsRemaining !== null && attemptsRemaining > 0 && (
-            <p className="text-[11px] font-semibold text-amber-600 mb-3">
-              ⚠️ {attemptsRemaining} attempt{attemptsRemaining === 1 ? '' : 's'} remaining before lockout
-            </p>
-          )}
-
-          {/* Number Grid */}
-          <div className="grid grid-cols-3 gap-3 max-w-[260px] mx-auto">
-            {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
-              <button
-                key={digit}
-                type="button"
-                onClick={() => handleDigit(digit)}
-                disabled={submitting}
-                className="h-14 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-xl font-bold text-slate-800 hover:text-indigo-600 active:scale-95 transition-all cursor-pointer shadow-xs disabled:opacity-50"
-              >
-                {digit}
-              </button>
-            ))}
-
-            <button
-              type="button"
-              onClick={handleClear}
-              disabled={submitting || pin.length === 0}
-              className="h-14 rounded-2xl text-xs font-bold text-slate-500 hover:text-slate-800 active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-40"
-            >
-              Clear
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleDigit('0')}
-              disabled={submitting}
-              className="h-14 rounded-2xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-xl font-bold text-slate-800 hover:text-indigo-600 active:scale-95 transition-all cursor-pointer shadow-xs disabled:opacity-50"
-            >
-              0
-            </button>
-
-            <button
-              type="button"
-              onClick={handleBackspace}
-              disabled={submitting || pin.length === 0}
-              className="h-14 rounded-2xl text-slate-500 hover:text-slate-800 active:scale-95 transition-all cursor-pointer flex items-center justify-center disabled:opacity-40"
-              aria-label="Backspace"
-            >
-              <Delete className="w-5 h-5" />
-            </button>
           </div>
-        </>
+
+          <input
+            ref={inputRef}
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={4}
+            autoComplete="off"
+            autoFocus
+            value={pin}
+            onChange={handleChange}
+            disabled={inputDisabled && lockedState}
+            aria-label="PIN"
+            className="absolute w-px h-px opacity-0 overflow-hidden pointer-events-none"
+            style={{ clip: 'rect(0 0 0 0)' }}
+          />
+
+          <div className="min-h-[44px] flex items-center">
+            {pillText ? (
+              <div
+                role="alert"
+                className="px-5 py-2.5 rounded-full bg-[rgba(217,59,74,.85)] text-white text-base md:text-lg font-semibold text-center"
+              >
+                {pillText}
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2.5 text-base md:text-lg opacity-90">
+                <Keyboard className="w-[1.3em] h-[1.3em]" />
+                Use your keyboard
+              </div>
+            )}
+          </div>
+
+          {name && !isParent && <p className="text-base opacity-75 text-center md:text-left">Forgot your PIN? Ask a parent</p>}
+        </div>
+      </div>
+
+      {success && <div className="pin-white fixed inset-0 z-[5] bg-white" aria-hidden="true" />}
+      {fly && avatarId && (
+        <div
+          aria-hidden="true"
+          className="fixed z-[6] rounded-[26%] overflow-hidden"
+          style={{
+            left: fly.left,
+            top: fly.top,
+            width: fly.size,
+            height: fly.size,
+            transformOrigin: 'top left',
+            transform: fly.go ? `translate(${40 - fly.left}px, ${34 - fly.top}px) scale(${76 / fly.size})` : 'none',
+            transition: 'transform .9s cubic-bezier(.6,0,.3,1) .8s',
+          }}
+        >
+          <Avatar id={avatarId} name={name} size={Math.round(fly.size)} className="w-full! h-full!" />
+        </div>
       )}
-    </div>
+    </ProfilesStage>
   )
 }
 
