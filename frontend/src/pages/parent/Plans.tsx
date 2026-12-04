@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { BadgeCheck, Check, CircleAlert, Clock3, LoaderCircle, Smartphone } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Check, CircleAlert, Clock3, LoaderCircle, Smartphone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { api, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -180,7 +180,7 @@ export const Plans = () => {
         <p className="text-[15px] text-[#4A465C]">Pay securely with M-Pesa to keep learning.</p>
 
         {subscription && (
-          <section className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-[#E7F9EE] p-4">
+          <section className="flex flex-wrap items-center justify-between gap-3 rounded-[22px] bg-[#E7F9EE] p-5 shadow-[0_16px_30px_-18px_rgba(5,190,85,0.55)]">
             <div>
               <p className="font-semibold">
                 Current access: {subscription.status === 'active' ? 'Active' : subscription.status}
@@ -261,7 +261,7 @@ export const Plans = () => {
           <>
             {loadingPlans ? (
               <div className="gp-plans" aria-busy="true">
-                {[0, 1, 2].map((key) => <div key={key} className="gp-pulse h-64" />)}
+                {[0, 1, 2].map((key) => <div key={key} className="gp-pulse h-64 !rounded-[26px]" />)}
               </div>
             ) : plans.length === 0 ? (
               <p className="gp-panel p-6 text-[15px] text-[#4A465C]">No plans are available right now.</p>
@@ -279,14 +279,14 @@ export const Plans = () => {
                       className={`gp-plan ${isRecommended ? 'is-rec' : ''} ${isSelected ? 'is-picked' : ''}`}
                     >
                       {isRecommended && (
-                        <p className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#038A43]">
-                          <BadgeCheck className="h-5 w-5" aria-hidden /> Best value
+                        <p className="gp-recchip">
+                          <BadgeCheck className="h-4 w-4" strokeWidth={2.5} aria-hidden /> Best value
                         </p>
                       )}
-                      <h2 className="gp-h text-xl">{plan.name}</h2>
-                      <p className="mt-1 text-[14px] text-[#4A465C]">{plan.period_days} days</p>
-                      <p className="gp-price mt-5">
-                        <span className="mr-1 text-base font-semibold text-[#4A465C]">KSh</span>
+                      <h2 className="gp-h gp-planname" style={{ '--n': Math.max(8, plan.name.length) } as CSSProperties}>{plan.name}</h2>
+                      <p className="mt-1.5 text-[14px] font-medium text-[#4A465C]">{plan.period_days} days</p>
+                      <p className="gp-price">
+                        <span className="mr-1.5 text-lg font-semibold text-[#4A465C]">KSh</span>
                         {plan.amount_kes.toLocaleString('en-KE')}
                         <span className="ml-1.5 text-sm font-normal text-[#4A465C]">
                           / {plan.per_child ? 'child' : 'family'}
@@ -315,10 +315,13 @@ export const Plans = () => {
                         onClick={() => setSelectedPlan(plan)}
                         aria-pressed={isSelected}
                         disabled={unavailable}
-                        className="gp-btn gp-btn-ink mt-auto w-full"
+                        className="gp-btn gp-btn-ink gp-btn-go mt-auto w-full"
                       >
-                        {isSelected ? 'Chosen' : 'Choose'}
-                        <span className="sr-only"> {plan.name}</span>
+                        <span>
+                          {isSelected ? 'Chosen' : 'Choose'}
+                          <span className="sr-only"> {plan.name}</span>
+                        </span>
+                        <span className="gp-go" aria-hidden="true"><ArrowRight className="h-5 w-5" strokeWidth={2.5} /></span>
                       </button>
                     </article>
                   )
@@ -361,18 +364,21 @@ export const Plans = () => {
               </form>
             )}
 
-            <section className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E0EC] pt-6">
-              <div className="max-w-xl">
-                <h2 className="gp-h text-lg">One-day free trial</h2>
-                <p className="mt-1 text-[14px] text-[#4A465C]">
-                  Try Gradia for a day. You can use it once. It is separate from pilot access.
-                </p>
+            <section className="gp-trial">
+              <div className="gp-trial-main">
+                <span className="gp-calm-ico" aria-hidden="true"><Clock3 className="h-5 w-5" strokeWidth={2.25} /></span>
+                <div className="min-w-0">
+                  <h2 className="gp-h text-xl">One-day free trial</h2>
+                  <p className="mt-1 text-[14px] text-[#4A465C]">
+                    Try Gradia for a day. You can use it once. It is separate from pilot access.
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => void activateTrial()}
                 disabled={activatingTrial}
-                className="gp-btn gp-btn-outline"
+                className="gp-btn gp-btn-white"
               >
                 {activatingTrial ? 'Activating…' : 'Activate free trial'}
               </button>

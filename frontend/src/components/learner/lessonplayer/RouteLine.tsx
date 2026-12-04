@@ -17,15 +17,17 @@ interface Props {
   label: string
   /** Review-only: segments in the Show me group become buttons. Never pass this for learners. */
   onJump?: (segment: number) => void
+  /** Show the group names (Show me, Try it, On my own) under the bar. Used on the lesson opening. */
+  labels?: boolean
 }
 
 /**
  * The lesson progress bar: 12 segments in three coloured groups, each group headed by its step icon in a coloured square.
  * Done segments are solid, the current one is outlined, later ones are pale.
  */
-export function RouteLine({ at, label, onJump }: Props) {
+export function RouteLine({ at, label, onJump, labels = false }: Props) {
   const done = Math.min(SEGMENTS, Math.max(0, at))
-  return (
+  const bar = (
     <div className="tl-prog" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={SEGMENTS} aria-valuenow={done}>
       {GROUPS.map(({ key, label: gl, Icon }, g) => (
         <div key={key} className={`tl-pg ${key}`}>
@@ -45,6 +47,17 @@ export function RouteLine({ at, label, onJump }: Props) {
           </div>
         </div>
       ))}
+    </div>
+  )
+  if (!labels) return bar
+  return (
+    <div className="tl-progwrap">
+      {bar}
+      <div className="tl-prog-lbls" aria-hidden="true">
+        {GROUPS.map(({ key, label: gl }) => (
+          <span key={key}>{gl}</span>
+        ))}
+      </div>
     </div>
   )
 }

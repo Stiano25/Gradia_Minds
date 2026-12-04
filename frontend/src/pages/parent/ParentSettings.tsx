@@ -10,6 +10,10 @@ import {
   CircleCheck,
   TriangleAlert,
   LogOut,
+  Users,
+  CreditCard,
+  UserCog,
+  type LucideIcon,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
@@ -176,12 +180,28 @@ export const ParentSettings = () => {
     }
   }
 
-  const railItems = [
-    { id: 'children', label: 'Children' },
-    ...(parent ? [{ id: 'parent-pin', label: 'Parent PIN' }] : []),
-    { id: 'plan', label: 'Plan and payments' },
-    { id: 'account', label: 'Account' },
+  const railItems: { id: string; label: string; Icon: LucideIcon }[] = [
+    { id: 'children', label: 'Children', Icon: Users },
+    ...(parent ? [{ id: 'parent-pin', label: 'Parent PIN', Icon: KeyRound }] : []),
+    { id: 'plan', label: 'Plan and payments', Icon: CreditCard },
+    { id: 'account', label: 'Account', Icon: UserCog },
   ]
+
+  // Highlight the rail item for the section that is on screen (look only).
+  const [activeRail, setActiveRail] = useState('children')
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const sections = ['children', 'parent-pin', 'plan', 'account']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el))
+    const observer = new IntersectionObserver((entries) => {
+      const hit = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+      if (hit) setActiveRail(hit.target.id)
+    }, { rootMargin: '-25% 0px -60% 0px' })
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [parent])
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
@@ -195,7 +215,14 @@ export const ParentSettings = () => {
         <div className="gp-settings">
           <nav aria-label="Settings sections" className="gp-rail">
             {railItems.map((item) => (
-              <button key={item.id} type="button" className="gp-railbtn" onClick={() => scrollTo(item.id)}>
+              <button
+                key={item.id}
+                type="button"
+                className={`gp-railbtn ${activeRail === item.id ? 'is-on' : ''}`}
+                aria-current={activeRail === item.id ? 'true' : undefined}
+                onClick={() => { setActiveRail(item.id); scrollTo(item.id) }}
+              >
+                <span className="gp-railbtn-ico"><item.Icon className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden /></span>
                 {item.label}
               </button>
             ))}
@@ -220,19 +247,20 @@ export const ParentSettings = () => {
             <section id="children" className="gp-section" aria-labelledby="children-title">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <h2 id="children-title" className="gp-h">
-                  Children <span className="font-normal text-[#4A465C]">({children.length} of 6)</span>
+                  <span className="gp-hico" aria-hidden="true"><Users className="h-5 w-5" strokeWidth={2.25} /></span>
+                  <span>Children <span className="font-normal text-[#4A465C]">({children.length} of 6)</span></span>
                 </h2>
               </div>
 
               {loading ? (
-                <div className="grid gap-3 sm:grid-cols-2" aria-busy="true">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2" aria-busy="true">
                   {[0, 1].map((key) => <div key={key} className="gp-pulse h-[104px]" />)}
                 </div>
               ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   {children.map((child) => (
-                    <div key={child.id} className="gp-childtile">
-                      <span className="gp-avtile">
+                    <div key={child.id} className="gp-childtile gp-lift-sm">
+                      <span className="gp-avtile is-md">
                         <Avatar id={child.avatar} name={child.name} size={64} />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -289,8 +317,11 @@ export const ParentSettings = () => {
             {/* Parent PIN */}
             {parent && (
               <section id="parent-pin" className="gp-section" aria-labelledby="pin-title">
-                <h2 id="pin-title" className="gp-h">Parent PIN</h2>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+                <h2 id="pin-title" className="gp-h">
+                  <span className="gp-hico" aria-hidden="true"><KeyRound className="h-5 w-5" strokeWidth={2.25} /></span>
+                  Parent PIN
+                </h2>
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <p className="max-w-xl text-[15px] text-[#4A465C]">
                     Your 4-digit PIN protects reports, child profiles and billing.
                   </p>
@@ -304,7 +335,10 @@ export const ParentSettings = () => {
 
             {/* Plan and payments */}
             <section id="plan" className="gp-section" aria-labelledby="plan-title">
-              <h2 id="plan-title" className="gp-h mb-5">Plan and payments</h2>
+              <h2 id="plan-title" className="gp-h">
+                <span className="gp-hico" aria-hidden="true"><CreditCard className="h-5 w-5" strokeWidth={2.25} /></span>
+                Plan and payments
+              </h2>
 
               <div className="gp-planpanel">
                 <div className="min-w-0">
@@ -329,7 +363,7 @@ export const ParentSettings = () => {
                 </button>
               </div>
 
-              <h3 className="gp-h mt-8 text-lg">Payment history</h3>
+              <h3 className="gp-h mt-10">Payment history</h3>
               {billingError && <p role="alert" className="mt-3 text-[15px] text-[#A8232F]">{billingError}</p>}
               {billingLoading ? (
                 <div className="mt-4 space-y-3" aria-busy="true">
@@ -362,7 +396,10 @@ export const ParentSettings = () => {
 
             {/* Account */}
             <section id="account" className="gp-section" aria-labelledby="account-title">
-              <h2 id="account-title" className="gp-h mb-5">Account</h2>
+              <h2 id="account-title" className="gp-h">
+                <span className="gp-hico" aria-hidden="true"><UserCog className="h-5 w-5" strokeWidth={2.25} /></span>
+                Account
+              </h2>
 
               <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-[15px] text-[#4A465C]">Sign out of this device.</p>

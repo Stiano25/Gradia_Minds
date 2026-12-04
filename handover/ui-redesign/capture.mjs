@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const BASE = 'http://localhost:5173'
-const PORT = 9333
+const PORT = Number(process.env.CAPTURE_PORT || 9333)
 const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 const SCRATCH = 'C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\s\\655563795438\\scratchpad'
 const HERE = dirname(fileURLToPath(import.meta.url))
@@ -33,9 +33,13 @@ const fail = (msg) => {
 const pages = []
 let login = 'none'
 let waitOverride = null
+let hideSel = null
+let clicks = []
 for (const a of process.argv.slice(2)) {
   if (a.startsWith('--login=')) login = a.slice(8)
   else if (a.startsWith('--wait=')) waitOverride = Number(a.slice(7))
+  else if (a.startsWith('--hide=')) hideSel = a.slice(7)
+  else if (a.startsWith('--click=')) clicks = a.slice(8).split('|').filter(Boolean)
   else {
     const i = a.indexOf(':')
     if (i < 1 || !a.slice(i + 1).startsWith('/')) fail(`Bad page argument "${a}". Use name:/path`)
@@ -264,6 +268,7 @@ async function doLogin(cdp, creds, mode) {
 }
 
 async function shot(cdp, file) {
+  if (hideSel) await cdp.eval(`document.querySelectorAll(${JSON.stringify(hideSel)}).forEach(e => e.style.display = 'none')`)
   const r = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true })
   writeFileSync(file, Buffer.from(r.data, 'base64'))
 }
@@ -297,6 +302,13 @@ async function main() {
       await setViewport(cdp, kind)
       await goto(cdp, p.path)
       await sleep(waitSec * 1000)
+      for (const text of clicks) {
+        const ok = await cdp.eval(
+          `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.getClientRects().length > 0 && (x.innerText || '').includes(${JSON.stringify(text)})); if (!b) return false; b.click(); return true })()`,
+        )
+        if (!ok) fail(`Button not found to click: ${text}`)
+        await sleep(1200)
+      }
       const file = join(OUT, `${p.name}-${kind}.png`)
       await shot(cdp, file)
       saved.push(file)

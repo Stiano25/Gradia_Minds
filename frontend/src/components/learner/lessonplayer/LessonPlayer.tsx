@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, CircleAlert, CircleHelp, Check, ListOrdered, Pencil, PenLine, Star, X } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { ArrowRight, CircleAlert, CircleHelp, Check, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { AnswerInput } from './AnswerInput'
@@ -192,6 +193,32 @@ function FixWalk({ fix }: { fix: Fix }) {
   )
 }
 
+/** The lesson title on the opening band: one line, shrinking until it fits. */
+function FitTitle({ text }: { text: string }) {
+  const ref = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fit = () => {
+      el.style.fontSize = ''
+      let size = parseFloat(getComputedStyle(el).fontSize)
+      while (el.scrollWidth > el.clientWidth && size > 16) {
+        size -= 1
+        el.style.fontSize = `${size}px`
+      }
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    void document.fonts?.ready?.then(fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [text])
+  return (
+    <h1 ref={ref} className="tl-band-title">
+      {splitDigits(text, 'tl-pn')}
+    </h1>
+  )
+}
+
 export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const p = useLessonPlayer(node, index)
   const topRef = useRef<HTMLDivElement>(null)
@@ -294,26 +321,37 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   // Counter lessons work with signed numbers, so their corrections set those in the maths pill too.
   const signedMath = !!node.iDoScreens?.some((sc) => sc.counters)
 
-  return (
+  const intro = p.phase === 'intro'
+  const routeLine = (
+    <RouteLine
+      at={segAt}
+      labels={intro}
+      label="Lesson progress"
+      onJump={canJump ? (seg) => p.jumpIDo(Math.min(Math.floor((seg * nScreens) / 4) + 1, nScreens)) : undefined}
+    />
+  )
+
+  // Drawn on the page body, outside the learner frame, so the frame's own button styles and its phone menu never reach the player.
+  return createPortal(
     <SignedMath.Provider value={signedMath}>
     <div
       ref={rootRef}
       className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white"
-      style={{ boxShadow: 'inset 0 6px 0 #05BE55' }}
+      style={intro ? undefined : { boxShadow: 'inset 0 6px 0 #05BE55' }}
     >
-    <div ref={topRef} className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-5 font-sans text-[#14111F] md:min-h-0 md:pb-10">
-    <div className="flex-1 pb-3">
-      <div className="flex items-center justify-between gap-3">
-        <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
-          <X size={22} strokeWidth={2.6} aria-hidden="true" />
-        </Link>
-        <span className="tl-nodeid">{node.nodeId}</span>
-      </div>
-      <RouteLine
-        at={segAt}
-        label="Lesson progress"
-        onJump={canJump ? (seg) => p.jumpIDo(Math.min(Math.floor((seg * nScreens) / 4) + 1, nScreens)) : undefined}
-      />
+    <div ref={topRef} className={`mx-auto flex min-h-full w-full flex-col font-sans text-[#14111F] ${intro ? '' : 'max-w-xl px-4 pt-5 md:min-h-0 md:pb-10'}`}>
+    <div className={`flex-1 ${intro ? 'flex flex-col' : 'pb-3'}`}>
+      {!intro && (
+        <>
+          <div className="flex items-center justify-between gap-3">
+            <Link to="/learner/player" className="tl-exit" aria-label="Exit lesson" title="Exit">
+              <X size={22} strokeWidth={2.6} aria-hidden="true" />
+            </Link>
+            <span className="tl-nodeid">{node.nodeId}</span>
+          </div>
+          {routeLine}
+        </>
+      )}
 
       {showSteps && (
         <div className="mb-4">
@@ -321,42 +359,68 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         </div>
       )}
 
-      {p.phase === 'intro' && (
-        <section>
-          <h1 className="font-heading text-3xl font-bold leading-tight">{splitDigits(pp(node.title), 'tl-pn')}</h1>
-          <p className="mt-3 text-base">
-            In this lesson: {pp(node.steps.map((st) => st.label.replace(/[.\s]+$/, '').replace(/^./, (c) => c.toLowerCase())).join(', then '))}.
-          </p>
-          <h2 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-[#038A43]">The steps</h2>
-          <StepBoxes steps={node.steps} />
-          {pilot && (
-            <div className="tl-helper">
-              <b>For a parent or helper</b>
-              <p>Before your child answers, ask what the top line wants them to do.</p>
-              <p>Wait, and do not give the answer.</p>
-              <label className="tl-switch">
-                <input
-                  type="checkbox"
-                  checked={helping}
-                  onChange={(e) => {
-                    setHelping(e.target.checked)
-                    setHelpingState(e.target.checked)
-                  }}
-                />
-                I'm helping today
-              </label>
+      {intro && (
+        <section className="tl-intro">
+          <header className="tl-band">
+            <span className="tl-sheet-bg tl-band-bg" aria-hidden="true">
+              <span className="tl-sheet-glow" />
+              <span className="tl-sheet-grain" />
+            </span>
+            <div className="tl-band-in">
+              <Link to="/learner/player" className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
+                <X size={22} strokeWidth={2.6} aria-hidden="true" />
+              </Link>
+              <div className="tl-band-text">
+                <span className="tl-band-kicker">{node.nodeId}</span>
+                <FitTitle text={pp(node.title)} />
+              </div>
             </div>
-          )}
-          <Dock el={dockEl}>
-            <button type="button" className={primary} onClick={p.begin}>
-              Start
-            </button>
-            {p.checked && (
-              <button type="button" className={secondary} onClick={p.skipToRounds}>
-                Skip to practice
-              </button>
-            )}
-          </Dock>
+          </header>
+          <div className="tl-open-wrap">
+            <div className="tl-open">
+              {routeLine}
+              <h2 className="tl-open-h">In this lesson</h2>
+              <ol className="tl-path" aria-label="Steps">
+                {node.steps.map((st, i) => (
+                  <li key={st.id} aria-label={`Step ${i + 1}: ${pp(st.label)}`}>
+                    <span className={`tl-pc c${i % 3}`} aria-hidden="true">{i + 1}</span>
+                    <span className="tl-path-t">
+                      <MathText text={st.label.replace(/[.\s]+$/, '')} />
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {pilot && (
+                <div className="tl-helper">
+                  <b>For a parent or helper</b>
+                  <p>Before your child answers, ask what the top line wants them to do.</p>
+                  <p>Wait, and do not give the answer.</p>
+                  <label className="tl-switch">
+                    <input
+                      type="checkbox"
+                      checked={helping}
+                      onChange={(e) => {
+                        setHelping(e.target.checked)
+                        setHelpingState(e.target.checked)
+                      }}
+                    />
+                    I'm helping today
+                  </label>
+                </div>
+              )}
+              <div className="tl-open-actions">
+                <button type="button" className="tl-start" onClick={p.begin}>
+                  <Play size={22} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
+                  Start
+                </button>
+                {p.checked && (
+                  <button type="button" className={secondary} onClick={p.skipToRounds}>
+                    Skip to practice
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
         </section>
       )}
 
@@ -734,6 +798,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     />
     </div>
     </div>
-    </SignedMath.Provider>
+    </SignedMath.Provider>,
+    document.body,
   )
 }
