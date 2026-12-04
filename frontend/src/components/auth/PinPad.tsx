@@ -21,7 +21,11 @@ interface PinPadProps {
   onSuccess?: () => void
 }
 
-const LOCKED_TEXT = '5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.'
+/** Where the avatar sits in the learner frame: laptop 40,34 at 76px; phone 20,18 at 56px (laptop layout starts at 900px). */
+const homeSlot = () =>
+  typeof window !== 'undefined' && window.innerWidth < 900 ? { x: 20, y: 18, s: 56 } : { x: 40, y: 34, s: 76 }
+
+const LOCKED_TEXT ='5 consecutive wrong PINs were entered. For security, this profile is locked for 15 minutes.'
 
 export const PinPad: React.FC<PinPadProps> = ({
   title = 'Enter 4-Digit PIN',
@@ -268,7 +272,7 @@ export const PinPad: React.FC<PinPadProps> = ({
             width: fly.size,
             height: fly.size,
             transformOrigin: 'top left',
-            transform: fly.go ? `translate(${40 - fly.left}px, ${34 - fly.top}px) scale(${76 / fly.size})` : 'none',
+            transform: fly.go ? `translate(${homeSlot().x - fly.left}px, ${homeSlot().y - fly.top}px) scale(${homeSlot().s / fly.size})` : 'none',
             transition: 'transform .9s cubic-bezier(.6,0,.3,1) .8s',
           }}
         >

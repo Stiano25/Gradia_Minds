@@ -1,297 +1,210 @@
-import { type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
-import { LazyLottie } from '@/components/ui/LazyLottie'
-import { animationKeyForSubjectName } from '@/lib/lottieAnimations'
-import { QUEST_COPY } from '@/lib/complexityBands'
-import { greetingForNow, givenName } from '@/components/learner/WelcomeHeader'
-import { useAuthStore } from '@/store/useAuthStore'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, Check, Clock, MonitorPlay, MousePointerClick, PartyPopper, Play, RefreshCw, UserRoundCheck, WifiOff } from 'lucide-react'
+import { LessonScreen } from '@/components/learner/home/LessonScreen'
+import { prefersReducedMotion } from '@/components/learner/home/FrameContext'
+import { LAPTOP_QUERY, type HomeLesson, type HomeView } from '@/components/learner/home/homeData'
 
-export type NextTaskPayload = {
-  lessonId: string
-  title: string
-  progress: number
-  reason: 'continue' | 'next'
-  subjectId: string
-  subjectName: string
-  strandId: string
-  strandName: string
-  subStrandId: string
-  subStrandName: string
-  unitId: string | null
-  retake?: boolean
-}
-
-export type NextTaskResponse = {
-  navigationMode: 'quest' | 'browse'
-  grade: string | null
-  complexityBand: string
-  catalog: {
-    subjectCount: number
-    subjectNames: string[]
-    crossSubjectAvailable: boolean
-    limitation: string | null
-  }
-  task: NextTaskPayload | null
-}
-
-/** Grade 7-9 recommender response: one concept-brain node. */
-export type NextNodeTask = {
-  nodeId: string | null
-  title?: string | null
-  familyId?: string | null
-  familyName?: string | null
-  grade?: number | null
-  reason?: 'continue' | 'fix_gap' | 'refresh' | 'next_new' | 'none'
-  step?: string | null
-  estimatedMinutes?: number | null
-  href?: string | null
-}
-
-const isNodeTask = (d: NextTaskResponse | NextNodeTask | null): d is NextNodeTask =>
-  !!d && 'nodeId' in d
-
-type QuestNextCardProps = {
-  data: NextTaskResponse | NextNodeTask | null
-  loading?: boolean
-  error?: string | null
-  showPickerLink?: boolean
-  hasOpenLessons?: boolean
-  /** Dashboard only — greeting lives in this hero, not a second card. */
-  showGreeting?: boolean
-}
-
-const BANNER_BG =
-  'radial-gradient(circle at 80% 125%, rgba(255,200,30,.55) 0%, rgba(255,200,30,0) 45%), radial-gradient(circle at 10% -20%, #05BE55 0%, rgba(5,190,85,0) 55%), linear-gradient(120deg, #026B34 0%, #038A43 55%, #05BE55 100%)'
-
-const Sparkle = ({ className, size, delay }: { className: string; size: number; delay: string }) => (
-  <svg
-    aria-hidden
-    viewBox="0 0 24 24"
-    width={size}
-    height={size}
-    className={`ev-twinkle pointer-events-none absolute ${className}`}
-    style={{ animationDelay: delay }}
-  >
-    <path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#FFD959" />
-  </svg>
-)
-
-const sunButtonClass =
-  `inline-flex max-md:w-full max-md:justify-center h-12 md:h-[max(48px,calc(52_*_var(--ev-s)))] text-[max(15px,calc(17_*_var(--ev-s)))] items-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] bg-[#FFC81E] px-[calc(28_*_var(--ev-s))] font-lexend font-semibold text-[#14111F] shadow-[0_5px_0_#A8800A] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-[0_2px_0_#A8800A]`
-
-const HeroShell = ({
-  state,
-  children,
-  animationKey,
-}: {
-  state: 'loading' | 'done' | 'task'
-  children: ReactNode
-  animationKey: 'happyBoy' | ReturnType<typeof animationKeyForSubjectName>
-}) => {
-  return (
-  <div
-    className="relative w-full overflow-hidden rounded-[calc(16_*_var(--ev-s))]"
-    style={{
-      minHeight: 'calc(168 * var(--ev-s))',
-      background: BANNER_BG,
-      boxShadow: '0 1px 2px rgba(0,0,0,.04)',
-    }}
-    data-quest-hero={state}
-  >
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0"
-      style={{
-        backgroundImage: 'radial-gradient(rgba(255,255,255,.14) 1.6px, transparent 1.6px)',
-        backgroundSize: '22px 22px',
-      }}
-    />
-    <div className="relative z-10 flex flex-col gap-3 px-4 py-4 md:min-h-[calc(168_*_var(--ev-s))] md:flex-row md:flex-wrap md:items-center md:gap-x-[calc(24_*_var(--ev-s))] md:gap-y-[calc(12_*_var(--ev-s))] md:px-[calc(36_*_var(--ev-s))] md:py-[calc(24_*_var(--ev-s))] md:pr-[calc(200_*_var(--ev-s))]">
-      {children}
-    </div>
-    <div className="pointer-events-none absolute right-2 top-2 h-[72px] w-[72px] md:bottom-[calc(14_*_var(--ev-s))] md:right-[calc(32_*_var(--ev-s))] md:top-auto md:h-[calc(140_*_var(--ev-s))] md:w-[calc(140_*_var(--ev-s))]">
-      <div className="ev-bob relative h-full w-full">
-        <div className="absolute inset-0 rounded-full" style={{ background: 'rgba(255,255,255,.28)' }} />
-        <div className="absolute inset-0 md:inset-auto md:bottom-0 md:left-[-10%] md:h-[120%] md:w-[120%]">
-          <LazyLottie animationKey={animationKey} style={{ width: '100%', height: '100%' }} />
-        </div>
-      </div>
-    </div>
-    <Sparkle className="right-2 top-6 sm:right-6" size={22} delay="0s" />
-    <Sparkle className="bottom-8 right-52 hidden sm:block" size={16} delay="0.9s" />
-    <Sparkle className="left-[46%] top-5 hidden sm:block" size={14} delay="1.6s" />
-    <svg
-      aria-hidden
-      viewBox="0 0 40 60"
-      width={34}
-      height={51}
-      className="ev-balloon pointer-events-none absolute bottom-3 right-[26rem] hidden lg:block"
-    >
-      <ellipse cx="20" cy="20" rx="16" ry="19" fill="#FFC81E" />
-      <ellipse cx="14" cy="13" rx="4" ry="6" fill="#FFD959" opacity=".8" />
-      <path d="M20 39 L16 44 H24 Z" fill="#A8800A" />
-      <path d="M20 44 C15 50 25 54 20 60" stroke="#FFD959" strokeWidth="1.5" fill="none" />
-    </svg>
-  </div>
-  )
-}
-
-const Eyebrow = ({ grade }: { grade?: string | null }) => {
-  return (
-  <p className={`text-[12px] font-semibold uppercase tracking-[0.06em] text-[#FFD959] md:text-[13px]`}>
-    {greetingForNow()}
-    {grade ? ` · Grade ${grade}` : ''}
-  </p>
-  )
-}
-
-const Title = ({ name }: { name: string }) => {
-  return (
-  <p
-    className="mt-[calc(4_*_var(--ev-s))] break-words font-brand text-[26px] leading-[1.1] text-white md:text-[max(15px,calc(34_*_var(--ev-s)))]"
-    style={{ fontWeight: 800 }}
-  >
-    {name ? `Hi, ${name}!` : 'Hi!'}
-  </p>
-  )
-}
+export type { NextTaskPayload, NextTaskResponse, NextNodeTask } from '@/components/learner/home/homeData'
 
 /**
- * One hero: compact identity + next-task / all-caught-up. Copy left, character right.
- * Grades 1-3 take the next step title from the engine (GET /learner/path/next, read-only).
+ * The learner home's lesson card: the next lesson as a small copy of the lesson
+ * player (title, the 12-piece bar in three coloured groups, the three steps, the
+ * first idea moving, and Start). Also the "All caught up", "no internet" and
+ * loading looks of the same card.
  */
-export const QuestNextCard = ({
-  data,
-  loading,
-  error,
-  showPickerLink = true,
-  hasOpenLessons = false,
-  showGreeting = false,
-}: QuestNextCardProps) => {
-  const user = useAuthStore((s) => s.user)
-  const nextCls = 'text-[14px] max-md:line-clamp-2 md:text-[max(15px,calc(16_*_var(--ev-s)))]'
 
-  const intro = showGreeting ? (
-    <div className="mb-[calc(4_*_var(--ev-s))]">
-      <Eyebrow grade={user?.grade} />
-      <Title name={givenName(user?.name)} />
-    </div>
-  ) : null
+const STEPS = [
+  { name: 'Show me', Icon: MonitorPlay },
+  { name: 'Try it', Icon: MousePointerClick },
+  { name: 'On my own', Icon: UserRoundCheck },
+] as const
 
-  if (loading) {
-    return (
-      <HeroShell state="loading" animationKey="happyBoy">
-        {intro}
-        <p className={`${nextCls} text-white`}>Loading…</p>
-      </HeroShell>
-    )
-  }
+/** Shrink the title until it fits on one line (min 22px laptop, 18px phone); wrap only below that. */
+function useFitTitle(ref: RefObject<HTMLElement | null>, dep: string) {
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fit = () => {
+      el.style.fontSize = ''
+      el.style.whiteSpace = 'nowrap'
+      const min = window.matchMedia(LAPTOP_QUERY).matches ? 22 : 18
+      let f = parseFloat(getComputedStyle(el).fontSize)
+      while (el.scrollWidth > el.clientWidth + 1 && f > min) {
+        f -= 0.5
+        el.style.fontSize = `${f}px`
+      }
+      if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = 'normal'
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    void document.fonts?.ready.then(fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [ref, dep])
+}
 
-  if (error) {
-    return (
-      <HeroShell state="done" animationKey="happyBoy">
-        {intro}
-        <p className={`${nextCls} text-white`}>{error}</p>
-        {showPickerLink ? (
-          <Link to="/learner/lessons" className={`${sunButtonClass} mt-[calc(16_*_var(--ev-s))]`}>
-            {QUEST_COPY.pick}
-            <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
-          </Link>
-        ) : null}
-      </HeroShell>
-    )
-  }
+const Pieces = ({ at }: { at: number }) => (
+  <div className="lh-segs" aria-hidden>
+    {[0, 1, 2].map((g) => (
+      <span key={g} className={`lh-sgp lh-g${g}`}>
+        {[0, 1, 2, 3].map((s) => {
+          const i = g * 4 + s
+          return <i key={s} className={i < at ? 'd' : i === at ? 'c' : ''} />
+        })}
+      </span>
+    ))}
+  </div>
+)
 
-  const node = isNodeTask(data) ? data : null
-  const response = data && !isNodeTask(data) ? data : null
-  const task = response?.task
-
-  if (node?.href) {
-    // Grade 7-9 concept-brain node: open our player, not the old lesson route.
-    const href = node.href
-    const label = node.reason === 'continue' ? 'Continue' : QUEST_COPY.start
-    const animationKey = animationKeyForSubjectName('mathematics')
-    return (
-      <HeroShell state="task" animationKey={animationKey}>
-        <div className="min-w-0 flex-1 pr-24 md:pr-0">
-          {intro}
-          <p className={`${nextCls} leading-snug text-white`}>
-            Next up: <b>{node.title}</b>
-            {node.familyName ? ` · ${node.familyName}` : ''}
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 md:shrink-0 md:flex-row md:flex-wrap md:items-center md:gap-[calc(16_*_var(--ev-s))]">
-          <Link to={href} className={sunButtonClass}>
-            {label}
-            <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
-          </Link>
-          {showPickerLink ? (
-            <Link
-              to="/learner/lessons"
-              className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#FFD959]"
-            >
-              {QUEST_COPY.pick}
-            </Link>
-          ) : null}
-        </div>
-      </HeroShell>
-    )
-  }
-
-  if (!task) {
-    const emptyMessage = response?.catalog?.subjectCount === 0
-      ? response.catalog.limitation || 'No lessons are ready for this grade yet.'
-      : hasOpenLessons
-        ? QUEST_COPY.chooseAny
-        : QUEST_COPY.done
-    return (
-      <HeroShell state="done" animationKey="happyBoy">
-        {intro}
-        <p className={`${nextCls} text-white`}>{emptyMessage}</p>
-        {showPickerLink ? (
-          <Link to="/learner/lessons" className={`${sunButtonClass} mt-[calc(16_*_var(--ev-s))]`}>
-            {QUEST_COPY.pick}
-            <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
-          </Link>
-        ) : null}
-      </HeroShell>
-    )
-  }
-
-  const href = `/learner/lessons/${task.lessonId}${task.retake ? '?retake=1' : ''}`
-  const label = task.reason === 'continue' ? 'Continue' : QUEST_COPY.start
-  const animationKey = animationKeyForSubjectName(task.subjectName)
-  const progress = Math.max(0, Math.min(100, task.progress || 0))
-
+const Steps = ({ at }: { at: number }) => {
+  const cur = Math.floor(at / 4)
   return (
-    <HeroShell state="task" animationKey={animationKey}>
-      <div className="min-w-0 flex-1 pr-24 md:pr-0">
-      {intro}
-      <p className={`${nextCls} leading-snug text-white`}>
-        Next up: <b>{task.title}</b>
-        {task.subStrandName ? ` · ${task.subStrandName}` : ''}
-      </p>
-      {progress > 0 ? (
-        <div className="mt-[calc(12_*_var(--ev-s))] h-[calc(10_*_var(--ev-s))] w-[calc(144_*_var(--ev-s))] overflow-hidden rounded-full bg-white/30">
-          <div className="h-full rounded-full bg-white" style={{ width: `${progress}%` }} />
-        </div>
-      ) : null}
-      </div>
-      <div className="flex flex-col gap-3 md:shrink-0 md:flex-row md:flex-wrap md:items-center md:gap-[calc(16_*_var(--ev-s))]">
-        <Link to={href} className={sunButtonClass}>
-          {label}
-          <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
-        </Link>
-        {showPickerLink ? (
-          <Link
-            to="/learner/lessons"
-            className="text-[max(15px,calc(15_*_var(--ev-s)))] font-semibold text-white underline underline-offset-4 hover:text-[#FFD959]"
-          >
-            {QUEST_COPY.pick}
-          </Link>
-        ) : null}
-      </div>
-    </HeroShell>
+    <div className="lh-phs">
+      {STEPS.map(({ name, Icon }, i) => (
+        <span key={name} className={`lh-g${i} ${i === cur ? 'on' : i < cur ? 'dn' : ''}`}>
+          <b className="pi">{i < cur ? <Check strokeWidth={2.6} aria-hidden /> : <Icon strokeWidth={2} aria-hidden />}</b>
+          {name}
+        </span>
+      ))}
+    </div>
   )
 }
+
+const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
+  const navigate = useNavigate()
+  const winRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const [launch, setLaunch] = useState<{ from: string; go: boolean } | null>(null)
+  useFitTitle(titleRef, lesson.title)
+
+  useEffect(() => {
+    if (!launch || launch.go) return
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setLaunch((l) => (l ? { ...l, go: true } : l))))
+    return () => cancelAnimationFrame(id)
+  }, [launch])
+
+  useEffect(() => {
+    if (!launch) return
+    const t = window.setTimeout(() => navigate(lesson.href), 1250)
+    return () => clearTimeout(t)
+  }, [launch, navigate, lesson.href])
+
+  const start = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    const box = winRef.current
+    if (!box || prefersReducedMotion()) {
+      navigate(lesson.href)
+      return
+    }
+    const r = box.getBoundingClientRect()
+    const c = (v: number) => Math.max(0, v).toFixed(1)
+    setLaunch({ from: `inset(${c(r.top)}px ${c(window.innerWidth - r.right)}px ${c(window.innerHeight - r.bottom)}px ${c(r.left)}px round 28px)`, go: false })
+  }
+
+  return (
+    <>
+      <div className="lh-win" ref={winRef}>
+        <div className="lh-wh">
+          <div>
+            <div className="lh-wk">
+              {lesson.kicker}
+              <span className="lh-wk-min">{lesson.minutes ? ` · ${lesson.minutes} min` : ''}</span>
+            </div>
+            <h2 className="lh-wt" ref={titleRef}>
+              {lesson.title}
+            </h2>
+          </div>
+          {lesson.minutes ? (
+            <span className="lh-tmc">
+              <Clock aria-hidden />
+              {lesson.minutes} min
+            </span>
+          ) : null}
+        </div>
+        <Pieces at={lesson.at} />
+        <Steps at={lesson.at} />
+        <div className="lh-scr">
+          <span className="lh-tag">{lesson.tag}</span>
+          <LessonScreen note={lesson.note} />
+        </div>
+        <div className="lh-wf">
+          <Link to={lesson.href} className="lh-btn" onClick={start}>
+            {lesson.arrow ? <ArrowRight strokeWidth={2.5} aria-hidden /> : <Play fill="currentColor" aria-hidden />}
+            <span className="lt">{lesson.btnLong}</span>
+            <span className="st">{lesson.btnShort}</span>
+          </Link>
+        </div>
+      </div>
+      {launch
+        ? createPortal(
+            <div className="lh-vars">
+              <div className={`lh-launch ${launch.go ? 'go' : ''}`} style={{ '--from': launch.from } as CSSProperties} aria-hidden>
+                <div className="lin">
+                  <div className="lsg">
+                    {Array.from({ length: 12 }, (_, i) => (
+                      <i key={i} className={i < lesson.at ? 'd' : i === lesson.at ? 'c' : ''} />
+                    ))}
+                  </div>
+                  <div className="lb">
+                    <small>{lesson.kicker}</small>
+                    <h2>{lesson.title}</h2>
+                    <span className="cav">{lesson.note}</span>
+                  </div>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
+    </>
+  )
+}
+
+const StatusBody = ({ tone, title, text, onRetry }: { tone: 'err' | 'ok'; title: string; text: string; onRetry?: () => void }) => (
+  <div className="lh-win stc">
+    <span className={`lh-sti ${tone}`} aria-hidden>
+      {tone === 'err' ? <WifiOff strokeWidth={2.2} /> : <PartyPopper strokeWidth={2.2} />}
+    </span>
+    <h2 className="lh-wt">{title}</h2>
+    <p className="lh-stp">{text}</p>
+    {onRetry ? (
+      <div className="lh-wf">
+        <button type="button" className="lh-btn" onClick={onRetry}>
+          <RefreshCw strokeWidth={2.5} aria-hidden />
+          <span className="lt">Try again</span>
+          <span className="st">Try again</span>
+        </button>
+      </div>
+    ) : null}
+  </div>
+)
+
+const LoadingBody = () => (
+  <div className="lh-win" aria-busy="true">
+    <div className="lh-shim" style={{ width: '40%', height: 14 }} />
+    <div className="lh-shim" style={{ width: '65%', height: 30, marginTop: 10 }} />
+    <div className="lh-shim" style={{ height: 8, marginTop: 20 }} />
+    <div className="lh-shim" style={{ height: 150, marginTop: 34, borderRadius: 22 }} />
+    <div className="lh-wf">
+      <div className="lh-shim" style={{ width: '100%', maxWidth: 230, height: 54, borderRadius: 18 }} />
+    </div>
+  </div>
+)
+
+export const QuestNextCard = ({ view, onRetry }: { view: HomeView; onRetry: () => void }) => (
+  <>
+    <div className="lh-sh b" />
+    <div className="lh-sh" />
+    {view.kind === 'load' ? (
+      <LoadingBody />
+    ) : view.kind === 'err' ? (
+      <StatusBody tone="err" title="Couldn't load your lesson" text="Check your internet, then try again." onRetry={onRetry} />
+    ) : view.kind === 'none' ? (
+      <StatusBody tone="ok" title="All caught up!" text="New lessons are on the way. A quick round keeps it sharp." />
+    ) : (
+      <LessonBody key={view.lesson.href} lesson={view.lesson} />
+    )}
+  </>
+)
