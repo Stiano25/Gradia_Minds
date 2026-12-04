@@ -17,7 +17,8 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import type { PaymentRecord, SubscriptionStatus } from '@/lib/api'
-import { AvatarPicker, getAvatarEmoji } from '@/components/auth/AvatarPicker'
+import { AvatarPicker } from '@/components/auth/AvatarPicker'
+import { Avatar } from '@/components/avatars'
 
 export const ParentSettings = () => {
   const navigate = useNavigate()
@@ -268,9 +269,7 @@ export const ParentSettings = () => {
                   className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-start justify-between gap-3 hover:border-slate-300 transition-all"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl p-2 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                      {getAvatarEmoji(child.avatar)}
-                    </span>
+                    <Avatar id={child.avatar} name={child.name} size={52} />
                     <div>
                       <p className="text-sm font-bold text-slate-900">{child.name}</p>
                       <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700 mt-0.5">
@@ -284,7 +283,7 @@ export const ParentSettings = () => {
                       onClick={() => {
                         setEditingChild(child)
                         setEditName(child.name)
-                        setEditAvatar(child.avatar || 'lion')
+                        setEditAvatar(child.avatar || 'engineer')
                         setEditGrade(Number(child.grade) || 7)
                       }}
                       className="p-2 rounded-xl text-slate-500 hover:text-indigo-600 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"

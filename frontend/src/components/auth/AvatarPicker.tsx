@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { AVATARS, Avatar } from '@/components/avatars'
 
 export interface AvatarOption {
   id: string
@@ -33,27 +34,29 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSe
   return (
     <div className="space-y-2">
       <label className="block text-xs font-semibold text-slate-700">Choose Profile Avatar</label>
-      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
-        {PRESET_AVATARS.map((avatar) => {
-          const isSelected = selectedAvatar === avatar.id || selectedAvatar === avatar.emoji
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+        {AVATARS.map((avatar) => {
+          const isSelected = selectedAvatar === avatar.id
 
           return (
             <motion.button
               key={avatar.id}
               type="button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              aria-label={avatar.label}
+              aria-pressed={isSelected}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => onSelect(avatar.id)}
-              className={`relative flex flex-col items-center justify-center p-2 rounded-2xl border-2 transition-all cursor-pointer ${
-                avatar.bg
-              } ${isSelected ? 'ring-2 ring-indigo-600 ring-offset-2 border-indigo-600 shadow-md' : 'border-transparent opacity-85 hover:opacity-100'}`}
+              className={`relative flex flex-col items-center gap-1 p-1.5 rounded-3xl border-2 transition-all cursor-pointer bg-white ${
+                isSelected ? 'border-emerald-600 shadow-md' : 'border-transparent opacity-90 hover:opacity-100'
+              }`}
             >
-              <span className="text-2xl select-none">{avatar.emoji}</span>
-              <span className="text-[10px] font-bold mt-1 truncate max-w-full">{avatar.label}</span>
+              <Avatar id={avatar.id} size={72} />
+              <span className="text-[10px] font-bold text-slate-700 truncate max-w-full">{avatar.label}</span>
 
               {isSelected && (
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-indigo-600 text-white rounded-full flex items-center justify-center shadow">
-                  <Check className="w-2.5 h-2.5 stroke-[3]" />
+                <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 text-white rounded-full flex items-center justify-center shadow">
+                  <Check className="w-3 h-3 stroke-[3]" />
                 </div>
               )}
             </motion.button>
