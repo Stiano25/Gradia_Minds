@@ -186,7 +186,7 @@ function FixWalk({ fix }: { fix: Fix }) {
       {done && (
         <div role="status" className="mt-4 border-t-4 border-[#14111F] bg-[#E7F9EE] p-4 text-center">
           <p className="tl-label">The answer</p>
-          <p className="tl-big mt-1 font-heading text-4xl font-bold text-[#14111F]"><MathText text={fix.answer} /></p>
+          <p className="tl-big mt-1 font-accent text-4xl font-extrabold text-[#14111F]"><MathText text={fix.answer} /></p>
         </div>
       )}
       <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />

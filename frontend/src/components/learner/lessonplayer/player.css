@@ -74,7 +74,7 @@ button.tl-seg { cursor: pointer; }
 .tl-tag .tl-instrwrap { flex: 1 1 0; min-width: 0; }
 .tl-tag .tl-instr { font: 600 1rem/1.4 var(--body); text-align: left; min-height: 0; margin: 6px 0 0; text-wrap: pretty; }
 .tl-tag-text { margin: 8px 0 0; font: 600 .95rem/1.4 var(--body); color: var(--ink); text-transform: none; }
-.tl-prompt { margin: 0; font: 700 clamp(1.6rem, 5vw + .5rem, 2.4rem)/1.2 var(--head); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; letter-spacing: -.01em; }
+.tl-prompt { margin: 0; font: 800 clamp(1.6rem, 5vw + .5rem, 2.4rem)/1.2 var(--fun); color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; letter-spacing: -.01em; }
 .tl-prompt.long { font-size: clamp(1.2rem, 3vw + .6rem, 1.55rem); line-height: 1.35; }
 .tl-pn { font: 600 .9em/1 var(--body); letter-spacing: 0; }
 
