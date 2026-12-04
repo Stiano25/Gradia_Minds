@@ -17,10 +17,44 @@ export interface NoteSpec {
   dist?: number
 }
 
-interface Arrow { d: string; head: string; len: number }
+interface Arrow { d: string; head: string; len: number; pts: Pt[] }
 interface Placed { x: number; y: number; arrows: Arrow[] }
 
+type Pt = [number, number]
 const f1 = (n: number) => n.toFixed(1)
+
+/** The arrows each note on a stage has drawn (as polylines in stage coordinates), so later notes keep their text and arrows off them. */
+const arrowReg = new WeakMap<Element, Map<Element, Pt[][]>>()
+
+/** Points along a quadratic curve. */
+function qPts(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number, n = 14): Pt[] {
+  const out: Pt[] = []
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, u = 1 - t
+    out.push([u * u * sx + 2 * u * t * cx + t * t * ex, u * u * sy + 2 * u * t * cy + t * t * ey])
+  }
+  return out
+}
+
+/** Do segments p1-p2 and p3-p4 cross? */
+function segCross(a: Pt, b: Pt, c: Pt, d: Pt): boolean {
+  const o = (p: Pt, q: Pt, r: Pt) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+  return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0
+}
+
+/** Does the polyline pass through the box? */
+const lineHitsBox = (pts: Pt[], o: Box) => pts.some((p, i) => i > 0 && segHitsBox(pts[i - 1][0], pts[i - 1][1], p[0], p[1], o))
+
+/** Do two polylines cross, or run closer than `gap` px? */
+function linesMeet(a: Pt[], b: Pt[], gap: number): boolean {
+  for (let i = 1; i < a.length; i++) {
+    for (let j = 1; j < b.length; j++) {
+      if (segCross(a[i - 1], a[i], b[j - 1], b[j])) return true
+    }
+  }
+  for (const p of a) for (const q of b) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < gap) return true
+  return false
+}
 
 /** Approximate length of a quadratic curve (for the self-drawing stroke). */
 function qLen(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number) {
@@ -140,50 +174,72 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   const obs = obstacles(stage, sr, noteEl)
   const moved = nudge(x, y, w, h, obs, maxX)
   if (moved) { x = moved.x; y = moved.y }
-  // The arrow must not cross any other text or number on its way to the target. If it would (or the note still overlaps
-  // something), look for the nearest free spot where the box is clear and the straight line to every target is clear.
+  // Arrows other notes have already drawn: this note and its arrows keep clear of them.
+  const others: Pt[][] = []
+  arrowReg.get(stage)?.forEach((lines, el) => { if (el !== noteEl) others.push(...lines) })
+  const otherBoxes: Box[] = others.flatMap((l) => l.slice(1).map((p, i) => ({ l: Math.min(p[0], l[i][0]) - 2, t: Math.min(p[1], l[i][1]) - 2, r: Math.max(p[0], l[i][0]) + 2, b: Math.max(p[1], l[i][1]) + 2 })))
   const blockers = obs.filter((o) => !rs.some((r) => o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1))
-  const clear = (cx: number, cy: number) =>
-    !obs.some((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR)) &&
-    rs.every((r) => !blockers.some((o) => segHitsBox(cx + w / 2, cy + h / 2, r.cx, (r.t + r.b) / 2, o)))
-  if (!clear(x, y)) {
+  /** The arrows for a note placed at (px,py). The side they leave from follows where the note really is. */
+  const build = (px: number, py: number) => {
+    const side: 'above' | 'below' | 'right' | 'left' =
+      py + h <= U.t + 2 ? 'above' : py >= U.b - 2 ? 'below' : px >= U.r - 2 ? 'right' : px + w <= U.l + 2 ? 'left' : want
+    const arrows: Arrow[] = rs.map((r, k) => {
+      const spread = rs.length > 2 ? 0 : rs.length > 1 ? (k / (rs.length - 1) - 0.5) * Math.min(w * 0.7, (U.r - U.l) * 0.8) : 0
+      let sx: number, sy: number, ex: number, ey: number
+      if (side === 'above') { sx = px + w / 2 + spread; sy = py + h - 2; ex = r.cx; ey = r.t - gap }
+      else if (side === 'below') { sx = px + w / 2 + spread; sy = py + 4; ex = r.cx; ey = r.b + gap }
+      else if (side === 'right') { sx = px - 2; sy = py + h * 0.65; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
+      else { sx = px + w + 2; sy = py + h * 0.65; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
+      const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
+      let sign: number
+      if (side === 'above') sign = dx < -3 ? 1 : dx > 3 ? -1 : 1
+      else if (side === 'below') sign = dx < -3 ? -1 : 1
+      else sign = dx / len < 0 ? 1 : -1
+      const bow = (rs.length > 2 ? Math.min(10, len * 0.15) : Math.min(34, len * 0.4)) * sign
+      const cx = (sx + ex) / 2 + (-dy / len) * bow
+      const cy = (sy + ey) / 2 + (dx / len) * bow
+      const a = Math.atan2(ey - cy, ex - cx), L = 11
+      return {
+        d: `M${f1(sx)},${f1(sy)} Q${f1(cx)},${f1(cy)} ${f1(ex)},${f1(ey)}`,
+        head: `M${f1(ex - L * Math.cos(a - 0.55))},${f1(ey - L * Math.sin(a - 0.55))} L${f1(ex)},${f1(ey)} L${f1(ex - L * Math.cos(a + 0.55))},${f1(ey - L * Math.sin(a + 0.55))}`,
+        len: qLen(sx, sy, cx, cy, ex, ey),
+        pts: qPts(sx, sy, cx, cy, ex, ey),
+      }
+    })
+    return { side, arrows }
+  }
+  const boxFree = (cx: number, cy: number) => {
+    const b = { l: cx, t: cy, r: cx + w, b: cy + h }
+    return !obs.some((o) => hits(b, o, CLEAR)) && !otherBoxes.some((o) => hits(b, o, 4))
+  }
+  // Tier 1: the note box is clear and every arrow, as drawn, misses all other text, notes and arrows.
+  const tier1 = (cx: number, cy: number) =>
+    boxFree(cx, cy) &&
+    build(cx, cy).arrows.every((a) => !blockers.some((o) => lineHitsBox(a.pts, o)) && !others.some((l) => linesMeet(a.pts, l, 6)))
+  // Tier 2: box clear of everything and the straight line to each target is clear.
+  const tier2 = (cx: number, cy: number) =>
+    boxFree(cx, cy) && rs.every((r) => !blockers.some((o) => segHitsBox(cx + w / 2, cy + h / 2, r.cx, (r.t + r.b) / 2, o)))
+  const search = (ok: (cx: number, cy: number) => boolean) => {
     const top = Math.max(0, sr.height - h - 2)
     let best: { x: number; y: number } | null = null, bestD = Infinity
     for (let cy = 0; cy <= top; cy += 6) {
       for (let cx = 2; cx <= maxX; cx += 6) {
         const d = Math.hypot(cx - x, cy - y)
-        if (d < bestD && clear(cx, cy)) { best = { x: cx, y: cy }; bestD = d }
+        if (d < bestD && ok(cx, cy)) { best = { x: cx, y: cy }; bestD = d }
       }
     }
+    return best
+  }
+  if (!tier1(x, y)) {
+    const best = search(tier1) ?? (tier2(x, y) ? null : search(tier2)) ?? (boxFree(x, y) ? null : search(boxFree))
     if (best) { x = best.x; y = best.y }
   }
   // Never let a nudge push the note out of the bottom of the stage.
   y = Math.max(0, Math.min(y, sr.height - h - 2))
-  // The note may have ended up on another side of its targets: the arrows leave from the side it is really on.
-  const side: 'above' | 'below' | 'right' | 'left' =
-    y + h <= U.t + 2 ? 'above' : y >= U.b - 2 ? 'below' : x >= U.r - 2 ? 'right' : x + w <= U.l + 2 ? 'left' : want
-  const arrows: Arrow[] = rs.map((r, k) => {
-    const spread = rs.length > 2 ? 0 : rs.length > 1 ? (k / (rs.length - 1) - 0.5) * Math.min(w * 0.7, (U.r - U.l) * 0.8) : 0
-    let sx: number, sy: number, ex: number, ey: number
-    if (side === 'above') { sx = x + w / 2 + spread; sy = y + h - 2; ex = r.cx; ey = r.t - gap }
-    else if (side === 'below') { sx = x + w / 2 + spread; sy = y + 4; ex = r.cx; ey = r.b + gap }
-    else if (side === 'right') { sx = x - 2; sy = y + h * 0.65; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
-    else { sx = x + w + 2; sy = y + h * 0.65; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
-    const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
-    let sign: number
-    if (side === 'above') sign = dx < -3 ? 1 : dx > 3 ? -1 : 1
-    else if (side === 'below') sign = dx < -3 ? -1 : 1
-    else sign = dx / len < 0 ? 1 : -1
-    const bow = (rs.length > 2 ? Math.min(10, len * 0.15) : Math.min(34, len * 0.4)) * sign
-    const cx = (sx + ex) / 2 + (-dy / len) * bow
-    const cy = (sy + ey) / 2 + (dx / len) * bow
-    const a = Math.atan2(ey - cy, ex - cx), L = 11
-    return {
-      d: `M${f1(sx)},${f1(sy)} Q${f1(cx)},${f1(cy)} ${f1(ex)},${f1(ey)}`,
-      head: `M${f1(ex - L * Math.cos(a - 0.55))},${f1(ey - L * Math.sin(a - 0.55))} L${f1(ex)},${f1(ey)} L${f1(ex - L * Math.cos(a + 0.55))},${f1(ey - L * Math.sin(a + 0.55))}`,
-      len: qLen(sx, sy, cx, cy, ex, ey),
-    }
-  })
+  const { arrows } = build(x, y)
+  let reg = arrowReg.get(stage)
+  if (!reg) arrowReg.set(stage, (reg = new Map()))
+  reg.set(noteEl, arrows.map((a) => a.pts))
   return { x, y, arrows }
 }
 
@@ -213,6 +269,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
   useEffect(() => {
     const stage = stageRef.current
     if (!stage) return
+    const noteEl = noteRef.current
     let raf = 0
     const rerun = () => {
       cancelAnimationFrame(raf)
@@ -240,6 +297,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
     mo?.observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'], characterData: true })
     return () => {
       cancelAnimationFrame(raf)
+      if (noteEl) arrowReg.get(stage)?.delete(noteEl)
       ro?.disconnect()
       mo?.disconnect()
     }
