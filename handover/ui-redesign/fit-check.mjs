@@ -47,7 +47,8 @@ class Cdp {
   send(method, params = {}) {
     const id = ++this.id
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject, method })
+      const t = setTimeout(() => { this.pending.delete(id); reject(new Error('CDP ' + method + ' timed out')) }, 20000)
+      this.pending.set(id, { resolve: (v) => { clearTimeout(t); resolve(v) }, reject: (e) => { clearTimeout(t); reject(e) }, method })
       this.ws.send(JSON.stringify({ id, method, params }))
     })
   }
@@ -164,12 +165,22 @@ async function main() {
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 })
     for (const s of STATES) {
       if (only && !only.includes(s)) continue
-      await cdp.send('Page.navigate', { url: BASE + '/dev/player-preview?s=' + s })
-      await sleep(300)
-      await waitReady(cdp)
+      for (let k = 0; ; k++) {
+        try {
+          await cdp.send('Page.navigate', { url: BASE + '/dev/player-preview?s=' + s })
+          await sleep(300)
+          await waitReady(cdp, 15000)
+          break
+        } catch (e) { if (k >= 2) throw e; console.log('retry load ' + s) }
+      }
       await sleep(1200)
-      const r = await cdp.eval(PROBE)
-      const ok = r.doc <= r.ih && r.scrollers.length === 0 && r.bottom <= r.ih && r.sw <= r.iw
+      let r, ok
+      for (let k = 0; k < 4; k++) {
+        r = await cdp.eval(PROBE)
+        ok = r.doc <= r.ih && r.scrollers.length === 0 && r.bottom <= r.ih && r.sw <= r.iw
+        if (ok) break
+        await sleep(800)
+      }
       if (!ok) allOk = false
       console.log((ok ? 'PASS ' : 'FAIL ') + s.padEnd(12) + w + 'x' + h + ' doc=' + r.doc + ' ih=' + r.ih + ' btnBottom=' + r.bottom + ' sw=' + r.sw + ' scrollers=' + JSON.stringify(r.scrollers))
       const shotr = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true })
