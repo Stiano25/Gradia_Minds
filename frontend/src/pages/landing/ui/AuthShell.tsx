@@ -1,27 +1,144 @@
-import '../landing.css'
+import '../auth.css'
 import { Link } from 'react-router-dom'
-import type { ReactNode } from 'react'
+import type { CSSProperties, InputHTMLAttributes, ReactNode } from 'react'
+import { AlertCircle, ArrowRight, Check, Eye, EyeOff } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import { Logo } from '@/components/brand/Logo'
-import { GooDefs } from './Goo'
+import { Avatar } from '@/components/avatars'
+import { ProfilesStage } from '@/components/profiles/ProfilesStage'
 
-// Shared layout for login and sign-up: one Mint stage with a white form sheet.
-export const AuthShell = ({ line, children }: { line: string; children: ReactNode }) => (
-  <div className="landing relative min-h-screen overflow-hidden" style={{ background: 'var(--gradia-mint)' }}>
-    <GooDefs />
-    <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(50% 40% at 50% 28%, rgba(255,255,255,.7), rgba(255,255,255,0) 75%)' }} />
-    <div aria-hidden="true" className="g-grain" />
-    <header className="relative mx-auto max-w-[1200px] px-4 md:px-16 h-16 md:h-[72px] flex items-center">
-      <Link to="/" aria-label="Gradia Minds home" className="flex items-center min-h-14">
-        <Logo variant="horizontal" tone="light" className="h-7 md:h-9 min-[1200px]:h-10 w-auto" />
+const STAGE_AVATARS = ['engineer-f', 'doctor-m', 'pilot-f', 'coder-m', 'artist-f']
+
+const rise = (i: number): CSSProperties => ({ ['--i' as string]: i })
+
+// Shared layout for login and sign-up: green stage on the left (a band on phones), white form on the right.
+export const AuthShell = ({
+  line,
+  note,
+  title,
+  wide = false,
+  children,
+}: {
+  line: string
+  note: string
+  title: string
+  wide?: boolean
+  children: ReactNode
+}) => (
+  <div className="au-root">
+    <ProfilesStage className="au-stage">
+      <Link to="/" aria-label="Gradia Minds home" className="au-mark">
+        <Logo variant="mark" tone="white" alt="" />
       </Link>
-    </header>
-    <main className="relative mx-auto w-full max-w-[560px] px-4 pb-12 md:pb-16">
-      <div className="flex items-end justify-between gap-3 pl-1 pr-2 md:px-4">
-        <h1 className="pb-5 md:pb-8 text-[36px] leading-[40px] md:text-[56px] md:leading-[58px] text-gradia-ink max-w-[5.5em]" style={{ fontFamily: 'var(--g-font-head)', fontWeight: 600, letterSpacing: '-0.03em' }}>{line}</h1>
+      <div className="au-stage-copy">
+        <h1 className="au-line">{line}</h1>
+        <p className="au-note">{note}</p>
       </div>
-      <div className="g-l2 relative bg-white rounded-[28px] px-5 py-8 sm:px-8 md:px-10 md:py-10">
+      <div className="au-tiles" aria-hidden="true">
+        {STAGE_AVATARS.map((id, i) => (
+          <div key={id} className="au-tile" style={rise(i)}>
+            <Avatar id={id} size={128} />
+          </div>
+        ))}
+      </div>
+    </ProfilesStage>
+    <main className="au-pane">
+      <div className={`au-form-wrap${wide ? ' au-wide' : ''}`}>
+        <h2 className="au-title au-rise" style={rise(0)}>{title}</h2>
         {children}
       </div>
     </main>
   </div>
+)
+
+interface AuthFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
+  id: string
+  label: string
+  icon: LucideIcon
+  /** Stagger position (60ms steps). */
+  index?: number
+  /** Extra content at the right end of the field, such as the show/hide button. */
+  trailing?: ReactNode
+  wide?: boolean
+}
+
+export const AuthField = ({ id, label, icon: Icon, index = 0, trailing, wide, className = '', ...input }: AuthFieldProps) => (
+  <div className={`au-rise ${wide ? 'au-span-2' : ''} ${className}`} style={rise(index)}>
+    <label htmlFor={id} className="au-label">{label}</label>
+    <div className="au-field">
+      <Icon className="au-field-icon" size={22} strokeWidth={2} aria-hidden="true" />
+      <input id={id} className="au-input" {...input} />
+      {trailing}
+    </div>
+  </div>
+)
+
+export const AuthEye = ({ shown, onToggle }: { shown: boolean; onToggle: () => void }) => (
+  <button
+    type="button"
+    onClick={onToggle}
+    className="au-eye"
+    aria-label={shown ? 'Hide password' : 'Show password'}
+    tabIndex={-1}
+  >
+    {shown ? <EyeOff size={22} strokeWidth={2} /> : <Eye size={22} strokeWidth={2} />}
+  </button>
+)
+
+export const AuthTick = ({
+  checked,
+  onChange,
+  index = 0,
+  children,
+}: {
+  checked: boolean
+  onChange: (value: boolean) => void
+  index?: number
+  children: ReactNode
+}) => (
+  <label className="au-tick au-rise" style={rise(index)}>
+    <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} required />
+    <span className="au-tick-box" aria-hidden="true">
+      <Check size={20} strokeWidth={3.5} />
+    </span>
+    <span className="au-tick-text">{children}</span>
+  </label>
+)
+
+export const AuthError = ({ message }: { message: string }) =>
+  message ? (
+    <div key={message} role="alert" className="au-error">
+      <AlertCircle size={22} strokeWidth={2.25} aria-hidden="true" />
+      <span>{message}</span>
+    </div>
+  ) : null
+
+export const AuthSubmit = ({
+  loading,
+  done,
+  index = 0,
+  label,
+  loadingLabel,
+  doneLabel = 'All set',
+}: {
+  loading: boolean
+  done: boolean
+  index?: number
+  label: string
+  loadingLabel: string
+  doneLabel?: string
+}) => (
+  <button type="submit" disabled={loading || done} className="au-go au-rise" style={rise(index)}>
+    <span className="au-go-label" aria-live="polite">
+      {loading && !done && <span className="au-spin" aria-hidden="true" />}
+      {done ? doneLabel : loading ? loadingLabel : label}
+    </span>
+    <span className="au-chip" aria-hidden="true">
+      {done ? <Check size={24} strokeWidth={3} /> : <ArrowRight size={24} strokeWidth={2.5} />}
+    </span>
+  </button>
+)
+
+export const AuthLinks = ({ children, index = 0 }: { children: ReactNode; index?: number }) => (
+  <p className="au-links au-rise" style={rise(index)}>{children}</p>
 )

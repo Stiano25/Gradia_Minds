@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { AuthShell } from './ui/AuthShell'
-import { GoSubmit } from './ui/GoButton'
+import { Lock, Mail, Phone, User } from 'lucide-react'
+import { AuthShell, AuthField, AuthEye, AuthTick, AuthError, AuthSubmit, AuthLinks } from './ui/AuthShell'
 
 export const Signup = () => {
   const navigate = useNavigate()
@@ -18,6 +18,7 @@ export const Signup = () => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
+  const [showPasswords, setShowPasswords] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -60,125 +61,105 @@ export const Signup = () => {
     }
   }
 
+  const eye = <AuthEye shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} />
+  const passwordType = showPasswords ? 'text' : 'password'
+
   return (
-    <AuthShell line="Make your account.">
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <label htmlFor="name" className="g-label">Full name</label>
-          <input
+    <AuthShell line="Let's set up your family." note="it takes two minutes" title="Create your account" wide>
+      <form onSubmit={handleSubmit} className="au-form">
+        <div className="au-grid">
+          <AuthField
             id="name"
+            label="Full name"
+            icon={User}
+            index={1}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Mary Wanjiku"
-            className="g-input"
             autoComplete="name"
             required
           />
-        </div>
-
-        <div>
-          <label htmlFor="email" className="g-label">Email</label>
-          <input
+          <AuthField
             id="email"
+            label="Email"
+            icon={Mail}
+            index={2}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="e.g. mary@example.com"
-            className="g-input"
             autoComplete="email"
             required
           />
-        </div>
-
-        <div>
-          <label htmlFor="phone" className="g-label">M-Pesa phone number</label>
-          <input
+          <AuthField
             id="phone"
+            label="M-Pesa phone number"
+            icon={Phone}
+            index={3}
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. 0712 345 678"
-            className="g-input"
             autoComplete="tel"
+            required
+          />
+          <AuthField
+            id="password"
+            label="Password"
+            icon={Lock}
+            index={4}
+            type={passwordType}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Create a password"
+            autoComplete="new-password"
+            trailing={eye}
+            required
+          />
+          <AuthField
+            id="confirm"
+            label="Confirm password"
+            icon={Lock}
+            index={5}
+            wide
+            type={passwordType}
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Repeat password"
+            autoComplete="new-password"
             required
           />
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="password" className="g-label">Password</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create a password"
-              className="g-input"
-              autoComplete="new-password"
-              required
-            />
-          </div>
-          <div>
-            <label htmlFor="confirm" className="g-label">Confirm password</label>
-            <input
-              id="confirm"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Repeat password"
-              className="g-input"
-              autoComplete="new-password"
-              required
-            />
-          </div>
+        <div className="au-ticks">
+          <AuthTick checked={isAdult} onChange={setIsAdult} index={6}>
+            I am 18 or older, and I am the parent or guardian of the learners.
+          </AuthTick>
+          <AuthTick checked={acceptedPrivacy} onChange={setAcceptedPrivacy} index={7}>
+            I accept the{' '}
+            <Link to="/privacy" target="_blank" rel="noreferrer">
+              Privacy &amp; Child Data Notice
+            </Link>
+            .
+          </AuthTick>
         </div>
 
-        <div className="space-y-3">
-          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-3">
-            <input
-              type="checkbox"
-              checked={isAdult}
-              onChange={(e) => setIsAdult(e.target.checked)}
-              className="mt-0.5 h-4 w-4 cursor-pointer rounded text-indigo-600 focus:ring-indigo-500"
-              required
-            />
-            <span className="text-xs leading-snug text-slate-700">
-              <strong className="text-slate-900">I am 18 years of age or older</strong> and register as the parent or legal guardian of the learner(s).
-            </span>
-          </label>
+        <AuthError message={error} />
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-3">
-            <input
-              type="checkbox"
-              checked={acceptedPrivacy}
-              onChange={(e) => setAcceptedPrivacy(e.target.checked)}
-              className="mt-0.5 h-4 w-4 cursor-pointer rounded text-indigo-600 focus:ring-indigo-500"
-              required
-            />
-            <span className="text-xs leading-snug text-slate-700">
-              I have read and accept the{' '}
-              <Link to="/privacy" target="_blank" rel="noreferrer" className="font-bold text-indigo-600 hover:underline">
-                Privacy &amp; Child Data Notice
-              </Link>{' '}
-              regarding mathematics learning data processing.
-            </span>
-          </label>
-        </div>
-
-        {error && (
-          <div key={error} role="alert" className="g-error rounded-2xl border-2 border-gradia-error bg-gradia-error-soft p-4 text-base text-gradia-error-text">
-            {error}
-          </div>
-        )}
-
-        <GoSubmit loading={loading} done={done}>Continue to Family Profiles</GoSubmit>
+        <AuthSubmit
+          loading={loading}
+          done={done}
+          index={8}
+          label="Create account"
+          loadingLabel="Creating your account..."
+          doneLabel="Account ready"
+        />
       </form>
 
-      <p className="mt-6 text-base">
-        <Link to="/login" className="text-gradia-deep font-semibold underline-offset-4 hover:underline">
-          I have an account
-        </Link>
-      </p>
+      <AuthLinks index={9}>
+        Already have an account?{' '}
+        <Link to="/login">Back to log in</Link>
+      </AuthLinks>
     </AuthShell>
   )
 }

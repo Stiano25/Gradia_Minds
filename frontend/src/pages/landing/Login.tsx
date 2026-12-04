@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { Eye, EyeOff } from 'lucide-react'
-import { AuthShell } from './ui/AuthShell'
-import { GoSubmit } from './ui/GoButton'
+import { Lock, Mail } from 'lucide-react'
+import { AuthShell, AuthField, AuthEye, AuthError, AuthSubmit, AuthLinks } from './ui/AuthShell'
 
 export const Login = () => {
   const [email, setEmail] = useState('')
@@ -78,61 +77,44 @@ export const Login = () => {
   }
 
   return (
-    <AuthShell line="Welcome back.">
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <label htmlFor="email" className="g-label">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="your@email.com"
-            className="g-input"
-            required
-          />
-        </div>
+    <AuthShell line="Welcome back." note="good to see you" title="Log in">
+      <form onSubmit={handleSubmit} className="au-form">
+        <AuthField
+          id="email"
+          label="Email"
+          icon={Mail}
+          index={1}
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="your@email.com"
+          autoComplete="email"
+          required
+        />
 
-        <div>
-          <label htmlFor="password" className="g-label">Password</label>
-          <div className="relative">
-            <input
-              id="password"
-              type={showPassword ? 'text' : 'password'}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className="g-input !pr-14"
-              required
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="g-eye absolute right-2 top-1/2 -translate-y-1/2 rounded-full text-gradia-grey-700 hover:text-gradia-ink cursor-pointer"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-              tabIndex={-1}
-            >
-              <Eye size={22} strokeWidth={2} style={{ opacity: showPassword ? 0 : 1 }} />
-              <EyeOff size={22} strokeWidth={2} style={{ opacity: showPassword ? 1 : 0 }} />
-            </button>
-          </div>
-        </div>
+        <AuthField
+          id="password"
+          label="Password"
+          icon={Lock}
+          index={2}
+          type={showPassword ? 'text' : 'password'}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter your password"
+          autoComplete="current-password"
+          required
+          trailing={<AuthEye shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />}
+        />
 
-        {error && (
-          <div key={error} role="alert" className="g-error p-4 rounded-2xl border-2 border-gradia-error bg-gradia-error-soft text-gradia-error-text text-base">
-            {error}
-          </div>
-        )}
+        <AuthError message={error} />
 
-        <GoSubmit loading={loading} done={done}>Continue</GoSubmit>
+        <AuthSubmit loading={loading} done={done} index={3} label="Log in" loadingLabel="Signing you in..." doneLabel="Welcome back" />
       </form>
 
-      <p className="mt-6 text-base text-gradia-grey-700">
+      <AuthLinks index={4}>
         New to Gradia?{' '}
-        <Link to="/signup" className="text-gradia-deep font-semibold underline-offset-4 hover:underline">
-          Get started
-        </Link>
-      </p>
+        <Link to="/signup">Create an account</Link>
+      </AuthLinks>
     </AuthShell>
   )
 }
