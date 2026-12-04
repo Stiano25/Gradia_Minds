@@ -6,7 +6,7 @@ import { kid, rgrad, lgrad, dots, starPath, type KidOpts } from './draw'
 export interface DrawnAvatar {
   id: string
   label: string
-  draw: (p: string) => string
+  draw: (p: string, ov?: Partial<KidOpts>) => string
 }
 
 const SK = {
@@ -22,7 +22,7 @@ const HK = {
   brown: ['#6B4430', '#2E1B12'] as [string, string],
 }
 
-const build = (p: string, bgA: string, bgB: string, o: KidOpts) => kid(p, bgA, bgB, o)
+const build = (p: string, ov: Partial<KidOpts> | undefined, bgA: string, bgB: string, o: KidOpts) => kid(p, bgA, bgB, { ...o, ...ov })
 
 /* ---- background scenes (tile coordinates, behind the character) ---- */
 
@@ -173,8 +173,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'engineer',
     label: 'Engineer',
-    draw: (p) =>
-      build(p, '#3BE38A', '#038A43', {
+    draw: (p, ov) =>
+      build(p, ov, '#3BE38A', '#038A43', {
         skin: SK.umber, shirt: ['#FFD54A', '#E0A400'], hair: 'short', hairCol: HK.black,
         back: skyline, gear: engineerGear(p), mouth: 'grin',
         defs: rgrad(p + 'hat', '#FFE063', '#F2A900') + rgrad(p + 'hat2', '#FFD54A', '#D99600'),
@@ -183,8 +183,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'doctor',
     label: 'Doctor',
-    draw: (p) =>
-      build(p, '#F2FCF6', '#B5ECCC', {
+    draw: (p, ov) =>
+      build(p, ov, '#F2FCF6', '#B5ECCC', {
         skin: SK.warm, shirt: ['#FFFFFF', '#DAD7E6'], hair: 'braids', hairCol: HK.black,
         back: plusMarks, bodyGear: doctorBody(p), rip: ['#05BE55', 0.12],
         defs: rgrad(p + 'ch', '#E8E6F0', '#8D8AA2'),
@@ -193,8 +193,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'pilot',
     label: 'Pilot',
-    draw: (p) =>
-      build(p, '#BFE6FF', '#6FB6EC', {
+    draw: (p, ov) =>
+      build(p, ov, '#BFE6FF', '#6FB6EC', {
         skin: SK.deep, shirt: ['#3A4F8A', '#1E2C5C'], hair: 'none', hairCol: HK.black,
         back: cloud(20, 60, 1) + cloud(120, 36, 0.8) + cloud(150, 120, 0.6),
         gear: pilotGear(p), defs: rgrad(p + 'cap', '#2C3566', '#14111F'), rip: ['#fff', 0.2],
@@ -203,8 +203,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'astronaut',
     label: 'Astronaut',
-    draw: (p) =>
-      build(p, '#3A3358', '#14111F', {
+    draw: (p, ov) =>
+      build(p, ov, '#3A3358', '#14111F', {
         skin: SK.copper, shirt: ['#FFFFFF', '#CFCBDD'], hair: 'none', hairCol: HK.black,
         back: dots('#FFC81E') + `<path d="${starPath(160, 50, 12, 5, 0)}" fill="#FFC81E" opacity=".8"/><path d="${starPath(34, 120, 8, 3.5, 10)}" fill="#fff" opacity=".7"/>` + astroBack(p),
         gear: astroGear(p), rip: ['#FFC81E', 0.07],
@@ -214,8 +214,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'coder',
     label: 'Coder',
-    draw: (p) =>
-      build(p, '#2EE07A', '#026B34', {
+    draw: (p, ov) =>
+      build(p, ov, '#2EE07A', '#026B34', {
         skin: SK.ebony, shirt: ['#3A3358', '#14111F'], hair: 'locs', hairCol: HK.black,
         back: bracket, gear: coderGear(p), mouth: 'grin',
         defs: rgrad(p + 'hp', '#FFE063', '#F2A900'),
@@ -224,8 +224,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'scientist',
     label: 'Scientist',
-    draw: (p) =>
-      build(p, '#FFE47E', '#FFBE0B', {
+    draw: (p, ov) =>
+      build(p, ov, '#FFE47E', '#FFBE0B', {
         skin: SK.tan, shirt: ['#FFFFFF', '#DAD7E6'], hair: 'afro', hairCol: HK.brown,
         back: flask, gear: scientistGear(p), bodyGear: scientistBody(p), rip: ['#fff', 0.25],
         defs: lgrad(p + 'ln', '#05BE55', '#038A43'),
@@ -234,8 +234,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'ranger',
     label: 'Wildlife ranger',
-    draw: (p) =>
-      build(p, '#FFD27A', '#F59A23', {
+    draw: (p, ov) =>
+      build(p, ov, '#FFD27A', '#F59A23', {
         skin: SK.deep, shirt: ['#7E9A4A', '#4D6A28'], hair: 'none', hairCol: HK.black,
         back: acacia(46, 200, 1.1) + acacia(160, 200, 0.8), gear: rangerGear(p), rip: ['#fff', 0.22],
         defs: rgrad(p + 'ht', '#D9B77A', '#9A7436'),
@@ -244,8 +244,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'architect',
     label: 'Architect',
-    draw: (p) =>
-      build(p, '#3BE38A', '#038A43', {
+    draw: (p, ov) =>
+      build(p, ov, '#3BE38A', '#038A43', {
         skin: SK.warm, shirt: ['#E7F9EE', '#B5ECCC'], hair: 'scarf', hairCol: HK.black, scarfCol: ['#FF9AA8', '#D2455F'],
         back: building, gear: architectGear, front: architectFront,
       }),
@@ -253,8 +253,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'runner',
     label: 'Marathon runner',
-    draw: (p) =>
-      build(p, '#FFE47E', '#FFBE0B', {
+    draw: (p, ov) =>
+      build(p, ov, '#FFE47E', '#FFBE0B', {
         skin: SK.umber, shirt: ['#05BE55', '#038A43'], hair: 'puffs', hairCol: HK.black,
         back: finish, gear: runnerGear(p), mouth: 'grin', rip: ['#fff', 0.25],
         defs: lgrad(p + 'hb', '#FF6B8A', '#E03A5A'),
@@ -263,8 +263,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'musician',
     label: 'Musician',
-    draw: (p) =>
-      build(p, '#3A3358', '#14111F', {
+    draw: (p, ov) =>
+      build(p, ov, '#3A3358', '#14111F', {
         skin: SK.ebony, shirt: ['#FF6B8A', '#C93A55'], hair: 'afro', hairCol: HK.black,
         back: notes + musicianBack, gear: musicianGear(p), mouth: 'grin', rip: ['#FFC81E', 0.07],
         defs: rgrad(p + 'hp', '#2EE07A', '#038A43'),
@@ -273,8 +273,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'artist',
     label: 'Artist',
-    draw: (p) =>
-      build(p, '#E7F9EE', '#9EE2BB', {
+    draw: (p, ov) =>
+      build(p, ov, '#E7F9EE', '#9EE2BB', {
         skin: SK.copper, shirt: ['#FFC81E', '#E0A400'], hair: 'braids', hairCol: HK.brown,
         back: brush, gear: artistGear(p), rip: ['#fff', 0.35],
         defs: rgrad(p + 'br', '#FF6B8A', '#B8243F'),
@@ -283,8 +283,8 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'marine',
     label: 'Marine biologist',
-    draw: (p) =>
-      build(p, '#BFEFFF', '#3FB7D8', {
+    draw: (p, ov) =>
+      build(p, ov, '#BFEFFF', '#3FB7D8', {
         skin: SK.umber, shirt: ['#2F9FD0', '#1E6FA0'], hair: 'short', hairCol: HK.black,
         back: waves, gear: marineGear(p), mouth: 'grin', rip: ['#fff', 0.25],
         defs: lgrad(p + 'mk', '#1FB5A8', '#0C7A70'),
@@ -293,11 +293,66 @@ export const CAREER_AVATARS: DrawnAvatar[] = [
   {
     id: 'parent',
     label: 'Parent',
-    draw: (p) =>
-      build(p, '#3A3358', '#14111F', {
+    draw: (p, ov) =>
+      build(p, ov, '#3A3358', '#14111F', {
         skin: SK.warm, shirt: ['#2EE07A', '#038A43'], hair: 'short', hairCol: HK.black,
         back: dots('#FFC81E'), bodyGear: parentBody(p), gear: parentGear, front: parentFront(p),
         rip: ['#FFC81E', 0.07], defs: rgrad(p + 'sd', '#FFE063', '#F2A900'),
       }),
   },
 ]
+
+/* ---- two looks for every career, so each child can find one that looks like them ----
+   Same job, same gear and tile; the hair, face and skin tone change.
+   Ids: `engineer-m` and `engineer-f`. Old ids like `engineer` map to the look first drawn. */
+
+type G = 'm' | 'f'
+const FIRST: Record<string, G> = {
+  engineer: 'm', doctor: 'f', pilot: 'm', astronaut: 'm', coder: 'm', scientist: 'm', ranger: 'm',
+  architect: 'f', runner: 'f', musician: 'm', artist: 'f', marine: 'm', parent: 'm',
+}
+const ALT: Record<string, Partial<KidOpts>> = {
+  engineer: { hair: 'braids', skin: SK.warm, lashes: true },
+  doctor: { hair: 'fade', skin: SK.deep },
+  pilot: { hair: 'braids', skin: SK.tan, lashes: true },
+  astronaut: { hair: 'braids', skin: SK.ebony, lashes: true },
+  coder: { hair: 'puffs', skin: SK.umber, lashes: true },
+  scientist: { hair: 'braids', skin: SK.copper, lashes: true },
+  ranger: { hair: 'braids', skin: SK.ebony, lashes: true },
+  architect: { hair: 'fade', skin: SK.deep },
+  runner: { hair: 'fade', skin: SK.deep },
+  musician: { hair: 'puffs', skin: SK.warm, lashes: true },
+  artist: { hair: 'fade', skin: SK.tan },
+  marine: { hair: 'braids', skin: SK.warm, lashes: true },
+  parent: { hair: 'braids', skin: SK.deep, shirt: ['#FF9AA8', '#D2455F'], lashes: true },
+}
+const FIRST_OV: Record<string, Partial<KidOpts>> = {
+  doctor: { lashes: true },
+  architect: { lashes: true },
+  runner: { lashes: true },
+  artist: { lashes: true },
+}
+
+export interface CareerGroup {
+  career: string
+  label: string
+  options: DrawnAvatar[]
+}
+
+const other = (g: G): G => (g === 'm' ? 'f' : 'm')
+
+/** Every career with its m and f look, in picker order (m first). */
+export const CAREER_GROUPS: CareerGroup[] = CAREER_AVATARS.map((a) => {
+  const g = FIRST[a.id]
+  const first: DrawnAvatar = { id: `${a.id}-${g}`, label: a.label, draw: (p) => a.draw(p, FIRST_OV[a.id]) }
+  const second: DrawnAvatar = { id: `${a.id}-${other(g)}`, label: a.label, draw: (p) => a.draw(p, ALT[a.id]) }
+  const options = g === 'm' ? [first, second] : [second, first]
+  return { career: a.id, label: a.label, options }
+})
+
+export const ALL_CAREERS: DrawnAvatar[] = CAREER_GROUPS.flatMap((g) => g.options)
+
+/** Old/short ids (`engineer`) resolve to the look first drawn for that career. */
+export const CAREER_ALIASES: Record<string, string> = Object.fromEntries(
+  CAREER_AVATARS.map((a) => [a.id, `${a.id}-${FIRST[a.id]}`]),
+)

@@ -283,7 +283,7 @@ export const ParentSettings = () => {
                       onClick={() => {
                         setEditingChild(child)
                         setEditName(child.name)
-                        setEditAvatar(child.avatar || 'engineer')
+                        setEditAvatar(child.avatar || '')
                         setEditGrade(Number(child.grade) || 7)
                       }}
                       className="p-2 rounded-xl text-slate-500 hover:text-indigo-600 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"

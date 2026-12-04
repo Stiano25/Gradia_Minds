@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
-import { AVATARS, Avatar } from '@/components/avatars'
+import { AVATAR_GROUPS, Avatar, resolveAvatarId } from '@/components/avatars'
 
 export interface AvatarOption {
   id: string
@@ -34,34 +34,39 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSe
   return (
     <div className="space-y-2">
       <label className="block text-xs font-semibold text-slate-700">Choose Profile Avatar</label>
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-        {AVATARS.map((avatar) => {
-          const isSelected = selectedAvatar === avatar.id
-
-          return (
-            <motion.button
-              key={avatar.id}
-              type="button"
-              aria-label={avatar.label}
-              aria-pressed={isSelected}
-              whileHover={{ y: -3 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => onSelect(avatar.id)}
-              className={`relative flex flex-col items-center gap-1 p-1.5 rounded-3xl border-2 transition-all cursor-pointer bg-white ${
-                isSelected ? 'border-emerald-600 shadow-md' : 'border-transparent opacity-90 hover:opacity-100'
-              }`}
-            >
-              <Avatar id={avatar.id} size={72} />
-              <span className="text-[10px] font-bold text-slate-700 truncate max-w-full">{avatar.label}</span>
-
-              {isSelected && (
-                <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 text-white rounded-full flex items-center justify-center shadow">
-                  <Check className="w-3 h-3 stroke-[3]" />
-                </div>
-              )}
-            </motion.button>
-          )
-        })}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {AVATAR_GROUPS.map((group) => (
+          <div key={group.career} className="rounded-3xl bg-slate-50 p-2 text-center">
+            <div className="flex justify-center gap-1.5">
+              {group.options.map((avatar) => {
+                const isSelected = resolveAvatarId(selectedAvatar) === avatar.id
+                const look = avatar.id.endsWith('-f') ? 'female look' : 'male look'
+                return (
+                  <motion.button
+                    key={avatar.id}
+                    type="button"
+                    aria-label={`${group.label}, ${look}`}
+                    aria-pressed={isSelected}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => onSelect(avatar.id)}
+                    className={`relative rounded-3xl border-2 p-0.5 transition-all cursor-pointer bg-white ${
+                      isSelected ? 'border-emerald-600 shadow-md' : 'border-transparent opacity-90 hover:opacity-100'
+                    }`}
+                  >
+                    <Avatar id={avatar.id} size={64} />
+                    {isSelected && (
+                      <div className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-600 text-white rounded-full flex items-center justify-center shadow">
+                        <Check className="w-3 h-3 stroke-[3]" />
+                      </div>
+                    )}
+                  </motion.button>
+                )
+              })}
+            </div>
+            <span className="block text-[11px] font-bold text-slate-700 mt-1">{group.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   )

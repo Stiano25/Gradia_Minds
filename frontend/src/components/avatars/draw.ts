@@ -49,7 +49,7 @@ export function starPath(cx: number, cy: number, R: number, r: number, rot: numb
 
 /* ---------------- Kid character builder ---------------- */
 
-export type Hair = 'short' | 'puffs' | 'afro' | 'braids' | 'locs' | 'scarf' | 'none'
+export type Hair = 'fade' | 'short' | 'puffs' | 'afro' | 'braids' | 'locs' | 'scarf' | 'none'
 
 export interface KidOpts {
   skin: [string, string]
@@ -68,6 +68,8 @@ export interface KidOpts {
   /** extra gradient defs */
   defs?: string
   mouth?: 'smile' | 'grin'
+  /** small lashes at the outer eye corners */
+  lashes?: boolean
   /** ripple colour/opacity */
   rip?: [string, number]
 }
@@ -82,6 +84,8 @@ function hairParts(h: Hair, p: string, scarf?: [string, string]) {
   switch (h) {
     case 'short':
       return { back: '', front: `<path d="${cap}" fill="${f}"/>` }
+    case 'fade':
+      return { back: '', front: `<path d="M72 122 C70 92 94 84 112 84 C132 84 154 92 152 122 C146 106 132 100 112 100 C92 100 78 106 72 122Z" fill="${f}"/>` }
     case 'puffs':
       return {
         back: `<circle cx="66" cy="90" r="19" fill="${f}"/><circle cx="158" cy="90" r="19" fill="${f}"/>`,
@@ -138,7 +142,7 @@ export function kid(p: string, bgA: string, bgB: string, o: KidOpts) {
   <circle cx="68" cy="138" r="8" fill="url(#${p}sk)"/><circle cx="156" cy="138" r="8" fill="url(#${p}sk)"/>
   <circle cx="112" cy="134" r="44" fill="url(#${p}sk)"/>
   <ellipse cx="90" cy="108" rx="14" ry="7" fill="#fff" opacity=".28" transform="rotate(-30 90 108)"/>
-  ${eye(94, 138, 11, p)}${eye(130, 138, 11, p)}${blush(82, 154)}${blush(142, 154)}
+  ${eye(94, 138, 11, p)}${eye(130, 138, 11, p)}${o.lashes ? '<path d="M83 134 l-5 -3 M84 129 l-4 -5 M141 134 l5 -3 M140 129 l4 -5" stroke="#1A1220" stroke-width="2.4" stroke-linecap="round" fill="none"/>' : ''}${blush(82, 154)}${blush(142, 154)}
   <ellipse cx="112" cy="148" rx="3.5" ry="2.5" fill="#000" opacity=".16"/>
   ${mouth}
   ${hp.front}

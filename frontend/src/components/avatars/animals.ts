@@ -136,3 +136,16 @@ export function letterTile(p: string, letter: string) {
     p,
   )
 }
+
+/** Neutral "not picked yet" avatar: mint tile with a plain person outline. */
+export function neutralTile(p: string) {
+  return tile(
+    '#F2FCF6',
+    '#B5ECCC',
+    `${ripples(126, 150, 60, '#05BE55', 0.1)}
+   <g fill="none" stroke="#038A43" stroke-width="9" stroke-linecap="round" opacity=".85">
+   <circle cx="112" cy="94" r="30"/><path d="M48 206 C50 156 80 140 112 140 C144 140 174 156 176 206"/></g>`,
+    '',
+    p,
+  )
+}
