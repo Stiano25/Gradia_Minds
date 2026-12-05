@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.01 · Hard prerequisites: POW-7.01 (sq
 **Why this node:** a cube is the square idea with one more factor. The famous wrong answer is n³ = n × 3 (7³ = 21). It feeds cube roots (9.02), repeated multiplication as a power (9.03) and the volume of a sphere (VOL-9.04).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.01/s1 | Write the number as three factors: n × n × n (not n × 3) | POW-7.01 |
-| POW-9.01/s2 | Multiply the first two: n × n, which is the square | ROOT-multiplication-facts |
-| POW-9.01/s3 | Multiply that result by n once more, and stop | stay (POW-9.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.01/s1 | Write the number as three factors: n × n × n (not n × 3) | POW-7.01 | You wrote the number as three equal factors. |
+| POW-9.01/s2 | Multiply the first two: n × n, which is the square | ROOT-multiplication-facts | You multiplied the first two factors to get the square. |
+| POW-9.01/s3 | Multiply that result by n once more, and stop | stay (POW-9.01) | You multiplied by the base once more and stopped. |
 
 ## I do
 **Example A (plain): Work out 4³.**

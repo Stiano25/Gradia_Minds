@@ -10,17 +10,20 @@
     {
       "id": "POW-9.02/s1",
       "label": "Write the number as a product of primes in index form",
-      "prereq": "WHL-7.13"
+      "prereq": "WHL-7.13",
+      "why": "You wrote the number as a product of primes."
     },
     {
       "id": "POW-9.02/s2",
       "label": "Divide each index by 3 (group each prime in threes)",
-      "prereq": "POW-9.01"
+      "prereq": "POW-9.01",
+      "why": "You divided every index by three."
     },
     {
       "id": "POW-9.02/s3",
       "label": "Multiply the primes that are left, using the new indices",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the primes you kept with the new indices."
     }
   ],
   "iDo": {
@@ -853,6 +856,11 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "1000",
@@ -889,6 +897,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "216"
@@ -932,6 +945,10 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+        },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
           "1000",
@@ -972,6 +989,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "512"
@@ -1015,6 +1037,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 3^9 became 3^3.",
+          "POW-9.02/s3": "You kept 3^3 = 27."
+        },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
           "19683",
@@ -1069,6 +1095,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+        },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
           "216",
@@ -1117,6 +1147,11 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "1000"
@@ -1152,6 +1187,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "3375"
@@ -1195,6 +1235,10 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
           "729",
@@ -1241,6 +1285,11 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "1000"
@@ -1276,6 +1325,10 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
           "3375",
@@ -1324,6 +1377,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
           "64",
@@ -1362,6 +1419,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "3375",
@@ -1406,6 +1468,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "2744",
@@ -1442,6 +1509,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 5^6 became 5^2.",
+          "POW-9.02/s3": "You kept 5^2 = 25."
+        },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
           "15625",
@@ -1480,6 +1551,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "729",
@@ -1524,6 +1600,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "512"
@@ -1567,6 +1648,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "729"
@@ -1610,6 +1696,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "3375"
@@ -1653,6 +1744,11 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "1728"
@@ -1704,6 +1800,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-easy-prime-power",
         "numbers": [
           "512",
@@ -1750,6 +1850,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "64"
@@ -1785,6 +1890,10 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 5^3 became 5 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 5 × 7 = 35."
+        },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
           "42875",
@@ -1825,6 +1934,11 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "1728"
@@ -1876,6 +1990,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "2744"
@@ -1911,6 +2030,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "64"
@@ -1946,6 +2070,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "2744"
@@ -1981,6 +2110,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "64",
@@ -2017,6 +2151,11 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "1728",
@@ -2069,6 +2208,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "216",
@@ -2113,6 +2257,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+        },
         "templateId": "POW-9.02/t-easy-evaluate",
         "numbers": [
           "216"
@@ -2156,6 +2305,10 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
           "2744",
@@ -2196,6 +2349,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-easy-find-root",
         "numbers": [
           "729"
@@ -2239,6 +2397,10 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+        },
         "templateId": "POW-9.02/t-easy-given-primes",
         "numbers": [
           "9261",
@@ -2287,6 +2449,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-easy-store-word",
         "numbers": [
           "512",
@@ -2333,6 +2500,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "8000",
@@ -2385,6 +2557,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "3375"
@@ -2428,6 +2605,10 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 7 = 28."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "2",
@@ -2482,6 +2663,10 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "3",
@@ -2526,6 +2711,11 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "10648",
@@ -2562,6 +2752,10 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "2",
@@ -2616,6 +2810,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "8000"
@@ -2667,6 +2866,10 @@
           "49.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 7^6 became 7^2.",
+          "POW-9.02/s3": "You kept 7^2 = 49."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "7",
@@ -2703,6 +2906,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "5832",
@@ -2755,6 +2963,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 3^12 became 3^4.",
+          "POW-9.02/s3": "You kept 3^4 = 81."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "3",
@@ -2807,6 +3019,10 @@
           "63.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 9 × 7 = 63."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "3",
@@ -2861,6 +3077,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "2744",
@@ -2897,6 +3118,11 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "13824",
@@ -2949,6 +3175,11 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "10648",
@@ -2985,6 +3216,11 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "13824",
@@ -3037,6 +3273,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "5832",
@@ -3089,6 +3330,11 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+          "POW-9.02/s3": "You kept 2^4 = 16."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "4096"
@@ -3132,6 +3378,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 3^9 became 3^3.",
+          "POW-9.02/s3": "You kept 3^3 = 27."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "3",
@@ -3184,6 +3434,11 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "13824"
@@ -3235,6 +3490,11 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "9261"
@@ -3278,6 +3538,11 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+          "POW-9.02/s3": "You kept 2^4 = 16."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "4096",
@@ -3322,6 +3587,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "2",
@@ -3358,6 +3627,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 5^6 became 5^2.",
+          "POW-9.02/s3": "You kept 5^2 = 25."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "5",
@@ -3394,6 +3667,10 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 5^9 became 5^3.",
+          "POW-9.02/s3": "You kept 5^3 = 125."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "5",
@@ -3438,6 +3715,10 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "2",
@@ -3492,6 +3773,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "2744"
@@ -3527,6 +3813,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "8000",
@@ -3579,6 +3870,11 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "10648"
@@ -3614,6 +3910,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "2744",
@@ -3650,6 +3951,11 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "9261",
@@ -3694,6 +4000,10 @@
           "75.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^6 became 5^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 25 = 75."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "3",
@@ -3748,6 +4058,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^6 became 3^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 9 = 36."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "2",
@@ -3802,6 +4116,11 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "9261",
@@ -3846,6 +4165,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "3375",
@@ -3890,6 +4214,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "2",
@@ -3934,6 +4262,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+        },
         "templateId": "POW-9.02/t-std-find-root",
         "numbers": [
           "5832"
@@ -3985,6 +4318,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-std-tank-word",
         "numbers": [
           "3375",
@@ -4029,6 +4367,10 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^6 became 5^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 25 = 100."
+        },
         "templateId": "POW-9.02/t-std-prime-form",
         "numbers": [
           "5",
@@ -4075,6 +4417,11 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+          "POW-9.02/s3": "You kept 2^4 = 16."
+        },
         "templateId": "POW-9.02/t-std-habitat-word",
         "numbers": [
           "4096",
@@ -4119,6 +4466,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+          "POW-9.02/s3": "You kept 2^4 = 16."
+        },
         "templateId": "POW-9.02/t-std-prime-power",
         "numbers": [
           "2",
@@ -4165,6 +4516,11 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+          "POW-9.02/s3": "You kept 2^4 = 16."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "4096"
@@ -4208,6 +4564,10 @@
           "160.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "16",
@@ -4245,6 +4605,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "2",
@@ -4300,6 +4665,10 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 20 × 2 = 40.",
+          "POW-9.02/s3": "You also took the cube root of 8: 20 × 2 = 40."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "2",
@@ -4340,6 +4709,11 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "2",
@@ -4395,6 +4769,10 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 12 × 2 = 24.",
+          "POW-9.02/s3": "You also took the cube root of 8: 12 × 2 = 24."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "2",
@@ -4435,6 +4813,11 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "1000"
@@ -4470,6 +4853,10 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 10 × 10 = 100.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 10 × 10 = 100."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "10",
@@ -4506,6 +4893,10 @@
           "2^3 x 7^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 2744 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "2744",
@@ -4544,6 +4935,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "2744",
@@ -4586,6 +4982,10 @@
           "140.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 14 × 10 = 140.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 14 × 10 = 140."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "2744",
@@ -4628,6 +5028,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "3375",
@@ -4672,6 +5077,9 @@
           "4096.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 16: 16 × 16 × 16 = 4096."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "3375",
@@ -4717,6 +5125,10 @@
           "2¹²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 4096 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "4096",
@@ -4755,6 +5167,11 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+          "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+          "POW-9.02/s3": "You kept 2^4 = 16."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "4096",
@@ -4803,6 +5220,10 @@
           "160.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "4096",
@@ -4843,6 +5264,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "216",
@@ -4887,6 +5313,9 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 7: 7 × 7 × 7 = 343."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "216",
@@ -4934,6 +5363,11 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 21952 in index form: 2^6 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 7 = 28."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "2",
@@ -4989,6 +5423,10 @@
           "56.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 28 × 2 = 56.",
+          "POW-9.02/s3": "You also took the cube root of 8: 28 × 2 = 56."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "2",
@@ -5028,6 +5466,10 @@
           "2^3 x 11^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 10648 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "10648",
@@ -5066,6 +5508,11 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 11^3 became 11.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 11 = 22."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "10648",
@@ -5108,6 +5555,10 @@
           "220.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 22 × 10 = 220.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 22 × 10 = 220."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "10648",
@@ -5150,6 +5601,11 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 1728 in index form: 2^6 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 3 = 12."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "1728",
@@ -5202,6 +5658,9 @@
           "2197.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 13: 13 × 13 × 13 = 2197."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "1728",
@@ -5249,6 +5708,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "512"
@@ -5292,6 +5756,10 @@
           "80.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 8 × 10 = 80.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 8 × 10 = 80."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "8",
@@ -5329,6 +5797,11 @@
           "45.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 91125 in index form: 3^6 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 9 × 5 = 45."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "3",
@@ -5384,6 +5857,10 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 45 × 2 = 90.",
+          "POW-9.02/s3": "You also took the cube root of 8: 45 × 2 = 90."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "3",
@@ -5424,6 +5901,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "3",
@@ -5479,6 +5961,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 18 × 2 = 36.",
+          "POW-9.02/s3": "You also took the cube root of 8: 18 × 2 = 36."
+        },
         "templateId": "POW-9.02/t-exam-given-primes",
         "numbers": [
           "3",
@@ -5518,6 +6004,10 @@
           "2^6 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 8000 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "8000",
@@ -5556,6 +6046,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^6 became 2^2 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 4 × 5 = 20."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "8000",
@@ -5614,6 +6109,10 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 20 × 10 = 200.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 20 × 10 = 200."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "8000",
@@ -5656,6 +6155,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "64"
@@ -5691,6 +6195,10 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 4 × 10 = 40.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 4 × 10 = 40."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "4",
@@ -5728,6 +6236,11 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "3375"
@@ -5771,6 +6284,10 @@
           "150.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 15 × 10 = 150.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 15 × 10 = 150."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "15",
@@ -5807,6 +6324,10 @@
           "2^9 x 3^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 13824 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "13824",
@@ -5845,6 +6366,11 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^9 became 2^3 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 8 × 3 = 24."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "13824",
@@ -5903,6 +6429,10 @@
           "240.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 24 × 10 = 240.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 24 × 10 = 240."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "13824",
@@ -5945,6 +6475,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 216 in index form: 2^3 × 3^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^3 became 3.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 3 = 6."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "216"
@@ -5988,6 +6523,10 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 6 × 10 = 60.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 6 × 10 = 60."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "6",
@@ -6025,6 +6564,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 2 × 7 = 14."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "2744",
@@ -6061,6 +6605,9 @@
           "3375.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 15: 15 × 15 × 15 = 3375."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "2744",
@@ -6107,6 +6654,10 @@
           "3^3 x 7^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 9261 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "9261",
@@ -6145,6 +6696,11 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+          "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+          "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "9261",
@@ -6195,6 +6751,10 @@
           "210.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 21 × 10 = 210.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 21 × 10 = 210."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "9261",
@@ -6235,6 +6795,10 @@
           "5⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 15625 in index form: 5^6.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 15625 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "15625",
@@ -6273,6 +6837,11 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 15625 in index form: 5^6.",
+          "POW-9.02/s2": "You divided the index by 3: 5^6 became 5^2.",
+          "POW-9.02/s3": "You kept 5^2 = 25."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "15625",
@@ -6313,6 +6882,10 @@
           "250.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 25 × 10 = 250.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 25 × 10 = 250."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "15625",
@@ -6353,6 +6926,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "729",
@@ -6397,6 +6975,9 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 10: 10 × 10 × 10 = 1000."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "729",
@@ -6444,6 +7025,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 64 in index form: 2^6.",
+          "POW-9.02/s2": "You divided the index by 3: 2^6 became 2^2.",
+          "POW-9.02/s3": "You kept 2^2 = 4."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "64",
@@ -6480,6 +7066,9 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 5: 5 × 5 × 5 = 125."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "64",
@@ -6527,6 +7116,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+          "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+          "POW-9.02/s3": "You kept 2^3 = 8."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "512",
@@ -6571,6 +7165,9 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s3": "You cubed the new edge 9: 9 × 9 × 9 = 729."
+        },
         "templateId": "POW-9.02/t-exam-container-word",
         "numbers": [
           "512",
@@ -6618,6 +7215,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+          "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+          "POW-9.02/s3": "You kept 3^2 = 9."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "729"
@@ -6661,6 +7263,10 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 9 × 10 = 90.",
+          "POW-9.02/s3": "You also took the cube root of 1000: 9 × 10 = 90."
+        },
         "templateId": "POW-9.02/t-exam-times-1000",
         "numbers": [
           "9",
@@ -6697,6 +7303,10 @@
           "3^3 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+          "POW-9.02/s2": "You stopped at the index form: the indices of 3375 are not divided by 3 yet."
+        },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
           "3375",

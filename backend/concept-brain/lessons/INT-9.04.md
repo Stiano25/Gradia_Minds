@@ -3,12 +3,12 @@ Family: Integers (INT) · Level 9.04 · Hard prerequisites: INT-9.01 (add and su
 **Why this node:** several operations in one line, with negative numbers. The famous wrong answer is working left to right (3 + 2 × (−4) = −20). The sign rules are old; what is new is the order and keeping the sign when a result is put back into the line. It feeds algebra, graphs and motion problems.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-9.04/s1 | Underline what goes first: brackets, then × and ÷, then + and − | stay (INT-9.04) |
-| INT-9.04/s2 | Work out the underlined × or ÷ with the sign rule | INT-9.02 |
-| INT-9.04/s3 | Write the sum again with that answer in its place, keeping its sign | stay (INT-9.04) |
-| INT-9.04/s4 | Add and subtract from left to right with the sign rules | INT-9.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-9.04/s1 | Underline what goes first: brackets, then × and ÷, then + and − | stay (INT-9.04) | You found the × or ÷ that goes first. |
+| INT-9.04/s2 | Work out the underlined × or ÷ with the sign rule | INT-9.02 | You used the sign rule on that × or ÷. |
+| INT-9.04/s3 | Write the sum again with that answer in its place, keeping its sign | stay (INT-9.04) | You put the answer back in the line with its sign. |
+| INT-9.04/s4 | Add and subtract from left to right with the sign rules | INT-9.01 | You added and subtracted left to right with the signs. |
 
 ## I do
 **Example A (plain): Work out 5 + 3 × (−2).**

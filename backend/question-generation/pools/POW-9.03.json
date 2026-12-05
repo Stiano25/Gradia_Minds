@@ -94,6 +94,11 @@
         {
           "label": null,
           "prompt": "Write 3 × 3 × 3 × 3 × 3 × 3 as a power.",
+          "why": {
+            "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+            "POW-9.03/s2": "You counted 6 of the 3s, so the index is 6.",
+            "POW-9.03/s3": "You wrote 6 of the 3s as 3^6."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -186,6 +191,11 @@
         {
           "label": null,
           "prompt": "Write 11 × 11 × 11 × 11 in index form.",
+          "why": {
+            "POW-9.03/s1": "The factor that repeats is 11, so the base is 11.",
+            "POW-9.03/s2": "You counted 4 of the 11s, so the index is 4.",
+            "POW-9.03/s3": "You wrote 4 of the 11s as 11^4."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -278,6 +288,10 @@
         {
           "label": null,
           "prompt": "Evaluate 3^3.",
+          "why": {
+            "POW-9.03/s2": "The index 3 says to use 3 of the 3s.",
+            "POW-9.03/s3": "You multiplied 3 of the 3s: 3^3 = 27."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -341,6 +355,11 @@
         {
           "label": null,
           "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 5 rounds the number of people reached is 4 × 4 × 4 × 4 × 4. Write this using indices.",
+          "why": {
+            "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+            "POW-9.03/s2": "You counted 5 of the 4s, so the index is 5.",
+            "POW-9.03/s3": "You wrote 5 of the 4s as 4^5."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -435,6 +454,11 @@
         {
           "label": null,
           "prompt": "Write 2 × 2 × 2 × 3 × 3 × 3 × 3 × 3 as powers.",
+          "why": {
+            "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+            "POW-9.03/s2": "You counted 3 of the 2s and 5 of the 3s.",
+            "POW-9.03/s3": "You wrote each number as its own power: 2^3 × 3^5."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -519,6 +543,10 @@
         {
           "label": null,
           "prompt": "Write 2 × 2 × 3 × 3 × 3 as powers, then work out the value.",
+          "why": {
+            "POW-9.03/s2": "You counted 2 of the 2s and 3 of the 3s.",
+            "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 3^3 = 108."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -597,6 +625,11 @@
         {
           "label": null,
           "prompt": "Write a × a × a × a × b × b using indices.",
+          "why": {
+            "POW-9.03/s1": "The letters that repeat are a and b.",
+            "POW-9.03/s2": "You counted 4 of the as and 2 of the bs.",
+            "POW-9.03/s3": "You wrote each letter as its own power: a^4 × b^2."
+          },
           "answer": {
             "value": {
               "t": "mono",
@@ -699,6 +732,10 @@
         {
           "label": null,
           "prompt": "Work out the value of 5^4.",
+          "why": {
+            "POW-9.03/s2": "The index 4 says to use 4 of the 5s.",
+            "POW-9.03/s3": "You multiplied 4 of the 5s: 5^4 = 625."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -788,6 +825,10 @@
         {
           "label": null,
           "prompt": "Every minute each robot builds 1 new robot, so the number of robots is multiplied by 2 each minute. After 4 minutes the number of robots is 2 × 2 × 2 × 2. How many robots is that?",
+          "why": {
+            "POW-9.03/s2": "The index 4 says to use 4 of the 2s.",
+            "POW-9.03/s3": "You multiplied 4 of the 2s: 2^4 = 16."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -852,6 +893,11 @@
           "label": "(a)",
           "prompt": "Write 2 × 2 × 2 × 2 × 2 × 2 × 2 as a power of 2.",
           "marks": 1,
+          "why": {
+            "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+            "POW-9.03/s2": "You counted 7 of the 2s, so the index is 7.",
+            "POW-9.03/s3": "You wrote 7 of the 2s as 2^7."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -929,6 +975,10 @@
           "label": "(b)",
           "prompt": "Work out its value.",
           "marks": 1,
+          "why": {
+            "POW-9.03/s2": "The index 7 says to use 7 of the 2s.",
+            "POW-9.03/s3": "You multiplied 7 of the 2s: 2^7 = 128."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1003,6 +1053,10 @@
           "label": "(c)",
           "prompt": "The number is multiplied by 2 one more time. Use your answer to (b) to find the new number.",
           "marks": 2,
+          "why": {
+            "POW-9.03/s2": "You counted one more 2, so the index is 8.",
+            "POW-9.03/s3": "You multiplied by 2: 128 × 2 = 256."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1083,6 +1137,11 @@
           "label": "(a)",
           "prompt": "Write it as powers.",
           "marks": 2,
+          "why": {
+            "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+            "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 5s.",
+            "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 5^3."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -1150,6 +1209,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a) to work out the value.",
           "marks": 2,
+          "why": {
+            "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 5s.",
+            "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 5^3 = 2000."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1232,6 +1295,11 @@
           "label": "(a)",
           "prompt": "Write it using indices.",
           "marks": 2,
+          "why": {
+            "POW-9.03/s1": "The letters that repeat are x and y.",
+            "POW-9.03/s2": "You counted 2 of the xs and 3 of the ys.",
+            "POW-9.03/s3": "You wrote each letter as its own power: x^2 × y^3."
+          },
           "answer": {
             "value": {
               "t": "mono",
@@ -1319,6 +1387,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a) to find its value when x = 2 and y = 3.",
           "marks": 2,
+          "why": {
+            "POW-9.03/s2": "You kept 2 of the xs and 3 of the ys.",
+            "POW-9.03/s3": "You put the numbers in: 2^2 × 3^3 = 108."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1397,6 +1469,11 @@
           "label": "(a)",
           "prompt": "Write 5 × 5 as a power of 5.",
           "marks": 1,
+          "why": {
+            "POW-9.03/s1": "The factor that repeats is 5, so the base is 5.",
+            "POW-9.03/s2": "You counted 2 of the 5s, so the index is 2.",
+            "POW-9.03/s3": "You wrote 2 of the 5s as 5^2."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -1474,6 +1551,10 @@
           "label": "(b)",
           "prompt": "Work out its value.",
           "marks": 1,
+          "why": {
+            "POW-9.03/s2": "The index 2 says to use 2 of the 5s.",
+            "POW-9.03/s3": "You multiplied 2 of the 5s: 5^2 = 25."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1548,6 +1629,10 @@
           "label": "(c)",
           "prompt": "The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
           "marks": 2,
+          "why": {
+            "POW-9.03/s2": "You counted one more 5, so the index is 3.",
+            "POW-9.03/s3": "You multiplied by 5: 25 × 5 = 125."
+          },
           "answer": {
             "value": {
               "t": "rat",

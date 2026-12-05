@@ -10,17 +10,20 @@
     {
       "id": "POW-9.01/s1",
       "label": "Write the number as three factors: n × n × n (not n × 3)",
-      "prereq": "POW-7.01"
+      "prereq": "POW-7.01",
+      "why": "You wrote the number as three equal factors."
     },
     {
       "id": "POW-9.01/s2",
       "label": "Multiply the first two: n × n, which is the square",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the first two factors to get the square."
     },
     {
       "id": "POW-9.01/s3",
       "label": "Multiply that result by n once more, and stop",
-      "prereq": null
+      "prereq": null,
+      "why": "You multiplied by the base once more and stopped."
     }
   ],
   "iDo": {
@@ -645,6 +648,11 @@
           "512.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+          "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "8",
@@ -697,6 +705,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "4",
@@ -750,6 +763,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "2",
@@ -794,6 +812,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "7",
@@ -847,6 +870,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "5"
@@ -898,6 +926,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "7"
@@ -949,6 +982,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "6",
@@ -993,6 +1031,11 @@
           "512.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+          "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "8",
@@ -1037,6 +1080,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "7",
@@ -1081,6 +1129,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "6",
@@ -1134,6 +1187,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "4",
@@ -1186,6 +1244,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 10 three times: 10 × 10 × 10, not 10 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 10 × 10 = 100.",
+          "POW-9.01/s3": "You multiplied by 10 once more: 100 × 10 = 1000."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "10",
@@ -1230,6 +1293,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "5",
@@ -1282,6 +1350,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "2",
@@ -1334,6 +1407,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "3"
@@ -1377,6 +1455,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "5",
@@ -1430,6 +1513,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "4"
@@ -1481,6 +1569,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "3",
@@ -1526,6 +1619,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "2",
@@ -1579,6 +1677,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "5",
@@ -1623,6 +1726,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "6"
@@ -1674,6 +1782,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "3",
@@ -1718,6 +1831,11 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
+          "POW-9.01/s3": "You multiplied by 9 once more: 81 × 9 = 729."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "9",
@@ -1770,6 +1888,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "3",
@@ -1806,6 +1929,11 @@
           "512.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+          "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "8"
@@ -1857,6 +1985,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 10 three times: 10 × 10 × 10, not 10 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 10 × 10 = 100.",
+          "POW-9.01/s3": "You multiplied by 10 once more: 100 × 10 = 1000."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "10"
@@ -1908,6 +2041,11 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
+          "POW-9.01/s3": "You multiplied by 9 once more: 81 × 9 = 729."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "9",
@@ -1952,6 +2090,11 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
+          "POW-9.01/s3": "You multiplied by 9 once more: 81 × 9 = 729."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "9",
@@ -2005,6 +2148,11 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
+          "POW-9.01/s3": "You multiplied by 9 once more: 81 × 9 = 729."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "9"
@@ -2056,6 +2204,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-easy-cube-of",
         "numbers": [
           "2"
@@ -2107,6 +2260,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 10 three times: 10 × 10 × 10, not 10 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 10 × 10 = 100.",
+          "POW-9.01/s3": "You multiplied by 10 once more: 100 × 10 = 1000."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "10",
@@ -2159,6 +2317,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "6",
@@ -2211,6 +2374,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-easy-work-out",
         "numbers": [
           "7",
@@ -2263,6 +2431,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-easy-box-word",
         "numbers": [
           "4",
@@ -2307,6 +2480,11 @@
           "512.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+          "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+        },
         "templateId": "POW-9.01/t-easy-write-out",
         "numbers": [
           "8",
@@ -2362,6 +2540,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-std-tank-word",
         "numbers": [
           "5"
@@ -2404,6 +2587,11 @@
           "0.5120"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.8 three times: 0.8 × 0.8 × 0.8, not 0.8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.8 × 0.8 = 0.64.",
+          "POW-9.01/s3": "You multiplied by 0.8 once more: 0.64 × 0.8 = 0.512."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.8",
@@ -2456,6 +2644,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-std-puzzle-word",
         "numbers": [
           "7",
@@ -2509,6 +2702,11 @@
           "0.7290"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.9 three times: 0.9 × 0.9 × 0.9, not 0.9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.9 × 0.9 = 0.81.",
+          "POW-9.01/s3": "You multiplied by 0.9 once more: 0.81 × 0.9 = 0.729."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.9",
@@ -2561,6 +2759,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-std-substitute",
         "numbers": [
           "3",
@@ -2613,6 +2816,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-std-puzzle-word",
         "numbers": [
           "4",
@@ -2667,6 +2875,11 @@
           "512.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+          "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+        },
         "templateId": "POW-9.01/t-std-substitute",
         "numbers": [
           "3",
@@ -2719,6 +2932,11 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
+          "POW-9.01/s3": "You multiplied by 9 once more: 81 × 9 = 729."
+        },
         "templateId": "POW-9.01/t-std-evaluate",
         "numbers": [
           "9",
@@ -2771,6 +2989,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-std-tank-word",
         "numbers": [
           "4"
@@ -2814,6 +3037,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-std-substitute",
         "numbers": [
           "3",
@@ -2866,6 +3094,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-std-tank-word",
         "numbers": [
           "6"
@@ -2909,6 +3142,11 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 10 three times: 10 × 10 × 10, not 10 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 10 × 10 = 100.",
+          "POW-9.01/s3": "You multiplied by 10 once more: 100 × 10 = 1000."
+        },
         "templateId": "POW-9.01/t-std-evaluate",
         "numbers": [
           "10",
@@ -2961,6 +3199,11 @@
           "512.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+          "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+        },
         "templateId": "POW-9.01/t-std-evaluate",
         "numbers": [
           "8",
@@ -3013,6 +3256,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-std-substitute",
         "numbers": [
           "3",
@@ -3065,6 +3313,11 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 9 three times: 9 × 9 × 9, not 9 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 9 × 9 = 81.",
+          "POW-9.01/s3": "You multiplied by 9 once more: 81 × 9 = 729."
+        },
         "templateId": "POW-9.01/t-std-substitute",
         "numbers": [
           "3",
@@ -3117,6 +3370,11 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 7 three times: 7 × 7 × 7, not 7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49.",
+          "POW-9.01/s3": "You multiplied by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-std-evaluate",
         "numbers": [
           "7",
@@ -3169,6 +3427,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-std-puzzle-word",
         "numbers": [
           "6",
@@ -3223,6 +3486,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-std-tank-word",
         "numbers": [
           "3"
@@ -3258,6 +3526,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-std-puzzle-word",
         "numbers": [
           "5",
@@ -3312,6 +3585,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-std-substitute",
         "numbers": [
           "3",
@@ -3364,6 +3642,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-std-puzzle-word",
         "numbers": [
           "3",
@@ -3409,6 +3692,11 @@
           "0.2160"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.6 three times: 0.6 × 0.6 × 0.6, not 0.6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.6 × 0.6 = 0.36.",
+          "POW-9.01/s3": "You multiplied by 0.6 once more: 0.36 × 0.6 = 0.216."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.6",
@@ -3461,6 +3749,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-std-tank-word",
         "numbers": [
           "2"
@@ -3504,6 +3797,11 @@
           "1331.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 11 three times: 11 × 11 × 11, not 11 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 11 × 11 = 121.",
+          "POW-9.01/s3": "You multiplied by 11 once more: 121 × 11 = 1331."
+        },
         "templateId": "POW-9.01/t-std-evaluate",
         "numbers": [
           "11",
@@ -3556,6 +3854,11 @@
           "1728.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 12 three times: 12 × 12 × 12, not 12 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 12 × 12 = 144.",
+          "POW-9.01/s3": "You multiplied by 12 once more: 144 × 12 = 1728."
+        },
         "templateId": "POW-9.01/t-std-evaluate",
         "numbers": [
           "12",
@@ -3607,6 +3910,11 @@
           "0.0080"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.2 three times: 0.2 × 0.2 × 0.2, not 0.2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.2 × 0.2 = 0.04.",
+          "POW-9.01/s3": "You multiplied by 0.2 once more: 0.04 × 0.2 = 0.008."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.2",
@@ -3658,6 +3966,11 @@
           "0.1250"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.5 three times: 0.5 × 0.5 × 0.5, not 0.5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.5 × 0.5 = 0.25.",
+          "POW-9.01/s3": "You multiplied by 0.5 once more: 0.25 × 0.5 = 0.125."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.5",
@@ -3709,6 +4022,11 @@
           "0.0270"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.3 three times: 0.3 × 0.3 × 0.3, not 0.3 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.3 × 0.3 = 0.09.",
+          "POW-9.01/s3": "You multiplied by 0.3 once more: 0.09 × 0.3 = 0.027."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.3",
@@ -3760,6 +4078,11 @@
           "0.0640"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.4 three times: 0.4 × 0.4 × 0.4, not 0.4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.4 × 0.4 = 0.16.",
+          "POW-9.01/s3": "You multiplied by 0.4 once more: 0.16 × 0.4 = 0.064."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.4",
@@ -3811,6 +4134,11 @@
           "0.3430"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 0.7 three times: 0.7 × 0.7 × 0.7, not 0.7 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 0.7 × 0.7 = 0.49.",
+          "POW-9.01/s3": "You multiplied by 0.7 once more: 0.49 × 0.7 = 0.343."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "0.7",
@@ -3863,6 +4191,11 @@
           "1.7280"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 1.2 three times: 1.2 × 1.2 × 1.2, not 1.2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 1.2 × 1.2 = 1.44.",
+          "POW-9.01/s3": "You multiplied by 1.2 once more: 1.44 × 1.2 = 1.728."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "1.2",
@@ -3915,6 +4248,11 @@
           "3.3750"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 1.5 three times: 1.5 × 1.5 × 1.5, not 1.5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 1.5 × 1.5 = 2.25.",
+          "POW-9.01/s3": "You multiplied by 1.5 once more: 2.25 × 1.5 = 3.375."
+        },
         "templateId": "POW-9.01/t-std-decimal",
         "numbers": [
           "1.5",
@@ -3961,6 +4299,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "4",
@@ -3998,6 +4341,10 @@
           "37.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 4^3 = 64 and 3^3 = 27.",
+          "POW-9.01/s3": "You took the smaller volume away: 64 - 27 = 37."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "4",
@@ -4044,6 +4391,10 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "The floor uses 3 twice: 3 × 3 = 9, not 3 × 2.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "3",
@@ -4080,6 +4431,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You did not write the edges out again: the floor area 9 already used two of the 3s.",
+          "POW-9.01/s3": "You multiplied 9 by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "3",
@@ -4117,6 +4472,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "4",
@@ -4162,6 +4522,10 @@
           "56.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 4^3 = 64 and 2^3 = 8.",
+          "POW-9.01/s3": "You took the smaller volume away: 64 - 8 = 56."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "4",
@@ -4208,6 +4572,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "5",
@@ -4252,6 +4621,10 @@
           "250.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 5 only, then multiplied by 2: 125 × 2 = 250.",
+          "POW-9.01/s3": "You used the cube of 5 rather than cubing 10: 125 × 2 = 250."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "125",
@@ -4298,6 +4671,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "5",
@@ -4335,6 +4713,10 @@
           "98.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 5^3 = 125 and 3^3 = 27.",
+          "POW-9.01/s3": "You took the smaller volume away: 125 - 27 = 98."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "5",
@@ -4381,6 +4763,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "6",
@@ -4426,6 +4813,10 @@
           "152.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 6^3 = 216 and 4^3 = 64.",
+          "POW-9.01/s3": "You took the smaller volume away: 216 - 64 = 152."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "6",
@@ -4472,6 +4863,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "The floor uses 4 twice: 4 × 4 = 16, not 4 × 2.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "4",
@@ -4508,6 +4903,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You did not write the edges out again: the floor area 16 already used two of the 4s.",
+          "POW-9.01/s3": "You multiplied 16 by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "4",
@@ -4553,6 +4952,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "4",
@@ -4597,6 +5001,10 @@
           "128.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
+          "POW-9.01/s3": "You used the volume of one box 2 times: 64 × 2 = 128."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "4",
@@ -4644,6 +5052,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "4",
@@ -4688,6 +5101,10 @@
           "192.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 4 only, then multiplied by 3: 64 × 3 = 192.",
+          "POW-9.01/s3": "You used the cube of 4 rather than cubing 12: 64 × 3 = 192."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "64",
@@ -4734,6 +5151,10 @@
           "320.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
+          "POW-9.01/s3": "You used the volume of one box 5 times: 64 × 5 = 320."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "4",
@@ -4781,6 +5202,10 @@
           "256.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
+          "POW-9.01/s3": "You used the volume of one box 4 times: 64 × 4 = 256."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "4",
@@ -4828,6 +5253,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "5",
@@ -4873,6 +5303,10 @@
           "61.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 5^3 = 125 and 4^3 = 64.",
+          "POW-9.01/s3": "You took the smaller volume away: 125 - 64 = 61."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "5",
@@ -4919,6 +5353,10 @@
           "128.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 4 only, then multiplied by 2: 64 × 2 = 128.",
+          "POW-9.01/s3": "You used the cube of 4 rather than cubing 8: 64 × 2 = 128."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "64",
@@ -4965,6 +5403,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "3",
@@ -5001,6 +5444,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 3 only, then multiplied by 3: 27 × 3 = 81.",
+          "POW-9.01/s3": "You used the cube of 3 rather than cubing 9: 27 × 3 = 81."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "27",
@@ -5039,6 +5486,10 @@
           "49.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "The floor uses 7 twice: 7 × 7 = 49, not 7 × 2.",
+          "POW-9.01/s2": "You multiplied the first two: 7 × 7 = 49."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "7",
@@ -5075,6 +5526,10 @@
           "343.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You did not write the edges out again: the floor area 49 already used two of the 7s.",
+          "POW-9.01/s3": "You multiplied 49 by 7 once more: 49 × 7 = 343."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "7",
@@ -5120,6 +5575,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "2",
@@ -5164,6 +5624,10 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 2 only, then multiplied by 3: 8 × 3 = 24.",
+          "POW-9.01/s3": "You used the cube of 2 rather than cubing 6: 8 × 3 = 24."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "8",
@@ -5210,6 +5674,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "2",
@@ -5254,6 +5723,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 2 the same: one box is still 2 × 2 × 2 = 8.",
+          "POW-9.01/s3": "You used the volume of one box 2 times: 8 × 2 = 16."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "2",
@@ -5301,6 +5774,11 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+          "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "8",
@@ -5346,6 +5824,10 @@
           "296.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 8^3 = 512 and 6^3 = 216.",
+          "POW-9.01/s3": "You took the smaller volume away: 512 - 216 = 296."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "8",
@@ -5392,6 +5874,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "8",
@@ -5437,6 +5924,10 @@
           "387.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 8^3 = 512 and 5^3 = 125.",
+          "POW-9.01/s3": "You took the smaller volume away: 512 - 125 = 387."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "8",
@@ -5483,6 +5974,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 2 only, then multiplied by 2: 8 × 2 = 16.",
+          "POW-9.01/s3": "You used the cube of 2 rather than cubing 4: 8 × 2 = 16."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "8",
@@ -5529,6 +6024,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "6",
@@ -5574,6 +6074,10 @@
           "208.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 6^3 = 216 and 2^3 = 8.",
+          "POW-9.01/s3": "You took the smaller volume away: 216 - 8 = 208."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "6",
@@ -5620,6 +6124,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "5",
@@ -5664,6 +6173,10 @@
           "375.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
+          "POW-9.01/s3": "You used the volume of one box 3 times: 125 × 3 = 375."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "5",
@@ -5711,6 +6224,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "The floor uses 6 twice: 6 × 6 = 36, not 6 × 2.",
+          "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "6",
@@ -5747,6 +6264,10 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You did not write the edges out again: the floor area 36 already used two of the 6s.",
+          "POW-9.01/s3": "You multiplied 36 by 6 once more: 36 × 6 = 216."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "6",
@@ -5792,6 +6313,10 @@
           "250.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
+          "POW-9.01/s3": "You used the volume of one box 2 times: 125 × 2 = 250."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "5",
@@ -5839,6 +6364,11 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+          "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "7",
@@ -5884,6 +6414,10 @@
           "279.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 7^3 = 343 and 4^3 = 64.",
+          "POW-9.01/s3": "You took the smaller volume away: 343 - 64 = 279."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "7",
@@ -5930,6 +6464,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "3",
@@ -5966,6 +6505,10 @@
           "135.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 3 the same: one box is still 3 × 3 × 3 = 27.",
+          "POW-9.01/s3": "You used the volume of one box 5 times: 27 × 5 = 135."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "3",
@@ -6013,6 +6556,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 2 three times: 2 × 2 × 2, not 2 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 2 × 2 = 4.",
+          "POW-9.01/s3": "You multiplied by 2 once more: 4 × 2 = 8."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "8",
@@ -6058,6 +6606,10 @@
           "504.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 8^3 = 512 and 2^3 = 8.",
+          "POW-9.01/s3": "You took the smaller volume away: 512 - 8 = 504."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "8",
@@ -6104,6 +6656,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 3 the same: one box is still 3 × 3 × 3 = 27.",
+          "POW-9.01/s3": "You used the volume of one box 3 times: 27 × 3 = 81."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "3",
@@ -6151,6 +6707,10 @@
           "625.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
+          "POW-9.01/s3": "You used the volume of one box 5 times: 125 × 5 = 625."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "5",
@@ -6198,6 +6758,10 @@
           "375.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 5 only, then multiplied by 3: 125 × 3 = 375.",
+          "POW-9.01/s3": "You used the cube of 5 rather than cubing 15: 125 × 3 = 375."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "125",
@@ -6244,6 +6808,10 @@
           "500.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 5 the same: one box is still 5 × 5 × 5 = 125.",
+          "POW-9.01/s3": "You used the volume of one box 4 times: 125 × 4 = 500."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "5",
@@ -6291,6 +6859,10 @@
           "54.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed 3 only, then multiplied by 2: 27 × 2 = 54.",
+          "POW-9.01/s3": "You used the cube of 3 rather than cubing 6: 27 × 2 = 54."
+        },
         "templateId": "POW-9.01/t-exam-coefficient",
         "numbers": [
           "27",
@@ -6329,6 +6901,11 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+          "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "7",
@@ -6374,6 +6951,10 @@
           "218.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 7^3 = 343 and 5^3 = 125.",
+          "POW-9.01/s3": "You took the smaller volume away: 343 - 125 = 218."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "7",
@@ -6420,6 +7001,11 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+          "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+          "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "6",
@@ -6457,6 +7043,10 @@
           "189.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You cubed each edge first: 6^3 = 216 and 3^3 = 27.",
+          "POW-9.01/s3": "You took the smaller volume away: 216 - 27 = 189."
+        },
         "templateId": "POW-9.01/t-exam-dice-word",
         "numbers": [
           "6",
@@ -6503,6 +7093,10 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "You kept the edge 2 the same: one box is still 2 × 2 × 2 = 8.",
+          "POW-9.01/s3": "You used the volume of one box 3 times: 8 × 3 = 24."
+        },
         "templateId": "POW-9.01/t-exam-boxes-packed",
         "numbers": [
           "2",
@@ -6550,6 +7144,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.01/s1": "The floor uses 5 twice: 5 × 5 = 25, not 5 × 2.",
+          "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25."
+        },
         "templateId": "POW-9.01/t-exam-crate-word",
         "numbers": [
           "5",

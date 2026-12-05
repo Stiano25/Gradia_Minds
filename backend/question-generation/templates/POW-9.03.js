@@ -18,6 +18,38 @@ const chain = (b, k) => Array.from({ length: k }, () => b).join(' × ');
 const countOf = (factors, b) => factors.filter((x) => x === b).length; // count the repeated factor one by one
 const multiply = (factors) => factors.reduce((v, x) => v * x, 1);
 const repeat = (b, k) => Array.from({ length: k }, () => b);
+// Number-filled why lines for the three steps, from the numbers in the question.
+const whyOne = (b, k) => ({
+  [`${N}/s1`]: `The factor that repeats is ${b}, so the base is ${b}.`,
+  [`${N}/s2`]: `You counted ${k} of the ${b}s, so the index is ${k}.`,
+  [`${N}/s3`]: `You wrote ${k} of the ${b}s as ${b}^${k}.`,
+});
+const whyValue = (b, k) => ({
+  [`${N}/s2`]: `The index ${k} says to use ${k} of the ${b}s.`,
+  [`${N}/s3`]: `You multiplied ${k} of the ${b}s: ${b}^${k} = ${b ** k}.`,
+});
+const whyTwo = (b1, i, b2, j) => ({
+  [`${N}/s1`]: `The factors that repeat are ${b1} and ${b2}.`,
+  [`${N}/s2`]: `You counted ${i} of the ${b1}s and ${j} of the ${b2}s.`,
+  [`${N}/s3`]: `You wrote each number as its own power: ${b1}^${i} × ${b2}^${j}.`,
+});
+const whyTwoValue = (b1, i, b2, j) => ({
+  [`${N}/s2`]: `You counted ${i} of the ${b1}s and ${j} of the ${b2}s.`,
+  [`${N}/s3`]: `You worked out the powers, then multiplied: ${b1}^${i} × ${b2}^${j} = ${b1 ** i * b2 ** j}.`,
+});
+const whyLetters = (u, i, w, j) => ({
+  [`${N}/s1`]: `The letters that repeat are ${u} and ${w}.`,
+  [`${N}/s2`]: `You counted ${i} of the ${u}s and ${j} of the ${w}s.`,
+  [`${N}/s3`]: `You wrote each letter as its own power: ${u}^${i} × ${w}^${j}.`,
+});
+const whyLettersValue = (u, i, w, j, vu, vw) => ({
+  [`${N}/s2`]: `You kept ${i} of the ${u}s and ${j} of the ${w}s.`,
+  [`${N}/s3`]: `You put the numbers in: ${vu}^${i} × ${vw}^${j} = ${vu ** i * vw ** j}.`,
+});
+const whyNext = (b, k) => ({
+  [`${N}/s2`]: `You counted one more ${b}, so the index is ${k + 1}.`,
+  [`${N}/s3`]: `You multiplied by ${b}: ${b ** k} × ${b} = ${b ** (k + 1)}.`,
+});
 
 // Wrong powers for "b repeated k times".
 const powerWrongs = (b, k) => wrongs(primes({ [b]: k }), [
@@ -61,19 +93,19 @@ const growth = (id, wording, context, story, bases, ks) => ({
         {
           label: '(a)', marks: 1,
           prompt: `Write ${chain(b, k)} as a power of ${b}.`,
-          answer: primes({ [b]: k }), check: primes({ [b]: countOf(fact, b) }),
+          answer: primes({ [b]: k }), check: primes({ [b]: countOf(fact, b) }), why: whyOne(b, k),
           distractors: powerWrongs(b, k),
         },
         {
           label: '(b)', marks: 1,
           prompt: 'Work out its value.',
-          answer: rat(b ** k), check: rat(multiply(fact)),
+          answer: rat(b ** k), check: rat(multiply(fact)), why: whyValue(b, k),
           distractors: valueWrongs(b, k),
         },
         {
           label: '(c)', marks: 2,
           prompt: `The number is multiplied by ${b} one more time. Use your answer to (b) to find the new number.`,
-          answer: rat(b ** (k + 1)), check: rat(multiply(fact) * b),
+          answer: rat(b ** (k + 1)), check: rat(multiply(fact) * b), why: whyNext(b, k),
           distractors: wrongs(rat(b ** (k + 1)), [[rat(b ** k + b), M(6)], [rat(b ** (2 * k)), M(7)], [rat(b * k), M(1)]]),
         },
       ],
@@ -103,7 +135,7 @@ export default {
           wording: 'Write as a power',
           parts: [{
             prompt: `Write ${chain(b, k)} as a power.`,
-            answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }),
+            answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }), why: whyOne(b, k),
             distractors: powerWrongs(b, k),
           }],
         };
@@ -117,7 +149,7 @@ export default {
           wording: 'Write in index form',
           parts: [{
             prompt: `Write ${chain(b, k)} in index form.`,
-            answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }),
+            answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }), why: whyOne(b, k),
             distractors: powerWrongs(b, k),
           }],
         };
@@ -131,7 +163,7 @@ export default {
           wording: 'Evaluate',
           parts: [{
             prompt: `Evaluate ${b}^${k}.`,
-            answer: rat(b ** k), check: rat(multiply(repeat(b, k))),
+            answer: rat(b ** k), check: rat(multiply(repeat(b, k))), why: whyValue(b, k),
             distractors: valueWrongs(b, k),
           }],
         };
@@ -146,7 +178,7 @@ export default {
           context: 'message',
           parts: [{
             prompt: `A message is sent to ${b} people. Each of them sends it on to ${b} new people, and so on. After ${k} rounds the number of people reached is ${chain(b, k)}. Write this using indices.`,
-            answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }),
+            answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }), why: whyOne(b, k),
             distractors: powerWrongs(b, k),
           }],
         };
@@ -163,7 +195,7 @@ export default {
           wording: 'Write as powers',
           parts: [{
             prompt: `Write ${fact.join(' × ')} as powers.`,
-            answer, check: primes({ [b1]: countOf(fact, b1), [b2]: countOf(fact, b2) }),
+            answer, check: primes({ [b1]: countOf(fact, b1), [b2]: countOf(fact, b2) }), why: whyTwo(b1, i, b2, j),
             distractors: wrongs(answer, [
               [primes({ [b1]: j, [b2]: i }), M(2)],
               [primes({ [b1 * i]: 1, [b2 * j]: 1 }), M(1)],
@@ -183,7 +215,7 @@ export default {
           wording: 'Write as powers, then find the value',
           parts: [{
             prompt: `Write ${fact.join(' × ')} as powers, then work out the value.`,
-            answer, check: rat(multiply(fact)),
+            answer, check: rat(multiply(fact)), why: whyTwoValue(b1, i, b2, j),
             distractors: wrongs(answer, [
               [rat(b1 * i * b2 * j), M(1)],
               [rat(b1 ** j * b2 ** i), M(2)],
@@ -203,7 +235,7 @@ export default {
           wording: 'Write using indices',
           parts: [{
             prompt: `Write ${letters.join(' × ')} using indices.`,
-            answer, check: mono(1, { [u]: countOf(letters, u), [w]: countOf(letters, w) }),
+            answer, check: mono(1, { [u]: countOf(letters, u), [w]: countOf(letters, w) }), why: whyLetters(u, i, w, j),
             distractors: wrongs(answer, [
               [mono(1, { [u]: j, [w]: i }), M(2)],
               [mono(i * j, { [u]: 1, [w]: 1 }), M(1)],
@@ -221,7 +253,7 @@ export default {
           wording: 'Work out the value',
           parts: [{
             prompt: `Work out the value of ${b}^${k}.`,
-            answer: rat(b ** k), check: rat(multiply(repeat(b, k))),
+            answer: rat(b ** k), check: rat(multiply(repeat(b, k))), why: whyValue(b, k),
             distractors: valueWrongs(b, k),
           }],
         };
@@ -237,7 +269,7 @@ export default {
           context: 'robots',
           parts: [{
             prompt: `Every minute each robot builds ${b - 1} new ${b === 2 ? 'robot' : 'robots'}, so the number of robots is multiplied by ${b} each minute. After ${k} minutes the number of robots is ${chain(b, k)}. How many robots is that?`,
-            answer, check: rat(multiply(repeat(b, k))),
+            answer, check: rat(multiply(repeat(b, k))), why: whyValue(b, k),
             distractors: valueWrongs(b, k),
           }],
         };
@@ -260,7 +292,7 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: 'Write it as powers.',
-              answer, check: primes({ [b1]: countOf(fact, b1), [b2]: countOf(fact, b2) }),
+              answer, check: primes({ [b1]: countOf(fact, b1), [b2]: countOf(fact, b2) }), why: whyTwo(b1, i, b2, j),
               distractors: wrongs(answer, [
                 [primes({ [b1]: j, [b2]: i }), M(2)],
                 [primes({ [b1 * i]: 1, [b2 * j]: 1 }), M(1)],
@@ -270,7 +302,7 @@ export default {
             {
               label: '(b)', marks: 2,
               prompt: 'Use your answer to (a) to work out the value.',
-              answer: rat(value), check: rat(multiply(fact)),
+              answer: rat(value), check: rat(multiply(fact)), why: whyTwoValue(b1, i, b2, j),
               distractors: wrongs(rat(value), [
                 [rat(b1 * i * b2 * j), M(1)],
                 [rat(b1 ** j * b2 ** i), M(2)],
@@ -295,7 +327,7 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: 'Write it using indices.',
-              answer, check: mono(1, { [u]: countOf(letters, u), [w]: countOf(letters, w) }),
+              answer, check: mono(1, { [u]: countOf(letters, u), [w]: countOf(letters, w) }), why: whyLetters(u, i, w, j),
               distractors: wrongs(answer, [
                 [mono(1, { [u]: j, [w]: i }), M(2)],
                 [mono(i * j, { [u]: 1, [w]: 1 }), M(1)],
@@ -305,7 +337,7 @@ export default {
             {
               label: '(b)', marks: 2,
               prompt: `Use your answer to (a) to find its value when ${u} = ${vu} and ${w} = ${vw}.`,
-              answer: rat(value), check: rat(multiply([...repeat(vu, i), ...repeat(vw, j)])),
+              answer: rat(value), check: rat(multiply([...repeat(vu, i), ...repeat(vw, j)])), why: whyLettersValue(u, i, w, j, vu, vw),
               distractors: wrongs(rat(value), [
                 [rat(vu * i * vw * j), M(1)],
                 [rat(vu ** j * vw ** i), M(2)],

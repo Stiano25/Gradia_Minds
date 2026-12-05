@@ -3,11 +3,11 @@ Family: Integers (INT) · Level 9.03 · Hard prerequisites: INT-9.02 (multiply i
 **Why this node:** division uses the same sign rule as multiplication, but learners rarely connect them. The famous wrong answer is that two negatives stay negative (−8 ÷ −2 = −4). The lesson teaches division as "undo the multiplication", so the sign is checked by multiplying back. It feeds combined operations (9.04) and inequalities.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-9.03/s1 | Divide the sizes, ignoring the signs (bigger size ÷ smaller size) | ROOT-whole-numbers-divide |
-| INT-9.03/s2 | Decide the sign: same signs give +, different signs give − | INT-9.02 |
-| INT-9.03/s3 | Multiply your answer by the divisor; you must get the first number back | INT-9.02 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-9.03/s1 | Divide the sizes, ignoring the signs (bigger size ÷ smaller size) | ROOT-whole-numbers-divide | You divided the sizes and left the signs until later. |
+| INT-9.03/s2 | Decide the sign: same signs give +, different signs give − | INT-9.02 | You chose the sign with the same rule as multiplying. |
+| INT-9.03/s3 | Multiply your answer by the divisor; you must get the first number back | INT-9.02 | You multiplied back and got the first number again. |
 
 ## I do
 **Example A (plain): Work out −12 ÷ 4.**

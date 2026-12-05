@@ -18,6 +18,24 @@ const wrongs = (answer, list) => {
 // n x n x n as one wrong or right number, by repeated multiplication (the independent route).
 const times = (n, count) => { let v = 1; for (let i = 0; i < count; i++) v *= n; return v; };
 const layers = (n) => (n * n) * n; // one n-by-n layer, stacked n times
+// Number-filled why lines for the three steps, from the number the question is built on.
+const cubeWhy = (n, sq, cube) => ({
+  [`${N}/s1`]: n === 3
+    ? `You wrote 3 three times: 3 × 3 × 3 = ${cube}, not 3 × 3 = 9.`
+    : `You wrote ${n} three times: ${n} × ${n} × ${n}, not ${n} × 3.`,
+  [`${N}/s2`]: `You multiplied the first two: ${n} × ${n} = ${sq}.`,
+  [`${N}/s3`]: `You multiplied by ${n} once more: ${sq} × ${n} = ${cube}.`,
+});
+// a part that stops at the square (the floor of a cube)
+const squareWhy = (n) => ({
+  [`${N}/s1`]: `The floor uses ${n} twice: ${n} × ${n} = ${n * n}, not ${n} × 2.`,
+  [`${N}/s2`]: `You multiplied the first two: ${n} × ${n} = ${n * n}.`,
+});
+// a part that multiplies the square by the same number once more
+const moreWhy = (n, sq) => ({
+  [`${N}/s1`]: `You did not write the edges out again: the floor area ${sq} already used two of the ${n}s.`,
+  [`${N}/s3`]: `You multiplied ${sq} by ${n} once more: ${sq} × ${n} = ${sq * n}.`,
+});
 
 export default {
   nodeId: N,
@@ -45,7 +63,7 @@ export default {
           wording: 'Work out',
           parts: [{
             prompt: `Work out ${n}^3.`,
-            answer, check: rat(times(n, 3)),
+            answer, check: rat(times(n, 3)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n ** 4), M(3)], [rat(n + 3), M(4)]]),
           }],
         };
@@ -60,7 +78,7 @@ export default {
           wording: 'Find the cube of',
           parts: [{
             prompt: `Find the cube of ${n}.`,
-            answer, check: rat(layers(n)),
+            answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)], [rat(n ** 4), M(3)]]),
           }],
         };
@@ -75,7 +93,7 @@ export default {
           wording: 'Write as a number',
           parts: [{
             prompt: `Write ${n} × ${n} × ${n} as a number.`,
-            answer, check: rat(n ** 3),
+            answer, check: rat(n ** 3), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)], [rat(n ** 4), M(3)]]),
           }],
         };
@@ -91,7 +109,7 @@ export default {
           context: 'small-box',
           parts: [{
             prompt: `Imagine a cube-shaped box has edges of ${n} cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)`,
-            answer, check: rat(layers(n)),
+            answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)]]),
           }],
         };
@@ -107,7 +125,7 @@ export default {
           wording: 'Evaluate',
           parts: [{
             prompt: `Evaluate ${n}^3.`,
-            answer, check: rat(times(n, 3)),
+            answer, check: rat(times(n, 3)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n ** 4), M(3)], [rat(n + 3), M(4)]]),
           }],
         };
@@ -123,7 +141,7 @@ export default {
           wording: 'Calculate',
           parts: [{
             prompt: `Calculate ${k / 10}^3.`,
-            answer, check: rat(layers(k), 1000),
+            answer, check: rat(layers(k), 1000), why: cubeWhy(k / 10, (k * k) / 100, k ** 3 / 1000),
             distractors: wrongs(answer, [[rat(k * 3, 10), M(1)], [sq, M(2)], [rat(k ** 4, 10000), M(3)], [rat(k + 30, 10), M(4)]]),
           }],
         };
@@ -138,7 +156,7 @@ export default {
           wording: 'Find the value',
           parts: [{
             prompt: `Find the value of x^3 when x = ${n}.`,
-            answer, check: rat(layers(n)),
+            answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)], [rat(n ** 4), M(3)]]),
           }],
         };
@@ -154,7 +172,7 @@ export default {
           context: 'water-tank',
           parts: [{
             prompt: `Imagine a cube-shaped water tank has edges of ${n} m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)`,
-            answer, check: rat(times(n, 3)),
+            answer, check: rat(times(n, 3)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n ** 4), M(3)]]),
           }],
         };
@@ -170,7 +188,7 @@ export default {
           context: 'cube-puzzle',
           parts: [{
             prompt: `A cube puzzle is built from small cubes, ${n} along each edge: ${n} by ${n} by ${n}. How many small cubes are there in all?`,
-            answer, check: rat(layers(n)),
+            answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)], [rat(n ** 4), M(3)]]),
           }],
         };
@@ -191,13 +209,17 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: 'Find the volume of one box in cm^3.',
-              answer: rat(vol), check: rat(layers(n)),
+              answer: rat(vol), check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
               distractors: wrongs(rat(vol), [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)]]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `${k} of these boxes are packed together. Find the total volume of the ${k} boxes in cm^3.`,
               answer: rat(vol * k), check: rat(total),
+              why: {
+                [`${N}/s1`]: `You kept the edge ${n} the same: one box is still ${n} × ${n} × ${n} = ${vol}.`,
+                [`${N}/s3`]: `You used the volume of one box ${k} times: ${vol} × ${k} = ${vol * k}.`,
+              },
               distractors: wrongs(rat(vol * k), [[rat(vol + k), M(5)], [rat((n * k) ** 3), M(6)], [rat(n * 3 * k), M(1)]]),
             },
           ],
@@ -217,13 +239,13 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: 'Find the area of the floor of the crate in m^2.',
-              answer: rat(face), check: rat(times(n, 2)),
+              answer: rat(face), check: rat(times(n, 2)), why: squareWhy(n),
               distractors: wrongs(rat(face), [[rat(n * 2), M(1)], [rat(n + 2), M(4)]]),
             },
             {
               label: '(b)', marks: 2,
               prompt: 'Use your answer to (a) to find the volume of the crate in m^3.',
-              answer: rat(face * n), check: rat(times(n, 3)),
+              answer: rat(face * n), check: rat(times(n, 3)), why: moreWhy(n, face),
               distractors: wrongs(rat(face * n), [[rat(face * face), M(3)], [rat(face), M(2)], [rat(n * 3), M(1)]]),
             },
           ],
@@ -243,13 +265,17 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: 'Find the volume of the small dice in cm^3.',
-              answer: rat(small), check: rat(layers(m)),
+              answer: rat(small), check: rat(layers(m)), why: cubeWhy(m, m * m, m ** 3),
               distractors: wrongs(rat(small), [[rat(m * 3), M(1)], [rat(m * m), M(2)], [rat(m + 3), M(4)]]),
             },
             {
               label: '(b)', marks: 2,
               prompt: 'Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?',
               answer: rat(n ** 3 - small), check: rat(layers(n) - small),
+              why: {
+                [`${N}/s1`]: `You cubed each edge first: ${n}^3 = ${n ** 3} and ${m}^3 = ${small}.`,
+                [`${N}/s3`]: `You took the smaller volume away: ${n ** 3} - ${small} = ${n ** 3 - small}.`,
+              },
               distractors: wrongs(rat(n ** 3 - small), [[rat((n - m) ** 3), M(8)], [rat(n ** 3 + small), M(9)], [rat(3 * (n - m)), M(1)]]),
             },
           ],
@@ -268,13 +294,17 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: `Work out ${n}^3.`,
-              answer: rat(cube), check: rat(layers(n)),
+              answer: rat(cube), check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
               distractors: wrongs(rat(cube), [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)]]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `Use your answer to (a) to find the value of ${c}x^3 when x = ${n}.`,
               answer: rat(c * cube), check: rat(again),
+              why: {
+                [`${N}/s1`]: `You cubed ${n} only, then multiplied by ${c}: ${cube} × ${c} = ${c * cube}.`,
+                [`${N}/s3`]: `You used the cube of ${n} rather than cubing ${c * n}: ${cube} × ${c} = ${c * cube}.`,
+              },
               distractors: wrongs(rat(c * cube), [[rat((c * n) ** 3), M(7)], [rat(c * n * 3), M(1)], [rat(c * n * n), M(2)]]),
             },
           ],

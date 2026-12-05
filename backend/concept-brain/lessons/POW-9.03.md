@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.03 · Hard prerequisites: POW-7.01 (sq
 **Why this node:** squares and cubes were two special cases. Here the idea is general: the index counts how many times the base is multiplied. The famous wrong answer is 3⁵ = 15 (base times index). It feeds all the index laws (9.04 to 9.06) and the zero, negative and fractional indices after them.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.03/s1 | Find the repeated factor: this is the base | ROOT-multiplication-as-repeated-addition |
-| POW-9.03/s2 | Count how many times it is written: this is the index | POW-7.01 |
-| POW-9.03/s3 | Write the base with the index as a small raised number (base^index); write each different factor as its own power | POW-9.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.03/s1 | Find the repeated factor: this is the base | ROOT-multiplication-as-repeated-addition | You found the factor that repeats. |
+| POW-9.03/s2 | Count how many times it is written: this is the index | POW-7.01 | You counted how many times it is written. |
+| POW-9.03/s3 | Write the base with the index as a small raised number (base^index); write each different factor as its own power | POW-9.01 | You wrote the base with the count raised above it. |
 
 ## I do
 **Example A (plain): Write 2 × 2 × 2 × 2 as a power.**

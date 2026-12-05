@@ -10,17 +10,20 @@
     {
       "id": "POW-9.03/s1",
       "label": "Find the repeated factor: this is the base",
-      "prereq": "ROOT-multiplication-as-repeated-addition"
+      "prereq": "ROOT-multiplication-as-repeated-addition",
+      "why": "You found the factor that repeats."
     },
     {
       "id": "POW-9.03/s2",
       "label": "Count how many times it is written: this is the index",
-      "prereq": "POW-7.01"
+      "prereq": "POW-7.01",
+      "why": "You counted how many times it is written."
     },
     {
       "id": "POW-9.03/s3",
       "label": "Write the base with the index as a small raised number (base^index); write each different factor as its own power",
-      "prereq": "POW-9.01"
+      "prereq": "POW-9.01",
+      "why": "You wrote the base with the count raised above it."
     }
   ],
   "iDo": {
@@ -848,6 +851,11 @@
           "9²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 9, so the base is 9.",
+          "POW-9.03/s2": "You counted 2 of the 9s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 9s as 9^2."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "9",
@@ -900,6 +908,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 2s.",
+          "POW-9.03/s3": "You multiplied 4 of the 2s: 2^4 = 16."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "2",
@@ -934,6 +946,11 @@
           "11⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 11, so the base is 11.",
+          "POW-9.03/s2": "You counted 5 of the 11s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 11s as 11^5."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "11",
@@ -987,6 +1004,11 @@
           "3⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 4 of the 3s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 3s as 3^4."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "3",
@@ -1044,6 +1066,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 4s.",
+          "POW-9.03/s3": "You multiplied 3 of the 4s: 4^3 = 64."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "4",
@@ -1094,6 +1120,11 @@
           "4⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 5 of the 4s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 4s as 4^5."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "4",
@@ -1150,6 +1181,11 @@
           "12²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 12, so the base is 12.",
+          "POW-9.03/s2": "You counted 2 of the 12s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 12s as 12^2."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "12",
@@ -1200,6 +1236,11 @@
           "4⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 4 of the 4s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 4s as 4^4."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "4",
@@ -1249,6 +1290,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 2 says to use 2 of the 2s.",
+          "POW-9.03/s3": "You multiplied 2 of the 2s: 2^2 = 4."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "2",
@@ -1283,6 +1328,11 @@
           "4⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 6 of the 4s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 4s as 4^6."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "4",
@@ -1340,6 +1390,11 @@
           "3⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 5 of the 3s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 3s as 3^5."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "3",
@@ -1396,6 +1451,11 @@
           "12⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 12, so the base is 12.",
+          "POW-9.03/s2": "You counted 5 of the 12s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 12s as 12^5."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "12",
@@ -1449,6 +1509,11 @@
           "2⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 6 of the 2s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 2s as 2^6."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "2",
@@ -1506,6 +1571,11 @@
           "4³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 3 of the 4s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 4s as 4^3."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "4",
@@ -1559,6 +1629,10 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 2 says to use 2 of the 3s.",
+          "POW-9.03/s3": "You multiplied 2 of the 3s: 3^2 = 9."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "3",
@@ -1611,6 +1685,10 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 5s.",
+          "POW-9.03/s3": "You multiplied 3 of the 5s: 5^3 = 125."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "5",
@@ -1661,6 +1739,11 @@
           "2⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 4 of the 2s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 2s as 2^4."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "2",
@@ -1713,6 +1796,11 @@
           "20⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 20, so the base is 20.",
+          "POW-9.03/s2": "You counted 5 of the 20s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 20s as 20^5."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "20",
@@ -1766,6 +1854,11 @@
           "30⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 30, so the base is 30.",
+          "POW-9.03/s2": "You counted 4 of the 30s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 30s as 30^4."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "30",
@@ -1818,6 +1911,11 @@
           "11³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 11, so the base is 11.",
+          "POW-9.03/s2": "You counted 3 of the 11s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 11s as 11^3."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "11",
@@ -1869,6 +1967,11 @@
           "6²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 6, so the base is 6.",
+          "POW-9.03/s2": "You counted 2 of the 6s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 6s as 6^2."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "6",
@@ -1919,6 +2022,11 @@
           "20⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 20, so the base is 20.",
+          "POW-9.03/s2": "You counted 6 of the 20s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 20s as 20^6."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "20",
@@ -1975,6 +2083,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 3s.",
+          "POW-9.03/s3": "You multiplied 3 of the 3s: 3^3 = 27."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "3",
@@ -2009,6 +2121,11 @@
           "8³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 8, so the base is 8.",
+          "POW-9.03/s2": "You counted 3 of the 8s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 8s as 8^3."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "8",
@@ -2060,6 +2177,11 @@
           "7⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 7, so the base is 7.",
+          "POW-9.03/s2": "You counted 4 of the 7s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 7s as 7^4."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "7",
@@ -2112,6 +2234,11 @@
           "30⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 30, so the base is 30.",
+          "POW-9.03/s2": "You counted 5 of the 30s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 30s as 30^5."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "30",
@@ -2165,6 +2292,11 @@
           "4⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 5 of the 4s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 4s as 4^5."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "4",
@@ -2218,6 +2350,11 @@
           "10²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 10, so the base is 10.",
+          "POW-9.03/s2": "You counted 2 of the 10s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 10s as 10^2."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "10",
@@ -2268,6 +2405,11 @@
           "3³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 3 of the 3s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 3s as 3^3."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "3",
@@ -2314,6 +2456,11 @@
           "20⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 20, so the base is 20.",
+          "POW-9.03/s2": "You counted 4 of the 20s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 20s as 20^4."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "20",
@@ -2366,6 +2513,11 @@
           "4²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 2 of the 4s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 4s as 4^2."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "4",
@@ -2416,6 +2568,11 @@
           "6⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 6, so the base is 6.",
+          "POW-9.03/s2": "You counted 5 of the 6s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 6s as 6^5."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "6",
@@ -2469,6 +2626,11 @@
           "20³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 20, so the base is 20.",
+          "POW-9.03/s2": "You counted 3 of the 20s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 20s as 20^3."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "20",
@@ -2520,6 +2682,11 @@
           "3⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 6 of the 3s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 3s as 3^6."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "3",
@@ -2574,6 +2741,11 @@
           "3⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 5 of the 3s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 3s as 3^5."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "3",
@@ -2627,6 +2799,11 @@
           "7⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 7, so the base is 7.",
+          "POW-9.03/s2": "You counted 5 of the 7s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 7s as 7^5."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "7",
@@ -2680,6 +2857,11 @@
           "20²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 20, so the base is 20.",
+          "POW-9.03/s2": "You counted 2 of the 20s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 20s as 20^2."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "20",
@@ -2730,6 +2912,11 @@
           "12³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 12, so the base is 12.",
+          "POW-9.03/s2": "You counted 3 of the 12s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 12s as 12^3."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "12",
@@ -2781,6 +2968,11 @@
           "2⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 5 of the 2s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 2s as 2^5."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "2",
@@ -2834,6 +3026,11 @@
           "9³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 9, so the base is 9.",
+          "POW-9.03/s2": "You counted 3 of the 9s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 9s as 9^3."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "9",
@@ -2887,6 +3084,10 @@
           "625.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 5s.",
+          "POW-9.03/s3": "You multiplied 4 of the 5s: 5^4 = 625."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "5",
@@ -2937,6 +3138,11 @@
           "7²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 7, so the base is 7.",
+          "POW-9.03/s2": "You counted 2 of the 7s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 7s as 7^2."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "7",
@@ -2987,6 +3193,11 @@
           "2⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 4 of the 2s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 2s as 2^4."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "2",
@@ -3042,6 +3253,11 @@
           "10⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 10, so the base is 10.",
+          "POW-9.03/s2": "You counted 6 of the 10s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 10s as 10^6."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "10",
@@ -3096,6 +3312,11 @@
           "12⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 12, so the base is 12.",
+          "POW-9.03/s2": "You counted 6 of the 12s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 12s as 12^6."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "12",
@@ -3150,6 +3371,11 @@
           "3³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 3 of the 3s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 3s as 3^3."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "3",
@@ -3195,6 +3421,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 2 says to use 2 of the 5s.",
+          "POW-9.03/s3": "You multiplied 2 of the 5s: 5^2 = 25."
+        },
         "templateId": "POW-9.03/t-easy-evaluate",
         "numbers": [
           "5",
@@ -3245,6 +3475,11 @@
           "11²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 11, so the base is 11.",
+          "POW-9.03/s2": "You counted 2 of the 11s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 11s as 11^2."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "11",
@@ -3295,6 +3530,11 @@
           "6³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 6, so the base is 6.",
+          "POW-9.03/s2": "You counted 3 of the 6s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 6s as 6^3."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "6",
@@ -3346,6 +3586,11 @@
           "2⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 5 of the 2s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 2s as 2^5."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "2",
@@ -3402,6 +3647,11 @@
           "3⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 6 of the 3s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 3s as 3^6."
+        },
         "templateId": "POW-9.03/t-easy-message-word",
         "numbers": [
           "3",
@@ -3459,6 +3709,11 @@
           "10³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 10, so the base is 10.",
+          "POW-9.03/s2": "You counted 3 of the 10s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 10s as 10^3."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "10",
@@ -3510,6 +3765,11 @@
           "8⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 8, so the base is 8.",
+          "POW-9.03/s2": "You counted 6 of the 8s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 8s as 8^6."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "8",
@@ -3564,6 +3824,11 @@
           "12⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 12, so the base is 12.",
+          "POW-9.03/s2": "You counted 4 of the 12s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 12s as 12^4."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "12",
@@ -3616,6 +3881,11 @@
           "3⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 4 of the 3s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 3s as 3^4."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "3",
@@ -3668,6 +3938,11 @@
           "8²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 8, so the base is 8.",
+          "POW-9.03/s2": "You counted 2 of the 8s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 8s as 8^2."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "8",
@@ -3718,6 +3993,11 @@
           "4⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 6 of the 4s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 4s as 4^6."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "4",
@@ -3772,6 +4052,11 @@
           "30³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 30, so the base is 30.",
+          "POW-9.03/s2": "You counted 3 of the 30s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 30s as 30^3."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "30",
@@ -3823,6 +4108,11 @@
           "9⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 9, so the base is 9.",
+          "POW-9.03/s2": "You counted 4 of the 9s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 9s as 9^4."
+        },
         "templateId": "POW-9.03/t-easy-write-power",
         "numbers": [
           "9",
@@ -3875,6 +4165,11 @@
           "11⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 11, so the base is 11.",
+          "POW-9.03/s2": "You counted 4 of the 11s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 11s as 11^4."
+        },
         "templateId": "POW-9.03/t-easy-index-form",
         "numbers": [
           "11",
@@ -3931,6 +4226,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 6 says to use 6 of the 2s.",
+          "POW-9.03/s3": "You multiplied 6 of the 2s: 2^6 = 64."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "2",
@@ -3982,6 +4281,11 @@
           "2^2 x 7^5"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 7.",
+          "POW-9.03/s2": "You counted 2 of the 2s and 5 of the 7s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^2 × 7^5."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -4031,6 +4335,10 @@
           "256.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 4s.",
+          "POW-9.03/s3": "You multiplied 4 of the 4s: 4^4 = 256."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "4",
@@ -4073,6 +4381,11 @@
           "m²n⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The letters that repeat are m and n.",
+          "POW-9.03/s2": "You counted 2 of the ms and 5 of the ns.",
+          "POW-9.03/s3": "You wrote each letter as its own power: m^2 × n^5."
+        },
         "templateId": "POW-9.03/t-std-letters",
         "numbers": [],
         "distractors": [
@@ -4113,6 +4426,11 @@
           "2^5 x 7^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 7.",
+          "POW-9.03/s2": "You counted 5 of the 2s and 3 of the 7s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^5 × 7^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -4163,6 +4481,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 2s.",
+          "POW-9.03/s3": "You multiplied 3 of the 2s: 2^3 = 8."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "1",
@@ -4219,6 +4541,10 @@
           "500.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 5^3 = 500."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -4265,6 +4591,11 @@
           "2^3 x 3^4"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 3 of the 2s and 4 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^3 × 3^4."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -4314,6 +4645,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 2 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 3^2 = 36."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -4352,6 +4687,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 3s.",
+          "POW-9.03/s3": "You multiplied 4 of the 3s: 3^4 = 81."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "2",
@@ -4408,6 +4747,11 @@
           "2^4 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 5^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -4456,6 +4800,11 @@
           "2^4 x 10^5"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 10.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 5 of the 10s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 10^5."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -4507,6 +4856,10 @@
           "144.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 2 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 3^2 = 144."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -4555,6 +4908,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 3s.",
+          "POW-9.03/s3": "You multiplied 4 of the 3s: 3^4 = 81."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "3",
@@ -4606,6 +4963,11 @@
           "3^2 x 7^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 7.",
+          "POW-9.03/s2": "You counted 2 of the 3s and 3 of the 7s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^2 × 7^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -4652,6 +5014,11 @@
           "3^5 x 10^4"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 10.",
+          "POW-9.03/s2": "You counted 5 of the 3s and 4 of the 10s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^5 × 10^4."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -4703,6 +5070,10 @@
           "432.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 3^3 = 432."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -4751,6 +5122,11 @@
           "2^4 x 5^5"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 5 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 5^5."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -4802,6 +5178,10 @@
           "400.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 2 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 5^2 = 400."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -4849,6 +5229,11 @@
           "3^3 x 10^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 10.",
+          "POW-9.03/s2": "You counted 3 of the 3s and 3 of the 10s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^3 × 10^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -4889,6 +5274,10 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 5 says to use 5 of the 2s.",
+          "POW-9.03/s3": "You multiplied 5 of the 2s: 2^5 = 32."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "1",
@@ -4939,6 +5328,10 @@
           "729.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 6 says to use 6 of the 3s.",
+          "POW-9.03/s3": "You multiplied 6 of the 3s: 3^6 = 729."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "2",
@@ -4998,6 +5391,10 @@
           "7776.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 5 says to use 5 of the 6s.",
+          "POW-9.03/s3": "You multiplied 5 of the 6s: 6^5 = 7776."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "6",
@@ -5050,6 +5447,10 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 5s.",
+          "POW-9.03/s3": "You multiplied 3 of the 5s: 5^3 = 125."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "5",
@@ -5101,6 +5502,11 @@
           "2^2 x 5^4"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 2 of the 2s and 4 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^2 × 5^4."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -5148,6 +5554,11 @@
           "3^5 x 10^5"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 10.",
+          "POW-9.03/s2": "You counted 5 of the 3s and 5 of the 10s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^5 × 10^5."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -5192,6 +5603,10 @@
           "1125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 3s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 3^2 × 5^3 = 1125."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "3",
@@ -5239,6 +5654,10 @@
           "1296.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 6s.",
+          "POW-9.03/s3": "You multiplied 4 of the 6s: 6^4 = 1296."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "6",
@@ -5291,6 +5710,10 @@
           "324.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 4 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 3^4 = 324."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -5338,6 +5761,11 @@
           "3^5 x 10^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 10.",
+          "POW-9.03/s2": "You counted 5 of the 3s and 3 of the 10s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^5 × 10^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -5388,6 +5816,10 @@
           "625.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 5s.",
+          "POW-9.03/s3": "You multiplied 4 of the 5s: 5^4 = 625."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "5",
@@ -5440,6 +5872,10 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 10s.",
+          "POW-9.03/s3": "You multiplied 3 of the 10s: 10^3 = 1000."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "10",
@@ -5492,6 +5928,10 @@
           "2500.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 4 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 5^4 = 2500."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -5540,6 +5980,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 3s.",
+          "POW-9.03/s3": "You multiplied 3 of the 3s: 3^3 = 27."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "2",
@@ -5579,6 +6023,11 @@
           "3^4 x 5^5"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 5.",
+          "POW-9.03/s2": "You counted 4 of the 3s and 5 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^4 × 5^5."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -5629,6 +6078,11 @@
           "2^4 x 3^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 2 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 3^2."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -5677,6 +6131,10 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 3 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^3 × 5^3 = 1000."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -5717,6 +6175,10 @@
           "3125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 5 says to use 5 of the 5s.",
+          "POW-9.03/s3": "You multiplied 5 of the 5s: 5^5 = 3125."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "5",
@@ -5761,6 +6223,10 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 3 of the 2s and 2 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^3 × 3^2 = 72."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -5808,6 +6274,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 6 says to use 6 of the 2s.",
+          "POW-9.03/s3": "You multiplied 6 of the 2s: 2^6 = 64."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "1",
@@ -5867,6 +6337,10 @@
           "648.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 3 of the 2s and 4 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^3 × 3^4 = 648."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -5915,6 +6389,11 @@
           "3^5 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 5.",
+          "POW-9.03/s2": "You counted 5 of the 3s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^5 × 5^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -5964,6 +6443,11 @@
           "3^3 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 5.",
+          "POW-9.03/s2": "You counted 3 of the 3s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^3 × 5^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "3",
@@ -6004,6 +6488,10 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 6s.",
+          "POW-9.03/s3": "You multiplied 3 of the 6s: 6^3 = 216."
+        },
         "templateId": "POW-9.03/t-std-big-value",
         "numbers": [
           "6",
@@ -6056,6 +6544,10 @@
           "108.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 3^3 = 108."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -6102,6 +6594,11 @@
           "2^2 x 5^5"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 2 of the 2s and 5 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^2 × 5^5."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6150,6 +6647,11 @@
           "2^3 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 3 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^3 × 5^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6189,6 +6691,11 @@
           "2^4 x 5^4"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 4 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 5^4."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6230,6 +6737,11 @@
           "2^3 x 5^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 3 of the 2s and 2 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^3 × 5^2."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6276,6 +6788,11 @@
           "2^3 x 3^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 3 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^3 × 3^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6316,6 +6833,10 @@
           "2025.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 3s and 2 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 3^4 × 5^2 = 2025."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "3",
@@ -6363,6 +6884,11 @@
           "2^5 x 3^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 5 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^5 × 3^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6413,6 +6939,10 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 3 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^3 × 3^3 = 216."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -6452,6 +6982,11 @@
           "5^5 x 7^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 5 and 7.",
+          "POW-9.03/s2": "You counted 5 of the 5s and 2 of the 7s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 5^5 × 7^2."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "5",
@@ -6500,6 +7035,11 @@
           "2^2 x 7^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 7.",
+          "POW-9.03/s2": "You counted 2 of the 2s and 3 of the 7s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^2 × 7^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6547,6 +7087,10 @@
           "243.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 5 says to use 5 of the 3s.",
+          "POW-9.03/s3": "You multiplied 5 of the 3s: 3^5 = 243."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "2",
@@ -6604,6 +7148,11 @@
           "2^5 x 10^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 10.",
+          "POW-9.03/s2": "You counted 5 of the 2s and 3 of the 10s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^5 × 10^3."
+        },
         "templateId": "POW-9.03/t-std-two-bases",
         "numbers": [
           "2",
@@ -6654,6 +7203,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 2s.",
+          "POW-9.03/s3": "You multiplied 4 of the 2s: 2^4 = 16."
+        },
         "templateId": "POW-9.03/t-std-robot-word",
         "numbers": [
           "1",
@@ -6695,6 +7248,10 @@
           "225.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 3s and 2 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 3^2 × 5^2 = 225."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "3",
@@ -6733,6 +7290,10 @@
           "2000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 5^3 = 2000."
+        },
         "templateId": "POW-9.03/t-std-write-and-value",
         "numbers": [
           "2",
@@ -6782,6 +7343,11 @@
           "p³q²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The letters that repeat are p and q.",
+          "POW-9.03/s2": "You counted 3 of the ps and 2 of the qs.",
+          "POW-9.03/s3": "You wrote each letter as its own power: p^3 × q^2."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [],
         "distractors": [
@@ -6823,6 +7389,10 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 3 of the ps and 2 of the qs.",
+          "POW-9.03/s3": "You put the numbers in: 2^3 × 5^2 = 200."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "3",
@@ -6867,6 +7437,11 @@
           "2⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 4 of the 2s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 2s as 2^4."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "4",
@@ -6927,6 +7502,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 2s.",
+          "POW-9.03/s3": "You multiplied 4 of the 2s: 2^4 = 16."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "4",
@@ -6968,6 +7547,10 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 2, so the index is 5.",
+          "POW-9.03/s3": "You multiplied by 2: 16 × 2 = 32."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "4",
@@ -7019,6 +7602,10 @@
           "144.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 2 of the as and 4 of the bs.",
+          "POW-9.03/s3": "You put the numbers in: 3^2 × 2^4 = 144."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "2",
@@ -7065,6 +7652,10 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 3 of the ms and 2 of the ns.",
+          "POW-9.03/s3": "You put the numbers in: 2^3 × 3^2 = 72."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "3",
@@ -7109,6 +7700,11 @@
           "3³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 3 of the 3s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 3s as 3^3."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "3",
@@ -7162,6 +7758,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 3s.",
+          "POW-9.03/s3": "You multiplied 3 of the 3s: 3^3 = 27."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "3",
@@ -7205,6 +7805,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 3, so the index is 4.",
+          "POW-9.03/s3": "You multiplied by 3: 27 × 3 = 81."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "3",
@@ -7257,6 +7861,11 @@
           "2^4 x 3^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 2 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 3^2."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -7305,6 +7914,10 @@
           "144.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 2 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 3^2 = 144."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -7357,6 +7970,10 @@
           "432.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 3 of the ps and 4 of the qs.",
+          "POW-9.03/s3": "You put the numbers in: 3^3 × 2^4 = 432."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "3",
@@ -7403,6 +8020,10 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 2 of the ms and 2 of the ns.",
+          "POW-9.03/s3": "You put the numbers in: 2^2 × 5^2 = 100."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "2",
@@ -7439,6 +8060,11 @@
           "5⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 5, so the base is 5.",
+          "POW-9.03/s2": "You counted 4 of the 5s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 5s as 5^4."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "5",
@@ -7502,6 +8128,10 @@
           "625.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 5s.",
+          "POW-9.03/s3": "You multiplied 4 of the 5s: 5^4 = 625."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "5",
@@ -7562,6 +8192,10 @@
           "3125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 5, so the index is 5.",
+          "POW-9.03/s3": "You multiplied by 5: 625 × 5 = 3125."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "5",
@@ -7614,6 +8248,11 @@
           "3⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 3, so the base is 3.",
+          "POW-9.03/s2": "You counted 4 of the 3s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 3s as 3^4."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "3",
@@ -7677,6 +8316,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 3s.",
+          "POW-9.03/s3": "You multiplied 4 of the 3s: 3^4 = 81."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "3",
@@ -7737,6 +8380,10 @@
           "243.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 3, so the index is 5.",
+          "POW-9.03/s3": "You multiplied by 3: 81 × 3 = 243."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "3",
@@ -7790,6 +8437,11 @@
           "2^2 x 5^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 2 of the 2s and 2 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^2 × 5^2."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -7828,6 +8480,10 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 2 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 5^2 = 100."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -7870,6 +8526,10 @@
           "675.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 3 of the ms and 2 of the ns.",
+          "POW-9.03/s3": "You put the numbers in: 3^3 × 5^2 = 675."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "3",
@@ -7915,6 +8575,11 @@
           "2^4 x 3^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 3^3."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -7964,6 +8629,10 @@
           "432.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 3^3 = 432."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -8017,6 +8686,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 2 of the ps and 2 of the qs.",
+          "POW-9.03/s3": "You put the numbers in: 2^2 × 3^2 = 36."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "2",
@@ -8054,6 +8727,11 @@
           "2^4 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^4 × 5^3."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -8103,6 +8781,10 @@
           "2000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^4 × 5^3 = 2000."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -8154,6 +8836,11 @@
           "4³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 3 of the 4s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 4s as 4^3."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -8215,6 +8902,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 4s.",
+          "POW-9.03/s3": "You multiplied 3 of the 4s: 4^3 = 64."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -8274,6 +8965,10 @@
           "256.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 4, so the index is 4.",
+          "POW-9.03/s3": "You multiplied by 4: 64 × 4 = 256."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -8325,6 +9020,11 @@
           "2⁷"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 7 of the 2s, so the index is 7.",
+          "POW-9.03/s3": "You wrote 7 of the 2s as 2^7."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "7",
@@ -8391,6 +9091,10 @@
           "128.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 7 says to use 7 of the 2s.",
+          "POW-9.03/s3": "You multiplied 7 of the 2s: 2^7 = 128."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "7",
@@ -8451,6 +9155,10 @@
           "256.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 2, so the index is 8.",
+          "POW-9.03/s3": "You multiplied by 2: 128 × 2 = 256."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "7",
@@ -8503,6 +9211,11 @@
           "2⁶"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 6 of the 2s, so the index is 6.",
+          "POW-9.03/s3": "You wrote 6 of the 2s as 2^6."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "6",
@@ -8567,6 +9280,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 6 says to use 6 of the 2s.",
+          "POW-9.03/s3": "You multiplied 6 of the 2s: 2^6 = 64."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "6",
@@ -8626,6 +9343,10 @@
           "128.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 2, so the index is 7.",
+          "POW-9.03/s3": "You multiplied by 2: 64 × 2 = 128."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "6",
@@ -8678,6 +9399,11 @@
           "2^3 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 5.",
+          "POW-9.03/s2": "You counted 3 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^3 × 5^3."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -8718,6 +9444,10 @@
           "1000.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 3 of the 2s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^3 × 5^3 = 1000."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -8760,6 +9490,11 @@
           "4⁴"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 4 of the 4s, so the index is 4.",
+          "POW-9.03/s3": "You wrote 4 of the 4s as 4^4."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -8815,6 +9550,10 @@
           "256.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 4 says to use 4 of the 4s.",
+          "POW-9.03/s3": "You multiplied 4 of the 4s: 4^4 = 256."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -8867,6 +9606,10 @@
           "1024.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 4, so the index is 5.",
+          "POW-9.03/s3": "You multiplied by 4: 256 × 4 = 1024."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -8919,6 +9662,11 @@
           "5³"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 5, so the base is 5.",
+          "POW-9.03/s2": "You counted 3 of the 5s, so the index is 3.",
+          "POW-9.03/s3": "You wrote 3 of the 5s as 5^3."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "5",
@@ -8980,6 +9728,10 @@
           "125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 3 says to use 3 of the 5s.",
+          "POW-9.03/s3": "You multiplied 3 of the 5s: 5^3 = 125."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "5",
@@ -9039,6 +9791,10 @@
           "625.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 5, so the index is 4.",
+          "POW-9.03/s3": "You multiplied by 5: 125 × 5 = 625."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "5",
@@ -9091,6 +9847,11 @@
           "3^4 x 5^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 5.",
+          "POW-9.03/s2": "You counted 4 of the 3s and 2 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^4 × 5^2."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "3",
@@ -9139,6 +9900,10 @@
           "2025.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 4 of the 3s and 2 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 3^4 × 5^2 = 2025."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "3",
@@ -9189,6 +9954,11 @@
           "4²"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 4, so the base is 4.",
+          "POW-9.03/s2": "You counted 2 of the 4s, so the index is 2.",
+          "POW-9.03/s3": "You wrote 2 of the 4s as 4^2."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -9248,6 +10018,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 2 says to use 2 of the 4s.",
+          "POW-9.03/s3": "You multiplied 2 of the 4s: 4^2 = 16."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -9298,6 +10072,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 4, so the index is 3.",
+          "POW-9.03/s3": "You multiplied by 4: 16 × 4 = 64."
+        },
         "templateId": "POW-9.03/t-exam-viral-word",
         "numbers": [
           "4",
@@ -9349,6 +10127,11 @@
           "3^3 x 5^2"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 5.",
+          "POW-9.03/s2": "You counted 3 of the 3s and 2 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^3 × 5^2."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "3",
@@ -9396,6 +10179,10 @@
           "675.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 3 of the 3s and 2 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 3^3 × 5^2 = 675."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "3",
@@ -9445,6 +10232,11 @@
           "2⁵"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factor that repeats is 2, so the base is 2.",
+          "POW-9.03/s2": "You counted 5 of the 2s, so the index is 5.",
+          "POW-9.03/s3": "You wrote 5 of the 2s as 2^5."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "5",
@@ -9507,6 +10299,10 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "The index 5 says to use 5 of the 2s.",
+          "POW-9.03/s3": "You multiplied 5 of the 2s: 2^5 = 32."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "5",
@@ -9557,6 +10353,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted one more 2, so the index is 6.",
+          "POW-9.03/s3": "You multiplied by 2: 32 × 2 = 64."
+        },
         "templateId": "POW-9.03/t-exam-bacteria-word",
         "numbers": [
           "5",
@@ -9608,6 +10408,11 @@
           "2^2 x 3^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 2 and 3.",
+          "POW-9.03/s2": "You counted 2 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 2^2 × 3^3."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -9655,6 +10460,10 @@
           "108.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 2s and 3 of the 3s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 2^2 × 3^3 = 108."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "2",
@@ -9706,6 +10515,10 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You kept 3 of the xs and 3 of the ys.",
+          "POW-9.03/s3": "You put the numbers in: 2^3 × 3^3 = 216."
+        },
         "templateId": "POW-9.03/t-exam-letters",
         "numbers": [
           "3",
@@ -9743,6 +10556,11 @@
           "3^2 x 5^3"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s1": "The factors that repeat are 3 and 5.",
+          "POW-9.03/s2": "You counted 2 of the 3s and 3 of the 5s.",
+          "POW-9.03/s3": "You wrote each number as its own power: 3^2 × 5^3."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "3",
@@ -9790,6 +10608,10 @@
           "1125.00"
         ],
         "form": null,
+        "whys": {
+          "POW-9.03/s2": "You counted 2 of the 3s and 3 of the 5s.",
+          "POW-9.03/s3": "You worked out the powers, then multiplied: 3^2 × 5^3 = 1125."
+        },
         "templateId": "POW-9.03/t-exam-two-bases",
         "numbers": [
           "3",

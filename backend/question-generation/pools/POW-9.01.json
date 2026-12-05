@@ -111,6 +111,11 @@
         {
           "label": null,
           "prompt": "Work out 8^3.",
+          "why": {
+            "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+            "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -199,6 +204,11 @@
         {
           "label": null,
           "prompt": "Find the cube of 6.",
+          "why": {
+            "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+            "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -287,6 +297,11 @@
         {
           "label": null,
           "prompt": "Write 5 × 5 × 5 as a number.",
+          "why": {
+            "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+            "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -375,6 +390,11 @@
         {
           "label": null,
           "prompt": "Imagine a cube-shaped box has edges of 4 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -450,6 +470,11 @@
         {
           "label": null,
           "prompt": "Evaluate 11^3.",
+          "why": {
+            "POW-9.01/s1": "You wrote 11 three times: 11 × 11 × 11, not 11 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 11 × 11 = 121.",
+            "POW-9.01/s3": "You multiplied by 11 once more: 121 × 11 = 1331."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -538,6 +563,11 @@
         {
           "label": null,
           "prompt": "Calculate 0.5^3.",
+          "why": {
+            "POW-9.01/s1": "You wrote 0.5 three times: 0.5 × 0.5 × 0.5, not 0.5 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 0.5 × 0.5 = 0.25.",
+            "POW-9.01/s3": "You multiplied by 0.5 once more: 0.25 × 0.5 = 0.125."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -625,6 +655,11 @@
         {
           "label": null,
           "prompt": "Find the value of x^3 when x = 4.",
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -713,6 +748,11 @@
         {
           "label": null,
           "prompt": "Imagine a cube-shaped water tank has edges of 4 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -788,6 +828,11 @@
         {
           "label": null,
           "prompt": "A cube puzzle is built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
+          "why": {
+            "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+            "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+            "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -865,6 +910,11 @@
           "label": "(a)",
           "prompt": "Find the volume of one box in cm^3.",
           "marks": 1,
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -926,6 +976,10 @@
           "label": "(b)",
           "prompt": "5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
           "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
+            "POW-9.01/s3": "You used the volume of one box 5 times: 64 × 5 = 320."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1003,6 +1057,10 @@
           "label": "(a)",
           "prompt": "Find the area of the floor of the crate in m^2.",
           "marks": 1,
+          "why": {
+            "POW-9.01/s1": "The floor uses 5 twice: 5 × 5 = 25, not 5 × 2.",
+            "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1051,6 +1109,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a) to find the volume of the crate in m^3.",
           "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You did not write the edges out again: the floor area 25 already used two of the 5s.",
+            "POW-9.01/s3": "You multiplied 25 by 5 once more: 25 × 5 = 125."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1129,6 +1191,11 @@
           "label": "(a)",
           "prompt": "Find the volume of the small dice in cm^3.",
           "marks": 1,
+          "why": {
+            "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+            "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1190,6 +1257,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
           "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You cubed each edge first: 6^3 = 216 and 5^3 = 125.",
+            "POW-9.01/s3": "You took the smaller volume away: 216 - 125 = 91."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1268,6 +1339,11 @@
           "label": "(a)",
           "prompt": "Work out 4^3.",
           "marks": 1,
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1329,6 +1405,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a) to find the value of 2x^3 when x = 4.",
           "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You cubed 4 only, then multiplied by 2: 64 × 2 = 128.",
+            "POW-9.01/s3": "You used the cube of 4 rather than cubing 8: 64 × 2 = 128."
+          },
           "answer": {
             "value": {
               "t": "rat",

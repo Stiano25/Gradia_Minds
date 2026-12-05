@@ -39,6 +39,21 @@ function pick(list, ans) {
 }
 // The same slip carried into the next part of a question.
 const carry = (list, fn) => list.map(([k, v]) => [k, v === null ? null : fn(v)]);
+// Number-filled why lines for the four steps, from the question's own numbers.
+// int() writes a negative number in brackets, as the questions do.
+const int = (v) => (v < 0 ? `(${v})` : `${v}`);
+// the last + or - of a line, from the two numbers it joins (already signed)
+const joined = (x, y) => ((x < 0) === (y < 0)
+  ? `You added the sizes: ${abs(x)} + ${abs(y)} = ${abs(x + y)}, so the answer is ${x + y}.`
+  : `You took the sizes away: ${Math.max(abs(x), abs(y))} - ${Math.min(abs(x), abs(y))} = ${abs(x + y)}, so the answer is ${x + y}.`);
+// one × or ÷ job done first: `text` as written in the question, its value, the line with
+// that value put back, and the two numbers the last + or - joins
+const firstWhy = (text, value, line, x, y) => ({
+  [`${N}/s1`]: `You did ${text} before the last + or -.`,
+  [`${N}/s2`]: `You used the sign rule: ${text} = ${int(value)}.`,
+  [`${N}/s3`]: `You put ${int(value)} back in the line: ${line}.`,
+  [`${N}/s4`]: joined(x, y),
+});
 
 export default {
   nodeId: N,
@@ -61,7 +76,7 @@ export default {
           wording: 'Work out',
           parts: [{
             prompt: `Work out ${a} + ${b} × (-${c}).`,
-            answer: rat(ans), check: rat(ev(`${a} + ${b} × (-${c})`)),
+            answer: rat(ans), check: rat(ev(`${a} + ${b} × (-${c})`)), why: firstWhy(`${b} × (-${c})`, p, `${a} + (${p})`, a, p),
             distractors: pick([[1, (a + b) * -c], [2, a + b * c], [3, droppedSign(a, p)], [4, addedSizes(a, p)]], ans),
           }],
         };
@@ -77,7 +92,7 @@ export default {
           wording: 'Evaluate',
           parts: [{
             prompt: `Evaluate ${a} - ${d} ÷ (-${e}).`,
-            answer: rat(ans), check: rat(ev(`${a} - ${d} ÷ (-${e})`)),
+            answer: rat(ans), check: rat(ev(`${a} - ${d} ÷ (-${e})`)), why: firstWhy(`${d} ÷ (-${e})`, -q, `${a} - (-${q})`, a, q),
             distractors: pick([[1, (a - d) / -e], [2, a - q]], ans),
           }],
         };
@@ -92,7 +107,7 @@ export default {
           wording: 'Find the value of',
           parts: [{
             prompt: `Find the value of ${a} - ${b} × (-${c}).`,
-            answer: rat(ans), check: rat(ev(`${a} - ${b} × (-${c})`)),
+            answer: rat(ans), check: rat(ev(`${a} - ${b} × (-${c})`)), why: firstWhy(`${b} × (-${c})`, -b * c, `${a} - (-${b * c})`, a, b * c),
             distractors: pick([[1, (a - b) * -c], [2, a - b * c]], ans),
           }],
         };
@@ -108,6 +123,10 @@ export default {
           parts: [{
             prompt: `Calculate (${a} - ${b}) × ${c}.`,
             answer: rat(ans), check: rat(ev(`(${a} - ${b}) × ${c}`)),
+            why: {
+              [`${N}/s1`]: `You did the bracket first: ${a} - ${b} = ${int(a - b)}.`,
+              [`${N}/s2`]: `You used the sign rule: ${int(a - b)} × ${c} = ${int(ans)}.`,
+            },
             distractors: pick([[1, a - b * c], [2, -ans]], ans),
           }],
         };
@@ -124,6 +143,10 @@ export default {
           parts: [{
             prompt: `Work out (${a} - ${b}) × (-${c}).`,
             answer: rat(ans), check: rat(ev(`(${a} - ${b}) × (-${c})`)),
+            why: {
+              [`${N}/s1`]: `You did the bracket first: ${a} - ${b} = ${int(a - b)}.`,
+              [`${N}/s2`]: `You used the sign rule: ${int(a - b)} × (-${c}) = ${int(ans)}.`,
+            },
             distractors: pick([[1, a + b * c], [2, -ans]], ans),
           }],
         };
@@ -140,6 +163,12 @@ export default {
           parts: [{
             prompt: `Evaluate (-${a}) ÷ ${b} + ${c} × ${d}.`,
             answer: rat(ans), check: rat(ev(`(-${a}) ÷ ${b} + ${c} × ${d}`)),
+            why: {
+              [`${N}/s1`]: `You did the ÷ and the × before the +.`,
+              [`${N}/s2`]: `Different signs: (-${a}) ÷ ${b} = (-${q}). Same signs: ${c} × ${d} = ${y}.`,
+              [`${N}/s3`]: `You put them back in the line: (-${q}) + ${y}.`,
+              [`${N}/s4`]: joined(-q, y),
+            },
             distractors: pick([[1, (-q + c) * d], [2, q + y], [3, droppedSign(-q, y)], [4, addedSizes(-q, y)]], ans),
           }],
         };
@@ -156,6 +185,12 @@ export default {
           parts: [{
             prompt: `Simplify ${k} + (${a} - ${b}) × ${c}.`,
             answer: rat(ans), check: rat(ev(`${k} + (${a} - ${b}) × ${c}`)),
+            why: {
+              [`${N}/s1`]: `You did the bracket first: ${a} - ${b} = ${int(a - b)}.`,
+              [`${N}/s2`]: `You used the sign rule: ${int(a - b)} × ${c} = ${int(p)}.`,
+              [`${N}/s3`]: `You put ${int(p)} back in the line: ${k} + ${int(p)}.`,
+              [`${N}/s4`]: joined(k, p),
+            },
             distractors: pick([[1, k + a - b * c], [2, k - p], [3, droppedSign(k, p)], [4, addedSizes(k, p)]], ans),
           }],
         };
@@ -174,6 +209,12 @@ export default {
           parts: [{
             prompt: `Write a calculation and work out ${name}'s total points. Leave out the units when you type.`,
             answer: rat(ans), check: rat(ev(`${c} × ${pts} + ${w} × (-${pen})`)),
+            why: {
+              [`${N}/s1`]: `You did both × jobs before the +: ${c} × ${pts}, then ${w} × (-${pen}).`,
+              [`${N}/s2`]: `Same signs: ${c} × ${pts} = ${x}. Different signs: ${w} × (-${pen}) = ${int(y)}.`,
+              [`${N}/s3`]: `You put them back in the line: ${x} + ${int(y)}.`,
+              [`${N}/s4`]: joined(x, y),
+            },
             distractors: pick([[1, (x + w) * -pen], [2, x + w * pen], [3, droppedSign(x, y)], [4, addedSizes(x, y)]], ans),
           }],
         };
@@ -191,7 +232,7 @@ export default {
           stem: `Imagine ${n} friends share a bill of KSh ${D} equally. ${name} had KSh ${a} in his mobile-money account before paying his share.`,
           parts: [{
             prompt: `Write a calculation and work out ${name}'s balance after paying his share. A payment is a negative amount. Leave out the units when you type.`,
-            answer: rat(ans), check: rat(ev(`${a} + (-${D}) ÷ ${n}`)),
+            answer: rat(ans), check: rat(ev(`${a} + (-${D}) ÷ ${n}`)), why: firstWhy(`(-${D}) ÷ ${n}`, -q, `${a} + (-${q})`, a, -q),
             distractors: pick([[1, (a - D) / n], [2, a + q], [3, droppedSign(a, -q)], [4, addedSizes(a, -q)]], ans),
           }],
         };
@@ -215,17 +256,27 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: `Write a calculation and work out the temperature at ${3 + h} p.m. Leave out the units when you type.`,
-              answer: rat(ansA), check: rat(ev(`${T} + ${h} × (-${f})`)), distractors: pick(candA, ansA),
+              answer: rat(ansA), check: rat(ev(`${T} + ${h} × (-${f})`)), distractors: pick(candA, ansA), why: firstWhy(`${h} × (-${f})`, p, `${T} + (${p})`, T, p),
             },
             {
               label: '(b)', marks: 1,
               prompt: `After that, the temperature falls a further ${g} °C. Find the new temperature. Leave out the units when you type.`,
               answer: rat(ansB), check: rat(ev(`${T} + ${h} × (-${f}) - ${g}`)), distractors: pick(candB, ansB),
+              why: {
+                [`${N}/s1`]: `You did not need a × or ÷ here: you started from ${int(ansA)} in answer (a).`,
+                [`${N}/s2`]: `No sign rule was needed: the temperature fell ${g} more, so it was one subtraction.`,
+                [`${N}/s4`]: `You took ${g} away from ${int(ansA)}: ${int(ansA)} - ${g} = ${int(ansB)}.`,
+              },
             },
             {
               label: '(c)', marks: 1,
               prompt: 'Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.',
               answer: rat(ansC), check: rat(ev(`${T} - (${T} + ${h} × (-${f}) - ${g})`)), distractors: pick(candC, ansC),
+              why: {
+                [`${N}/s1`]: `You did not need a × or ÷ here: you compared ${T} with the new temperature ${int(ansB)}.`,
+                [`${N}/s2`]: `No sign rule was needed: you measured how far ${int(ansB)} is from ${T}.`,
+                [`${N}/s4`]: `You took the colder temperature from ${T}: ${T} - ${int(ansB)} = ${ansC}.`,
+              },
             },
           ],
         };
@@ -251,11 +302,22 @@ export default {
               label: '(a)', marks: 2,
               prompt: 'Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.',
               answer: rat(ansA), check: rat(ev(`${n} × (-${p}) + (-${C}) ÷ ${e}`)), distractors: pick(candA, ansA),
+              why: {
+                [`${N}/s1`]: `You did the × and the ÷ before the +.`,
+                [`${N}/s2`]: `Different signs: ${n} × (-${p}) = (-${n * p}). Different signs: (-${C}) ÷ ${e} = (-${c1}).`,
+                [`${N}/s3`]: `You put them back in the line: (-${n * p}) + (-${c1}).`,
+                [`${N}/s4`]: joined(-n * p, -c1),
+              },
             },
             {
               label: '(b)', marks: 1,
               prompt: 'Find her balance after these payments. Leave out the units when you type.',
               answer: rat(ansB), check: rat(ev(`${B} + ${n} × (-${p}) + (-${C}) ÷ ${e}`)), distractors: pick(candB, ansB),
+              why: {
+                [`${N}/s1`]: `You did not need a × or ÷ here: the change ${int(ansA)} was already worked out.`,
+                [`${N}/s2`]: `No sign rule was needed: you just added the change to ${B}.`,
+                [`${N}/s4`]: `You joined the change to ${B}: ${B} + ${int(ansA)} = ${ansB}.`,
+              },
             },
           ],
         };
@@ -275,11 +337,21 @@ export default {
               label: '(a)', marks: 2,
               prompt: `Work out (${a} - ${b}) × (-${c}).`,
               answer: rat(ansA), check: rat(ev(`(${a} - ${b}) × (-${c})`)), distractors: pick(candA, ansA),
+              why: {
+                [`${N}/s1`]: `You did the bracket first: ${a} - ${b} = ${int(a - b)}.`,
+                [`${N}/s2`]: `You used the sign rule: ${int(a - b)} × (-${c}) = ${int(ansA)}.`,
+              },
             },
             {
               label: '(b)', marks: 2,
               prompt: `Use your answer to (a) to work out ${k} - (${a} - ${b}) × (-${c}).`,
               answer: rat(ansB), check: rat(ev(`${k} - (${a} - ${b}) × (-${c})`)), distractors: pick(candB, ansB),
+              why: {
+                [`${N}/s1`]: `You did the bracket and the × before the -.`,
+                [`${N}/s2`]: `You used the sign rule: (${a} - ${b}) × (-${c}) = ${int(ansA)}.`,
+                [`${N}/s3`]: `You put ${int(ansA)} back in the line: ${k} - ${int(ansA)}.`,
+                [`${N}/s4`]: joined(k, -ansA),
+              },
             },
           ],
         };
@@ -302,12 +374,17 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: 'Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.',
-              answer: rat(ansA), check: rat(depth), distractors: pick(candA, ansA),
+              answer: rat(ansA), check: rat(depth), distractors: pick(candA, ansA), why: firstWhy(`${t} × ${r}`, y, `(-${s}) + ${y}`, -s, y),
             },
             {
               label: '(b)', marks: 1,
               prompt: `Then he dives ${v} m. Find his depth. Leave out the units when you type.`,
               answer: rat(ansB), check: rat(depth - v), distractors: pick(candB, ansB),
+              why: {
+                [`${N}/s1`]: `You did not need a × or ÷ here: you started from the depth ${int(ansA)} in answer (a).`,
+                [`${N}/s2`]: `No sign rule was needed: the only change was one dive of ${v} m further down.`,
+                [`${N}/s4`]: `You dived ${v} m further down: ${int(ansA)} - ${v} = ${int(ansB)}.`,
+              },
             },
           ],
         };

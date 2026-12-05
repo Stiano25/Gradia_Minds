@@ -53,11 +53,36 @@ function pick(list, ans) {
   return out;
 }
 const carry = (list, fn) => list.map(([k, v]) => [k, v === null ? null : fn(v)]);
+// Number-filled why lines for the four steps, from the question's own numbers.
+// Each term is read as what it adds to the total (taking away a negative adds), then the
+// plus sizes and the minus sizes are joined.
+const pileWhy = (e) => {
+  const t = [e.n0, ...e.ops.map(([op, n]) => (op === '+' ? n : -n))];
+  const plus = t.filter((x) => x > 0), minus = t.filter((x) => x < 0).map(abs);
+  const out = {};
+  const cleared = e.ops.filter(([op, n]) => op === '-' && n < 0).map(([, n]) => `- (${n}) into + ${abs(n)}`);
+  if (cleared.length) out[`${N}/s1`] = `You turned ${cleared.join(' and ')}.`;
+  const sums = [];
+  if (plus.length > 1) sums.push(`${plus.join(' + ')} = ${plus.reduce((s, x) => s + x, 0)}`);
+  if (minus.length > 1) sums.push(`${minus.join(' + ')} = ${minus.reduce((s, x) => s + x, 0)}`);
+  if (sums.length) out[`${N}/s2`] = `You added the sizes with the same sign: ${sums.join(' and ')}.`;
+  const P = plus.reduce((s, x) => s + x, 0), Mi = minus.reduce((s, x) => s + x, 0);
+  if (P && Mi) {
+    const [big, small] = P > Mi ? [P, Mi] : [Mi, P];
+    const sign = P > Mi ? 'positive' : 'negative';
+    out[`${N}/s3`] = `You took the sizes away: ${big} - ${small} = ${big - small}.`;
+    out[`${N}/s4`] = `The bigger size was ${big} and it was ${sign}, so the answer is ${sign}.`;
+  } else {
+    out[`${N}/s3`] = `You took nothing away: no size was subtracted from another, so the sizes only stack.`;
+    out[`${N}/s4`] = `All the sizes were ${P ? 'positive' : 'negative'}, so the answer is ${P ? 'positive' : 'negative'}.`;
+  }
+  return out;
+};
 // the whole part: answer (both routes), text and distractors for one sum
 const part = (e, extra = [], order = [1, 2, 3, 4]) => {
   const ans = nz(solve(e));
   const own = slips(e);
-  return { ans, check: ev(text(e)), distractors: pick([...order.map((k) => own.find(([id]) => id === k)), ...extra], ans), text: text(e) };
+  return { ans, check: ev(text(e)), why: pileWhy(e), distractors: pick([...order.map((k) => own.find(([id]) => id === k)), ...extra], ans), text: text(e) };
 };
 
 export default {
@@ -77,7 +102,7 @@ export default {
       build({ big, small, negFirst }) {
         const e = negFirst ? { n0: -big, ops: [['+', small]] } : { n0: small, ops: [['+', -big]] };
         const p = part(e);
-        return { wording: 'Work out', parts: [{ prompt: `Work out ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Work out', parts: [{ prompt: `Work out ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     {
@@ -85,7 +110,7 @@ export default {
       sample: (rng) => ({ a: rng.int(2, 9), b: rng.int(2, 9) }),
       build({ a, b }) {
         const p = part({ n0: -a, ops: [['-', b]] });
-        return { wording: 'Find the value of', parts: [{ prompt: `Find the value of ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Find the value of', parts: [{ prompt: `Find the value of ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     {
@@ -93,7 +118,7 @@ export default {
       sample: (rng) => ({ a: rng.int(2, 6), b: rng.int(3, 9) }),
       build({ a, b }) {
         const p = part({ n0: -a, ops: [['-', -b]] });
-        return { wording: 'Evaluate', parts: [{ prompt: `Evaluate ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Evaluate', parts: [{ prompt: `Evaluate ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     {
@@ -101,7 +126,7 @@ export default {
       sample: (rng) => { const a = rng.int(2, 6); return { a, b: rng.int(a + 1, 12) }; },
       build({ a, b }) {
         const p = part({ n0: a, ops: [['-', -b]] });
-        return { wording: 'Calculate', parts: [{ prompt: `Calculate ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Calculate', parts: [{ prompt: `Calculate ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     // ---------------- standard (5) ----------------
@@ -110,7 +135,7 @@ export default {
       sample: (rng) => { const a = rng.int(2, 8); return { a, b: rng.int(a + 2, 12), c: rng.int(2, 8) }; },
       build({ a, b, c }) {
         const p = part({ n0: a, ops: [['-', b], ['-', -c]] }, [], [4, 1, 2, 3]);
-        return { wording: 'Work out', parts: [{ prompt: `Work out ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Work out', parts: [{ prompt: `Work out ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     {
@@ -118,7 +143,7 @@ export default {
       sample: (rng) => { const a = rng.int(6, 12); return { a, b: rng.int(2, a - 2), c: rng.int(2, 9) }; },
       build({ a, b, c }) {
         const p = part({ n0: -a, ops: [['+', b], ['-', c]] });
-        return { wording: 'Simplify', parts: [{ prompt: `Simplify ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Simplify', parts: [{ prompt: `Simplify ${p.text}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     {
@@ -127,7 +152,7 @@ export default {
       build({ m, n }) {
         const e = { n0: -n, ops: [['-', -m]] };
         const p = part(e);
-        return { wording: 'Subtract ... from ...', parts: [{ prompt: `Subtract ${-m} from ${-n}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors }] };
+        return { wording: 'Subtract ... from ...', parts: [{ prompt: `Subtract ${-m} from ${-n}.`, answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why }] };
       },
     },
     {
@@ -141,7 +166,7 @@ export default {
           stem: `Imagine a lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} floors.`,
           parts: [{
             prompt: 'Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.',
-            answer: rat(p.ans), check: rat(p.check), distractors: p.distractors,
+            answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,
           }],
         };
       },
@@ -157,7 +182,7 @@ export default {
           stem: `Imagine ${name}'s account owes KSh ${a}, so her balance is -${a}. A shop cancels a debt of KSh ${b}, which takes away -${b}. She then pays out KSh ${c}.`,
           parts: [{
             prompt: `Work out ${p.text} to find her balance. Leave out the units when you type.`,
-            answer: rat(p.ans), check: rat(p.check), distractors: p.distractors,
+            answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,
           }],
         };
       },
@@ -178,9 +203,9 @@ export default {
           context: 'temperature',
           stem: `Imagine the temperature in a town at midnight is -${m} °C.`,
           parts: [
-            { label: '(a)', marks: 1, prompt: `By 6 a.m. it has fallen by ${f} °C. Find the temperature at 6 a.m. Leave out the units when you type.`, answer: rat(a.ans), check: rat(a.check), distractors: a.distractors },
-            { label: '(b)', marks: 1, prompt: `By noon it has risen by ${r} °C. Find the temperature at noon. Leave out the units when you type.`, answer: rat(b.ans), check: rat(b.check), distractors: b.distractors },
-            { label: '(c)', marks: 2, prompt: 'Find how many degrees warmer noon is than midnight. Leave out the units when you type.', answer: rat(c.ans), check: rat(c.check), distractors: c.distractors },
+            { label: '(a)', marks: 1, prompt: `By 6 a.m. it has fallen by ${f} °C. Find the temperature at 6 a.m. Leave out the units when you type.`, answer: rat(a.ans), check: rat(a.check), distractors: a.distractors, why: a.why },
+            { label: '(b)', marks: 1, prompt: `By noon it has risen by ${r} °C. Find the temperature at noon. Leave out the units when you type.`, answer: rat(b.ans), check: rat(b.check), distractors: b.distractors, why: b.why },
+            { label: '(c)', marks: 2, prompt: 'Find how many degrees warmer noon is than midnight. Leave out the units when you type.', answer: rat(c.ans), check: rat(c.check), distractors: c.distractors, why: c.why },
           ],
         };
       },
@@ -197,8 +222,8 @@ export default {
           context: 'robot',
           stem: `Imagine a diving robot is at -${d} m. The sea bed is at -${s} m.`,
           parts: [
-            { label: '(a)', marks: 1, prompt: `The robot rises ${u} m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.`, answer: rat(a.ans), check: rat(a.check), distractors: a.distractors },
-            { label: '(b)', marks: 2, prompt: 'Find how far the robot is above the sea bed now. Leave out the units when you type.', answer: rat(b.ans), check: rat(b.check), distractors: b.distractors },
+            { label: '(a)', marks: 1, prompt: `The robot rises ${u} m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.`, answer: rat(a.ans), check: rat(a.check), distractors: a.distractors, why: a.why },
+            { label: '(b)', marks: 2, prompt: 'Find how far the robot is above the sea bed now. Leave out the units when you type.', answer: rat(b.ans), check: rat(b.check), distractors: b.distractors, why: b.why },
           ],
         };
       },
@@ -213,8 +238,8 @@ export default {
         return {
           wording: 'Work out, then use your answer',
           parts: [
-            { label: '(a)', marks: 2, prompt: `Work out ${pa.text}.`, answer: rat(pa.ans), check: rat(pa.check), distractors: pa.distractors },
-            { label: '(b)', marks: 2, prompt: `Use your answer to (a) to work out ${pb.text}.`, answer: rat(pb.ans), check: rat(pb.check), distractors: pb.distractors },
+            { label: '(a)', marks: 2, prompt: `Work out ${pa.text}.`, answer: rat(pa.ans), check: rat(pa.check), distractors: pa.distractors, why: pa.why },
+            { label: '(b)', marks: 2, prompt: `Use your answer to (a) to work out ${pb.text}.`, answer: rat(pb.ans), check: rat(pb.check), distractors: pb.distractors, why: pb.why },
           ],
         };
       },
@@ -228,8 +253,8 @@ export default {
         return {
           wording: 'Find the value of, then extend',
           parts: [
-            { label: '(a)', marks: 1, prompt: `Find the value of ${pa.text}.`, answer: rat(pa.ans), check: rat(pa.check), distractors: pa.distractors },
-            { label: '(b)', marks: 2, prompt: `Use your answer to (a) to find the value of ${pb.text}.`, answer: rat(pb.ans), check: rat(pb.check), distractors: pb.distractors },
+            { label: '(a)', marks: 1, prompt: `Find the value of ${pa.text}.`, answer: rat(pa.ans), check: rat(pa.check), distractors: pa.distractors, why: pa.why },
+            { label: '(b)', marks: 2, prompt: `Use your answer to (a) to find the value of ${pb.text}.`, answer: rat(pb.ans), check: rat(pb.check), distractors: pb.distractors, why: pb.why },
           ],
         };
       },

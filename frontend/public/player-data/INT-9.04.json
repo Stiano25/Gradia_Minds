@@ -10,22 +10,26 @@
     {
       "id": "INT-9.04/s1",
       "label": "Underline what goes first: brackets, then × and ÷, then + and −",
-      "prereq": null
+      "prereq": null,
+      "why": "You found the × or ÷ that goes first."
     },
     {
       "id": "INT-9.04/s2",
       "label": "Work out the underlined × or ÷ with the sign rule",
-      "prereq": "INT-9.02"
+      "prereq": "INT-9.02",
+      "why": "You used the sign rule on that × or ÷."
     },
     {
       "id": "INT-9.04/s3",
       "label": "Write the sum again with that answer in its place, keeping its sign",
-      "prereq": null
+      "prereq": null,
+      "why": "You put the answer back in the line with its sign."
     },
     {
       "id": "INT-9.04/s4",
       "label": "Add and subtract from left to right with the sign rules",
-      "prereq": "INT-9.01"
+      "prereq": "INT-9.01",
+      "why": "You added and subtracted left to right with the signs."
     }
   ],
   "iDo": {
@@ -976,6 +980,12 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-5) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 9 - (-15).",
+          "INT-9.04/s4": "You added the sizes: 9 + 15 = 24, so the answer is 24."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "9",
@@ -1013,6 +1023,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 15 ÷ (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 15 ÷ (-3) = (-5).",
+          "INT-9.04/s3": "You put (-5) back in the line: 6 - (-5).",
+          "INT-9.04/s4": "You added the sizes: 6 + 5 = 11, so the answer is 11."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "6",
@@ -1050,6 +1066,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-3) = (-9).",
+          "INT-9.04/s3": "You put (-9) back in the line: 6 - (-9).",
+          "INT-9.04/s4": "You added the sizes: 6 + 9 = 15, so the answer is 15."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "6",
@@ -1087,6 +1109,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-3) = (-9).",
+          "INT-9.04/s3": "You put (-9) back in the line: 8 - (-9).",
+          "INT-9.04/s4": "You added the sizes: 8 + 9 = 17, so the answer is 17."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "8",
@@ -1126,6 +1154,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-2) = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 4 + (-8).",
+          "INT-9.04/s4": "You took the sizes away: 8 - 4 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "4",
@@ -1173,6 +1207,10 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 9 = (-7).",
+          "INT-9.04/s2": "You used the sign rule: (-7) × 3 = (-21)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "2",
@@ -1210,6 +1248,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-2) = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 5 - (-8).",
+          "INT-9.04/s4": "You added the sizes: 5 + 8 = 13, so the answer is 13."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "5",
@@ -1247,6 +1291,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 20 ÷ (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 20 ÷ (-4) = (-5).",
+          "INT-9.04/s3": "You put (-5) back in the line: 4 - (-5).",
+          "INT-9.04/s4": "You added the sizes: 4 + 5 = 9, so the answer is 9."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "4",
@@ -1284,6 +1334,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 2 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 2 × (-3) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 11 - (-6).",
+          "INT-9.04/s4": "You added the sizes: 11 + 6 = 17, so the answer is 17."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "11",
@@ -1323,6 +1379,10 @@
           "−16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 9 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × 4 = (-16)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "5",
@@ -1360,6 +1420,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-2) = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 9 + (-8).",
+          "INT-9.04/s4": "You took the sizes away: 9 - 8 = 1, so the answer is 1."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "9",
@@ -1405,6 +1471,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 8 ÷ (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 8 ÷ (-4) = (-2).",
+          "INT-9.04/s3": "You put (-2) back in the line: 16 - (-2).",
+          "INT-9.04/s4": "You added the sizes: 16 + 2 = 18, so the answer is 18."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "16",
@@ -1444,6 +1516,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-2) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 5 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 6 - 5 = 1, so the answer is -1."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "5",
@@ -1491,6 +1569,12 @@
           "−16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-5) = (-25).",
+          "INT-9.04/s3": "You put (-25) back in the line: 9 + (-25).",
+          "INT-9.04/s4": "You took the sizes away: 25 - 9 = 16, so the answer is -16."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "9",
@@ -1538,6 +1622,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 4 - 5 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × 4 = (-4)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "4",
@@ -1577,6 +1665,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 2 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 2 × (-5) = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 4 + (-10).",
+          "INT-9.04/s4": "You took the sizes away: 10 - 4 = 6, so the answer is -6."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "4",
@@ -1624,6 +1718,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 3 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × 4 = (-4)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "2",
@@ -1663,6 +1761,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-4) = (-16).",
+          "INT-9.04/s3": "You put (-16) back in the line: 5 + (-16).",
+          "INT-9.04/s4": "You took the sizes away: 16 - 5 = 11, so the answer is -11."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "5",
@@ -1710,6 +1814,10 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 4 - 7 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × 2 = (-6)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "4",
@@ -1747,6 +1855,12 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-5) = (-20).",
+          "INT-9.04/s3": "You put (-20) back in the line: 7 - (-20).",
+          "INT-9.04/s4": "You added the sizes: 7 + 20 = 27, so the answer is 27."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "7",
@@ -1784,6 +1898,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 2 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 2 × (-5) = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 5 - (-10).",
+          "INT-9.04/s4": "You added the sizes: 5 + 10 = 15, so the answer is 15."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "5",
@@ -1821,6 +1941,12 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 2 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 2 × (-5) = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 12 - (-10).",
+          "INT-9.04/s4": "You added the sizes: 12 + 10 = 22, so the answer is 22."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "12",
@@ -1858,6 +1984,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 9 ÷ (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 9 ÷ (-3) = (-3).",
+          "INT-9.04/s3": "You put (-3) back in the line: 6 - (-3).",
+          "INT-9.04/s4": "You added the sizes: 6 + 3 = 9, so the answer is 9."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "6",
@@ -1895,6 +2027,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 2 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 2 × (-2) = (-4).",
+          "INT-9.04/s3": "You put (-4) back in the line: 9 + (-4).",
+          "INT-9.04/s4": "You took the sizes away: 9 - 4 = 5, so the answer is 5."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "9",
@@ -1942,6 +2080,10 @@
           "−24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 9 = (-8).",
+          "INT-9.04/s2": "You used the sign rule: (-8) × 3 = (-24)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "1",
@@ -1981,6 +2123,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-4) = (-16).",
+          "INT-9.04/s3": "You put (-16) back in the line: 9 + (-16).",
+          "INT-9.04/s4": "You took the sizes away: 16 - 9 = 7, so the answer is -7."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "9",
@@ -2026,6 +2174,12 @@
           "23.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-3) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 8 - (-15).",
+          "INT-9.04/s4": "You added the sizes: 8 + 15 = 23, so the answer is 23."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "8",
@@ -2065,6 +2219,10 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 4 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × 4 = (-12)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "1",
@@ -2102,6 +2260,12 @@
           "19.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-3) = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 7 - (-12).",
+          "INT-9.04/s4": "You added the sizes: 7 + 12 = 19, so the answer is 19."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "7",
@@ -2139,6 +2303,12 @@
           "29.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-5) = (-20).",
+          "INT-9.04/s3": "You put (-20) back in the line: 9 - (-20).",
+          "INT-9.04/s4": "You added the sizes: 9 + 20 = 29, so the answer is 29."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "9",
@@ -2176,6 +2346,12 @@
           "19.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-2) = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 9 - (-10).",
+          "INT-9.04/s4": "You added the sizes: 9 + 10 = 19, so the answer is 19."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "9",
@@ -2213,6 +2389,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 15 ÷ (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 15 ÷ (-5) = (-3).",
+          "INT-9.04/s3": "You put (-3) back in the line: 15 - (-3).",
+          "INT-9.04/s4": "You added the sizes: 15 + 3 = 18, so the answer is 18."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "15",
@@ -2250,6 +2432,12 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 30 ÷ (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 30 ÷ (-5) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 20 - (-6).",
+          "INT-9.04/s4": "You added the sizes: 20 + 6 = 26, so the answer is 26."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "20",
@@ -2289,6 +2477,10 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 8 = (-7).",
+          "INT-9.04/s2": "You used the sign rule: (-7) × 3 = (-21)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "1",
@@ -2326,6 +2518,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 2 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 2 × (-2) = (-4).",
+          "INT-9.04/s3": "You put (-4) back in the line: 7 - (-4).",
+          "INT-9.04/s4": "You added the sizes: 7 + 4 = 11, so the answer is 11."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "7",
@@ -2365,6 +2563,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 4 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × 2 = (-4)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "2",
@@ -2404,6 +2606,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-3) = (-9).",
+          "INT-9.04/s3": "You put (-9) back in the line: 5 + (-9).",
+          "INT-9.04/s4": "You took the sizes away: 9 - 5 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "5",
@@ -2449,6 +2657,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 12 ÷ (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 12 ÷ (-2) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 4 - (-6).",
+          "INT-9.04/s4": "You added the sizes: 4 + 6 = 10, so the answer is 10."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "4",
@@ -2486,6 +2700,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 12 ÷ (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 12 ÷ (-3) = (-4).",
+          "INT-9.04/s3": "You put (-4) back in the line: 12 - (-4).",
+          "INT-9.04/s4": "You added the sizes: 12 + 4 = 16, so the answer is 16."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "12",
@@ -2525,6 +2745,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 7 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × 2 = (-4)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "5",
@@ -2562,6 +2786,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-4) = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 9 - (-12).",
+          "INT-9.04/s4": "You added the sizes: 9 + 12 = 21, so the answer is 21."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "9",
@@ -2599,6 +2829,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-4) = (-16).",
+          "INT-9.04/s3": "You put (-16) back in the line: 5 - (-16).",
+          "INT-9.04/s4": "You added the sizes: 5 + 16 = 21, so the answer is 21."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "5",
@@ -2636,6 +2872,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 8 ÷ (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 8 ÷ (-2) = (-4).",
+          "INT-9.04/s3": "You put (-4) back in the line: 4 - (-4).",
+          "INT-9.04/s4": "You added the sizes: 4 + 4 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "4",
@@ -2675,6 +2917,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 2 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × 4 = (-4)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "1",
@@ -2714,6 +2960,10 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 4 - 8 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × 3 = (-12)."
+        },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
           "4",
@@ -2751,6 +3001,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-2) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 8 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 8 - 6 = 2, so the answer is 2."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "8",
@@ -2798,6 +3054,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-5) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 9 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 9 = 6, so the answer is -6."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "9",
@@ -2843,6 +3105,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-3) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 6 - (-15).",
+          "INT-9.04/s4": "You added the sizes: 6 + 15 = 21, so the answer is 21."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "6",
@@ -2880,6 +3148,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-3) = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 5 - (-12).",
+          "INT-9.04/s4": "You added the sizes: 5 + 12 = 17, so the answer is 17."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "5",
@@ -2919,6 +3193,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-3) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 5 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 5 = 10, so the answer is -10."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "5",
@@ -2964,6 +3244,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 12 ÷ (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 12 ÷ (-4) = (-3).",
+          "INT-9.04/s3": "You put (-3) back in the line: 12 - (-3).",
+          "INT-9.04/s4": "You added the sizes: 12 + 3 = 15, so the answer is 15."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "12",
@@ -3001,6 +3287,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 6 ÷ (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 6 ÷ (-3) = (-2).",
+          "INT-9.04/s3": "You put (-2) back in the line: 6 - (-2).",
+          "INT-9.04/s4": "You added the sizes: 6 + 2 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "6",
@@ -3038,6 +3330,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 18 ÷ (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 18 ÷ (-3) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 3 - (-6).",
+          "INT-9.04/s4": "You added the sizes: 3 + 6 = 9, so the answer is 9."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "3",
@@ -3077,6 +3375,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-3) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 7 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 7 = 8, so the answer is -8."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "7",
@@ -3124,6 +3428,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-3) = (-9).",
+          "INT-9.04/s3": "You put (-9) back in the line: 2 + (-9).",
+          "INT-9.04/s4": "You took the sizes away: 9 - 2 = 7, so the answer is -7."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "2",
@@ -3171,6 +3481,12 @@
           "−14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-4) = (-20).",
+          "INT-9.04/s3": "You put (-20) back in the line: 6 + (-20).",
+          "INT-9.04/s4": "You took the sizes away: 20 - 6 = 14, so the answer is -14."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "6",
@@ -3218,6 +3534,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-4) = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 5 + (-12).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 5 = 7, so the answer is -7."
+        },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
           "5",
@@ -3263,6 +3585,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 24 ÷ (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 24 ÷ (-4) = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 8 - (-6).",
+          "INT-9.04/s4": "You added the sizes: 8 + 6 = 14, so the answer is 14."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "8",
@@ -3300,6 +3628,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-2) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-2) = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 8 - (-8).",
+          "INT-9.04/s4": "You added the sizes: 8 + 8 = 16, so the answer is 16."
+        },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
           "8",
@@ -3337,6 +3671,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 25 ÷ (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 25 ÷ (-5) = (-5).",
+          "INT-9.04/s3": "You put (-5) back in the line: 10 - (-5).",
+          "INT-9.04/s4": "You added the sizes: 10 + 5 = 15, so the answer is 15."
+        },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
           "10",
@@ -3378,6 +3718,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 3 - 8 = (-5).",
+          "INT-9.04/s2": "You used the sign rule: (-5) × 2 = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 2 + (-10).",
+          "INT-9.04/s4": "You took the sizes away: 10 - 2 = 8, so the answer is -8."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "2",
@@ -3424,6 +3770,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 8 × 3, then 2 × (-3).",
+          "INT-9.04/s2": "Same signs: 8 × 3 = 24. Different signs: 2 × (-3) = (-6).",
+          "INT-9.04/s3": "You put them back in the line: 24 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 24 - 6 = 18, so the answer is 18."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "3",
@@ -3470,6 +3822,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-8) ÷ 2 = (-4). Same signs: 5 × 5 = 25.",
+          "INT-9.04/s3": "You put them back in the line: (-4) + 25.",
+          "INT-9.04/s4": "You took the sizes away: 25 - 4 = 21, so the answer is 21."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "8",
@@ -3516,6 +3874,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 3 - 7 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × (-4) = 16."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "3",
@@ -3553,6 +3915,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-20) ÷ 4 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-20) ÷ 4 = (-5).",
+          "INT-9.04/s3": "You put (-5) back in the line: 12 + (-5).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 5 = 7, so the answer is 7."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "4",
@@ -3598,6 +3966,12 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 7 × 3, then 3 × (-3).",
+          "INT-9.04/s2": "Same signs: 7 × 3 = 21. Different signs: 3 × (-3) = (-9).",
+          "INT-9.04/s3": "You put them back in the line: 21 + (-9).",
+          "INT-9.04/s4": "You took the sizes away: 21 - 9 = 12, so the answer is 12."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "3",
@@ -3644,6 +4018,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-10) ÷ 2 = (-5). Same signs: 4 × 3 = 12.",
+          "INT-9.04/s3": "You put them back in the line: (-5) + 12.",
+          "INT-9.04/s4": "You took the sizes away: 12 - 5 = 7, so the answer is 7."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "10",
@@ -3690,6 +4070,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-21) ÷ 3 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-21) ÷ 3 = (-7).",
+          "INT-9.04/s3": "You put (-7) back in the line: 15 + (-7).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 7 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "3",
@@ -3737,6 +4123,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-28) ÷ 4 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-28) ÷ 4 = (-7).",
+          "INT-9.04/s3": "You put (-7) back in the line: 4 + (-7).",
+          "INT-9.04/s4": "You took the sizes away: 7 - 4 = 3, so the answer is -3."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "4",
@@ -3782,6 +4174,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-4) ÷ 2 = (-2). Same signs: 2 × 2 = 4.",
+          "INT-9.04/s3": "You put them back in the line: (-2) + 4.",
+          "INT-9.04/s4": "You took the sizes away: 4 - 2 = 2, so the answer is 2."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "4",
@@ -3828,6 +4226,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-9) ÷ 3 = (-3). Same signs: 5 × 4 = 20.",
+          "INT-9.04/s3": "You put them back in the line: (-3) + 20.",
+          "INT-9.04/s4": "You took the sizes away: 20 - 3 = 17, so the answer is 17."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "9",
@@ -3876,6 +4280,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 4 - 9 = (-5).",
+          "INT-9.04/s2": "You used the sign rule: (-5) × 2 = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 6 + (-10).",
+          "INT-9.04/s4": "You took the sizes away: 10 - 6 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "6",
@@ -3922,6 +4332,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-6) ÷ 3 = (-2). Same signs: 5 × 2 = 10.",
+          "INT-9.04/s3": "You put them back in the line: (-2) + 10.",
+          "INT-9.04/s4": "You took the sizes away: 10 - 2 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "6",
@@ -3970,6 +4386,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 4 - 3 = 1.",
+          "INT-9.04/s2": "You used the sign rule: 1 × (-2) = (-2)."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "4",
@@ -4007,6 +4427,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-16) ÷ 4 = (-4). Same signs: 2 × 4 = 8.",
+          "INT-9.04/s3": "You put them back in the line: (-4) + 8.",
+          "INT-9.04/s4": "You took the sizes away: 8 - 4 = 4, so the answer is 4."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "16",
@@ -4053,6 +4479,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-6) ÷ 3 = (-2). Same signs: 4 × 4 = 16.",
+          "INT-9.04/s3": "You put them back in the line: (-2) + 16.",
+          "INT-9.04/s4": "You took the sizes away: 16 - 2 = 14, so the answer is 14."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "6",
@@ -4099,6 +4531,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 4 × 3, then 4 × (-2).",
+          "INT-9.04/s2": "Same signs: 4 × 3 = 12. Different signs: 4 × (-2) = (-8).",
+          "INT-9.04/s3": "You put them back in the line: 12 + (-8).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 8 = 4, so the answer is 4."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "3",
@@ -4145,6 +4583,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-12) ÷ 4 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-12) ÷ 4 = (-3).",
+          "INT-9.04/s3": "You put (-3) back in the line: 16 + (-3).",
+          "INT-9.04/s4": "You took the sizes away: 16 - 3 = 13, so the answer is 13."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "4",
@@ -4192,6 +4636,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 5 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × 4 = (-16).",
+          "INT-9.04/s3": "You put (-16) back in the line: 8 + (-16).",
+          "INT-9.04/s4": "You took the sizes away: 16 - 8 = 8, so the answer is -8."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "8",
@@ -4240,6 +4690,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 1 = 1.",
+          "INT-9.04/s2": "You used the sign rule: 1 × (-3) = (-3)."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "2",
@@ -4279,6 +4733,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 4 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × 3 = (-9).",
+          "INT-9.04/s3": "You put (-9) back in the line: 8 + (-9).",
+          "INT-9.04/s4": "You took the sizes away: 9 - 8 = 1, so the answer is -1."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "8",
@@ -4327,6 +4787,12 @@
           "−17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 7 = (-6).",
+          "INT-9.04/s2": "You used the sign rule: (-6) × 4 = (-24).",
+          "INT-9.04/s3": "You put (-24) back in the line: 7 + (-24).",
+          "INT-9.04/s4": "You took the sizes away: 24 - 7 = 17, so the answer is -17."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "7",
@@ -4373,6 +4839,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-15) ÷ 3 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-15) ÷ 3 = (-5).",
+          "INT-9.04/s3": "You put (-5) back in the line: 12 + (-5).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 5 = 7, so the answer is 7."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "3",
@@ -4418,6 +4890,10 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 8 = (-6).",
+          "INT-9.04/s2": "You used the sign rule: (-6) × (-2) = 12."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "2",
@@ -4457,6 +4933,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 3 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × 4 = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 4 + (-8).",
+          "INT-9.04/s4": "You took the sizes away: 8 - 4 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "4",
@@ -4505,6 +4987,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-32) ÷ 4 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-32) ÷ 4 = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 4 + (-8).",
+          "INT-9.04/s4": "You took the sizes away: 8 - 4 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "4",
@@ -4550,6 +5038,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 5 × 4, then 4 × (-4).",
+          "INT-9.04/s2": "Same signs: 5 × 4 = 20. Different signs: 4 × (-4) = (-16).",
+          "INT-9.04/s3": "You put them back in the line: 20 + (-16).",
+          "INT-9.04/s4": "You took the sizes away: 20 - 16 = 4, so the answer is 4."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "4",
@@ -4596,6 +5090,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-20) ÷ 4 = (-5). Same signs: 3 × 2 = 6.",
+          "INT-9.04/s3": "You put them back in the line: (-5) + 6.",
+          "INT-9.04/s4": "You took the sizes away: 6 - 5 = 1, so the answer is 1."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "20",
@@ -4642,6 +5142,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 2 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × 3 = (-3).",
+          "INT-9.04/s3": "You put (-3) back in the line: 5 + (-3).",
+          "INT-9.04/s4": "You took the sizes away: 5 - 3 = 2, so the answer is 2."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "5",
@@ -4690,6 +5196,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 8 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × 4 = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 8 + (-12).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 8 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "8",
@@ -4736,6 +5248,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-9) ÷ 3 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-9) ÷ 3 = (-3).",
+          "INT-9.04/s3": "You put (-3) back in the line: 18 + (-3).",
+          "INT-9.04/s4": "You took the sizes away: 18 - 3 = 15, so the answer is 15."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "3",
@@ -4781,6 +5299,10 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 6 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-2) = 2."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "5",
@@ -4818,6 +5340,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-10) ÷ 2 = (-5). Same signs: 5 × 3 = 15.",
+          "INT-9.04/s3": "You put them back in the line: (-5) + 15.",
+          "INT-9.04/s4": "You took the sizes away: 15 - 5 = 10, so the answer is 10."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "10",
@@ -4864,6 +5392,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-6) ÷ 2 = (-3). Same signs: 3 × 4 = 12.",
+          "INT-9.04/s3": "You put them back in the line: (-3) + 12.",
+          "INT-9.04/s4": "You took the sizes away: 12 - 3 = 9, so the answer is 9."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "6",
@@ -4910,6 +5444,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 4 - 6 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × 3 = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 9 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 9 - 6 = 3, so the answer is 3."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "9",
@@ -4956,6 +5496,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-16) ÷ 4 = (-4). Same signs: 2 × 5 = 10.",
+          "INT-9.04/s3": "You put them back in the line: (-4) + 10.",
+          "INT-9.04/s4": "You took the sizes away: 10 - 4 = 6, so the answer is 6."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "16",
@@ -5004,6 +5550,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 6 = (-5).",
+          "INT-9.04/s2": "You used the sign rule: (-5) × 3 = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 6 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 6 = 9, so the answer is -9."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "6",
@@ -5050,6 +5602,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-8) ÷ 4 = (-2). Same signs: 5 × 3 = 15.",
+          "INT-9.04/s3": "You put them back in the line: (-2) + 15.",
+          "INT-9.04/s4": "You took the sizes away: 15 - 2 = 13, so the answer is 13."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "8",
@@ -5098,6 +5656,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 6 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × 3 = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 3 + (-12).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 3 = 9, so the answer is -9."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "3",
@@ -5146,6 +5710,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 4 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × 5 = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 7 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 7 = 8, so the answer is -8."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "7",
@@ -5192,6 +5762,12 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 8 × 5, then 4 × (-3).",
+          "INT-9.04/s2": "Same signs: 8 × 5 = 40. Different signs: 4 × (-3) = (-12).",
+          "INT-9.04/s3": "You put them back in the line: 40 + (-12).",
+          "INT-9.04/s4": "You took the sizes away: 40 - 12 = 28, so the answer is 28."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "5",
@@ -5238,6 +5814,10 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 3 - 4 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-5) = 5."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "3",
@@ -5275,6 +5855,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-32) ÷ 4 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-32) ÷ 4 = (-8).",
+          "INT-9.04/s3": "You put (-8) back in the line: 16 + (-8).",
+          "INT-9.04/s4": "You took the sizes away: 16 - 8 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "4",
@@ -5320,6 +5906,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-12) ÷ 2 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-12) ÷ 2 = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 10 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 10 - 6 = 4, so the answer is 4."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "2",
@@ -5367,6 +5959,10 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 1 = 4.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-2) = (-8)."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "5",
@@ -5406,6 +6002,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 6 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × 4 = (-16).",
+          "INT-9.04/s3": "You put (-16) back in the line: 6 + (-16).",
+          "INT-9.04/s4": "You took the sizes away: 16 - 6 = 10, so the answer is -10."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "6",
@@ -5452,6 +6054,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 6 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-4) = 4."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "5",
@@ -5489,6 +6095,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 7 × 4, then 5 × (-2).",
+          "INT-9.04/s2": "Same signs: 7 × 4 = 28. Different signs: 5 × (-2) = (-10).",
+          "INT-9.04/s3": "You put them back in the line: 28 + (-10).",
+          "INT-9.04/s4": "You took the sizes away: 28 - 10 = 18, so the answer is 18."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "4",
@@ -5535,6 +6147,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 4 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × 2 = (-4).",
+          "INT-9.04/s3": "You put (-4) back in the line: 8 + (-4).",
+          "INT-9.04/s4": "You took the sizes away: 8 - 4 = 4, so the answer is 4."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "8",
@@ -5581,6 +6199,12 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 7 × 5, then 3 × (-3).",
+          "INT-9.04/s2": "Same signs: 7 × 5 = 35. Different signs: 3 × (-3) = (-9).",
+          "INT-9.04/s3": "You put them back in the line: 35 + (-9).",
+          "INT-9.04/s4": "You took the sizes away: 35 - 9 = 26, so the answer is 26."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "5",
@@ -5627,6 +6251,12 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 7 × 4, then 2 × (-2).",
+          "INT-9.04/s2": "Same signs: 7 × 4 = 28. Different signs: 2 × (-2) = (-4).",
+          "INT-9.04/s3": "You put them back in the line: 28 + (-4).",
+          "INT-9.04/s4": "You took the sizes away: 28 - 4 = 24, so the answer is 24."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "4",
@@ -5675,6 +6305,10 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 9 - 2 = 7.",
+          "INT-9.04/s2": "You used the sign rule: 7 × (-5) = (-35)."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "9",
@@ -5712,6 +6346,12 @@
           "19.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 5 × 5, then 2 × (-3).",
+          "INT-9.04/s2": "Same signs: 5 × 5 = 25. Different signs: 2 × (-3) = (-6).",
+          "INT-9.04/s3": "You put them back in the line: 25 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 25 - 6 = 19, so the answer is 19."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "5",
@@ -5758,6 +6398,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did both × jobs before the +: 3 × 4, then 5 × (-2).",
+          "INT-9.04/s2": "Same signs: 3 × 4 = 12. Different signs: 5 × (-2) = (-10).",
+          "INT-9.04/s3": "You put them back in the line: 12 + (-10).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 10 = 2, so the answer is 2."
+        },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
           "4",
@@ -5806,6 +6452,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 5 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × 2 = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 4 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 6 - 4 = 2, so the answer is -2."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "4",
@@ -5852,6 +6504,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 6 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × (-2) = 8."
+        },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
           "2",
@@ -5889,6 +6545,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the ÷ and the × before the +.",
+          "INT-9.04/s2": "Different signs: (-20) ÷ 4 = (-5). Same signs: 4 × 5 = 20.",
+          "INT-9.04/s3": "You put them back in the line: (-5) + 20.",
+          "INT-9.04/s4": "You took the sizes away: 20 - 5 = 15, so the answer is 15."
+        },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
           "20",
@@ -5937,6 +6599,12 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 8 = (-6).",
+          "INT-9.04/s2": "You used the sign rule: (-6) × 4 = (-24).",
+          "INT-9.04/s3": "You put (-24) back in the line: 9 + (-24).",
+          "INT-9.04/s4": "You took the sizes away: 24 - 9 = 15, so the answer is -15."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "9",
@@ -5983,6 +6651,12 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did (-18) ÷ 3 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: (-18) ÷ 3 = (-6).",
+          "INT-9.04/s3": "You put (-6) back in the line: 18 + (-6).",
+          "INT-9.04/s4": "You took the sizes away: 18 - 6 = 12, so the answer is 12."
+        },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
           "3",
@@ -6030,6 +6704,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 3 - 5 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × 5 = (-10).",
+          "INT-9.04/s3": "You put (-10) back in the line: 9 + (-10).",
+          "INT-9.04/s4": "You took the sizes away: 10 - 9 = 1, so the answer is -1."
+        },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
           "9",
@@ -6078,6 +6758,10 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 7 - 9 = (-2).",
+          "INT-9.04/s2": "You used the sign rule: (-2) × (-5) = 10."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "7",
@@ -6115,6 +6799,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (7 - 9) × (-5) = 10.",
+          "INT-9.04/s3": "You put 10 back in the line: 18 - 10.",
+          "INT-9.04/s4": "You took the sizes away: 18 - 10 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "10",
@@ -6156,6 +6846,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × 3 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × 3 = 9.",
+          "INT-9.04/s3": "You put 9 back in the line: (-11) + 9.",
+          "INT-9.04/s4": "You took the sizes away: 11 - 9 = 2, so the answer is -2."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "11",
@@ -6204,6 +6900,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-2) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 6 m further down.",
+          "INT-9.04/s4": "You dived 6 m further down: (-2) - 6 = (-8)."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "11",
@@ -6254,6 +6955,12 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-5) = (-25).",
+          "INT-9.04/s3": "You put (-25) back in the line: 5 + (-25).",
+          "INT-9.04/s4": "You took the sizes away: 25 - 5 = 20, so the answer is -20."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6303,6 +7010,11 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-20) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 10 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 10 away from (-20): (-20) - 10 = (-30)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6351,6 +7063,11 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 5 with the new temperature (-30).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-30) is from 5.",
+          "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-30) = 35."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6402,6 +7119,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 6 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 6 × (-3) = (-18).",
+          "INT-9.04/s3": "You put (-18) back in the line: 8 + (-18).",
+          "INT-9.04/s4": "You took the sizes away: 18 - 8 = 10, so the answer is -10."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6451,6 +7174,11 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-10) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 8 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 8 away from (-10): (-10) - 8 = (-18)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6499,6 +7227,11 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 8 with the new temperature (-18).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-18) is from 8.",
+          "INT-9.04/s4": "You took the colder temperature from 8: 8 - (-18) = 26."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6550,6 +7283,12 @@
           "−405.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the × and the ÷ before the +.",
+          "INT-9.04/s2": "Different signs: 3 × (-120) = (-360). Different signs: (-135) ÷ 3 = (-45).",
+          "INT-9.04/s3": "You put them back in the line: (-360) + (-45).",
+          "INT-9.04/s4": "You added the sizes: 360 + 45 = 405, so the answer is -405."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "480",
@@ -6589,6 +7328,11 @@
           "75.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: the change (-405) was already worked out.",
+          "INT-9.04/s2": "No sign rule was needed: you just added the change to 480.",
+          "INT-9.04/s4": "You joined the change to 480: 480 + (-405) = 75."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "480",
@@ -6631,6 +7375,12 @@
           "−360.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the × and the ÷ before the +.",
+          "INT-9.04/s2": "Different signs: 4 × (-80) = (-320). Different signs: (-160) ÷ 4 = (-40).",
+          "INT-9.04/s3": "You put them back in the line: (-320) + (-40).",
+          "INT-9.04/s4": "You added the sizes: 320 + 40 = 360, so the answer is -360."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "425",
@@ -6670,6 +7420,11 @@
           "65.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: the change (-360) was already worked out.",
+          "INT-9.04/s2": "No sign rule was needed: you just added the change to 425.",
+          "INT-9.04/s4": "You joined the change to 425: 425 + (-360) = 65."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "425",
@@ -6712,6 +7467,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-3) = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 9 + (-12).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 9 = 3, so the answer is -3."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6761,6 +7522,11 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-3) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 12 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 12 away from (-3): (-3) - 12 = (-15)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6809,6 +7575,11 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 9 with the new temperature (-15).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-15) is from 9.",
+          "INT-9.04/s4": "You took the colder temperature from 9: 9 - (-15) = 24."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -6860,6 +7631,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × 2 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × 2 = 6.",
+          "INT-9.04/s3": "You put 6 back in the line: (-12) + 6.",
+          "INT-9.04/s4": "You took the sizes away: 12 - 6 = 6, so the answer is -6."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "12",
@@ -6900,6 +7677,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-6) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 6 m further down.",
+          "INT-9.04/s4": "You dived 6 m further down: (-6) - 6 = (-12)."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "12",
@@ -6940,6 +7722,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 8 - 9 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-4) = 4."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "8",
@@ -6977,6 +7763,12 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (8 - 9) × (-4) = 4.",
+          "INT-9.04/s3": "You put 4 back in the line: 28 - 4.",
+          "INT-9.04/s4": "You took the sizes away: 28 - 4 = 24, so the answer is 24."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "4",
@@ -7018,6 +7810,12 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 6 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 6 × (-5) = (-30).",
+          "INT-9.04/s3": "You put (-30) back in the line: 9 + (-30).",
+          "INT-9.04/s4": "You took the sizes away: 30 - 9 = 21, so the answer is -21."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7067,6 +7865,11 @@
           "−32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-21) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 11 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 11 away from (-21): (-21) - 11 = (-32)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7115,6 +7918,11 @@
           "41.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 9 with the new temperature (-32).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-32) is from 9.",
+          "INT-9.04/s4": "You took the colder temperature from 9: 9 - (-32) = 41."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7164,6 +7972,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 2 - 3 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-4) = 4."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "2",
@@ -7201,6 +8013,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (2 - 3) × (-4) = 4.",
+          "INT-9.04/s3": "You put 4 back in the line: 14 - 4.",
+          "INT-9.04/s4": "You took the sizes away: 14 - 4 = 10, so the answer is 10."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "4",
@@ -7242,6 +8060,12 @@
           "−165.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the × and the ÷ before the +.",
+          "INT-9.04/s2": "Different signs: 2 × (-70) = (-140). Different signs: (-50) ÷ 2 = (-25).",
+          "INT-9.04/s3": "You put them back in the line: (-140) + (-25).",
+          "INT-9.04/s4": "You added the sizes: 140 + 25 = 165, so the answer is -165."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "215",
@@ -7281,6 +8105,11 @@
           "50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: the change (-165) was already worked out.",
+          "INT-9.04/s2": "No sign rule was needed: you just added the change to 215.",
+          "INT-9.04/s4": "You joined the change to 215: 215 + (-165) = 50."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "215",
@@ -7323,6 +8152,12 @@
           "−260.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the × and the ÷ before the +.",
+          "INT-9.04/s2": "Different signs: 4 × (-60) = (-240). Different signs: (-80) ÷ 4 = (-20).",
+          "INT-9.04/s3": "You put them back in the line: (-240) + (-20).",
+          "INT-9.04/s4": "You added the sizes: 240 + 20 = 260, so the answer is -260."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "283",
@@ -7362,6 +8197,11 @@
           "23.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: the change (-260) was already worked out.",
+          "INT-9.04/s2": "No sign rule was needed: you just added the change to 283.",
+          "INT-9.04/s4": "You joined the change to 283: 283 + (-260) = 23."
+        },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
           "283",
@@ -7404,6 +8244,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × 2 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × 2 = 6.",
+          "INT-9.04/s3": "You put 6 back in the line: (-7) + 6.",
+          "INT-9.04/s4": "You took the sizes away: 7 - 6 = 1, so the answer is -1."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "7",
@@ -7452,6 +8298,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-1) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 4 m further down.",
+          "INT-9.04/s4": "You dived 4 m further down: (-1) - 4 = (-5)."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "7",
@@ -7500,6 +8351,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 6 - 9 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × (-2) = 6."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "6",
@@ -7537,6 +8392,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (6 - 9) × (-2) = 6.",
+          "INT-9.04/s3": "You put 6 back in the line: 16 - 6.",
+          "INT-9.04/s4": "You took the sizes away: 16 - 6 = 10, so the answer is 10."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "6",
@@ -7578,6 +8439,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × 2 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × 2 = 6.",
+          "INT-9.04/s3": "You put 6 back in the line: (-9) + 6.",
+          "INT-9.04/s4": "You took the sizes away: 9 - 6 = 3, so the answer is -3."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "9",
@@ -7626,6 +8493,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-3) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 5 m further down.",
+          "INT-9.04/s4": "You dived 5 m further down: (-3) - 5 = (-8)."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "9",
@@ -7676,6 +8548,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × 3 before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × 3 = 9.",
+          "INT-9.04/s3": "You put 9 back in the line: (-12) + 9.",
+          "INT-9.04/s4": "You took the sizes away: 12 - 9 = 3, so the answer is -3."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "12",
@@ -7724,6 +8602,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-3) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 5 m further down.",
+          "INT-9.04/s4": "You dived 5 m further down: (-3) - 5 = (-8)."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "12",
@@ -7774,6 +8657,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-4) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-4) = (-20).",
+          "INT-9.04/s3": "You put (-20) back in the line: 8 + (-20).",
+          "INT-9.04/s4": "You took the sizes away: 20 - 8 = 12, so the answer is -12."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7823,6 +8712,11 @@
           "−31.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-12) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 19 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 19 away from (-12): (-12) - 19 = (-31)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7871,6 +8765,11 @@
           "39.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 8 with the new temperature (-31).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-31) is from 8.",
+          "INT-9.04/s4": "You took the colder temperature from 8: 8 - (-31) = 39."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7922,6 +8821,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 3 × (-5) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 3 × (-5) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 4 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 4 = 11, so the answer is -11."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -7971,6 +8876,11 @@
           "−25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-11) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 14 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 14 away from (-11): (-11) - 14 = (-25)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8019,6 +8929,11 @@
           "29.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 4 with the new temperature (-25).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-25) is from 4.",
+          "INT-9.04/s4": "You took the colder temperature from 4: 4 - (-25) = 29."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8068,6 +8983,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 8 - 9 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-3) = 3."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "8",
@@ -8105,6 +9024,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (8 - 9) × (-3) = 3.",
+          "INT-9.04/s3": "You put 3 back in the line: 11 - 3.",
+          "INT-9.04/s4": "You took the sizes away: 11 - 3 = 8, so the answer is 8."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "3",
@@ -8144,6 +9069,10 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 8 - 9 = (-1).",
+          "INT-9.04/s2": "You used the sign rule: (-1) × (-5) = 5."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "8",
@@ -8181,6 +9110,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (8 - 9) × (-5) = 5.",
+          "INT-9.04/s3": "You put 5 back in the line: 22 - 5.",
+          "INT-9.04/s4": "You took the sizes away: 22 - 5 = 17, so the answer is 17."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "5",
@@ -8222,6 +9157,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 5 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 5 × (-3) = (-15).",
+          "INT-9.04/s3": "You put (-15) back in the line: 5 + (-15).",
+          "INT-9.04/s4": "You took the sizes away: 15 - 5 = 10, so the answer is -10."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8271,6 +9212,11 @@
           "−23.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-10) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 13 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 13 away from (-10): (-10) - 13 = (-23)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8319,6 +9265,11 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 5 with the new temperature (-23).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-23) is from 5.",
+          "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-23) = 28."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8368,6 +9319,10 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 5 - 8 = (-3).",
+          "INT-9.04/s2": "You used the sign rule: (-3) × (-3) = 9."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "5",
@@ -8405,6 +9360,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (5 - 8) × (-3) = 9.",
+          "INT-9.04/s3": "You put 9 back in the line: 18 - 9.",
+          "INT-9.04/s4": "You took the sizes away: 18 - 9 = 9, so the answer is 9."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "9",
@@ -8446,6 +9407,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-3) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 3 m further down.",
+          "INT-9.04/s4": "You dived 3 m further down: (-3) - 3 = (-6)."
+        },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
           "12",
@@ -8494,6 +9460,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 3 - 7 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × (-2) = 8."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "3",
@@ -8531,6 +9501,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket and the × before the -.",
+          "INT-9.04/s2": "You used the sign rule: (3 - 7) × (-2) = 8.",
+          "INT-9.04/s3": "You put 8 back in the line: 10 - 8.",
+          "INT-9.04/s4": "You took the sizes away: 10 - 8 = 2, so the answer is 2."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "8",
@@ -8572,6 +9548,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did 4 × (-3) before the last + or -.",
+          "INT-9.04/s2": "You used the sign rule: 4 × (-3) = (-12).",
+          "INT-9.04/s3": "You put (-12) back in the line: 8 + (-12).",
+          "INT-9.04/s4": "You took the sizes away: 12 - 8 = 4, so the answer is -4."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8621,6 +9603,11 @@
           "−17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-4) in answer (a).",
+          "INT-9.04/s2": "No sign rule was needed: the temperature fell 13 more, so it was one subtraction.",
+          "INT-9.04/s4": "You took 13 away from (-4): (-4) - 13 = (-17)."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8669,6 +9656,11 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did not need a × or ÷ here: you compared 8 with the new temperature (-17).",
+          "INT-9.04/s2": "No sign rule was needed: you measured how far (-17) is from 8.",
+          "INT-9.04/s4": "You took the colder temperature from 8: 8 - (-17) = 25."
+        },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
           "3",
@@ -8718,6 +9710,10 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.04/s1": "You did the bracket first: 1 - 5 = (-4).",
+          "INT-9.04/s2": "You used the sign rule: (-4) × (-5) = 20."
+        },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
           "1",

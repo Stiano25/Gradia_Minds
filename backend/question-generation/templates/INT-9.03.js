@@ -47,6 +47,28 @@ function wrongs(a, b, order) {
 }
 // signs for a division with at least one negative
 const signsOf = (rng) => rng.pick([[-1, 1], [1, -1], [-1, -1]]);
+// Number-filled why lines for the three steps, from the question's own numbers.
+const signWhy = (xs) => {
+  const k = xs.filter((x) => x < 0).length;
+  if (k === 1) return 'One minus sign, so the answer is negative.';
+  if (k === 2) return 'Two minus signs cancel, so the answer is positive.';
+  return `${k} minus signs leave the answer ${k % 2 ? 'negative' : 'positive'}.`;
+};
+// a ÷ d, or a ÷ d ÷ e when e is given.
+const divWhy = (a, d, e) => {
+  const out = {};
+  if (e === undefined) {
+    out[`${N}/s1`] = `You divided the sizes: ${abs(a)} ÷ ${abs(d)} = ${abs(a) / abs(d)}.`;
+    out[`${N}/s2`] = signWhy([a, d]);
+    out[`${N}/s3`] = `You multiplied back: ${br(quot(a, d))} × ${br(d)} = ${br(a)}.`;
+    return out;
+  }
+  const x1 = quot(a, d), ans = quot(x1, e);
+  out[`${N}/s1`] = `You divided the sizes: ${abs(a)} ÷ ${abs(d)} ÷ ${abs(e)} = ${abs(a) / abs(d) / abs(e)}.`;
+  out[`${N}/s2`] = signWhy([a, d, e]);
+  out[`${N}/s3`] = `You multiplied back: ${br(ans)} × ${br(e)} = ${br(x1)}, then × ${br(d)} = ${br(a)}.`;
+  return out;
+};
 
 export default {
   nodeId: N,
@@ -68,7 +90,7 @@ export default {
           wording: 'Work out',
           parts: [{
             prompt: `Work out ${br(a)} ÷ ${br(d)}.`,
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [2, 3, 4]),
           }],
         };
@@ -83,7 +105,7 @@ export default {
           wording: 'Divide',
           parts: [{
             prompt: `Divide ${br(a)} by ${br(d)}.`,
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [1, 2, 3, 4]),
           }],
         };
@@ -98,7 +120,7 @@ export default {
           wording: 'Find the quotient of',
           parts: [{
             prompt: `Find the quotient of ${br(a)} and ${br(d)}.`,
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [1, 2, 3, 4]),
           }],
         };
@@ -113,7 +135,7 @@ export default {
           wording: 'Work out the fraction bar',
           parts: [{
             prompt: `A fraction bar means divide. Work out ${br(a)} ÷ ${br(d)}, written as ${br(a)}/${br(d)}.`,
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [4, 1, 2, 3]),
           }],
         };
@@ -129,7 +151,7 @@ export default {
           wording: 'What is ... divided by ...',
           parts: [{
             prompt: `What is ${br(a)} divided by ${br(d)}?`,
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [1, 2, 3, 4]),
           }],
         };
@@ -144,7 +166,7 @@ export default {
           wording: 'Work out',
           parts: [{
             prompt: `Work out ${br(a)} ÷ ${br(d)}.`,
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [1, 4, 2, 3]),
           }],
         };
@@ -177,7 +199,7 @@ export default {
           wording: 'Work out, left to right',
           parts: [{
             prompt: `Work out ${br(a)} ÷ ${br(d)} ÷ ${br(e)}.`,
-            answer: rat(ans), check: rat(ev(`${br(a)} ÷ ${br(d)} ÷ ${br(e)}`)),
+            answer: rat(ans), check: rat(ev(`${br(a)} ÷ ${br(d)} ÷ ${br(e)}`)), why: divWhy(a, d, e),
             distractors: out.slice(0, 3),
           }],
         };
@@ -194,7 +216,7 @@ export default {
           stem: `Imagine ${n} friends, including ${name}, share a debt of KSh ${D} equally.`,
           parts: [{
             prompt: 'Write a division and work out each friend\'s share. A debt is a negative amount. Leave out the units when you type.',
-            answer: rat(quot(a, n)), check: rat(mulBack(a, n)),
+            answer: rat(quot(a, n)), check: rat(mulBack(a, n)), why: divWhy(a, n),
             distractors: wrongs(a, n, [2, 3, 4]),
           }],
         };
@@ -211,7 +233,7 @@ export default {
           stem: `Imagine a water tank loses ${D} litres in total, so its change is -${D} litres. It loses ${b} litres every hour, a change of -${b} litres each hour.`,
           parts: [{
             prompt: 'Write a division and work out the number of hours. Leave out the units when you type.',
-            answer: rat(quot(a, d)), check: rat(mulBack(a, d)),
+            answer: rat(quot(a, d)), check: rat(mulBack(a, d)), why: divWhy(a, d),
             distractors: wrongs(a, d, [1, 2, 3, 4]),
           }],
         };
@@ -233,12 +255,12 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: 'Write the total change as a negative number, then find the change each hour. Leave out the units when you type.',
-              answer: rat(rate), check: rat(mulBack(a1, h)), distractors: wrongs(a1, h, [2, 3, 4]),
+              answer: rat(rate), check: rat(mulBack(a1, h)), why: divWhy(a1, h), distractors: wrongs(a1, h, [2, 3, 4]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `The temperature must fall a further ${G} °C at the same rate. Find the number of hours. Leave out the units when you type.`,
-              answer: rat(quot(a2, rate)), check: rat(mulBack(a2, -r)), distractors: wrongs(a2, rate, [1, 2, 3, 4]),
+              answer: rat(quot(a2, rate)), check: rat(mulBack(a2, -r)), why: divWhy(a2, rate), distractors: wrongs(a2, rate, [1, 2, 3, 4]),
             },
           ],
         };
@@ -259,12 +281,12 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: 'Write the total change as a negative number, then find the change each month. Leave out the units when you type.',
-              answer: rat(rate), check: rat(mulBack(a1, e)), distractors: wrongs(a1, e, [2, 3, 4]),
+              answer: rat(rate), check: rat(mulBack(a1, e)), why: divWhy(a1, e), distractors: wrongs(a1, e, [2, 3, 4]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `At the same monthly change, the fees reach KSh ${G} in total. Find the number of months. Leave out the units when you type.`,
-              answer: rat(quot(a2, rate)), check: rat(mulBack(a2, -f)), distractors: wrongs(a2, rate, [1, 2, 3, 4]),
+              answer: rat(quot(a2, rate)), check: rat(mulBack(a2, -f)), why: divWhy(a2, rate), distractors: wrongs(a2, rate, [1, 2, 3, 4]),
             },
           ],
         };
@@ -284,12 +306,12 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: `Work out ${br(a)} ÷ ${br(d)}.`,
-              answer: rat(ansA), check: rat(mulBack(a, d)), distractors: wrongs(a, d, [2, 3, 4]),
+              answer: rat(ansA), check: rat(mulBack(a, d)), why: divWhy(a, d), distractors: wrongs(a, d, [2, 3, 4]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `Use your answer to (a) to work out ${br(c)} ÷ (${br(a)} ÷ ${br(d)}).`,
-              answer: rat(ansB), check: rat(ev(`${br(c)} ÷ (${br(a)} ÷ ${br(d)})`)), distractors: wrongs(c, ansA, [1, 2, 3, 4]),
+              answer: rat(ansB), check: rat(ev(`${br(c)} ÷ (${br(a)} ÷ ${br(d)})`)), why: divWhy(c, ansA), distractors: wrongs(c, ansA, [1, 2, 3, 4]),
             },
           ],
         };
@@ -308,12 +330,12 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: `Work out ${br(a)} ÷ ${br(d)}.`,
-              answer: rat(ansA), check: rat(mulBack(a, d)), distractors: wrongs(a, d, [1, 2, 3, 4]),
+              answer: rat(ansA), check: rat(mulBack(a, d)), why: divWhy(a, d), distractors: wrongs(a, d, [1, 2, 3, 4]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `Use your answer to (a) to work out ${br(a)} ÷ ${br(d)} ÷ ${br(e)}.`,
-              answer: rat(ansB), check: rat(ev(`${br(a)} ÷ ${br(d)} ÷ ${br(e)}`)), distractors: wrongs(ansA, e, [1, 2, 3, 4]),
+              answer: rat(ansB), check: rat(ev(`${br(a)} ÷ ${br(d)} ÷ ${br(e)}`)), why: divWhy(a, d, e), distractors: wrongs(ansA, e, [1, 2, 3, 4]),
             },
           ],
         };

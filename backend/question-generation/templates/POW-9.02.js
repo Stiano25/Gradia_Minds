@@ -27,6 +27,30 @@ const rootOf = (idx) => Object.fromEntries(Object.entries(idx).map(([p, e]) => [
 const showPrimes = (idx) => primes(idx).t === 'primes' ? Object.keys(primes(idx).f).map((p) => (idx[p] === 1 ? p : `${p}^${idx[p]}`)).join(' × ') : '';
 // the other route: search for the whole number whose cube is n
 const searchRoot = (n) => { let x = 1; while (x * x * x < n) x++; if (x * x * x !== n) throw new Error(`${n} is not a cube`); return x; };
+// Number-filled why lines for the three steps, from the primes of the number in the question.
+// idx is the index form { prime: index } of that number.
+const rootWhy = (idx, withForm = true) => {
+  const ps = Object.keys(idx).map(Number).sort((a, b) => a - b);
+  const out = {};
+  if (withForm) out[`${N}/s1`] = `You wrote ${value(idx)} in index form: ${showPrimes(idx)}.`;
+  const moved = ps.map((p) => `${p}^${idx[p]} became ${idx[p] === 3 ? p : `${p}^${idx[p] / 3}`}`);
+  out[`${N}/s2`] = `You divided the ${ps.length === 1 ? 'index' : 'indices'} by 3: ${moved.join(' and ')}.`;
+  const kept = ps.map((p) => p ** (idx[p] / 3));
+  out[`${N}/s3`] = kept.length === 1
+    ? `You kept ${ps[0]}^${idx[ps[0]] / 3} = ${kept[0]}.`
+    : `You multiplied the primes left: ${kept.join(' × ')} = ${kept.reduce((v, x) => v * x, 1)}.`;
+  return out;
+};
+// a part that only asks for the index form
+const formWhy = (idx) => ({
+  [`${N}/s1`]: `You wrote ${value(idx)} in index form: ${showPrimes(idx)}.`,
+  [`${N}/s2`]: `You stopped at the index form: the indices of ${value(idx)} are not divided by 3 yet.`,
+});
+// a part that also takes the cube root of r^3 and multiplies by it
+const timesRoot = (a, r) => ({
+  [`${N}/s2`]: `You divided each index by 3 first, then brought in the cube root of ${r ** 3}: ${a} × ${r} = ${a * r}.`,
+  [`${N}/s3`]: `You also took the cube root of ${r ** 3}: ${a} × ${r} = ${a * r}.`,
+});
 
 // Wrong answers for the cube root of a number given by its prime indices (idx = {prime: index}).
 const rootWrongs = (idx) => {
@@ -84,7 +108,7 @@ export default {
           wording: 'Find the cube root of',
           parts: [{
             prompt: `Find the cube root of ${showN(n)}.`,
-            answer: rat(a), check: rat(searchRoot(n)),
+            answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(idx),
           }],
         };
@@ -99,7 +123,7 @@ export default {
           wording: 'Use the primes to find',
           parts: [{
             prompt: `Given that ${n} = ${p}^3 × ${q}^3, find ∛${n}.`,
-            answer: rat(p * q), check: rat(searchRoot(n)),
+            answer: rat(p * q), check: rat(searchRoot(n)), why: rootWhy(idx, false),
             distractors: rootWrongs(idx),
           }],
         };
@@ -114,7 +138,7 @@ export default {
           wording: 'Evaluate',
           parts: [{
             prompt: `Evaluate ∛${n}.`,
-            answer: rat(a), check: rat(searchRoot(n)),
+            answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
         };
@@ -130,7 +154,7 @@ export default {
           context: 'store',
           parts: [{
             prompt: `Imagine a cube-shaped store has a volume of ${n} m^3. Find the length of one edge in m. (Leave out the units when you type.)`,
-            answer: rat(a), check: rat(searchRoot(n)),
+            answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
         };
@@ -145,7 +169,7 @@ export default {
           wording: 'Use the primes to find',
           parts: [{
             prompt: `Given that ${n} = ${p}^${3 * e}, find ∛${n}.`,
-            answer: rat(p ** e), check: rat(searchRoot(n)),
+            answer: rat(p ** e), check: rat(searchRoot(n)), why: rootWhy(idx, false),
             distractors: rootWrongs(idx),
           }],
         };
@@ -161,7 +185,7 @@ export default {
           wording: 'Find the cube root of',
           parts: [{
             prompt: `Find the cube root of ${n}.`,
-            answer: rat(a), check: rat(searchRoot(n)),
+            answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
         };
@@ -176,7 +200,7 @@ export default {
           wording: 'Evaluate',
           parts: [{
             prompt: `Evaluate ∛(${p}^${i} × ${q}^${j}).`,
-            answer: rat(value(rootOf(idx))), check: rat(searchRoot(n)),
+            answer: rat(value(rootOf(idx))), check: rat(searchRoot(n)), why: rootWhy(idx, false),
             distractors: rootWrongs(idx),
           }],
         };
@@ -191,7 +215,7 @@ export default {
           wording: 'Work out',
           parts: [{
             prompt: `Work out ∛(${p}^${k}).`,
-            answer: rat(p ** (k / 3)), check: rat(searchRoot(n)),
+            answer: rat(p ** (k / 3)), check: rat(searchRoot(n)), why: rootWhy(idx, false),
             distractors: rootWrongs(idx),
           }],
         };
@@ -207,7 +231,7 @@ export default {
           context: 'habitat',
           parts: [{
             prompt: `Imagine a cube-shaped habitat on Mars has a volume of ${n} m^3. Find the length of one edge in m. (Leave out the units when you type.)`,
-            answer: rat(a), check: rat(searchRoot(n)),
+            answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
         };
@@ -223,7 +247,7 @@ export default {
           context: 'water-tank',
           parts: [{
             prompt: `Imagine a cube-shaped water tank can hold ${n} m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)`,
-            answer: rat(a), check: rat(searchRoot(n)),
+            answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
         };
@@ -246,19 +270,19 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: `Express ${n} as a product of prime factors, in index form.`,
-              answer: primes(idx), check: primes(factorise(n)),
+              answer: primes(idx), check: primes(factorise(n)), why: formWhy(idx),
               distractors: wrongs(primes(idx), [[primes(onceEach), M(2)], [primes(squared), M(5)]]),
             },
             {
               label: '(b)', marks: 1,
               prompt: `Hence find the cube root of ${n}.`,
-              answer: rat(a), check: rat(searchRoot(n)),
+              answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
               distractors: rootWrongs(idx),
             },
             {
               label: '(c)', marks: 2,
               prompt: 'Find the length of one edge of the tank in cm.',
-              answer: rat(10 * a), check: rat(searchRoot(n * 1000)),
+              answer: rat(10 * a), check: rat(searchRoot(n * 1000)), why: timesRoot(a, 10),
               distractors: wrongs(rat(10 * a), [[rat(a), M(6)], [rat(n * 1000), M(7)]]),
             },
           ],
@@ -276,13 +300,13 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: `Find the cube root of ${n}.`,
-              answer: rat(a), check: rat(searchRoot(n)),
+              answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
               distractors: rootWrongs(cubeOf(a)),
             },
             {
               label: '(b)', marks: 1,
               prompt: `Use your answer to (a) to find the cube root of ${n} × 1000.`,
-              answer: rat(10 * a), check: rat(searchRoot(n * 1000)),
+              answer: rat(10 * a), check: rat(searchRoot(n * 1000)), why: timesRoot(a, 10),
               distractors: wrongs(rat(10 * a), [[rat(1000 * a), M(8)], [rat(a + 10), M(9)]]),
             },
           ],
@@ -302,13 +326,16 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: 'Find the length of one edge in m.',
-              answer: rat(a), check: rat(searchRoot(n)),
+              answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
               distractors: rootWrongs(cubeOf(a)),
             },
             {
               label: '(b)', marks: 2,
               prompt: 'A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.',
               answer: rat((a + 1) ** 3), check: rat((a + 1) * (a + 1) * (a + 1)),
+              why: {
+                [`${N}/s3`]: `You cubed the new edge ${a + 1}: ${a + 1} × ${a + 1} × ${a + 1} = ${(a + 1) ** 3}.`,
+              },
               distractors: wrongs(rat((a + 1) ** 3), [[rat(n + 1), M(10)], [rat((a + 1) * 3), M(11)], [rat((a + 1) ** 2), M(12)]]),
             },
           ],
@@ -328,13 +355,13 @@ export default {
             {
               label: '(a)', marks: 2,
               prompt: `Find ∛N. (N is ${n}.)`,
-              answer: rat(a), check: rat(searchRoot(n)),
+              answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
               distractors: rootWrongs(idx),
             },
             {
               label: '(b)', marks: 2,
               prompt: 'Use your answer to (a) to find ∛(8N).',
-              answer: rat(2 * a), check: rat(searchRoot(8 * n)),
+              answer: rat(2 * a), check: rat(searchRoot(8 * n)), why: timesRoot(a, 2),
               distractors: wrongs(rat(2 * a), [[rat(8 * a), M(8)], [rat(a + 2), M(9)]]),
             },
           ],

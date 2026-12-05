@@ -10,22 +10,26 @@
     {
       "id": "INT-9.01/s1",
       "label": "Clear double signs: minus a negative becomes plus, minus a positive stays minus",
-      "prereq": "INT-8.04"
+      "prereq": "INT-8.04",
+      "why": "You turned minus a negative into a plus sign."
     },
     {
       "id": "INT-9.01/s2",
       "label": "Same signs: add the sizes and keep that sign",
-      "prereq": "INT-8.03"
+      "prereq": "INT-8.03",
+      "why": "You added the sizes and kept the same sign."
     },
     {
       "id": "INT-9.01/s3",
       "label": "Different signs: take the smaller size away from the bigger size",
-      "prereq": "ROOT-whole-numbers-subtract"
+      "prereq": "ROOT-whole-numbers-subtract",
+      "why": "You took the smaller size away from the bigger size."
     },
     {
       "id": "INT-9.01/s4",
       "label": "Give the answer the sign of the bigger size",
-      "prereq": "INT-8.03"
+      "prereq": "INT-8.03",
+      "why": "You gave the answer the sign of the bigger size."
     }
   ],
   "iDo": {
@@ -918,6 +922,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 12 - 10 = 2.",
+          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "10",
@@ -956,6 +964,10 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 13 - 6 = 7.",
+          "INT-9.01/s4": "The bigger size was 13 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "13",
@@ -992,6 +1004,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s3": "You took the sizes away: 5 - 2 = 3.",
+          "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "2",
@@ -1030,6 +1047,10 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 15 - 3 = 12.",
+          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "15",
@@ -1068,6 +1089,11 @@
           "−16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 7 = 16.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "9",
@@ -1104,6 +1130,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-11) into + 11.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 11 = 16.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "5",
@@ -1142,6 +1174,11 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 9 = 18.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "9",
@@ -1180,6 +1217,10 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 11 - 3 = 8.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "3",
@@ -1218,6 +1259,10 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 9 - 3 = 6.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "3",
@@ -1254,6 +1299,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
+          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "5",
@@ -1290,6 +1340,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 4 = 4.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "4",
@@ -1326,6 +1381,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 7 = 11.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "4",
@@ -1364,6 +1425,11 @@
           "−17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 9 = 17.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "8",
@@ -1402,6 +1468,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 6 - 2 = 4.",
+          "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "2",
@@ -1438,6 +1508,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-11) into + 11.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 11 = 17.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "6",
@@ -1476,6 +1552,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
+          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "5",
@@ -1514,6 +1594,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 4 = 7.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "3",
@@ -1550,6 +1635,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-11) into + 11.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 11 = 13.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "2",
@@ -1588,6 +1679,11 @@
           "−13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 5 = 13.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "8",
@@ -1624,6 +1720,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 3 = 5.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "3",
@@ -1660,6 +1761,11 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
+          "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "4",
@@ -1696,6 +1802,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 2 = 6.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "2",
@@ -1734,6 +1845,11 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 6 = 11.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "5",
@@ -1772,6 +1888,11 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 9 = 15.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "6",
@@ -1808,6 +1929,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-11) into + 11.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 11 = 14.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "3",
@@ -1844,6 +1971,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s3": "You took the sizes away: 9 - 2 = 7.",
+          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "2",
@@ -1882,6 +2014,11 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 4 = 10.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "6",
@@ -1920,6 +2057,10 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 10 - 3 = 7.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "10",
@@ -1958,6 +2099,11 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 7 = 15.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "8",
@@ -1996,6 +2142,10 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 12 - 5 = 7.",
+          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "12",
@@ -2032,6 +2182,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 4 = 3.",
+          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "4",
@@ -2068,6 +2223,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
+          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "5",
@@ -2106,6 +2266,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 4 = 12.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "8",
@@ -2142,6 +2307,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s3": "You took the sizes away: 9 - 6 = 3.",
+          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "6",
@@ -2178,6 +2348,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s3": "You took the sizes away: 6 - 4 = 2.",
+          "INT-9.01/s4": "The bigger size was 6 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "4",
@@ -2216,6 +2391,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 2 = 6.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "4",
@@ -2254,6 +2434,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 11 - 9 = 2.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "9",
@@ -2290,6 +2474,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 6 = 11.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "5",
@@ -2328,6 +2518,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 10 - 7 = 3.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "10",
@@ -2364,6 +2558,11 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 6 = 1.",
+          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "6",
@@ -2402,6 +2601,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 3 = 9.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "6",
@@ -2438,6 +2642,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 8 = 13.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "5",
@@ -2474,6 +2684,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-12) into + 12.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 12 = 15.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "3",
@@ -2510,6 +2726,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s3": "You took the sizes away: 6 - 3 = 3.",
+          "INT-9.01/s4": "The bigger size was 6 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "3",
@@ -2546,6 +2767,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 7 = 10.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "3",
@@ -2582,6 +2809,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-12) into + 12.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 12 = 17.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "5",
@@ -2618,6 +2851,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-4) into + 4.",
+          "INT-9.01/s3": "You took the sizes away: 4 - 2 = 2.",
+          "INT-9.01/s4": "The bigger size was 4 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "2",
@@ -2654,6 +2892,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "6",
@@ -2692,6 +2935,11 @@
           "−13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 9 = 13.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "4",
@@ -2728,6 +2976,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-12) into + 12.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 12 = 16.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "4",
@@ -2764,6 +3018,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 3 = 4.",
+          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "3",
@@ -2802,6 +3061,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 15 - 11 = 4.",
+          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "15",
@@ -2840,6 +3103,11 @@
           "−14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 5 = 14.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "9",
@@ -2876,6 +3144,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 9 = 13.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "4",
@@ -2914,6 +3188,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
+          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-different-signs",
         "numbers": [
           "8",
@@ -2950,6 +3228,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 8 = 10.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "2",
@@ -2986,6 +3270,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-10) into + 10.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 10 = 14.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
         "numbers": [
           "4",
@@ -3024,6 +3314,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s3": "You took the sizes away: 5 - 3 = 2.",
+          "INT-9.01/s4": "The bigger size was 5 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-minus-negative",
         "numbers": [
           "5",
@@ -3070,6 +3365,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 3 = 12.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "9",
@@ -3108,6 +3408,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 4 = 8.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-easy-both-negative",
         "numbers": [
           "4",
@@ -3146,6 +3451,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 7 = 15.",
+          "INT-9.01/s3": "You took the sizes away: 15 - 10 = 5.",
+          "INT-9.01/s4": "The bigger size was 15 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "8",
@@ -3193,6 +3504,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 3 = 5.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
+          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "2",
@@ -3232,6 +3548,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 5 = 12.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 3 = 9.",
+          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "7",
@@ -3271,6 +3592,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 9 = 17.",
+          "INT-9.01/s3": "You took the sizes away: 17 - 5 = 12.",
+          "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "8",
@@ -3310,6 +3636,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 4 = 6.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "2",
@@ -3357,6 +3689,12 @@
           "−32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-18) into + 18.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 21 + 29 = 50.",
+          "INT-9.01/s3": "You took the sizes away: 50 - 18 = 32.",
+          "INT-9.01/s4": "The bigger size was 50 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "21",
@@ -3409,6 +3747,11 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 1 = 5.",
+          "INT-9.01/s3": "You took the sizes away: 6 - 5 = 1.",
+          "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "4",
@@ -3448,6 +3791,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 2 = 11.",
+          "INT-9.01/s3": "You took the sizes away: 11 - 4 = 7.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "9",
@@ -3487,6 +3835,12 @@
           "−57.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-16) into + 16.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 26 + 47 = 73.",
+          "INT-9.01/s3": "You took the sizes away: 73 - 16 = 57.",
+          "INT-9.01/s4": "The bigger size was 73 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "26",
@@ -3539,6 +3893,11 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s3": "You took the sizes away: 18 - 3 = 15.",
+          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "3",
@@ -3585,6 +3944,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s3": "You took the sizes away: 15 - 3 = 12.",
+          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "3",
@@ -3631,6 +3995,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 11 + 2 = 13.",
+          "INT-9.01/s3": "You took the sizes away: 13 - 6 = 7.",
+          "INT-9.01/s4": "The bigger size was 13 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "11",
@@ -3668,6 +4037,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 7 = 10.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 8 = 2.",
+          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "3",
@@ -3715,6 +4090,11 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 1 = 6.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 6 = 1.",
+          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "5",
@@ -3754,6 +4134,11 @@
           "−14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s3": "You took the sizes away: 20 - 6 = 14.",
+          "INT-9.01/s4": "The bigger size was 20 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "6",
@@ -3800,6 +4185,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 1 = 5.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 5 = 2.",
+          "INT-9.01/s4": "The bigger size was 7 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "4",
@@ -3839,6 +4229,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 1 = 4.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 4 = 4.",
+          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "3",
@@ -3878,6 +4273,12 @@
           "−61.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 29 + 41 = 70.",
+          "INT-9.01/s3": "You took the sizes away: 70 - 9 = 61.",
+          "INT-9.01/s4": "The bigger size was 70 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "29",
@@ -3930,6 +4331,12 @@
           "−36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-18) into + 18.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 25 + 29 = 54.",
+          "INT-9.01/s3": "You took the sizes away: 54 - 18 = 36.",
+          "INT-9.01/s4": "The bigger size was 54 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "25",
@@ -3982,6 +4389,11 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
+          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "4",
@@ -4021,6 +4433,11 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 1 = 3.",
+          "INT-9.01/s3": "You took the sizes away: 4 - 3 = 1.",
+          "INT-9.01/s4": "The bigger size was 4 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "2",
@@ -4058,6 +4475,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 6 = 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "2",
@@ -4103,6 +4526,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 8 = 16.",
+          "INT-9.01/s3": "You took the sizes away: 16 - 12 = 4.",
+          "INT-9.01/s4": "The bigger size was 16 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "8",
@@ -4150,6 +4579,12 @@
           "−81.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-12) into + 12.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 38 + 55 = 93.",
+          "INT-9.01/s3": "You took the sizes away: 93 - 12 = 81.",
+          "INT-9.01/s4": "The bigger size was 93 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "38",
@@ -4202,6 +4637,12 @@
           "−91.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 45 + 54 = 99.",
+          "INT-9.01/s3": "You took the sizes away: 99 - 8 = 91.",
+          "INT-9.01/s4": "The bigger size was 99 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "45",
@@ -4254,6 +4695,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 9 = 15.",
+          "INT-9.01/s3": "You took the sizes away: 15 - 3 = 12.",
+          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "6",
@@ -4293,6 +4739,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s3": "You took the sizes away: 16 - 9 = 7.",
+          "INT-9.01/s4": "The bigger size was 16 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "9",
@@ -4339,6 +4790,12 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 27 + 17 = 44.",
+          "INT-9.01/s3": "You took the sizes away: 44 - 9 = 35.",
+          "INT-9.01/s4": "The bigger size was 44 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "27",
@@ -4391,6 +4848,12 @@
           "−100.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 45 + 63 = 108.",
+          "INT-9.01/s3": "You took the sizes away: 108 - 8 = 100.",
+          "INT-9.01/s4": "The bigger size was 108 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "45",
@@ -4443,6 +4906,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 5 = 5.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "5",
@@ -4487,6 +4955,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 5 = 10.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
+          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "5",
@@ -4534,6 +5008,12 @@
           "−82.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 44 + 45 = 89.",
+          "INT-9.01/s3": "You took the sizes away: 89 - 7 = 82.",
+          "INT-9.01/s4": "The bigger size was 89 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "44",
@@ -4586,6 +5066,12 @@
           "−71.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-18) into + 18.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 39 + 50 = 89.",
+          "INT-9.01/s3": "You took the sizes away: 89 - 18 = 71.",
+          "INT-9.01/s4": "The bigger size was 89 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "39",
@@ -4636,6 +5122,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14.",
+          "INT-9.01/s3": "You took the sizes away: 14 - 11 = 3.",
+          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "7",
@@ -4683,6 +5175,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 12 + 6 = 18.",
+          "INT-9.01/s3": "You took the sizes away: 18 - 10 = 8.",
+          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "12",
@@ -4722,6 +5219,11 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 1 = 4.",
+          "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
+          "INT-9.01/s4": "The bigger size was 5 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "3",
@@ -4761,6 +5263,12 @@
           "−50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-13) into + 13.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 26 + 37 = 63.",
+          "INT-9.01/s3": "You took the sizes away: 63 - 13 = 50.",
+          "INT-9.01/s4": "The bigger size was 63 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "26",
@@ -4813,6 +5321,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
+          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "4",
@@ -4860,6 +5374,11 @@
           "−16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s3": "You took the sizes away: 19 - 3 = 16.",
+          "INT-9.01/s4": "The bigger size was 19 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "3",
@@ -4906,6 +5425,12 @@
           "−51.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-16) into + 16.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 34 + 33 = 67.",
+          "INT-9.01/s3": "You took the sizes away: 67 - 16 = 51.",
+          "INT-9.01/s4": "The bigger size was 67 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "34",
@@ -4958,6 +5483,11 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
+          "INT-9.01/s3": "You took the sizes away: 5 - 4 = 1.",
+          "INT-9.01/s4": "The bigger size was 5 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "2",
@@ -4997,6 +5527,11 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 12 + 6 = 18.",
+          "INT-9.01/s3": "You took the sizes away: 18 - 7 = 11.",
+          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "12",
@@ -5036,6 +5571,11 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14.",
+          "INT-9.01/s3": "You took the sizes away: 14 - 3 = 11.",
+          "INT-9.01/s4": "The bigger size was 14 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "7",
@@ -5073,6 +5613,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 6 = 12.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 8 = 4.",
+          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "6",
@@ -5120,6 +5666,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
+          "INT-9.01/s3": "You took the sizes away: 11 - 7 = 4.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "4",
@@ -5165,6 +5717,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 8 = 12.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 7 = 5.",
+          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "4",
@@ -5212,6 +5770,12 @@
           "−47.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 25 + 29 = 54.",
+          "INT-9.01/s3": "You took the sizes away: 54 - 7 = 47.",
+          "INT-9.01/s4": "The bigger size was 54 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "25",
@@ -5264,6 +5828,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 3 = 5.",
+          "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-lift",
         "numbers": [
           "2",
@@ -5303,6 +5872,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s3": "You took the sizes away: 11 - 7 = 4.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "7",
@@ -5349,6 +5923,12 @@
           "−54.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 31 + 31 = 62.",
+          "INT-9.01/s3": "You took the sizes away: 62 - 8 = 54.",
+          "INT-9.01/s4": "The bigger size was 62 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "31",
@@ -5401,6 +5981,12 @@
           "−76.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-13) into + 13.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 33 + 56 = 89.",
+          "INT-9.01/s3": "You took the sizes away: 89 - 13 = 76.",
+          "INT-9.01/s4": "The bigger size was 89 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "33",
@@ -5453,6 +6039,12 @@
           "−76.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 45 + 36 = 81.",
+          "INT-9.01/s3": "You took the sizes away: 81 - 5 = 76.",
+          "INT-9.01/s4": "The bigger size was 81 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "45",
@@ -5503,6 +6095,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-6) into + 6.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 6 = 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 5 = 3.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-std-three-numbers",
         "numbers": [
           "2",
@@ -5550,6 +6148,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 9 = 3.",
+          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "9",
@@ -5596,6 +6199,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-9) into + 9.",
+          "INT-9.01/s3": "You took the sizes away: 14 - 9 = 5.",
+          "INT-9.01/s4": "The bigger size was 14 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-subtract-from",
         "numbers": [
           "9",
@@ -5642,6 +6250,12 @@
           "−87.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-11) into + 11.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 39 + 59 = 98.",
+          "INT-9.01/s3": "You took the sizes away: 98 - 11 = 87.",
+          "INT-9.01/s4": "The bigger size was 98 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "39",
@@ -5694,6 +6308,12 @@
           "−78.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-14) into + 14.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 36 + 56 = 92.",
+          "INT-9.01/s3": "You took the sizes away: 92 - 14 = 78.",
+          "INT-9.01/s4": "The bigger size was 92 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "36",
@@ -5746,6 +6366,12 @@
           "−44.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 23 + 29 = 52.",
+          "INT-9.01/s3": "You took the sizes away: 52 - 8 = 44.",
+          "INT-9.01/s4": "The bigger size was 52 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "23",
@@ -5798,6 +6424,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 10 + 8 = 18.",
+          "INT-9.01/s3": "You took the sizes away: 18 - 6 = 12.",
+          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-plus-minus",
         "numbers": [
           "10",
@@ -5837,6 +6468,12 @@
           "−74.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 29 + 50 = 79.",
+          "INT-9.01/s3": "You took the sizes away: 79 - 5 = 74.",
+          "INT-9.01/s4": "The bigger size was 79 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-std-cancelled-debt",
         "numbers": [
           "29",
@@ -5891,6 +6528,11 @@
           "−13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 6 = 13.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "7",
@@ -5929,6 +6571,10 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 14 - 13 = 1.",
+          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "7",
@@ -5966,6 +6612,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 1 + 7 = 8.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "7",
@@ -6013,6 +6665,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 6 - 4 = 2.",
+          "INT-9.01/s4": "The bigger size was 6 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "6",
@@ -6049,6 +6705,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-4) into + 4.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 4 = 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "2",
@@ -6097,6 +6759,10 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 10 - 5 = 5.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "10",
@@ -6136,6 +6802,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 6 = 9.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -6174,6 +6845,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 13 - 9 = 4.",
+          "INT-9.01/s4": "The bigger size was 13 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -6211,6 +6886,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -6250,6 +6931,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 9 - 5 = 4.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "9",
@@ -6287,6 +6972,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-22) into + 22.",
+          "INT-9.01/s3": "You took the sizes away: 22 - 4 = 18.",
+          "INT-9.01/s4": "The bigger size was 22 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "9",
@@ -6324,6 +7014,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 5 = 7.",
+          "INT-9.01/s3": "You took the sizes away: 7 - 4 = 3.",
+          "INT-9.01/s4": "The bigger size was 7 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "2",
@@ -6371,6 +7067,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 5 = 7 and 4 + 8 = 12.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 7 = 5.",
+          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "3",
@@ -6420,6 +7122,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 5 = 8.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -6458,6 +7165,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 14 - 8 = 6.",
+          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -6495,6 +7206,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 3 = 9.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -6532,6 +7249,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 3 = 8.",
+          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
+          "INT-9.01/s4": "The bigger size was 8 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "5",
@@ -6579,6 +7302,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 3 = 8 and 7 + 9 = 16.",
+          "INT-9.01/s3": "You took the sizes away: 16 - 8 = 8.",
+          "INT-9.01/s4": "The bigger size was 16 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "1",
@@ -6626,6 +7355,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 8 = 13.",
+          "INT-9.01/s3": "You took the sizes away: 13 - 8 = 5.",
+          "INT-9.01/s4": "The bigger size was 13 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "5",
@@ -6673,6 +7408,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 8 = 13 and 8 + 9 = 17.",
+          "INT-9.01/s3": "You took the sizes away: 17 - 13 = 4.",
+          "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "5",
@@ -6722,6 +7463,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 2 = 9.",
+          "INT-9.01/s3": "You took the sizes away: 11 - 9 = 2.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "7",
@@ -6769,6 +7516,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 2 = 9 and 11 + 7 = 18.",
+          "INT-9.01/s3": "You took the sizes away: 18 - 9 = 9.",
+          "INT-9.01/s4": "The bigger size was 18 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "2",
@@ -6818,6 +7571,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "4",
@@ -6856,6 +7614,10 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 14 - 7 = 7.",
+          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "4",
@@ -6893,6 +7655,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-4) into + 4.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 4 = 11.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "4",
@@ -6932,6 +7700,10 @@
           "−13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 15 - 2 = 13.",
+          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "15",
@@ -6969,6 +7741,11 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-25) into + 25.",
+          "INT-9.01/s3": "You took the sizes away: 25 - 13 = 12.",
+          "INT-9.01/s4": "The bigger size was 25 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "15",
@@ -7008,6 +7785,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 11 - 9 = 2.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "11",
@@ -7044,6 +7825,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 9 + 8 = 17.",
+          "INT-9.01/s3": "You took the sizes away: 17 - 11 = 6.",
+          "INT-9.01/s4": "The bigger size was 17 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "2",
@@ -7092,6 +7879,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 7 = 3.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "4",
@@ -7139,6 +7932,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 3 = 7 and 10 + 7 = 17.",
+          "INT-9.01/s3": "You took the sizes away: 17 - 7 = 10.",
+          "INT-9.01/s4": "The bigger size was 17 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "3",
@@ -7186,6 +7985,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 11 - 8 = 3.",
+          "INT-9.01/s4": "The bigger size was 11 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -7223,6 +8026,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-3) into + 3.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 3 = 6.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "3",
@@ -7262,6 +8071,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 4 = 6.",
+          "INT-9.01/s4": "The bigger size was 10 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "2",
@@ -7309,6 +8124,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4 and 10 + 6 = 16.",
+          "INT-9.01/s3": "You took the sizes away: 16 - 4 = 12.",
+          "INT-9.01/s4": "The bigger size was 16 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "6",
@@ -7358,6 +8179,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 2 = 4.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "2",
@@ -7396,6 +8222,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 12 - 4 = 8.",
+          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "2",
@@ -7433,6 +8263,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 2 = 10.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "2",
@@ -7472,6 +8308,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 5 = 8.",
+          "INT-9.01/s3": "You took the sizes away: 9 - 8 = 1.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "3",
@@ -7519,6 +8361,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 3 + 5 = 8 and 9 + 3 = 12.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 8 = 4.",
+          "INT-9.01/s4": "The bigger size was 12 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "1",
@@ -7568,6 +8416,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 9 - 6 = 3.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "9",
@@ -7604,6 +8456,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-4) into + 4.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 4 = 10.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
+          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "3",
@@ -7652,6 +8510,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 11 - 8 = 3.",
+          "INT-9.01/s4": "The bigger size was 11 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "11",
@@ -7688,6 +8550,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-4) into + 4.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 8 + 4 = 12.",
+          "INT-9.01/s3": "You took the sizes away: 12 - 11 = 1.",
+          "INT-9.01/s4": "The bigger size was 12 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "3",
@@ -7736,6 +8604,10 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 9 - 2 = 7.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "9",
@@ -7772,6 +8644,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-8) into + 8.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 2 + 8 = 10.",
+          "INT-9.01/s3": "You took the sizes away: 10 - 9 = 1.",
+          "INT-9.01/s4": "The bigger size was 10 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "7",
@@ -7820,6 +8698,10 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 9 - 4 = 5.",
+          "INT-9.01/s4": "The bigger size was 9 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "9",
@@ -7857,6 +8739,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-14) into + 14.",
+          "INT-9.01/s3": "You took the sizes away: 14 - 5 = 9.",
+          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "9",
@@ -7896,6 +8783,10 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 15 - 9 = 6.",
+          "INT-9.01/s4": "The bigger size was 15 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "15",
@@ -7933,6 +8824,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-24) into + 24.",
+          "INT-9.01/s3": "You took the sizes away: 24 - 6 = 18.",
+          "INT-9.01/s4": "The bigger size was 24 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-robot",
         "numbers": [
           "15",
@@ -7972,6 +8868,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 8 - 6 = 2.",
+          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "8",
@@ -8008,6 +8908,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 6 + 5 = 11.",
+          "INT-9.01/s3": "You took the sizes away: 11 - 8 = 3.",
+          "INT-9.01/s4": "The bigger size was 11 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-two-steps",
         "numbers": [
           "2",
@@ -8056,6 +8962,10 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 8 - 7 = 1.",
+          "INT-9.01/s4": "The bigger size was 8 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "5",
@@ -8101,6 +9011,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-5) into + 5.",
+          "INT-9.01/s3": "You took the sizes away: 5 - 1 = 4.",
+          "INT-9.01/s4": "The bigger size was 5 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "5",
@@ -8146,6 +9061,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14.",
+          "INT-9.01/s3": "You took the sizes away: 14 - 12 = 2.",
+          "INT-9.01/s4": "The bigger size was 14 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "7",
@@ -8193,6 +9114,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-7) into + 7.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 7 + 7 = 14 and 12 + 9 = 21.",
+          "INT-9.01/s3": "You took the sizes away: 21 - 14 = 7.",
+          "INT-9.01/s4": "The bigger size was 21 and it was negative, so the answer is negative."
+        },
         "templateId": "INT-9.01/t-exam-chain",
         "numbers": [
           "2",
@@ -8240,6 +9167,10 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 9 - 4 = 5.",
+          "INT-9.01/s4": "The bigger size was 9 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "2",
@@ -8277,6 +9208,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-2) into + 2.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 5 + 2 = 7.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "2",
@@ -8314,6 +9251,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s3": "You took the sizes away: 11 - 7 = 4.",
+          "INT-9.01/s4": "The bigger size was 11 and it was positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "4",
@@ -8351,6 +9292,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.01/s1": "You turned - (-4) into + 4.",
+          "INT-9.01/s2": "You added the sizes with the same sign: 4 + 4 = 8.",
+          "INT-9.01/s3": "You took nothing away: no size was subtracted from another, so the sizes only stack.",
+          "INT-9.01/s4": "All the sizes were positive, so the answer is positive."
+        },
         "templateId": "INT-9.01/t-exam-temperature",
         "numbers": [
           "4",

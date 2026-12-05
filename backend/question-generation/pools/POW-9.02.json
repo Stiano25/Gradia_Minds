@@ -138,6 +138,11 @@
         {
           "label": null,
           "prompt": "Find the cube root of 512.",
+          "why": {
+            "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+            "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+            "POW-9.02/s3": "You kept 2^3 = 8."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -214,6 +219,10 @@
         {
           "label": null,
           "prompt": "Given that 1000 = 2^3 × 5^3, find ∛1000.",
+          "why": {
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -276,6 +285,11 @@
         {
           "label": null,
           "prompt": "Evaluate ∛3375.",
+          "why": {
+            "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -351,6 +365,11 @@
         {
           "label": null,
           "prompt": "Imagine a cube-shaped store has a volume of 1000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -413,6 +432,11 @@
         {
           "label": null,
           "prompt": "Find the cube root of 5832.",
+          "why": {
+            "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -504,6 +528,10 @@
         {
           "label": null,
           "prompt": "Evaluate ∛(7^3 × 3^6).",
+          "why": {
+            "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 7^3 became 7.",
+            "POW-9.02/s3": "You multiplied the primes left: 9 × 7 = 63."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -593,6 +621,10 @@
         {
           "label": null,
           "prompt": "Work out ∛(3^6).",
+          "why": {
+            "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+            "POW-9.02/s3": "You kept 3^2 = 9."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -668,6 +700,11 @@
         {
           "label": null,
           "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 9261 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+            "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -743,6 +780,11 @@
         {
           "label": null,
           "prompt": "Imagine a cube-shaped water tank can hold 4096 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+          "why": {
+            "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+            "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+            "POW-9.02/s3": "You kept 2^4 = 16."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -819,6 +861,10 @@
           "label": "(a)",
           "prompt": "Express 5832 as a product of prime factors, in index form.",
           "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+            "POW-9.02/s2": "You stopped at the index form: the indices of 5832 are not divided by 3 yet."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -872,6 +918,11 @@
           "label": "(b)",
           "prompt": "Hence find the cube root of 5832.",
           "marks": 1,
+          "why": {
+            "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -946,6 +997,10 @@
           "label": "(c)",
           "prompt": "Find the length of one edge of the tank in cm.",
           "marks": 2,
+          "why": {
+            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 18 × 10 = 180.",
+            "POW-9.02/s3": "You also took the cube root of 1000: 18 × 10 = 180."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1010,6 +1065,11 @@
           "label": "(a)",
           "prompt": "Find the cube root of 4096.",
           "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+            "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+            "POW-9.02/s3": "You kept 2^4 = 16."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1071,6 +1131,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a) to find the cube root of 4096 × 1000.",
           "marks": 1,
+          "why": {
+            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
+            "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1135,6 +1199,11 @@
           "label": "(a)",
           "prompt": "Find the length of one edge in m.",
           "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+            "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+            "POW-9.02/s3": "You kept 3^2 = 9."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1196,6 +1265,9 @@
           "label": "(b)",
           "prompt": "A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
           "marks": 2,
+          "why": {
+            "POW-9.02/s3": "You cubed the new edge 10: 10 × 10 × 10 = 1000."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1274,6 +1346,11 @@
           "label": "(a)",
           "prompt": "Find ∛N. (N is 91125.)",
           "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 91125 in index form: 3^6 × 5^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 9 × 5 = 45."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1348,6 +1425,10 @@
           "label": "(b)",
           "prompt": "Use your answer to (a) to find ∛(8N).",
           "marks": 2,
+          "why": {
+            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 45 × 2 = 90.",
+            "POW-9.02/s3": "You also took the cube root of 8: 45 × 2 = 90."
+          },
           "answer": {
             "value": {
               "t": "rat",

@@ -10,17 +10,20 @@
     {
       "id": "INT-9.03/s1",
       "label": "Divide the sizes, ignoring the signs (bigger size ÷ smaller size)",
-      "prereq": "ROOT-whole-numbers-divide"
+      "prereq": "ROOT-whole-numbers-divide",
+      "why": "You divided the sizes and left the signs until later."
     },
     {
       "id": "INT-9.03/s2",
       "label": "Decide the sign: same signs give +, different signs give −",
-      "prereq": "INT-9.02"
+      "prereq": "INT-9.02",
+      "why": "You chose the sign with the same rule as multiplying."
     },
     {
       "id": "INT-9.03/s3",
       "label": "Multiply your answer by the divisor; you must get the first number back",
-      "prereq": "INT-9.02"
+      "prereq": "INT-9.02",
+      "why": "You multiplied back and got the first number again."
     }
   ],
   "iDo": {
@@ -941,6 +944,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 10 ÷ 5 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-5) = (-10)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "10",
@@ -987,6 +995,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 28 ÷ 7 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 7 = (-28)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "28",
@@ -1031,6 +1044,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 25 ÷ 5 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-5) = (-25)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "25",
@@ -1077,6 +1095,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 4 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 4 = (-20)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "20",
@@ -1123,6 +1146,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 6 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × (-6) = 48."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "48",
@@ -1171,6 +1199,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 30 ÷ 6 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × (-6) = 30."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "30",
@@ -1217,6 +1250,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 6 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-6) = (-18)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "18",
@@ -1263,6 +1301,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 4 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-4) = 36."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "36",
@@ -1311,6 +1354,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 9 ÷ 3 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × 3 = (-9)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "9",
@@ -1355,6 +1403,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 6 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-6) = (-24)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "24",
@@ -1399,6 +1452,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-6) = (-54)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "54",
@@ -1445,6 +1503,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 14 ÷ 2 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × (-2) = 14."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "14",
@@ -1491,6 +1554,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 45 ÷ 5 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 5 = (-45)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "45",
@@ -1535,6 +1603,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 27 ÷ 9 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-9) = (-27)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "27",
@@ -1581,6 +1654,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 42 ÷ 6 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × 6 = (-42)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "42",
@@ -1629,6 +1707,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 9 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × (-9) = 72."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "72",
@@ -1675,6 +1758,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 8 ÷ 4 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 4 = (-8)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "8",
@@ -1723,6 +1811,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 6 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × (-6) = 48."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "48",
@@ -1769,6 +1862,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 6 = (-54)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "54",
@@ -1813,6 +1911,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 9 = 6.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 6 × (-9) = (-54)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "54",
@@ -1859,6 +1962,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 4 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 4 = (-16)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "16",
@@ -1905,6 +2013,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 9 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × (-9) = 54."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "54",
@@ -1949,6 +2062,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 28 ÷ 7 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-7) = (-28)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "28",
@@ -1993,6 +2111,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-9) = (-81)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "81",
@@ -2039,6 +2162,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 3 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 3 = (-18)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "18",
@@ -2083,6 +2211,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 49 ÷ 7 = 7.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 7 × (-7) = (-49)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "49",
@@ -2129,6 +2262,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 8 ÷ 4 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-4) = (-8)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "8",
@@ -2175,6 +2313,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 15 ÷ 3 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 3 = (-15)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "15",
@@ -2219,6 +2362,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 40 ÷ 8 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-8) = (-40)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "40",
@@ -2265,6 +2413,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 8 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-8) = 24."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "24",
@@ -2311,6 +2464,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 9 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 9 = (-72)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "72",
@@ -2357,6 +2515,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 4 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-4) = (-12)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "12",
@@ -2401,6 +2564,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 8 ÷ 2 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-2) = (-8)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "8",
@@ -2447,6 +2615,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 49 ÷ 7 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × (-7) = 49."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "49",
@@ -2493,6 +2666,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 8 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-8) = 72."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "72",
@@ -2541,6 +2719,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 9 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 9 = (-72)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "72",
@@ -2587,6 +2770,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 27 ÷ 3 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-3) = 27."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "27",
@@ -2633,6 +2821,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 4 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 4 = (-24)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "24",
@@ -2679,6 +2872,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 35 ÷ 7 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-7) = (-35)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "35",
@@ -2725,6 +2923,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 4 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-4) = 12."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "12",
@@ -2771,6 +2974,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-9) = (-81)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "81",
@@ -2819,6 +3027,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 63 ÷ 7 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-7) = 63."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "63",
@@ -2865,6 +3078,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 56 ÷ 7 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-7) = (-56)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "56",
@@ -2911,6 +3129,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 35 ÷ 5 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × 5 = (-35)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "35",
@@ -2957,6 +3180,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 21 ÷ 7 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-7) = 21."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "21",
@@ -3001,6 +3229,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 2 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-2) = (-16)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "16",
@@ -3049,6 +3282,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 45 ÷ 5 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-5) = 45."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "45",
@@ -3093,6 +3331,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 15 ÷ 5 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-5) = (-15)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "15",
@@ -3139,6 +3382,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 10 ÷ 5 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 5 = (-10)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "10",
@@ -3185,6 +3433,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 3 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × (-3) = 12."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "12",
@@ -3233,6 +3486,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 2 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-2) = 18."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "18",
@@ -3279,6 +3537,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 2 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 2 = (-12)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "12",
@@ -3325,6 +3588,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 9 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 9 = (-36)."
+        },
         "templateId": "INT-9.03/t-easy-fraction-bar",
         "numbers": [
           "36",
@@ -3373,6 +3641,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 15 ÷ 3 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 3 = (-15)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "15",
@@ -3417,6 +3690,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 63 ÷ 7 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-7) = (-63)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "63",
@@ -3461,6 +3739,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 8 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-8) = (-16)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "16",
@@ -3505,6 +3788,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 14 ÷ 2 = 7.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 7 × (-2) = (-14)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "14",
@@ -3551,6 +3839,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 6 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 6 = (-36)."
+        },
         "templateId": "INT-9.03/t-easy-quotient-of",
         "numbers": [
           "36",
@@ -3597,6 +3890,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 42 ÷ 7 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 7 = (-42)."
+        },
         "templateId": "INT-9.03/t-easy-one-negative",
         "numbers": [
           "42",
@@ -3641,6 +3939,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 40 ÷ 5 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-5) = (-40)."
+        },
         "templateId": "INT-9.03/t-easy-two-negatives",
         "numbers": [
           "40",
@@ -3687,6 +3990,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 60 ÷ 15 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-15) = (-60)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "60",
@@ -3733,6 +4041,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 32 ÷ 4 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 4 = (-32)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "4",
@@ -3777,6 +4090,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 6 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-6) = (-48)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "48",
@@ -3823,6 +4141,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 65 ÷ 13 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-13) = (-65)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "65",
@@ -3869,6 +4192,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 2 ÷ 3 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 3 = (-6), then × (-2) = 12."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "12",
@@ -3916,6 +4244,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 45 ÷ 9 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 9 = (-45)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "45",
@@ -3960,6 +4293,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 96 ÷ 12 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-12) = (-96)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "96",
@@ -4004,6 +4342,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 8 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-8) = (-24)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "24",
@@ -4050,6 +4393,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 30 ÷ 5 ÷ 3 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-3) = (-6), then × 5 = (-30)."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "30",
@@ -4095,6 +4443,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 4 ÷ 3 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-3) = (-9), then × 4 = (-36)."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "36",
@@ -4142,6 +4495,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 27 ÷ 3 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 3 = (-27)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "3",
@@ -4188,6 +4546,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 40 ÷ 8 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × (-8) = 40."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "40",
@@ -4234,6 +4597,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 4 ÷ 3 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 3 = (-12), then × 4 = (-48)."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "48",
@@ -4281,6 +4649,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 5 ÷ 2 = 2.",
+          "INT-9.03/s2": "3 minus signs leave the answer negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × (-2) = 4, then × (-5) = (-20)."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "20",
@@ -4328,6 +4701,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 25 ÷ 5 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 5 = (-25)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "5",
@@ -4374,6 +4752,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 63 ÷ 7 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-7) = 63."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "63",
@@ -4420,6 +4803,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 4 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 4 = (-24)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "4",
@@ -4466,6 +4854,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 35 ÷ 5 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × 5 = (-35)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "5",
@@ -4510,6 +4903,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 25 ÷ 5 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-5) = (-25)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "25",
@@ -4556,6 +4954,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 27 ÷ 3 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-3) = (-27)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "27",
@@ -4604,6 +5007,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 4 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 4 = (-20)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "4",
@@ -4648,6 +5056,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 96 ÷ 12 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-12) = (-96)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "96",
@@ -4692,6 +5105,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 135 ÷ 15 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-15) = (-135)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "135",
@@ -4736,6 +5154,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 12 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-12) = (-48)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "48",
@@ -4780,6 +5203,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 84 ÷ 14 = 6.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 6 × (-14) = (-84)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "84",
@@ -4824,6 +5252,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 91 ÷ 13 = 7.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 7 × (-13) = (-91)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "91",
@@ -4868,6 +5301,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 117 ÷ 13 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-13) = (-117)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "117",
@@ -4914,6 +5352,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 4 ÷ 3 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 3 = (-6), then × (-4) = 24."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "24",
@@ -4959,6 +5402,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 2 ÷ 2 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-2) = (-6), then × (-2) = 12."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "12",
@@ -5004,6 +5452,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 21 ÷ 3 = 7.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 7 × (-3) = (-21)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "21",
@@ -5050,6 +5503,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 35 ÷ 7 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-7) = (-35)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "35",
@@ -5096,6 +5554,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 40 ÷ 10 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-10) = (-40)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "40",
@@ -5142,6 +5605,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 6 ÷ 4 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-4) = 12, then × 6 = 72."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "72",
@@ -5189,6 +5657,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-6) = 54."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "54",
@@ -5235,6 +5708,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 9 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 9 = (-36)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "36",
@@ -5279,6 +5757,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 2 ÷ 4 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-4) = (-8), then × (-2) = 16."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "16",
@@ -5326,6 +5809,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 6 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 6 = (-24)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "6",
@@ -5370,6 +5858,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 120 ÷ 15 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-15) = (-120)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "120",
@@ -5414,6 +5907,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 9 = 6.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 6 × (-9) = (-54)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "54",
@@ -5462,6 +5960,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 49 ÷ 7 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × 7 = (-49)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "49",
@@ -5506,6 +6009,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 66 ÷ 11 = 6.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 6 × (-11) = (-66)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "66",
@@ -5550,6 +6058,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 6 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-6) = (-48)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "48",
@@ -5596,6 +6109,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 9 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × (-9) = 72."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "72",
@@ -5640,6 +6158,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 88 ÷ 11 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-11) = (-88)."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "88",
@@ -5686,6 +6209,11 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 42 ÷ 6 = 7.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-7) × 6 = (-42)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "6",
@@ -5732,6 +6260,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 45 ÷ 5 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 5 = (-45)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "5",
@@ -5776,6 +6309,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 45 ÷ 9 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-9) = (-45)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "45",
@@ -5822,6 +6360,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 108 ÷ 12 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-12) = (-108)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "108",
@@ -5868,6 +6411,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 3 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 3 = (-12)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "3",
@@ -5914,6 +6462,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 40 ÷ 5 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 5 = (-40)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "5",
@@ -5960,6 +6513,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 6 ÷ 2 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × 2 = (-6), then × 6 = (-36)."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "36",
@@ -6007,6 +6565,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 4 ÷ 4 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-4) = 12, then × 4 = 48."
+        },
         "templateId": "INT-9.03/t-std-three-numbers",
         "numbers": [
           "48",
@@ -6054,6 +6617,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 15 ÷ 3 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 3 = (-15)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "3",
@@ -6100,6 +6668,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 12 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × (-12) = 72."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "72",
@@ -6146,6 +6719,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 6 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 6 = (-36)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "6",
@@ -6190,6 +6768,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 44 ÷ 11 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-11) = (-44)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "44",
@@ -6234,6 +6817,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 55 ÷ 11 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-11) = (-55)."
+        },
         "templateId": "INT-9.03/t-std-big-two-negatives",
         "numbers": [
           "55",
@@ -6280,6 +6868,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 99 ÷ 11 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × (-11) = 99."
+        },
         "templateId": "INT-9.03/t-std-two-digit",
         "numbers": [
           "99",
@@ -6324,6 +6917,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 9 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-9) = (-36)."
+        },
         "templateId": "INT-9.03/t-std-tank",
         "numbers": [
           "36",
@@ -6372,6 +6970,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 4 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 4 = (-16)."
+        },
         "templateId": "INT-9.03/t-std-shared-debt",
         "numbers": [
           "4",
@@ -6420,6 +7023,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 2 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 2 = (-16)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "16",
@@ -6464,6 +7072,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 2 ÷ 4 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-4) = (-8), then × 2 = (-16)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "8",
@@ -6512,6 +7125,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 14 ÷ 7 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 7 = (-14)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "14",
@@ -6556,6 +7174,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 10 ÷ 2 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-2) = (-10)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "2",
@@ -6604,6 +7227,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 5 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 5 = (-20)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "20",
@@ -6648,6 +7276,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 4 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-4) = (-12)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "20",
@@ -6696,6 +7329,11 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 140 ÷ 4 = 35.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-35) × 4 = (-140)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "140",
@@ -6740,6 +7378,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 140 ÷ 35 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-35) = (-140)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "140",
@@ -6786,6 +7429,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-9) = (-81)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "81",
@@ -6832,6 +7480,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 ÷ 3 = 3.",
+          "INT-9.03/s2": "3 minus signs leave the answer negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-3) = 9, then × (-9) = (-81)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "9",
@@ -6878,6 +7531,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 16 ÷ 2 ÷ 2 = 4.",
+          "INT-9.03/s2": "0 minus signs leave the answer positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × 2 = 8, then × 2 = 16."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "8",
@@ -6924,6 +7582,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 12 ÷ 2 = 6.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 6 × (-2) = (-12)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "2",
@@ -6972,6 +7635,11 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 100 ÷ 5 = 20.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-20) × 5 = (-100)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "100",
@@ -7016,6 +7684,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 60 ÷ 20 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-20) = (-60)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "100",
@@ -7064,6 +7737,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 30 ÷ 5 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 5 = (-30)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "30",
@@ -7108,6 +7786,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 42 ÷ 6 = 7.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 7 × (-6) = (-42)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "30",
@@ -7156,6 +7839,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 48 ÷ 6 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 6 = (-48)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "48",
@@ -7202,6 +7890,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 8 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × (-8) = 24."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "8",
@@ -7250,6 +7943,11 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 160 ÷ 4 = 40.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-40) × 4 = (-160)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "160",
@@ -7294,6 +7992,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 80 ÷ 40 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-40) = (-80)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "160",
@@ -7342,6 +8045,11 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 180 ÷ 6 = 30.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-30) × 6 = (-180)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "180",
@@ -7386,6 +8094,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 240 ÷ 30 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-30) = (-240)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "180",
@@ -7434,6 +8147,11 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 150 ÷ 5 = 30.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-30) × 5 = (-150)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "150",
@@ -7478,6 +8196,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 60 ÷ 30 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-30) = (-60)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "150",
@@ -7526,6 +8249,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 6 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 6 = (-36)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "36",
@@ -7570,6 +8298,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 6 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-6) = (-18)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "36",
@@ -7618,6 +8351,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 6 = 12.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-12) × (-6) = 72."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "72",
@@ -7662,6 +8400,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 6 ÷ 2 = 6.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 6 × (-2) = (-12), then × (-6) = 72."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "12",
@@ -7710,6 +8453,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 3 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 3 = (-18)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "18",
@@ -7754,6 +8502,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 6 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-6) = (-18)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "18",
@@ -7800,6 +8553,11 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 70 ÷ 7 = 10.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 10 × (-7) = (-70)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "70",
@@ -7846,6 +8604,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 70 ÷ 7 ÷ 2 = 5.",
+          "INT-9.03/s2": "3 minus signs leave the answer negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × (-2) = 10, then × (-7) = (-70)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "10",
@@ -7894,6 +8657,11 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 64 ÷ 8 = 8.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-8) × 8 = (-64)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "64",
@@ -7938,6 +8706,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 40 ÷ 8 = 5.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 5 × (-8) = (-40)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "8",
@@ -7984,6 +8757,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 6 = 4.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 4 × (-6) = (-24)."
+        },
         "templateId": "INT-9.03/t-exam-freezer",
         "numbers": [
           "30",
@@ -8030,6 +8808,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 3 = 18.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 18 × (-3) = (-54)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "54",
@@ -8076,6 +8859,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 3 ÷ 3 = 6.",
+          "INT-9.03/s2": "3 minus signs leave the answer negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × (-3) = 18, then × (-3) = (-54)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "18",
@@ -8124,6 +8912,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 72 ÷ 8 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 8 = (-72)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "72",
@@ -8168,6 +8961,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-9) = (-81)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "9",
@@ -8216,6 +9014,11 @@
           "−45.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 135 ÷ 3 = 45.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-45) × 3 = (-135)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "135",
@@ -8260,6 +9063,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 360 ÷ 45 = 8.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 8 × (-45) = (-360)."
+        },
         "templateId": "INT-9.03/t-exam-fees",
         "numbers": [
           "135",
@@ -8308,6 +9116,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 9 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × (-9) = 36."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "36",
@@ -8352,6 +9165,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 36 ÷ 9 ÷ 2 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-2) = (-4), then × (-9) = 36."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "4",
@@ -8392,6 +9210,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 3 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × (-3) = 18."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "18",
@@ -8438,6 +9261,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 18 ÷ 3 ÷ 2 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × 2 = (-6), then × (-3) = 18."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "6",
@@ -8486,6 +9314,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 9 = (-81)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "81",
@@ -8530,6 +9363,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 81 ÷ 9 = 9.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 9 × (-9) = (-81)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "9",
@@ -8578,6 +9416,11 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 160 ÷ 8 = 20.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-20) × 8 = (-160)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "160",
@@ -8624,6 +9467,11 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 160 ÷ 8 ÷ 4 = 5.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-5) × 4 = (-20), then × 8 = (-160)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "20",
@@ -8672,6 +9520,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 2 = 12.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-12) × 2 = (-24)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "24",
@@ -8716,6 +9569,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 24 ÷ 2 ÷ 4 = 3.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 3 × (-4) = (-12), then × 2 = (-24)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "12",
@@ -8764,6 +9622,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 6 ÷ 3 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 3 = (-6)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "6",
@@ -8808,6 +9671,11 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 4 ÷ 2 = 2.",
+          "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
+          "INT-9.03/s3": "You multiplied back: 2 × (-2) = (-4)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "2",
@@ -8848,6 +9716,11 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 84 ÷ 7 = 12.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-12) × (-7) = 84."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "84",
@@ -8894,6 +9767,11 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 84 ÷ 7 ÷ 2 = 6.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-6) × 2 = (-12), then × (-7) = 84."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "12",
@@ -8942,6 +9820,11 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 = 9.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-9) × 6 = (-54)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "54",
@@ -8988,6 +9871,11 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 54 ÷ 6 ÷ 3 = 3.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-3) × 3 = (-9), then × 6 = (-54)."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "9",
@@ -9036,6 +9924,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 5 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × (-5) = 20."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "20",
@@ -9082,6 +9975,11 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 5 ÷ 2 = 2.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-2) × 2 = (-4), then × (-5) = 20."
+        },
         "templateId": "INT-9.03/t-exam-divide-again",
         "numbers": [
           "4",
@@ -9130,6 +10028,11 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.03/s1": "You divided the sizes: 20 ÷ 5 = 4.",
+          "INT-9.03/s2": "One minus sign, so the answer is negative.",
+          "INT-9.03/s3": "You multiplied back: (-4) × 5 = (-20)."
+        },
         "templateId": "INT-9.03/t-exam-use-answer",
         "numbers": [
           "20",
