@@ -10,17 +10,20 @@
     {
       "id": "POW-9.04/s1",
       "label": "Check the bases are the same",
-      "prereq": null
+      "prereq": null,
+      "why": "You checked whether the bases were the same first."
     },
     {
       "id": "POW-9.04/s2",
       "label": "Add the indices (a letter on its own has index 1)",
-      "prereq": "POW-9.03"
+      "prereq": "POW-9.03",
+      "why": "You added the indices instead of multiplying them."
     },
     {
       "id": "POW-9.04/s3",
       "label": "Keep the base. Multiply any numbers in front.",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You kept the base the same."
     }
   ],
   "iDo": {

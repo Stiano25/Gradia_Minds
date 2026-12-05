@@ -94,7 +94,8 @@ function parseSteps(body, nodeId) {
     if (cells.length < 4 || !cells[1].startsWith(`${nodeId}/s`)) continue;
     const down = strip(cells[3]);
     const m = /^stay\b/i.test(down) ? null : down.match(/[A-Z]+-[\w.-]+/);
-    steps.push({ id: cells[1], label: strip(cells[2]), prereq: m ? m[0] : null });
+    const why = cells[4] ? strip(cells[4]) : '';
+    steps.push({ id: cells[1], label: strip(cells[2]), prereq: m ? m[0] : null, why: why || null });
   }
   return steps;
 }
@@ -255,6 +256,26 @@ function keysFor(bundle) {
 // ---------- validation ----------
 function must(cond, msg) { if (!cond) throw new Error(msg); }
 const isStr = (x) => typeof x === 'string' && x.length > 0;
+
+// ---------- step "why" line (shown on a right answer) ----------
+// Only the named placeholders are allowed. A numbered placeholder is only valid when that
+// position can always be filled, i.e. its number is no larger than the smallest numbers.length
+// among the node's questions. `minLen` is Infinity when there are no questions (nothing to fill).
+const WHY_PLACEHOLDER = /\{[^}]*\}/g;
+function validateStepWhy(why, minLen, id, sid) {
+  must(why.length >= 3 && why.length <= 120, `${id}: step ${sid} why must be 3..120 characters (got ${why.length})`);
+  for (const t of why.match(WHY_PLACEHOLDER) || []) {
+    must(/^\{n[1-4]\}$/.test(t) || t === '{answer}', `${id}: step ${sid} why has unknown placeholder ${t}`);
+  }
+  for (let k = 1; k <= 4; k++) {
+    if (why.includes(`{n${k}}`)) must(k <= minLen, `${id}: step ${sid} why uses {n${k}} but a question has only ${minLen} number(s)`);
+  }
+}
+function minNumbersLength(b) {
+  let min = Infinity;
+  for (const band of BAND_NAMES) for (const q of b.bands?.[band] || []) min = Math.min(min, (q.numbers || []).length);
+  return min;
+}
 // ---------- tile lesson style (see concept-brain/gold-lessons/UNDERSTAND-FIRST-SCREENS.md) ----------
 const MAX_WORDS = 12; // an instruction line is about 8 words; more than this is a paragraph
 const RESERVED_TARGETS = ['tiles', 'tile-last']; // tiles on a build or join screen
@@ -389,7 +410,12 @@ export function validateBundle(b, warnings = []) {
   must(b.prereqNodeId === null || isStr(b.prereqNodeId), `${id}: bad prereqNodeId`);
   must(b.prereqTitle === null || isStr(b.prereqTitle), `${id}: bad prereqTitle`);
   must(Array.isArray(b.steps) && b.steps.length >= 3, `${id}: steps`);
-  b.steps.forEach((s) => must(isStr(s.id) && isStr(s.label) && (s.prereq === null || isStr(s.prereq)), `${id}: bad step ${s.id}`));
+  const minLen = minNumbersLength(b);
+  b.steps.forEach((s) => {
+    must(isStr(s.id) && isStr(s.label) && (s.prereq === null || isStr(s.prereq)), `${id}: bad step ${s.id}`);
+    must(s.why === null || s.why === undefined || typeof s.why === 'string', `${id}: step ${s.id} why must be a string or null`);
+    if (typeof s.why === 'string') validateStepWhy(s.why, minLen, id, s.id);
+  });
   must(isStr(b.iDo?.heading) && Array.isArray(b.iDo.lines) && b.iDo.lines.length > 0, `${id}: iDo`);
   b.iDo.lines.forEach((l) => must(['say', 'work', 'result'].includes(l.kind) && isStr(l.text), `${id}: iDo line`));
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);

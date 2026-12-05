@@ -5,12 +5,12 @@ Family: Fractions (FRAC) · Level 7.02 · Hard prerequisites: FRAC-7.01 (compare
 **Why this node:** it is the first place fractions need a common denominator, the root of the most famous wrong answer in the family (adding tops and bottoms), and the template for subtract (7.03) and the later combined-operations nodes (8.02, 8.03).
 
 ## Step boxes
-| ID | Step | If it fails, step down to |
-|---|---|---|
-| FRAC-7.02/s1 | Find a common denominator (LCM of the denominators) | WHL-7.15 |
-| FRAC-7.02/s2 | Rewrite each fraction with it (same number on top and bottom) | FRAC-7.01 |
-| FRAC-7.02/s3 | Add the tops. Keep the bottom. | stay (FRAC-7.02) |
-| FRAC-7.02/s4 | Simplify; turn improper into mixed. For mixed numbers: add wholes and fractions separately, then carry. | ROOT-mixed-numbers-to-improper-fractions |
+| ID | Step | If it fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.02/s1 | Find a common denominator (LCM of the denominators) | WHL-7.15 | You found a common denominator for the fractions. |
+| FRAC-7.02/s2 | Rewrite each fraction with it (same number on top and bottom) | FRAC-7.01 | You rewrote each fraction with the common denominator. |
+| FRAC-7.02/s3 | Add the tops. Keep the bottom. | stay (FRAC-7.02) | You added the tops and kept the bottom. |
+| FRAC-7.02/s4 | Simplify; turn improper into mixed. For mixed numbers: add wholes and fractions separately, then carry. | ROOT-mixed-numbers-to-improper-fractions | You simplified the answer into its simplest form. |
 
 ## I do
 **Example A: 1/2 + 1/3**

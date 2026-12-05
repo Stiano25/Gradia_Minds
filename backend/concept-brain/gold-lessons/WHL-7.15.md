@@ -5,12 +5,12 @@ Family: Whole numbers and factors (WHL) · Level 7.15 · Hard prerequisite: WHL-
 **Why this node for the family:** it is a step-by-step procedure on top of a prerequisite (prime factorisation), has a famous wrong answer (the product), and its twin WHL-7.14 (GCD) can be generated from it by flipping one step. Most WHL nodes are either "rule + test" (divisibility) or "procedure" (this one).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.15/s1 | Write each number as a product of primes (index form) | WHL-7.13 |
-| WHL-7.15/s2 | List every prime that appears in any number | WHL-7.13 |
-| WHL-7.15/s3 | For each prime, keep its **highest** power | stay (WHL-7.15) |
-| WHL-7.15/s4 | Multiply the kept powers | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.15/s1 | Write each number as a product of primes (index form) | WHL-7.13 | You wrote the number as a product of primes. |
+| WHL-7.15/s2 | List every prime that appears in any number | WHL-7.13 | You listed every prime that appears in the numbers. |
+| WHL-7.15/s3 | For each prime, keep its **highest** power | stay (WHL-7.15) | You kept the highest power of each prime. |
+| WHL-7.15/s4 | Multiply the kept powers | ROOT-multiplication-facts | You multiplied the kept powers to get the LCM. |
 
 ## I do
 **Example A (plain): Find the LCM of 12 and 18.**

@@ -10,17 +10,20 @@
     {
       "id": "INT-9.02/s1",
       "label": "Multiply the sizes, ignoring signs",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the sizes, ignoring the signs."
     },
     {
       "id": "INT-9.02/s2",
       "label": "Decide the sign: same signs give +, different signs give −",
-      "prereq": null
+      "prereq": null,
+      "why": "You chose the right sign for the answer."
     },
     {
       "id": "INT-9.02/s3",
       "label": "Write the answer with its sign",
-      "prereq": "INT-9.01"
+      "prereq": "INT-9.01",
+      "why": "You wrote the answer with its sign."
     }
   ],
   "iDo": {

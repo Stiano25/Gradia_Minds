@@ -6,6 +6,8 @@ export interface PlayerStep {
   id: string
   label: string
   prereq: string | null
+  /** One line shown on a right answer: what the learner did. May hold {answer} and {n1}..{n4}. */
+  why?: string | null
 }
 
 export interface IDoLine {

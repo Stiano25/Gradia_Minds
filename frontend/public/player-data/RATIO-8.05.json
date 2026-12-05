@@ -10,22 +10,26 @@
     {
       "id": "RATIO-8.05/s1",
       "label": "Add the ratio numbers to get the total number of parts",
-      "prereq": "RATIO-8.02"
+      "prereq": "RATIO-8.02",
+      "why": "You added the ratio numbers to find the total parts."
     },
     {
       "id": "RATIO-8.05/s2",
       "label": "Divide the quantity by the parts: the value of one part",
-      "prereq": "ROOT-long-division"
+      "prereq": "ROOT-long-division",
+      "why": "You divided the quantity by the parts to get one part."
     },
     {
       "id": "RATIO-8.05/s3",
       "label": "Multiply one part by each ratio number",
-      "prereq": "FRAC-7.04"
+      "prereq": "FRAC-7.04",
+      "why": "You multiplied one part by each ratio number."
     },
     {
       "id": "RATIO-8.05/s4",
       "label": "Check the shares add up to the quantity",
-      "prereq": null
+      "prereq": null,
+      "why": "You checked that the shares added up to the total."
     }
   ],
   "iDo": {

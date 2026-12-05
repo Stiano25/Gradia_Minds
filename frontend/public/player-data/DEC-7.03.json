@@ -10,22 +10,26 @@
     {
       "id": "DEC-7.03/s1",
       "label": "Ignore the points; multiply as whole numbers",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the digits as whole numbers."
     },
     {
       "id": "DEC-7.03/s2",
       "label": "Count the decimal places in both numbers and add them",
-      "prereq": "DEC-7.01"
+      "prereq": "DEC-7.01",
+      "why": "You counted the decimal places in both numbers."
     },
     {
       "id": "DEC-7.03/s3",
       "label": "Put that many decimal places in the answer",
-      "prereq": "DEC-7.02"
+      "prereq": "DEC-7.02",
+      "why": "You put the decimal point in the right place."
     },
     {
       "id": "DEC-7.03/s4",
       "label": "Sense check by rounding",
-      "prereq": null
+      "prereq": null,
+      "why": "You checked the answer by rounding."
     }
   ],
   "iDo": {

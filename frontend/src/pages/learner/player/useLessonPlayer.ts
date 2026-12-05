@@ -838,6 +838,19 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }
 
   /** First-miss feedback: a handwritten note naming what the learner did, with this question's own numbers. */
+  /** The why-line of a step, with the question's numbers filled in. Null when there is none, or a number it needs is missing. */
+  function whyLine(stepId: string | null | undefined, q: { answer: string | null; numbers?: string[] }, n: PlayerNode = node): string | undefined {
+    const raw = stepId ? n.steps.find((x) => x.id === stepId)?.why : null
+    if (!raw) return undefined
+    let ok = true
+    const text = raw.replace(/\{(answer|n[1-4])\}/g, (_m, k: string) => {
+      const v = k === 'answer' ? q.answer : q.numbers?.[Number(k.slice(1)) - 1]
+      if (!v) ok = false
+      return v ?? ''
+    })
+    return ok ? text : undefined
+  }
+
   /** "So close!" feedback for a slip the marker spotted. */
   function closeFeedback(c: CloseSlip, input: string): Feedback {
     return { kind: 'close', text: c.hint, hint: c.hint, picture: c.picture, wrote: input, slip: c.range }
@@ -1193,7 +1206,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       if (res.status === 'correct') {
         recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'correct', mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
-        return set({ feedback: { kind: 'correct', text: 'Yes, that is right.' }, locked: true })
+        return set({ feedback: { kind: 'correct', text: 'Yes, that is right.', why: whyLine(item.stepId, item) }, locked: true })
       }
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
@@ -1239,12 +1252,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           recordRound('node', slot.nodeId, q, band, s.input, 'correct', null, null)
           return set({
             round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
-            feedback: { kind: 'correct', text: 'Correct.' },
+            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(q.distractors[0]?.failingStep, q, qNode) },
             locked: true,
           })
         }
         recordRound(slot.kind, slot.nodeId, q, band, s.input, 'correct', null, null)
-        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.' }, locked: true })
+        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(q.distractors[0]?.failingStep, q, qNode) }, locked: true })
       }
 
       const miss = findMiss(s.input, q, qNode)

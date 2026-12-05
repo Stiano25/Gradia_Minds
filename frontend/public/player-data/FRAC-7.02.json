@@ -10,22 +10,26 @@
     {
       "id": "FRAC-7.02/s1",
       "label": "Find a common denominator (LCM of the denominators)",
-      "prereq": "WHL-7.15"
+      "prereq": "WHL-7.15",
+      "why": "You found a common denominator for the fractions."
     },
     {
       "id": "FRAC-7.02/s2",
       "label": "Rewrite each fraction with it (same number on top and bottom)",
-      "prereq": "FRAC-7.01"
+      "prereq": "FRAC-7.01",
+      "why": "You rewrote each fraction with the common denominator."
     },
     {
       "id": "FRAC-7.02/s3",
       "label": "Add the tops. Keep the bottom.",
-      "prereq": null
+      "prereq": null,
+      "why": "You added the tops and kept the bottom."
     },
     {
       "id": "FRAC-7.02/s4",
       "label": "Simplify; turn improper into mixed. For mixed numbers: add wholes and fractions separately, then carry.",
-      "prereq": "ROOT-mixed-numbers-to-improper-fractions"
+      "prereq": "ROOT-mixed-numbers-to-improper-fractions",
+      "why": "You simplified the answer into its simplest form."
     }
   ],
   "iDo": {

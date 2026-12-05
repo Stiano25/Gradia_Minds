@@ -11,7 +11,7 @@ Family: <family name> (<CODE>) · Level <grade.order> · Hard prerequisites: <id
 Prerequisites and band numbers come from `concept-brain/edges.json` and `nodes.json`, not from memory.
 
 ## Sections
-1. `## Step boxes`: table `| ID | Step the learner types | If this step fails, step down to |`. IDs are `NODE-ID/s1`, `s2`, ... (3 to 5 steps, consecutive). Step-down is a real node ID from `nodes.json` (a prerequisite, a sibling or a `ROOT-...` stub) or `stay (NODE-ID)`.
+1. `## Step boxes`: table `| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |`. IDs are `NODE-ID/s1`, `s2`, ... (3 to 5 steps, consecutive). Step-down is a real node ID from `nodes.json` (a prerequisite, a sibling or a `ROOT-...` stub) or `stay (NODE-ID)`. The Why line is one plain sentence, past tense ("You added the indices"), 14 words or fewer, saying what the learner did (not what to do). It may use `{n1}`..`{n4}` (the prompt's numbers in order) or `{answer}` (the right answer); use a numbered placeholder only when that position means the same in every template, otherwise use `{answer}` or no placeholder.
 2. `## I do`: **Example A** (plain, clear) and **Example B** (one layer harder: mixed numbers, letters, three numbers, a word question). Numbered lines, one reveal each. Example A contains one crossed-out common mistake as `~~wrong working~~ (margin note: "one line, plain")`. The note must let the learner sense-check, not just say "wrong".
 3. `## You do (check) — typed`: one question, `Answer: **x**` and what the code accepts. The wrong answers in the mistake map must come from this question's numbers.
 4. `## We do`: 2 or 3 guided questions, each aimed at a step (say which), with answers.

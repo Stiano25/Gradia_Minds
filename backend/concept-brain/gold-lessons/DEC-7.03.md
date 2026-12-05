@@ -5,12 +5,12 @@ Family: Decimals (DEC) · Level 7.03 · Hard prerequisite: DEC-7.02 (multiply a 
 **Why this node:** the decimal-point rule has a common wrong answer (0.4 × 0.3 = 1.2), it has a strong visual (the hundredths grid) and a built-in sense check, and it brings the first word-question colour marks (rate and given amount). Division (7.05) and combined operations (8.07) build on it.
 
 ## Step boxes
-| ID | Step | If it fails, step down to |
-|---|---|---|
-| DEC-7.03/s1 | Ignore the points; multiply as whole numbers | ROOT-multiplication-facts |
-| DEC-7.03/s2 | Count the decimal places in **both** numbers and add them | DEC-7.01 |
-| DEC-7.03/s3 | Put that many decimal places in the answer | DEC-7.02 |
-| DEC-7.03/s4 | Sense check by rounding | stay (DEC-7.03) |
+| ID | Step | If it fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-7.03/s1 | Ignore the points; multiply as whole numbers | ROOT-multiplication-facts | You multiplied the digits as whole numbers. |
+| DEC-7.03/s2 | Count the decimal places in **both** numbers and add them | DEC-7.01 | You counted the decimal places in both numbers. |
+| DEC-7.03/s3 | Put that many decimal places in the answer | DEC-7.02 | You put the decimal point in the right place. |
+| DEC-7.03/s4 | Sense check by rounding | stay (DEC-7.03) | You checked the answer by rounding. |
 
 ## I do
 **Example A: 0.4 × 0.3**

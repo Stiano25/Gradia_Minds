@@ -5,11 +5,11 @@ Family: Powers and roots (POW) · Level 9.04 · Hard prerequisite: POW-9.03 (wri
 **Why this node:** the first index law, with the family's top mistake (a³ × a² = a⁶). It is the algebra-style template for the other laws (9.05, 9.06), and the jump from numbers to letters happens here.
 
 ## Step boxes
-| ID | Step | If it fails, step down to |
-|---|---|---|
-| POW-9.04/s1 | Check the bases are the same | stay (POW-9.04) |
-| POW-9.04/s2 | Add the indices (a letter on its own has index 1) | POW-9.03 |
-| POW-9.04/s3 | Keep the base. Multiply any numbers in front. | ROOT-multiplication-facts |
+| ID | Step | If it fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.04/s1 | Check the bases are the same | stay (POW-9.04) | You checked whether the bases were the same first. |
+| POW-9.04/s2 | Add the indices (a letter on its own has index 1) | POW-9.03 | You added the indices instead of multiplying them. |
+| POW-9.04/s3 | Keep the base. Multiply any numbers in front. | ROOT-multiplication-facts | You kept the base the same. |
 
 ## I do
 **Example A: 2³ × 2⁴**

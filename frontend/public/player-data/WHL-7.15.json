@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.15/s1",
       "label": "Write each number as a product of primes (index form)",
-      "prereq": "WHL-7.13"
+      "prereq": "WHL-7.13",
+      "why": "You wrote the number as a product of primes."
     },
     {
       "id": "WHL-7.15/s2",
       "label": "List every prime that appears in any number",
-      "prereq": "WHL-7.13"
+      "prereq": "WHL-7.13",
+      "why": "You listed every prime that appears in the numbers."
     },
     {
       "id": "WHL-7.15/s3",
       "label": "For each prime, keep its highest power",
-      "prereq": null
+      "prereq": null,
+      "why": "You kept the highest power of each prime."
     },
     {
       "id": "WHL-7.15/s4",
       "label": "Multiply the kept powers",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the kept powers to get the LCM."
     }
   ],
   "iDo": {
