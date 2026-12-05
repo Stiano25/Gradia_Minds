@@ -6,7 +6,7 @@ import { LessonScreen } from '@/components/learner/home/LessonScreen'
 import { prefersReducedMotion } from '@/components/learner/home/FrameContext'
 import { LAPTOP_QUERY, type HomeLesson, type HomeView } from '@/components/learner/home/homeData'
 import { Arriving, EmptyPage, Piece, ProblemPage, ResumeBlock } from '@/components/learner/states/States'
-import { clearResume } from '@/pages/learner/player/useLessonPlayer'
+import { clearResume } from '@/pages/learner/player/resumeStore'
 
 export type { NextTaskPayload, NextTaskResponse, NextNodeTask } from '@/components/learner/home/homeData'
 

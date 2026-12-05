@@ -1,4 +1,5 @@
 import type { LearnerNodeCatalog } from '@/lib/api'
+import { peekResume } from '@/pages/learner/player/resumeStore'
 
 export type NextTaskPayload = {
   lessonId: string
@@ -164,8 +165,10 @@ export function toHomeLesson(
       idx === 0 &&
       siblings.length > 0 &&
       siblings.every((l) => !l.mastered && !l.inProgress)
+    // A saved stopping point on this phone means the lesson was started: resume it at its real step.
+    const saved = peekResume(data.nodeId)
     const status: HomeStatus =
-      data.reason === 'continue' ? 'half' : first ? 'first' : topicStart ? 'topic' : 'next'
+      data.reason === 'continue' || saved ? 'half' : first ? 'first' : topicStart ? 'topic' : 'next'
     const kicker =
       status === 'first'
         ? ['Your first lesson', family].filter(Boolean).join(' · ')
@@ -178,7 +181,7 @@ export function toHomeLesson(
       href,
       kicker,
       minutes: data.estimatedMinutes ?? null,
-      at: 0,
+      at: saved ? (saved.step - 1) * 4 : 0,
       ...copyFor(status, title, family),
     }
   }

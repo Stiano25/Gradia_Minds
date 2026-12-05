@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
+import { RESUME_VERSION, clearResume, resumeKey } from './resumeStore'
 import { usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
@@ -12,6 +13,7 @@ import { recordRoundCheckin } from './checkinQueue'
 import { planRound, recordPractised, scoreRoundAnswer } from './roundPlan'
 import type { RoundSlot, SlotKind, PractisedLesson } from './roundPlan'
 
+export { clearResume }
 export type Phase = 'intro' | 'iDo' | 'hardestLine' | 'youDo' | 'confirm' | 'weDo' | 'practice' | 'round' | 'summary' | 'stepDown'
 
 export interface Feedback {
@@ -240,21 +242,9 @@ interface PendingYouDo {
 }
 
 // ---- Resume after refresh: this device only, never sent anywhere ----
-const RESUME_VERSION = 3
 const RESUME_PHASES: Phase[] = ['iDo', 'hardestLine', 'youDo', 'confirm', 'weDo', 'practice', 'round', 'stepDown']
 
 type RoundSnap = Omit<RoundState, 'current' | 'qs'> & { currentId: string | null; qIds: string[] }
-
-function resumeKey(nodeId: string): string {
-  let uid = 'anon'
-  try {
-    const id = useAuthStore.getState().user?.id
-    if (id !== undefined && id !== null) uid = String(id)
-  } catch {
-    /* ignore */
-  }
-  return `gradia-resume:v${RESUME_VERSION}:${uid}:${nodeId}`
-}
 
 /** Changes when the lesson content changes, so an old snapshot is ignored. */
 function nodeSig(node: PlayerNode): string {
@@ -266,14 +256,6 @@ function nodeSig(node: PlayerNode): string {
     BANDS.map((b) => (node.bands[b] ?? []).map((q) => q.id).join(',')).join('/'),
     node.youDoCheck.prompt,
   ].join('|')
-}
-
-export function clearResume(nodeId: string) {
-  try {
-    localStorage.removeItem(resumeKey(nodeId))
-  } catch {
-    /* ignore */
-  }
 }
 
 function writeResume(node: PlayerNode, s: S) {
