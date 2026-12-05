@@ -245,6 +245,7 @@ export function SummaryView({
   total,
   steps,
   failedSteps,
+  marks,
   askCheckin,
   onRate,
   onAnother,
@@ -254,6 +255,7 @@ export function SummaryView({
   maxBand: keyof typeof BAND_LABEL | null
   steps: PlayerStep[]
   missCounts: Record<string, number>
+  marks?: ('right' | 'wrong')[]
   failedSteps: string[]
   /** Show the "How was this round?" question instead of the primary button. */
   askCheckin: boolean
@@ -266,6 +268,7 @@ export function SummaryView({
     <RoundDoneStage
       score={score}
       total={total}
+      marks={marks}
       practiseStepNo={firstFailed !== undefined ? firstFailed + 1 : null}
       askCheckin={askCheckin}
       onRate={onRate}
@@ -798,6 +801,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           maxBand={p.round ? p.round.maxBand : null}
           steps={node.steps}
           missCounts={p.round?.missCounts ?? {}}
+          marks={p.round?.marks}
           failedSteps={failedSteps}
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}

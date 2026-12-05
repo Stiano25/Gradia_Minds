@@ -70,6 +70,8 @@ export interface RoundState {
   stepDownShown: boolean
   qs: PQ[]
   worstMiss: number
+  /** One mark per counted question, in the order asked: right first try, or not. */
+  marks: ('right' | 'wrong')[]
 }
 
 interface Saved {
@@ -81,6 +83,12 @@ interface Saved {
 }
 
 const ROUND_SIZE = 5
+
+/** Add a question's mark when it counts toward the score (first try only). */
+function addMark(marks: ('right' | 'wrong')[] | undefined, sc: { score: number; total: number }): ('right' | 'wrong')[] {
+  const m = marks ?? []
+  return sc.total > 0 ? [...m, sc.score > 0 ? 'right' : 'wrong'] : m
+}
 const storageKey = (id: string) => `gradia-player:${id}`
 
 function loadSaved(id: string): Saved | null {
@@ -369,6 +377,7 @@ function readResume(node: PlayerNode): Partial<S> | null {
       const extraPicks = rs.extraPicks && typeof rs.extraPicks === 'object' ? (rs.extraPicks as RoundState['extraPicks']) : {}
       round = {
         ...rs,
+        marks: Array.isArray(rs.marks) ? rs.marks : [],
         plan,
         extraPicks,
         current,
@@ -951,6 +960,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       attempt: 0,
       status: 'asking',
       failedSteps: [],
+      marks: [],
       missCounts: {},
       maxBand: pick.band,
       lastTemplate: pick.q.templateId ?? null,
@@ -1236,13 +1246,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           }
           recordRound('node', slot.nodeId, q, band, s.input, 'correct', null, null)
           return set({
-            round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, band: nb, streak, missStreak: 0 },
+            round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
             feedback: { kind: 'correct', text: 'Correct.' },
             locked: true,
           })
         }
         recordRound(slot.kind, slot.nodeId, q, band, s.input, 'correct', null, null)
-        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total }, feedback: { kind: 'correct', text: 'Correct.' }, locked: true })
+        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.' }, locked: true })
       }
 
       const miss = findMiss(s.input, q, qNode)
@@ -1254,14 +1264,14 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           // counts once in the total.
           const scForm = scoreRoundAnswer(slot.kind, r.attempt, 'wrong_form')
           recordRound(slot.kind, slot.nodeId, q, band, s.input, 'wrong_form', d?.mistakeId ?? null, d?.failingStep ?? null)
-          return set({ round: { ...r, attempt: 1, score: r.score + scForm.score, total: r.total + scForm.total }, feedback: fb, input: '' })
+          return set({ round: { ...r, attempt: 1, score: r.score + scForm.score, total: r.total + scForm.total, marks: addMark(r.marks, scForm) }, feedback: fb, input: '' })
         }
         if (isExtra) {
           // Extra questions never change the difficulty band, step boxes or stepMisses.
           const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
           tally(qNode.nodeId, true)
           recordRound(slot.kind, slot.nodeId, q, band, s.input, 'wrong', d?.mistakeId ?? null, d?.failingStep ?? null)
-          return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total }, feedback: fb, input: '' })
+          return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total, marks: addMark(r.marks, scWrong) }, feedback: fb, input: '' })
         }
         const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
         const nb = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
@@ -1279,7 +1289,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
             lastMissStep: miss?.stepId ?? null,
             score: r.score + scWrong.score,
-            total: r.total + scWrong.total,
+            total: r.total + scWrong.total, marks: addMark(r.marks, scWrong),
           },
           feedback: fb,
           activeStep: miss?.stepId ?? null,

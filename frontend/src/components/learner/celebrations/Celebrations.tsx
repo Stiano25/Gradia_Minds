@@ -105,6 +105,8 @@ const ROUND_HEAD: Record<RoundTier, string> = { strong: 'Strong round!', mixed: 
 export interface RoundDoneProps {
   score: number
   total: number
+  /** Real result of each counted question in the order asked. When missing, right ones show first, then wrong. */
+  marks?: ('right' | 'wrong')[]
   /** 1-based number of the first step that needed practice, when known. */
   practiseStepNo?: number | null
   /** Show "How was this round?" instead of the primary button. */
@@ -118,7 +120,7 @@ export interface RoundDoneProps {
   onBack: () => void
 }
 
-export function RoundDoneStage({ score, total, practiseStepNo, askCheckin = false, onRate, onPrimary, onShowAgain, onBack }: RoundDoneProps) {
+export function RoundDoneStage({ score, total, marks: realMarks, practiseStepNo, askCheckin = false, onRate, onPrimary, onShowAgain, onBack }: RoundDoneProps) {
   const tier = roundTier(score, total)
   const line =
     tier === 'strong'
@@ -130,7 +132,7 @@ export function RoundDoneStage({ score, total, practiseStepNo, askCheckin = fals
         : "You're getting there. Let's look at the idea again first."
   const primary = tier === 'strong' ? 'Next step' : tier === 'mixed' ? (practiseStepNo ? `Practise step ${practiseStepNo}` : 'Practise again') : 'Show me again'
   const wrong = Math.max(0, total - score)
-  const marks: AnswerStatus[] = [...Array<AnswerStatus>(Math.min(score, total)).fill('right'), ...Array<AnswerStatus>(wrong).fill('wrong')]
+  const marks: AnswerStatus[] = realMarks && realMarks.length === total ? realMarks : [...Array<AnswerStatus>(Math.min(score, total)).fill('right'), ...Array<AnswerStatus>(wrong).fill('wrong')]
   const content = (
     <div className="cel" role="dialog" aria-modal="true" aria-label={ROUND_HEAD[tier]}>
       <div className={`cel-wn a cel-rd${tier === 'tough' ? ' cel-calm' : ''}`}>
