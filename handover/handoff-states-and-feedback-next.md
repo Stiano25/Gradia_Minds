@@ -38,3 +38,8 @@ Preview states live in frontend/src/pages/dev/PlayerPreview.tsx. Screenshots: ha
 
 ## Notes overlap fix
 Commits 9f977ec and 600fc8f (Notes.tsx): notes placed in the stage own pixels so auto-fit zoom cannot push them onto digits; later notes and arrows avoid earlier arrows. Re-check on real lessons (INT-9.02 screen 8) at 360x640, 385x629, 390x844 and 1280x800 in the next thread.
+
+## Update (later thread)
+- Done and pushed: answer-queue saving signal (mark while sending, strip when a send fails); real per-question round results in the star; next-lesson row on the database lesson win screen (catalog recommended lesson, else next unfinished in the family); unused code cleanup. Fit-check: 21 states passed, runner: handover/ui-redesign/run-fit-each.sh.
+- Still waiting on decisions: so-close detector, why-lines, resume step. Notes fix on real INT-9.02 screen 8 still not checked (needs a signed-in browser and taps through screens 1 to 7).
+- Not done: next-lesson row for the lesson player (lesson-player win has no next data), in-browser check of all of the above.
