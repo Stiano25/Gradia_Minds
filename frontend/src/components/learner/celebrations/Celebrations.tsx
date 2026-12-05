@@ -106,7 +106,7 @@ export interface RoundDoneProps {
   score: number
   total: number
   /** Real result of each counted question in the order asked. When missing, right ones show first, then wrong. */
-  marks?: ('right' | 'wrong')[]
+  marks?: ('right' | 'wrong' | 'close')[]
   /** 1-based number of the first step that needed practice, when known. */
   practiseStepNo?: number | null
   /** Show "How was this round?" instead of the primary button. */

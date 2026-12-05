@@ -74,7 +74,7 @@ export interface RoundState {
   qs: PQ[]
   worstMiss: number
   /** One mark per counted question, in the order asked: right first try, or not. */
-  marks: ('right' | 'wrong')[]
+  marks: ('right' | 'wrong' | 'close')[]
 }
 
 interface Saved {
@@ -88,9 +88,9 @@ interface Saved {
 const ROUND_SIZE = 5
 
 /** Add a question's mark when it counts toward the score (first try only). */
-function addMark(marks: ('right' | 'wrong')[] | undefined, sc: { score: number; total: number }): ('right' | 'wrong')[] {
+function addMark(marks: ('right' | 'wrong' | 'close')[] | undefined, sc: { score: number; total: number }, close = false): ('right' | 'wrong' | 'close')[] {
   const m = marks ?? []
-  return sc.total > 0 ? [...m, sc.score > 0 ? 'right' : 'wrong'] : m
+  return sc.total > 0 ? [...m, sc.score > 0 ? 'right' : close ? 'close' : 'wrong'] : m
 }
 const storageKey = (id: string) => `gradia-player:${id}`
 
@@ -1300,7 +1300,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
           tally(qNode.nodeId, true)
           recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, d?.mistakeId ?? null, d?.failingStep ?? null, wrongSlip)
-          return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total, marks: addMark(r.marks, scWrong) }, feedback: fb, input: '' })
+          return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total, marks: addMark(r.marks, scWrong, !!res.close) }, feedback: fb, input: '' })
         }
         const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
         const nb = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
@@ -1318,7 +1318,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
             missCounts: miss?.stepId ? bumpStep(miss.stepId, r.missCounts) : r.missCounts,
             lastMissStep: miss?.stepId ?? null,
             score: r.score + scWrong.score,
-            total: r.total + scWrong.total, marks: addMark(r.marks, scWrong),
+            total: r.total + scWrong.total, marks: addMark(r.marks, scWrong, !!res.close),
           },
           feedback: fb,
           activeStep: miss?.stepId ?? null,

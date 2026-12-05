@@ -255,7 +255,7 @@ export function SummaryView({
   maxBand: keyof typeof BAND_LABEL | null
   steps: PlayerStep[]
   missCounts: Record<string, number>
-  marks?: ('right' | 'wrong')[]
+  marks?: ('right' | 'wrong' | 'close')[]
   failedSteps: string[]
   /** Show the "How was this round?" question instead of the primary button. */
   askCheckin: boolean
