@@ -37,7 +37,8 @@ export type NextNodeTask = {
   familyName?: string | null
   grade?: number | null
   reason?: 'continue' | 'fix_gap' | 'refresh' | 'next_new' | 'none'
-  step?: string | null
+  /** 1, 2 or 3 when the server knows where the learner stopped (answers saved from another phone). */
+  step?: 1 | 2 | 3 | null
   estimatedMinutes?: number | null
   href?: string | null
 }
@@ -166,7 +167,7 @@ export function toHomeLesson(
       siblings.length > 0 &&
       siblings.every((l) => !l.mastered && !l.inProgress)
     // A saved stopping point on this phone means the lesson was started: resume it at its real step.
-    const saved = peekResume(data.nodeId)
+    const saved = peekResume(data.nodeId) ?? (data.step ? { step: data.step } : null)
     const status: HomeStatus =
       data.reason === 'continue' || saved ? 'half' : first ? 'first' : topicStart ? 'topic' : 'next'
     const kicker =

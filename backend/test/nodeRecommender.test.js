@@ -166,3 +166,14 @@ test('controller: a Grade 3 learner still uses the old resolveNextTask path', as
   assert.equal(stub.mock.calls.length, 1);
   assert.deepEqual(stub.mock.calls[0].arguments, ['learner-1', 3]);
 });
+
+test('a continue pick carries the step the learner stopped at, from their saved answers', async () => {
+  const levels = async () => ({ 'DEC-7.03': { level: 0 } });
+  const at = async (phase) => recommendNodeTask('learner-1', 7, { getLevels: levels, getLastPhase: async () => phase });
+
+  assert.equal((await at('you_do_check')).step, 2);
+  assert.equal((await at('we_do')).step, 2);
+  assert.equal((await at('round')).step, 3);
+  assert.equal((await at('something_else')).step, null);
+  assert.equal((await at(null)).step, null);
+});
