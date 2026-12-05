@@ -1,0 +1,1398 @@
+{
+  "nodeId": "DEC-8.05",
+  "seed": 4013899127,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-8.05/s1",
+    "DEC-8.05/s2",
+    "DEC-8.05/s3",
+    "DEC-8.05/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-8.05/m1",
+      "did": "counted decimal places instead of significant figures",
+      "step": "DEC-8.05/s1",
+      "reveals": [
+        "DEC-8.04"
+      ],
+      "feedback": "That is a count of decimal places. A significant figure starts at the first digit that is not zero."
+    },
+    {
+      "id": "DEC-8.05/m2",
+      "did": "kept the right figures but cut off without rounding up",
+      "step": "DEC-8.05/s3",
+      "reveals": [
+        "DEC-8.05"
+      ],
+      "feedback": "Look at the next digit. Is it 5 or more? Then the last figure you kept goes up."
+    },
+    {
+      "id": "DEC-8.05/m3",
+      "did": "kept one figure too many",
+      "step": "DEC-8.05/s2",
+      "reveals": [
+        "DEC-8.05"
+      ],
+      "feedback": "Count again from the first digit that is not zero: you were asked for one fewer figure."
+    },
+    {
+      "id": "DEC-8.05/m4",
+      "did": "lost a zero while writing the answer",
+      "step": "DEC-8.05/s4",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Keep the place value: the zeros at the front (or the end of a whole number) must stay."
+    },
+    {
+      "id": "DEC-8.05/m5",
+      "did": "kept only the first figure",
+      "step": "DEC-8.05/s2",
+      "reveals": [
+        "DEC-8.05"
+      ],
+      "feedback": "Keep every figure you were asked for, not just the first one."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-8.05/q01",
+      "nodeId": "DEC-8.05",
+      "band": "easy",
+      "templateId": "DEC-8.05/t-easy-2sf",
+      "kind": "plain",
+      "wording": "Round to 2 significant figures",
+      "context": null,
+      "params": {
+        "n": 3289,
+        "p": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Round 3.289 to 2 significant figures.",
+          "round": {
+            "nearest": 0.1
+          },
+          "exact": "3.289",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 33,
+              "d": 10
+            },
+            "display": "3.3",
+            "display_sup": "3.3"
+          },
+          "accepted": [
+            "33/10",
+            "3 3/10",
+            "3.3",
+            "3.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 5
+              },
+              "display": "3.2",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 329,
+                "d": 100
+              },
+              "display": "3.29",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q02",
+      "nodeId": "DEC-8.05",
+      "band": "easy",
+      "templateId": "DEC-8.05/t-easy-leading",
+      "kind": "plain",
+      "wording": "Correct to 2 s.f. below 1",
+      "context": null,
+      "params": {
+        "n": 8669,
+        "p": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Give 0.08669 correct to 2 s.f.",
+          "round": {
+            "nearest": 0.001
+          },
+          "exact": "0.08669",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 87,
+              "d": 1000
+            },
+            "display": "0.087",
+            "display_sup": "0.087"
+          },
+          "accepted": [
+            "87/1000",
+            "0.087",
+            "0.0870"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 500
+              },
+              "display": "0.086",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "DEC-8.05/m1",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "DEC-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 87,
+                "d": 100
+              },
+              "display": "0.87",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q03",
+      "nodeId": "DEC-8.05",
+      "band": "easy",
+      "templateId": "DEC-8.05/t-easy-3sf",
+      "kind": "plain",
+      "wording": "Correct to 3 significant figures",
+      "context": null,
+      "params": {
+        "n": 29264,
+        "p": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 2.9264 correct to 3 significant figures.",
+          "round": {
+            "nearest": 0.01
+          },
+          "exact": "2.9264",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 293,
+              "d": 100
+            },
+            "display": "2.93",
+            "display_sup": "2.93"
+          },
+          "accepted": [
+            "293/100",
+            "2 93/100",
+            "2.93",
+            "2.930"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 73,
+                "d": 25
+              },
+              "display": "2.92",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1463,
+                "d": 500
+              },
+              "display": "2.926",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q04",
+      "nodeId": "DEC-8.05",
+      "band": "easy",
+      "templateId": "DEC-8.05/t-easy-hair",
+      "kind": "word",
+      "wording": "Width of a hair to 2 s.f.",
+      "context": "hair",
+      "params": {
+        "n": 619,
+        "p": 5
+      },
+      "stem": "Imagine a scientist measures the width of a hair as 0.00619 m.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the width to 2 significant figures.",
+          "round": {
+            "nearest": 0.0001
+          },
+          "exact": "0.00619",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 31,
+              "d": 5000
+            },
+            "display": "0.0062",
+            "display_sup": "0.0062"
+          },
+          "accepted": [
+            "31/5000",
+            "0.0062",
+            "0.00620"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 10000
+              },
+              "display": "0.0061",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 100
+              },
+              "display": "0.01",
+              "mistakeId": "DEC-8.05/m1",
+              "reveals": [
+                "DEC-8.04"
+              ],
+              "failingStep": "DEC-8.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 500
+              },
+              "display": "0.062",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q05",
+      "nodeId": "DEC-8.05",
+      "band": "standard",
+      "templateId": "DEC-8.05/t-std-3sf",
+      "kind": "plain",
+      "wording": "Correct to 3 significant figures",
+      "context": null,
+      "params": {
+        "n": 944826,
+        "p": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 94.4826 correct to 3 significant figures.",
+          "round": {
+            "nearest": 0.1
+          },
+          "exact": "94.4826",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 189,
+              "d": 2
+            },
+            "display": "94.5",
+            "display_sup": "94.5"
+          },
+          "accepted": [
+            "189/2",
+            "94 1/2",
+            "94.5",
+            "94.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 472,
+                "d": 5
+              },
+              "display": "94.4",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2362,
+                "d": 25
+              },
+              "display": "94.48",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q06",
+      "nodeId": "DEC-8.05",
+      "band": "standard",
+      "templateId": "DEC-8.05/t-std-whole",
+      "kind": "plain",
+      "wording": "Whole number to 3 s.f.",
+      "context": null,
+      "params": {
+        "n": 43870,
+        "p": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 43870 correct to 3 significant figures.",
+          "round": {
+            "nearest": 100
+          },
+          "exact": "43870",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 43900,
+              "d": 1
+            },
+            "display": "43900",
+            "display_sup": "43900"
+          },
+          "accepted": [
+            "43900",
+            "43900.0",
+            "+43900",
+            "43900.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 43800,
+                "d": 1
+              },
+              "display": "43800",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4390,
+                "d": 1
+              },
+              "display": "4390",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40000,
+                "d": 1
+              },
+              "display": "40000",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q07",
+      "nodeId": "DEC-8.05",
+      "band": "standard",
+      "templateId": "DEC-8.05/t-std-county",
+      "kind": "word",
+      "wording": "Road spending to 2 s.f.",
+      "context": "county",
+      "params": {
+        "n": 286136,
+        "p": 0
+      },
+      "stem": "Imagine a county reports that it spent KSh 286136 on roads.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the amount correct to 2 s.f.",
+          "round": {
+            "nearest": 10000
+          },
+          "exact": "286136",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 290000,
+              "d": 1
+            },
+            "display": "290000",
+            "display_sup": "290000"
+          },
+          "accepted": [
+            "290000",
+            "290000.0",
+            "+290000",
+            "290000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 280000,
+                "d": 1
+              },
+              "display": "280000",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 29000,
+                "d": 1
+              },
+              "display": "29000",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 286000,
+                "d": 1
+              },
+              "display": "286000",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q08",
+      "nodeId": "DEC-8.05",
+      "band": "standard",
+      "templateId": "DEC-8.05/t-std-probe",
+      "kind": "word",
+      "wording": "Probe reading to 3 s.f.",
+      "context": "probe",
+      "params": {
+        "n": 40568,
+        "p": 6
+      },
+      "stem": "Imagine a probe times a signal at 0.040568 seconds.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the time correct to 3 significant figures.",
+          "round": {
+            "nearest": 0.0001
+          },
+          "exact": "0.040568",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 203,
+              "d": 5000
+            },
+            "display": "0.0406",
+            "display_sup": "0.0406"
+          },
+          "accepted": [
+            "203/5000",
+            "0.0406",
+            "0.04060"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 2000
+              },
+              "display": "0.0405",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 203,
+                "d": 500
+              },
+              "display": "0.406",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4057,
+                "d": 100000
+              },
+              "display": "0.04057",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q09",
+      "nodeId": "DEC-8.05",
+      "band": "standard",
+      "templateId": "DEC-8.05/t-std-bottle",
+      "kind": "word",
+      "wording": "Bottle volume to 2 s.f.",
+      "context": "bottle",
+      "params": {
+        "n": 989636,
+        "p": 5
+      },
+      "stem": "Imagine a bottle holds 9.89636 litres of juice.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Give the volume to 2 s.f.",
+          "round": {
+            "nearest": 0.1
+          },
+          "exact": "9.89636",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 99,
+              "d": 10
+            },
+            "display": "9.9",
+            "display_sup": "9.9"
+          },
+          "accepted": [
+            "99/10",
+            "9 9/10",
+            "9.9",
+            "9.90"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 5
+              },
+              "display": "9.8",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.05/q10",
+      "nodeId": "DEC-8.05",
+      "band": "exam",
+      "templateId": "DEC-8.05/t-exam-rectangle",
+      "kind": "word",
+      "wording": "Area of a rectangle, then 2 s.f.",
+      "context": "rectangle",
+      "params": {
+        "n": 56478,
+        "p": 4
+      },
+      "stem": "Imagine a rectangle measures 5.6478 cm by 2 cm.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the length correct to 3 significant figures.",
+          "marks": 1,
+          "round": {
+            "nearest": 0.01
+          },
+          "exact": "5.6478",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 113,
+              "d": 20
+            },
+            "display": "5.65",
+            "display_sup": "5.65"
+          },
+          "accepted": [
+            "113/20",
+            "5 13/20",
+            "5.65",
+            "5.650"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 141,
+                "d": 25
+              },
+              "display": "5.64",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 706,
+                "d": 125
+              },
+              "display": "5.648",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence work out the area of the rectangle.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 113,
+              "d": 10
+            },
+            "display": "11.3",
+            "display_sup": "11.3"
+          },
+          "accepted": [
+            "113/10",
+            "11 3/10",
+            "11.3",
+            "11.30"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 282,
+                "d": 25
+              },
+              "display": "11.28",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1412,
+                "d": 125
+              },
+              "display": "11.296",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Write your answer to (b) correct to 2 significant figures.",
+          "marks": 1,
+          "round": {
+            "nearest": 1
+          },
+          "exact": "11.3",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 11,
+              "d": 1
+            },
+            "display": "11",
+            "display_sup": "11"
+          },
+          "accepted": [
+            "11",
+            "11.0",
+            "+11",
+            "11.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 113,
+                "d": 10
+              },
+              "display": "11.3",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "DEC-8.05/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-8.05/q11",
+      "nodeId": "DEC-8.05",
+      "band": "exam",
+      "templateId": "DEC-8.05/t-exam-plain",
+      "kind": "plain",
+      "wording": "The same number to 2 s.f. and to 3 s.f.",
+      "context": null,
+      "params": {
+        "n": 51661,
+        "p": 0
+      },
+      "stem": "The number is 51661.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the number correct to 2 significant figures.",
+          "marks": 1,
+          "round": {
+            "nearest": 1000
+          },
+          "exact": "51661",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 52000,
+              "d": 1
+            },
+            "display": "52000",
+            "display_sup": "52000"
+          },
+          "accepted": [
+            "52000",
+            "52000.0",
+            "+52000",
+            "52000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 51000,
+                "d": 1
+              },
+              "display": "51000",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5200,
+                "d": 1
+              },
+              "display": "5200",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 51700,
+                "d": 1
+              },
+              "display": "51700",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the same number correct to 3 significant figures.",
+          "marks": 1,
+          "round": {
+            "nearest": 100
+          },
+          "exact": "51661",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 51700,
+              "d": 1
+            },
+            "display": "51700",
+            "display_sup": "51700"
+          },
+          "accepted": [
+            "51700",
+            "51700.0",
+            "+51700",
+            "51700.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 51600,
+                "d": 1
+              },
+              "display": "51600",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5170,
+                "d": 1
+              },
+              "display": "5170",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 51660,
+                "d": 1
+              },
+              "display": "51660",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "DEC-8.05/q12",
+      "nodeId": "DEC-8.05",
+      "band": "exam",
+      "templateId": "DEC-8.05/t-exam-newsroom",
+      "kind": "word",
+      "wording": "News line: 3 s.f., then 1 s.f.",
+      "context": "newsroom",
+      "params": {
+        "n": 778523,
+        "p": 0
+      },
+      "stem": "Imagine a news line quotes a county's road spending as KSh 778523.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the amount correct to 3 significant figures.",
+          "marks": 1,
+          "round": {
+            "nearest": 1000
+          },
+          "exact": "778523",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 779000,
+              "d": 1
+            },
+            "display": "779000",
+            "display_sup": "779000"
+          },
+          "accepted": [
+            "779000",
+            "779000.0",
+            "+779000",
+            "779000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 778000,
+                "d": 1
+              },
+              "display": "778000",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 77900,
+                "d": 1
+              },
+              "display": "77900",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 778500,
+                "d": 1
+              },
+              "display": "778500",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write your answer to (a) to 1 significant figure.",
+          "marks": 2,
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "779000",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 800000,
+              "d": 1
+            },
+            "display": "800000",
+            "display_sup": "800000"
+          },
+          "accepted": [
+            "800000",
+            "800000.0",
+            "+800000",
+            "800000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 700000,
+                "d": 1
+              },
+              "display": "700000",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 780000,
+                "d": 1
+              },
+              "display": "780000",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80000,
+                "d": 1
+              },
+              "display": "80000",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-8.05/q13",
+      "nodeId": "DEC-8.05",
+      "band": "exam",
+      "templateId": "DEC-8.05/t-exam-lab",
+      "kind": "word",
+      "wording": "Sample mass: 3 s.f., then four samples",
+      "context": "lab",
+      "params": {
+        "n": 9768,
+        "p": 6
+      },
+      "stem": "Imagine a sample has a mass of 0.009768 g.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the mass correct to 3 significant figures.",
+          "marks": 1,
+          "round": {
+            "nearest": 0.00001
+          },
+          "exact": "0.009768",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 977,
+              "d": 100000
+            },
+            "display": "0.00977",
+            "display_sup": "0.00977"
+          },
+          "accepted": [
+            "977/100000",
+            "0.00977",
+            "0.009770"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 6250
+              },
+              "display": "0.00976",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 977,
+                "d": 10000
+              },
+              "display": "0.0977",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1221,
+                "d": 125000
+              },
+              "display": "0.009768",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence work out the mass of 4 such samples.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 977,
+              "d": 25000
+            },
+            "display": "0.03908",
+            "display_sup": "0.03908"
+          },
+          "accepted": [
+            "977/25000",
+            "0.03908",
+            "0.039080"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 122,
+                "d": 3125
+              },
+              "display": "0.03904",
+              "mistakeId": "DEC-8.05/m2",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 977,
+                "d": 2500
+              },
+              "display": "0.3908",
+              "mistakeId": "DEC-8.05/m4",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1221,
+                "d": 31250
+              },
+              "display": "0.039072",
+              "mistakeId": "DEC-8.05/m3",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

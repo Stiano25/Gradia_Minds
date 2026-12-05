@@ -63,7 +63,7 @@ test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => 
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
 
   assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '8').map((lesson) => lesson.nodeId), [
-    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'RATIO-8.05'
+    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'DEC-8.04', 'DEC-8.05', 'RATIO-8.05'
   ]);
   assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '9').map((lesson) => lesson.nodeId), [
     'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'

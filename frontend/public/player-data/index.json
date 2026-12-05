@@ -6,6 +6,18 @@
     "prereqTitle": "Multiply a decimal by a whole number"
   },
   {
+    "nodeId": "DEC-8.04",
+    "title": "Round to a given number of decimal places",
+    "prereqNodeId": "DEC-7.01",
+    "prereqTitle": "Place value and total value of decimals"
+  },
+  {
+    "nodeId": "DEC-8.05",
+    "title": "Round to a given number of significant figures",
+    "prereqNodeId": "DEC-8.04",
+    "prereqTitle": "Round to a given number of decimal places"
+  },
+  {
     "nodeId": "FRAC-7.02",
     "title": "Add fractions and mixed numbers",
     "prereqNodeId": "FRAC-7.01",
