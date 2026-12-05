@@ -8,8 +8,10 @@ import { masteryConfig } from '../../config/mastery.js';
 
 const TABLE = 'learner_node_answers';
 const PAGE_SIZE = 1000;
+// `slip` ('sign', 'rounding' or 'places') rides along on a 'close' answer so the
+// parent report can count the slips; the mastery logic itself ignores it.
 const COLUMNS =
-  'id,session_id,node_id,question_id,phase,slot,band,is_word_question,result,mistake_id,failing_step_id,round_number,answered_at,received_at';
+  'id,session_id,node_id,question_id,phase,slot,band,is_word_question,result,slip,mistake_id,failing_step_id,round_number,answered_at,received_at';
 
 /**
  * Read every answer for one learner, paged because Supabase returns at most

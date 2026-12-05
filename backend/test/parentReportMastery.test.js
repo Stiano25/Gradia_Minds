@@ -32,12 +32,13 @@ function row(overrides = {}) {
   return { ...defaults, ...overrides };
 }
 
-function nodeRow(nodeId, { session, q, result = 'correct', band = 'easy', day = 0, hour = 0 }) {
+function nodeRow(nodeId, { session, q, result = 'correct', slip = null, band = 'easy', day = 0, hour = 0 }) {
   return row({
     node_id: nodeId,
     session_id: session,
     question_id: q,
     result,
+    slip,
     band,
     phase: 'round',
     slot: 'node',
@@ -251,10 +252,47 @@ test('the output carries no level number, estimate or schedule date', () => {
     ]);
   }
   for (const lesson of report.lessons) {
-    assert.deepEqual(Object.keys(lesson).sort(), ['familyId', 'nodeId', 'stage', 'title']);
+    assert.deepEqual(Object.keys(lesson).sort(), ['familyId', 'nodeId', 'slips', 'stage', 'title']);
+    assert.deepEqual(Object.keys(lesson.slips).sort(), ['rounding', 'sign', 'total']);
   }
   assert.ok(report.focus);
   assert.deepEqual(Object.keys(report.focus).sort(), ['familyId', 'familyName', 'isGap', 'key', 'kind', 'name']);
+});
+
+test('slips: close answers are counted by kind for their node', () => {
+  const rows = [
+    nodeRow('FRAC-7.02', { session: 's1', q: 'q1', result: 'correct', day: 0, hour: 0 }),
+    nodeRow('FRAC-7.02', { session: 's1', q: 'q2', result: 'wrong', day: 0, hour: 1 }),
+    nodeRow('FRAC-7.02', { session: 's2', q: 'q3', result: 'close', slip: 'sign', day: 0, hour: 2 }),
+    nodeRow('FRAC-7.02', { session: 's3', q: 'q4', result: 'close', slip: 'sign', day: 0, hour: 3 }),
+    nodeRow('FRAC-7.02', { session: 's4', q: 'q5', result: 'close', slip: 'rounding', day: 0, hour: 4 }),
+    nodeRow('FRAC-7.02', { session: 's5', q: 'q6', result: 'close', slip: null, day: 0, hour: 5 })
+  ];
+  const report = buildNodeParentReport(rows, { now: now(1), weekStart });
+  const lesson = report.lessons.find((l) => l.nodeId === 'FRAC-7.02');
+  assert.ok(lesson, 'FRAC-7.02 should be in lessons');
+  assert.deepEqual(lesson.slips, { sign: 2, rounding: 1, total: 4 });
+});
+
+test('slips: a node with no close answers has all zeros', () => {
+  const rows = [
+    nodeRow('WHL-7.15', { session: 'w1', q: 'w1-q', result: 'correct', day: 0, hour: 0 }),
+    nodeRow('WHL-7.15', { session: 'w2', q: 'w2-q', result: 'wrong', day: 0, hour: 1 })
+  ];
+  const report = buildNodeParentReport(rows, { now: now(1), weekStart });
+  const lesson = report.lessons.find((l) => l.nodeId === 'WHL-7.15');
+  assert.ok(lesson, 'WHL-7.15 should be in lessons');
+  assert.deepEqual(lesson.slips, { sign: 0, rounding: 0, total: 0 });
+});
+
+test('slips: an unknown slip kind counts only in the total', () => {
+  const rows = [
+    nodeRow('WHL-7.15', { session: 'w1', q: 'w1-q', result: 'close', slip: 'places', day: 0, hour: 0 }),
+    nodeRow('WHL-7.15', { session: 'w2', q: 'w2-q', result: 'close', slip: 'sign', day: 0, hour: 1 })
+  ];
+  const report = buildNodeParentReport(rows, { now: now(1), weekStart });
+  const lesson = report.lessons.find((l) => l.nodeId === 'WHL-7.15');
+  assert.deepEqual(lesson.slips, { sign: 1, rounding: 0, total: 2 });
 });
 
 test('getNodeParentReport returns the empty shape on a database error', async () => {

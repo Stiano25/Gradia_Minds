@@ -5,7 +5,9 @@
 //
 // Nothing in the returned shape carries a level number, an estimate, a count of
 // answers, a score or any check-schedule date (the schedule is secret). Only
-// `latestActivityAt` carries a date, as the report already does today.
+// `latestActivityAt` carries a date, as the report already does today. The one
+// count it does carry is `slips` per lesson: how many "So close" answers were a
+// sign slip and how many a rounding slip.
 
 import { computeNodeSummaries, effectiveAnswerTime } from '../../learner/services/masteryLogic.js';
 import { getNode, getFamily } from '../../concept-brain/index.js';
@@ -38,6 +40,30 @@ const familyNameOf = (node) => {
   return family ? family.name : node.familyId;
 };
 
+// A "So close" answer (result 'close') is a miss for mastery, but a parent wants
+// the detail: which small slip keeps coming back. Only the two kinds the report
+// names are counted apart; any other slip ('places'), a null slip or a missing
+// slip adds to the total only.
+const emptySlips = () => ({ sign: 0, rounding: 0, total: 0 });
+
+// Slips per node, over every saved close answer for that node (all time, like
+// `stage`), whatever the slot.
+function countSlipsByNode(rows) {
+  const byNode = new Map();
+  for (const row of rows) {
+    if (row.result !== 'close') continue;
+    let slips = byNode.get(row.node_id);
+    if (!slips) {
+      slips = emptySlips();
+      byNode.set(row.node_id, slips);
+    }
+    slips.total += 1;
+    if (row.slip === 'sign') slips.sign += 1;
+    else if (row.slip === 'rounding') slips.rounding += 1;
+  }
+  return byNode;
+}
+
 export function buildNodeParentReport(
   rows,
   { now, weekStart, config = parentReportMasteryConfig, mastery = masteryConfig } = {}
@@ -47,6 +73,7 @@ export function buildNodeParentReport(
 
   const summaries = computeNodeSummaries(rows || [], { now, config: mastery });
   const hasData = Object.keys(summaries).length > 0;
+  const slipsByNode = countSlipsByNode(rows || []);
 
   // This week: any saved answer counts as a practice day; only node and review
   // answers mark a node as "worked on" (probes never do).
@@ -135,7 +162,8 @@ export function buildNodeParentReport(
         familyId: family.familyId,
         nodeId: entry.node.id,
         title: entry.node.name,
-        stage: stageFor(entry.summary)
+        stage: stageFor(entry.summary),
+        slips: slipsByNode.get(entry.node.id) || emptySlips()
       });
     }
   }
