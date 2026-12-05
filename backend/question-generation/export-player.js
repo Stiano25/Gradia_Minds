@@ -209,6 +209,7 @@ function flatten(q) {
       answer: p.answer.display,
       accepted,
       form: p.form ?? null,
+      ...(p.round ? { round: p.round, exact: p.exact } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
       distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),

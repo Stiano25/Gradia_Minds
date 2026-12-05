@@ -67,6 +67,10 @@
         {
           "label": null,
           "prompt": "Round 36,493,923 to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "36493923",
           "answer": {
             "value": {
               "t": "rat",
@@ -142,6 +146,10 @@
         {
           "label": null,
           "prompt": "Round off 1,265,939 to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "1265939",
           "answer": {
             "value": {
               "t": "rat",
@@ -217,6 +225,10 @@
         {
           "label": null,
           "prompt": "Give the answer correct to the nearest hundred thousand: 90,552,012.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "90552012",
           "answer": {
             "value": {
               "t": "rat",
@@ -292,6 +304,10 @@
         {
           "label": null,
           "prompt": "Imagine 54,759,241 people came to a football match. Round the number of people to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "54759241",
           "answer": {
             "value": {
               "t": "rat",
@@ -367,6 +383,10 @@
         {
           "label": null,
           "prompt": "Approximate 9,394,658 to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "9394658",
           "answer": {
             "value": {
               "t": "rat",
@@ -442,6 +462,10 @@
         {
           "label": null,
           "prompt": "Imagine a town has 33,265,270 people. Round the number to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "33265270",
           "answer": {
             "value": {
               "t": "rat",
@@ -517,6 +541,10 @@
         {
           "label": null,
           "prompt": "Imagine 21,654,738 people packed a ground. Write the number correct to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "21654738",
           "answer": {
             "value": {
               "t": "rat",
@@ -592,6 +620,10 @@
         {
           "label": null,
           "prompt": "Round 8,459,132 to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "8459132",
           "answer": {
             "value": {
               "t": "rat",
@@ -667,6 +699,10 @@
         {
           "label": null,
           "prompt": "Imagine a space probe's counter reads 35,771,473 km. Round the reading to the nearest hundred thousand.",
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "35771473",
           "answer": {
             "value": {
               "t": "rat",
@@ -743,6 +779,10 @@
           "label": "(a)",
           "prompt": "Round the number to the nearest hundred thousand.",
           "marks": 1,
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "3296400",
           "answer": {
             "value": {
               "t": "rat",
@@ -881,6 +921,10 @@
           "label": "(a)",
           "prompt": "Round the number of people to the nearest hundred thousand.",
           "marks": 1,
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "69165316",
           "answer": {
             "value": {
               "t": "rat",
@@ -1019,6 +1063,10 @@
           "label": "(a)",
           "prompt": "Round the number of people to the nearest hundred thousand.",
           "marks": 1,
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "46879931",
           "answer": {
             "value": {
               "t": "rat",
@@ -1157,6 +1205,10 @@
           "label": "(a)",
           "prompt": "Round the number to the nearest hundred thousand.",
           "marks": 1,
+          "round": {
+            "nearest": 100000
+          },
+          "exact": "4466692",
           "answer": {
             "value": {
               "t": "rat",

@@ -17,6 +17,8 @@ export function assemble(mod, tpl, params, index) { // index: number, or a full 
       prompt: p.prompt,
       ...(inferForm(p.prompt) ? { form: inferForm(p.prompt) } : {}),
       ...(p.marks !== undefined ? { marks: p.marks } : {}),
+      // Rounding questions: how it rounds and the exact value before rounding (lets the player spot a rounding slip).
+      ...(p.round ? { round: p.round, exact: String(p.exact) } : {}),
       answer: { value: p.answer, display: format(p.answer, st), display_sup: format(p.answer, { ...st, sup: true }) },
       accepted: acceptedForms(p.answer),
       distractors: (p.distractors || []).map((d) => ({

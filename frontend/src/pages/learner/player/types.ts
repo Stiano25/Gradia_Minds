@@ -181,6 +181,9 @@ export interface PQ {
   form: string
   templateId?: string | null
   numbers?: string[]
+  /** Rounding questions: how it rounds and the exact value before rounding, so a rounding slip can be spotted. */
+  round?: { places?: number; nearest?: number } | null
+  exact?: string | null
   distractors: Distractor[]
 }
 

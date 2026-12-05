@@ -170,3 +170,14 @@ test('two items with the same client_answer_id are de-duplicated and reported on
   });
   assert.deepEqual(body.saved, ['aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa']);
 });
+
+test('close answers need a known slip; other results must not carry one', () => {
+  const ok = validateAnswer('u1', goodItem({ result: 'close', slip: 'sign' }));
+  assert.equal(ok.ok, true);
+  assert.equal(ok.row.slip, 'sign');
+  assert.equal(validateAnswer('u1', goodItem({ result: 'close' })).ok, false);
+  assert.equal(validateAnswer('u1', goodItem({ result: 'close', slip: 'typo' })).ok, false);
+  assert.equal(validateAnswer('u1', goodItem({ result: 'wrong', slip: 'sign' })).ok, false);
+  const plain = validateAnswer('u1', goodItem());
+  assert.equal('slip' in plain.row, false);
+});

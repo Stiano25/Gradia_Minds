@@ -36,7 +36,7 @@ const wrong = (n, p) => ({
 function roundPart(n, prompt, extra = {}, order = [1, 2, 3, 4]) {
   const A = roundRule(n, 5);
   const cands = order.map((k) => d(k, wrong(n, 5)[k]));
-  return { ...extra, prompt, answer: rat(A), check: rat(roundBy(n, 5)), distractors: take(rat(A), cands) };
+  return { ...extra, prompt, round: { nearest: pow(5) }, exact: n, answer: rat(A), check: rat(roundBy(n, 5)), distractors: take(rat(A), cands) };
 }
 
 function sampleNumber(rng) {

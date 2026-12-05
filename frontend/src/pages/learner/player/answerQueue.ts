@@ -5,7 +5,7 @@
 export type AnswerPhase = 'i_do' | 'you_do_check' | 'we_do' | 'practise' | 'round'
 export type AnswerSlot = 'node' | 'review' | 'probe'
 export type AnswerBand = 'easy' | 'standard' | 'exam'
-export type AnswerResult = 'correct' | 'wrong' | 'wrong_form'
+export type AnswerResult = 'correct' | 'wrong' | 'wrong_form' | 'close'
 
 export interface AnswerRecord {
   client_answer_id: string
@@ -20,6 +20,8 @@ export interface AnswerRecord {
   is_word_question: null
   typed_answer: string
   result: AnswerResult
+  /** Only with result 'close': which slip (sign, rounding, places). */
+  slip?: string | null
   attempt_number: number
   hint_used: boolean
   mistake_id: string | null

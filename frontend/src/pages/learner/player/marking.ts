@@ -1,14 +1,33 @@
 export type MarkStatus = 'correct' | 'nudge' | 'wrong' | 'empty'
 
+/** A wrong answer that is one small slip away from right: the sign, or the rounding. Still counts as wrong. */
+export interface CloseSlip {
+  slip: 'sign' | 'rounding' | 'places'
+  hint: string
+  picture?: 'sign' | 'rounding'
+  /** Where to circle in what was typed (character range; start equal to end = a missing character). Left out: circle the whole answer. */
+  range?: { start: number; end: number }
+}
+
 export interface MarkResult {
   status: MarkStatus
   text?: string
+  /** Only with status 'wrong': the answer is close. */
+  close?: CloseSlip
+}
+
+/** How the question asks to round, and the exact value before rounding. Both come from the question pool. */
+export interface RoundSpec {
+  places?: number
+  nearest?: number
 }
 
 export interface MarkTarget {
   answer: string
   accepted: string[]
   form?: string
+  round?: RoundSpec | null
+  exact?: string | null
 }
 
 const SUP: Record<string, string> = {
@@ -72,7 +91,54 @@ export function markAnswer(
   if (val !== null && ansVal !== null && Math.abs(val - ansVal) < 1e-9) {
     return { status: 'nudge', text: 'That is the right value. Write it in the form the question asks for.' }
   }
-  return { status: 'wrong' }
+  const close = closeSlip(input, target)
+  return close ? { status: 'wrong', close } : { status: 'wrong' }
+}
+
+const plainNumber = (raw: string, form?: string): number | null => toNumber(key(raw, form).replace(/,/g, ''))
+const near = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b))
+
+/**
+ * Is a wrong answer one slip away? Only two slips are looked for:
+ * the right number with the wrong sign, and a rounding slip (not rounded, rounded the
+ * wrong way, or to the wrong place) when the question carries its rounding data.
+ * Anything else is just wrong.
+ */
+export function closeSlip(input: string, target: MarkTarget): CloseSlip | null {
+  const typed = plainNumber(input, target.form)
+  const ans = plainNumber(target.answer, target.form)
+  if (typed === null || ans === null) return null
+
+  if (ans !== 0 && near(typed, -ans)) {
+    const lost = ans < 0 // answer is negative and the minus is missing
+    return {
+      slip: 'sign',
+      hint: 'Your number is right. Check the sign.',
+      picture: 'sign',
+      range: lost ? { start: 0, end: 0 } : { start: 0, end: 1 },
+    }
+  }
+
+  const r = target.round
+  const ex = target.exact != null ? plainNumber(String(target.exact), target.form) : null
+  if (!r || ex === null) return null
+  const step = r.nearest ?? (r.places !== undefined ? 10 ** -r.places : null)
+  if (!step || step <= 0) return null
+  const roundTo = (v: number, s: number) => Math.round(v / s) * s
+  if (near(typed, ans)) return null
+  const lo = Math.floor(ex / step + 1e-9) * step
+  const hi = Math.ceil(ex / step - 1e-9) * step
+  const other = near(ans, lo) ? hi : lo
+  if (near(typed, other)) {
+    return { slip: 'rounding', hint: 'Look at the next digit. Does it round up?', picture: 'rounding', range: { start: Math.max(0, input.trim().length - 1), end: input.trim().length } }
+  }
+  if (near(typed, ex)) {
+    return { slip: 'rounding', hint: 'Round it. Look at the next digit.', picture: 'rounding' }
+  }
+  if (near(typed, roundTo(ex, step * 10)) || near(typed, roundTo(ex, step / 10))) {
+    return { slip: 'places', hint: 'Check how many places the question asks for.' }
+  }
+  return null
 }
 
 /** Compare a typed value against a distractor value. */

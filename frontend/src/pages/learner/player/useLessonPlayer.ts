@@ -3,6 +3,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { RESUME_VERSION, clearResume, resumeKey } from './resumeStore'
 import { usesOnlyKnownTokens } from './hint'
 import { markAnswer, sameValue } from './marking'
+import type { CloseSlip } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
 import { firstMissLead, leadText } from './firstMissLead'
 import type { Lead } from './firstMissLead'
@@ -707,7 +708,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     nodeId: string
     band: Band | null
     typedAnswer: string
-    result: 'correct' | 'wrong' | 'wrong_form'
+    result: 'correct' | 'wrong' | 'wrong_form' | 'close'
+    slip?: string | null
     mistakeId: string | null
     failingStepId: string | null
     roundNumber: number | null
@@ -744,6 +746,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       is_word_question: null,
       typed_answer: opts.typedAnswer,
       result: opts.result,
+      slip: opts.result === 'close' ? opts.slip ?? null : null,
       attempt_number: attempt,
       hint_used: attempt > 1,
       mistake_id: opts.mistakeId,
@@ -762,11 +765,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     q: PQ,
     band: Band,
     typed: string,
-    result: 'correct' | 'wrong' | 'wrong_form',
+    result: 'correct' | 'wrong' | 'wrong_form' | 'close',
     mistakeId: string | null,
     failingStepId: string | null,
+    slip: string | null = null,
   ) => {
     recordTyped({
+      slip,
       questionId: q.id,
       prompt: q.prompt,
       phase: 'round',
@@ -833,6 +838,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }
 
   /** First-miss feedback: a handwritten note naming what the learner did, with this question's own numbers. */
+  /** "So close!" feedback for a slip the marker spotted. */
+  function closeFeedback(c: CloseSlip, input: string): Feedback {
+    return { kind: 'close', text: c.hint, hint: c.hint, picture: c.picture, wrote: input, slip: c.range }
+  }
+
   function missFeedback(
     q: { prompt: string; answer: string | null; accepted?: string[]; templateId?: string | null },
     input: string,
@@ -1239,7 +1249,10 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
 
       const miss = findMiss(s.input, q, qNode)
       const d = distractorFor(s.input, q)
-      const fb = missFeedback(q, s.input, miss, miss?.stepId ?? null, qNode)
+      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(q, s.input, miss, miss?.stepId ?? null, qNode)
+      // A close answer is stored as its own result with the kind of slip; it still counts as a miss.
+      const wrongResult = res.close ? 'close' : 'wrong'
+      const wrongSlip = res.close?.slip ?? null
       if (firstTry) {
         if (fb.lead?.kind === 'sameValue') {
           // Right value, wrong form: not a maths slip, but a node/review question still
@@ -1252,12 +1265,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           // Extra questions never change the difficulty band, step boxes or stepMisses.
           const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
           tally(qNode.nodeId, true)
-          recordRound(slot.kind, slot.nodeId, q, band, s.input, 'wrong', d?.mistakeId ?? null, d?.failingStep ?? null)
+          recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, d?.mistakeId ?? null, d?.failingStep ?? null, wrongSlip)
           return set({ round: { ...r, attempt: 1, score: r.score + scWrong.score, total: r.total + scWrong.total, marks: addMark(r.marks, scWrong) }, feedback: fb, input: '' })
         }
         const scWrong = scoreRoundAnswer(slot.kind, r.attempt, 'wrong')
         const nb = BANDS[Math.max(0, BANDS.indexOf(r.band) - 1)]
-        recordRound('node', slot.nodeId, q, band, s.input, 'wrong', d?.mistakeId ?? null, d?.failingStep ?? null)
+        recordRound('node', slot.nodeId, q, band, s.input, wrongResult, d?.mistakeId ?? null, d?.failingStep ?? null, wrongSlip)
         return set({
           round: {
             ...r,
@@ -1280,7 +1293,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           input: '',
         })
       }
-      recordRound(slot.kind, slot.nodeId, q, band, s.input, 'wrong', d?.mistakeId ?? null, d?.failingStep ?? null)
+      recordRound(slot.kind, slot.nodeId, q, band, s.input, wrongResult, d?.mistakeId ?? null, d?.failingStep ?? null, wrongSlip)
       return set({
         round: { ...r, status: 'revealed' },
         feedback: null,

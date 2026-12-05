@@ -181,7 +181,10 @@ export function mark(expected, input, distractors = [], { form = null } = {}) {
   }
   if (parsed === null) return { verdict: 'unreadable' };
   const hit = distractors.find((d) => equal(d.value, parsed));
-  return hit ? { verdict: 'wrong', mistakeId: hit.mistakeId } : { verdict: 'wrong' };
+  const out = hit ? { verdict: 'wrong', mistakeId: hit.mistakeId } : { verdict: 'wrong' };
+  // One slip from right: same number, opposite sign. Still wrong; the player shows "So close!".
+  if (expected.t === 'rat' && parsed.t === 'rat' && expected.n !== 0 && parsed.n === -expected.n && parsed.d === expected.d) out.slip = 'sign';
+  return out;
 }
 
 // Every way the player must accept a correct answer (strings the learner may type).
