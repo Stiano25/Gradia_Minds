@@ -651,7 +651,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </button>
             </Dock>
           ) : (
-            <CorrectSheet>
+            <CorrectSheet why={p.confirmWhy}>
               <SheetNext label="Continue" onClick={p.continueFromConfirm} />
             </CorrectSheet>
           )}

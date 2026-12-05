@@ -213,6 +213,8 @@ interface S {
   lastBand: Band
   checked: boolean
   confirmVia: 'check' | 'weDo'
+  /** Why-line shown on the "Correct" sheet after a right You do check. */
+  confirmWhy?: string
   cursors: Cursors
   prereqId: string | null
   practice: WeDoItem[] | null
@@ -838,9 +840,25 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }
 
   /** First-miss feedback: a handwritten note naming what the learner did, with this question's own numbers. */
-  /** The why-line of a step, with the question's numbers filled in. Null when there is none, or a number it needs is missing. */
-  function whyLine(stepId: string | null | undefined, q: { answer: string | null; numbers?: string[] }, n: PlayerNode = node): string | undefined {
-    const raw = stepId ? n.steps.find((x) => x.id === stepId)?.why : null
+  /** The step a right answer is credited to: one of the steps this question's wrong answers fail at, spread over them by the question's id so every step's line gets used. */
+  function whyStepOf(id: string, distractors: Distractor[] | undefined): string | null {
+    const steps = [...new Set((distractors ?? []).map((d) => d.failingStep).filter(Boolean))].sort()
+    if (!steps.length) return null
+    let h = 0
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0
+    return steps[h % steps.length]
+  }
+
+  /** The why-line of a step, with the question's numbers filled in. A line written for this exact question (whys) wins over the step's general line. Undefined when there is none, or a number it needs is missing. */
+  function whyLine(
+    stepId: string | null | undefined,
+    q: { answer: string | null; numbers?: string[]; whys?: Record<string, string> | null },
+    n: PlayerNode = node
+  ): string | undefined {
+    if (!stepId) return undefined
+    const own = q.whys?.[stepId]
+    if (own) return own
+    const raw = n.steps.find((x) => x.id === stepId)?.why
     if (!raw) return undefined
     let ok = true
     const text = raw.replace(/\{(answer|n[1-4])\}/g, (_m, k: string) => {
@@ -1121,7 +1139,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     })
     const clearTapped = s.tappedLine ? { tappedLine: null as string | null } : {}
     if (pending.result === 'correct') {
-      set({ phase: 'confirm', confirmVia: 'check', checked: true, input: '', feedback: null, locked: false, activeStep: null, pendingYouDo: null, confidencePending: false, ...clearTapped })
+      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), checked: true, input: '', feedback: null, locked: false, activeStep: null, pendingYouDo: null, confidencePending: false, ...clearTapped })
     } else {
       set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, pendingYouDo: null, confidencePending: false, ...clearTapped })
     }
@@ -1252,12 +1270,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           recordRound('node', slot.nodeId, q, band, s.input, 'correct', null, null)
           return set({
             round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
-            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(q.distractors[0]?.failingStep, q, qNode) },
+            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) },
             locked: true,
           })
         }
         recordRound(slot.kind, slot.nodeId, q, band, s.input, 'correct', null, null)
-        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(q.distractors[0]?.failingStep, q, qNode) }, locked: true })
+        return set({ round: { ...r, status: 'correct', score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) }, locked: true })
       }
 
       const miss = findMiss(s.input, q, qNode)

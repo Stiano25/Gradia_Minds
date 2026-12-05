@@ -211,6 +211,7 @@ function flatten(q) {
       accepted,
       form: p.form ?? null,
       ...(p.round ? { round: p.round, exact: p.exact } : {}),
+      ...(p.why ? { whys: p.why } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
       distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
@@ -416,6 +417,13 @@ export function validateBundle(b, warnings = []) {
     must(s.why === null || s.why === undefined || typeof s.why === 'string', `${id}: step ${s.id} why must be a string or null`);
     if (typeof s.why === 'string') validateStepWhy(s.why, minLen, id, s.id);
   });
+  // A line written for one exact question: a known step, plain text, no placeholders left over.
+  for (const band of BAND_NAMES) for (const q of b.bands?.[band] || []) {
+    for (const [sid, line] of Object.entries(q.whys || {})) {
+      must(b.steps.some((s) => s.id === sid), `${id}: ${q.id} whys names unknown step ${sid}`);
+      must(typeof line === 'string' && line.length >= 3 && line.length <= 120 && !/[{}]/.test(line), `${id}: ${q.id} whys line for ${sid} is not plain text of 3..120 characters`);
+    }
+  }
   must(isStr(b.iDo?.heading) && Array.isArray(b.iDo.lines) && b.iDo.lines.length > 0, `${id}: iDo`);
   b.iDo.lines.forEach((l) => must(['say', 'work', 'result'].includes(l.kind) && isStr(l.text), `${id}: iDo line`));
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);

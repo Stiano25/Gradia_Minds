@@ -186,6 +186,8 @@ export interface PQ {
   /** Rounding questions: how it rounds and the exact value before rounding, so a rounding slip can be spotted. */
   round?: { places?: number; nearest?: number } | null
   exact?: string | null
+  /** Why-lines written for this exact question, by step id (numbers already filled in). */
+  whys?: Record<string, string> | null
   distractors: Distractor[]
 }
 
