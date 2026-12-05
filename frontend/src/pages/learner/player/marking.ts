@@ -49,6 +49,8 @@ export function normalise(raw: string, form?: string): string {
   s = s.replace(/^\s*ksh\.?\s*/i, '').replace(/\s*ksh\.?\s*$/i, '')
   if (isMoneyForm(form) || /ksh/i.test(raw)) s = s.replace(/(?<=\d),(?=\d)/g, '')
   s = s.replace(/^\+/, '')
+  // A whole number written with thousands commas (5,000,000) equals the same digits without them (5000000).
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s.trim())) s = s.trim().replace(/,/g, '')
   return s.trim()
 }
 
