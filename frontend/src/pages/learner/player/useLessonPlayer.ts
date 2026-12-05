@@ -235,7 +235,8 @@ interface S {
 
 interface PendingYouDo {
   typed: string
-  result: 'correct' | 'wrong'
+  result: 'correct' | 'wrong' | 'close'
+  slip?: string | null
   mistakeId: string | null
   failingStepId: string | null
   feedback: Feedback | null
@@ -1130,6 +1131,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       band: null,
       typedAnswer: pending.typed,
       result: pending.result,
+      slip: pending.slip ?? null,
       mistakeId: pending.mistakeId,
       failingStepId: pending.failingStepId,
       roundNumber: null,
@@ -1188,7 +1190,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         distractorFor(s.input, { distractors: c.distractors ?? [], form: c.form }) ??
         distractorFor(s.input, { distractors: allDistractors, form: c.form })
       const stepId = miss?.stepId ?? first?.stepId ?? null
-      const fb = missFeedback(c, s.input, miss, stepId)
+      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(c, s.input, miss, stepId)
       // Right value, wrong form: a format nudge, not a mark — behaves as today, no check-in.
       if (res.status === 'wrong' && fb.lead?.kind === 'sameValue') {
         recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', mistakeId: d?.mistakeId ?? null, failingStepId: d?.failingStep ?? null, roundNumber: null, positionInRound: null })
@@ -1196,7 +1198,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       const pending: PendingYouDo = {
         typed: s.input,
-        result: res.status === 'correct' ? 'correct' : 'wrong',
+        result: res.status === 'correct' ? 'correct' : res.close ? 'close' : 'wrong',
+        slip: res.close?.slip ?? null,
         mistakeId: d?.mistakeId ?? null,
         failingStepId: d?.failingStep ?? null,
         feedback: res.status === 'correct' ? null : fb,
@@ -1216,7 +1219,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       if (!item || item.answer === null) return
       const qid = weQuestionId(item)
       const phase = counts ? 'we_do' : 'practise'
-      const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted }, node.nudges)
+      const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted, round: item.round, exact: item.exact }, node.nudges)
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       if (res.status === 'nudge') {
         recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
@@ -1228,8 +1231,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
-      const fb = missFeedback(item, s.input, null, item.stepId)
-      recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
+      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, null, item.stepId)
+      recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: res.close ? 'close' : fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', slip: res.close?.slip ?? null, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
       if (misses >= 2) {
         return set({ weMisses: misses, locked: true, feedback: null, weFix: buildWeFix(item), stepMisses })
       }

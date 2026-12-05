@@ -1,3 +1,5 @@
+import type { RoundSpec } from './marking'
+
 export type KeyName = 'minus' | 'caret' | 'dot' | 'recurring' | 'times10' | 'fraction' | 'plus'
 export type Band = 'easy' | 'standard' | 'exam'
 export const BANDS: Band[] = ['easy', 'standard', 'exam']
@@ -197,6 +199,9 @@ export interface WeDoItem {
   stepId: string | null
   answer: string | null
   accepted: string[]
+  /** Rounding questions only: how it rounds and the value before rounding (lets the marker spot a rounding slip). */
+  round?: RoundSpec | null
+  exact?: string | null
 }
 
 export interface PlayerNode {
