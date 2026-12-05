@@ -69,6 +69,10 @@
         {
           "label": null,
           "prompt": "Work out 2 × (-4).",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 2 x 4 = 8.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -145,6 +149,10 @@
         {
           "label": null,
           "prompt": "Multiply (-3) by (-4).",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 3 x 4 = 12.",
+            "INT-9.02/s2": "The signs were the same, so the answer is positive."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -224,6 +232,10 @@
         {
           "label": null,
           "prompt": "Find the product of 5 and (-4).",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 5 x 4 = 20.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -302,6 +314,10 @@
         {
           "label": null,
           "prompt": "Work out (-6)(-8).",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 6 x 8 = 48.",
+            "INT-9.02/s2": "The signs were the same, so the answer is positive."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -381,6 +397,10 @@
         {
           "label": null,
           "prompt": "What is (-14) times 6?",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 14 x 6 = 84.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -457,6 +477,10 @@
         {
           "label": null,
           "prompt": "Multiply (-8) × (-9).",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 8 x 9 = 72.",
+            "INT-9.02/s2": "The signs were the same, so the answer is positive."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -535,6 +559,9 @@
         {
           "label": null,
           "prompt": "Work out 5 × (-5) × (-4). Do it in two steps.",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 5 x 5 x 4 = 100."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -612,6 +639,10 @@
         {
           "label": null,
           "prompt": "Imagine the temperature falls by 2 °C every hour for 4 hours. Find the total change in temperature as a number (a fall is negative). Leave out the units when you type.",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 2 x 4 = 8.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -689,6 +720,10 @@
         {
           "label": null,
           "prompt": "Imagine Njeri owes KSh 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (-22). Work out 3 × (-22) to find her total in debts. Leave out the units when you type.",
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 3 x 22 = 66.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -768,6 +803,10 @@
           "label": "(a)",
           "prompt": "Write down the total change in her depth. Leave out the units when you type.",
           "marks": 1,
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 4 x 4 = 16.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -907,6 +946,10 @@
           "label": null,
           "prompt": "Work out (-16) × (-5).",
           "marks": 2,
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 16 x 5 = 80.",
+            "INT-9.02/s2": "The signs were the same, so the answer is positive."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -986,6 +1029,10 @@
           "label": "(a)",
           "prompt": "Work out (-5) × (-4).",
           "marks": 1,
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 5 x 4 = 20.",
+            "INT-9.02/s2": "The signs were the same, so the answer is positive."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1128,6 +1175,10 @@
           "label": "(a)",
           "prompt": "Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
           "marks": 1,
+          "why": {
+            "INT-9.02/s1": "You multiplied the sizes: 15 x 6 = 90.",
+            "INT-9.02/s2": "The signs were different, so the answer is negative."
+          },
           "answer": {
             "value": {
               "t": "rat",

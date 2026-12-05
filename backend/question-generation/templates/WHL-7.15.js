@@ -63,6 +63,9 @@ function lcmWrong(nums, L) {
   ];
   return cands;
 }
+// Number-filled why line for step s4 (multiply the kept powers to get the LCM), written from the question's own numbers.
+const listWords = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const lcmWhy = (nums, L) => ({ [S(4)]: `The LCM of ${listWords(nums)} is ${L}.` });
 const lcmPart = (nums, prompt, extra = {}, order = [1, 2, 3, 5]) => {
   const L = valueOf(lcmFactors(nums));
   const w = lcmWrong(nums, L);
@@ -71,6 +74,7 @@ const lcmPart = (nums, prompt, extra = {}, order = [1, 2, 3, 5]) => {
     ...extra,
     prompt,
     answer: rat(L), check: rat(lcmSearch(nums)),
+    why: lcmWhy(nums, L),
     distractors: take(rat(L), cands.concat(w)),
   };
 };

@@ -30,6 +30,11 @@ const pickDigits = (rng, lo, hi) => {
   return lo + 1;
 };
 const D = (rng, lo, hi, p) => ({ n: pickDigits(rng, lo, hi), p });
+// Number-filled why lines for steps s1 (whole numbers) and s2 (decimal places), from the question's own numbers.
+const decWhy = (a, b) => ({
+  [`${N}/s1`]: `You multiplied ${a.n} x ${b.n} as whole numbers.`,
+  [`${N}/s2`]: `You counted the decimal places: ${a.p} + ${b.p} = ${a.p + b.p}.`,
+});
 
 // the product with its wrong answers; `order` says which mistakes to try first
 function productPart(a, b, prompt, order, extra = {}) {
@@ -43,7 +48,7 @@ function productPart(a, b, prompt, order, extra = {}) {
     4: { value: rat(prod), mistake: M(4) },
     5: { value: rat(a.n * (b.n > 1 ? b.n - 1 : b.n + 1), pow10(P)), mistake: M(5) },
   };
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, order.map((k) => all[k]).concat([1, 2, 3, 4, 5].map((k) => all[k]))) };
+  return { ...extra, prompt, answer: ans, check, ...(/\bHence\b/.test(prompt) ? {} : { why: decWhy(a, b) }), distractors: take(ans, order.map((k) => all[k]).concat([1, 2, 3, 4, 5].map((k) => all[k]))) };
 }
 
 export default {
@@ -120,10 +125,13 @@ export default {
       id: `${N}/t-std-ribbon-word`, band: 'standard', kind: 'word', wording: 'Find the cost',
       sample: (rng) => ({ name: rng.pick(['Wanjiku', 'Akinyi', 'Njeri']), rate: { n: rng.pick([75, 85, 125, 135, 185, 245]), p: 1 }, len: { n: rng.int(2, 9), p: 1 } }),
       build({ name, rate, len }) {
+        const part = productPart(rate, len, `Imagine ribbon costs KSh ${Number(dec(rate)).toFixed(2)} per metre. ${name} buys ${dec(len)} m. Find the cost in KSh. (Leave out the units when you type.)`, [1, 3, 4]);
+        // The prompt writes the rate as KSh 7.50 (2 places), not dec(rate); the generic why line would not match the written digits.
+        delete part.why;
         return {
           wording: 'Find the cost',
           context: 'ribbon',
-          parts: [productPart(rate, len, `Imagine ribbon costs KSh ${Number(dec(rate)).toFixed(2)} per metre. ${name} buys ${dec(len)} m. Find the cost in KSh. (Leave out the units when you type.)`, [1, 3, 4])],
+          parts: [part],
         };
       },
     },
