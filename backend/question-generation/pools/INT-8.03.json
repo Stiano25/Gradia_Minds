@@ -1,0 +1,1314 @@
+{
+  "nodeId": "INT-8.03",
+  "seed": 2506412770,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-8.03/s1",
+    "INT-8.03/s2",
+    "INT-8.03/s3",
+    "INT-8.03/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-8.03/m1",
+      "did": "ignored the minus and started at +5",
+      "step": "INT-8.03/s1",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Where is −5 on the line, left or right of 0?"
+    },
+    {
+      "id": "INT-8.03/m2",
+      "did": "moved left for the 3, so both moves went left",
+      "step": "INT-8.03/s2",
+      "reveals": [
+        "INT-8.03"
+      ],
+      "feedback": "You are adding +3. Which way does a plus move you?"
+    },
+    {
+      "id": "INT-8.03/m3",
+      "did": "found the gap 5 − 3 = 2 and wrote it without the sign",
+      "step": "INT-8.03/s4",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Did you finish left or right of 0? Check your landing point."
+    },
+    {
+      "id": "INT-8.03/m4",
+      "did": "counted the starting dot as step 1, so moved only 2 steps",
+      "step": "INT-8.03/s3",
+      "reveals": [
+        "ROOT-whole-number-line"
+      ],
+      "feedback": "Count jumps, not dots. 3 jumps from −5 is where?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-8.03/q01",
+      "nodeId": "INT-8.03",
+      "band": "easy",
+      "templateId": "INT-8.03/t-easy-cross",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (−2) + 4.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q02",
+      "nodeId": "INT-8.03",
+      "band": "easy",
+      "templateId": "INT-8.03/t-easy-positive-first",
+      "kind": "plain",
+      "wording": "Find the sum of",
+      "context": null,
+      "params": {
+        "a": 3,
+        "b": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the sum of 3 and −5.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.03/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q03",
+      "nodeId": "INT-8.03",
+      "band": "easy",
+      "templateId": "INT-8.03/t-easy-two-negatives",
+      "kind": "plain",
+      "wording": "Use the number line to add",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use the number line to add (−2) + (−1).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q04",
+      "nodeId": "INT-8.03",
+      "band": "easy",
+      "templateId": "INT-8.03/t-easy-plus-words",
+      "kind": "plain",
+      "wording": "What is ... plus ...?",
+      "context": null,
+      "params": {
+        "a": 8,
+        "b": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is −8 plus 5?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -13,
+                "d": 1
+              },
+              "display": "-13",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-8.03/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q05",
+      "nodeId": "INT-8.03",
+      "band": "standard",
+      "templateId": "INT-8.03/t-std-positive-first",
+      "kind": "plain",
+      "wording": "Add",
+      "context": null,
+      "params": {
+        "a": 6,
+        "b": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Add 6 and −10.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.03/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q06",
+      "nodeId": "INT-8.03",
+      "band": "standard",
+      "templateId": "INT-8.03/t-std-two-negatives",
+      "kind": "plain",
+      "wording": "Add and give the answer as an integer",
+      "context": null,
+      "params": {
+        "a": 8,
+        "b": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (−8) + (−7).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -15,
+              "d": 1
+            },
+            "display": "-15",
+            "display_sup": "-15"
+          },
+          "accepted": [
+            "-15",
+            "-15.0",
+            "-15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -14,
+                "d": 1
+              },
+              "display": "-14",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q07",
+      "nodeId": "INT-8.03",
+      "band": "standard",
+      "templateId": "INT-8.03/t-std-debt",
+      "kind": "word",
+      "wording": "What is her money position now?",
+      "context": "debt",
+      "params": {
+        "name": "Zawadi",
+        "a": 8,
+        "b": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Zawadi owes KSh 8, so her money position is −8. A friend gives her KSh 6. Write her money position now as an integer. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -14,
+                "d": 1
+              },
+              "display": "-14",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.03/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q08",
+      "nodeId": "INT-8.03",
+      "band": "standard",
+      "templateId": "INT-8.03/t-std-submarine",
+      "kind": "word",
+      "wording": "Find the new depth",
+      "context": "submarine",
+      "params": {
+        "a": 25,
+        "b": 26
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a submarine is at −25 m, which is 25 m below sea level. It rises 26 m. Find its new position as an integer. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 51,
+                "d": 1
+              },
+              "display": "51",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -51,
+                "d": 1
+              },
+              "display": "-51",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q09",
+      "nodeId": "INT-8.03",
+      "band": "standard",
+      "templateId": "INT-8.03/t-std-football",
+      "kind": "word",
+      "wording": "Work out the new goal difference",
+      "context": "football",
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "A football team's goal difference is −5. In the next match it improves by 3. Work out the new goal difference.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.03/q10",
+      "nodeId": "INT-8.03",
+      "band": "exam",
+      "templateId": "INT-8.03/t-exam-basement-lift",
+      "kind": "word",
+      "wording": "Write the sum and find the floor, then use it",
+      "context": "basement-lift",
+      "params": {
+        "name": "Wekesa",
+        "a": 4,
+        "u": 9,
+        "d": 2
+      },
+      "stem": "Imagine Wekesa's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The lift goes up 9 floors. Write a sum and find the floor it reaches. Type the floor.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -13,
+                "d": 1
+              },
+              "display": "-13",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "From there it goes down 2 floors. Write a sum starting from your answer to (a) and find the floor. Type the floor.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.03/q11",
+      "nodeId": "INT-8.03",
+      "band": "exam",
+      "templateId": "INT-8.03/t-exam-day-temperature",
+      "kind": "word",
+      "wording": "Find each temperature, then the total change",
+      "context": "day-temperature",
+      "params": {
+        "n": 8,
+        "r": 12,
+        "f": 3
+      },
+      "stem": "Imagine the temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the midday temperature. Leave out the units when you type.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -20,
+                "d": 1
+              },
+              "display": "-20",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the evening temperature. Use your answer to (a). Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the total change in temperature from midday to evening, that is 12 + (−3). Leave out the units when you type.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.03/q12",
+      "nodeId": "INT-8.03",
+      "band": "exam",
+      "templateId": "INT-8.03/t-exam-trader",
+      "kind": "word",
+      "wording": "Find the profit or loss, then add the next day",
+      "context": "trader-week",
+      "params": {
+        "name": "Wanjiku",
+        "a": 70,
+        "b": 150,
+        "c": 90
+      },
+      "stem": "Imagine Wanjiku sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 150.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find her total profit or loss for Monday and Tuesday. Type it as an integer, without the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 80,
+              "d": 1
+            },
+            "display": "80",
+            "display_sup": "80"
+          },
+          "accepted": [
+            "80",
+            "80.0",
+            "+80",
+            "80.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 220,
+                "d": 1
+              },
+              "display": "220",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -220,
+                "d": 1
+              },
+              "display": "-220",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 79,
+                "d": 1
+              },
+              "display": "79",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "On Wednesday she makes a loss of KSh 90. Find her total for the three days. Use your answer to (a). Type it as an integer.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 170,
+                "d": 1
+              },
+              "display": "170",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-8.03/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 1
+              },
+              "display": "-9",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.03/q13",
+      "nodeId": "INT-8.03",
+      "band": "exam",
+      "templateId": "INT-8.03/t-exam-diver",
+      "kind": "word",
+      "wording": "Find the depth after each rise",
+      "context": "diver-rise",
+      "params": {
+        "m": 30,
+        "r": 10,
+        "s": 10
+      },
+      "stem": "Imagine a diver is at −30 m, which is 30 m below sea level.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "She rises 10 m. Find her new position as an integer. Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -20,
+              "d": 1
+            },
+            "display": "-20",
+            "display_sup": "-20"
+          },
+          "accepted": [
+            "-20",
+            "-20.0",
+            "-20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -21,
+                "d": 1
+              },
+              "display": "-21",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -40,
+                "d": 1
+              },
+              "display": "-40",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "She then rises another 10 m. Find her position now. Use your answer to (a). Leave out the units when you type.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -10,
+              "d": 1
+            },
+            "display": "-10",
+            "display_sup": "-10"
+          },
+          "accepted": [
+            "-10",
+            "-10.0",
+            "-10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "INT-8.03/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -11,
+                "d": 1
+              },
+              "display": "-11",
+              "mistakeId": "INT-8.03/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -30,
+                "d": 1
+              },
+              "display": "-30",
+              "mistakeId": "INT-8.03/m2",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.03/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

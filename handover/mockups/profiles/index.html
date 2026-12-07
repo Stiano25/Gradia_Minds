@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiles Page Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: working design board, round three: Stiano's picks joined into one page.
+   IDEA: the real screen at laptop and phone size, with each pick's details switchable live.
+   PICTURE: the two device frames with the new "Future me" career avatars.
+   COLOUR and TYPE: Gradia green stage, ink, white, yellow with ink; Encode Sans + Lexend.
+   LAYOUT: frames on top, avatar strip, detail switches, picks bar at the bottom. */
+:root{color-scheme:light;--green:#05BE55;--deep:#038A43;--mint:#E7F9EE;--ink:#14111F;--ink2:#221D35;--yellow:#FFC81E;--g100:#F2F1F6;--g200:#E2E0EC;--g300:#C9C6D6;--g700:#4A465C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g100);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+svg.lucide{width:1em;height:1em;flex:none}
+.h{font-family:'Encode Sans',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+.intro{padding:32px 0 20px}
+.intro .h{font-size:clamp(28px,3.6vw,40px)}
+.intro p{max-width:74ch;color:var(--g700);margin:10px 0 0}
+.frames{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.fcap{font-size:15px;color:var(--g700);margin:0 0 8px}
+.dev{position:relative;overflow:hidden;background:var(--ink);box-shadow:0 18px 50px rgba(20,17,31,.18)}
+.dev.lap{border-radius:14px;border:8px solid var(--ink)}
+.dev.ph{border-radius:36px;border:10px solid var(--ink);max-width:300px;margin:0 auto}
+.dev .vp{position:absolute;top:0;left:0;transform-origin:0 0}
+.strip{margin-top:28px;background:#fff;border-radius:18px;padding:18px}
+.strip .h{font-size:18px}
+.strip p{font-size:14px;color:var(--g700);margin:2px 0 14px}
+.strip .set{display:flex;flex-wrap:wrap;gap:18px}
+.strip .it{display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;font-size:14px;font-weight:600;text-align:center}
+.strip .it svg{width:100px;height:100px;filter:drop-shadow(0 8px 10px rgba(20,17,31,.18))}
+/* ---------- the real page ---------- */
+.pg{position:relative;width:100%;height:100%;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center}
+.pg.c-green{background:var(--green)}.pg.c-deep{background:var(--deep)}
+.pg.c-grad{background:radial-gradient(120% 90% at 50% 0%,#05BE55 0%,#038A43 75%)}
+.pg .pat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pg .so{position:absolute;top:var(--pad);right:var(--pad);display:inline-flex;align-items:center;gap:10px;font-size:var(--fso);font-weight:600;padding:10px 16px;border-radius:14px}.pg .so svg{width:1.25em;height:1.25em}
+.pg .host{position:absolute;top:var(--pad);left:var(--pad);display:grid;place-items:center}
+.pg .host img{display:block;height:100%;width:auto}
+.pg .host.tile{background:#fff;border-radius:22%;padding:14%}
+.pg .q{position:relative;font-family:'Encode Sans',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-align:center;margin:0;text-wrap:balance}
+.pg .grp{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pg .glab{font-size:var(--fs);font-weight:600;opacity:.9}
+.pg .row{position:relative;display:flex;align-items:flex-start;justify-content:center}
+.pg .p{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;transition:opacity .2s,transform .2s}
+.pg .a{position:relative;width:var(--t);height:var(--t);border-radius:26%;transition:transform .2s,box-shadow .2s;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.pg .a svg{display:block;width:100%;height:100%}
+.pg .nm{font-family:'Encode Sans',sans-serif;font-weight:600;font-size:var(--fn);line-height:1.15}
+.pg .sub{font-size:var(--fs);opacity:.9;margin-top:-6px;white-space:nowrap}
+.pg .lk{position:absolute;right:-7%;bottom:-7%;width:32%;height:32%;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--t)*.15);border:3px solid}
+.pg .lk.l-white{background:#fff;color:var(--ink);border-color:var(--ink)}
+.pg .lk.l-yellow{background:var(--yellow);color:var(--ink);border-color:#fff}
+.pg .lk.l-ink{background:var(--ink);color:#fff;border-color:#fff}
+.pg .ghost .a{border:3px dashed rgba(255,255,255,.75);display:grid;place-items:center;font-size:calc(var(--t)*.32);filter:none}
+.pg .sep-line{background:rgba(255,255,255,.45)}
+.pg .mg{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:var(--fs);font-weight:600;padding:12px 22px;border-radius:999px;cursor:pointer}
+.pg .mg.m-outline{border:2px solid rgba(255,255,255,.85)}
+.pg .mg.m-link{padding:8px 4px;text-decoration:underline;text-underline-offset:5px}
+.pg .mg.m-solid{background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(20,17,31,.25)}
+/* hover styles */
+.h-lift .p:not(.ghost):hover{transform:translateY(-8px)}
+.h-lift .p:not(.ghost):hover .a{box-shadow:0 0 0 4px #fff}
+.h-spot .people:hover .p{opacity:.45}
+.h-spot .people .p:hover{opacity:1;transform:translateY(-8px) scale(1.04)}
+.h-spot .people .p:hover .nm{color:var(--yellow)}
+.pg .go{position:absolute;top:-10px;right:-10px;width:30%;height:30%;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;font-size:calc(var(--t)*.16);transform:scale(0);transition:transform .2s;box-shadow:0 0 0 3px #fff}
+.h-go .p:hover .go{transform:scale(1)}
+.h-go .p:not(.ghost):hover .a{transform:translateY(-4px)}
+/* laptop */
+.pg.lap{--pad:28px;--fs:17px;--fn:22px;--t:140px;justify-content:center;gap:44px}
+.pg.lap{--fso:22px}.pg.lap .host{height:56px}.pg.lap .host.tile{height:64px}.pg.lap .host.big{height:72px}
+.pg.lap .q{font-size:52px}
+.pg.lap .row{gap:40px}
+.pg.lap .people{display:flex;align-items:flex-start;gap:40px}
+.pg.lap .sep-line{width:2px;align-self:stretch;margin:10px 4px 50px}
+.pg.lap .gap-only{width:40px}
+/* phone */
+.pg.ph{--pad:16px;--fs:15px;--fn:18px;--t:104px;padding:96px 20px 28px;gap:24px}
+.pg.ph{--fso:18px}.pg.ph .host{height:40px}.pg.ph .host.tile{height:46px}.pg.ph .host.big{height:36px}
+.pg.ph .q{font-size:30px}
+.pg.ph .people{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+.pg.ph .kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;justify-items:center}
+.pg.ph .sep-line{height:2px;width:55%}
+.pg.ph .gap-only{height:4px}
+.pg.ph .mg{margin-top:auto}
+/* PIN step */
+.pg.pinning.ps-stage>*:not(.pat):not(.pin){visibility:hidden}
+.shade{position:absolute;inset:0;background:rgba(20,17,31,.55)}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pin .a{--t:92px}
+.pin .pn{font-family:'Encode Sans',sans-serif;font-weight:600;margin:12px 0 0;font-size:26px}
+.pin .ps{font-size:16px;opacity:.8;margin:2px 0 14px}
+.pin .dots{display:flex;gap:14px;margin-bottom:20px}
+.pin .dots i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;opacity:.5}
+.pin .dots i.f{background:currentColor;opacity:1}
+.pin .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.pin .kp b{height:60px;border-radius:20px;display:grid;place-items:center;font:600 26px 'Encode Sans',sans-serif}
+.pin .x{position:absolute;top:12px;right:12px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;cursor:pointer}
+.pin.pop{left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border-radius:28px;padding:32px 28px 28px;width:min(380px,calc(100% - 32px))}
+.pin.pop .kp b,.pin.sheet .kp b{background:var(--g100);box-shadow:0 4px 0 var(--g200)}
+.pin.pop .kp b.ok,.pin.sheet .kp b.ok,.pin.stage .kp b.ok{background:var(--yellow);color:var(--ink);box-shadow:0 4px 0 #C99A00}
+.pin.stage{inset:0;justify-content:center;padding:0 24px;color:#fff}
+.pin.stage .a{--t:132px}.pin.stage .pn{font-size:40px}
+.pin.stage .kp{max-width:340px}
+.pin.stage .kp b{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.pin.stage .x{left:20px;right:auto;color:#fff}
+.pin.sheet{left:0;right:0;bottom:0;background:#fff;color:var(--ink);border-radius:28px 28px 0 0;padding:28px 24px 24px}
+.lap .pin.sheet{flex-direction:row;justify-content:center;gap:48px;text-align:left}
+.lap .pin.sheet .kp{width:340px}
+.lap .pin.sheet .meta{display:flex;flex-direction:column;align-items:flex-start}
+.ph .pin.sheet .meta{display:flex;flex-direction:column;align-items:center}
+.ph .pin .kp b{height:56px}
+/* controls */
+.ctrls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px}
+.c{background:#fff;border-radius:18px;padding:16px 18px}
+.c .h{font-size:18px}
+.c .from{font-size:14px;color:var(--g700);margin:2px 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--g200);font-size:15px}
+.seg button:hover{border-color:var(--green)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.c .note{font-size:14px;color:var(--g700);margin:10px 0 0}
+.c.warn{box-shadow:inset 4px 0 0 var(--yellow)}
+.c.new{box-shadow:inset 4px 0 0 var(--green)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:4}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:12px;font-size:14px}
+.bar b{color:var(--yellow);font-weight:600}
+.copy{background:var(--yellow);color:var(--ink);font-weight:600;padding:10px 16px;border-radius:14px;min-height:44px;white-space:nowrap}
+@media(max-width:900px){.frames{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <p class="h">Final: your picks, joined into one page</p>
+    <p>1B (green stage), 2B (logo icon as host), 5B (parent apart, with Manage profiles) and 6A (empty add tile and lock badge), at laptop and phone size. The tiles are now straight, and the first "Future me" career avatars are in. Hover the avatars in the laptop frame. Tap any avatar to see the PIN step, or use the switch below. Wanjiru is shown locked. The names are sample names.</p>
+  </div>
+  <div class="frames">
+    <div><p class="fcap">Laptop, 1280 × 800</p><div class="dev lap" id="lap"><div class="vp" data-w="1280" data-h="800"></div></div></div>
+    <div><p class="fcap">Phone, 390 × 844</p><div class="dev ph" id="ph"><div class="vp" data-w="390" data-h="844"></div></div></div>
+  </div>
+  <div class="strip"><p class="h">"Future me" avatars, first six</p><p>The rest of the 12 careers are being drawn in a separate thread, in this same style.</p><div class="set" id="set"></div></div>
+  <div class="ctrls" id="ctrls"></div>
+</div>
+<div class="bar"><div class="wrap"><span id="sum"></span><button class="copy" id="copy">Copy my choices</button></div></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const ic=n=>`<i data-lucide="${n}"></i>`;
+/* ---------- avatar drawing kit ---------- */
+let uid=0;
+const rg=(id,a,b,cx='35%',cy='30%')=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+function eye(x,y,r,p){const px=x-r*.14,py=y-r*.16;return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}ew)"/><circle cx="${px}" cy="${py}" r="${r*.64}" fill="url(#${p}ep)"/><circle cx="${px-r*.24}" cy="${py-r*.26}" r="${r*.17}" fill="#fff"/><path d="M${px+r*.26} ${py+r*.06} l${r*.06} ${r*.14} l${r*.14} ${r*.06} l-${r*.14} ${r*.06} l-${r*.06} ${r*.14} l-${r*.06} -${r*.14} l-${r*.14} -${r*.06} l${r*.14} -${r*.06}z" fill="#fff"/>`}
+const ripples=(x,y,r,c,o)=>[r+44,r+24].map(R=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${c}" opacity="${o}"/>`).join('');
+const dots=c=>[[30,40,2],[60,22,1.5],[24,96,1.5],[176,30,2],[150,58,1.2],[48,64,1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+function tile(a,b,body,defs,p){return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${lg(p+'bg',a,b)}${rg(p+'ew','#fff','#E4E1EE','40%','35%')}${rg(p+'ep','#3A3360','#0E0B18','40%','35%')}<linearGradient id="${p}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${p}c"><rect width="200" height="200" rx="52"/></clipPath>${defs}</defs><g clip-path="url(#${p}c)"><rect width="200" height="200" fill="url(#${p}bg)"/>${body}<rect width="200" height="200" fill="url(#${p}gl)"/></g></svg>`}
+const SK={a:['#B57A52','#7E4D31'],b:['#9A6240','#643B24'],c:['#C9915F','#8C5A35'],d:['#7E5036','#4E2E1C']};
+function kid(p,o){
+  const s2=SK[o.skin][1],hairC=o.hairC||'#1B1212';
+  const back={scarf:`<path d="M62 128 Q60 52 128 50 Q196 52 194 128 Q194 176 152 190 L104 190 Q62 176 62 128Z" fill="${o.scarfC}"/>`,locs:[70,80,90,166,176,186].map(x=>`<rect x="${x-5}" y="96" width="10" height="74" rx="5" fill="${hairC}"/>`).join(''),puffs:`<circle cx="80" cy="76" r="24" fill="${hairC}"/><circle cx="176" cy="76" r="24" fill="${hairC}"/>`}[o.hair]||'';
+  const front={short:`<path d="M74 116 Q72 62 128 60 Q184 62 182 116 Q170 90 128 88 Q88 90 74 116Z" fill="${hairC}"/>`,puffs:`<path d="M76 110 Q80 70 128 68 Q176 70 180 110 Q160 92 128 92 Q96 92 76 110Z" fill="${hairC}"/>`,locs:`<path d="M72 118 Q70 62 128 60 Q186 62 184 118 Q172 88 128 86 Q86 88 72 118Z" fill="${hairC}"/>`,scarf:`<path d="M76 112 Q128 66 180 112 Q128 92 76 112Z" fill="${o.scarfC}"/>`}[o.hair]||'';
+  return `${back}
+  <path d="M30 236 Q34 184 128 180 Q222 184 226 236Z" fill="${o.shirt}"/>${o.shirtExtra||''}
+  <rect x="114" y="164" width="28" height="22" fill="${s2}"/>
+  ${o.hair==='scarf'?'':`<circle cx="74" cy="126" r="10" fill="${s2}"/><circle cx="182" cy="126" r="10" fill="${s2}"/>`}
+  <circle cx="128" cy="120" r="${o.hair==='scarf'?50:54}" fill="url(#${p}sk)"/>
+  ${front}
+  ${eye(108,122,13,p)}${eye(149,122,13,p)}
+  <ellipse cx="94" cy="142" rx="9" ry="5" fill="#FF7A8A" opacity=".4"/><ellipse cx="162" cy="142" rx="9" ry="5" fill="#FF7A8A" opacity=".4"/>
+  <path d="M125 136 q3 3 6 0" stroke="${s2}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M117 150 Q128 159 139 150" stroke="#3A1E14" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="104" cy="92" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-25 104 92)"/>
+  ${o.gear||''}`;
+}
+const skinDef=(p,k)=>rg(p+'sk',SK[k][0],SK[k][1]);
+const AV={
+ engineer:{n:'Engineer',draw(p){return tile('#3BE38A','#038A43',
+  `<g fill="#fff" opacity=".2"><rect x="6" y="120" width="16" height="80"/><rect x="24" y="96" width="14" height="104"/><rect x="40" y="110" width="12" height="90"/><circle cx="31" cy="92" r="9"/><rect x="2" y="150" width="60" height="50"/></g>${ripples(128,124,60,'#fff',.08)}`+
+  kid(p,{skin:'a',hair:'short',shirt:'#FF7A1A',shirtExtra:'<rect x="94" y="182" width="9" height="30" fill="#ECEAF2"/><rect x="154" y="182" width="9" height="30" fill="#ECEAF2"/>',
+   gear:`<path d="M74 100 Q76 50 128 48 Q180 50 182 100Z" fill="url(#${p}ht)"/><rect x="122" y="48" width="12" height="50" rx="6" fill="#FFE07A"/><rect x="64" y="94" width="128" height="13" rx="6.5" fill="#F0B000"/>`}),
+  skinDef(p,'a')+rg(p+'ht','#FFE27A','#FFB800'),p)}},
+ doctor:{n:'Doctor',draw(p){return tile('#F2FCF6','#B5ECCC',
+  `<g fill="#fff"><rect x="26" y="34" width="22" height="66" rx="6"/><rect x="4" y="56" width="66" height="22" rx="6"/></g>${ripples(128,124,60,'#9EE2BB',.3)}`+
+  kid(p,{skin:'b',hair:'puffs',shirt:'#FFFFFF',shirtExtra:'<path d="M108 182 L128 206 L148 182" fill="#7FE0A8"/><path d="M108 182 L122 212 M148 182 L134 212" stroke="#C9C6D6" stroke-width="2"/><path d="M100 184 Q96 204 118 206 M156 184 Q160 200 146 202" stroke="#14111F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="146" cy="202" r="6" fill="#C9C6D6" stroke="#14111F" stroke-width="2.5"/>'}),
+  skinDef(p,'b'),p)}},
+ astronaut:{n:'Astronaut',draw(p){return tile('#3A3358','#14111F',
+  `${dots('#fff')}<circle cx="36" cy="150" r="16" fill="#FFC81E" opacity=".85"/><ellipse cx="36" cy="150" rx="26" ry="5" fill="none" stroke="#FFC81E" stroke-width="2" opacity=".7"/>${ripples(128,122,64,'#fff',.05)}`+
+  kid(p,{skin:'c',hair:'short',shirt:'#F4F3F8',shirtExtra:'<circle cx="156" cy="198" r="7" fill="#05BE55"/><rect x="96" y="186" width="20" height="10" rx="3" fill="#C9C6D6"/>',
+   gear:`<circle cx="128" cy="120" r="72" fill="#fff" opacity=".07"/><circle cx="128" cy="120" r="72" fill="none" stroke="#F4F3F8" stroke-width="12"/><path d="M76 82 Q128 36 180 82 Q128 60 76 82Z" fill="#FFC81E"/>`}),
+  skinDef(p,'c'),p)}},
+ ranger:{n:'Wildlife ranger',draw(p){return tile('#FFE47E','#FFB800',
+  `<g fill="#14111F" opacity=".22"><rect x="30" y="108" width="4" height="60"/><ellipse cx="32" cy="106" rx="30" ry="8"/><rect x="176" y="70" width="3" height="40"/><ellipse cx="178" cy="68" rx="20" ry="5"/></g>${ripples(128,124,60,'#fff',.22)}`+
+  kid(p,{skin:'d',hair:'locs',shirt:'#6E8B3D',shirtExtra:'<rect x="146" y="190" width="22" height="16" rx="3" fill="#5A7330"/>',
+   gear:`<ellipse cx="128" cy="90" rx="78" ry="15" fill="#B48A4E"/><path d="M86 90 Q88 50 128 48 Q168 50 170 90Z" fill="url(#${p}hat)"/><rect x="87" y="78" width="82" height="8" fill="#6B4A22"/>`}),
+  skinDef(p,'d')+rg(p+'hat','#D9B57A','#A97F45'),p)}},
+ coder:{n:'Coder',draw(p){return tile('#05BE55','#026B34',
+  `<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".22"><path d="M34 40 L16 58 L34 76 M62 40 L80 58 L62 76 M54 34 L42 82"/></g>${ripples(128,124,60,'#fff',.08)}`+
+  kid(p,{skin:'b',hair:'scarf',scarfC:'#FFC81E',shirt:'#14111F',shirtExtra:'<rect x="112" y="186" width="32" height="6" rx="3" fill="#05BE55"/>',
+   gear:`<path d="M70 124 Q70 52 128 50 Q186 52 186 124" stroke="#14111F" stroke-width="9" fill="none"/><rect x="58" y="108" width="22" height="36" rx="10" fill="#14111F"/><rect x="176" y="108" width="22" height="36" rx="10" fill="#14111F"/><rect x="62" y="114" width="6" height="24" rx="3" fill="#05BE55"/>`}),
+  skinDef(p,'b'),p)}},
+ parent:{n:'Parent',draw(p){return tile('#3A3358','#14111F',
+  `${ripples(128,124,60,'#fff',.05)}`+
+  kid(p,{skin:'a',hair:'short',hairC:'#2A1E1A',shirt:'#F4F3F8',shirtExtra:'<path d="M110 182 L128 198 L146 182" fill="#05BE55"/><path d="M150 192 l10 -4 l10 4 v8 q0 8 -10 12 q-10 -4 -10 -12z" fill="#05BE55"/><path d="M155 198 l4 4 l7 -7" stroke="#fff" stroke-width="2.5" fill="none"/>',
+   gear:`<rect x="91" y="110" width="34" height="26" rx="10" fill="none" stroke="#14111F" stroke-width="3.5"/><rect x="132" y="110" width="34" height="26" rx="10" fill="none" stroke="#14111F" stroke-width="3.5"/><path d="M125 121 h7" stroke="#14111F" stroke-width="3.5"/>`}),
+  skinDef(p,'a'),p)}}
+};
+AV.none={n:'Default (not picked yet)',draw(p){return tile('#F2FCF6','#BDEFD2',
+  `${ripples(128,124,60,'#9EE2BB',.3)}<g fill="#6CCB97"><circle cx="118" cy="104" r="40"/><path d="M38 236 Q42 164 118 160 Q194 164 198 236Z"/></g>`,'',p)}};
+const avSvg=k=>AV[k].draw('v'+(uid++)+'_');
+
+const K=[
+  {n:'Parent',av:'parent',parent:true},
+  {n:'Amani',g:7,av:'engineer'},
+  {n:'Wanjiru',g:8,av:'astronaut',locked:true},
+  {n:'Baraka',g:9,av:'ranger'}
+];
+const FAM={sample:K,empty:[{n:'Parent',av:'none',parent:true}],noav:K.map(k=>({...k,av:'none'}))};
+const cur=()=>FAM[st.fam];
+const C=[
+  {k:'fam',t:'Who is in the family',from:'Test states',isNew:true,o:[['sample','Sample family'],['empty','New parent, no children'],['noav','No avatars picked yet']],
+   note:'"New parent" is what a parent sees right after signing up. "No avatars picked yet" shows the default avatar everyone gets until they choose one.'},
+  {k:'stage',t:'Stage colour',from:'From 1B',warn:true,o:[['green','Brand green'],['deep','Deep green'],['grad','Green to deep']],
+   note:'Honest note: white text on brand green is hard to read (contrast about 2.3 to 1, where 4.5 to 1 is the target). Deep green passes, and "Green to deep" puts the text on the darker part.'},
+  {k:'pat',t:'Logo squares in the background',from:'From 1B',o:[['none','None'],['few','A few big ones'],['many','Many small ones']]},
+  {k:'host',t:'Logo icon',from:'From 2B',o:[['bare','White icon'],['tile','Icon on a white tile'],['big','Bigger white icon']]},
+  {k:'sep',t:'How the parent is set apart',from:'From 5B',o:[['line','Thin line'],['gap','Space only'],['label','Small labels']]},
+  {k:'mg',t:'Manage profiles button',from:'From 5B',o:[['outline','Outline'],['link','Text link'],['solid','Solid white']]},
+  {k:'lock',t:'Lock badge colour',from:'From 6A',o:[['white','White'],['yellow','Yellow'],['ink','Ink']]},
+  {k:'hover',t:'Hover effect',from:'New: hover the avatars in the laptop frame',isNew:true,o:[['lift','Lift and white frame'],['spot','Spotlight'],['go','Yellow go badge']],
+   note:'Spotlight fades the other profiles back. The go badge pops a yellow arrow onto the corner.'},
+  {k:'pin',t:'PIN step',from:'New: tap an avatar, or press Show',isNew:true,o:[['pop','Pop-up'],['stage','On the same stage'],['sheet','Bottom sheet']],
+   note:'On the same stage, the profiles clear away and the chosen avatar greets the child with the keypad below it.'}
+];
+const st={fam:'sample',stage:'grad',pat:'few',host:'big',sep:'line',mg:'outline',lock:'ink',hover:'lift',pin:'pop',open:null};
+
+function pattern(mode,w,h){
+  if(st.pat==='none')return '';
+  const big=st.pat==='few';
+  const pts=big?(mode==='lap'?[[60,80,170],[1060,40,210],[1120,560,160],[90,560,190],[640,690,120]]:[[-40,40,140],[290,120,120],[260,640,150],[-30,560,120]])
+    :Array.from({length:mode==='lap'?28:12},(_,i)=>[(i*197)%w,(i*131+40)%h,mode==='lap'?54:40]);
+  return `<svg class="pat" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><g fill="#fff" opacity="${big?.13:.1}">${pts.map(([x,y,s])=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s*.26}" transform="rotate(-14 ${x+s/2} ${y+s/2})"/>`).join('')}</g></svg>`;
+}
+const av=k=>`<span class="a">${avSvg(k.av)}${k.locked?`<span class="lk l-${st.lock}">${ic('lock')}</span>`:''}<span class="go">${ic('arrow-right')}</span></span>`;
+const person=(k,i)=>`<div class="p" data-pi="${i}">${av(k)}<span class="nm">${k.n}</span><span class="sub">${k.parent?'Parent':'Grade '+k.g}</span></div>`;
+const ghost=first=>`<div class="p ghost"><span class="a">${ic('plus')}</span><span class="nm">${first?'Add your first child':'Add child'}</span><span class="sub">${first?'Grades 7 to 9':'&nbsp;'}</span></div>`;
+function pinUI(){
+  if(st.open==null)return '';
+  const k=cur()[st.open];
+  const sub=k.locked?'Locked. A parent PIN unlocks it.':k.parent?'Enter your parent PIN':`Grade ${k.g} · Enter your PIN`;
+  const title=st.pin==='stage'&&!k.parent?`Hi ${k.n}`:k.parent?'Parent area':k.n;
+  const keys=[1,2,3,4,5,6,7,8,9].map(n=>`<b>${n}</b>`).join('')+`<b>${ic('delete')}</b><b>0</b><b class="ok">${ic('arrow-right')}</b>`;
+  const meta=`<span class="a">${avSvg(k.av)}</span><p class="pn">${title}</p><p class="ps">${sub}</p><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>`;
+  const close=`<span class="x" data-close>${ic(st.pin==='stage'?'arrow-left':'x')}</span>`;
+  if(st.pin==='pop')return `<div class="shade" data-close></div><div class="pin pop">${close}${meta}<div class="kp">${keys}</div></div>`;
+  if(st.pin==='stage')return `<div class="pin stage">${close}${meta}<div class="kp">${keys}</div></div>`;
+  return `<div class="shade" data-close></div><div class="pin sheet">${close}<div class="meta">${meta}</div><div class="kp">${keys}</div></div>`;
+}
+function page(mode){
+  const w=mode==='lap'?1280:390,h=mode==='lap'?800:844;
+  const hostSrc=st.host==='tile'?'mark.svg':'mark-white.svg';
+  const sep=st.sep==='line'?'<span class="sep-line"></span>':st.sep==='gap'?'<span class="gap-only"></span>':'';
+  const lab=t=>st.sep==='label'?`<span class="glab">${t}</span>`:'';
+  const F=cur(),empty=F.length===1;
+  const parent=`<div class="grp">${lab('Parent')}<div class="row">${person(F[0],0)}</div></div>`;
+  const kids=F.slice(1).map((k,i)=>person(k,i+1)).join('')+ghost(empty);
+  const kidsG=`<div class="grp">${lab('Learners')}<div class="${mode==='lap'||empty?'row':'kids'}">${kids}</div></div>`;
+  const mgTxt=st.mg==='link'?'Manage profiles':`${ic('pencil')} Manage profiles`;
+  const pinning=st.open!=null?`pinning ps-${st.pin}`:'';
+  return `<div class="pg ${mode} c-${st.stage} h-${st.hover} ${pinning}">${pattern(mode,w,h)}
+    <span class="so">${ic('log-out')} Sign out</span>
+    <div class="host ${st.host}"><img src="${hostSrc}" alt="Gradia"></div>
+    <p class="q">${empty?'Welcome! Add your first learner.':'Who is learning today?'}</p>
+    <div class="people">${parent}${sep}${kidsG}</div>
+    <span class="mg m-${st.mg}">${mgTxt}</span>${pinUI()}</div>`;
+}
+function fit(){
+  document.querySelectorAll('.dev').forEach(d=>{
+    const vp=d.querySelector('.vp'),W=+vp.dataset.w,H=+vp.dataset.h,s=d.clientWidth/W;
+    vp.style.width=W+'px';vp.style.height=H+'px';vp.style.transform=`scale(${s})`;d.style.height=(H*s+(d.offsetHeight-d.clientHeight))+'px';
+  });
+}
+function draw(){
+  document.querySelector('#lap .vp').innerHTML=page('lap');
+  document.querySelector('#ph .vp').innerHTML=page('ph');
+  window.lucide&&lucide.createIcons();fit();
+  const lbl=c=>c.o.find(o=>o[0]===st[c.k])[1];
+  document.getElementById('sum').innerHTML='Picks 1B, 2B, 5B, 6A. Details: <b>'+C.map(lbl).join(', ')+'</b>';
+  const sb=document.getElementById('showpin');if(sb)sb.textContent=st.open==null?'Show the PIN step':'Hide the PIN step';
+}
+document.getElementById('set').innerHTML=Object.keys(AV).map(k=>`<div class="it">${avSvg(k)}<span>${AV[k].n}</span></div>`).join('');
+document.getElementById('ctrls').innerHTML=C.map(c=>`<div class="c ${c.warn?'warn':''} ${c.isNew?'new':''}"><p class="h">${c.t}</p><p class="from">${c.from}</p>
+  <div class="seg" data-k="${c.k}">${c.o.map(o=>`<button data-v="${o[0]}" aria-pressed="${st[c.k]===o[0]}">${o[1]}</button>`).join('')}${c.k==='pin'?'<button id="showpin" style="border-style:dashed">Show the PIN step</button>':''}</div>${c.note?`<p class="note">${c.note}</p>`:''}</div>`).join('');
+document.getElementById('ctrls').addEventListener('click',e=>{
+  const b=e.target.closest('.seg button');if(!b)return;
+  const first=()=>Math.min(1,cur().length-1);
+  if(b.id==='showpin'){st.open=st.open==null?first():null;draw();return}
+  const g=b.parentElement;st[g.dataset.k]=b.dataset.v;
+  if(g.dataset.k==='fam')st.open=null;
+  if(g.dataset.k==='pin'&&st.open==null)st.open=first();
+  g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();
+});
+document.querySelector('.frames').addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')){st.open=null;draw();return}
+  const p=e.target.closest('.p[data-pi]');if(p&&st.open==null){st.open=+p.dataset.pi;draw()}
+});
+document.getElementById('copy').onclick=async()=>{const t=document.getElementById('sum').textContent,b=document.getElementById('copy');
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(_){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy my choices',1800)};
+const ro=new ResizeObserver(fit);document.querySelectorAll('.dev').forEach(d=>ro.observe(d));
+draw();
+}
+</script>
+</body>
+</html>

@@ -47,10 +47,13 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 2/3 + 1/2 × 3/4) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| FRAC-8.02/m1 | 7/8 | worked left to right: (2/3 + 1/2) × 3/4 | s1 | FRAC-8.02 | "Multiply goes before add. Which part of the sum is the multiplication?" |
+| FRAC-8.02/m1 | 7/8 | did the + before the ×: worked left to right, (2/3 + 1/2) × 3/4 | s1 | FRAC-8.02 | "Multiply goes before add. Which part of the sum is the multiplication?" |
 | FRAC-8.02/m2 | 5/11 | worked 1/2 × 3/4 correctly, then added 2/3 + 3/8 by adding tops and adding bottoms | s3 | FRAC-7.02 | "Is 5/11 more than 2/3? Adding can't make a number smaller. Use a common bottom." |
-| FRAC-8.02/m3 | 13/6 | flipped the wrong way: did 3/4 ÷ 1/2 instead of 1/2 × 3/4 | s2 | FRAC-7.05 | "The sign is ×, so there is nothing to flip. Just multiply the tops and the bottoms." |
+| FRAC-8.02/m3 | 13/6 | turned the × into a ÷, or divided the wrong way round: did 3/4 ÷ 1/2 instead of 1/2 × 3/4 | s2 | FRAC-7.05 | "Check the sign. For × there is nothing to flip: multiply the tops and the bottoms. For ÷, flip only the second fraction." |
 | FRAC-8.02/m4 | 3/8 | multiplied 1/2 × 3/4 and stopped, forgetting to add 2/3 | s3 | FRAC-8.02 | "You did the first step. What is still left in the sum?" |
+| FRAC-8.02/m5 | 1 1/4 (for 3 1/2 - 3/4 ÷ 3/8 + 1/4) | grouped a - b + c as a - (b + c): took away 2 and 1/4 together | s3 | FRAC-8.02 | "Subtract and add go left to right. Take away the 2 first, then add the 1/4." |
+| FRAC-8.02/m6 | 25/32 (for 1/2 + 3/4 ÷ 3/8) | did the ÷ as a ×: forgot to flip the second fraction | s2 | FRAC-7.10 | "The sign is ÷, so flip the second fraction and multiply. 3/4 ÷ 3/8 is 2, not 9/32." |
+| FRAC-8.02/m7 | 5/24 | found the common bottom 24 but did not rescale the tops: (2 + 3)/24 | s3 | FRAC-7.02 | "2/3 is not 2/24. Rewrite both fractions in 24ths before you add the tops." |
 
 ## Wording variations
 "Work out", "Evaluate", "Simplify", "Calculate, giving your answer as a mixed number", "Find the value of", "Hence, or otherwise, work out ...".
@@ -97,4 +100,15 @@ Kenya-ambitious (Imagine a trader selling 1/2 kg of sugar three times after alre
 (2+1/4)-3/4/(3/8)+1/2 = 3/4
 (2+1/4)-2 = 1/4
 1/4+1/2 = 3/4
+(3+1/2)-(3/4/(3/8)+1/4) = (1+1/4)
+(1+1/4) != (1+3/4)
+3/4/(3/8) = 2
+1/2+3/4/(3/8) = (2+1/2)
+3/4*3/8 = 9/32
+1/2+9/32 = 25/32
+25/32 != (2+1/2)
+(2+3)/24 = 5/24
+5/24 != 25/24
+2/3 = 16/24
+3/8 = 9/24
 ```

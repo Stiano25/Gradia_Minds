@@ -1,0 +1,486 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "Imagine at dawn in Nakuru it is 4 degrees below zero."
+     }
+    ]
+   ],
+   "lines": [
+    "We will write the temperature as an integer."
+   ]
+  },
+  {
+   "instruction": "Tap the word zero.",
+   "big": [
+    [
+     {
+      "t": "At dawn it is 4 degrees below "
+     },
+     {
+      "t": "zero",
+      "role": "zero",
+      "id": "z"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "zero",
+    "done": "Zero is the starting point. Above zero is warmer. Below zero is colder."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "Which is colder than zero?",
+    "choices": [
+     {
+      "t": "2 degrees below zero",
+      "ok": true,
+      "why": "Yes. Below zero is colder than zero."
+     },
+     {
+      "t": "2 degrees above zero",
+      "why": "Above zero is warmer than zero."
+     },
+     {
+      "t": "Zero itself",
+      "why": "Zero is the starting point. It is neither above nor below."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Tap the number that says how far from zero.",
+   "big": [
+    [
+     {
+      "t": "4",
+      "role": "size",
+      "id": "s"
+     },
+     {
+      "t": " degrees below zero"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "size",
+    "done": "4 is the size. It says how far from zero."
+   }
+  },
+  {
+   "instruction": "Tap the word that says which side.",
+   "big": [
+    [
+     {
+      "t": "4 degrees "
+     },
+     {
+      "t": "below",
+      "role": "side",
+      "id": "b"
+     },
+     {
+      "t": " zero"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "side",
+    "done": "\"Below\" is the side. It says which side of zero."
+   }
+  },
+  {
+   "instruction": "Tap the marks below zero.",
+   "big": [
+    [
+     {
+      "t": "3"
+     }
+    ],
+    [
+     {
+      "t": "2"
+     }
+    ],
+    [
+     {
+      "t": "1"
+     }
+    ],
+    [
+     {
+      "t": "0",
+      "tone": "green"
+     }
+    ],
+    [
+     {
+      "t": "−1",
+      "role": "under",
+      "id": "u1"
+     }
+    ],
+    [
+     {
+      "t": "−2",
+      "role": "under",
+      "id": "u2"
+     }
+    ],
+    [
+     {
+      "t": "−3",
+      "role": "under",
+      "id": "u3"
+     }
+    ],
+    [
+     {
+      "t": "−4",
+      "role": "under",
+      "id": "u4"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "under",
+    "done": "These marks are below zero. They have a minus sign: −1, −2, −3, −4."
+   }
+  },
+  {
+   "instruction": "Count 4 marks down from 0.",
+   "check": {
+    "question": "Where do you land?",
+    "choices": [
+     {
+      "t": "−4",
+      "ok": true,
+      "why": "Yes. 4 marks below zero is −4."
+     },
+     {
+      "t": "4",
+      "why": "4 is 4 marks above zero. That is a warm day."
+     },
+     {
+      "t": "0",
+      "why": "0 is where you start. You must move down 4 marks."
+     }
+    ]
+   },
+   "big": [
+    [
+     {
+      "t": "3"
+     }
+    ],
+    [
+     {
+      "t": "2"
+     }
+    ],
+    [
+     {
+      "t": "1"
+     }
+    ],
+    [
+     {
+      "t": "0",
+      "tone": "green"
+     }
+    ],
+    [
+     {
+      "t": "−1"
+     }
+    ],
+    [
+     {
+      "t": "−2"
+     }
+    ],
+    [
+     {
+      "t": "−3"
+     }
+    ],
+    [
+     {
+      "t": "−4"
+     }
+    ]
+   ],
+   "mistake": {
+    "wrong": "4 °C",
+    "note": "4 means 4 above zero, a warm day. Below zero needs a minus sign."
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Someone wrote 4 °C for \"4 degrees below zero\". What went wrong?",
+    "choices": [
+     {
+      "t": "The minus sign is missing",
+      "ok": true,
+      "why": "Yes. 4 means above zero. Below zero is −4."
+     },
+     {
+      "t": "The size 4 is wrong",
+      "why": "The size 4 is right. The side is what went wrong."
+     },
+     {
+      "t": "Nothing, it is right",
+      "why": "Below zero is colder than zero. 4 °C is warm."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Now two numbers. Look at the lift story.",
+   "big": [
+    [
+     {
+      "t": "A lift starts on floor 2 and goes down 5 floors."
+     }
+    ],
+    [
+     {
+      "t": "The ground floor is 0."
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Think before counting.",
+   "check": {
+    "question": "Will the lift end above or below the ground floor?",
+    "choices": [
+     {
+      "t": "Below",
+      "ok": true,
+      "why": "It goes down 5, but it started only 2 above ground."
+     },
+     {
+      "t": "Above",
+      "why": "It started 2 above, but it goes down 5. That is more than 2."
+     },
+     {
+      "t": "On the ground floor",
+      "why": "It would need to go down exactly 2 for that."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Press the buttons to follow the lift.",
+   "reveal": [
+    {
+     "button": "Go down 2 floors",
+     "rows": [
+      [
+       {
+        "t": "2 → 1 → 0"
+       }
+      ]
+     ],
+     "lines": [
+      "2 floors take the lift to the ground floor."
+     ]
+    },
+    {
+     "button": "Go down 3 more",
+     "rows": [
+      [
+       {
+        "t": "0 → −1 → −2 → −3"
+       }
+      ]
+     ],
+     "lines": [
+      "5 − 2 = 3 more floors, and they are below ground."
+     ]
+    },
+    {
+     "button": "Write the floor",
+     "rows": [
+      [
+       {
+        "t": "Floor −3"
+       }
+      ]
+     ],
+     "lines": [
+      "Size 3, below zero, so the sign is minus."
+     ]
+    }
+   ],
+   "big": [
+    [
+     {
+      "t": "2 − 5"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "A lift starts on floor 3 and goes down 7. How many floors below ground?",
+    "choices": [
+     {
+      "t": "4",
+      "ok": true,
+      "why": "3 floors reach the ground. 4 more go below it."
+     },
+     {
+      "t": "10",
+      "why": "Do not add. The 3 floors above ground are used up first."
+     },
+     {
+      "t": "7",
+      "why": "7 is all the floors it moved. 3 of them were above ground."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Find the rule yourself.",
+   "check": {
+    "question": "What did we do with 3 and 7 to get the size 4?",
+    "choices": [
+     {
+      "t": "Took the smaller away from the larger",
+      "ok": true,
+      "why": "7 − 3 = 4. The size is the gap between the two numbers."
+     },
+     {
+      "t": "Added them",
+      "why": "3 + 7 = 10 is the total moved, not the gap."
+     },
+     {
+      "t": "Multiplied them",
+      "why": "Multiplying would give 21. The size is a gap."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Here is the rule. Press the buttons.",
+   "reveal": [
+    {
+     "button": "The size",
+     "rows": [
+      [
+       {
+        "t": "Size = the gap between the two numbers"
+       }
+      ]
+     ],
+     "lines": [
+      "Take the smaller from the larger."
+     ]
+    },
+    {
+     "button": "The sign",
+     "rows": [
+      [
+       {
+        "t": "Went past zero? Minus."
+       }
+      ],
+      [
+       {
+        "t": "Stayed above zero? Plus."
+       }
+      ]
+     ],
+     "lines": [
+      "Below zero, owing, down past ground all give a minus sign."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "When is the answer not below zero?",
+   "check": {
+    "question": "Imagine Kamau has KSh 8 and owes KSh 3. Is his position below zero?",
+    "choices": [
+     {
+      "t": "No. He has more than he owes: +5",
+      "ok": true,
+      "why": "Yes. His KSh 8 pays the KSh 3 debt. KSh 5 is left over."
+     },
+     {
+      "t": "Yes, because he owes money",
+      "why": "He has KSh 8, which is more than the debt. He is above zero."
+     },
+     {
+      "t": "It is zero",
+      "why": "It would be zero only if he had KSh 3."
+     }
+    ]
+   },
+   "lines": [
+    "No minus sign when you have more than you owe."
+   ]
+  },
+  {
+   "instruction": "Try one with money.",
+   "check": {
+    "question": "Imagine Amina has KSh 4 and owes KSh 9. What is her money position?",
+    "choices": [
+     {
+      "t": "−5",
+      "ok": true,
+      "why": "9 − 4 = 5, and she owes more than she has. So −5."
+     },
+     {
+      "t": "5",
+      "why": "The size 5 is right. She owes more than she has, so it needs a minus sign."
+     },
+     {
+      "t": "13",
+      "why": "4 + 9 = 13 adds them. Her KSh 4 pays back part of the debt."
+     },
+     {
+      "t": "−9",
+      "why": "That uses only the debt. She has KSh 4 too."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Last check.",
+   "check": {
+    "question": "Which sentence is true?",
+    "choices": [
+     {
+      "t": "Below zero and owing both give a minus sign.",
+      "ok": true,
+      "why": "Yes. Both mean less than zero."
+     },
+     {
+      "t": "Owing KSh 5 is the same as +5.",
+      "why": "+5 means having KSh 5. Owing KSh 5 is −5."
+     },
+     {
+      "t": "The size tells you the side.",
+      "why": "The size says how far from zero. The word above or below says the side."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Write it as an integer. Use a minus sign for below zero.",
+ "weDoInstructions": [
+  "Write the floor as an integer.",
+  "Write his money position as an integer.",
+  "Write the height as an integer."
+ ]
+}

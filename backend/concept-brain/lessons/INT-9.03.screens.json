@@ -1,0 +1,784 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "@tap Just look. [[Tap]] the number we divide BY.",
+   "big": [
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "4",
+      "role": "by",
+      "id": "b"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "by",
+    "done": "Hold that thought.",
+    "notes": [
+     "divide by this"
+    ],
+    "say": "We share into 4 groups.",
+    "wrong": "That is the number being shared."
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] the times that undoes it.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "12",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "3",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "3 × ? = 12",
+      "ok": true,
+      "why": "Yes. How many 3s make 12?"
+     },
+     {
+      "t": "3 + ? = 12",
+      "why": "That is adding. Divide undoes times."
+     },
+     {
+      "t": "3 − ? = 12",
+      "why": "That takes away. Divide undoes times."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@tap Guess first. [[Make]] 4 groups of −2.",
+   "big": [
+    [
+     {
+      "t": "4",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "groups",
+     "targets": [
+      "a"
+     ],
+     "side": "above",
+     "tilt": -5
+    },
+    {
+     "text": "in each group",
+     "targets": [
+      "b"
+     ],
+     "side": "below",
+     "tilt": 3,
+     "dist": 30
+    }
+   ],
+   "counters": {
+    "mode": "build",
+    "groups": 4,
+    "size": 2,
+    "sign": "neg",
+    "predict": [
+     "−8",
+     "8",
+     "−6"
+    ],
+    "locked": "Locked in. Now tap the group {4} times.",
+    "done": "−8. You called it!",
+    "wrong": "You guessed {g}. Count them: {total}.",
+    "note": {
+     "text": "4 × (−2) = −8",
+     "side": "below",
+     "tone": "green",
+     "tilt": -3,
+     "dist": 40
+    },
+    "full": "Full! 4 groups only."
+   }
+  },
+  {
+   "instruction": "@point Now undo it. [[Pick]] the answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−2",
+      "ok": true,
+      "why": "Yes. 4 × (−2) = −8, so it fits."
+     },
+     {
+      "t": "2",
+      "why": "Multiply back: 4 × 2 = 8, not −8."
+     },
+     {
+      "t": "−32",
+      "why": "That is times. Divide asks how much in each group."
+     },
+     {
+      "t": "4",
+      "why": "That takes 4 from 8. Divide shares equally."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Look up. [[Pick]] the next answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "4 × (−2) = −8",
+      "role": "num",
+      "id": "p1"
+     }
+    ],
+    [
+     {
+      "t": "(−8) ÷ 4 = −2",
+      "role": "num",
+      "id": "p2"
+     }
+    ],
+    [
+     {
+      "t": "(−8) ÷ (−2) = ?",
+      "role": "num",
+      "id": "p3"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "4",
+      "ok": true,
+      "why": "Yes. 4 × (−2) = −8, so −8 ÷ (−2) = 4."
+     },
+     {
+      "t": "−4",
+      "why": "Multiply back: (−4) × (−2) = 8, not −8."
+     },
+     {
+      "t": "−6",
+      "why": "That takes away. Divide asks ? × (−2) = −8."
+     }
+    ],
+    "say": "The times fact gave it. A plus!"
+   }
+  },
+  {
+   "instruction": "@drag Guess first. [[Swipe]] each group over.",
+   "big": [
+    [
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "flip 4 groups",
+     "targets": [
+      "a"
+     ],
+     "side": "above",
+     "tilt": -5
+    },
+    {
+     "text": "of −2",
+     "targets": [
+      "b"
+     ],
+     "side": "below",
+     "tilt": 3,
+     "dist": 30
+    }
+   ],
+   "counters": {
+    "mode": "flip",
+    "groups": 4,
+    "size": 2,
+    "sign": "neg",
+    "predict": [
+     "8",
+     "−8",
+     "−6"
+    ],
+    "locked": "Locked in. Swipe each group sideways.",
+    "done": "8. You called it!",
+    "wrong": "You guessed {g}. Count them: {total}.",
+    "note": {
+     "text": "flipped to plus!",
+     "side": "below",
+     "tone": "green",
+     "tilt": -3,
+     "dist": 40
+    }
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] the answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "8",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−4",
+      "ok": true,
+      "why": "Yes. (−4) × (−2) = 8, so it fits."
+     },
+     {
+      "t": "4",
+      "why": "Multiply back: 4 × (−2) = −8, not 8."
+     },
+     {
+      "t": "6",
+      "why": "That takes away. Divide asks ? × (−2) = 8."
+     },
+     {
+      "t": "−16",
+      "why": "That is times. This one is divide."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point When is the answer plus? [[Pick]].",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−8) ÷ 4 = −2",
+      "role": "num",
+      "id": "x"
+     }
+    ],
+    [
+     {
+      "t": "(−8) ÷ (−2) = 4",
+      "role": "num",
+      "id": "y"
+     }
+    ],
+    [
+     {
+      "t": "8 ÷ (−2) = −4",
+      "role": "num",
+      "id": "z"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "signs the same",
+      "ok": true,
+      "why": "Yes. Minus and minus gave plus."
+     },
+     {
+      "t": "signs different",
+      "why": "−8 ÷ 4 has different signs. Its answer is −2."
+     },
+     {
+      "t": "any minus sign",
+      "why": "8 ÷ (−2) has a minus sign. Its answer is −4."
+     }
+    ]
+   },
+   "rule": {
+    "text": "same signs: +\ndifferent signs: −",
+    "say": "Same rule as times. You found it."
+   }
+  },
+  {
+   "instruction": "@point Test it. [[Pick]] the answer.",
+   "big": [
+    [
+     {
+      "t": "(−6)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−3)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "2",
+      "ok": true,
+      "why": "Yes. 6 ÷ 3 = 2, and same signs give plus."
+     },
+     {
+      "t": "−2",
+      "why": "Same signs give plus. Multiply back to check."
+     },
+     {
+      "t": "−3",
+      "why": "That is taking away. This one is divide."
+     },
+     {
+      "t": "18",
+      "why": "That is times. This one is divide."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point A line means divide. [[Pick]].",
+   "big": [
+    [
+     {
+      "t": "(−6)/3",
+      "role": "num",
+      "id": "a"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−2",
+      "ok": true,
+      "why": "Yes. 6 ÷ 3 = 2, and different signs give minus."
+     },
+     {
+      "t": "2",
+      "why": "Different signs give minus. Multiply back: 3 × 2 = 6."
+     },
+     {
+      "t": "3",
+      "why": "That takes 3 from 6. A line means divide."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Three numbers. [[Start]] with two.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "c"
+     }
+    ]
+   ],
+   "highlights": [
+    {
+     "targets": [
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "check": {
+    "question": "(−8) ÷ (−2) = ?",
+    "choices": [
+     {
+      "t": "4",
+      "ok": true,
+      "why": "Yes. Same signs give plus: 8 ÷ 2."
+     },
+     {
+      "t": "−4",
+      "why": "Same signs give plus."
+     },
+     {
+      "t": "−6",
+      "why": "That is taking away. This one is divide."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Now finish it. [[Pick]].",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "4",
+      "role": "num",
+      "id": "a",
+      "tone": "green"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "from the first two",
+     "targets": [
+      "a"
+     ],
+     "side": "above",
+     "tilt": -4,
+     "tone": "green"
+    }
+   ],
+   "check": {
+    "question": "4 ÷ (−2) = ?",
+    "choices": [
+     {
+      "t": "−2",
+      "ok": true,
+      "why": "Yes. Different signs give minus."
+     },
+     {
+      "t": "2",
+      "why": "Different signs give minus. Check: (−2) × 2 = −4."
+     },
+     {
+      "t": "6",
+      "why": "That is taking away, with the signs mixed."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Taking away now. [[Pick]] the answer.",
+   "big": [
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−6",
+      "ok": true,
+      "why": "Yes. Minus a negative is plus: −8 + 2."
+     },
+     {
+      "t": "4",
+      "why": "That is divide. This one takes away."
+     },
+     {
+      "t": "−10",
+      "why": "Taking away a negative does not go lower."
+     }
+    ]
+   },
+   "rule": {
+    "text": "the ÷ and × sign rule\nis not for −",
+    "say": "The sign rule is for ÷ and ×."
+   }
+  },
+  {
+   "instruction": "@point Is Brian right? [[Pick]] one.",
+   "check": {
+    "question": "Brian wrote (−8) ÷ (−2) = −4.",
+    "choices": [
+     {
+      "t": "Right",
+      "why": "Multiply back: (−4) × (−2) = 8, not −8."
+     },
+     {
+      "t": "Wrong",
+      "ok": true,
+      "why": "Yes. Same signs give plus: 4."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "(−8) ÷ (−2) = −4",
+    "note": "Same signs give plus, so it is 4."
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] how to catch it.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−4",
+      "role": "num",
+      "id": "r",
+      "tone": "red"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "multiply back: (−4) × (−2)",
+      "ok": true,
+      "why": "Yes. That is 8, not −8. So it is wrong."
+     },
+     {
+      "t": "add them: −4 + (−2)",
+      "why": "Adding does not check a divide."
+     },
+     {
+      "t": "take 2 from 8",
+      "why": "Taking away does not check a divide."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Stage done. Here is what you found.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−2",
+      "role": "num",
+      "id": "r"
+     }
+    ],
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "d"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "4",
+      "role": "num",
+      "id": "s"
+     }
+    ],
+    [
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "e"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "f"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−6",
+      "role": "num",
+      "id": "t"
+     }
+    ]
+   ],
+   "recap": [
+    {
+     "text": "different signs: minus",
+     "targets": [
+      "r"
+     ],
+     "side": "above",
+     "tilt": -3
+    },
+    {
+     "text": "same signs: plus",
+     "targets": [
+      "s"
+     ],
+     "highlight": [
+      "c",
+      "d",
+      "s"
+     ],
+     "tone": "green",
+     "side": "above",
+     "tilt": 2,
+     "show": 1
+    },
+    {
+     "text": "taking away: no sign rule",
+     "targets": [
+      "t"
+     ],
+     "highlight": [
+      "e",
+      "f",
+      "t"
+     ],
+     "tone": "red",
+     "side": "above",
+     "tilt": -2,
+     "show": 2
+    }
+   ]
+  }
+ ],
+ "youDoInstruction": "@tap [[Divide]]. Check the signs, then type your answer.",
+ "weDoInstructions": [
+  "@tap [[Divide]]. Sizes first, then the sign.",
+  "@tap [[Divide]]. Same signs or different?",
+  "@tap A line means [[divide]]. Multiply back."
+ ]
+}

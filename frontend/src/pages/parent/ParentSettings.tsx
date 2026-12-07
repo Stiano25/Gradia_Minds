@@ -1,27 +1,33 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
-  ArrowLeft,
-  Users,
   KeyRound,
   Trash2,
   Plus,
-  ShieldAlert,
-  Edit2,
-  AlertCircle,
+  Pencil,
+  CircleAlert,
+  CircleCheck,
+  TriangleAlert,
+  LogOut,
+  Users,
   CreditCard,
-  Clock3
+  UserCog,
+  type LucideIcon,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import type { PaymentRecord, SubscriptionStatus } from '@/lib/api'
-import { AvatarPicker, getAvatarEmoji } from '@/components/auth/AvatarPicker'
+import { AvatarPicker } from '@/components/auth/AvatarPicker'
+import { Avatar } from '@/components/avatars'
+import { BandTitle } from '@/components/parent/BandSlots'
+import { ParentModal } from '@/components/parent/ParentModal'
 
 export const ParentSettings = () => {
   const navigate = useNavigate()
   const { logout } = useAuthStore()
+  const reduceMotion = useReducedMotion()
 
   const [children, setChildren] = useState<FamilyProfile[]>([])
   const [parent, setParent] = useState<FamilyProfile | null>(null)
@@ -174,517 +180,491 @@ export const ParentSettings = () => {
     }
   }
 
+  const railItems: { id: string; label: string; Icon: LucideIcon }[] = [
+    { id: 'children', label: 'Children', Icon: Users },
+    ...(parent ? [{ id: 'parent-pin', label: 'Parent PIN', Icon: KeyRound }] : []),
+    { id: 'plan', label: 'Plan and payments', Icon: CreditCard },
+    { id: 'account', label: 'Account', Icon: UserCog },
+  ]
+
+  // Highlight the rail item for the section that is on screen (look only).
+  const [activeRail, setActiveRail] = useState('children')
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const sections = ['children', 'parent-pin', 'plan', 'account']
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el))
+    const observer = new IntersectionObserver((entries) => {
+      const hit = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+      if (hit) setActiveRail(hit.target.id)
+    }, { rootMargin: '-25% 0px -60% 0px' })
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [parent])
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+  }
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 pb-16">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-slate-200 py-4 px-6">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => navigate('/parent')}
-              className="flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 transition-colors p-1"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Parent Dashboard
-            </button>
-            <span className="text-slate-300">•</span>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Family Settings</span>
-          </div>
+    <>
+      <BandTitle eyebrow="Parent">Family settings</BandTitle>
 
-          <button
-            onClick={() => {
-              logout()
-              navigate('/login')
-            }}
-            className="text-xs font-bold text-rose-600 hover:text-rose-700 transition-colors"
-          >
-            Sign out
-          </button>
-        </div>
-      </header>
-
-      {/* Main Container */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight" style={{ fontFamily: 'Fredoka, sans-serif' }}>
-            Family & Profile Management
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Manage your children's profiles, reset security PINs, and manage data privacy.
-          </p>
-        </div>
-
-        {statusMessage && (
-          <div
-            className={`p-4 rounded-2xl text-xs font-semibold flex items-center gap-2.5 border ${
-              statusMessage.type === 'success'
-                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                : 'bg-rose-50 text-rose-800 border-rose-200'
-            }`}
-          >
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{statusMessage.text}</span>
-          </div>
-        )}
-
-        {/* Section 1: Children Profiles */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <Users className="w-4 h-4" />
-              </div>
-              <h2 className="text-lg font-bold text-slate-900">Children Profiles ({children.length}/6)</h2>
-            </div>
-
-            {children.length < 6 && (
+      <div className="gp-page">
+        <div className="gp-settings">
+          <nav aria-label="Settings sections" className="gp-rail">
+            {railItems.map((item) => (
               <button
-                onClick={() => navigate('/profiles')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100/80 text-indigo-700 text-xs font-bold transition-all"
+                key={item.id}
+                type="button"
+                className={`gp-railbtn ${activeRail === item.id ? 'is-on' : ''}`}
+                aria-current={activeRail === item.id ? 'true' : undefined}
+                onClick={() => { setActiveRail(item.id); scrollTo(item.id) }}
               >
-                <Plus className="w-3.5 h-3.5" />
-                Add Child
+                <span className="gp-railbtn-ico"><item.Icon className="h-[18px] w-[18px]" strokeWidth={2.25} aria-hidden /></span>
+                {item.label}
               </button>
+            ))}
+          </nav>
+
+          <div className="min-w-0">
+            {statusMessage && (
+              <div
+                role={statusMessage.type === 'error' ? 'alert' : 'status'}
+                className={`mb-6 flex items-center gap-3 rounded-[14px] p-4 text-[15px] font-medium ${
+                  statusMessage.type === 'success' ? 'bg-[#E7F9EE] text-[#026B34]' : 'bg-[#FDE8EA] text-[#A8232F]'
+                }`}
+              >
+                {statusMessage.type === 'success'
+                  ? <CircleCheck className="h-5 w-5 shrink-0" aria-hidden />
+                  : <CircleAlert className="h-5 w-5 shrink-0" aria-hidden />}
+                <span>{statusMessage.text}</span>
+              </div>
             )}
-          </div>
 
-          {loading ? (
-            <p className="text-xs text-slate-400 py-4 text-center">Loading children...</p>
-          ) : children.length === 0 ? (
-            <div className="text-center py-8">
-              <p className="text-sm font-semibold text-slate-600">No child profiles created yet.</p>
-              <button
-                onClick={() => navigate('/profiles')}
-                className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
-              >
-                Create First Child Profile
-              </button>
-            </div>
-          ) : (
-            <div className="grid sm:grid-cols-2 gap-4">
-              {children.map((child) => (
-                <div
-                  key={child.id}
-                  className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-start justify-between gap-3 hover:border-slate-300 transition-all"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl p-2 rounded-2xl bg-white border border-slate-200 shadow-xs">
-                      {getAvatarEmoji(child.avatar)}
-                    </span>
-                    <div>
-                      <p className="text-sm font-bold text-slate-900">{child.name}</p>
-                      <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700 mt-0.5">
-                        Grade {child.grade || 7} (2027)
+            {/* Children */}
+            <section id="children" className="gp-section" aria-labelledby="children-title">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <h2 id="children-title" className="gp-h">
+                  <span className="gp-hico" aria-hidden="true"><Users className="h-5 w-5" strokeWidth={2.25} /></span>
+                  <span>Children <span className="font-normal text-[#4A465C]">({children.length} of 6)</span></span>
+                </h2>
+              </div>
+
+              {loading ? (
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2" aria-busy="true">
+                  {[0, 1].map((key) => <div key={key} className="gp-pulse h-[104px]" />)}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  {children.map((child) => (
+                    <div key={child.id} className="gp-childtile gp-lift-sm">
+                      <span className="gp-avtile is-md">
+                        <Avatar id={child.avatar} name={child.name} size={64} />
                       </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="gp-h truncate text-lg leading-tight">{child.name}</p>
+                        <p className="gp-pill mt-1">Grade {child.grade || 7}</p>
+                      </div>
+                      <div className="flex shrink-0 items-center">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingChild(child)
+                            setEditName(child.name)
+                            setEditAvatar(child.avatar || '')
+                            setEditGrade(Number(child.grade) || 7)
+                          }}
+                          className="gp-tilebtn"
+                          title="Edit profile"
+                          aria-label={`Edit ${child.name}`}
+                        >
+                          <Pencil className="h-5 w-5" aria-hidden />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPinResetTarget(child)}
+                          className="gp-tilebtn"
+                          title="Reset PIN"
+                          aria-label={`Reset PIN for ${child.name}`}
+                        >
+                          <KeyRound className="h-5 w-5" aria-hidden />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeletingChild(child)}
+                          className="gp-tilebtn is-danger"
+                          title="Delete child profile"
+                          aria-label={`Delete ${child.name}`}
+                        >
+                          <Trash2 className="h-5 w-5" aria-hidden />
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  ))}
 
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => {
-                        setEditingChild(child)
-                        setEditName(child.name)
-                        setEditAvatar(child.avatar || 'lion')
-                        setEditGrade(Number(child.grade) || 7)
-                      }}
-                      className="p-2 rounded-xl text-slate-500 hover:text-indigo-600 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"
-                      title="Edit Profile"
-                    >
-                      <Edit2 className="w-4 h-4" />
+                  {children.length < 6 && (
+                    <button type="button" onClick={() => navigate('/profiles')} className="gp-addtile">
+                      <span className="gp-addtile-plus"><Plus className="h-6 w-6" aria-hidden /></span>
+                      <span className="gp-h text-lg">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
                     </button>
-
-                    <button
-                      onClick={() => setPinResetTarget(child)}
-                      className="p-2 rounded-xl text-slate-500 hover:text-amber-600 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"
-                      title="Reset PIN"
-                    >
-                      <KeyRound className="w-4 h-4" />
-                    </button>
-
-                    <button
-                      onClick={() => setDeletingChild(child)}
-                      className="p-2 rounded-xl text-slate-500 hover:text-rose-600 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"
-                      title="Delete Child Profile"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+                  )}
                 </div>
-              ))}
-            </div>
-          )}
-        </section>
+              )}
+            </section>
 
-        {/* Section 2: Subscription & Payment History */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <CreditCard className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-lg font-bold text-slate-900">Subscription & payments</h2>
-                {subscription ? (
-                  <p className="text-xs text-slate-500">
-                    {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')} · {subscription.status}
-                    {' · '}{subscription.status === 'active' ? 'expires' : 'ended'}{' '}
-                    {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
+            {/* Parent PIN */}
+            {parent && (
+              <section id="parent-pin" className="gp-section" aria-labelledby="pin-title">
+                <h2 id="pin-title" className="gp-h">
+                  <span className="gp-hico" aria-hidden="true"><KeyRound className="h-5 w-5" strokeWidth={2.25} /></span>
+                  Parent PIN
+                </h2>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <p className="max-w-xl text-[15px] text-[#4A465C]">
+                    Your 4-digit PIN protects reports, child profiles and billing.
                   </p>
-                ) : (
-                  <p className="text-xs text-slate-500">No subscription is currently recorded.</p>
-                )}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('/parent/plans')}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all"
-            >
-              {subscription?.status === 'active' ? 'Manage plan' : 'Choose a plan'}
-            </button>
-          </div>
-
-          {billingError && (
-            <p role="alert" className="text-sm text-rose-700">{billingError}</p>
-          )}
-          {billingLoading ? (
-            <p className="text-xs text-slate-400 py-2">Loading payments…</p>
-          ) : paymentHistory.length === 0 ? (
-            <p className="text-sm text-slate-500">No payments yet.</p>
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {paymentHistory.map((payment) => (
-                <div key={payment.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                  <div className="flex items-center gap-3">
-                    <Clock3 className="w-4 h-4 text-slate-400" />
-                    <div>
-                      <p className="text-sm font-bold text-slate-800">
-                        KSh {payment.amount_kes.toLocaleString('en-KE')}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {new Date(payment.created_at).toLocaleString('en-KE')}
-                        {payment.mpesa_receipt ? ` · Receipt ${payment.mpesa_receipt}` : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold capitalize ${
-                    payment.status === 'success'
-                      ? 'bg-emerald-100 text-emerald-800'
-                      : payment.status === 'pending'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-rose-100 text-rose-800'
-                  }`}>
-                    {payment.status}
-                  </span>
+                  <button type="button" onClick={() => setPinResetTarget(parent)} className="gp-btn gp-btn-outline">
+                    <KeyRound className="h-4 w-4" aria-hidden />
+                    Change PIN
+                  </button>
                 </div>
-              ))}
-            </div>
-          )}
-        </section>
+              </section>
+            )}
 
-        {/* Section 2: Parent Profile & Security */}
-        {parent && (
-          <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-              <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                <KeyRound className="w-4 h-4" />
+            {/* Plan and payments */}
+            <section id="plan" className="gp-section" aria-labelledby="plan-title">
+              <h2 id="plan-title" className="gp-h">
+                <span className="gp-hico" aria-hidden="true"><CreditCard className="h-5 w-5" strokeWidth={2.25} /></span>
+                Plan and payments
+              </h2>
+
+              <div className="gp-planpanel">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold uppercase tracking-wider text-white/70">Your plan</p>
+                  {subscription ? (
+                    <>
+                      <p className="gp-h mt-1 text-2xl text-white">
+                        {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')}
+                      </p>
+                      <p className="mt-1 text-[15px] text-white/80">
+                        <span className="capitalize">{subscription.status}</span>
+                        {' · '}{subscription.status === 'active' ? 'expires' : 'ended'}{' '}
+                        {new Date(subscription.ends_at).toLocaleDateString('en-KE')}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="gp-h mt-1 text-xl text-white">No plan yet</p>
+                  )}
+                </div>
+                <button type="button" onClick={() => navigate('/parent/plans')} className="gp-btn gp-btn-yellow">
+                  {subscription?.status === 'active' ? 'Manage plan' : 'Choose a plan'}
+                </button>
               </div>
-              <h2 className="text-lg font-bold text-slate-900">Parent Security PIN</h2>
-            </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold text-slate-800">4-Digit Parent PIN</p>
-                <p className="text-xs text-slate-500">
-                  Required to access parent dashboard reports, create or delete profiles, and manage subscription billing.
-                </p>
+              <h3 className="gp-h mt-10">Payment history</h3>
+              {billingError && <p role="alert" className="mt-3 text-[15px] text-[#A8232F]">{billingError}</p>}
+              {billingLoading ? (
+                <div className="mt-4 space-y-3" aria-busy="true">
+                  <div className="gp-pulse h-12" />
+                  <div className="gp-pulse h-12" />
+                </div>
+              ) : paymentHistory.length === 0 ? (
+                <p className="mt-3 text-[15px] text-[#4A465C]">No payments yet.</p>
+              ) : (
+                <ul className="gp-paylist">
+                  {paymentHistory.map((payment) => (
+                    <li key={payment.id}>
+                      <div>
+                        <p className="font-semibold">KSh {payment.amount_kes.toLocaleString('en-KE')}</p>
+                        <p className="text-[13px] text-[#4A465C]">
+                          {new Date(payment.created_at).toLocaleString('en-KE')}
+                          {payment.mpesa_receipt ? ` · Receipt ${payment.mpesa_receipt}` : ''}
+                        </p>
+                      </div>
+                      <span className={`gp-badge ${
+                        payment.status === 'success' ? 'is-ok' : payment.status === 'pending' ? 'is-wait' : 'is-bad'
+                      }`}>
+                        {payment.status}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            {/* Account */}
+            <section id="account" className="gp-section" aria-labelledby="account-title">
+              <h2 id="account-title" className="gp-h">
+                <span className="gp-hico" aria-hidden="true"><UserCog className="h-5 w-5" strokeWidth={2.25} /></span>
+                Account
+              </h2>
+
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-[15px] text-[#4A465C]">Sign out of this device.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout()
+                    navigate('/login')
+                  }}
+                  className="gp-btn gp-btn-outline"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden />
+                  Log out
+                </button>
               </div>
 
-              <button
-                onClick={() => setPinResetTarget(parent)}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all cursor-pointer"
-              >
-                Change Parent PIN
-              </button>
-            </div>
-          </section>
-        )}
-
-        {/* Section 3: Data Privacy & Right to Erasure (KDPA) */}
-        <section className="bg-white rounded-3xl border border-rose-200/80 p-6 sm:p-8 shadow-xs space-y-4">
-          <div className="flex items-center gap-2.5 border-b border-rose-100 pb-4">
-            <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-              <ShieldAlert className="w-4 h-4" />
-            </div>
-            <h2 className="text-lg font-bold text-slate-900">Data Erasure & Account Deletion</h2>
+              <div className="gp-danger">
+                <div className="min-w-0 max-w-xl">
+                  <p className="gp-h text-lg">Delete family account</p>
+                  <p className="mt-1 text-[14px] text-[#4A465C]">
+                    This permanently deletes you, your children, their quiz history, subscriptions and consents.
+                  </p>
+                </div>
+                <button type="button" onClick={() => setShowDeleteAccountModal(true)} className="gp-btn gp-btn-outline-danger">
+                  Delete account
+                </button>
+              </div>
+            </section>
           </div>
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <p className="text-sm font-bold text-rose-900">Delete Entire Family Account</p>
-              <p className="text-xs text-slate-500">
-                Permanently purge all parent and children records, quiz history, subscriptions, and consents.
-              </p>
-            </div>
-
-            <button
-              onClick={() => setShowDeleteAccountModal(true)}
-              className="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all cursor-pointer"
-            >
-              Delete Family Account
-            </button>
-          </div>
-        </section>
-      </main>
+        </div>
+      </div>
 
       {/* MODAL: Edit Child */}
       <AnimatePresence>
         {editingChild && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-200 shadow-xl space-y-4"
-            >
-              <h3 className="text-lg font-bold text-slate-900">Edit {editingChild.name}'s Profile</h3>
+          <ParentModal key="edit-child" title={`Edit ${editingChild.name}'s profile`} onClose={() => setEditingChild(null)}>
+            <form onSubmit={handleSaveEdit} className="space-y-5">
+              <div>
+                <label htmlFor="edit-name" className="gp-label">Display name</label>
+                <input
+                  id="edit-name"
+                  type="text"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  className="gp-input"
+                  required
+                />
+              </div>
 
-              <form onSubmit={handleSaveEdit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
-                  <input
-                    type="text"
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm outline-none focus:border-indigo-500"
-                    required
-                  />
+              <div>
+                <span className="gp-label">Grade (joining Jan 2027)</span>
+                <div className="grid grid-cols-3 gap-2">
+                  {[7, 8, 9].map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      aria-pressed={editGrade === g}
+                      onClick={() => setEditGrade(g)}
+                      className={`gp-btn ${editGrade === g ? 'gp-btn-ink' : 'gp-btn-outline'}`}
+                    >
+                      Grade {g}
+                    </button>
+                  ))}
                 </div>
+              </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Grade (Joining Jan 2027)</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[7, 8, 9].map((g) => (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => setEditGrade(g)}
-                        className={`py-2 rounded-2xl font-bold text-xs border-2 transition-all ${
-                          editGrade === g
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-slate-50 text-slate-700 border-slate-200'
-                        }`}
-                      >
-                        Grade {g}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
 
-                <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
-
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setEditingChild(null)}
-                    className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={savingEdit}
-                    className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
-                  >
-                    {savingEdit ? 'Saving...' : 'Save Changes'}
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
+              <div className="gp-modal-actions">
+                <button type="button" onClick={() => setEditingChild(null)} className="gp-btn gp-btn-quiet">
+                  Cancel
+                </button>
+                <button type="submit" disabled={savingEdit} className="gp-btn gp-btn-ink">
+                  {savingEdit ? 'Saving...' : 'Save changes'}
+                </button>
+              </div>
+            </form>
+          </ParentModal>
         )}
       </AnimatePresence>
 
       {/* MODAL: Reset PIN */}
       <AnimatePresence>
         {pinResetTarget && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-slate-200 shadow-xl space-y-4"
-            >
-              <h3 className="text-lg font-bold text-slate-900">Reset PIN for {pinResetTarget.name}</h3>
-              <p className="text-xs text-slate-500">
-                Enter your account password to authorize resetting this 4-digit PIN.
-              </p>
+          <ParentModal
+            key="reset-pin"
+            title={`Reset PIN for ${pinResetTarget.name}`}
+            subtitle="Enter your account password to set a new 4-digit PIN."
+            onClose={() => {
+              setPinResetTarget(null)
+              setAccountPassword('')
+              setNewPin('')
+            }}
+          >
+            <form onSubmit={handleResetPin} className="space-y-5">
+              <div>
+                <label htmlFor="reset-password" className="gp-label">Account password</label>
+                <input
+                  id="reset-password"
+                  type="password"
+                  value={accountPassword}
+                  onChange={(e) => setAccountPassword(e.target.value)}
+                  placeholder="Enter your account password"
+                  className="gp-input"
+                  required
+                />
+              </div>
 
-              <form onSubmit={handleResetPin} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Account Password</label>
-                  <input
-                    type="password"
-                    value={accountPassword}
-                    onChange={(e) => setAccountPassword(e.target.value)}
-                    placeholder="Enter your account password"
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm outline-none focus:border-indigo-500"
-                    required
-                  />
-                </div>
+              <div>
+                <label htmlFor="reset-pin" className="gp-label">New 4-digit PIN</label>
+                <input
+                  id="reset-pin"
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  value={newPin}
+                  onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
+                  placeholder="4 digits"
+                  className="gp-input text-center font-semibold tracking-[0.4em]"
+                  required
+                />
+              </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">New 4-Digit PIN</label>
-                  <input
-                    type="password"
-                    maxLength={4}
-                    value={newPin}
-                    onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
-                    placeholder="4 digits (e.g. 1234)"
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm text-center font-mono font-bold tracking-widest outline-none focus:border-indigo-500"
-                    required
-                  />
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPinResetTarget(null)
-                      setAccountPassword('')
-                      setNewPin('')
-                    }}
-                    className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={savingPin || newPin.length !== 4 || !accountPassword}
-                    className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-50"
-                  >
-                    {savingPin ? 'Resetting...' : 'Confirm PIN Reset'}
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
+              <div className="gp-modal-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPinResetTarget(null)
+                    setAccountPassword('')
+                    setNewPin('')
+                  }}
+                  className="gp-btn gp-btn-quiet"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingPin || newPin.length !== 4 || !accountPassword}
+                  className="gp-btn gp-btn-ink"
+                >
+                  {savingPin ? 'Resetting...' : 'Reset PIN'}
+                </button>
+              </div>
+            </form>
+          </ParentModal>
         )}
       </AnimatePresence>
 
       {/* MODAL: Delete Child Profile */}
       <AnimatePresence>
         {deletingChild && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-rose-200 shadow-xl space-y-4"
-            >
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
-                <Trash2 className="w-5 h-5" />
+          <ParentModal
+            key="delete-child"
+            tone="danger"
+            title={`Delete ${deletingChild.name}'s profile?`}
+            onClose={() => {
+              setDeletingChild(null)
+              setParentPinForDelete('')
+            }}
+          >
+            <p className="mb-5 flex items-start gap-3 rounded-[10px] bg-[#FDE8EA] p-3.5 text-[14px] leading-relaxed text-[#A8232F]">
+              <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <span>
+                All math progress, quiz answers and skill mastery evidence will be <strong>permanently purged</strong> from
+                our database, as the Kenya Data Protection Act requires.
+              </span>
+            </p>
+
+            <form onSubmit={handleDeleteChild} className="space-y-5">
+              <div>
+                <label htmlFor="delete-pin" className="gp-label">Parent 4-digit PIN</label>
+                <input
+                  id="delete-pin"
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  value={parentPinForDelete}
+                  onChange={(e) => setParentPinForDelete(e.target.value.replace(/\D/g, ''))}
+                  placeholder="Parent PIN"
+                  className="gp-input is-danger text-center font-semibold tracking-[0.4em]"
+                  required
+                />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 text-center">Delete {deletingChild.name}'s Profile?</h3>
-              <p className="text-xs text-rose-700 bg-rose-50 p-3 rounded-2xl leading-relaxed">
-                ⚠️ All math progress, quiz answers, and skill mastery evidence will be <strong>permanently purged</strong> from our database per Kenya Data Protection Act regulations.
-              </p>
 
-              <form onSubmit={handleDeleteChild} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Enter Parent 4-Digit PIN</label>
-                  <input
-                    type="password"
-                    maxLength={4}
-                    value={parentPinForDelete}
-                    onChange={(e) => setParentPinForDelete(e.target.value.replace(/\D/g, ''))}
-                    placeholder="Parent PIN"
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm text-center font-mono font-bold tracking-widest outline-none focus:border-rose-500"
-                    required
-                  />
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDeletingChild(null)
-                      setParentPinForDelete('')
-                    }}
-                    className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={deletingChildLoading || parentPinForDelete.length !== 4}
-                    className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-50"
-                  >
-                    {deletingChildLoading ? 'Deleting...' : 'Delete Forever'}
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
+              <div className="gp-modal-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeletingChild(null)
+                    setParentPinForDelete('')
+                  }}
+                  className="gp-btn gp-btn-quiet"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={deletingChildLoading || parentPinForDelete.length !== 4}
+                  className="gp-btn gp-btn-danger"
+                >
+                  {deletingChildLoading ? 'Deleting...' : 'Delete forever'}
+                </button>
+              </div>
+            </form>
+          </ParentModal>
         )}
       </AnimatePresence>
 
       {/* MODAL: Delete Account */}
       <AnimatePresence>
         {showDeleteAccountModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full border border-rose-300 shadow-xl space-y-4"
-            >
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
-                <ShieldAlert className="w-5 h-5" />
+          <ParentModal
+            key="delete-account"
+            tone="danger"
+            title="Delete family account?"
+            onClose={() => {
+              setShowDeleteAccountModal(false)
+              setDeleteAccountPassword('')
+            }}
+          >
+            <p className="mb-5 flex items-start gap-3 rounded-[10px] bg-[#FDE8EA] p-3.5 text-[14px] leading-relaxed text-[#A8232F]">
+              <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+              <span>
+                This deletes your family account, all child profiles, learning history and subscriptions. It cannot be undone.
+              </span>
+            </p>
+
+            <form onSubmit={handleDeleteAccount} className="space-y-5">
+              <div>
+                <label htmlFor="delete-account-password" className="gp-label">Account password</label>
+                <input
+                  id="delete-account-password"
+                  type="password"
+                  value={deleteAccountPassword}
+                  onChange={(e) => setDeleteAccountPassword(e.target.value)}
+                  placeholder="Account password"
+                  className="gp-input is-danger"
+                  required
+                />
               </div>
-              <h3 className="text-lg font-bold text-slate-900 text-center">Delete Entire Family Account?</h3>
-              <p className="text-xs text-rose-800 bg-rose-50 p-3.5 rounded-2xl leading-relaxed">
-                This will delete your family account and all associated child profiles, learning history, and subscriptions. This action cannot be undone.
-              </p>
 
-              <form onSubmit={handleDeleteAccount} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Enter Account Password</label>
-                  <input
-                    type="password"
-                    value={deleteAccountPassword}
-                    onChange={(e) => setDeleteAccountPassword(e.target.value)}
-                    placeholder="Account password"
-                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-sm outline-none focus:border-rose-500"
-                    required
-                  />
-                </div>
-
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowDeleteAccountModal(false)
-                      setDeleteAccountPassword('')
-                    }}
-                    className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-slate-700"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={deletingAccountLoading || !deleteAccountPassword}
-                    className="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold disabled:opacity-50"
-                  >
-                    {deletingAccountLoading ? 'Deleting Account...' : 'Confirm Erasure'}
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
+              <div className="gp-modal-actions">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowDeleteAccountModal(false)
+                    setDeleteAccountPassword('')
+                  }}
+                  className="gp-btn gp-btn-quiet"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={deletingAccountLoading || !deleteAccountPassword}
+                  className="gp-btn gp-btn-danger"
+                >
+                  {deletingAccountLoading ? 'Deleting account...' : 'Delete account'}
+                </button>
+              </div>
+            </form>
+          </ParentModal>
         )}
       </AnimatePresence>
-    </div>
+    </>
   )
 }
 

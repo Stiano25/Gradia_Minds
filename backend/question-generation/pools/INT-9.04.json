@@ -1,0 +1,1367 @@
+{
+  "nodeId": "INT-9.04",
+  "seed": 3783768510,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-9.04/s1",
+    "INT-9.04/s2",
+    "INT-9.04/s3",
+    "INT-9.04/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-9.04/m1",
+      "did": "wrong order: worked left to right (3 + 2 = 5, then 5 × (−4)), or ignored the brackets",
+      "step": "INT-9.04/s1",
+      "reveals": [
+        "INT-9.04"
+      ],
+      "feedback": "Brackets first, then × and ÷, then + and −. What is 2 × (−4) on its own?"
+    },
+    {
+      "id": "INT-9.04/m2",
+      "did": "got the sign of the × or ÷ answer wrong: 2 × (−4) came out as +8, so 3 + 8",
+      "step": "INT-9.04/s2",
+      "reveals": [
+        "INT-9.02"
+      ],
+      "feedback": "Different signs give a negative, same signs give a positive. What is 2 × (−4)?"
+    },
+    {
+      "id": "INT-9.04/m3",
+      "did": "got −8, then did 8 − 3 and dropped the sign",
+      "step": "INT-9.04/s4",
+      "reveals": [
+        "INT-9.01"
+      ],
+      "feedback": "3 + (−8): which size is bigger, and is it positive or negative?"
+    },
+    {
+      "id": "INT-9.04/m4",
+      "did": "got −8, then added the sizes, 3 + 8, and kept minus",
+      "step": "INT-9.04/s4",
+      "reveals": [
+        "INT-9.01"
+      ],
+      "feedback": "3 and −8 have different signs. Add sizes only when the signs match."
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-9.04/q01",
+      "nodeId": "INT-9.04",
+      "band": "easy",
+      "templateId": "INT-9.04/t-easy-plus-times",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": 9,
+        "b": 3,
+        "c": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 9 + 3 × (-4).",
+          "why": {
+            "INT-9.04/s1": "You did 3 × (-4) before the last + or -.",
+            "INT-9.04/s2": "You used the sign rule: 3 × (-4) = (-12).",
+            "INT-9.04/s3": "You put (-12) back in the line: 9 + (-12).",
+            "INT-9.04/s4": "You took the sizes away: 12 - 9 = 3, so the answer is -3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -48,
+                "d": 1
+              },
+              "display": "-48",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q02",
+      "nodeId": "INT-9.04",
+      "band": "easy",
+      "templateId": "INT-9.04/t-easy-minus-divide",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "e": 4,
+        "q": 4,
+        "k": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate 8 - 16 ÷ (-4).",
+          "why": {
+            "INT-9.04/s1": "You did 16 ÷ (-4) before the last + or -.",
+            "INT-9.04/s2": "You used the sign rule: 16 ÷ (-4) = (-4).",
+            "INT-9.04/s3": "You put (-4) back in the line: 8 - (-4).",
+            "INT-9.04/s4": "You added the sizes: 8 + 4 = 12, so the answer is 12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q03",
+      "nodeId": "INT-9.04",
+      "band": "easy",
+      "templateId": "INT-9.04/t-easy-minus-times",
+      "kind": "plain",
+      "wording": "Find the value of",
+      "context": null,
+      "params": {
+        "a": 9,
+        "b": 3,
+        "c": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the value of 9 - 3 × (-3).",
+          "why": {
+            "INT-9.04/s1": "You did 3 × (-3) before the last + or -.",
+            "INT-9.04/s2": "You used the sign rule: 3 × (-3) = (-9).",
+            "INT-9.04/s3": "You put (-9) back in the line: 9 - (-9).",
+            "INT-9.04/s4": "You added the sizes: 9 + 9 = 18, so the answer is 18."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -18,
+                "d": 1
+              },
+              "display": "-18",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 0,
+                "d": 1
+              },
+              "display": "0",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q04",
+      "nodeId": "INT-9.04",
+      "band": "easy",
+      "templateId": "INT-9.04/t-easy-bracket",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 7,
+        "c": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate (4 - 7) × 2.",
+          "why": {
+            "INT-9.04/s1": "You did the bracket first: 4 - 7 = (-3).",
+            "INT-9.04/s2": "You used the sign rule: (-3) × 2 = (-6)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -6,
+              "d": 1
+            },
+            "display": "-6",
+            "display_sup": "-6"
+          },
+          "accepted": [
+            "-6",
+            "-6.0",
+            "-6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -10,
+                "d": 1
+              },
+              "display": "-10",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q05",
+      "nodeId": "INT-9.04",
+      "band": "standard",
+      "templateId": "INT-9.04/t-std-bracket-negative",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": 2,
+        "b": 4,
+        "c": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (2 - 4) × (-3).",
+          "why": {
+            "INT-9.04/s1": "You did the bracket first: 2 - 4 = (-2).",
+            "INT-9.04/s2": "You used the sign rule: (-2) × (-3) = 6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q06",
+      "nodeId": "INT-9.04",
+      "band": "standard",
+      "templateId": "INT-9.04/t-std-divide-then-times",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "b": 2,
+        "q": 2,
+        "c": 4,
+        "d": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate (-4) ÷ 2 + 4 × 3.",
+          "why": {
+            "INT-9.04/s1": "You did the ÷ and the × before the +.",
+            "INT-9.04/s2": "Different signs: (-4) ÷ 2 = (-2). Same signs: 4 × 3 = 12.",
+            "INT-9.04/s3": "You put them back in the line: (-2) + 12.",
+            "INT-9.04/s4": "You took the sizes away: 12 - 2 = 10, so the answer is 10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -14,
+                "d": 1
+              },
+              "display": "-14",
+              "mistakeId": "INT-9.04/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q07",
+      "nodeId": "INT-9.04",
+      "band": "standard",
+      "templateId": "INT-9.04/t-std-bracket-first",
+      "kind": "plain",
+      "wording": "Simplify",
+      "context": null,
+      "params": {
+        "k": 9,
+        "a": 4,
+        "b": 9,
+        "c": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify 9 + (4 - 9) × 5.",
+          "why": {
+            "INT-9.04/s1": "You did the bracket first: 4 - 9 = (-5).",
+            "INT-9.04/s2": "You used the sign rule: (-5) × 5 = (-25).",
+            "INT-9.04/s3": "You put (-25) back in the line: 9 + (-25).",
+            "INT-9.04/s4": "You took the sizes away: 25 - 9 = 16, so the answer is -16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -16,
+              "d": 1
+            },
+            "display": "-16",
+            "display_sup": "-16"
+          },
+          "accepted": [
+            "-16",
+            "-16.0",
+            "-16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -32,
+                "d": 1
+              },
+              "display": "-32",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 1
+              },
+              "display": "34",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q08",
+      "nodeId": "INT-9.04",
+      "band": "standard",
+      "templateId": "INT-9.04/t-std-quiz-points",
+      "kind": "word",
+      "wording": "Write a calculation and work out",
+      "context": "quiz-points",
+      "params": {
+        "name": "Akinyi",
+        "c": 6,
+        "pts": 4,
+        "w": 4,
+        "pen": 4
+      },
+      "stem": "Imagine a quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Akinyi gets 6 right and 4 wrong.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write a calculation and work out Akinyi's total points. Leave out the units when you type.",
+          "why": {
+            "INT-9.04/s1": "You did both × jobs before the +: 6 × 4, then 4 × (-4).",
+            "INT-9.04/s2": "Same signs: 6 × 4 = 24. Different signs: 4 × (-4) = (-16).",
+            "INT-9.04/s3": "You put them back in the line: 24 + (-16).",
+            "INT-9.04/s4": "You took the sizes away: 24 - 16 = 8, so the answer is 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -112,
+                "d": 1
+              },
+              "display": "-112",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -40,
+                "d": 1
+              },
+              "display": "-40",
+              "mistakeId": "INT-9.04/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q09",
+      "nodeId": "INT-9.04",
+      "band": "standard",
+      "templateId": "INT-9.04/t-std-shared-bill",
+      "kind": "word",
+      "wording": "Write a calculation and work out",
+      "context": "shared-bill",
+      "params": {
+        "name": "Kiprono",
+        "n": 4,
+        "q": 8,
+        "k": 5
+      },
+      "stem": "Imagine 4 friends share a bill of KSh 32 equally. Kiprono had KSh 20 in his mobile-money account before paying his share.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+          "why": {
+            "INT-9.04/s1": "You did (-32) ÷ 4 before the last + or -.",
+            "INT-9.04/s2": "You used the sign rule: (-32) ÷ 4 = (-8).",
+            "INT-9.04/s3": "You put (-8) back in the line: 20 + (-8).",
+            "INT-9.04/s4": "You took the sizes away: 20 - 8 = 12, so the answer is 12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -28,
+                "d": 1
+              },
+              "display": "-28",
+              "mistakeId": "INT-9.04/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-9.04/q10",
+      "nodeId": "INT-9.04",
+      "band": "exam",
+      "templateId": "INT-9.04/t-exam-mountain",
+      "kind": "word",
+      "wording": "Write a calculation and work out",
+      "context": "mountain",
+      "params": {
+        "T": 5,
+        "f": 3,
+        "h": 6,
+        "g": 19
+      },
+      "stem": "Imagine the temperature on a mountain at 3 p.m. is 5 °C. It falls 3 °C every hour for 6 hours.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write a calculation and work out the temperature at 9 p.m. Leave out the units when you type.",
+          "marks": 2,
+          "why": {
+            "INT-9.04/s1": "You did 6 × (-3) before the last + or -.",
+            "INT-9.04/s2": "You used the sign rule: 6 × (-3) = (-18).",
+            "INT-9.04/s3": "You put (-18) back in the line: 5 + (-18).",
+            "INT-9.04/s4": "You took the sizes away: 18 - 5 = 13, so the answer is -13."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -13,
+              "d": 1
+            },
+            "display": "-13",
+            "display_sup": "-13"
+          },
+          "accepted": [
+            "-13",
+            "-13.0",
+            "-13.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -33,
+                "d": 1
+              },
+              "display": "-33",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 1
+              },
+              "display": "23",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "After that, the temperature falls a further 19 °C. Find the new temperature. Leave out the units when you type.",
+          "marks": 1,
+          "why": {
+            "INT-9.04/s1": "You did not need a × or ÷ here: you started from (-13) in answer (a).",
+            "INT-9.04/s2": "No sign rule was needed: the temperature fell 19 more, so it was one subtraction.",
+            "INT-9.04/s4": "You took 19 away from (-13): (-13) - 19 = (-32)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -32,
+              "d": 1
+            },
+            "display": "-32",
+            "display_sup": "-32"
+          },
+          "accepted": [
+            "-32",
+            "-32.0",
+            "-32.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -52,
+                "d": 1
+              },
+              "display": "-52",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find how many degrees colder the new temperature is than at 3 p.m. Leave out the units when you type.",
+          "marks": 1,
+          "why": {
+            "INT-9.04/s1": "You did not need a × or ÷ here: you compared 5 with the new temperature (-32).",
+            "INT-9.04/s2": "No sign rule was needed: you measured how far (-32) is from 5.",
+            "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-32) = 37."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 37,
+              "d": 1
+            },
+            "display": "37",
+            "display_sup": "37"
+          },
+          "accepted": [
+            "37",
+            "37.0",
+            "+37",
+            "37.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 57,
+                "d": 1
+              },
+              "display": "57",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-9.04/q11",
+      "nodeId": "INT-9.04",
+      "band": "exam",
+      "templateId": "INT-9.04/t-exam-account",
+      "kind": "word",
+      "wording": "Write a calculation and work out",
+      "context": "account",
+      "params": {
+        "name": "Wanjiku",
+        "e": 2,
+        "n": 4,
+        "p": 40,
+        "C": 70,
+        "B": 256
+      },
+      "stem": "Imagine Wanjiku's mobile-money account holds KSh 256. She pays 4 bills of KSh 40 each. The bank also charges KSh 70 in total, split equally over 2 months, and takes one part now.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+          "marks": 2,
+          "why": {
+            "INT-9.04/s1": "You did the × and the ÷ before the +.",
+            "INT-9.04/s2": "Different signs: 4 × (-40) = (-160). Different signs: (-70) ÷ 2 = (-35).",
+            "INT-9.04/s3": "You put them back in the line: (-160) + (-35).",
+            "INT-9.04/s4": "You added the sizes: 160 + 35 = 195, so the answer is -195."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -195,
+              "d": 1
+            },
+            "display": "-195",
+            "display_sup": "-195"
+          },
+          "accepted": [
+            "-195",
+            "-195.0",
+            "-195.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -115,
+                "d": 1
+              },
+              "display": "-115",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 125,
+                "d": 1
+              },
+              "display": "125",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find her balance after these payments. Leave out the units when you type.",
+          "marks": 1,
+          "why": {
+            "INT-9.04/s1": "You did not need a × or ÷ here: the change (-195) was already worked out.",
+            "INT-9.04/s2": "No sign rule was needed: you just added the change to 256.",
+            "INT-9.04/s4": "You joined the change to 256: 256 + (-195) = 61."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 61,
+              "d": 1
+            },
+            "display": "61",
+            "display_sup": "61"
+          },
+          "accepted": [
+            "61",
+            "61.0",
+            "+61",
+            "61.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 141,
+                "d": 1
+              },
+              "display": "141",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 381,
+                "d": 1
+              },
+              "display": "381",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "INT-9.04/q12",
+      "nodeId": "INT-9.04",
+      "band": "exam",
+      "templateId": "INT-9.04/t-exam-chain",
+      "kind": "plain",
+      "wording": "Work out, then use your answer",
+      "context": null,
+      "params": {
+        "a": 3,
+        "b": 7,
+        "c": 2,
+        "k": 20
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out (3 - 7) × (-2).",
+          "marks": 2,
+          "why": {
+            "INT-9.04/s1": "You did the bracket first: 3 - 7 = (-4).",
+            "INT-9.04/s2": "You used the sign rule: (-4) × (-2) = 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -8,
+                "d": 1
+              },
+              "display": "-8",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to work out 20 - (3 - 7) × (-2).",
+          "marks": 2,
+          "why": {
+            "INT-9.04/s1": "You did the bracket and the × before the -.",
+            "INT-9.04/s2": "You used the sign rule: (3 - 7) × (-2) = 8.",
+            "INT-9.04/s3": "You put 8 back in the line: 20 - 8.",
+            "INT-9.04/s4": "You took the sizes away: 20 - 8 = 12, so the answer is 12."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-9.04/q13",
+      "nodeId": "INT-9.04",
+      "band": "exam",
+      "templateId": "INT-9.04/t-exam-diver",
+      "kind": "word",
+      "wording": "Write a calculation and work out",
+      "context": "diver",
+      "params": {
+        "name": "Otieno",
+        "s": 12,
+        "r": 3,
+        "t": 2,
+        "v": 2
+      },
+      "stem": "Imagine Otieno is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 2 minutes.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+          "marks": 2,
+          "why": {
+            "INT-9.04/s1": "You did 2 × 3 before the last + or -.",
+            "INT-9.04/s2": "You used the sign rule: 2 × 3 = 6.",
+            "INT-9.04/s3": "You put 6 back in the line: (-12) + 6.",
+            "INT-9.04/s4": "You took the sizes away: 12 - 6 = 6, so the answer is -6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -6,
+              "d": 1
+            },
+            "display": "-6",
+            "display_sup": "-6"
+          },
+          "accepted": [
+            "-6",
+            "-6.0",
+            "-6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -30,
+                "d": 1
+              },
+              "display": "-30",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -18,
+                "d": 1
+              },
+              "display": "-18",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Then he dives 2 m. Find his depth. Leave out the units when you type.",
+          "marks": 1,
+          "why": {
+            "INT-9.04/s1": "You did not need a × or ÷ here: you started from the depth (-6) in answer (a).",
+            "INT-9.04/s2": "No sign rule was needed: the only change was one dive of 2 m further down.",
+            "INT-9.04/s4": "You dived 2 m further down: (-6) - 2 = (-8)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -8,
+              "d": 1
+            },
+            "display": "-8",
+            "display_sup": "-8"
+          },
+          "accepted": [
+            "-8",
+            "-8.0",
+            "-8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -32,
+                "d": 1
+              },
+              "display": "-32",
+              "mistakeId": "INT-9.04/m1",
+              "reveals": [
+                "INT-9.04"
+              ],
+              "failingStep": "INT-9.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -20,
+                "d": 1
+              },
+              "display": "-20",
+              "mistakeId": "INT-9.04/m2",
+              "reveals": [
+                "INT-9.02"
+              ],
+              "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-9.04/m3",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

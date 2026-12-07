@@ -1,73 +1,214 @@
-// WHL-7.03: generated from concept-brain/lessons/WHL-7.03.md by build-modules.js. Do not edit by hand.
+// WHL-7.03 Round whole numbers to the nearest hundred thousand.
+// answer = the digit rule (look at the digit just right of the place); check = Math.round over the same power of ten.
+import { rat } from '../lib/answers.js';
+
+const N = 'WHL-7.03';
+const M = (n) => `${N}/m${n}`;
+const S = (n) => `${N}/s${n}`;
+
+const fmt = (n) => n.toLocaleString('en-US');
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function take(answer, cands, n = 3) {
+  const out = [];
+  for (const c of cands) {
+    if (!c || same(c.value, answer)) continue;
+    if (out.some((o) => same(o.value, c.value))) continue;
+    out.push(c);
+    if (out.length === n) break;
+  }
+  return out;
+}
+const d = (id, v) => (Number.isInteger(v) && v > 0 ? { value: rat(v), mistake: M(id) } : null);
+
+const digit = (n, k) => { const s = String(n); return Number(s[s.length - 1 - k]); };
+const pow = (p) => 10 ** p;
+
+const roundRule = (n, p) => { const q = pow(p); return (Math.floor(n / q) + (digit(n, p - 1) >= 5 ? 1 : 0)) * q; };
+const roundBy = (n, p) => { const q = pow(p); return Math.round(n / q) * q; };
+
+const wrong = (n, p) => ({
+  1: Math.floor(n / pow(p)) * pow(p),
+  2: roundBy(n, p + 1),
+  3: roundBy(n, p - 1),
+  4: roundBy(n, p - 2),
+});
+
+function roundPart(n, prompt, extra = {}, order = [1, 2, 3, 4]) {
+  const A = roundRule(n, 5);
+  const cands = order.map((k) => d(k, wrong(n, 5)[k]));
+  return { ...extra, prompt, round: { nearest: pow(5) }, exact: n, answer: rat(A), check: rat(roundBy(n, 5)), distractors: take(rat(A), cands) };
+}
+
+function sampleNumber(rng) {
+  for (let i = 0; i < 3000; i++) {
+    const len = rng.int(7, 8);
+    const ds = [rng.int(1, 9)];
+    for (let k = 1; k < len; k++) ds.push(rng.int(0, 9));
+    const h = ds[len - 6];
+    const t = ds[len - 5];
+    if (h < 1 || h > 8 || t < 5) continue;
+    return Number(ds.join(''));
+  }
+  return 6485372;
+}
+
 export default {
-  "nodeId": "WHL-7.03",
-  "pending": true,
-  "source": "lesson",
-  "steps": [
-    "WHL-7.03/s1",
-    "WHL-7.03/s2",
-    "WHL-7.03/s3",
-    "WHL-7.03/s4"
-  ],
-  "stepBoxes": [
-    {
-      "id": "WHL-7.03/s1",
-      "text": "Underline the digit in the place you are rounding to",
-      "stepDown": "WHL-7.01"
-    },
-    {
-      "id": "WHL-7.03/s2",
-      "text": "Look at the digit just to its right",
-      "stepDown": "WHL-7.01"
-    },
-    {
-      "id": "WHL-7.03/s3",
-      "text": "5 or more: add 1 to the underlined digit. 4 or less: leave it",
-      "stepDown": "stay (WHL-7.03)"
-    },
-    {
-      "id": "WHL-7.03/s4",
-      "text": "Change every digit to the right of it into 0",
-      "stepDown": "WHL-7.01"
-    }
-  ],
-  "mistakes": {
-    "WHL-7.03/m1": {
-      "id": "WHL-7.03/m1",
-      "did": "cut the number off and never rounded up",
-      "step": "WHL-7.03/s3",
-      "reveals": [
-        "WHL-7.03"
-      ],
-      "feedback": "The next digit is 8. Is 6,485,372 nearer 6,400,000 or 6,500,000?"
-    },
-    "WHL-7.03/m2": {
-      "id": "WHL-7.03/m2",
-      "did": "rounded to the nearest million, the wrong place",
-      "step": "WHL-7.03/s1",
-      "reveals": [
-        "WHL-7.01"
-      ],
-      "feedback": "The question asks for hundred thousands. Underline that digit first."
-    },
-    "WHL-7.03/m3": {
-      "id": "WHL-7.03/m3",
-      "did": "rounded to the nearest ten thousand, the wrong place",
-      "step": "WHL-7.03/s1",
-      "reveals": [
-        "WHL-7.01"
-      ],
-      "feedback": "Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands."
-    },
-    "WHL-7.03/m4": {
-      "id": "WHL-7.03/m4",
-      "did": "rounded to the nearest thousand, the wrong place",
-      "step": "WHL-7.03/s1",
-      "reveals": [
-        "WHL-7.01"
-      ],
-      "feedback": "How many zeros should a number rounded to hundred thousands end with?"
-    }
+  nodeId: N,
+  steps: [S(1), S(2), S(3), S(4)],
+  mistakes: {
+    [M(1)]: { id: M(1), did: 'cut the number off and never rounded up', step: S(3), reveals: ['WHL-7.03'], feedback: 'The next digit is 8. Is the number nearer the lower or the higher hundred thousand?' },
+    [M(2)]: { id: M(2), did: 'rounded to the nearest million, the wrong place', step: S(1), reveals: ['WHL-7.01'], feedback: 'The question asks for hundred thousands. Underline that digit first.' },
+    [M(3)]: { id: M(3), did: 'rounded to the nearest ten thousand, the wrong place', step: S(1), reveals: ['WHL-7.01'], feedback: 'Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands.' },
+    [M(4)]: { id: M(4), did: 'rounded to the nearest thousand, the wrong place', step: S(1), reveals: ['WHL-7.01'], feedback: 'How many zeros should a number rounded to hundred thousands end with?' },
   },
-  "templates": []
+  templates: [
+    {
+      id: `${N}/t-easy-round`, band: 'easy', kind: 'plain', wording: 'Round to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Round to the nearest hundred thousand', parts: [roundPart(n, `Round ${fmt(n)} to the nearest hundred thousand.`)] };
+      },
+    },
+    {
+      id: `${N}/t-easy-round-off`, band: 'easy', kind: 'plain', wording: 'Round off to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Round off to the nearest hundred thousand', parts: [roundPart(n, `Round off ${fmt(n)} to the nearest hundred thousand.`, {}, [2, 1, 3, 4])] };
+      },
+    },
+    {
+      id: `${N}/t-easy-correct-to`, band: 'easy', kind: 'plain', wording: 'Give the answer correct to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Give the answer correct to the nearest hundred thousand', parts: [roundPart(n, `Give the answer correct to the nearest hundred thousand: ${fmt(n)}.`, {}, [3, 4, 1, 2])] };
+      },
+    },
+    {
+      id: `${N}/t-easy-stadium`, band: 'easy', kind: 'word', wording: 'Round the number of people',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Round the number of people', context: 'stadium', parts: [roundPart(n, `Imagine ${fmt(n)} people came to a football match. Round the number of people to the nearest hundred thousand.`, {}, [1, 3, 2, 4])] };
+      },
+    },
+    {
+      id: `${N}/t-std-approximate`, band: 'standard', kind: 'plain', wording: 'Approximate to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Approximate to the nearest hundred thousand', parts: [roundPart(n, `Approximate ${fmt(n)} to the nearest hundred thousand.`, {}, [3, 1, 4, 2])] };
+      },
+    },
+    {
+      id: `${N}/t-std-town`, band: 'standard', kind: 'word', wording: 'Round the number of people',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Round the number of people', context: 'town', parts: [roundPart(n, `Imagine a town has ${fmt(n)} people. Round the number to the nearest hundred thousand.`, {}, [2, 4, 1, 3])] };
+      },
+    },
+    {
+      id: `${N}/t-std-crowd`, band: 'standard', kind: 'word', wording: 'Write the number correct to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Write the number correct to the nearest hundred thousand', context: 'crowd', parts: [roundPart(n, `Imagine ${fmt(n)} people packed a ground. Write the number correct to the nearest hundred thousand.`, {}, [4, 2, 3, 1])] };
+      },
+    },
+    {
+      id: `${N}/t-std-plain-8`, band: 'standard', kind: 'plain', wording: 'Round to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Round to the nearest hundred thousand', parts: [roundPart(n, `Round ${fmt(n)} to the nearest hundred thousand.`, {}, [2, 3, 1, 4])] };
+      },
+    },
+    {
+      id: `${N}/t-std-word-probe`, band: 'standard', kind: 'word', wording: 'Round the reading to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        return { wording: 'Round the reading to the nearest hundred thousand', context: 'probe', parts: [roundPart(n, `Imagine a space probe's counter reads ${fmt(n)} km. Round the reading to the nearest hundred thousand.`, {}, [1, 4, 3, 2])] };
+      },
+    },
+    {
+      id: `${N}/t-exam-plus`, band: 'exam', kind: 'plain', wording: 'Round to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        const r = roundRule(n, 5);
+        const A = r + 1000000;
+        return {
+          wording: 'Round to the nearest hundred thousand',
+          stem: `The number is ${fmt(n)}.`,
+          parts: [
+            roundPart(n, `Round the number to the nearest hundred thousand.`, { label: '(a)', marks: 1 }, [2, 1, 3, 4]),
+            {
+              label: '(b)', marks: 1,
+              prompt: 'Hence write the number that is 1,000,000 more than your answer.',
+              answer: rat(A), check: rat(roundBy(n, 5) + 1000000),
+              distractors: take(rat(A), [d(1, r), d(3, r + 100000), d(2, r + 10000000)]),
+            },
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-county`, band: 'exam', kind: 'word', wording: 'Round the number of people',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        const r = roundRule(n, 5);
+        const A = r - n;
+        return {
+          wording: 'Round the number of people', context: 'county',
+          stem: `Imagine a county has ${fmt(n)} people.`,
+          parts: [
+            roundPart(n, 'Round the number of people to the nearest hundred thousand.', { label: '(a)', marks: 1 }, [3, 2, 1, 4]),
+            {
+              label: '(b)', marks: 2,
+              prompt: 'Hence find how much the rounded number is above the real number.',
+              answer: rat(A), check: rat(roundBy(n, 5) - n),
+              distractors: take(rat(A), [d(2, r), d(1, A + 10000), d(4, A + 100000)]),
+            },
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-stadium`, band: 'exam', kind: 'word', wording: 'Round the number of people',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        const r = roundRule(n, 5);
+        const A = r / 50;
+        return {
+          wording: 'Round the number of people', context: 'match',
+          stem: `Imagine ${fmt(n)} people came to a national match.`,
+          parts: [
+            roundPart(n, 'Round the number of people to the nearest hundred thousand.', { label: '(a)', marks: 1 }, [4, 3, 2, 1]),
+            {
+              label: '(b)', marks: 2,
+              prompt: 'Hence estimate how many groups of 50 people there are.',
+              answer: rat(A), check: rat(roundBy(n, 5) / 50),
+              distractors: take(rat(A), [d(1, r / 100), d(3, roundBy(n, 4) / 50), d(2, roundBy(n, 6) / 50)]),
+            },
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-million`, band: 'exam', kind: 'plain', wording: 'Round to the nearest hundred thousand',
+      sample: (rng) => ({ n: sampleNumber(rng) }),
+      build({ n }) {
+        const r = roundRule(n, 5);
+        const A = roundBy(r, 6);
+        return {
+          wording: 'Round to the nearest hundred thousand',
+          stem: `The number is ${fmt(n)}.`,
+          parts: [
+            roundPart(n, 'Round the number to the nearest hundred thousand.', { label: '(a)', marks: 1 }, [1, 3, 2, 4]),
+            {
+              label: '(b)', marks: 2,
+              prompt: 'Hence round your answer to (a) to the nearest million.',
+              answer: rat(A), check: rat(roundBy(roundBy(n, 5), 6)),
+              distractors: take(rat(A), [d(1, r), d(2, roundBy(n, 6)), d(2, roundBy(n, 7))]),
+            },
+          ],
+        };
+      },
+    },
+
+  ],
 };

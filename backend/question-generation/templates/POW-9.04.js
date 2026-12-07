@@ -19,7 +19,7 @@ const PHOTOS = span(2, 4).flatMap((a) => span(2, 4).map((b) => ({ a, b }))).filt
 // A letter on its own is written without ^1.
 const pw = (v, e) => (e === 1 ? v : `${v}^${e}`);
 
-export default {
+const node = {
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
@@ -338,3 +338,29 @@ export default {
     },
   ],
 };
+
+// Number-filled why line for step s2 (add the indices), written from the same numbers the question was built from.
+// Only templates whose answer index really is the sum shown get one; the others keep the step's plain line.
+const SUM_OF = {
+  [`${N}/t-easy-single-power`]: ({ m, n }) => [m, n],
+  [`${N}/t-easy-letters`]: ({ m, n }) => [m, n],
+  [`${N}/t-easy-evaluate`]: ({ m, n }) => [m, n],
+  [`${N}/t-easy-index-one`]: ({ n }) => [1, n],
+  [`${N}/t-std-coefficients`]: ({ m, n }) => [m, n],
+  [`${N}/t-std-three-powers`]: ({ a, b, c }) => [a, b, c],
+  [`${N}/t-std-area-word`]: ({ m, n }) => [m, n],
+  [`${N}/t-exam-three-terms`]: ({ m, n, k }) => [m, n, k],
+};
+for (const tpl of node.templates) {
+  const sum = SUM_OF[tpl.id];
+  if (!sum) continue;
+  const build = tpl.build;
+  tpl.build = (params) => {
+    const out = build(params);
+    const xs = sum(params);
+    out.parts[0].why = { [`${N}/s2`]: `You added the indices: ${xs.join(' + ')} = ${xs.reduce((s, x) => s + x, 0)}.` };
+    return out;
+  };
+}
+
+export default node;

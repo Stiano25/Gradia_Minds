@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { AVATAR_GROUPS, Avatar, resolveAvatarId } from '@/components/avatars'
 
 export interface AvatarOption {
   id: string
@@ -16,7 +17,7 @@ export const PRESET_AVATARS: AvatarOption[] = [
   { id: 'owl', label: 'Wise Owl', emoji: '🦉', bg: 'bg-purple-100 text-purple-800 border-purple-300' },
   { id: 'dolphin', label: 'Dolphin', emoji: '🐬', bg: 'bg-cyan-100 text-cyan-800 border-cyan-300' },
   { id: 'fox', label: 'Fox', emoji: '🦊', bg: 'bg-rose-100 text-rose-800 border-rose-300' },
-  { id: 'rocket', label: 'Rocket', emoji: '🚀', bg: 'bg-sky-100 text-sky-800 border-sky-300' },
+  { id: 'rocket', label: 'Rocket', emoji: '🚀', bg: 'bg-indigo-100 text-indigo-800 border-indigo-300' },
   { id: 'star', label: 'Super Star', emoji: '⭐', bg: 'bg-yellow-100 text-yellow-800 border-yellow-300' },
   { id: 'scholar', label: 'Scholar', emoji: '🎓', bg: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
   { id: 'genius', label: 'Idea', emoji: '💡', bg: 'bg-lime-100 text-lime-800 border-lime-300' },
@@ -32,33 +33,40 @@ interface AvatarPickerProps {
 export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSelect }) => {
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-semibold text-brand-ink">Choose Profile Avatar</label>
-      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
-        {PRESET_AVATARS.map((avatar) => {
-          const isSelected = selectedAvatar === avatar.id || selectedAvatar === avatar.emoji
-
-          return (
-            <motion.button
-              key={avatar.id}
-              type="button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => onSelect(avatar.id)}
-              className={`relative flex flex-col items-center justify-center p-2 min-h-[56px] rounded-xl border-2 transition-all cursor-pointer ${
-                avatar.bg
-              } ${isSelected ? 'ring-2 ring-gradia-green ring-offset-2 border-gradia-green shadow-md' : 'border-transparent opacity-85 hover:opacity-100'}`}
-            >
-              <span className="text-2xl select-none">{avatar.emoji}</span>
-              <span className="text-[10px] font-bold mt-1 truncate max-w-full">{avatar.label}</span>
-
-              {isSelected && (
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradia-green text-white rounded-full flex items-center justify-center shadow">
-                  <Check className="w-2.5 h-2.5 stroke-[3]" />
-                </div>
-              )}
-            </motion.button>
-          )
-        })}
+      <span className="block text-[13px] font-semibold text-[#14111F]">Choose avatar</span>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {AVATAR_GROUPS.map((group) => (
+          <div key={group.career} className="rounded-[14px] bg-[#F2F1F6] p-2 text-center">
+            <div className="flex justify-center gap-1.5">
+              {group.options.map((avatar) => {
+                const isSelected = resolveAvatarId(selectedAvatar) === avatar.id
+                const look = avatar.id.endsWith('-f') ? 'female look' : 'male look'
+                return (
+                  <motion.button
+                    key={avatar.id}
+                    type="button"
+                    aria-label={`${group.label}, ${look}`}
+                    aria-pressed={isSelected}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => onSelect(avatar.id)}
+                    className={`relative rounded-[30%] border-[3px] p-0.5 transition-all cursor-pointer bg-white focus-visible:outline-3 focus-visible:outline-[#038A43] focus-visible:outline-offset-2 ${
+                      isSelected ? 'border-[#05BE55]' : 'border-transparent opacity-90 hover:opacity-100'
+                    }`}
+                  >
+                    <Avatar id={avatar.id} size={64} />
+                    {isSelected && (
+                      <div className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-[#05BE55] text-[#14111F] rounded-full flex items-center justify-center">
+                        <Check className="w-3 h-3 stroke-[3]" />
+                      </div>
+                    )}
+                  </motion.button>
+                )
+              })}
+            </div>
+            <span className="block text-xs font-semibold text-[#14111F] mt-1">{group.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   )

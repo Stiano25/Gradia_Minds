@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.02 · Hard prerequisites: POW-9.01 (cu
 **Why this node:** a cube root is found by sharing the prime factors into three equal groups. The famous wrong answers are dividing by 3 and treating the cube root like a square root (halving the indices). It feeds fractional indices (9.09) and the volume of cubes and spheres.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.02/s1 | Write the number as a product of primes in index form | WHL-7.13 |
-| POW-9.02/s2 | Divide each index by 3 (group each prime in threes) | POW-9.01 |
-| POW-9.02/s3 | Multiply the primes that are left, using the new indices | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.02/s1 | Write the number as a product of primes in index form | WHL-7.13 | You wrote the number as a product of primes. |
+| POW-9.02/s2 | Divide each index by 3 (group each prime in threes) | POW-9.01 | You divided every index by three. |
+| POW-9.02/s3 | Multiply the primes that are left, using the new indices | ROOT-multiplication-facts | You multiplied the primes you kept with the new indices. |
 
 ## I do
 **Example A (plain): Find ∛216.**
@@ -29,9 +29,9 @@ Family: Powers and roots (POW) · Level 9.02 · Hard prerequisites: POW-9.01 (cu
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. ∛64 (s2) → 64 = 2⁶; 6 ÷ 3 = 2, so 2² = **4**.
-2. ∛3375 (s1) → 3375 = 3³ × 5³ (divide by 3 three times, then by 5 three times); 3 × 5 = **15**.
-3. ∛729 (s3) → 729 = 3⁶; 6 ÷ 3 = 2, so 3² = **9**.
+1. ∛64 → (s2) 64 = 2⁶; 6 ÷ 3 = 2, so 2² = **4**.
+2. ∛3375 → (s1) 3375 = 3³ × 5³ (divide by 3 three times, then by 5 three times); 3 × 5 = **15**.
+3. ∛729 → (s3) 729 = 3⁶; 6 ÷ 3 = 2, so 3² = **9**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

@@ -45,8 +45,14 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
   const grade7 = catalog.lessons.filter((lesson) => lesson.grade === '7');
 
-  assert.deepEqual(grade7.map((lesson) => lesson.nodeId), ['WHL-7.15', 'FRAC-7.02', 'DEC-7.03']);
+  assert.deepEqual(grade7.map((lesson) => lesson.nodeId), ['WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15', 'FRAC-7.02', 'DEC-7.03']);
   assert.deepEqual(grade7.map((lesson) => lesson.familyName), [
+    'Whole numbers and factors',
+    'Whole numbers and factors',
+    'Whole numbers and factors',
+    'Whole numbers and factors',
+    'Whole numbers and factors',
+    'Whole numbers and factors',
     'Whole numbers and factors',
     'Fractions',
     'Decimals'
@@ -56,11 +62,15 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
 test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => {
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
 
-  assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '8').map((lesson) => lesson.nodeId), ['RATIO-8.05']);
-  assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '9').map((lesson) => lesson.nodeId), ['INT-9.02', 'POW-9.04']);
+  assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '8').map((lesson) => lesson.nodeId), [
+    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'DEC-8.04', 'DEC-8.05', 'RATIO-8.05'
+  ]);
+  assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '9').map((lesson) => lesson.nodeId), [
+    'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'
+  ]);
 
-  // WHL-7.01 is a real Grade 7 node but has no lesson today, so it must not appear.
-  assert.ok(!catalog.lessons.some((lesson) => lesson.nodeId === 'WHL-7.01'));
+  // WHL-7.07 is a real Grade 7 node but has no lesson today, so it must not appear.
+  assert.ok(!catalog.lessons.some((lesson) => lesson.nodeId === 'WHL-7.07'));
 });
 
 test('hard-vs-soft warning: only playable hard prerequisites warn; soft links never do', () => {
@@ -105,14 +115,17 @@ test('marks: level 0 shows Continue, level 5 shows Mastered', async () => {
 test('recommended tag points to the recommender node', async () => {
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
 
-  assert.equal(catalog.recommendedNodeId, 'WHL-7.15');
-  assert.equal(catalog.lessons.find((lesson) => lesson.nodeId === 'WHL-7.15').isRecommended, true);
-  assert.ok(catalog.lessons.filter((lesson) => lesson.nodeId !== 'WHL-7.15').every((lesson) => !lesson.isRecommended));
+  assert.equal(catalog.recommendedNodeId, 'WHL-7.01');
+  assert.equal(catalog.lessons.find((lesson) => lesson.nodeId === 'WHL-7.01').isRecommended, true);
+  assert.ok(catalog.lessons.filter((lesson) => lesson.nodeId !== 'WHL-7.01').every((lesson) => !lesson.isRecommended));
 });
 
 test('family certificate only issues when every playable node in the family is level 5', async () => {
   const mastered = await getNodeFamilyCertificate('learner-1', '7', 'WHL', {
-    getLevels: async () => ({ 'WHL-7.15': { level: 5 } })
+    getLevels: async () =>
+      Object.fromEntries(
+        ['WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15'].map((id) => [id, { level: 5 }])
+      )
   });
   assert.equal(mastered.familyName, 'Whole numbers and factors');
   assert.equal(mastered.grade, '7');
@@ -141,7 +154,7 @@ test('every prerequisite returned is playable', () => {
 
 test('recordNodeSelection rejects a non-playable id without touching the database', async () => {
   await assert.rejects(
-    () => recordNodeSelection({ learnerId: 'learner-1', nodeId: 'WHL-7.01', decision: 'open' }),
+    () => recordNodeSelection({ learnerId: 'learner-1', nodeId: 'WHL-7.07', decision: 'open' }),
     (error) => error.code === 'LESSON_NOT_FOUND'
   );
   await assert.rejects(

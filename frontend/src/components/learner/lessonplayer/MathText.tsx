@@ -2,8 +2,9 @@ import { useContext } from 'react'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { mathRuns, powerParts } from '@/pages/learner/player/mathRuns'
 import { SignedMath } from './signedMath'
+import { splitDigits } from './handwritten'
 
-/** Correction text: words keep the surrounding font, expressions with powers sit in a Lexend highlighted pill. */
+/** Correction text: words keep the surrounding font (digits in Lexend), expressions with powers sit in a Lexend highlighted pill. */
 export function MathText({ text }: { text: string }) {
   const signed = useContext(SignedMath)
   return (
@@ -14,7 +15,7 @@ export function MathText({ text }: { text: string }) {
             {powerParts(r.text).map((p, k) => (p.sup ? <sup key={k}>{p.text}</sup> : p.text))}
           </span>
         ) : (
-          r.text
+          <span key={i}>{splitDigits(r.text)}</span>
         )
       )}
     </>

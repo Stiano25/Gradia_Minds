@@ -1,0 +1,1418 @@
+{
+  "nodeId": "WHL-7.01",
+  "seed": 3902895139,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.01/s1",
+    "WHL-7.01/s2",
+    "WHL-7.01/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.01/m1",
+      "did": "gave the digit itself as its value",
+      "step": "WHL-7.01/s3",
+      "reveals": [
+        "ROOT-place-value-of-4-6-digit-numbers"
+      ],
+      "feedback": "The digit alone is not its value. The question asks what it is worth here. Which column is it in?"
+    },
+    {
+      "id": "WHL-7.01/m2",
+      "did": "counted the digit as the tens place, ignoring the commas",
+      "step": "WHL-7.01/s2",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "Is that big enough for a number with so many digits? Count the places from the right again."
+    },
+    {
+      "id": "WHL-7.01/m3",
+      "did": "stopped at the group and took the digit as the group place",
+      "step": "WHL-7.01/s1",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "The digit is in that group, but not in its first place. Which place inside the group is it?"
+    },
+    {
+      "id": "WHL-7.01/m4",
+      "did": "counted one place too far",
+      "step": "WHL-7.01/s2",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "Count the places from the right: ones, tens, hundreds, then the next group. Which one is the digit?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.01/q01",
+      "nodeId": "WHL-7.01",
+      "band": "easy",
+      "templateId": "WHL-7.01/t-easy-total-4digit",
+      "kind": "plain",
+      "wording": "What is the total value of the digit",
+      "context": null,
+      "params": {
+        "n": 4536,
+        "p": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the total value of the digit 4 in 4,536?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4000,
+              "d": 1
+            },
+            "display": "4000",
+            "display_sup": "4000"
+          },
+          "accepted": [
+            "4000",
+            "4000.0",
+            "+4000",
+            "4000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40000,
+                "d": 1
+              },
+              "display": "40000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q02",
+      "nodeId": "WHL-7.01",
+      "band": "easy",
+      "templateId": "WHL-7.01/t-easy-total-5digit",
+      "kind": "plain",
+      "wording": "Write the total value of the digit",
+      "context": null,
+      "params": {
+        "n": 61946,
+        "p": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the total value of the digit 1 in 61,946.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1000,
+              "d": 1
+            },
+            "display": "1000",
+            "display_sup": "1000"
+          },
+          "accepted": [
+            "1000",
+            "1000.0",
+            "+1000",
+            "1000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10000,
+                "d": 1
+              },
+              "display": "10000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q03",
+      "nodeId": "WHL-7.01",
+      "band": "easy",
+      "templateId": "WHL-7.01/t-easy-place-value",
+      "kind": "plain",
+      "wording": "Find the place value of the digit",
+      "context": null,
+      "params": {
+        "n": 378383,
+        "p": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the place value of the digit 7 in 378,383.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10000,
+              "d": 1
+            },
+            "display": "10000",
+            "display_sup": "10000"
+          },
+          "accepted": [
+            "10000",
+            "10000.0",
+            "+10000",
+            "10000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100000,
+                "d": 1
+              },
+              "display": "100000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q04",
+      "nodeId": "WHL-7.01",
+      "band": "easy",
+      "templateId": "WHL-7.01/t-easy-word-town",
+      "kind": "word",
+      "wording": "What is the value of the digit",
+      "context": "town",
+      "params": {
+        "n": 70529,
+        "p": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a town has 70,529 people. What is the value of the digit 5 in the number of people?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 500,
+              "d": 1
+            },
+            "display": "500",
+            "display_sup": "500"
+          },
+          "accepted": [
+            "500",
+            "500.0",
+            "+500",
+            "500.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5000,
+                "d": 1
+              },
+              "display": "5000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q05",
+      "nodeId": "WHL-7.01",
+      "band": "standard",
+      "templateId": "WHL-7.01/t-std-total-7digit",
+      "kind": "plain",
+      "wording": "Give the total value of the digit",
+      "context": null,
+      "params": {
+        "n": 8551098,
+        "p": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Give the total value of the digit 1 in 8,551,098.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1000,
+              "d": 1
+            },
+            "display": "1000",
+            "display_sup": "1000"
+          },
+          "accepted": [
+            "1000",
+            "1000.0",
+            "+1000",
+            "1000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10000,
+                "d": 1
+              },
+              "display": "10000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q06",
+      "nodeId": "WHL-7.01",
+      "band": "standard",
+      "templateId": "WHL-7.01/t-std-total-8digit",
+      "kind": "plain",
+      "wording": "Write the total value of the digit",
+      "context": null,
+      "params": {
+        "n": 67488408,
+        "p": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the total value of the digit 7 in 67,488,408.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7000000,
+              "d": 1
+            },
+            "display": "7000000",
+            "display_sup": "7000000"
+          },
+          "accepted": [
+            "7000000",
+            "7000000.0",
+            "+7000000",
+            "7000000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 70,
+                "d": 1
+              },
+              "display": "70",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 70000000,
+                "d": 1
+              },
+              "display": "70000000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q07",
+      "nodeId": "WHL-7.01",
+      "band": "standard",
+      "templateId": "WHL-7.01/t-std-place-value",
+      "kind": "plain",
+      "wording": "Find the place value of the digit",
+      "context": null,
+      "params": {
+        "n": 3885966,
+        "p": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the place value of the digit 5 in 3,885,966.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1000,
+              "d": 1
+            },
+            "display": "1000",
+            "display_sup": "1000"
+          },
+          "accepted": [
+            "1000",
+            "1000.0",
+            "+1000",
+            "1000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10000,
+                "d": 1
+              },
+              "display": "10000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q08",
+      "nodeId": "WHL-7.01",
+      "band": "standard",
+      "templateId": "WHL-7.01/t-std-word-crowd",
+      "kind": "word",
+      "wording": "What is the value of the digit",
+      "context": "crowd",
+      "params": {
+        "n": 524999,
+        "p": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine 524,999 people came to a national football match. What is the value of the digit 2 in the number of people?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20000,
+              "d": 1
+            },
+            "display": "20000",
+            "display_sup": "20000"
+          },
+          "accepted": [
+            "20000",
+            "20000.0",
+            "+20000",
+            "20000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2000,
+                "d": 1
+              },
+              "display": "2000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q09",
+      "nodeId": "WHL-7.01",
+      "band": "standard",
+      "templateId": "WHL-7.01/t-std-word-budget",
+      "kind": "word",
+      "wording": "Write the total value of the digit",
+      "context": "budget",
+      "params": {
+        "n": 53281277,
+        "p": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a county budget is KSh 53,281,277. Write the total value of the digit 3 in the budget.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3000000,
+              "d": 1
+            },
+            "display": "3000000",
+            "display_sup": "3000000"
+          },
+          "accepted": [
+            "3000000",
+            "3000000.0",
+            "+3000000",
+            "3000000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30000000,
+                "d": 1
+              },
+              "display": "30000000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.01/q10",
+      "nodeId": "WHL-7.01",
+      "band": "exam",
+      "templateId": "WHL-7.01/t-exam-difference",
+      "kind": "plain",
+      "wording": "Write the total value of the digit",
+      "context": null,
+      "params": {
+        "n": 75890719,
+        "p1": 6,
+        "p2": 5
+      },
+      "stem": "The number is 75,890,719.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the total value of the digit 5.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5000000,
+              "d": 1
+            },
+            "display": "5000000",
+            "display_sup": "5000000"
+          },
+          "accepted": [
+            "5000000",
+            "5000000.0",
+            "+5000000",
+            "5000000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 50000000,
+                "d": 1
+              },
+              "display": "50000000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the total value of the digit 8.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 800000,
+              "d": 1
+            },
+            "display": "800000",
+            "display_sup": "800000"
+          },
+          "accepted": [
+            "800000",
+            "800000.0",
+            "+800000",
+            "800000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8000000,
+                "d": 1
+              },
+              "display": "8000000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8000,
+                "d": 1
+              },
+              "display": "8000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence find the difference between your answers to (a) and (b).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4200000,
+              "d": 1
+            },
+            "display": "4200000",
+            "display_sup": "4200000"
+          },
+          "accepted": [
+            "4200000",
+            "4200000.0",
+            "+4200000",
+            "4200000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4992000,
+                "d": 1
+              },
+              "display": "4992000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.01/q11",
+      "nodeId": "WHL-7.01",
+      "band": "exam",
+      "templateId": "WHL-7.01/t-exam-replace-zero",
+      "kind": "plain",
+      "wording": "Hence find the number",
+      "context": null,
+      "params": {
+        "n": 40373210,
+        "p": 4
+      },
+      "stem": "The number is 40,373,210.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the total value of the digit 7.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 70000,
+              "d": 1
+            },
+            "display": "70000",
+            "display_sup": "70000"
+          },
+          "accepted": [
+            "70000",
+            "70000.0",
+            "+70000",
+            "70000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7000,
+                "d": 1
+              },
+              "display": "7000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 700000,
+                "d": 1
+              },
+              "display": "700000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the number that is left when the digit 7 is changed to 0.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 40303210,
+              "d": 1
+            },
+            "display": "40303210",
+            "display_sup": "40303210"
+          },
+          "accepted": [
+            "40303210",
+            "40303210.0",
+            "+40303210",
+            "40303210.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40373203,
+                "d": 1
+              },
+              "display": "40373203",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40373140,
+                "d": 1
+              },
+              "display": "40373140",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40366210,
+                "d": 1
+              },
+              "display": "40366210",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.01/q12",
+      "nodeId": "WHL-7.01",
+      "band": "exam",
+      "templateId": "WHL-7.01/t-exam-word-city",
+      "kind": "word",
+      "wording": "Write the place value of the digit",
+      "context": "city",
+      "params": {
+        "n": 5209800,
+        "p": 5
+      },
+      "stem": "Imagine a city has 5,209,800 people.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the place value of the digit 2 in the number of people.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100000,
+              "d": 1
+            },
+            "display": "100000",
+            "display_sup": "100000"
+          },
+          "accepted": [
+            "100000",
+            "100000.0",
+            "+100000",
+            "100000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000000,
+                "d": 1
+              },
+              "display": "1000000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000,
+                "d": 1
+              },
+              "display": "1000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the total value of the digit 2.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 200000,
+              "d": 1
+            },
+            "display": "200000",
+            "display_sup": "200000"
+          },
+          "accepted": [
+            "200000",
+            "200000.0",
+            "+200000",
+            "200000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2000,
+                "d": 1
+              },
+              "display": "2000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.01/q13",
+      "nodeId": "WHL-7.01",
+      "band": "exam",
+      "templateId": "WHL-7.01/t-exam-word-probe",
+      "kind": "word",
+      "wording": "Find the sum of the total values",
+      "context": "probe",
+      "params": {
+        "n": 41792317,
+        "p1": 7,
+        "p2": 4
+      },
+      "stem": "Imagine a space probe's counter reads 41,792,317 km.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the total value of the digit 4.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 40000000,
+              "d": 1
+            },
+            "display": "40000000",
+            "display_sup": "40000000"
+          },
+          "accepted": [
+            "40000000",
+            "40000000.0",
+            "+40000000",
+            "40000000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4000000,
+                "d": 1
+              },
+              "display": "4000000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 400000000,
+                "d": 1
+              },
+              "display": "400000000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the total value of the digit 9.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 90000,
+              "d": 1
+            },
+            "display": "90000",
+            "display_sup": "90000"
+          },
+          "accepted": [
+            "90000",
+            "90000.0",
+            "+90000",
+            "90000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 900000,
+                "d": 1
+              },
+              "display": "900000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9000,
+                "d": 1
+              },
+              "display": "9000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "WHL-7.01/m1",
+              "reveals": [
+                "ROOT-place-value-of-4-6-digit-numbers"
+              ],
+              "failingStep": "WHL-7.01/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence find the sum of your answers to (a) and (b).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 40090000,
+              "d": 1
+            },
+            "display": "40090000",
+            "display_sup": "40090000"
+          },
+          "accepted": [
+            "40090000",
+            "40090000.0",
+            "+40090000",
+            "40090000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4009000,
+                "d": 1
+              },
+              "display": "4009000",
+              "mistakeId": "WHL-7.01/m3",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 400900000,
+                "d": 1
+              },
+              "display": "400900000",
+              "mistakeId": "WHL-7.01/m4",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 130,
+                "d": 1
+              },
+              "display": "130",
+              "mistakeId": "WHL-7.01/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.01/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

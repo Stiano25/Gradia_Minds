@@ -1,0 +1,1160 @@
+{
+  "nodeId": "INT-8.04",
+  "seed": 2422524675,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-8.04/s1",
+    "INT-8.04/s2",
+    "INT-8.04/s3",
+    "INT-8.04/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-8.04/m1",
+      "did": "treated it as 4 − 3, or moved right from −3",
+      "step": "INT-8.04/s2",
+      "reveals": [
+        "INT-8.03"
+      ],
+      "feedback": "You take away 4, a positive. Which way does that move you?"
+    },
+    {
+      "id": "INT-8.04/m2",
+      "did": "ignored the minus on 3 and worked out 3 − 4",
+      "step": "INT-8.04/s1",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Where does the dot start? Is −3 left or right of 0?"
+    },
+    {
+      "id": "INT-8.04/m3",
+      "did": "added the sizes 3 + 4 and lost the sign",
+      "step": "INT-8.04/s4",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Which side of 0 did you finish? Is your answer less than −3?"
+    },
+    {
+      "id": "INT-8.04/m4",
+      "did": "counted the starting dot as step 1, so moved only 3 steps",
+      "step": "INT-8.04/s3",
+      "reveals": [
+        "ROOT-whole-number-line"
+      ],
+      "feedback": "Count jumps, not dots. 4 jumps left from −3 lands where?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-8.04/q01",
+      "nodeId": "INT-8.04",
+      "band": "easy",
+      "templateId": "INT-8.04/t-easy-below-zero",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": 5,
+        "b": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 5 − 7.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q02",
+      "nodeId": "INT-8.04",
+      "band": "easy",
+      "templateId": "INT-8.04/t-easy-subtract-from",
+      "kind": "plain",
+      "wording": "Subtract ... from ...",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Subtract 8 from 4.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -4,
+              "d": 1
+            },
+            "display": "-4",
+            "display_sup": "-4"
+          },
+          "accepted": [
+            "-4",
+            "-4.0",
+            "-4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q03",
+      "nodeId": "INT-8.04",
+      "band": "easy",
+      "templateId": "INT-8.04/t-easy-take-negative",
+      "kind": "plain",
+      "wording": "Take away",
+      "context": null,
+      "params": {
+        "a": 6,
+        "b": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Take away (−4) from 6.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q04",
+      "nodeId": "INT-8.04",
+      "band": "easy",
+      "templateId": "INT-8.04/t-easy-negative-first",
+      "kind": "plain",
+      "wording": "Use the number line to subtract",
+      "context": null,
+      "params": {
+        "a": 3,
+        "b": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Use the number line to subtract (−3) − 4.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.04/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q05",
+      "nodeId": "INT-8.04",
+      "band": "standard",
+      "templateId": "INT-8.04/t-std-two-negatives-up",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "a": 5,
+        "b": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (−5) − (−10).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -15,
+                "d": 1
+              },
+              "display": "-15",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q06",
+      "nodeId": "INT-8.04",
+      "band": "standard",
+      "templateId": "INT-8.04/t-std-negative-minus-positive",
+      "kind": "plain",
+      "wording": "Find ... minus ...",
+      "context": null,
+      "params": {
+        "a": 5,
+        "b": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find −5 minus 3.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -8,
+              "d": 1
+            },
+            "display": "-8",
+            "display_sup": "-8"
+          },
+          "accepted": [
+            "-8",
+            "-8.0",
+            "-8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "INT-8.04/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q07",
+      "nodeId": "INT-8.04",
+      "band": "standard",
+      "templateId": "INT-8.04/t-std-two-negatives-down",
+      "kind": "plain",
+      "wording": "Subtract ... from ...",
+      "context": null,
+      "params": {
+        "a": 9,
+        "b": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Subtract (−6) from (−9).",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -3,
+              "d": 1
+            },
+            "display": "-3",
+            "display_sup": "-3"
+          },
+          "accepted": [
+            "-3",
+            "-3.0",
+            "-3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -15,
+                "d": 1
+              },
+              "display": "-15",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -4,
+                "d": 1
+              },
+              "display": "-4",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q08",
+      "nodeId": "INT-8.04",
+      "band": "standard",
+      "templateId": "INT-8.04/t-std-freezer",
+      "kind": "word",
+      "wording": "Find the new temperature",
+      "context": "freezer",
+      "params": {
+        "s": 2,
+        "d": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a freezer is at 2 °C. The temperature drops by 4 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -2,
+              "d": 1
+            },
+            "display": "-2",
+            "display_sup": "-2"
+          },
+          "accepted": [
+            "-2",
+            "-2.0",
+            "-2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -1,
+                "d": 1
+              },
+              "display": "-1",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q09",
+      "nodeId": "INT-8.04",
+      "band": "standard",
+      "templateId": "INT-8.04/t-std-hill-pit",
+      "kind": "word",
+      "wording": "How many metres higher?",
+      "context": "hill-and-pit",
+      "params": {
+        "h": 14,
+        "p": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine the top of a hill is 14 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 14 − (−8). Leave out the units when you type.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 22,
+              "d": 1
+            },
+            "display": "22",
+            "display_sup": "22"
+          },
+          "accepted": [
+            "22",
+            "22.0",
+            "+22",
+            "22.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.04/q10",
+      "nodeId": "INT-8.04",
+      "band": "exam",
+      "templateId": "INT-8.04/t-exam-nyahururu",
+      "kind": "word",
+      "wording": "Write a subtraction, then use your answer",
+      "context": "nyahururu",
+      "params": {
+        "n": 2,
+        "f": 5,
+        "T": 8
+      },
+      "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −2 °C.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "It falls by 5 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -3,
+                "d": 1
+              },
+              "display": "-3",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "At noon it is 8 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.04/q11",
+      "nodeId": "INT-8.04",
+      "band": "exam",
+      "templateId": "INT-8.04/t-exam-nairobi",
+      "kind": "word",
+      "wording": "How many degrees warmer, then use it",
+      "context": "nairobi-mt-kenya",
+      "params": {
+        "n": 20,
+        "m": 3
+      },
+      "stem": "Imagine Nairobi is 20 °C at noon and the top of Mt Kenya is −3 °C.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 20 − (−3). Type the number of degrees.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 23,
+              "d": 1
+            },
+            "display": "23",
+            "display_sup": "23"
+          },
+          "accepted": [
+            "23",
+            "23.0",
+            "+23",
+            "23.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 1
+              },
+              "display": "17",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 22,
+                "d": 1
+              },
+              "display": "22",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -26,
+              "d": 1
+            },
+            "display": "-26",
+            "display_sup": "-26"
+          },
+          "accepted": [
+            "-26",
+            "-26.0",
+            "-26.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -20,
+                "d": 1
+              },
+              "display": "-20",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 1
+              },
+              "display": "26",
+              "mistakeId": "INT-8.04/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.04/q12",
+      "nodeId": "INT-8.04",
+      "band": "exam",
+      "templateId": "INT-8.04/t-exam-tower-lift",
+      "kind": "word",
+      "wording": "Find the number of floors, then use it",
+      "context": "tower-lift",
+      "params": {
+        "p": 3,
+        "q": 5,
+        "g": 1
+      },
+      "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 3 is above the ground and floor −5 is a basement.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many floors higher is floor 3 than floor −5? Work out 3 − (−5). Type the number of floors.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "A lift starts on floor 1 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -7,
+              "d": 1
+            },
+            "display": "-7",
+            "display_sup": "-7"
+          },
+          "accepted": [
+            "-7",
+            "-7.0",
+            "-7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -6,
+                "d": 1
+              },
+              "display": "-6",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.04/q13",
+      "nodeId": "INT-8.04",
+      "band": "exam",
+      "templateId": "INT-8.04/t-exam-cancelled-debt",
+      "kind": "word",
+      "wording": "Take away a debt, then take away another",
+      "context": "cancelled-debt",
+      "params": {
+        "name": "Wanjiru",
+        "a": 40,
+        "b": 50,
+        "c": 30
+      },
+      "stem": "Imagine Wanjiru's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The shop takes away a debt of KSh 50 from her. Work out (−40) − (−50) to find her new money position. Type it as an integer, without the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -90,
+                "d": 1
+              },
+              "display": "-90",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "INT-8.04/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Then a friend takes away another debt of KSh 30. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 40,
+              "d": 1
+            },
+            "display": "40",
+            "display_sup": "40"
+          },
+          "accepted": [
+            "40",
+            "40.0",
+            "+40",
+            "40.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -20,
+                "d": 1
+              },
+              "display": "-20",
+              "mistakeId": "INT-8.04/m1",
+              "reveals": [
+                "INT-8.03"
+              ],
+              "failingStep": "INT-8.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 1
+              },
+              "display": "39",
+              "mistakeId": "INT-8.04/m4",
+              "reveals": [
+                "ROOT-whole-number-line"
+              ],
+              "failingStep": "INT-8.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

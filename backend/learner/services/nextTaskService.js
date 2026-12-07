@@ -62,13 +62,22 @@ export const resolveNextTask = async (userId, grade) => {
   const subjectNamesWithLessons = new Set();
   const candidates = [];
 
-  for (const subject of orderedSubjects) {
-    const strands = sortStrandsByCbc(
-      Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
-    );
-    for (const strand of strands) {
-      const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } =
-        await loadStrandUnitUnlock(userId, strand.id);
+  const perSubject = await Promise.all(
+    orderedSubjects.map(async (subject) => {
+      const strands = sortStrandsByCbc(
+        Strand.dedupeByNamePreserveOrder(await Strand.findBySubject(subject.id))
+      );
+      const loaded = await Promise.all(
+        strands.map((strand) => loadStrandUnitUnlock(userId, strand.id, masteryRows))
+      );
+      return { subject, strands, loaded };
+    })
+  );
+
+  for (const { subject, strands, loaded } of perSubject) {
+    for (let k = 0; k < strands.length; k++) {
+      const strand = strands[k];
+      const { subStrands, lessonsBySub, progressByLessonId, unitsBySubStrandId } = loaded[k];
       const visible = subStrands.filter((ss) => (lessonsBySub.get(ss.id) || []).length > 0);
       if (visible.length > 0) subjectNamesWithLessons.add(subject.name);
 

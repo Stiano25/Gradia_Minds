@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { BigWinStage } from '@/components/learner/celebrations/Celebrations'
 import { api, type LearnerLessonAnswerResult, type LearnerLessonPlayerData } from '@/lib/api'
 
 type AnswerResponse = { optionIndex?: number; value?: string | number | boolean; pairs?: [number, number][] }
@@ -33,6 +34,9 @@ export const DatabaseLessonPlayer = () => {
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [celebrate, setCelebrate] = useState(false)
+  const [nextLesson, setNextLesson] = useState<{ id: string; title: string; meta?: string } | null>(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     let active = true
@@ -61,6 +65,27 @@ export const DatabaseLessonPlayer = () => {
     return () => { active = false }
   }, [id])
 
+  // When the lesson is finished, look up what to do next: the recommended lesson, else the next unfinished one in the same family.
+  useEffect(() => {
+    if (!celebrate) return
+    let active = true
+    api.learner
+      .getLessonCatalog()
+      .then((catalog) => {
+        if (!active) return
+        const others = catalog.lessons.filter((l) => l.lessonId !== id && !l.completed)
+        const here = catalog.lessons.find((l) => l.lessonId === id)
+        const pick =
+          others.find((l) => l.lessonId === catalog.recommendedLessonId) ??
+          others.filter((l) => here && l.familyId === here.familyId && l.lessonOrder > here.lessonOrder).sort((a, b) => a.lessonOrder - b.lessonOrder)[0]
+        if (pick) setNextLesson({ id: pick.lessonId, title: pick.title, meta: pick.duration ? `About ${pick.duration} min` : pick.familyName })
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [celebrate, id])
+
   const answerQuestion = async (questionId: string, response: AnswerResponse) => {
     if (!data) return
     try {
@@ -69,6 +94,7 @@ export const DatabaseLessonPlayer = () => {
       const result = await api.learner.answerLessonQuestion(id, { questionId, response })
       const answeredAt = new Date().toISOString()
       setResults((current) => ({ ...current, [questionId]: result }))
+      if (result.completed && !data.progress.completed) setCelebrate(true)
       setData((current) => current ? {
         ...current,
         state: {
@@ -100,6 +126,16 @@ export const DatabaseLessonPlayer = () => {
 
   return (
     <article className="mx-auto max-w-3xl space-y-6 p-4 pb-12 sm:p-6">
+      {celebrate && (
+        <BigWinStage
+          kind="lesson"
+          next={nextLesson ? { title: nextLesson.title, meta: nextLesson.meta } : null}
+          primaryLabel={nextLesson ? 'Start' : 'Back to lessons'}
+          onPrimary={() => navigate(nextLesson ? `/learner/lessons/${nextLesson.id}` : '/learner/lessons')}
+          secondaryLabel={nextLesson ? 'Back to lessons' : 'Stay here'}
+          onSecondary={() => (nextLesson ? navigate('/learner/lessons') : setCelebrate(false))}
+        />
+      )}
       <Link to="/learner/lessons" className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline">
         ← All lessons
       </Link>

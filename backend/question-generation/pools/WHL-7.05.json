@@ -1,0 +1,1554 @@
+{
+  "nodeId": "WHL-7.05",
+  "seed": 3970005615,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.05/s1",
+    "WHL-7.05/s2",
+    "WHL-7.05/s3",
+    "WHL-7.05/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.05/m1",
+      "did": "kept adding the first term, 4",
+      "step": "WHL-7.05/s1",
+      "reveals": [
+        "ROOT-number-patterns"
+      ],
+      "feedback": "Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time."
+    },
+    {
+      "id": "WHL-7.05/m2",
+      "did": "guessed doubling without testing it",
+      "step": "WHL-7.05/s2",
+      "reveals": [
+        "WHL-7.05"
+      ],
+      "feedback": "Test your rule on the first pair of terms. Does it turn the first term into the second?"
+    },
+    {
+      "id": "WHL-7.05/m3",
+      "did": "let the gap grow each time (8, then 9)",
+      "step": "WHL-7.05/s3",
+      "reveals": [
+        "ROOT-number-patterns"
+      ],
+      "feedback": "Look at the gaps so far. If they are all the same, why would the next one change?"
+    },
+    {
+      "id": "WHL-7.05/m4",
+      "did": "jumped a whole gap twice, skipping a term",
+      "step": "WHL-7.05/s4",
+      "reveals": [
+        "WHL-7.05"
+      ],
+      "feedback": "The next term is one step after the last term shown. How many steps did you take?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.05/q01",
+      "nodeId": "WHL-7.05",
+      "band": "easy",
+      "templateId": "WHL-7.05/t-easy-next",
+      "kind": "plain",
+      "wording": "Write the next term",
+      "context": null,
+      "params": {
+        "a": 2,
+        "d": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next term of 2, 8, 14, 20, ...",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 26,
+              "d": 1
+            },
+            "display": "26",
+            "display_sup": "26"
+          },
+          "accepted": [
+            "26",
+            "26.0",
+            "+26",
+            "26.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 22,
+                "d": 1
+              },
+              "display": "22",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q02",
+      "nodeId": "WHL-7.05",
+      "band": "easy",
+      "templateId": "WHL-7.05/t-easy-next-two",
+      "kind": "plain",
+      "wording": "Write the next two terms",
+      "context": null,
+      "params": {
+        "a": 10,
+        "d": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the next two terms of 10, 13, 16, 19, ...",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 22,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 25,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "22 and 25",
+            "display_sup": "22 and 25"
+          },
+          "accepted": [
+            [
+              "22",
+              "22.0",
+              "+22",
+              "22.00"
+            ],
+            [
+              "25",
+              "25.0",
+              "+25",
+              "25.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 29,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 39,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "29 and 39",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 38,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 76,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "38 and 76",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 28,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "23 and 28",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q03",
+      "nodeId": "WHL-7.05",
+      "band": "easy",
+      "templateId": "WHL-7.05/t-easy-savings",
+      "kind": "word",
+      "wording": "Continue the pattern",
+      "context": "savings",
+      "params": {
+        "a": 120,
+        "d": 20
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine Wanjiru saves KSh 120 in week 1, KSh 140 in week 2 and KSh 160 in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 180,
+              "d": 1
+            },
+            "display": "180",
+            "display_sup": "180"
+          },
+          "accepted": [
+            "180",
+            "180.0",
+            "+180",
+            "180.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 280,
+                "d": 1
+              },
+              "display": "280",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 320,
+                "d": 1
+              },
+              "display": "320",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 181,
+                "d": 1
+              },
+              "display": "181",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q04",
+      "nodeId": "WHL-7.05",
+      "band": "easy",
+      "templateId": "WHL-7.05/t-easy-rule",
+      "kind": "plain",
+      "wording": "State the rule",
+      "context": null,
+      "params": {
+        "a": 2,
+        "d": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Each term of 2, 5, 8, 11, ... is found by adding the same number to the term before it. State the number that is added.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q05",
+      "nodeId": "WHL-7.05",
+      "band": "standard",
+      "templateId": "WHL-7.05/t-std-down",
+      "kind": "plain",
+      "wording": "Find the next term",
+      "context": null,
+      "params": {
+        "a": 68,
+        "d": -6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the next term of 68, 62, 56, 50, ...",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 44,
+              "d": 1
+            },
+            "display": "44",
+            "display_sup": "44"
+          },
+          "accepted": [
+            "44",
+            "44.0",
+            "+44",
+            "44.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 118,
+                "d": 1
+              },
+              "display": "118",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 1
+              },
+              "display": "43",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q06",
+      "nodeId": "WHL-7.05",
+      "band": "standard",
+      "templateId": "WHL-7.05/t-std-missing",
+      "kind": "plain",
+      "wording": "Find the missing term",
+      "context": null,
+      "params": {
+        "a": 15,
+        "d": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the missing term in 15, 22, __, 36, 43",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 29,
+              "d": 1
+            },
+            "display": "29",
+            "display_sup": "29"
+          },
+          "accepted": [
+            "29",
+            "29.0",
+            "+29",
+            "29.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 37,
+                "d": 1
+              },
+              "display": "37",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q07",
+      "nodeId": "WHL-7.05",
+      "band": "standard",
+      "templateId": "WHL-7.05/t-std-nth",
+      "kind": "plain",
+      "wording": "Find the 10th term",
+      "context": null,
+      "params": {
+        "a": 14,
+        "d": 4,
+        "n": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The sequence 14, 18, 22, 26, ... goes on in the same way. Find the 8th term.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 42,
+              "d": 1
+            },
+            "display": "42",
+            "display_sup": "42"
+          },
+          "accepted": [
+            "42",
+            "42.0",
+            "+42",
+            "42.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46,
+                "d": 1
+              },
+              "display": "46",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 38,
+                "d": 1
+              },
+              "display": "38",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 112,
+                "d": 1
+              },
+              "display": "112",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q08",
+      "nodeId": "WHL-7.05",
+      "band": "standard",
+      "templateId": "WHL-7.05/t-std-rover",
+      "kind": "word",
+      "wording": "Continue the pattern",
+      "context": "rover",
+      "params": {
+        "a": 13,
+        "d": 4,
+        "n": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a rover travels 13 km on day 1, 17 km on day 2 and 21 km on day 3. It keeps the same pattern. How many kilometres does it travel on day 8? (Leave out the units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 41,
+              "d": 1
+            },
+            "display": "41",
+            "display_sup": "41"
+          },
+          "accepted": [
+            "41",
+            "41.0",
+            "+41",
+            "41.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 37,
+                "d": 1
+              },
+              "display": "37",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 104,
+                "d": 1
+              },
+              "display": "104",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q09",
+      "nodeId": "WHL-7.05",
+      "band": "standard",
+      "templateId": "WHL-7.05/t-std-geometric",
+      "kind": "plain",
+      "wording": "Continue the pattern",
+      "context": null,
+      "params": {
+        "a": 3,
+        "r": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the next term of 3, 9, 27, 81, ...",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 243,
+              "d": 1
+            },
+            "display": "243",
+            "display_sup": "243"
+          },
+          "accepted": [
+            "243",
+            "243.0",
+            "+243",
+            "243.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 135,
+                "d": 1
+              },
+              "display": "135",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 162,
+                "d": 1
+              },
+              "display": "162",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 84,
+                "d": 1
+              },
+              "display": "84",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.05/q10",
+      "nodeId": "WHL-7.05",
+      "band": "exam",
+      "templateId": "WHL-7.05/t-exam-terms",
+      "kind": "plain",
+      "wording": "Write the next two terms",
+      "context": null,
+      "params": {
+        "a": 6,
+        "d": 6,
+        "m": 17
+      },
+      "stem": "The first four terms of a sequence are 6, 12, 18, 24.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the next two terms.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 30,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 36,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "30 and 36",
+            "display_sup": "30 and 36"
+          },
+          "accepted": [
+            [
+              "30",
+              "30.0",
+              "+30",
+              "30.00"
+            ],
+            [
+              "36",
+              "36.0",
+              "+36",
+              "36.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 48,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 96,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "48 and 96",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 31,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 39,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "31 and 39",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 36,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 42,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "36 and 42",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the 10th term.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60,
+              "d": 1
+            },
+            "display": "60",
+            "display_sup": "60"
+          },
+          "accepted": [
+            "60",
+            "60.0",
+            "+60",
+            "60.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 66,
+                "d": 1
+              },
+              "display": "66",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 96,
+                "d": 1
+              },
+              "display": "96",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence find which term of the sequence is 102.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 1
+            },
+            "display": "17",
+            "display_sup": "17"
+          },
+          "accepted": [
+            "17",
+            "17.0",
+            "+17",
+            "17.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 6
+    },
+    {
+      "id": "WHL-7.05/q11",
+      "nodeId": "WHL-7.05",
+      "band": "exam",
+      "templateId": "WHL-7.05/t-exam-seats",
+      "kind": "word",
+      "wording": "Find the number of seats",
+      "context": "seats",
+      "params": {
+        "a": 19,
+        "d": 4,
+        "m": 15
+      },
+      "stem": "Imagine a hall has rows of seats. Row 1 has 19 seats, row 2 has 23 seats and row 3 has 27 seats. The pattern carries on.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many seats are in row 4?",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 31,
+              "d": 1
+            },
+            "display": "31",
+            "display_sup": "31"
+          },
+          "accepted": [
+            "31",
+            "31.0",
+            "+31",
+            "31.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46,
+                "d": 1
+              },
+              "display": "46",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find how many seats are in row 12.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 63,
+              "d": 1
+            },
+            "display": "63",
+            "display_sup": "63"
+          },
+          "accepted": [
+            "63",
+            "63.0",
+            "+63",
+            "63.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 67,
+                "d": 1
+              },
+              "display": "67",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 59,
+                "d": 1
+              },
+              "display": "59",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 228,
+                "d": 1
+              },
+              "display": "228",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The back row has 75 seats. Which row is the back row?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "WHL-7.05/q12",
+      "nodeId": "WHL-7.05",
+      "band": "exam",
+      "templateId": "WHL-7.05/t-exam-houses",
+      "kind": "word",
+      "wording": "Find the house number",
+      "context": "house-numbers",
+      "params": {
+        "a": 7,
+        "d": 4,
+        "n": 24
+      },
+      "stem": "Imagine the houses on one side of a street are numbered 7, 11, 15, 19, ...",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What is the number of the 6th house?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 1
+            },
+            "display": "27",
+            "display_sup": "27"
+          },
+          "accepted": [
+            "27",
+            "27.0",
+            "+27",
+            "27.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 1
+              },
+              "display": "31",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 1
+              },
+              "display": "23",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 42,
+                "d": 1
+              },
+              "display": "42",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the number of the 24th house.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 99,
+              "d": 1
+            },
+            "display": "99",
+            "display_sup": "99"
+          },
+          "accepted": [
+            "99",
+            "99.0",
+            "+99",
+            "99.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 103,
+                "d": 1
+              },
+              "display": "103",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 95,
+                "d": 1
+              },
+              "display": "95",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 168,
+                "d": 1
+              },
+              "display": "168",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.05/q13",
+      "nodeId": "WHL-7.05",
+      "band": "exam",
+      "templateId": "WHL-7.05/t-exam-battery",
+      "kind": "word",
+      "wording": "Continue the pattern",
+      "context": "battery",
+      "params": {
+        "a": 97,
+        "d": -8,
+        "n": 8
+      },
+      "stem": "Imagine a rover's battery reads 97%, 89%, 81%, 73% at the end of each hour, and the pattern carries on.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the next two readings. (Leave out the % sign when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 65,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 57,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "65 and 57",
+            "display_sup": "65 and 57"
+          },
+          "accepted": [
+            [
+              "65",
+              "65.0",
+              "+65",
+              "65.00"
+            ],
+            [
+              "57",
+              "57.0",
+              "+57",
+              "57.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 170,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 267,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "170 and 267",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 146,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 292,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "146 and 292",
+              "mistakeId": "WHL-7.05/m2",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 64,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 54,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "64 and 54",
+              "mistakeId": "WHL-7.05/m3",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the reading at the end of hour 8. (Leave out the % sign when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 41,
+              "d": 1
+            },
+            "display": "41",
+            "display_sup": "41"
+          },
+          "accepted": [
+            "41",
+            "41.0",
+            "+41",
+            "41.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 1
+              },
+              "display": "33",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 1
+              },
+              "display": "49",
+              "mistakeId": "WHL-7.05/m4",
+              "reveals": [
+                "WHL-7.05"
+              ],
+              "failingStep": "WHL-7.05/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 776,
+                "d": 1
+              },
+              "display": "776",
+              "mistakeId": "WHL-7.05/m1",
+              "reveals": [
+                "ROOT-number-patterns"
+              ],
+              "failingStep": "WHL-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

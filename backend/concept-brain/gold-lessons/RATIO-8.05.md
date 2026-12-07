@@ -5,12 +5,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.05 · Hard prer
 **Why this node:** it is a word-question node by nature, so it models the break-down method end to end (Asked, Total, Connecting words). It has a clear step chain, a family seed mistake (shares 20 in ratio 2:3 as 2 and 3), and it feeds increase/decrease in a ratio (8.06) and percentage change (8.07).
 
 ## Step boxes
-| ID | Step | If it fails, step down to |
-|---|---|---|
-| RATIO-8.05/s1 | Add the ratio numbers to get the total number of parts | RATIO-8.02 |
-| RATIO-8.05/s2 | Divide the quantity by the parts: the value of one part | ROOT-long-division |
-| RATIO-8.05/s3 | Multiply one part by each ratio number | FRAC-7.04 |
-| RATIO-8.05/s4 | Check the shares add up to the quantity | stay (RATIO-8.05) |
+| ID | Step | If it fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.05/s1 | Add the ratio numbers to get the total number of parts | RATIO-8.02 | You added the ratio numbers to find the total parts. |
+| RATIO-8.05/s2 | Divide the quantity by the parts: the value of one part | ROOT-long-division | You divided the quantity by the parts to get one part. |
+| RATIO-8.05/s3 | Multiply one part by each ratio number | FRAC-7.04 | You multiplied one part by each ratio number. |
+| RATIO-8.05/s4 | Check the shares add up to the quantity | stay (RATIO-8.05) | You checked that the shares added up to the total. |
 
 ## I do
 **Example A: "Akinyi and Baraka share KES 500 in the ratio 2 : 3. How much does each get?"**

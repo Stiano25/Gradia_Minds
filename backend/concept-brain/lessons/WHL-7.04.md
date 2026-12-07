@@ -25,13 +25,13 @@ Family: Whole numbers and factors (WHL) · Level 7.04 · Hard prerequisites: WHL
 4. Check: 66 cartons hold 6,600 books, and 3,400 + 6,600 = 10,000. It works.
 
 ## You do (check) — typed
-**Imagine a cooperative collects 4,500 kg of maize each day for 18 days. It then packs all of it into bags of 90 kg. How many bags does it fill?** Answer: **900** (4,500 × 18 = 81,000 kg, then 81,000 ÷ 90). Accept "900" only.
+**Imagine a cooperative collects 4,500 kg of maize each day for 18 days. It then packs all of it into bags of 90 kg. How many bags does it fill?** Answer: **900** (4,500 × 18 = 81,000 kg, then 81,000 ÷ 90). Accept "900" only. Type digits without commas.
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
 1. (aimed at s3) Imagine a farmer packs 3,600 mangoes into trays of 12. How many trays? → 3,600 ÷ 12 = **300**.
-2. (aimed at s2) Imagine a matatu earns KSh 14,500 a day for 26 days and then spends KSh 120,000 on fuel and repairs. How much is left? → 14,500 × 26 = 377,000; 377,000 − 120,000 = **KSh 257,000**.
+2. (aimed at s2) Imagine a matatu earns KSh 14,500 a day for 26 days and then spends KSh 120,000 on fuel and repairs. How much is left? Type the number only. → 14,500 × 26 = 377,000; 377,000 − 120,000 = **257000** (KSh 257,000).
 3. (aimed at s1) Imagine 96,000 litres of water is shared equally among 8 villages. Each village fills tanks of 1,500 litres. How many tanks does one village fill? → one village gets 96,000 ÷ 8 = 12,000; tanks 12,000 ÷ 1,500 = **8**.
 
 ## You do — rounds of 5 (illustration)
@@ -48,10 +48,11 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for the maize question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.04/m1 | 81000 | stopped after the total and never divided into bags | s3 | ROOT-long-division | "81,000 is kilograms. The question asks for bags. How many 90 kg fit in 81,000?" |
-| WHL-7.04/m2 | 50 | divided one day by 90 and forgot the 18 days | s1 | WHL-7.04 | "The maize is collected for 18 days. Did your calculation use all the days?" |
-| WHL-7.04/m3 | 250 | divided 4,500 by 18 instead of multiplying | s1 | WHL-7.04 | "Each day gives 4,500 kg. Over 18 days, is the total bigger or smaller than 4,500?" |
-| WHL-7.04/m4 | 9000 | divided by 9 instead of 90, losing a zero | s3 | ROOT-long-division | "Round to check: 81,000 is about 80,000. Bags of 90 are about 100 kg. Is 9,000 bags sensible?" |
+| WHL-7.04/m1 | 81000 | stopped after the total and never did the last step (here: dividing into bags) | s3 | ROOT-long-division | "That is only the first step. Read the last sentence again: what does the question ask you to find?" |
+| WHL-7.04/m2 | 50 | left out one of the numbers (here: the 18 days) and divided one day by 90 | s1 | WHL-7.04 | "Underline every number in the question. Did your calculation use all of them?" |
+| WHL-7.04/m3 | 250 | used the wrong operation: divided 4,500 by 18 (or added) instead of multiplying | s1 | WHL-7.04 | "Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?" |
+| WHL-7.04/m4 | 9000 | divided by 9 instead of 90, losing a zero | s3 | ROOT-long-division | "Round to check: is your answer about the size you expect? Count the zeros in the number you divide by." |
+| WHL-7.04/m5 | 7290000 | multiplied by the size of one bag instead of dividing into bags | s1 | WHL-7.04 | "Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?" |
 
 ## Wording variations
 "Find the total", "How many ... altogether", "How much is left", "How many ... are needed", "Share equally among", "Work out the number of ... that can be filled".
@@ -94,6 +95,8 @@ Roles from `word-roles.json`, shown for the check question.
 4500/90 = 50
 4500/18 = 250
 81000/9 = 9000
+81000*90 = 7290000
+7290000 != 900
 81000 != 900
 50 != 900
 250 != 900

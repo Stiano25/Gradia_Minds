@@ -1,3 +1,5 @@
+import type { RoundSpec } from './marking'
+
 export type KeyName = 'minus' | 'caret' | 'dot' | 'recurring' | 'times10' | 'fraction' | 'plus'
 export type Band = 'easy' | 'standard' | 'exam'
 export const BANDS: Band[] = ['easy', 'standard', 'exam']
@@ -6,6 +8,8 @@ export interface PlayerStep {
   id: string
   label: string
   prereq: string | null
+  /** One line shown on a right answer: what the learner did. May hold {answer} and {n1}..{n4}. */
+  why?: string | null
 }
 
 export interface IDoLine {
@@ -181,6 +185,11 @@ export interface PQ {
   form: string
   templateId?: string | null
   numbers?: string[]
+  /** Rounding questions: how it rounds and the exact value before rounding, so a rounding slip can be spotted. */
+  round?: { places?: number; nearest?: number } | null
+  exact?: string | null
+  /** Why-lines written for this exact question, by step id (numbers already filled in). */
+  whys?: Record<string, string> | null
   distractors: Distractor[]
 }
 
@@ -190,6 +199,9 @@ export interface WeDoItem {
   stepId: string | null
   answer: string | null
   accepted: string[]
+  /** Rounding questions only: how it rounds and the value before rounding (lets the marker spot a rounding slip). */
+  round?: RoundSpec | null
+  exact?: string | null
 }
 
 export interface PlayerNode {

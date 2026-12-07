@@ -83,6 +83,10 @@
         {
           "label": null,
           "prompt": "Work out 0.6 × 0.4.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 6 x 4 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 1 = 2."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -164,6 +168,10 @@
         {
           "label": null,
           "prompt": "Calculate 0.9 × 0.04.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 9 x 4 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 2 = 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -245,6 +253,10 @@
         {
           "label": null,
           "prompt": "Find the product of 2.3 and 0.6.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 23 x 6 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 1 = 2."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -327,6 +339,10 @@
         {
           "label": null,
           "prompt": "What is 0.08 of 0.5?",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 8 x 5 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -408,6 +424,10 @@
         {
           "label": null,
           "prompt": "Work out 2.9 × 0.07.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 29 x 7 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 2 = 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -489,6 +509,10 @@
         {
           "label": null,
           "prompt": "Calculate 3.5 × 0.29.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 35 x 29 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 2 = 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -571,6 +595,10 @@
         {
           "label": null,
           "prompt": "Find the product of 2.7 and 2.8.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 27 x 28 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 1 = 2."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -653,6 +681,10 @@
         {
           "label": null,
           "prompt": "Work out 0.09 × 0.22.",
+          "why": {
+            "DEC-7.03/s1": "You multiplied 9 x 22 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 2 + 2 = 4."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -826,6 +858,10 @@
           "label": "(a)",
           "prompt": "Work out 0.45 × 0.12.",
           "marks": 2,
+          "why": {
+            "DEC-7.03/s1": "You multiplied 45 x 12 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 2 + 2 = 4."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -978,6 +1014,10 @@
           "label": "(a)",
           "prompt": "Calculate 3.6 × 0.25.",
           "marks": 2,
+          "why": {
+            "DEC-7.03/s1": "You multiplied 36 x 25 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 1 + 2 = 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1038,6 +1078,10 @@
           "label": "(b)",
           "prompt": "Calculate 0.06 × 0.15.",
           "marks": 2,
+          "why": {
+            "DEC-7.03/s1": "You multiplied 6 x 15 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 2 + 2 = 4."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1118,6 +1162,10 @@
           "label": "(a)",
           "prompt": "How far does it fly in 0.2 of a minute? (Leave out the units when you type.)",
           "marks": 2,
+          "why": {
+            "DEC-7.03/s1": "You multiplied 15 x 2 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 2 + 1 = 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1269,6 +1317,10 @@
           "label": "(a)",
           "prompt": "Work out 0.22 × 0.16.",
           "marks": 2,
+          "why": {
+            "DEC-7.03/s1": "You multiplied 22 x 16 as whole numbers.",
+            "DEC-7.03/s2": "You counted the decimal places: 2 + 2 = 4."
+          },
           "answer": {
             "value": {
               "t": "rat",

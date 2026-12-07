@@ -1,8 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { parseGradeNumber } from '@/lib/complexityBands'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleAlert, Download, Play } from 'lucide-react'
+import { Cta, Pulse, SlowNote, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
+import { Sheet } from '@/components/learner/catalog/Sheet'
+import '@/styles/learner-pages.css'
 
 const escapeXml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({
@@ -103,6 +107,7 @@ export const LessonCatalog = () => {
   const [busyCertificate, setBusyCertificate] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [pendingLesson, setPendingLesson] = useState<CatalogLesson | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -125,7 +130,7 @@ export const LessonCatalog = () => {
     }
     void load()
     return () => { active = false }
-  }, [isGrade7to9, user?.grade])
+  }, [isGrade7to9, user?.grade, attempt])
 
   const grades = catalog?.grades || []
   const grade = selectedGrade || catalog?.ownGrade || user?.grade || ''
@@ -201,93 +206,130 @@ export const LessonCatalog = () => {
   }
 
   if (loading) {
-    return <div className="mx-auto max-w-5xl p-6 text-slate-600" role="status">Loading lessons…</div>
+    return (
+      <div className="lp" role="status" aria-busy="true">
+        <span className="lp-sr">Loading lessons…</span>
+        <SlowNote />
+        <div className="lp-top">
+          <Pulse style={{ height: 44, width: 44, borderRadius: 99 }} />
+          <Pulse style={{ height: 44, width: 150, borderRadius: 99 }} />
+          <Pulse style={{ height: 44, width: 44, borderRadius: 99 }} />
+        </div>
+        {[0, 1].map((f) => (
+          <div key={f} className="lp-fam">
+            <Pulse style={{ height: 30, width: 220, marginBottom: 16 }} />
+            <div className="lp-list">
+              {[0, 1, 2, 3].map((n) => (
+                <Pulse key={n} className="lp-sk-les" />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )
   }
 
+  if (error) {
+    return (
+      <div className="lp">
+        <StateError onRetry={() => setAttempt((n) => n + 1)} />
+      </div>
+    )
+  }
+
+  const ownGrade = catalog?.ownGrade || user?.grade
+  const otherGrade = nextGrade || earlierGrade
+
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
-      <header className="space-y-2">
-        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Learn</p>
-        <h1 className="text-3xl font-bold text-slate-900">Choose a lesson</h1>
-        <p className="text-slate-600">{gradeSummary}</p>
-      </header>
-
-      {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">{error}</div>}
-      {notice && <div role="status" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-900">{notice}</div>}
-
-      <section aria-label="Choose grade" className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          disabled={!earlierGrade}
-          onClick={() => earlierGrade && setSelectedGrade(earlierGrade)}
-          className="min-h-11 rounded-full border border-slate-300 px-4 font-semibold text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Earlier grades
-        </button>
-        <div className="min-h-11 rounded-full bg-emerald-100 px-5 py-2.5 font-bold text-emerald-900">
-          Grade {grade || '—'}{grade === (catalog?.ownGrade || user?.grade) ? ' · Your grade' : ''}
+    <div className="lp">
+      <section aria-label="Choose grade" className="lp-top">
+        <div className="lp-pills">
+          <button type="button" className="lp-pill" disabled={!earlierGrade} onClick={() => earlierGrade && setSelectedGrade(earlierGrade)}>
+            <ChevronLeft strokeWidth={2.4} aria-hidden />
+            <span className="tx">Earlier grades</span>
+            <span className="lp-sr">Earlier grades</span>
+          </button>
+          <div className="lp-pill cur">
+            Grade {grade || '—'}
+            {grade === ownGrade ? <em>Your grade</em> : null}
+          </div>
+          <button type="button" className="lp-pill" disabled={!nextGrade} onClick={() => nextGrade && setSelectedGrade(nextGrade)}>
+            <span className="tx">Next grade</span>
+            <span className="lp-sr">Next grade</span>
+            <ChevronRight strokeWidth={2.4} aria-hidden />
+          </button>
         </div>
-        <button
-          type="button"
-          disabled={!nextGrade}
-          onClick={() => nextGrade && setSelectedGrade(nextGrade)}
-          className="min-h-11 rounded-full border border-slate-300 px-4 font-semibold text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          Next grade
-        </button>
+        <p className="lp-sum">{gradeSummary}</p>
       </section>
 
-      {!lessons.length && (
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-700">
-          There are no published lessons for Grade {grade || '—'} yet.
+      {notice && (
+        <div role="status" className="lp-note">
+          <CircleAlert strokeWidth={2} aria-hidden />
+          {notice}
         </div>
       )}
 
-      <div className="space-y-6">
+      {!lessons.length && (
+        <StateEmpty
+          art="sprout"
+          title={`No lessons for Grade ${grade || '—'} yet`}
+          action={otherGrade ? { label: `See Grade ${otherGrade}`, onClick: () => setSelectedGrade(otherGrade) } : { label: 'Back home', to: '/learner' }}
+        />
+      )}
+
+      <div>
         {groups.map(({ key, lessons: familyLessons }) => {
           const family = familyLessons[0]
-          const familyMastered = familyLessons.length > 0 && familyLessons.every((lesson) => lesson.mastered)
+          const masteredCount = familyLessons.filter((lesson) => lesson.mastered).length
+          const familyMastered = familyLessons.length > 0 && masteredCount === familyLessons.length
           return (
-            <section key={key} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <header className="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <section key={key} className="lp-fam">
+              <header className="lp-famh">
                 <div>
                   {(family.subjectName || family.strandName) ? (
-                    <p className="text-sm text-slate-500">{family.subjectName} · {family.strandName}</p>
+                    <p className="lp-eyebrow">{[family.subjectName, family.strandName].filter(Boolean).join(' · ')}</p>
                   ) : null}
-                  <h2 className="text-xl font-bold text-slate-900">{family.familyName}</h2>
+                  <h2>{family.familyName}</h2>
                 </div>
-                {familyMastered && (
-                  <button
-                    type="button"
-                    disabled={busyCertificate === key}
-                    onClick={() => void downloadFamilyCertificate(key, familyLessons)}
-                    className="min-h-11 rounded-xl border border-emerald-700 px-4 font-semibold text-emerald-800 disabled:opacity-50"
-                  >
-                    {busyCertificate === key ? 'Preparing…' : 'Download family certificate'}
-                  </button>
-                )}
-              </header>
-              <ol className="divide-y divide-slate-100">
-                {familyLessons.map((lesson) => (
-                  <li key={lesson.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                    <div className="min-w-0">
-                      <h3 className="font-semibold text-slate-900">{lesson.title}</h3>
-                      <div className="mt-1 flex flex-wrap gap-2">
-                        {lesson.isRecommended && <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">Recommended</span>}
-                        {lesson.inProgress && <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-900">Continue</span>}
-                        {lesson.mastered && <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">Mastered</span>}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() => selectLesson(lesson)}
-                      className="min-h-11 shrink-0 rounded-xl bg-emerald-700 px-5 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
-                    >
-                      {lesson.inProgress ? 'Continue lesson' : 'Open lesson'}
+                <div className="lp-fmeta">
+                  <span className="lp-prog">
+                    <span className="lp-bar" aria-hidden>
+                      <i style={{ width: `${(masteredCount / familyLessons.length) * 100}%` }} />
+                    </span>
+                    <span>
+                      <b>{masteredCount}</b> of <b>{familyLessons.length}</b> done
+                    </span>
+                  </span>
+                  {familyMastered && (
+                    <button type="button" className="lp-cert" disabled={busyCertificate === key} onClick={() => void downloadFamilyCertificate(key, familyLessons)}>
+                      <Download strokeWidth={2} aria-hidden />
+                      {busyCertificate === key ? 'Preparing…' : 'Download family certificate'}
                     </button>
-                  </li>
-                ))}
+                  )}
+                </div>
+              </header>
+              <ol className="lp-list">
+                {familyLessons.map((lesson, index) => {
+                  const state = lesson.mastered ? 'done' : lesson.inProgress || lesson.isRecommended ? 'next' : 'todo'
+                  const tag = lesson.mastered ? 'Mastered' : lesson.inProgress ? 'Continue' : lesson.isRecommended ? 'Recommended' : null
+                  return (
+                    <li key={lesson.id} className="lp-les" data-s={state} style={{ '--i': Math.min(index, 10) } as CSSProperties}>
+                      <span className="lp-chip" aria-hidden>
+                        {state === 'done' ? <Check strokeWidth={3} /> : index + 1}
+                      </span>
+                      <div className="lp-lt">
+                        <h3>{lesson.title}</h3>
+                        {tag ? <span className="lp-tag">{tag}</span> : null}
+                      </div>
+                      <button type="button" className="lp-go" disabled={busy} onClick={() => selectLesson(lesson)}>
+                        {lesson.inProgress ? <ArrowRight strokeWidth={2.4} aria-hidden /> : <Play strokeWidth={2.4} fill="currentColor" aria-hidden />}
+                        <span className="lp-sr">
+                          {lesson.inProgress ? 'Continue lesson' : 'Open lesson'}: {lesson.title}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
               </ol>
             </section>
           )
@@ -295,41 +337,27 @@ export const LessonCatalog = () => {
       </div>
 
       {pendingLesson && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="presentation">
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="prerequisite-title"
-            className="w-full max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-xl"
-          >
-            <h2 id="prerequisite-title" className="text-xl font-bold text-slate-900">A lesson that may help first</h2>
-            <p className="text-slate-700">This uses {pendingLesson.prerequisites.map((item) => item.title).join(', ')}, which you haven’t done yet.</p>
-            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => void openLesson(pendingLesson, 'start_anyway')}
-                className="min-h-11 rounded-xl border border-slate-300 px-4 font-semibold text-slate-800 disabled:opacity-50"
-              >
-                Start anyway
-              </button>
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  const prerequisite = pendingLesson.prerequisites[0]
-                  if (prerequisite) void openLesson(pendingLesson, 'do_first', prerequisite.id)
-                }}
-                className="min-h-11 rounded-xl bg-emerald-700 px-4 font-semibold text-white disabled:opacity-50"
-              >
-                Do that first
-              </button>
-            </div>
-            <button type="button" onClick={() => setPendingLesson(null)} className="text-sm text-slate-600 underline">
-              Cancel
+        <Sheet labelledBy="prerequisite-title" onClose={() => setPendingLesson(null)}>
+          <h2 id="prerequisite-title" className="lp-mh">A lesson that may help first</h2>
+          <p className="lp-mp">This uses {pendingLesson.prerequisites.map((item) => item.title).join(', ')}, which you haven’t done yet.</p>
+          <div className="lp-acts">
+            <Cta
+              disabled={busy}
+              onClick={() => {
+                const prerequisite = pendingLesson.prerequisites[0]
+                if (prerequisite) void openLesson(pendingLesson, 'do_first', prerequisite.id)
+              }}
+            >
+              Do that first
+            </Cta>
+            <button type="button" className="lp-ghost" disabled={busy} onClick={() => void openLesson(pendingLesson, 'start_anyway')}>
+              Start anyway
             </button>
-          </section>
-        </div>
+          </div>
+          <button type="button" className="lp-link" onClick={() => setPendingLesson(null)}>
+            Cancel
+          </button>
+        </Sheet>
       )}
     </div>
   )

@@ -1,4 +1,6 @@
+import { Delete } from 'lucide-react'
 import type { KeyName } from '@/pages/learner/player/types'
+import './player.css'
 
 interface Props {
   keys: KeyName[]
@@ -46,12 +48,11 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
     { id: 'times10', label: '×10^', action: () => add('×10^'), aria: 'times ten to the power' },
     { id: 'recurring', label: open ? ')' : '(', action: () => add(open ? ')' : '('), aria: 'bracket' },
   ]
-  const btn =
-    'h-11 min-h-[44px] min-w-[44px] md:h-12 rounded-xl border border-gray-200 bg-white text-lg font-semibold text-[#14111F] active:bg-[#E7F9EE] disabled:opacity-50'
+  const btn = 'tl-pad-btn'
 
   return (
     <div>
-    <div className="grid grid-cols-5 gap-2" role="group" aria-label="Keypad">
+    <div className="tl-pad" role="group" aria-label="Keypad">
       {DIGITS.map((d) => (
         <button key={d} type="button" disabled={disabled} className={btn} onClick={() => add(d)}>
           {d}
@@ -65,11 +66,11 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
             type="button"
             disabled={disabled}
             aria-label={e.aria}
-            className={e.id === 'caret' ? `${btn} flex flex-col items-center justify-center !border-[#C99A06] !bg-[#FFC81E] font-extrabold leading-none` : `${btn} bg-[#E7F9EE]`}
+            className={e.id === 'caret' ? `${btn} pow` : `${btn} op`}
             onClick={e.action}
           >
             {e.label}
-            {e.id === 'caret' && <span className="mt-0.5 text-[10px] font-bold leading-none">power</span>}
+            {e.id === 'caret' && <small>power</small>}
           </button>
         ))}
       {letters.map((l) => (
@@ -78,7 +79,7 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
           type="button"
           disabled={disabled}
           aria-label={`letter ${l}`}
-          className={`${btn} bg-[#FFF8E1]`}
+          className={`${btn} let`}
           onClick={() => add(l)}
         >
           {l}
@@ -88,10 +89,10 @@ export function Keypad({ keys, value, onChange, disabled, prompt }: Props) {
         type="button"
         disabled={disabled}
         aria-label="backspace"
-        className={`${btn} bg-gray-100`}
+        className={`${btn} del`}
         onClick={back}
       >
-        ⌫
+        <Delete size={22} strokeWidth={2.4} aria-hidden="true" />
       </button>
     </div>
     </div>

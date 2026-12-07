@@ -1,0 +1,129 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [ { "t": "Is 6,513 even or odd?" } ]
+   ]
+  },
+  {
+   "instruction": "Look at one digit only. Press the buttons.",
+   "reveal": [
+    { "button": "The ones digit", "rows": [ [ { "t": "6,513 → the 3" } ] ] },
+    { "button": "Ignore the rest", "rows": [ [ { "t": "6, 5 and 1 tell you nothing here" } ] ], "lines": [ "Only the ones digit decides." ] }
+   ]
+  },
+  {
+   "instruction": "Check. Which digit decides?",
+   "check": {
+    "question": "Which digit decides if 6,513 is even or odd?",
+    "choices": [
+     { "t": "The 3 in the ones place", "ok": true, "why": "Only the ones digit decides even or odd." },
+     { "t": "The 6 at the front", "why": "The 6 is in the thousands place and tells you nothing about sharing in twos." },
+     { "t": "The 1", "why": "The 1 is in the tens place, not the ones place." }
+    ]
+   }
+  },
+  {
+   "instruction": "Check. Use the rule.",
+   "check": {
+    "question": "The ones digit is 3. So 6,513 is?",
+    "choices": [
+     { "t": "Odd", "ok": true, "why": "1, 3, 5, 7 and 9 are odd digits." },
+     { "t": "Even", "why": "Even digits are 0, 2, 4, 6 and 8. 3 is not one of them." },
+     { "t": "Neither", "why": "Every whole number is either even or odd." }
+    ]
+   }
+  },
+  {
+   "instruction": "A common mistake.",
+   "big": [
+    [ { "t": "6,513" } ]
+   ],
+   "mistake": { "wrong": "6 is even, so 6,513 is even", "note": "Only the ones digit decides. The 6 is in the thousands place and tells you nothing." }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Wanjiru says 6,513 is even because it starts with 6. What is wrong?",
+    "choices": [
+     { "t": "Only the ones digit decides", "ok": true, "why": "The ones digit is 3, so the number is odd." },
+     { "t": "She is right", "why": "She is not. The first digit does not decide even or odd." },
+     { "t": "All digits decide", "why": "No, only the ones digit decides." }
+    ]
+   }
+  },
+  {
+   "instruction": "Sum rules. Press the buttons.",
+   "big": [
+    [ { "t": "Even + odd = ?" } ]
+   ],
+   "reveal": [
+    { "button": "Even + even", "rows": [ [ { "t": "even" } ] ] },
+    { "button": "Odd + odd", "rows": [ [ { "t": "even" } ] ] },
+    { "button": "Odd + even", "rows": [ [ { "t": "odd" } ] ], "lines": [ "Two odds make an even: the two leftovers pair up." ] }
+   ]
+  },
+  {
+   "instruction": "Check. Use the sum rule.",
+   "check": {
+    "question": "1,248 is even and 1,375 is odd. Their sum is?",
+    "choices": [
+     { "t": "Odd", "ok": true, "why": "Even plus odd is always odd." },
+     { "t": "Even", "why": "Even plus even is even, but here one number is odd." },
+     { "t": "Cannot tell", "why": "The rule always tells us: even + odd = odd." }
+    ]
+   }
+  },
+  {
+   "instruction": "Check by adding. Press the buttons.",
+   "big": [
+    [ { "t": "1,248 + 1,375" } ]
+   ],
+   "reveal": [
+    { "button": "Add", "rows": [ [ { "t": "1,248 + 1,375 = 2,623" } ] ] },
+    { "button": "Ones digit", "rows": [ [ { "t": "2,623 ends in 3, so odd" } ] ], "lines": [ "The rule agrees." ] }
+   ]
+  },
+  {
+   "instruction": "Check. Find the next even number.",
+   "check": {
+    "question": "After an odd number, how do you reach the next even?",
+    "choices": [
+     { "t": "Add 1", "ok": true, "why": "An odd number is one more than an even, so adding 1 lands on the next even." },
+     { "t": "Add 2", "why": "Adding 2 to an odd skips to the next odd." },
+     { "t": "Subtract 1", "why": "That lands on the even before, not after." }
+    ]
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Baraka wrote the next even after 4,837 as 4,839. What is wrong?",
+    "choices": [
+     { "t": "Adding 2 to an odd gives another odd", "ok": true, "why": "4,839 ends in 9, which is odd. The next even is 4,838." },
+     { "t": "It is right", "why": "It is not. 4,839 is odd." },
+     { "t": "It should be 4,836", "why": "4,836 is the even before 4,837, not after." }
+    ]
+   }
+  },
+  {
+   "instruction": "Ready to try alone?",
+   "check": {
+    "question": "The next even number after 4,837 is?",
+    "choices": [
+     { "t": "4,838", "ok": true, "why": "4,837 is odd, so add 1 to get the next even." },
+     { "t": "4,839", "why": "4,839 is odd. Adding 2 to an odd skips the next even." },
+     { "t": "4,840", "why": "That is two steps too far." },
+     { "t": "4,836", "why": "That is the even before 4,837." }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Write the next even number.",
+ "weDoInstructions": [
+  "How many of these sums are even? Type the number.",
+  "How many of these products are odd? Type the number.",
+  "Write the next odd number."
+ ]
+}

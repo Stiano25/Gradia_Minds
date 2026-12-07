@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learner home: options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: design board for the learner home (Grades 7 to 9). Section by section, three real options each.
+   PICTURE: the real page at laptop and phone size, live. Each frame uses your current picks for the other sections.
+   LAYOUT: states bar on top, three sections (top and menu / next lesson / practice), joined page, picks bar. */
+:root{color-scheme:light;--green:#05BE55;--deep:#038A43;--ink:#14111F;--yellow:#FFC81E;--mint:#E7F9EE;--g100:#F2F1F6;--g200:#E2E0EC;--g500:#8A86A0;--g700:#4A465C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g100);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+svg.lucide{width:1em;height:1em;flex:none;stroke-width:2.2}
+.h{font-family:'Encode Sans',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1380px;margin:0 auto;padding:0 max(3vw,16px)}
+/* board layout: one step at a time */
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--g200)}
+.top .wrap{display:flex;gap:18px;align-items:center;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.top .ttl{font:600 18px 'Encode Sans',sans-serif;margin-right:auto}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:6px 16px 6px 8px;border-radius:999px;font-weight:600;font-size:15px;color:var(--g700)}
+.step .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--g100);font-size:14px}
+.step .lt{font-size:13px;color:var(--deep);background:var(--mint);border-radius:99px;padding:1px 8px}
+.step:hover{background:var(--g100)}
+.step.on{background:var(--ink);color:#fff}.step.on .n{background:var(--yellow);color:var(--ink)}
+.head{padding:22px 0 14px}
+.head .k{font-size:14px;font-weight:600;color:var(--g700)}
+.head .h{font-size:clamp(28px,3.4vw,40px);margin:4px 0 8px}
+.head p{margin:0;color:var(--g700);max-width:80ch}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ot{text-align:left;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;border:2px solid var(--g200);background:#fff;min-height:72px;transition:border-color .15s}
+.ot:hover{border-color:var(--g500)}
+.ot .L{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--g100);font:700 18px 'Encode Sans',sans-serif}
+.ot b{display:block;font-weight:600;line-height:1.25}
+.ot small{font-size:13px;color:var(--deep);font-weight:600;display:inline-flex;gap:4px;align-items:center}
+.ot.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.ot.on .L{background:var(--ink);color:#fff}
+.stage{margin-top:16px;background:#fff;border-radius:24px;border:1px solid var(--g200);padding:16px 22px 26px}
+.tools{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--g200);font-size:14px;color:var(--g700)}
+.seg{display:inline-flex;background:var(--g100);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:4px 12px;border-radius:9px;font-size:14px;color:var(--g700)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(20,17,31,.12)}
+.frames{display:flex;gap:28px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.flbl{display:block;text-align:center;font-size:13px;color:var(--g500);font-weight:600;margin-top:8px}
+.dev{position:relative;overflow:hidden;background:var(--ink);border-radius:12px;border:6px solid var(--ink);flex:none}
+.dev .vp{transform-origin:0 0;position:absolute;left:0;top:0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:start;margin-top:22px;padding-top:20px;border-top:1px solid var(--g200)}
+.about h4{margin:0 0 4px;font-size:14px;color:var(--g500);font-weight:600}
+.about p{margin:0;font-size:16px}
+.acts2{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.pick{min-height:48px;padding:8px 22px;border-radius:14px;background:var(--green);color:#fff;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.pick.done{background:var(--mint);color:var(--deep)}
+.nx{min-height:44px;padding:6px 18px;border-radius:14px;border:2px solid var(--g200);background:#fff;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.rep{min-height:40px;padding:6px 14px;border-radius:12px;border:2px solid var(--g200);background:#fff;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sum div{background:#fff;border:1px solid var(--g200);border-radius:16px;padding:12px 16px}
+.sum span{font-size:13px;color:var(--g500);font-weight:600}.sum b{display:block;font-weight:600}
+.bar2{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:6}
+.bar2 .wrap{display:flex;gap:14px;align-items:center;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.bar2 .txt{flex:1;min-width:240px;font-size:15px}.bar2 b{color:var(--yellow);font-weight:600}
+.copy{background:var(--yellow);color:var(--ink);font-weight:600;padding:10px 16px;border-radius:14px;min-height:44px}
+@media(max-width:900px){.opts,.sum{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+
+/* ================= THE PAGE (inside the frames) ================= */
+.pg{position:relative;width:100%;height:100%;background:#fff;color:var(--ink);overflow:hidden;font:16px/1.5 Lexend,system-ui,sans-serif}
+.pg *{box-sizing:border-box}
+.pg .av{position:absolute;width:76px;height:76px;border-radius:26%;filter:drop-shadow(0 8px 12px rgba(20,17,31,.18));z-index:3}
+.pg.ph .av{width:56px;height:56px}
+.pg .av svg{width:100%;height:100%;display:block}
+.pg .avbtn{cursor:pointer}
+.pg .avbtn .chev{position:absolute;right:-6px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;border:3px solid #fff}
+.pg.ph .avbtn .chev{width:22px;height:22px;font-size:12px;right:-5px;bottom:-5px}
+.pg .hi{position:absolute;line-height:1.1}
+.pg .hi small{display:block;font-size:17px;color:var(--g700);margin-bottom:4px}
+.pg .hi strong{font:600 38px 'Encode Sans',sans-serif;letter-spacing:-.02em}
+.pg.ph .hi small{font-size:14px}.pg.ph .hi strong{font-size:26px}
+.pg .stars{display:inline-flex;gap:6px;align-items:center;background:var(--mint);color:var(--deep);font-weight:600;border-radius:999px;padding:6px 14px;font-size:15px}
+.pg .stars i{color:#E6A800}
+.pg .tnav{position:absolute;right:40px;top:44px;display:flex;gap:26px;align-items:center;font-weight:600;font-size:16px}
+.pg .tnav a{padding:6px 0;border-bottom:3px solid transparent;color:var(--g700);display:inline-flex;gap:8px;align-items:center}
+.pg .tnav a.on{color:var(--ink);border-color:var(--yellow)}
+.pg .tnav a:hover{color:var(--ink);border-color:var(--g200)}
+.pg .tabs{position:absolute;left:0;right:0;bottom:0;height:72px;border-top:1px solid var(--g200);background:#fff;display:flex;z-index:4}
+.pg .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--g500)}
+.pg .tabs a.on{color:var(--ink)}.pg .tabs a.on i{background:var(--yellow);border-radius:999px;padding:3px 16px;color:var(--ink)}
+.pg .tabs i{font-size:20px;padding:3px 16px}
+.pg .rail{position:absolute;left:0;top:0;bottom:0;width:156px;border-right:1px solid var(--g200);background:#fff}
+.pg .rail .who{position:absolute;left:0;right:0;top:122px;text-align:center}
+.pg .rail .who b{display:block;font:600 21px 'Encode Sans',sans-serif}
+.pg .rail .who span{font-size:14px;color:var(--g700)}
+.pg .rail nav{position:absolute;left:14px;right:14px;top:210px;display:flex;flex-direction:column;gap:6px}
+.pg .rail nav a{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-weight:600;color:var(--g700)}
+.pg .rail nav a:hover{background:var(--g100);color:var(--ink)}
+.pg .rail nav a.on{background:var(--ink);color:#fff}
+.pg .rail .foot{position:absolute;left:14px;right:14px;bottom:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pg .rail .foot a{display:flex;gap:10px;align-items:center;color:var(--g700);font-weight:600;font-size:15px;padding:0 14px}
+.pg .menu{position:absolute;z-index:6;background:#fff;border:1px solid var(--g200);border-radius:20px;box-shadow:0 18px 40px rgba(20,17,31,.16);padding:8px;width:240px;display:none}
+.pg.open .menu{display:block}
+.pg .menu a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;font-weight:600}
+.pg .menu a:hover{background:var(--g100)}
+.pg .menu hr{border:0;border-top:1px solid var(--g200);margin:6px 8px}
+.pg .main{position:absolute;overflow-y:auto;scrollbar-width:none}
+.pg .main::-webkit-scrollbar{display:none}
+.pg .eyebrow{font:600 13px Lexend;letter-spacing:.1em;color:var(--g700);text-transform:uppercase}
+.pg .big{font:600 56px/1.04 'Encode Sans',sans-serif;letter-spacing:-.03em;margin:8px 0 14px;max-width:16ch}
+.pg.ph .big{font-size:38px}
+.pg .prog{height:8px;border-radius:99px;background:var(--g100);max-width:420px;overflow:hidden}
+.pg .prog i{display:block;height:100%;background:var(--green);border-radius:99px}
+.pg .cap{font-size:14px;color:var(--g700);margin:8px 0 0}
+.pg .acts{display:flex;gap:18px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.pg .cta{display:inline-flex;gap:10px;align-items:center;background:var(--yellow);color:var(--ink);font:600 20px 'Encode Sans',sans-serif;padding:15px 26px;border-radius:999px;transition:transform .18s,box-shadow .18s;cursor:pointer}
+.pg .cta:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(255,200,30,.4)}
+.pg.ph .cta{font-size:18px;padding:13px 22px}
+.pg .lnk{font-weight:600;color:var(--deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pg .ghost{display:inline-flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer}
+.pg .ghost:hover{background:var(--ink);color:#fff}
+.pg .sub{font:600 22px 'Encode Sans',sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+.pg.ph .sub{font-size:19px}
+.pg .muted{color:var(--g700);font-size:15px}
+/* journey */
+.pg .path{position:relative;display:flex;justify-content:space-between;align-items:center;margin:20px 0 14px;max-width:760px}
+.pg .path::before{content:'';position:absolute;left:20px;right:20px;top:50%;height:6px;margin-top:-3px;background:var(--g200);border-radius:9px}
+.pg .path .fill{position:absolute;left:20px;top:50%;height:6px;margin-top:-3px;background:var(--green);border-radius:9px}
+.pg .nd{position:relative;width:42px;height:42px;border-radius:50%;background:#fff;border:4px solid var(--g200);display:grid;place-items:center;color:var(--g500);font-weight:600;font-size:15px}
+.pg .nd.done{background:var(--green);border-color:var(--green);color:#fff}
+.pg .nd.cur{width:74px;height:74px;background:var(--yellow);border-color:var(--ink);color:var(--ink);font-size:26px;box-shadow:0 0 0 8px rgba(255,200,30,.25)}
+.pg.ph .nd{width:34px;height:34px;font-size:13px}.pg.ph .nd.cur{width:58px;height:58px;font-size:22px}
+/* poster */
+.pg .poster{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:30px;padding:30px 34px;max-width:900px}
+.pg.ph .poster{padding:22px;border-radius:24px}
+.pg .poster .num{position:absolute;right:20px;top:-30px;font:700 230px/1 'Encode Sans',sans-serif;color:#fff;opacity:.07;letter-spacing:-.05em}
+.pg.ph .poster .num{font-size:150px;top:-10px}
+.pg .poster .eyebrow{color:var(--yellow)}
+.pg .poster .big{font-size:44px;max-width:14ch;margin:6px 0 16px}.pg.ph .poster .big{font-size:32px}
+.pg .poster .dots{display:flex;gap:6px;margin-bottom:20px}
+.pg .poster .dots i{width:28px;height:8px;border-radius:9px;background:rgba(255,255,255,.2)}.pg .poster .dots i.on{background:var(--green)}
+.pg .poster .cap{color:rgba(255,255,255,.7);margin:0 0 16px}
+/* practice */
+.pg .row1{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.pg .rings{display:flex;gap:14px;flex-wrap:wrap}
+.pg .ringc{display:flex;gap:12px;align-items:center;border:2px solid var(--g200);border-radius:18px;padding:10px 18px 10px 10px;font-weight:600;cursor:pointer;transition:border-color .15s,transform .15s}
+.pg .ringc:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pg .ring{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--g100) 0)}
+.pg .ring span{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pg .bars{display:flex;flex-direction:column;max-width:760px}
+.pg .bars .r{display:grid;grid-template-columns:minmax(120px,200px) 1fr 44px auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--g200)}
+.pg.ph .bars .r{grid-template-columns:1fr 44px auto;gap:6px 12px}
+.pg.ph .bars .r .tr{grid-column:1/-1;order:5}
+.pg .bars .r .tr{height:10px;background:var(--g100);border-radius:9px;overflow:hidden}.pg .bars .r .tr i{display:block;height:100%;background:var(--green);border-radius:9px}
+.pg .bars .r b{font-weight:600}.pg .bars .r .pc{color:var(--g700);font-size:14px;text-align:right}
+.pg .trail{position:relative;max-width:620px;padding-left:34px}
+.pg .trail::before{content:'';position:absolute;left:11px;top:10px;bottom:10px;width:3px;background:var(--g200);border-radius:3px}
+.pg .tr1{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 0}
+.pg .tr1::before{content:'';position:absolute;left:-31px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;background:var(--green);border:4px solid #fff;box-shadow:0 0 0 2px var(--green)}
+.pg .tr1.mid::before{background:var(--yellow);box-shadow:0 0 0 2px var(--yellow)}
+.pg .tr1.today::before{background:var(--ink);box-shadow:0 0 0 2px var(--ink);width:22px;height:22px;margin-top:-11px;left:-33px}
+.pg .tr1 .sc{font-weight:600;color:var(--deep)}.pg .tr1.mid .sc{color:#9A6B00}
+/* loading and arrival */
+.pg .sk{background:linear-gradient(100deg,var(--g100) 30%,#fff 50%,var(--g100) 70%);background-size:300% 100%;animation:sh 1.3s infinite;border-radius:14px}
+@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+.pg.arrive{animation:bgfade .8s both}
+@keyframes bgfade{from{background:#05BE55}to{background:#fff}}
+.pg.arrive .rise{animation:up .6s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(.5s + var(--i,0)*.12s)}
+.pg.arrive .av{animation:settle .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes settle{0%{transform:scale(.88)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span class="ttl">Learner home · Grades 7 to 9</span><div class="steps" id="steps"></div></div></div>
+<div class="wrap" id="board"></div>
+<div class="bar2"><div class="wrap"><div class="txt" id="picktxt"></div><button class="copy" id="copy">Copy my picks</button></div></div>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+let uid=0;
+const rg=(id,a,b,cx='35%',cy='30%')=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+function eye(x,y,r,p){const px=x-r*.14,py=y-r*.16;return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}ew)"/><circle cx="${px}" cy="${py}" r="${r*.64}" fill="url(#${p}ep)"/><circle cx="${px-r*.24}" cy="${py-r*.26}" r="${r*.17}" fill="#fff"/><path d="M${px+r*.26} ${py+r*.06} l${r*.06} ${r*.14} l${r*.14} ${r*.06} l-${r*.14} ${r*.06} l-${r*.06} ${r*.14} l-${r*.06} -${r*.14} l-${r*.14} -${r*.06} l${r*.14} -${r*.06}z" fill="#fff"/>`}
+const ripples=(x,y,r,c,o)=>[r+44,r+24].map(R=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${c}" opacity="${o}"/>`).join('');
+const dots=c=>[[30,40,2],[60,22,1.5],[24,96,1.5],[176,30,2],[150,58,1.2],[48,64,1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+function tile(a,b,body,defs,p){return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${lg(p+'bg',a,b)}${rg(p+'ew','#fff','#E4E1EE','40%','35%')}${rg(p+'ep','#3A3360','#0E0B18','40%','35%')}<linearGradient id="${p}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${p}c"><rect width="200" height="200" rx="52"/></clipPath>${defs}</defs><g clip-path="url(#${p}c)"><rect width="200" height="200" fill="url(#${p}bg)"/>${body}<rect width="200" height="200" fill="url(#${p}gl)"/></g></svg>`}
+const SK={a:['#B57A52','#7E4D31'],b:['#9A6240','#643B24'],c:['#C9915F','#8C5A35'],d:['#7E5036','#4E2E1C']};
+function kid(p,o){
+  const s2=SK[o.skin][1],hairC=o.hairC||'#1B1212';
+  const back={scarf:`<path d="M62 128 Q60 52 128 50 Q196 52 194 128 Q194 176 152 190 L104 190 Q62 176 62 128Z" fill="${o.scarfC}"/>`,locs:[70,80,90,166,176,186].map(x=>`<rect x="${x-5}" y="96" width="10" height="74" rx="5" fill="${hairC}"/>`).join(''),puffs:`<circle cx="80" cy="76" r="24" fill="${hairC}"/><circle cx="176" cy="76" r="24" fill="${hairC}"/>`}[o.hair]||'';
+  const front={short:`<path d="M74 116 Q72 62 128 60 Q184 62 182 116 Q170 90 128 88 Q88 90 74 116Z" fill="${hairC}"/>`,puffs:`<path d="M76 110 Q80 70 128 68 Q176 70 180 110 Q160 92 128 92 Q96 92 76 110Z" fill="${hairC}"/>`,locs:`<path d="M72 118 Q70 62 128 60 Q186 62 184 118 Q172 88 128 86 Q86 88 72 118Z" fill="${hairC}"/>`,scarf:`<path d="M76 112 Q128 66 180 112 Q128 92 76 112Z" fill="${o.scarfC}"/>`}[o.hair]||'';
+  return `${back}
+  <path d="M30 236 Q34 184 128 180 Q222 184 226 236Z" fill="${o.shirt}"/>${o.shirtExtra||''}
+  <rect x="114" y="164" width="28" height="22" fill="${s2}"/>
+  ${o.hair==='scarf'?'':`<circle cx="74" cy="126" r="10" fill="${s2}"/><circle cx="182" cy="126" r="10" fill="${s2}"/>`}
+  <circle cx="128" cy="120" r="${o.hair==='scarf'?50:54}" fill="url(#${p}sk)"/>
+  ${front}
+  ${eye(108,122,13,p)}${eye(149,122,13,p)}
+  <ellipse cx="94" cy="142" rx="9" ry="5" fill="#FF7A8A" opacity=".4"/><ellipse cx="162" cy="142" rx="9" ry="5" fill="#FF7A8A" opacity=".4"/>
+  <path d="M125 136 q3 3 6 0" stroke="${s2}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M117 150 Q128 159 139 150" stroke="#3A1E14" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="104" cy="92" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-25 104 92)"/>
+  ${o.gear||''}`;
+}
+const skinDef=(p,k)=>rg(p+'sk',SK[k][0],SK[k][1]);
+const AV={
+ engineer:{n:'Engineer',draw(p){return tile('#3BE38A','#038A43',
+  `<g fill="#fff" opacity=".2"><rect x="6" y="120" width="16" height="80"/><rect x="24" y="96" width="14" height="104"/><rect x="40" y="110" width="12" height="90"/><circle cx="31" cy="92" r="9"/><rect x="2" y="150" width="60" height="50"/></g>${ripples(128,124,60,'#fff',.08)}`+
+  kid(p,{skin:'a',hair:'short',shirt:'#FF7A1A',shirtExtra:'<rect x="94" y="182" width="9" height="30" fill="#ECEAF2"/><rect x="154" y="182" width="9" height="30" fill="#ECEAF2"/>',
+   gear:`<path d="M74 100 Q76 50 128 48 Q180 50 182 100Z" fill="url(#${p}ht)"/><rect x="122" y="48" width="12" height="50" rx="6" fill="#FFE07A"/><rect x="64" y="94" width="128" height="13" rx="6.5" fill="#F0B000"/>`}),
+  skinDef(p,'a')+rg(p+'ht','#FFE27A','#FFB800'),p)}},
+ doctor:{n:'Doctor',draw(p){return tile('#F2FCF6','#B5ECCC',
+  `<g fill="#fff"><rect x="26" y="34" width="22" height="66" rx="6"/><rect x="4" y="56" width="66" height="22" rx="6"/></g>${ripples(128,124,60,'#9EE2BB',.3)}`+
+  kid(p,{skin:'b',hair:'puffs',shirt:'#FFFFFF',shirtExtra:'<path d="M108 182 L128 206 L148 182" fill="#7FE0A8"/><path d="M108 182 L122 212 M148 182 L134 212" stroke="#C9C6D6" stroke-width="2"/><path d="M100 184 Q96 204 118 206 M156 184 Q160 200 146 202" stroke="#14111F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="146" cy="202" r="6" fill="#C9C6D6" stroke="#14111F" stroke-width="2.5"/>'}),
+  skinDef(p,'b'),p)}},
+ astronaut:{n:'Astronaut',draw(p){return tile('#3A3358','#14111F',
+  `${dots('#fff')}<circle cx="36" cy="150" r="16" fill="#FFC81E" opacity=".85"/><ellipse cx="36" cy="150" rx="26" ry="5" fill="none" stroke="#FFC81E" stroke-width="2" opacity=".7"/>${ripples(128,122,64,'#fff',.05)}`+
+  kid(p,{skin:'c',hair:'short',shirt:'#F4F3F8',shirtExtra:'<circle cx="156" cy="198" r="7" fill="#05BE55"/><rect x="96" y="186" width="20" height="10" rx="3" fill="#C9C6D6"/>',
+   gear:`<circle cx="128" cy="120" r="72" fill="#fff" opacity=".07"/><circle cx="128" cy="120" r="72" fill="none" stroke="#F4F3F8" stroke-width="12"/><path d="M76 82 Q128 36 180 82 Q128 60 76 82Z" fill="#FFC81E"/>`}),
+  skinDef(p,'c'),p)}},
+ ranger:{n:'Wildlife ranger',draw(p){return tile('#FFE47E','#FFB800',
+  `<g fill="#14111F" opacity=".22"><rect x="30" y="108" width="4" height="60"/><ellipse cx="32" cy="106" rx="30" ry="8"/><rect x="176" y="70" width="3" height="40"/><ellipse cx="178" cy="68" rx="20" ry="5"/></g>${ripples(128,124,60,'#fff',.22)}`+
+  kid(p,{skin:'d',hair:'locs',shirt:'#6E8B3D',shirtExtra:'<rect x="146" y="190" width="22" height="16" rx="3" fill="#5A7330"/>',
+   gear:`<ellipse cx="128" cy="90" rx="78" ry="15" fill="#B48A4E"/><path d="M86 90 Q88 50 128 48 Q168 50 170 90Z" fill="url(#${p}hat)"/><rect x="87" y="78" width="82" height="8" fill="#6B4A22"/>`}),
+  skinDef(p,'d')+rg(p+'hat','#D9B57A','#A97F45'),p)}},
+ coder:{n:'Coder',draw(p){return tile('#05BE55','#026B34',
+  `<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".22"><path d="M34 40 L16 58 L34 76 M62 40 L80 58 L62 76 M54 34 L42 82"/></g>${ripples(128,124,60,'#fff',.08)}`+
+  kid(p,{skin:'b',hair:'scarf',scarfC:'#FFC81E',shirt:'#14111F',shirtExtra:'<rect x="112" y="186" width="32" height="6" rx="3" fill="#05BE55"/>',
+   gear:`<path d="M70 124 Q70 52 128 50 Q186 52 186 124" stroke="#14111F" stroke-width="9" fill="none"/><rect x="58" y="108" width="22" height="36" rx="10" fill="#14111F"/><rect x="176" y="108" width="22" height="36" rx="10" fill="#14111F"/><rect x="62" y="114" width="6" height="24" rx="3" fill="#05BE55"/>`}),
+  skinDef(p,'b'),p)}},
+ parent:{n:'Parent',draw(p){return tile('#3A3358','#14111F',
+  `${ripples(128,124,60,'#fff',.05)}`+
+  kid(p,{skin:'a',hair:'short',hairC:'#2A1E1A',shirt:'#F4F3F8',shirtExtra:'<path d="M110 182 L128 198 L146 182" fill="#05BE55"/><path d="M150 192 l10 -4 l10 4 v8 q0 8 -10 12 q-10 -4 -10 -12z" fill="#05BE55"/><path d="M155 198 l4 4 l7 -7" stroke="#fff" stroke-width="2.5" fill="none"/>',
+   gear:`<rect x="91" y="110" width="34" height="26" rx="10" fill="none" stroke="#14111F" stroke-width="3.5"/><rect x="132" y="110" width="34" height="26" rx="10" fill="none" stroke="#14111F" stroke-width="3.5"/><path d="M125 121 h7" stroke="#14111F" stroke-width="3.5"/>`}),
+  skinDef(p,'a'),p)}}
+};
+AV.none={n:'Default (not picked yet)',draw(p){return tile('#F2FCF6','#BDEFD2',
+  `${ripples(128,124,60,'#9EE2BB',.3)}<g fill="#6CCB97"><circle cx="118" cy="104" r="40"/><path d="M38 236 Q42 164 118 160 Q194 164 198 236Z"/></g>`,'',p)}};
+const avSvg=k=>AV[k].draw('v'+(uid++)+'_');
+
+const ic=n=>`<i data-lucide="${n}"></i>`;
+const W={lap:[1280,800],ph:[390,844]};
+/* avatar landing spot: must match the PIN fly-to-home target */
+const SLOT={lap:{x:40,y:34,s:76},ph:{x:20,y:18,s:56}};
+let S={state:'return',av:'engineer'};
+let P={top:'T1',hero:'H1',prac:'P1'};
+
+/* ---------- sample data (real fields: name, grade, next task, progress report, stars) ---------- */
+function data(){
+  const st=S.state,first=st==='first';
+  return {st,name:'Amani',grade:7,stars:first?0:128,
+    hello:first?'Welcome,':'Welcome back,',
+    strand:'Whole numbers',
+    next:first?{t:'Place value',n:1,of:6,lbl:'Your first lesson',btn:'Start'}:st==='done'?null:{t:'Rounding whole numbers',n:3,of:6,lbl:'Up next',btn:'Continue'},
+    weak:first?[]:[['Rounding',42],['Number lines',55],['Order of operations',61]],
+    recent:first?[]:[['Comparing numbers',70],['Reading big numbers',85],['Place value to millions',90]]};
+}
+const sk=(w,h,mt=0)=>`<div class="sk" style="width:${w};height:${h}px;margin-top:${mt}px"></div>`;
+const av=(m,btn)=>{const s=SLOT[m];return `<div class="av ${btn?'avbtn':''}" style="left:${s.x}px;top:${s.y}px">${avSvg(S.av)}${btn?`<span class="chev">${ic('chevron-down')}</span>`:''}</div>`};
+
+/* ================= SECTION 1: top of the page and the menu ================= */
+const NAV=[['house','Home'],['book-open','Learn'],['award','Badges']];
+const stars=d=>`<span class="stars">${ic('star')} ${d.stars}</span>`;
+const tabs=()=>`<div class="tabs">${NAV.map(([i,n],k)=>`<a class="${k?'':'on'}">${ic(i)}<span>${n}</span></a>`).join('')}</div>`;
+const TOP={
+ T1:{name:'Open page, menu top-right',why:'No sidebar and no boxes. The avatar and the greeting own the top-left, and the menu is three plain words on the right, with a yellow underline on the page you are on. On a phone the menu moves to a bottom bar.',
+  note:'Closest to the fly-to-home mockup. Calm, lots of white.',
+  wrap(m,d,inner){const L=m==='lap';
+   return av(m)+`<div class="hi rise" style="--i:0;left:${L?136:92}px;top:${L?38:20}px"><small>${d.hello}</small><strong>${d.name}</strong></div>`+
+    (L?`<div class="tnav rise" style="--i:1">${NAV.map(([i,n],k)=>`<a class="${k?'':'on'}">${n}</a>`).join('')}${stars(d)}<a title="Log out">${ic('log-out')}</a></div>`
+      :`<div class="rise" style="--i:1;position:absolute;right:20px;top:30px">${stars(d)}</div>${tabs()}`)+
+    `<div class="main" style="${L?'left:40px;right:40px;top:150px;bottom:0;padding-bottom:30px':'left:20px;right:20px;top:104px;bottom:72px;padding-bottom:24px'}">${inner}</div>`}},
+ T2:{name:'Side rail with "me" on top',why:'A slim white rail on the left. The avatar lands at the top of the rail, with the name and grade under it, like a badge. The menu sits under that, and stars and Log out sit at the bottom. The big greeting moves into the page.',
+  note:'Feels most like an app. Uses more space on the left on laptops.',
+  wrap(m,d,inner){const L=m==='lap';
+   if(L)return `<div class="rail">${av(m)}<div class="who rise" style="--i:0"><b>${d.name}</b><span>Grade ${d.grade}</span></div><nav class="rise" style="--i:1">${NAV.map(([i,n],k)=>`<a class="${k?'':'on'}">${ic(i)} ${n}</a>`).join('')}</nav><div class="foot rise" style="--i:2">${stars(d)}<a>${ic('log-out')} Log out</a></div></div>`+
+    `<div class="main" style="left:196px;right:40px;top:34px;bottom:0;padding-bottom:30px"><p class="h rise" style="--i:0;font-size:22px;margin:22px 0 30px;color:var(--g700)">${d.hello} ${d.name}</p>${inner}</div>`;
+   return av(m)+`<div class="hi rise" style="--i:0;left:92px;top:24px"><strong style="font-size:21px">${d.name}</strong><small style="margin:4px 0 0">Grade ${d.grade}</small></div><div class="rise" style="--i:1;position:absolute;right:20px;top:30px">${stars(d)}</div>${tabs()}`+
+    `<div class="main" style="left:20px;right:20px;top:96px;bottom:72px;padding-bottom:24px"><p class="h rise" style="--i:0;font-size:18px;margin:0 0 16px;color:var(--g700)">${d.hello} ${d.name}</p>${inner}</div>`}},
+ T3:{name:'The avatar is the menu',why:'Nothing on screen but you, your greeting and your stars. Tap your avatar to open the menu (Home, Learn, Badges, Log out). The page stays almost empty, so the next lesson is the only thing to look at. Try tapping the avatar.',
+  note:'Honest trade-off: some children will not guess that the avatar opens a menu. The small dark arrow on it helps, and "Pick any lesson" stays on the page.',
+  wrap(m,d,inner){const L=m==='lap',s=SLOT[m];
+   return av(m,true)+`<div class="menu" style="left:${s.x}px;top:${s.y+s.s+14}px">${NAV.map(([i,n])=>`<a>${ic(i)} ${n}</a>`).join('')}<hr><a>${ic('log-out')} Log out</a></div>`+
+    `<div class="hi rise" style="--i:0;left:${L?136:92}px;top:${L?38:20}px"><small>${d.hello}</small><strong>${d.name}</strong></div>`+
+    `<div class="rise" style="--i:1;position:absolute;right:${L?40:20}px;top:${L?50:30}px">${stars(d)}</div>`+
+    `<div class="main" style="${L?'left:40px;right:40px;top:160px;bottom:0;padding-bottom:30px':'left:20px;right:20px;top:104px;bottom:0;padding-bottom:24px'}">${inner}</div>`}}
+};
+
+/* ================= SECTION 2: the next lesson ================= */
+const heroLoad=()=>sk('140px',14)+sk('70%',52,14)+sk('40%',10,18)+sk('180px',56,26);
+const doneTxt=`<div class="eyebrow">All done for now</div><h2 class="big">You finished today's path.</h2><p class="muted" style="margin:0">Pick any lesson to keep going.</p><div class="acts"><a class="cta">Pick a lesson ${ic('arrow-right')}</a></div>`;
+const HERO={
+ H1:{name:'One big line',why:'No card. The lesson name is the biggest thing on the page, with a thin progress line and one yellow button. "Pick any lesson" is a plain link beside it.',
+  note:'Strongest focus. Very little decoration.',
+  draw(m,d){if(d.st==='loading')return heroLoad();if(!d.next)return doneTxt;const n=d.next;
+   return `<div class="eyebrow">${n.lbl} · ${d.strand}</div><h2 class="big">${n.t}</h2>${d.st==='first'?`<p class="cap">${n.of} short lessons in this topic</p>`:`<div class="prog"><i style="width:${(n.n-1)/n.of*100}%"></i></div><p class="cap">${n.n-1} of ${n.of} lessons done</p>`}<div class="acts"><a class="cta">${n.btn} ${ic('arrow-right')}</a><a class="lnk">Pick any lesson</a></div>`}},
+ H2:{name:'Your path',why:'The topic shown as a path of stops: green ticks for lessons done, a big yellow stop for today, grey for what comes next. The child sees where they are, and the button sits under it.',
+  note:'Shows progress at a glance. Needs the lesson list of the topic (we already have it for the Learn page).',
+  draw(m,d){if(d.st==='loading')return sk('100%',74,10)+heroLoad();
+   const of=6,cur=d.next?d.next.n:of+1;
+   const nodes=Array.from({length:of},(_,k)=>{const i=k+1;return i<cur?`<span class="nd done">${ic('check')}</span>`:i===cur?`<span class="nd cur">${ic('play')}</span>`:`<span class="nd">${i}</span>`}).join('');
+   const fill=Math.min(cur-1,of-1)/(of-1)*100;
+   const path=`<div class="path"><span class="fill" style="width:calc((100% - 40px) * ${fill/100})"></span>${nodes}</div>`;
+   if(!d.next)return path+doneTxt;const n=d.next;
+   return `<div class="eyebrow">${d.strand} · lesson ${n.n} of ${n.of}</div>${path}<h2 class="big" style="font-size:${m==='lap'?44:32}px">${n.t}</h2><div class="acts" style="margin-top:6px"><a class="cta">${n.btn} ${ic('arrow-right')}</a><a class="lnk">Pick any lesson</a></div>`}},
+ H3:{name:'Dark poster',why:'One dark panel on the white page, with the lesson number as a huge faint "03" behind the name, progress dashes and the yellow button. It is the only boxed thing on the page, so it pulls the eye.',
+  note:'Bold and grown-up for Grades 7 to 9. It is a box, which you have not liked elsewhere, so it only works if nothing else is boxed.',
+  draw(m,d){if(d.st==='loading')return `<div class="sk" style="height:${m==='lap'?250:290}px;border-radius:30px;max-width:900px"></div>`;
+   if(!d.next)return `<div class="poster"><span class="num">${ic('check')}</span><div class="eyebrow">All done for now</div><h2 class="big">You finished today's path.</h2><div class="acts" style="margin:0"><a class="cta">Pick a lesson ${ic('arrow-right')}</a></div></div>`;
+   const n=d.next;
+   return `<div class="poster"><span class="num">0${n.n}</span><div class="eyebrow">${n.lbl} · ${d.strand}</div><h2 class="big">${n.t}</h2><div class="dots">${Array.from({length:n.of},(_,k)=>`<i class="${k<n.n-1?'on':''}"></i>`).join('')}</div><div class="acts" style="margin:0"><a class="cta">${n.btn} ${ic('arrow-right')}</a><a class="lnk" style="color:#fff">Pick any lesson</a></div></div>`}}
+};
+
+/* ================= SECTION 3: practice and progress ================= */
+const firstPrac=`<p class="muted" style="margin:6px 0 0">After your first lesson, the skills to practise show up here.</p>`;
+const pracLoad=()=>sk('200px',22)+`<div style="display:flex;gap:14px;margin-top:16px">${sk('180px',66)}${sk('180px',66)}${sk('180px',66)}</div>`;
+const PRAC={
+ P1:{name:'Daily 5 and skill rings',why:'A short line for the daily practice ("5 questions, about 4 min") with a Start button, then the weakest skills as rings you can tap to practise. The rings fill up as the child improves.',
+  note:'Compact. Rings are easy to read at a glance.',
+  draw(m,d){if(d.st==='loading')return pracLoad();
+   return `<div class="row1"><div><h3 class="sub" style="margin:0">Daily practice</h3><span class="muted">5 questions · about 4 min</span></div><a class="ghost">${ic('zap')} Start</a></div>`+
+    (d.weak.length?`<p class="muted" style="margin:0 0 10px;font-weight:600;color:var(--ink)">Worth another go</p><div class="rings">${d.weak.map(([s,p])=>`<a class="ringc"><span class="ring" style="--p:${p}"><span>${p}%</span></span>${s}</a>`).join('')}</div>`:firstPrac)}},
+ P2:{name:'Skill bars',why:'A plain list of the skills to polish, each with a long bar, the score and a "Practise" link. Lines between rows instead of boxes. The daily practice button sits next to the heading.',
+  note:'Clearest for comparing skills. Looks more like a report.',
+  draw(m,d){if(d.st==='loading')return pracLoad();
+   return `<div class="row1"><h3 class="sub" style="margin:0">Skills to polish</h3><a class="ghost">${ic('zap')} Daily 5</a></div>`+
+    (d.weak.length?`<div class="bars">${d.weak.map(([s,p])=>`<div class="r"><b>${s}</b><span class="tr"><i style="width:${p}%"></i></span><span class="pc">${p}%</span><a class="lnk">Practise</a></div>`).join('')}</div>`:firstPrac)}},
+ P3:{name:'My trail',why:'A line of stops going down: today\'s daily practice on top, then the last lessons with their scores. Green for strong, yellow for "worth another go". It tells the story of the week.',
+  note:'Most personal. Shows recent lessons rather than weakest skills.',
+  draw(m,d){if(d.st==='loading')return pracLoad();
+   return `<h3 class="sub">My trail</h3><div class="trail"><div class="tr1 today"><span><b>Today</b> · Daily practice, 5 questions</span><a class="ghost">${ic('zap')} Start</a></div>`+
+    (d.recent.length?d.recent.map(([t,s])=>`<div class="tr1 ${s<80?'mid':''}"><span>${t}</span><span class="sc">${s}%</span></div>`).join(''):`<div class="tr1" style="opacity:.5"><span>Your lessons will show up here</span></div>`)+`</div>`}}
+};
+
+/* ================= render ================= */
+const SECS=[['top','1. Top and menu','Where the avatar lands, the greeting, stars, and the way to Learn and Badges. Today: grey frame, sidebar, search, and a Lottie boy instead of the child&rsquo;s avatar.',TOP],
+ ['hero','2. Next lesson','The one thing the child should do next. Uses the next task the app already works out. Today: a card at the top.',HERO],
+ ['prac','3. Practice','Daily practice plus what to work on, from the progress report. Today: a daily exercise card. No streaks, bell or chat.',PRAC]];
+
+function page(m,picks,cls=''){const d=data();
+  const inner=`<div class="rise" style="--i:2">${HERO[picks.hero].draw(m,d)}</div><div class="rise" style="--i:3;margin-top:${m==='lap'?44:34}px">${PRAC[picks.prac].draw(m,d)}</div>`;
+  return `<div class="pg ${m} ${cls}">${TOP[picks.top].wrap(m,d,inner)}</div>`}
+function dev(m,sc,html){const [w,h]=W[m];return `<div class="dev" style="width:${w*sc+12}px;height:${h*sc+12}px"><div class="vp" style="width:${w}px;height:${h}px;transform:scale(${sc})">${html}</div></div>`}
+
+let V={sec:'top',view:{...P}};
+const ALL={...TOP,...HERO,...PRAC};
+const letter=(OPTS,k)=>'ABC'[Object.keys(OPTS).indexOf(k)];
+const STATES=[['first','First visit'],['return','Returning'],['done','Nothing to continue'],['loading','Loading']];
+const AVS=[['engineer','Engineer'],['astronaut','Astronaut'],['ranger','Ranger'],['none','Not picked']];
+const tools=()=>`<div class="tools">Preview as <span class="seg">${STATES.map(([k,n])=>`<button class="${S.state===k?'on':''}" data-st="${k}">${n}</button>`).join('')}</span> Avatar <span class="seg">${AVS.map(([k,n])=>`<button class="${S.av===k?'on':''}" data-av="${k}">${n}</button>`).join('')}</span></div>`;
+const frames=(pk,cls='')=>`<div class="frames"><div>${dev('lap',.6,page('lap',pk,cls))}<span class="flbl">Laptop</span></div><div>${dev('ph',.62,page('ph',pk,cls))}<span class="flbl">Phone</span></div></div>`;
+
+function render(){
+  const secs=[...SECS.map(s=>s[0]),'all'];
+  document.getElementById('steps').innerHTML=SECS.map(([key,title,,OPTS],i)=>`<button class="step ${V.sec===key?'on':''}" data-go="${key}"><span class="n">${i+1}</span>${title.replace(/^\d\. /,'')}<span class="lt">${letter(OPTS,P[key])}</span></button>`).join('')+
+    `<button class="step ${V.sec==='all'?'on':''}" data-go="all"><span class="n">${ic('check')}</span>All together</button>`;
+  let h='';
+  if(V.sec==='all'){
+    h=`<div class="head"><span class="k">Step 4 of 4</span><h1 class="h">Your picks, joined</h1><p>The whole page with your three picks. Press Replay to watch the avatar land after the PIN.</p></div>
+    <div class="sum">${SECS.map(([key,title,,OPTS])=>`<div><span>${title.replace(/^\d\. /,'')}</span><b>${letter(OPTS,P[key])} · ${OPTS[P[key]].name}</b></div>`).join('')}</div>
+    <div class="stage">${tools().replace('</div>',` <button class="rep" id="replay" style="margin-left:auto">${ic('rotate-ccw')} Replay arrival</button></div>`)}<div id="joined">${frames(P)}</div>
+    <div class="about"><div><h4>Avatar spot, laptop</h4><p>76px, 40px from the left, 34px from the top.</p></div><div><h4>Avatar spot, phone</h4><p>56px, 20px from the left, 18px from the top.</p></div><div></div></div></div>`;
+  }else{
+    const si=SECS.findIndex(s=>s[0]===V.sec),[key,title,lead,OPTS]=SECS[si],k=V.view[key],o=OPTS[k],picked=P[key]===k;
+    h=`<div class="head"><span class="k">Step ${si+1} of 4</span><h1 class="h">${title.replace(/^\d\. /,'')}</h1><p>${lead}</p></div>
+    <div class="opts">${Object.entries(OPTS).map(([kk,oo],i)=>`<button class="ot ${k===kk?'on':''}" data-see="${kk}"><span class="L">${'ABC'[i]}</span><span><b>${oo.name}</b>${P[key]===kk?`<small>${ic('check')} Your pick</small>`:''}</span></button>`).join('')}</div>
+    <div class="stage">${tools()}${frames({...P,[key]:k})}
+    <div class="about"><div><h4>What it is</h4><p>${o.why}</p></div><div><h4>Good to know</h4><p>${o.note}</p></div>
+    <div class="acts2"><button class="pick ${picked?'done':''}" data-pick="${k}">${picked?ic('check')+' Picked':'Pick option '+letter(OPTS,k)}</button><button class="nx" data-go="${secs[si+1]}">Next step ${ic('arrow-right')}</button></div></div></div>`;
+  }
+  document.getElementById('board').innerHTML=h;
+  document.getElementById('picktxt').innerHTML='My picks: '+SECS.map(([key,title,,OPTS])=>`${title.replace(/^\d\. /,'')} <b>${letter(OPTS,P[key])}</b> <span style="opacity:.7">(${OPTS[P[key]].name})</span>`).join(' · ');
+  window.lucide&&lucide.createIcons();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button,.avbtn');if(!t)return;const d=t.dataset;
+  if(t.classList.contains('avbtn')){t.closest('.pg').classList.toggle('open');return}
+  if(d.st){S.state=d.st}
+  else if(d.av){S.av=d.av}
+  else if(d.go){V.sec=d.go;scrollTo(0,0)}
+  else if(d.see){V.view[V.sec]=d.see}
+  else if(d.pick){P[V.sec]=d.pick}
+  else if(t.id==='replay'){document.getElementById('joined').innerHTML=frames(P,'arrive');lucide.createIcons();return}
+  else if(t.id==='copy'){navigator.clipboard.writeText(document.getElementById('picktxt').innerText).catch(()=>{});t.textContent='Copied';setTimeout(()=>t.textContent='Copy my picks',1400);return}
+  else return;
+  render();
+});
+render();
+</script>
+</body>
+</html>

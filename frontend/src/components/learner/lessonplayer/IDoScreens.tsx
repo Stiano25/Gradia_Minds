@@ -1,19 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Eye } from '@phosphor-icons/react'
+import { ArrowLeft, ArrowRight, CircleHelp, Eye } from 'lucide-react'
 import { Dock } from './Dock'
 import { MathText } from './MathText'
 import { Build, Join } from './BuildJoin'
 import type { StageApi } from './BuildJoin'
 import { Counters } from './Counters'
 import { NoteLayer } from './Notes'
+import { Hand } from './handwritten'
+import { InlineYes, QuickBar } from './FeedbackSheet'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
-import { GlossLine, HearButton, plainInstruction } from './ReadAid'
+import { GlossLine, HearButton, VerbIcon, plainInstruction, verbOf } from './ReadAid'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { SLOW_LOAD_MS, currentSession, upsertRow } from '@/pages/learner/player/readLog'
 import type { ReadRow } from '@/pages/learner/player/readLog'
 import type { IDoScreen, ScreenPart } from '@/pages/learner/player/types'
 import './tile.css'
+import './player.css'
 
 interface Props {
   screen: IDoScreen
@@ -37,19 +40,21 @@ interface Props {
 const isIdx = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
 
 /** The handwritten rule: green Caveat with an underline that draws itself. */
-function Rule({ text }: { text: string }) {
+export function Rule({ text }: { text: string }) {
   const lines = text.split('\n')
   return (
     <div className="tl-rule">
-      {lines.map((l, i) => (
-        <span key={i}>
-          {i > 0 && <br />}
-          {pp(l)}
-        </span>
-      ))}
-      <svg className="ul" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M4 9 C 50 3, 110 14, 196 6 M20 14 C 80 9, 140 13, 180 11" />
-      </svg>
+      <span className="txt">
+        {lines.map((l, i) => (
+          <span key={i}>
+            {i > 0 && <br />}
+            <Hand text={pp(l)} />
+          </span>
+        ))}
+        <svg className="ul" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M4 9 C 50 3, 110 14, 196 6 M20 14 C 80 9, 140 13, 180 11" />
+        </svg>
+      </span>
     </div>
   )
 }
@@ -142,6 +147,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     if (r && r.row.firstTapMs === null) log({ firstTapMs: Math.round(performance.now() - r.t0) })
   }
 
+  const sayVerb = verbOf(say).verb
   const rows = screen.big ?? []
   const hasActivity = !!(screen.build || screen.join || screen.counters || screen.recap)
   const size = screen.size ?? (hasActivity ? 'sm' : 'lg')
@@ -323,15 +329,20 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
       {pos > 1 && (
         <div className="tl-top">
           <button type="button" className="tl-back" onClick={onBack}>
+            <ArrowLeft size={18} strokeWidth={2.6} aria-hidden="true" />
             Back
           </button>
         </div>
       )}
-      <div ref={instrRef} className="tl-instrrow" onClick={() => reread && endReread()}>
+      <div ref={instrRef} className="tl-instrrow tl-hd" onClick={() => reread && endReread()}>
+        <span className={`tl-hd-ico ${sayVerb ? 'act' : 'look'}`} aria-hidden="true">
+          {sayVerb ? <VerbIcon key={sayVerb} verb={sayVerb} /> : screen.check ? <CircleHelp size={22} strokeWidth={2.4} /> : <Eye size={22} strokeWidth={2.4} />}
+        </span>
         <GlossLine
           key={say}
           text={say}
           animate
+          hideVerb
           highlight={reread}
           onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
         />
@@ -339,12 +350,13 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
       </div>
       {reread && (
         <p className="tl-readagain" role="status">
-          <Eye weight="bold" aria-hidden="true" />
+          <Eye size={20} strokeWidth={2.4} aria-hidden="true" />
           Read the top line again
         </p>
       )}
 
-      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
+        <span className="tl-stage-tag" data-avoid>Screen {pos}</span>
         {screen.lines?.map((l, i) => (
           <p key={i} className="tl-line">
             {pp(l)}
@@ -358,7 +370,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         )}
         {resultRows && resultStage === 2 && <Eq rows={resultRows} values={resultVals} size={size} hl={hl} className="pop" />}
 
-        {tapDone && screen.tap?.done && <p className="tl-note">{pp(screen.tap.done)}</p>}
+        {tapDone && screen.tap?.done && <p className="tl-note"><Hand text={pp(screen.tap.done)} /></p>}
 
         {screen.reveal && (
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -436,11 +448,15 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                 )
               })}
             </div>
-            {picked !== null && (
-              <div role="status" className={`tl-note ${checkOk ? 'green' : 'sun'}`}>
-                {checkOk ? pp(screen.check.choices[picked].why) : <MathText text={screen.check.choices[picked].why} />}
-                {!checkOk && <span className="tl-kind">A mistake shows us what to practise.</span>}
-                {checkOk && praise && <span className="tl-kind">{praise}</span>}
+            {picked !== null && checkOk && (
+              <InlineYes praise={praise || undefined}>
+                <Hand text={pp(screen.check.choices[picked].why)} />
+              </InlineYes>
+            )}
+            {picked !== null && !checkOk && (
+              <div role="status" className="tl-note sun panel">
+                <MathText text={screen.check.choices[picked].why} />
+                <span className="tl-kind">A mistake shows us what to practise.</span>
               </div>
             )}
           </div>
@@ -465,16 +481,21 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
       </div>
 
       <Dock el={dockEl}>
-        <button
-          type="button"
-          className={`tl-next ${ready ? 'show' : ''}`}
-          disabled={!ready}
-          aria-hidden={!ready}
-          tabIndex={ready ? 0 : -1}
-          onClick={onNext}
-        >
-          {last ? 'Your turn' : 'Next'}
-        </button>
+        {screen.check && picked !== null ? (
+          <QuickBar key={picked} ok={checkOk} onNext={ready ? onNext : undefined} />
+        ) : (
+          <button
+            type="button"
+            className={`tl-next ${ready ? 'show' : ''}`}
+            disabled={!ready}
+            aria-hidden={!ready}
+            tabIndex={ready ? 0 : -1}
+            onClick={onNext}
+          >
+            {last ? 'Your turn' : 'Next'}
+            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
+          </button>
+        )}
       </Dock>
     </section>
   )

@@ -1,0 +1,1439 @@
+{
+  "nodeId": "WHL-7.04",
+  "seed": 3953227996,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.04/s1",
+    "WHL-7.04/s2",
+    "WHL-7.04/s3",
+    "WHL-7.04/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.04/m1",
+      "did": "stopped after the total and never did the last step (here: dividing into bags)",
+      "step": "WHL-7.04/s3",
+      "reveals": [
+        "ROOT-long-division"
+      ],
+      "feedback": "That is only the first step. Read the last sentence again: what does the question ask you to find?"
+    },
+    {
+      "id": "WHL-7.04/m2",
+      "did": "left out one of the numbers (here: the 18 days) and divided one day by 90",
+      "step": "WHL-7.04/s1",
+      "reveals": [
+        "WHL-7.04"
+      ],
+      "feedback": "Underline every number in the question. Did your calculation use all of them?"
+    },
+    {
+      "id": "WHL-7.04/m3",
+      "did": "used the wrong operation: divided 4,500 by 18 (or added) instead of multiplying",
+      "step": "WHL-7.04/s1",
+      "reveals": [
+        "WHL-7.04"
+      ],
+      "feedback": "Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?"
+    },
+    {
+      "id": "WHL-7.04/m4",
+      "did": "divided by 9 instead of 90, losing a zero",
+      "step": "WHL-7.04/s3",
+      "reveals": [
+        "ROOT-long-division"
+      ],
+      "feedback": "Round to check: is your answer about the size you expect? Count the zeros in the number you divide by."
+    },
+    {
+      "id": "WHL-7.04/m5",
+      "did": "multiplied by the size of one bag instead of dividing into bags",
+      "step": "WHL-7.04/s1",
+      "reveals": [
+        "WHL-7.04"
+      ],
+      "feedback": "Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.04/q01",
+      "nodeId": "WHL-7.04",
+      "band": "easy",
+      "templateId": "WHL-7.04/t-easy-hall",
+      "kind": "word",
+      "wording": "Find the total",
+      "context": "hall",
+      "params": {
+        "p": 5000,
+        "c": 18
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a hall has 5,000 seats and every seat is used in each of 18 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 90000,
+              "d": 1
+            },
+            "display": "90000",
+            "display_sup": "90000"
+          },
+          "accepted": [
+            "90000",
+            "90000.0",
+            "+90000",
+            "90000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5000,
+                "d": 1
+              },
+              "display": "5000",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5018,
+                "d": 1
+              },
+              "display": "5018",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4982,
+                "d": 1
+              },
+              "display": "4982",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q02",
+      "nodeId": "WHL-7.04",
+      "band": "easy",
+      "templateId": "WHL-7.04/t-easy-prize",
+      "kind": "word",
+      "wording": "Share equally",
+      "context": "prize",
+      "params": {
+        "s": 9,
+        "q": 24000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine KSh 216,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 24000,
+              "d": 1
+            },
+            "display": "24000",
+            "display_sup": "24000"
+          },
+          "accepted": [
+            "24000",
+            "24000.0",
+            "+24000",
+            "24000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1944000,
+                "d": 1
+              },
+              "display": "1944000",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 215991,
+                "d": 1
+              },
+              "display": "215991",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 216009,
+                "d": 1
+              },
+              "display": "216009",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q03",
+      "nodeId": "WHL-7.04",
+      "band": "easy",
+      "templateId": "WHL-7.04/t-easy-multiply",
+      "kind": "plain",
+      "wording": "Multiply",
+      "context": null,
+      "params": {
+        "p": 2350,
+        "c": 12
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Multiply 2,350 by 12.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28200,
+              "d": 1
+            },
+            "display": "28200",
+            "display_sup": "28200"
+          },
+          "accepted": [
+            "28200",
+            "28200.0",
+            "+28200",
+            "28200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2350,
+                "d": 1
+              },
+              "display": "2350",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2362,
+                "d": 1
+              },
+              "display": "2362",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2338,
+                "d": 1
+              },
+              "display": "2338",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q04",
+      "nodeId": "WHL-7.04",
+      "band": "easy",
+      "templateId": "WHL-7.04/t-easy-divide",
+      "kind": "plain",
+      "wording": "Divide",
+      "context": null,
+      "params": {
+        "s": 15,
+        "q": 100
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 1,500 by 15.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 100,
+              "d": 1
+            },
+            "display": "100",
+            "display_sup": "100"
+          },
+          "accepted": [
+            "100",
+            "100.0",
+            "+100",
+            "100.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 22500,
+                "d": 1
+              },
+              "display": "22500",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1485,
+                "d": 1
+              },
+              "display": "1485",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1515,
+                "d": 1
+              },
+              "display": "1515",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q05",
+      "nodeId": "WHL-7.04",
+      "band": "standard",
+      "templateId": "WHL-7.04/t-std-maize",
+      "kind": "word",
+      "wording": "Work out the number of bags that can be filled",
+      "context": "maize",
+      "params": {
+        "s": 60,
+        "p": 3600,
+        "c": 13
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a cooperative collects 3,600 kg of maize each day for 13 days. It then packs all of it into bags of 60 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 780,
+              "d": 1
+            },
+            "display": "780",
+            "display_sup": "780"
+          },
+          "accepted": [
+            "780",
+            "780.0",
+            "+780",
+            "780.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46800,
+                "d": 1
+              },
+              "display": "46800",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3613,
+                "d": 1
+              },
+              "display": "3613",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q06",
+      "nodeId": "WHL-7.04",
+      "band": "standard",
+      "templateId": "WHL-7.04/t-std-matatu",
+      "kind": "word",
+      "wording": "How much is left",
+      "context": "matatu",
+      "params": {
+        "e": 18000,
+        "c": 28,
+        "x": 120000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a matatu earns KSh 18,000 a day for 28 days and then spends KSh 120,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 384000,
+              "d": 1
+            },
+            "display": "384000",
+            "display_sup": "384000"
+          },
+          "accepted": [
+            "384000",
+            "384000.0",
+            "+384000",
+            "384000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 504000,
+                "d": 1
+              },
+              "display": "504000",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 624000,
+                "d": 1
+              },
+              "display": "624000",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 402000,
+                "d": 1
+              },
+              "display": "402000",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q07",
+      "nodeId": "WHL-7.04",
+      "band": "standard",
+      "templateId": "WHL-7.04/t-std-tanks",
+      "kind": "word",
+      "wording": "How many are needed",
+      "context": "tanks",
+      "params": {
+        "t": 500,
+        "n": 8,
+        "k": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine 16,000 litres of water is shared equally among 8 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2000,
+                "d": 1
+              },
+              "display": "2000",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q08",
+      "nodeId": "WHL-7.04",
+      "band": "standard",
+      "templateId": "WHL-7.04/t-std-calc",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "s": 30,
+        "p": 1050,
+        "c": 38
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate (1,050 × 38) ÷ 30.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1330,
+              "d": 1
+            },
+            "display": "1330",
+            "display_sup": "1330"
+          },
+          "accepted": [
+            "1330",
+            "1330.0",
+            "+1330",
+            "1330.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 39900,
+                "d": 1
+              },
+              "display": "39900",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 35,
+                "d": 1
+              },
+              "display": "35",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1088,
+                "d": 1
+              },
+              "display": "1088",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q09",
+      "nodeId": "WHL-7.04",
+      "band": "standard",
+      "templateId": "WHL-7.04/t-std-books",
+      "kind": "word",
+      "wording": "How many cartons must be ordered",
+      "context": "books",
+      "params": {
+        "b": 8,
+        "l": 1600,
+        "carton": 100,
+        "stock": 10300
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a school has 1,600 learners and each needs 8 exercise books. The store already has 10,300 books. The rest come in cartons of 100. How many cartons must be ordered?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2500,
+                "d": 1
+              },
+              "display": "2500",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 128,
+                "d": 1
+              },
+              "display": "128",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 231,
+                "d": 1
+              },
+              "display": "231",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.04/q10",
+      "nodeId": "WHL-7.04",
+      "band": "exam",
+      "templateId": "WHL-7.04/t-exam-nursery",
+      "kind": "word",
+      "wording": "Find the total",
+      "context": "nursery",
+      "params": {
+        "T": 23,
+        "P": 1500,
+        "R": 40,
+        "D": 16300
+      },
+      "stem": "Imagine a nursery has 23 trays with 1,500 seedlings in each tray.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many seedlings are there altogether? (Leave out the commas and units when you type.)",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 34500,
+              "d": 1
+            },
+            "display": "34500",
+            "display_sup": "34500"
+          },
+          "accepted": [
+            "34500",
+            "34500.0",
+            "+34500",
+            "34500.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1500,
+                "d": 1
+              },
+              "display": "1500",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1523,
+                "d": 1
+              },
+              "display": "1523",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1477,
+                "d": 1
+              },
+              "display": "1477",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find how many are left after 16,300 die.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18200,
+              "d": 1
+            },
+            "display": "18200",
+            "display_sup": "18200"
+          },
+          "accepted": [
+            "18200",
+            "18200.0",
+            "+18200",
+            "18200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 34500,
+                "d": 1
+              },
+              "display": "34500",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50800,
+                "d": 1
+              },
+              "display": "50800",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16300,
+                "d": 1
+              },
+              "display": "16300",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The seedlings left are planted in rows of 40. How many rows are there?",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 455,
+              "d": 1
+            },
+            "display": "455",
+            "display_sup": "455"
+          },
+          "accepted": [
+            "455",
+            "455.0",
+            "+455",
+            "455.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18200,
+                "d": 1
+              },
+              "display": "18200",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 728000,
+                "d": 1
+              },
+              "display": "728000",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4550,
+                "d": 1
+              },
+              "display": "4550",
+              "mistakeId": "WHL-7.04/m4",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.04/q11",
+      "nodeId": "WHL-7.04",
+      "band": "exam",
+      "templateId": "WHL-7.04/t-exam-bus",
+      "kind": "word",
+      "wording": "Work out the money collected",
+      "context": "bus-company",
+      "params": {
+        "q": 3100,
+        "c": 24,
+        "f": 100,
+        "b": 6
+      },
+      "stem": "Imagine a bus company carries 3,100 passengers every day. Each passenger pays KSh 100.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many passengers does it carry in 24 days?",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 74400,
+              "d": 1
+            },
+            "display": "74400",
+            "display_sup": "74400"
+          },
+          "accepted": [
+            "74400",
+            "74400.0",
+            "+74400",
+            "74400.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3100,
+                "d": 1
+              },
+              "display": "3100",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3124,
+                "d": 1
+              },
+              "display": "3124",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3076,
+                "d": 1
+              },
+              "display": "3076",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the money collected in 24 days, in KSh.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7440000,
+              "d": 1
+            },
+            "display": "7440000",
+            "display_sup": "7440000"
+          },
+          "accepted": [
+            "7440000",
+            "7440000.0",
+            "+7440000",
+            "7440000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 74400,
+                "d": 1
+              },
+              "display": "74400",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 74500,
+                "d": 1
+              },
+              "display": "74500",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 310000,
+                "d": 1
+              },
+              "display": "310000",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The money is shared equally among 6 buses. How much does each bus get? (Leave out the commas and units when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1240000,
+              "d": 1
+            },
+            "display": "1240000",
+            "display_sup": "1240000"
+          },
+          "accepted": [
+            "1240000",
+            "1240000.0",
+            "+1240000",
+            "1240000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7440000,
+                "d": 1
+              },
+              "display": "7440000",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44640000,
+                "d": 1
+              },
+              "display": "44640000",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12400,
+                "d": 1
+              },
+              "display": "12400",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.04/q12",
+      "nodeId": "WHL-7.04",
+      "band": "exam",
+      "templateId": "WHL-7.04/t-exam-solar",
+      "kind": "word",
+      "wording": "Find the number of batteries",
+      "context": "solar-farm",
+      "params": {
+        "e": 3000,
+        "c": 24,
+        "w": 200,
+        "cap": 150
+      },
+      "stem": "Imagine a solar farm makes 3,000 kWh of energy every day. A village uses 200 kWh of it each day.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How much energy is left for storage in 24 days? (Leave out the commas and units when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 67200,
+              "d": 1
+            },
+            "display": "67200",
+            "display_sup": "67200"
+          },
+          "accepted": [
+            "67200",
+            "67200.0",
+            "+67200",
+            "67200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 72000,
+                "d": 1
+              },
+              "display": "72000",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 76800,
+                "d": 1
+              },
+              "display": "76800",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2800,
+                "d": 1
+              },
+              "display": "2800",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find how many batteries of 150 kWh are needed to store all of it. (Leave out the commas and units when you type.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 448,
+              "d": 1
+            },
+            "display": "448",
+            "display_sup": "448"
+          },
+          "accepted": [
+            "448",
+            "448.0",
+            "+448",
+            "448.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 67200,
+                "d": 1
+              },
+              "display": "67200",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 480,
+                "d": 1
+              },
+              "display": "480",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10080000,
+                "d": 1
+              },
+              "display": "10080000",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.04/q13",
+      "nodeId": "WHL-7.04",
+      "band": "exam",
+      "templateId": "WHL-7.04/t-exam-port",
+      "kind": "word",
+      "wording": "Work out the number of trucks",
+      "context": "port",
+      "params": {
+        "ships": 18,
+        "per": 150,
+        "truck": 4
+      },
+      "stem": "Imagine 18 ships arrive at a port and each carries 150 containers.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many containers arrive altogether?",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2700,
+              "d": 1
+            },
+            "display": "2700",
+            "display_sup": "2700"
+          },
+          "accepted": [
+            "2700",
+            "2700.0",
+            "+2700",
+            "2700.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "WHL-7.04/m2",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 168,
+                "d": 1
+              },
+              "display": "168",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 132,
+                "d": 1
+              },
+              "display": "132",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the number of trucks needed to carry them all if each truck carries 4 containers.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 675,
+              "d": 1
+            },
+            "display": "675",
+            "display_sup": "675"
+          },
+          "accepted": [
+            "675",
+            "675.0",
+            "+675",
+            "675.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2700,
+                "d": 1
+              },
+              "display": "2700",
+              "mistakeId": "WHL-7.04/m1",
+              "reveals": [
+                "ROOT-long-division"
+              ],
+              "failingStep": "WHL-7.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10800,
+                "d": 1
+              },
+              "display": "10800",
+              "mistakeId": "WHL-7.04/m5",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2696,
+                "d": 1
+              },
+              "display": "2696",
+              "mistakeId": "WHL-7.04/m3",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "WHL-7.04/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

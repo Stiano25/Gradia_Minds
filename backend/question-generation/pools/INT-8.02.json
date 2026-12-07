@@ -1,0 +1,2006 @@
+{
+  "nodeId": "INT-8.02",
+  "seed": 2523190389,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "INT-8.02/s1",
+    "INT-8.02/s2",
+    "INT-8.02/s3",
+    "INT-8.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "INT-8.02/m1",
+      "did": "thought −5 is bigger than −2 because 5 is bigger than 2",
+      "step": "INT-8.02/s3",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Which is further left, −5 or −2? Which is colder?"
+    },
+    {
+      "id": "INT-8.02/m2",
+      "did": "picked the number with the smallest size, ignoring signs",
+      "step": "INT-8.02/s3",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Is any number on your line to the left of 0?"
+    },
+    {
+      "id": "INT-8.02/m3",
+      "did": "read the line from the right and chose the largest",
+      "step": "INT-8.02/s3",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Smallest is on the left. Which end did you read from?"
+    },
+    {
+      "id": "INT-8.02/m4",
+      "did": "dropped the minus sign on −5 and wrote it as 5",
+      "step": "INT-8.02/s2",
+      "reveals": [
+        "INT-8.01"
+      ],
+      "feedback": "Is −5 above zero or below zero? Which side does it go?"
+    },
+    {
+      "id": "INT-8.02/m5",
+      "did": "combined the sizes the wrong way: added them when both numbers are on the same side of 0, or gave only one of the sizes",
+      "step": "INT-8.02/s2",
+      "reveals": [
+        "INT-8.02"
+      ],
+      "feedback": "Count the steps from the first number to the second, not from 0. Are they on the same side of 0?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "INT-8.02/q01",
+      "nodeId": "INT-8.02",
+      "band": "easy",
+      "templateId": "INT-8.02/t-easy-greater",
+      "kind": "plain",
+      "wording": "Which is greater, ... or ...?",
+      "context": null,
+      "params": {
+        "a": -1,
+        "b": -9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is greater, −1 or −9?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -1,
+              "d": 1
+            },
+            "display": "-1",
+            "display_sup": "-1"
+          },
+          "accepted": [
+            "-1",
+            "-1.0",
+            "-1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -9,
+                "d": 1
+              },
+              "display": "-9",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.02/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q02",
+      "nodeId": "INT-8.02",
+      "band": "easy",
+      "templateId": "INT-8.02/t-easy-order3",
+      "kind": "plain",
+      "wording": "Write in order of size, smallest first",
+      "context": null,
+      "params": {
+        "xs": [
+          -2,
+          -1,
+          3
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write −2, −1, 3 in order of size, smallest first. Type the numbers with commas between them.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": -2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "-2 and -1 and 3",
+            "display_sup": "-2 and -1 and 3"
+          },
+          "accepted": [
+            [
+              "-2",
+              "-2.0",
+              "-2.00"
+            ],
+            [
+              "-1",
+              "-1.0",
+              "-1.00"
+            ],
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and -1 and -2",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -1,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-1 and -2 and 3",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q03",
+      "nodeId": "INT-8.02",
+      "band": "easy",
+      "templateId": "INT-8.02/t-easy-left",
+      "kind": "plain",
+      "wording": "Which number is ... to the left of ...?",
+      "context": null,
+      "params": {
+        "s": 1,
+        "k": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which number is 6 steps to the left of 1 on the number line?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "INT-8.02/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q04",
+      "nodeId": "INT-8.02",
+      "band": "easy",
+      "templateId": "INT-8.02/t-easy-smallest",
+      "kind": "plain",
+      "wording": "Which is the smallest of ...?",
+      "context": null,
+      "params": {
+        "xs": [
+          -8,
+          9,
+          -5,
+          3
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which is the smallest of −8, 9, −5, 3?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -8,
+              "d": 1
+            },
+            "display": "-8",
+            "display_sup": "-8"
+          },
+          "accepted": [
+            "-8",
+            "-8.0",
+            "-8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -5,
+                "d": 1
+              },
+              "display": "-5",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q05",
+      "nodeId": "INT-8.02",
+      "band": "standard",
+      "templateId": "INT-8.02/t-std-order5",
+      "kind": "plain",
+      "wording": "Arrange in ascending order",
+      "context": null,
+      "params": {
+        "xs": [
+          -4,
+          8,
+          5,
+          -5,
+          -9
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Arrange −4, 8, 5, −5, −9 in ascending order. Type the numbers with commas between them.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": -9,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "-9 and -5 and -4 and 5 and 8",
+            "display_sup": "-9 and -5 and -4 and 5 and 8"
+          },
+          "accepted": [
+            [
+              "-9",
+              "-9.0",
+              "-9.00"
+            ],
+            [
+              "-5",
+              "-5.0",
+              "-5.00"
+            ],
+            [
+              "-4",
+              "-4.0",
+              "-4.00"
+            ],
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-4 and -5 and -9 and 5 and 8",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-4 and -5 and 5 and 8 and -9",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 5 and -4 and -5 and -9",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q06",
+      "nodeId": "INT-8.02",
+      "band": "standard",
+      "templateId": "INT-8.02/t-std-descending",
+      "kind": "plain",
+      "wording": "Arrange in descending order",
+      "context": null,
+      "params": {
+        "xs": [
+          2,
+          -5,
+          4,
+          -8
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Arrange 2, −5, 4, −8 in descending order, largest first. Type the numbers with commas between them.",
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -8,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "4 and 2 and -5 and -8",
+            "display_sup": "4 and 2 and -5 and -8"
+          },
+          "accepted": [
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "2",
+              "2.0",
+              "+2",
+              "2.00"
+            ],
+            [
+              "-5",
+              "-5.0",
+              "-5.00"
+            ],
+            [
+              "-8",
+              "-8.0",
+              "-8.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-8 and -5 and 2 and 4",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "4 and 2 and -8 and -5",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-8 and -5 and 4 and 2",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q07",
+      "nodeId": "INT-8.02",
+      "band": "standard",
+      "templateId": "INT-8.02/t-std-right",
+      "kind": "plain",
+      "wording": "Which number is ... to the right of ...?",
+      "context": null,
+      "params": {
+        "s": 6,
+        "k": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Which number is 1 step to the right of −6 on the number line?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "INT-8.02/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q08",
+      "nodeId": "INT-8.02",
+      "band": "standard",
+      "templateId": "INT-8.02/t-std-hotel",
+      "kind": "word",
+      "wording": "Which is the lowest?",
+      "context": "hotel",
+      "params": {
+        "xs": [
+          7,
+          -5,
+          8,
+          4,
+          -2
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a hotel in Mombasa has these floors in use: 7, −5, 8, 4, −2. The ground floor is 0 and floors below it have a minus sign. Which floor is the lowest?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 1
+              },
+              "display": "-2",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "INT-8.02/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q09",
+      "nodeId": "INT-8.02",
+      "band": "standard",
+      "templateId": "INT-8.02/t-std-steps",
+      "kind": "plain",
+      "wording": "How many steps from ... to ...?",
+      "context": null,
+      "params": {
+        "a": -4,
+        "b": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many steps are there on the number line from −4 to 2?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INT-8.02/q10",
+      "nodeId": "INT-8.02",
+      "band": "exam",
+      "templateId": "INT-8.02/t-exam-temperatures",
+      "kind": "word",
+      "wording": "Write in order, coldest first, then count the steps",
+      "context": "temperatures",
+      "params": {
+        "mk": 9,
+        "ny": 4,
+        "ke": 7,
+        "mo": 23
+      },
+      "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −4 °C, Kericho 7 °C, Mt Kenya −9 °C, Mombasa 23 °C.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the temperatures in order, coldest first. Type the numbers with commas between them. Leave out the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": -9,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 23,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "-9 and -4 and 7 and 23",
+            "display_sup": "-9 and -4 and 7 and 23"
+          },
+          "accepted": [
+            [
+              "-9",
+              "-9.0",
+              "-9.00"
+            ],
+            [
+              "-4",
+              "-4.0",
+              "-4.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ],
+            [
+              "23",
+              "23.0",
+              "+23",
+              "23.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "23 and 7 and -4 and -9",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-4 and -9 and 7 and 23",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 23,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-4 and 7 and -9 and 23",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many steps on the number line are there from the coldest temperature to the next one on your list?",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many steps are there from the coldest temperature to the warmest? Use your answer to (b) if it helps.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 32,
+              "d": 1
+            },
+            "display": "32",
+            "display_sup": "32"
+          },
+          "accepted": [
+            "32",
+            "32.0",
+            "+32",
+            "32.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 1
+              },
+              "display": "23",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.02/q11",
+      "nodeId": "INT-8.02",
+      "band": "exam",
+      "templateId": "INT-8.02/t-exam-shopkeepers",
+      "kind": "word",
+      "wording": "Arrange the money positions, then find the gap",
+      "context": "shopkeepers",
+      "params": {
+        "x": 80,
+        "y": 60,
+        "z": 10
+      },
+      "stem": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −80, Baraka 60, Chebet −10. A minus sign means the shopkeeper owes money.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": -80,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -10,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 60,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "-80 and -10 and 60",
+            "display_sup": "-80 and -10 and 60"
+          },
+          "accepted": [
+            [
+              "-80",
+              "-80.0",
+              "-80.00"
+            ],
+            [
+              "-10",
+              "-10.0",
+              "-10.00"
+            ],
+            [
+              "60",
+              "60.0",
+              "+60",
+              "60.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 60,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -80,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "60 and -10 and -80",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -80,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 60,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-10 and -80 and 60",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 60,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -80,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-10 and 60 and -80",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 140,
+              "d": 1
+            },
+            "display": "140",
+            "display_sup": "140"
+          },
+          "accepted": [
+            "140",
+            "140.0",
+            "+140",
+            "140.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.02/q12",
+      "nodeId": "INT-8.02",
+      "band": "exam",
+      "templateId": "INT-8.02/t-exam-sea",
+      "kind": "word",
+      "wording": "Arrange from highest to lowest, then find the distance",
+      "context": "sea",
+      "params": {
+        "d": 9,
+        "b": 10,
+        "f": 4
+      },
+      "stem": "Imagine sea level is 0 m. A diver is at −9 m, a bird is at 10 m, a fish is at −4 m and a boat is at 0 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the heights in order, highest first. Type the numbers with commas between them. Leave out the units.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 10,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 0,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -9,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "10 and 0 and -4 and -9",
+            "display_sup": "10 and 0 and -4 and -9"
+          },
+          "accepted": [
+            [
+              "10",
+              "10.0",
+              "+10",
+              "10.00"
+            ],
+            [
+              "0",
+              "0.0",
+              "0.00"
+            ],
+            [
+              "-4",
+              "-4.0",
+              "-4.00"
+            ],
+            [
+              "-9",
+              "-9.0",
+              "-9.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 0,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-9 and -4 and 0 and 10",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 0,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "10 and 0 and -9 and -4",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 0,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "10 and -9 and -4 and 0",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many metres is it from the lowest of them to the highest? Use your list in (a).",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 1
+            },
+            "display": "19",
+            "display_sup": "19"
+          },
+          "accepted": [
+            "19",
+            "19.0",
+            "+19",
+            "19.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "INT-8.02/m5",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "INT-8.02/q13",
+      "nodeId": "INT-8.02",
+      "band": "exam",
+      "templateId": "INT-8.02/t-exam-six",
+      "kind": "plain",
+      "wording": "Write in order, then use your list",
+      "context": null,
+      "params": {
+        "xs": [
+          -8,
+          3,
+          -5,
+          9,
+          4,
+          -2
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write −8, 3, −5, 9, 4, −2 in order of size, smallest first. Type the numbers with commas between them.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": -8,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": -2,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 9,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "-8 and -5 and -2 and 3 and 4 and 9",
+            "display_sup": "-8 and -5 and -2 and 3 and 4 and 9"
+          },
+          "accepted": [
+            [
+              "-8",
+              "-8.0",
+              "-8.00"
+            ],
+            [
+              "-5",
+              "-5.0",
+              "-5.00"
+            ],
+            [
+              "-2",
+              "-2.0",
+              "-2.00"
+            ],
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ],
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "9",
+              "9.0",
+              "+9",
+              "9.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-2 and -5 and -8 and 3 and 4 and 9",
+              "mistakeId": "INT-8.02/m1",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": -2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "-2 and 3 and 4 and -5 and -8 and 9",
+              "mistakeId": "INT-8.02/m2",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 9,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": -8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "9 and 4 and 3 and -2 and -5 and -8",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the number that is 3 steps to the right of the smallest number in your list.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": -5,
+              "d": 1
+            },
+            "display": "-5",
+            "display_sup": "-5"
+          },
+          "accepted": [
+            "-5",
+            "-5.0",
+            "-5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": -11,
+                "d": 1
+              },
+              "display": "-11",
+              "mistakeId": "INT-8.02/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "INT-8.02/m4",
+              "reveals": [
+                "INT-8.01"
+              ],
+              "failingStep": "INT-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

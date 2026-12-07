@@ -23,6 +23,14 @@ const slip = (xs) => { // times-table slip: first size multiplied one time too m
   return sgn * abs(xs[0]) * (abs(xs[1]) + 1) * xs.slice(2).reduce((s, x) => s * abs(x), 1);
 };
 const bracket = (x) => (x < 0 ? `(${x})` : `${x}`);
+// Number-filled why lines for s1 (multiply the sizes) and s2 (decide the sign), from the question's own numbers.
+const sizeWhy = (xs) => `You multiplied the sizes: ${xs.map(abs).join(' x ')} = ${xs.reduce((s, x) => s * abs(x), 1)}.`;
+const signWhy = (xs) => (xs.filter((x) => x < 0).length % 2 ? 'The signs were different, so the answer is negative.' : 'The signs were the same, so the answer is positive.');
+const intWhy = (xs, withSign = true) => {
+  const w = { [`${N}/s1`]: sizeWhy(xs) };
+  if (withSign) w[`${N}/s2`] = signWhy(xs);
+  return w;
+};
 
 // Wrong answers from named mistakes, in the order given; keeps the first three that are different values.
 function wrongs(xs, order, base = 0, carry = (v) => v) {
@@ -74,6 +82,7 @@ export default {
           parts: [{
             prompt: `Work out ${bracket(xs[0])} × ${bracket(xs[1])}.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [2, 3, 4]),
           }],
         };
@@ -89,6 +98,7 @@ export default {
           parts: [{
             prompt: `Multiply ${bracket(xs[0])} by ${bracket(xs[1])}.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [1, 4, 2, 3]),
           }],
         };
@@ -104,6 +114,7 @@ export default {
           parts: [{
             prompt: `Find the product of ${bracket(xs[0])} and ${bracket(xs[1])}.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [1, 2, 3, 4]),
           }],
         };
@@ -119,6 +130,7 @@ export default {
           parts: [{
             prompt: `Work out ${bracket(xs[0])}(${xs[1]}).`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [4, 3, 1, 2]),
           }],
         };
@@ -135,6 +147,7 @@ export default {
           parts: [{
             prompt: `What is ${bracket(xs[0])} times ${bracket(xs[1])}?`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [4, 2, 3, 1]),
           }],
         };
@@ -150,6 +163,7 @@ export default {
           parts: [{
             prompt: `Multiply ${bracket(xs[0])} × ${bracket(xs[1])}.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [1, 4, 3, 2]),
           }],
         };
@@ -166,6 +180,7 @@ export default {
           parts: [{
             prompt: `Work out ${xs.map(bracket).join(' × ')}. Do it in two steps.`,
             answer: rat(prod(xs)), check: rat(chain(xs)),
+            why: intWhy(xs, false),
             distractors: wrongs(xs, [1, 4, 2, 3]),
           }],
         };
@@ -182,6 +197,7 @@ export default {
           parts: [{
             prompt: `Imagine the temperature falls by ${a} °C every hour for ${b} hours. Find the total change in temperature as a number (a fall is negative). Leave out the units when you type.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [4, 2, 3]),
           }],
         };
@@ -198,6 +214,7 @@ export default {
           parts: [{
             prompt: `Imagine ${name} owes KSh ${a} to each of ${b} friends. A debt counts as a negative amount, so each debt is (-${a}). Work out ${b} × (-${a}) to find her total in debts. Leave out the units when you type.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [4, 2, 3]),
           }],
         };
@@ -221,7 +238,7 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: 'Write down the total change in her depth. Leave out the units when you type.',
-              answer: rat(prod(xs)), check: rat(change), distractors: a,
+              answer: rat(prod(xs)), check: rat(change), why: intWhy(xs), distractors: a,
             },
             {
               label: '(b)', marks: 2,
@@ -243,6 +260,7 @@ export default {
             marks: 2,
             prompt: `Work out ${bracket(xs[0])} × ${bracket(xs[1])}.`,
             answer: rat(prod(xs)), check: rat(times(xs[0], xs[1])),
+            why: intWhy(xs),
             distractors: wrongs(xs, [1, 4, 3, 2]),
           }],
         };
@@ -261,6 +279,7 @@ export default {
               label: '(a)', marks: 1,
               prompt: `Work out ${bracket(p[0])} × ${bracket(p[1])}.`,
               answer: rat(prod(p)), check: rat(times(p[0], p[1])),
+              why: intWhy(p),
               distractors: wrongs(p, [1, 4, 2, 3]),
             },
             {
@@ -289,7 +308,7 @@ export default {
             {
               label: '(a)', marks: 1,
               prompt: 'Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.',
-              answer: rat(prod(xs)), check: rat(change), distractors: a,
+              answer: rat(prod(xs)), check: rat(change), why: intWhy(xs), distractors: a,
             },
             {
               label: '(b)', marks: 2,

@@ -363,7 +363,9 @@ export function computeNodeSummaries(rows, { now, config = defaultConfig } = {})
   const probeCounts = new Map();
   const showings = new Map();
 
-  for (const row of sortRows(rows || [])) {
+  for (const stored of sortRows(rows || [])) {
+    // A 'close' answer (one small slip from right) counts as a miss in mastery; reports show it apart.
+    const row = stored.result === 'close' ? { ...stored, result: 'wrong' } : stored;
     // An answer with an effective time after now counts at now, never dropped.
     let t = effectiveAnswerTime(row);
     if (t > nowMs) t = nowMs;

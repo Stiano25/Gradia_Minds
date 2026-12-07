@@ -18,6 +18,19 @@ function pickRatio(rng, k, max) {
   }
 }
 const sum = (xs) => xs.reduce((s, x) => s + x, 0);
+// Number-filled why lines for s1 (add the ratio numbers), s2 (one part) and s3 (each share), from the question's own numbers.
+const ratioWhy = (rs, T, steps) => {
+  const parts = sum(rs);
+  const one = T / parts;
+  const all = {
+    [`${N}/s1`]: `You added the ratio numbers: ${rs.join(' + ')} = ${parts} parts.`,
+    [`${N}/s2`]: `You divided ${T} by ${parts}: one part is ${one}.`,
+    [`${N}/s3`]: `You multiplied one part by each number: ${rs.map((r) => `${r} x ${one} = ${r * one}`).join(' and ')}.`,
+  };
+  const out = {};
+  for (const s of steps) out[`${N}/${s}`] = all[`${N}/${s}`];
+  return out;
+};
 
 // Wrong lists (one box per share, always the same length as the answer), from named mistakes.
 function wrongLists(T, rs, order) {
@@ -75,7 +88,7 @@ const sharesCheck = (T, rs) => list(...rs.map((r) => rat((T * r) / sum(rs)))); /
 const numAnswer = (T, rs, mult) => rat(mult * (T / sum(rs)));
 const numCheck = (T, rs, mult) => rat((T * mult) / sum(rs));
 
-export default {
+const node = {
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`, `${N}/s4`],
   mistakes: {
@@ -342,3 +355,32 @@ export default {
     },
   ],
 };
+
+// Add the number-filled why lines to each template whose numbers allow a true line.
+const RATIO_WHY = {
+  [`${N}/t-easy-share-two`]: ['s1', 's2', 's3'],
+  [`${N}/t-easy-divide-two`]: ['s1', 's2', 's3'],
+  [`${N}/t-easy-money-share`]: ['s1', 's2', 's3'],
+  [`${N}/t-easy-for-every`]: ['s1', 's2', 's3'],
+  [`${N}/t-std-three-way`]: ['s1', 's2', 's3'],
+  [`${N}/t-std-larger-share`]: ['s1', 's2'],
+  [`${N}/t-std-how-much-more`]: ['s1', 's2'],
+  [`${N}/t-std-paint`]: ['s1', 's2'],
+  [`${N}/t-std-farm`]: ['s1', 's2', 's3'],
+  [`${N}/t-exam-three-share`]: ['s1', 's2', 's3'],
+  [`${N}/t-exam-school`]: ['s1', 's2'],
+  [`${N}/t-exam-maize-more`]: ['s1', 's2', 's3'],
+  [`${N}/t-exam-livestock`]: ['s1', 's2'],
+};
+for (const tpl of node.templates) {
+  const steps = RATIO_WHY[tpl.id];
+  if (!steps) continue;
+  const build = tpl.build;
+  tpl.build = (params) => {
+    const out = build(params);
+    out.parts[0].why = ratioWhy(params.rs, params.T, steps);
+    return out;
+  };
+}
+
+export default node;

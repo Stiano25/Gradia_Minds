@@ -1,0 +1,385 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "2 + (−5)"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Tap the number you start with.",
+   "big": [
+    [
+     {
+      "t": "2",
+      "role": "start",
+      "id": "st"
+     },
+     {
+      "t": " + (−5)"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "start",
+    "done": "2 is where you start. Put a dot on 2 on the number line."
+   }
+  },
+  {
+   "instruction": "Tap the number you add.",
+   "big": [
+    [
+     {
+      "t": "2 + "
+     },
+     {
+      "t": "(−5)",
+      "role": "move",
+      "id": "mv"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "move",
+    "done": "(−5) is the move. Its sign gives the direction. Its size gives the steps."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "The move is (−5). Which way do you go?",
+    "choices": [
+     {
+      "t": "Left, 5 steps",
+      "ok": true,
+      "why": "Yes. A minus move goes left. The size 5 is the steps."
+     },
+     {
+      "t": "Right, 5 steps",
+      "why": "Right is for a plus move."
+     },
+     {
+      "t": "Stay where you are",
+      "why": "The move is not 0. You must go 5 steps."
+     }
+    ]
+   },
+   "big": [
+    [
+     {
+      "t": "−4  −3  −2  −1  0  1  2  3  4"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Think before counting.",
+   "check": {
+    "question": "Start at 2 and move left. Will you land on a bigger or smaller number than 2?",
+    "choices": [
+     {
+      "t": "Smaller",
+      "ok": true,
+      "why": "Moving left always gives a smaller number."
+     },
+     {
+      "t": "Bigger",
+      "why": "Bigger numbers are to the right."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Press the buttons to jump along the line.",
+   "reveal": [
+    {
+     "button": "Jump 1",
+     "rows": [
+      [
+       {
+        "t": "2 → 1"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Jumps 2 and 3",
+     "rows": [
+      [
+       {
+        "t": "1 → 0 → −1"
+       }
+      ]
+     ],
+     "lines": [
+      "Keep going past zero to the negative side."
+     ]
+    },
+    {
+     "button": "Jumps 4 and 5",
+     "rows": [
+      [
+       {
+        "t": "−1 → −2 → −3"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Read the landing",
+     "rows": [
+      [
+       {
+        "t": "2 + (−5) = −3"
+       }
+      ]
+     ],
+     "lines": [
+      "5 jumps left from 2 lands on −3."
+     ]
+    }
+   ],
+   "big": [
+    [
+     {
+      "t": "2 + (−5)"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Count jumps, not dots.",
+   "check": {
+    "question": "We started on 2 and ended on −3. How many jumps were there?",
+    "choices": [
+     {
+      "t": "5",
+      "ok": true,
+      "why": "Yes. 5 jumps. The dot you start on is not a jump."
+     },
+     {
+      "t": "6",
+      "why": "That counts the dots: 2, 1, 0, −1, −2, −3. Count the jumps instead."
+     },
+     {
+      "t": "3",
+      "why": "The move is −5. That is 5 jumps."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Try one yourself.",
+   "check": {
+    "question": "Start at −2 and add 4. Where do you land?",
+    "choices": [
+     {
+      "t": "2",
+      "ok": true,
+      "why": "4 jumps right from −2: −1, 0, 1, 2."
+     },
+     {
+      "t": "−6",
+      "why": "That moves left. A plus move goes right."
+     },
+     {
+      "t": "6",
+      "why": "The start is −2, on the left of 0. Do not drop the minus."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Here is the rule. Press the buttons.",
+   "reveal": [
+    {
+     "button": "Step 1",
+     "rows": [
+      [
+       {
+        "t": "Put a dot on the first number."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Step 2",
+     "rows": [
+      [
+       {
+        "t": "Plus moves right. Minus moves left."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Step 3",
+     "rows": [
+      [
+       {
+        "t": "Count the jumps. Read where you land."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Adding can make smaller.",
+   "check": {
+    "question": "Is 2 + (−5) bigger than 2?",
+    "choices": [
+     {
+      "t": "No. Adding a negative moves you left.",
+      "ok": true,
+      "why": "Yes. You moved left, so the answer is less than 2."
+     },
+     {
+      "t": "Yes, adding always makes bigger.",
+      "why": "That is true only when you add a positive. A negative move goes left."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "2 + (−5) = 3",
+    "note": "3 is bigger than 2, but you moved left. The 5 steps carry you past 0."
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Someone says (−5) + 3 = −8. What went wrong?",
+    "choices": [
+     {
+      "t": "They moved left for +3",
+      "ok": true,
+      "why": "+3 moves right: −5 → −4 → −3 → −2."
+     },
+     {
+      "t": "They started on the right of 0",
+      "why": "They started on −5 on the left, which is correct. The move was wrong."
+     },
+     {
+      "t": "They counted the dot",
+      "why": "That would give −3, not −8."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Work out (−5) + 3. Press the buttons.",
+   "reveal": [
+    {
+     "button": "Dot and direction",
+     "rows": [
+      [
+       {
+        "t": "Dot on −5. Plus: move right."
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Jump 3 times",
+     "rows": [
+      [
+       {
+        "t": "−5 → −4 → −3 → −2"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Read the landing",
+     "rows": [
+      [
+       {
+        "t": "(−5) + 3 = −2"
+       }
+      ]
+     ]
+    }
+   ],
+   "big": [
+    [
+     {
+      "t": "(−5) + 3"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Two minus signs.",
+   "check": {
+    "question": "What is (−4) + (−3)?",
+    "choices": [
+     {
+      "t": "−7",
+      "ok": true,
+      "why": "Start at −4 and move left 3: −5, −6, −7."
+     },
+     {
+      "t": "7",
+      "why": "−4 is left of 0. Do not drop the minus."
+     },
+     {
+      "t": "−1",
+      "why": "That moves right. A minus move goes left."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "A word question.",
+   "check": {
+    "question": "Imagine the temperature is −6 °C and rises by 4 degrees. What is it now?",
+    "choices": [
+     {
+      "t": "−2 °C",
+      "ok": true,
+      "why": "A rise is +4, so move right 4 from −6."
+     },
+     {
+      "t": "−10 °C",
+      "why": "That is a fall. A rise goes right."
+     },
+     {
+      "t": "2 °C",
+      "why": "Move 4 steps from −6. You do not reach 2."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Last check.",
+   "check": {
+    "question": "Which sentence is true?",
+    "choices": [
+     {
+      "t": "Add a negative number: move left.",
+      "ok": true,
+      "why": "Yes. A minus move goes left, so the number gets smaller."
+     },
+     {
+      "t": "Add a negative number: move right.",
+      "why": "Right is for adding a positive."
+     },
+     {
+      "t": "The answer is always positive.",
+      "why": "Moving left can take you below zero."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Work out the sum. Type your answer with its sign.",
+ "weDoInstructions": [
+  "Work out the sum. Think about the direction.",
+  "Work out the sum. Count the jumps.",
+  "Work out the sum. Mind the first sign."
+ ]
+}

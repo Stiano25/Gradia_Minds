@@ -1,0 +1,32 @@
+<style>
+/* ===== section 4: how they connect ===== */
+.board.s4 .head p{max-width:760px}
+.pr2{position:absolute;left:0;right:0;top:222px;z-index:6}
+.pr2t{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 32px;scrollbar-width:none;scroll-padding:0 16px}
+.pr2t::-webkit-scrollbar{display:none}
+.pr2i{flex:0 0 calc(100% - 44px);scroll-snap-align:start;min-width:0;position:relative}
+.pr2 .s2,.pr2 .p3{position:relative;left:auto;right:auto;top:auto;width:auto;height:auto}
+.pr2 .p3 .p3c{height:100%}
+.pr2d{display:flex;gap:6px;justify-content:center;margin-top:-12px}
+.pr2d i{width:8px;height:8px;border-radius:4px;background:var(--g200);transition:width .3s,background .3s}
+.pr2d i.on{width:22px;background:var(--green)}
+.p3.strip{height:auto}
+.stp3{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px 12px 12px;border-radius:20px;background:radial-gradient(120% 140% at 0 0,#FFE27A,#FFC81E 55%,#F5B800);color:var(--ink);text-align:left;box-shadow:0 14px 28px rgba(200,140,0,.28);font:inherit}
+.stp3 .pai{background:var(--ink);color:var(--yellow);width:38px;height:38px;font-size:19px}
+.stp3 .st{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.stp3 b{font:800 18px 'Encode Sans',sans-serif}.stp3 small{font-size:12px;font-weight:600;color:rgba(20,17,31,.65)}
+.stp3>.lu{font-size:22px}
+.sheet{position:absolute;inset:0;z-index:25}
+.shb{position:absolute;inset:0;background:rgba(20,17,31,.4);animation:fin .3s both}
+.shp{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 28px;background:#fff;border-radius:28px 28px 0 0;animation:shup .45s cubic-bezier(.2,.9,.3,1) both}
+.shp .p3c{height:auto;min-height:330px}
+.shg{display:block;width:44px;height:5px;border-radius:3px;background:var(--g200);margin:0 auto 12px}
+.sheet .grain{opacity:.18;mix-blend-mode:multiply}
+@keyframes shup{from{transform:translateY(100%)}}
+.arr4.chain .wb{animation:up .7s 1.6s cubic-bezier(.2,.8,.3,1) both}
+.arr4.chain .p3{animation:slin .7s 2.1s cubic-bezier(.2,.8,.3,1) both}
+.ph.arr4.chain .p3{animation-name:up}
+.arr4.together .wb,.arr4.together .p3{animation:up .7s 1.3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes slin{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+.pk4{margin-left:auto}
+</style>
