@@ -104,7 +104,6 @@
 .lp-sk-les { height: 78px; border-radius: 20px; }
 .lp-sti { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; }
 .lp-sti svg { width: 30px; height: 30px; }
-  background-image: radial-gradient(rgba(3, 138, 67, .1) 1.2px, transparent 1.5px); background-size: 20px 20px; }
 .lp-btn, .lp-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 16px; font: 700 16px 'Encode Sans', sans-serif; letter-spacing: -.01em; transition: transform .15s cubic-bezier(.3, 1.6, .5, 1); }
 .lp-btn { background: var(--ink); color: #fff; box-shadow: 0 5px 0 #000, 0 14px 24px rgba(20, 17, 31, .25); }
 .lp-btn svg { width: 19px; height: 19px; color: var(--yellow); }
