@@ -561,6 +561,7 @@ class ApiClient {
       }),
     getProgressReport: () => this.request<LearnerProgressReport>('/learner/progress-report'),
     getNextTask: () => this.request<unknown>('/learner/next-task'),
+    getReviewPicks: () => this.request<{ nodeId: string; band: 'easy' | 'standard' | 'exam' }[]>('/learner/review-picks'),
     getLessonCatalog: () => this.request<LearnerLessonCatalog>('/learner/lesson-catalog'),
     getNodeCatalog: () => this.request<LearnerNodeCatalog>('/learner/lesson-catalog'),
     recordLessonSelection: (body: { lessonId: string; destinationLessonId?: string; decision: 'open' | 'start_anyway' | 'do_first'; selectedGrade: string }) =>
