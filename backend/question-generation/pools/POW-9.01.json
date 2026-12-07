@@ -1,0 +1,1473 @@
+{
+  "nodeId": "POW-9.01",
+  "seed": 822777564,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.01/s1",
+    "POW-9.01/s2",
+    "POW-9.01/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.01/m1",
+      "did": "multiplied the base by the index (7 × 3)",
+      "step": "POW-9.01/s1",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7."
+    },
+    {
+      "id": "POW-9.01/m2",
+      "did": "stopped after the square",
+      "step": "POW-9.01/s3",
+      "reveals": [
+        "POW-7.01"
+      ],
+      "feedback": "49 is 7². A cube needs one more 7. Multiply 49 by 7."
+    },
+    {
+      "id": "POW-9.01/m3",
+      "did": "multiplied the square by itself (49 × 49)",
+      "step": "POW-9.01/s3",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7."
+    },
+    {
+      "id": "POW-9.01/m4",
+      "did": "added the base and the index (7 + 3)",
+      "step": "POW-9.01/s1",
+      "reveals": [
+        "POW-9.03"
+      ],
+      "feedback": "The small 3 counts how many 7s to multiply. Write them out."
+    },
+    {
+      "id": "POW-9.01/m5",
+      "did": "added the number of boxes instead of multiplying",
+      "step": "POW-9.01/s3",
+      "reveals": [
+        "ROOT-multiplication-as-repeated-addition"
+      ],
+      "feedback": "Several boxes of the same size means the volume is repeated. Multiply, do not add."
+    },
+    {
+      "id": "POW-9.01/m6",
+      "did": "multiplied the edge by the number of boxes before cubing",
+      "step": "POW-9.01/s1",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "The edge of each box stays the same. Cube the edge once, then multiply by the number of boxes."
+    },
+    {
+      "id": "POW-9.01/m7",
+      "did": "cubed the number in front as well, (2x)³",
+      "step": "POW-9.01/s1",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "Only x is cubed. Work out x³ first, then multiply by the number in front."
+    },
+    {
+      "id": "POW-9.01/m8",
+      "did": "cubed the difference of the edges",
+      "step": "POW-9.01/s1",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "Find each volume first. Then subtract the volumes, not the edges."
+    },
+    {
+      "id": "POW-9.01/m9",
+      "did": "added the volumes instead of subtracting",
+      "step": "POW-9.01/s3",
+      "reveals": [
+        "ROOT-add-and-subtract-whole-numbers"
+      ],
+      "feedback": "\"How many more\" means subtract the smaller volume from the bigger."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.01/q01",
+      "nodeId": "POW-9.01",
+      "band": "easy",
+      "templateId": "POW-9.01/t-easy-work-out",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "n": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 8^3.",
+          "why": {
+            "POW-9.01/s1": "You wrote 8 three times: 8 × 8 × 8, not 8 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 8 × 8 = 64.",
+            "POW-9.01/s3": "You multiplied by 8 once more: 64 × 8 = 512."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 512,
+              "d": 1
+            },
+            "display": "512",
+            "display_sup": "512"
+          },
+          "accepted": [
+            "512",
+            "512.0",
+            "+512",
+            "512.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4096,
+                "d": 1
+              },
+              "display": "4096",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q02",
+      "nodeId": "POW-9.01",
+      "band": "easy",
+      "templateId": "POW-9.01/t-easy-cube-of",
+      "kind": "plain",
+      "wording": "Find the cube of",
+      "context": null,
+      "params": {
+        "n": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the cube of 6.",
+          "why": {
+            "POW-9.01/s1": "You wrote 6 three times: 6 × 6 × 6, not 6 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 6 × 6 = 36.",
+            "POW-9.01/s3": "You multiplied by 6 once more: 36 × 6 = 216."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 216,
+              "d": 1
+            },
+            "display": "216",
+            "display_sup": "216"
+          },
+          "accepted": [
+            "216",
+            "216.0",
+            "+216",
+            "216.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1296,
+                "d": 1
+              },
+              "display": "1296",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q03",
+      "nodeId": "POW-9.01",
+      "band": "easy",
+      "templateId": "POW-9.01/t-easy-write-out",
+      "kind": "plain",
+      "wording": "Write as a number",
+      "context": null,
+      "params": {
+        "n": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 5 × 5 × 5 as a number.",
+          "why": {
+            "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+            "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 125,
+              "d": 1
+            },
+            "display": "125",
+            "display_sup": "125"
+          },
+          "accepted": [
+            "125",
+            "125.0",
+            "+125",
+            "125.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 625,
+                "d": 1
+              },
+              "display": "625",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q04",
+      "nodeId": "POW-9.01",
+      "band": "easy",
+      "templateId": "POW-9.01/t-easy-box-word",
+      "kind": "word",
+      "wording": "Find the volume",
+      "context": "small-box",
+      "params": {
+        "n": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a cube-shaped box has edges of 4 cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)",
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q05",
+      "nodeId": "POW-9.01",
+      "band": "standard",
+      "templateId": "POW-9.01/t-std-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "n": 11
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate 11^3.",
+          "why": {
+            "POW-9.01/s1": "You wrote 11 three times: 11 × 11 × 11, not 11 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 11 × 11 = 121.",
+            "POW-9.01/s3": "You multiplied by 11 once more: 121 × 11 = 1331."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1331,
+              "d": 1
+            },
+            "display": "1331",
+            "display_sup": "1331"
+          },
+          "accepted": [
+            "1331",
+            "1331.0",
+            "+1331",
+            "1331.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 33,
+                "d": 1
+              },
+              "display": "33",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 121,
+                "d": 1
+              },
+              "display": "121",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14641,
+                "d": 1
+              },
+              "display": "14641",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q06",
+      "nodeId": "POW-9.01",
+      "band": "standard",
+      "templateId": "POW-9.01/t-std-decimal",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "k": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate 0.5^3.",
+          "why": {
+            "POW-9.01/s1": "You wrote 0.5 three times: 0.5 × 0.5 × 0.5, not 0.5 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 0.5 × 0.5 = 0.25.",
+            "POW-9.01/s3": "You multiplied by 0.5 once more: 0.25 × 0.5 = 0.125."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 8
+            },
+            "display": "0.125",
+            "display_sup": "0.125"
+          },
+          "accepted": [
+            "1/8",
+            "0.125",
+            "0.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 2
+              },
+              "display": "1.5",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "0.25",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 16
+              },
+              "display": "0.0625",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 2
+              },
+              "display": "3.5",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q07",
+      "nodeId": "POW-9.01",
+      "band": "standard",
+      "templateId": "POW-9.01/t-std-substitute",
+      "kind": "plain",
+      "wording": "Find the value",
+      "context": null,
+      "params": {
+        "n": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the value of x^3 when x = 4.",
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q08",
+      "nodeId": "POW-9.01",
+      "band": "standard",
+      "templateId": "POW-9.01/t-std-tank-word",
+      "kind": "word",
+      "wording": "Find the volume",
+      "context": "water-tank",
+      "params": {
+        "n": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a cube-shaped water tank has edges of 4 m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)",
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 256,
+                "d": 1
+              },
+              "display": "256",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q09",
+      "nodeId": "POW-9.01",
+      "band": "standard",
+      "templateId": "POW-9.01/t-std-puzzle-word",
+      "kind": "word",
+      "wording": "How many small cubes",
+      "context": "cube-puzzle",
+      "params": {
+        "n": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "A cube puzzle is built from small cubes, 3 along each edge: 3 by 3 by 3. How many small cubes are there in all?",
+          "why": {
+            "POW-9.01/s1": "You wrote 3 three times: 3 × 3 × 3 = 27, not 3 × 3 = 9.",
+            "POW-9.01/s2": "You multiplied the first two: 3 × 3 = 9.",
+            "POW-9.01/s3": "You multiplied by 3 once more: 9 × 3 = 27."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 1
+            },
+            "display": "27",
+            "display_sup": "27"
+          },
+          "accepted": [
+            "27",
+            "27.0",
+            "+27",
+            "27.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81,
+                "d": 1
+              },
+              "display": "81",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.01/q10",
+      "nodeId": "POW-9.01",
+      "band": "exam",
+      "templateId": "POW-9.01/t-exam-boxes-packed",
+      "kind": "word",
+      "wording": "Find the volume, then the total",
+      "context": "packed-boxes",
+      "params": {
+        "n": 4,
+        "k": 5
+      },
+      "stem": "Imagine a cube-shaped box has edges of 4 cm.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the volume of one box in cm^3.",
+          "marks": 1,
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "5 of these boxes are packed together. Find the total volume of the 5 boxes in cm^3.",
+          "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You kept the edge 4 the same: one box is still 4 × 4 × 4 = 64.",
+            "POW-9.01/s3": "You used the volume of one box 5 times: 64 × 5 = 320."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 320,
+              "d": 1
+            },
+            "display": "320",
+            "display_sup": "320"
+          },
+          "accepted": [
+            "320",
+            "320.0",
+            "+320",
+            "320.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 69,
+                "d": 1
+              },
+              "display": "69",
+              "mistakeId": "POW-9.01/m5",
+              "reveals": [
+                "ROOT-multiplication-as-repeated-addition"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8000,
+                "d": 1
+              },
+              "display": "8000",
+              "mistakeId": "POW-9.01/m6",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.01/q11",
+      "nodeId": "POW-9.01",
+      "band": "exam",
+      "templateId": "POW-9.01/t-exam-crate-word",
+      "kind": "word",
+      "wording": "Find the area, then the volume",
+      "context": "crate",
+      "params": {
+        "n": 5
+      },
+      "stem": "Imagine a cube-shaped crate has edges of 5 m.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the area of the floor of the crate in m^2.",
+          "marks": 1,
+          "why": {
+            "POW-9.01/s1": "The floor uses 5 twice: 5 × 5 = 25, not 5 × 2.",
+            "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find the volume of the crate in m^3.",
+          "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You did not write the edges out again: the floor area 25 already used two of the 5s.",
+            "POW-9.01/s3": "You multiplied 25 by 5 once more: 25 × 5 = 125."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 125,
+              "d": 1
+            },
+            "display": "125",
+            "display_sup": "125"
+          },
+          "accepted": [
+            "125",
+            "125.0",
+            "+125",
+            "125.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 625,
+                "d": 1
+              },
+              "display": "625",
+              "mistakeId": "POW-9.01/m3",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.01/q12",
+      "nodeId": "POW-9.01",
+      "band": "exam",
+      "templateId": "POW-9.01/t-exam-dice-word",
+      "kind": "word",
+      "wording": "Find the volumes, then compare",
+      "context": "dice",
+      "params": {
+        "n": 6,
+        "m": 5
+      },
+      "stem": "Imagine a big dice has edges of 6 cm and a small dice has edges of 5 cm. Both are cubes.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the volume of the small dice in cm^3.",
+          "marks": 1,
+          "why": {
+            "POW-9.01/s1": "You wrote 5 three times: 5 × 5 × 5, not 5 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 5 × 5 = 25.",
+            "POW-9.01/s3": "You multiplied by 5 once more: 25 × 5 = 125."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 125,
+              "d": 1
+            },
+            "display": "125",
+            "display_sup": "125"
+          },
+          "accepted": [
+            "125",
+            "125.0",
+            "+125",
+            "125.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a). How many more cm^3 does the big dice hold than the small dice?",
+          "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You cubed each edge first: 6^3 = 216 and 5^3 = 125.",
+            "POW-9.01/s3": "You took the smaller volume away: 216 - 125 = 91."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 91,
+              "d": 1
+            },
+            "display": "91",
+            "display_sup": "91"
+          },
+          "accepted": [
+            "91",
+            "91.0",
+            "+91",
+            "91.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "POW-9.01/m8",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 341,
+                "d": 1
+              },
+              "display": "341",
+              "mistakeId": "POW-9.01/m9",
+              "reveals": [
+                "ROOT-add-and-subtract-whole-numbers"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.01/q13",
+      "nodeId": "POW-9.01",
+      "band": "exam",
+      "templateId": "POW-9.01/t-exam-coefficient",
+      "kind": "plain",
+      "wording": "Work out, then use it",
+      "context": null,
+      "params": {
+        "n": 4,
+        "c": 2
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 4^3.",
+          "marks": 1,
+          "why": {
+            "POW-9.01/s1": "You wrote 4 three times: 4 × 4 × 4, not 4 × 3.",
+            "POW-9.01/s2": "You multiplied the first two: 4 × 4 = 16.",
+            "POW-9.01/s3": "You multiplied by 4 once more: 16 × 4 = 64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "POW-9.01/m4",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find the value of 2x^3 when x = 4.",
+          "marks": 2,
+          "why": {
+            "POW-9.01/s1": "You cubed 4 only, then multiplied by 2: 64 × 2 = 128.",
+            "POW-9.01/s3": "You used the cube of 4 rather than cubing 8: 64 × 2 = 128."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 128,
+              "d": 1
+            },
+            "display": "128",
+            "display_sup": "128"
+          },
+          "accepted": [
+            "128",
+            "128.0",
+            "+128",
+            "128.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 512,
+                "d": 1
+              },
+              "display": "512",
+              "mistakeId": "POW-9.01/m7",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "POW-9.01/m1",
+              "reveals": [
+                "POW-9.03"
+              ],
+              "failingStep": "POW-9.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "POW-9.01/m2",
+              "reveals": [
+                "POW-7.01"
+              ],
+              "failingStep": "POW-9.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "@tap Just look. [[Tap]] the times sign.",
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "plain",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "2",
+      "role": "plain",
+      "id": "b"
+     },
+     {
+      "t": " × ",
+      "role": "times",
+      "id": "c"
+     },
+     {
+      "t": "(−4)",
+      "role": "plain",
+      "id": "d"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "times",
+    "done": "Hold that thought.",
+    "notes": [
+     "times: groups of"
+    ],
+    "say": "× means groups of.",
+    "wrong": "That is not the times sign."
+   }
+  },
+  {
+   "instruction": "@tap Guess first. [[Make]] 2 groups of −4.",
+   "big": [
+    [
+     {
+      "t": "2",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "groups",
+     "targets": [
+      "a"
+     ],
+     "side": "above",
+     "tilt": -5
+    },
+    {
+     "text": "in each group",
+     "targets": [
+      "b"
+     ],
+     "side": "below",
+     "tilt": 3,
+     "dist": 30
+    }
+   ],
+   "counters": {
+    "mode": "build",
+    "groups": 2,
+    "size": 4,
+    "sign": "neg",
+    "predict": [
+     "−8",
+     "8",
+     "−2"
+    ],
+    "locked": "Locked in. Now tap the group {2} times.",
+    "done": "−8. You called it!",
+    "wrong": "You guessed {g}. Count them: {total}.",
+    "note": {
+     "text": "2 × (−4) = −8",
+     "side": "below",
+     "tone": "green",
+     "tilt": -3,
+     "dist": 40
+    },
+    "full": "Full! 2 groups only."
+   }
+  },
+  {
+   "instruction": "@point You have KSh 3. [[Pick]] what comes first.",
+   "lines": [
+    "Then 2 bills of KSh 4 arrive."
+   ],
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "2",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "c"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "the 2 bills: 2 × (−4)",
+      "ok": true,
+      "why": "Yes. The bills are one lump of −8."
+     },
+     {
+      "t": "3 + 2",
+      "why": "3 is your money. 2 is how many bills."
+     },
+     {
+      "t": "3 − 4",
+      "why": "The 4 belongs to the 2 bills, not to the 3."
+     }
+    ]
+   },
+   "rule": {
+    "text": "× and ÷ first,\nthen + and −",
+    "say": "Lumps first. You found it."
+   }
+  },
+  {
+   "instruction": "@point The lump. [[Pick]] its value.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "plain",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "2",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "c"
+     }
+    ]
+   ],
+   "highlights": [
+    {
+     "targets": [
+      "b",
+      "c"
+     ]
+    }
+   ],
+   "check": {
+    "question": "2 × (−4) = ?",
+    "choices": [
+     {
+      "t": "−8",
+      "ok": true,
+      "why": "Yes. 2 groups of −4 make −8."
+     },
+     {
+      "t": "8",
+      "why": "Different signs give minus: −8."
+     },
+     {
+      "t": "−2",
+      "why": "That adds 2 and −4. The lump is times."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Write it again. [[Pick]] the answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "(−8)",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "notes": [
+    {
+     "text": "the lump",
+     "targets": [
+      "b"
+     ],
+     "side": "above",
+     "tilt": -4,
+     "tone": "green"
+    }
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−5",
+      "ok": true,
+      "why": "Yes. 8 is bigger and it is minus."
+     },
+     {
+      "t": "5",
+      "why": "The bigger size, 8, is minus. So the answer is minus."
+     },
+     {
+      "t": "−11",
+      "why": "3 and −8 have different signs. Take away."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Brackets. [[Pick]] what goes first.",
+   "big": [
+    [
+     {
+      "t": "(7 − 10)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "7 − 10 in the brackets",
+      "ok": true,
+      "why": "Yes. Brackets are one lump. Work them first."
+     },
+     {
+      "t": "× (−4)",
+      "why": "The brackets come before the times."
+     }
+    ]
+   },
+   "rule": {
+    "text": "brackets first,\nthen × and ÷,\nthen + and −",
+    "say": "That is the whole order."
+   }
+  },
+  {
+   "instruction": "@point Inside the brackets. [[Pick]].",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "7",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "10",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−3",
+      "ok": true,
+      "why": "Yes. 10 is bigger and it has the minus."
+     },
+     {
+      "t": "3",
+      "why": "10 is the bigger size, and it is minus."
+     },
+     {
+      "t": "17",
+      "why": "7 and 10 have different signs. Take away."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Now the times. [[Pick]] the answer.",
+   "big": [
+    [
+     {
+      "t": "(−3)",
+      "role": "num",
+      "id": "a",
+      "tone": "green"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "b"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "12",
+      "ok": true,
+      "why": "Yes. Same signs give plus."
+     },
+     {
+      "t": "−12",
+      "why": "Same signs give plus."
+     },
+     {
+      "t": "−7",
+      "why": "That is adding. This one is times."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Only plus and minus. [[Pick]] the answer.",
+   "big": [
+    [
+     {
+      "t": "6",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "8",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "5",
+      "role": "num",
+      "id": "c"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "3",
+      "ok": true,
+      "why": "Yes. Left to right: 6 − 8 = −2, then −2 + 5 = 3."
+     },
+     {
+      "t": "−7",
+      "why": "Plus and minus go left to right. Start with 6 − 8."
+     },
+     {
+      "t": "19",
+      "why": "Different signs take away. Do not add all sizes."
+     }
+    ]
+   },
+   "rule": {
+    "text": "only + and −:\nleft to right",
+    "say": "No × or ÷? Go left to right."
+   }
+  },
+  {
+   "instruction": "@point Two lumps. [[Pick]] how many go first.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−18)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "3",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "5",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "d"
+     }
+    ]
+   ],
+   "highlights": [
+    {
+     "targets": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "targets": [
+      "c",
+      "d"
+     ]
+    }
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "two: ÷ and ×",
+      "ok": true,
+      "why": "Yes. Both ÷ and × go before +."
+     },
+     {
+      "t": "one",
+      "why": "÷ and × both go before +. That is two."
+     },
+     {
+      "t": "none",
+      "why": "× and ÷ always come before +."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] both lump answers.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "(−18)",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " ÷ "
+     },
+     {
+      "t": "3",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "5",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−2)",
+      "role": "num",
+      "id": "d"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−6 and −10",
+      "ok": true,
+      "why": "Yes. −18 ÷ 3 = −6 and 5 × (−2) = −10."
+     },
+     {
+      "t": "6 and 10",
+      "why": "Each lump has different signs. Each is minus."
+     },
+     {
+      "t": "−6 and 10",
+      "why": "5 × (−2) has different signs. It is −10."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Now finish it. [[Pick]] the answer.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "−6",
+      "role": "num",
+      "id": "a",
+      "tone": "green"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "(−10)",
+      "role": "num",
+      "id": "b",
+      "tone": "green"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "−16",
+      "ok": true,
+      "why": "Yes. Same signs: add sizes, keep minus."
+     },
+     {
+      "t": "16",
+      "why": "Both are minus, so the answer is minus."
+     },
+     {
+      "t": "−4",
+      "why": "That takes away. Both signs match, so add."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "@point Is Brian right? [[Pick]] one.",
+   "check": {
+    "question": "Brian wrote 3 + 2 × (−4) = −20.",
+    "choices": [
+     {
+      "t": "Right",
+      "why": "2 × (−4) comes first. He did 3 + 2 first."
+     },
+     {
+      "t": "Wrong",
+      "ok": true,
+      "why": "Yes. × goes first, so the answer is −5."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "3 + 2 = 5, then 5 × (−4) = −20",
+    "note": "× goes first: 3 + (−8) = −5."
+   }
+  },
+  {
+   "instruction": "@point [[Pick]] what Brian missed.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "2",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−20",
+      "role": "num",
+      "id": "r",
+      "tone": "red"
+     }
+    ]
+   ],
+   "check": {
+    "choices": [
+     {
+      "t": "× goes before +",
+      "ok": true,
+      "why": "Yes. He did 3 + 2 first."
+     },
+     {
+      "t": "he added all the sizes",
+      "why": "That gives 9. He got −20."
+     },
+     {
+      "t": "his times was wrong",
+      "why": "5 × (−4) is −20. The order was wrong."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Stage done. Here is what you found.",
+   "size": "sm",
+   "big": [
+    [
+     {
+      "t": "3",
+      "role": "num",
+      "id": "a"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "2",
+      "role": "num",
+      "id": "b"
+     },
+     {
+      "t": " × ",
+      "role": "num",
+      "id": "c"
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "d"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "−5",
+      "role": "num",
+      "id": "r"
+     }
+    ],
+    [
+     {
+      "t": "(7 − 10)",
+      "role": "num",
+      "id": "e"
+     },
+     {
+      "t": " × "
+     },
+     {
+      "t": "(−4)",
+      "role": "num",
+      "id": "f"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "12",
+      "role": "num",
+      "id": "s"
+     }
+    ],
+    [
+     {
+      "t": "6",
+      "role": "num",
+      "id": "g"
+     },
+     {
+      "t": " − "
+     },
+     {
+      "t": "8",
+      "role": "num",
+      "id": "h"
+     },
+     {
+      "t": " + "
+     },
+     {
+      "t": "5",
+      "role": "num",
+      "id": "i"
+     },
+     {
+      "t": " = "
+     },
+     {
+      "t": "3",
+      "role": "num",
+      "id": "t"
+     }
+    ]
+   ],
+   "recap": [
+    {
+     "text": "× goes first",
+     "targets": [
+      "c"
+     ],
+     "highlight": [
+      "b",
+      "c",
+      "d"
+     ],
+     "side": "above",
+     "tilt": -3
+    },
+    {
+     "text": "brackets go first",
+     "targets": [
+      "e"
+     ],
+     "tone": "green",
+     "side": "above",
+     "tilt": 2,
+     "show": 1
+    },
+    {
+     "text": "only + −: left to right",
+     "targets": [
+      "t"
+     ],
+     "highlight": [
+      "g",
+      "h",
+      "i",
+      "t"
+     ],
+     "tone": "green",
+     "side": "above",
+     "tilt": -2,
+     "show": 2
+    }
+   ]
+  }
+ ],
+ "youDoInstruction": "@tap [[Underline]] × first. Type your answer with its sign.",
+ "weDoInstructions": [
+  "@tap [[Underline]] the × first.",
+  "@tap Brackets first. [[Work]] inside.",
+  "@tap Two lumps. [[Work out]] both first."
+ ]
+}

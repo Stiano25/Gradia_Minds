@@ -1,0 +1,38 @@
+import type { ReactNode } from 'react'
+
+/** Superscript characters that prettyPowers produces. They stay attached to the digits they raise. */
+const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼ⁿⁱ'
+
+/**
+ * A number run: optional sign right next to the digits, digits with decimal points or commas,
+ * an optional fraction part (3/4) and any superscript power. "5." at the end of a sentence keeps its full stop in Caveat.
+ */
+const NUMBER_RUN = new RegExp(`(?:(?<![A-Za-z0-9])[\\u2212+-](?=\\d))?\\d+(?:[.,]\\d+)*(?:\\/\\d+)?[${SUPS}]*`, 'g')
+
+/**
+ * Handwritten text keeps Caveat for words, but every number is set in Lexend so digits stay easy to read.
+ * Returns the text as nodes: plain strings for words, <span class="tl-dg"> for number runs.
+ */
+export function splitDigits(text: string, className = 'tl-dg'): ReactNode[] {
+  if (!text) return []
+  const out: ReactNode[] = []
+  let at = 0
+  let k = 0
+  for (const m of text.matchAll(NUMBER_RUN)) {
+    const i = m.index ?? 0
+    if (i > at) out.push(text.slice(at, i))
+    out.push(
+      <span key={k++} className={className}>
+        {m[0]}
+      </span>
+    )
+    at = i + m[0].length
+  }
+  if (at < text.length) out.push(text.slice(at))
+  return out
+}
+
+/** Handwritten words with Lexend numbers. Use anywhere Caveat text is shown. */
+export function Hand({ text, className }: { text: string; className?: string }) {
+  return <>{splitDigits(text, className)}</>
+}

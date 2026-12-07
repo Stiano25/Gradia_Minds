@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.03 · Hard prerequisites: POW-7.01 (sq
 **Why this node:** squares and cubes were two special cases. Here the idea is general: the index counts how many times the base is multiplied. The famous wrong answer is 3⁵ = 15 (base times index). It feeds all the index laws (9.04 to 9.06) and the zero, negative and fractional indices after them.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.03/s1 | Find the repeated factor: this is the base | ROOT-multiplication-as-repeated-addition |
-| POW-9.03/s2 | Count how many times it is written: this is the index | POW-7.01 |
-| POW-9.03/s3 | Write the base with the index as a small raised number (base^index); write each different factor as its own power | POW-9.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.03/s1 | Find the repeated factor: this is the base | ROOT-multiplication-as-repeated-addition | You found the factor that repeats. |
+| POW-9.03/s2 | Count how many times it is written: this is the index | POW-7.01 | You counted how many times it is written. |
+| POW-9.03/s3 | Write the base with the index as a small raised number (base^index); write each different factor as its own power | POW-9.01 | You wrote the base with the count raised above it. |
 
 ## I do
 **Example A (plain): Write 2 × 2 × 2 × 2 as a power.**
@@ -29,9 +29,9 @@ Family: Powers and roots (POW) · Level 9.03 · Hard prerequisites: POW-7.01 (sq
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. 10 × 10 × 10 × 10 (s2) → count the 10s: there are 4 → **10^4** (= 10 000).
-2. m × m × m × n × n (s1, s3) → two bases, m three times and n twice → **m^3 n^2**.
-3. 0.5 × 0.5 × 0.5 (s3) → base 0.5, three of them → **0.5^3** (= 0.125).
+1. 10 × 10 × 10 × 10 → (s2) count the 10s: there are 4 → **10^4** (= 10 000).
+2. m × m × m × n × n → (s1, s3) two bases, m three times and n twice → **m^3 n^2**.
+3. 2 × 2 × 2 × 5 × 5 → (s3) two bases, 2 three times and 5 twice → **2^3 × 5^2** (= 8 × 25 = 200).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -83,8 +83,9 @@ Kenya-ambitious: Imagine each mobile-money message is forwarded to 2 people, dou
 3^4 != 243
 35 != 243
 10^4 = 10000
-0.5^3 = 0.125
-0.5*0.5*0.5 = 0.125
+2^3*5^2 = 200
+8*25 = 200
+2*2*2*5*5 = 200
 4^3 = 64
 5^4 = 625
 2^2*5^4 = 2500

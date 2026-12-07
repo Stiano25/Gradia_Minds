@@ -10,17 +10,20 @@
     {
       "id": "INT-9.02/s1",
       "label": "Multiply the sizes, ignoring signs",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the sizes, ignoring the signs."
     },
     {
       "id": "INT-9.02/s2",
       "label": "Decide the sign: same signs give +, different signs give −",
-      "prereq": null
+      "prereq": null,
+      "why": "You chose the right sign for the answer."
     },
     {
       "id": "INT-9.02/s3",
       "label": "Write the answer with its sign",
-      "prereq": "INT-9.01"
+      "prereq": "INT-9.01",
+      "why": "You wrote the answer with its sign."
     }
   ],
   "iDo": {
@@ -1135,6 +1138,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 5 = 25.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "5",
@@ -1180,6 +1187,10 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 8 = 24.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "3",
@@ -1227,6 +1238,10 @@
           "−28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 4 = 28.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "7",
@@ -1272,6 +1287,10 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 2 = 10.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "5",
@@ -1317,6 +1336,10 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 8 = 32.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "4",
@@ -1362,6 +1385,10 @@
           "49.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 7 = 49.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "7",
@@ -1408,6 +1435,10 @@
           "−24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 8 = 24.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "3",
@@ -1455,6 +1486,10 @@
           "−28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 4 = 28.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "7",
@@ -1502,6 +1537,10 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 5 = 20.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "4",
@@ -1549,6 +1588,10 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 2 = 8.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "4",
@@ -1594,6 +1637,10 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 3 = 15.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "5",
@@ -1641,6 +1688,10 @@
           "−81.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 9 = 81.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "9",
@@ -1688,6 +1739,10 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 8 = 40.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "5",
@@ -1733,6 +1788,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 2 = 16.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "8",
@@ -1779,6 +1838,10 @@
           "−36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 4 = 36.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "9",
@@ -1826,6 +1889,10 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 5 = 35.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "7",
@@ -1873,6 +1940,10 @@
           "−24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 4 = 24.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "6",
@@ -1920,6 +1991,10 @@
           "−48.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 8 = 48.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "6",
@@ -1967,6 +2042,10 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 3 = 6.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "2",
@@ -2014,6 +2093,10 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 7 = 35.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "5",
@@ -2059,6 +2142,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 4 = 8.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "2",
@@ -2106,6 +2193,10 @@
           "−56.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 7 = 56.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "8",
@@ -2151,6 +2242,10 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 8 = 64.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "8",
@@ -2196,6 +2291,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 4 = 16.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "4",
@@ -2243,6 +2342,10 @@
           "−16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 4 = 16.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "4",
@@ -2290,6 +2393,10 @@
           "−27.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 3 = 27.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "9",
@@ -2337,6 +2444,10 @@
           "−72.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 8 = 72.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "9",
@@ -2384,6 +2495,10 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 3 = 18.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "6",
@@ -2431,6 +2546,10 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 7 = 21.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "3",
@@ -2478,6 +2597,10 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 6 = 18.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "3",
@@ -2525,6 +2648,10 @@
           "−32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 4 = 32.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "8",
@@ -2572,6 +2699,10 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 5 = 40.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "8",
@@ -2619,6 +2750,10 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 4 = 12.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "3",
@@ -2666,6 +2801,10 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 3 = 15.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "5",
@@ -2711,6 +2850,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 6 = 36.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "6",
@@ -2756,6 +2899,10 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 6 = 12.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "2",
@@ -2801,6 +2948,10 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 4 = 12.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "3",
@@ -2846,6 +2997,10 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 5 = 20.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "4",
@@ -2893,6 +3048,10 @@
           "−72.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 9 = 72.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "8",
@@ -2940,6 +3099,10 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 3 = 9.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "3",
@@ -2987,6 +3150,10 @@
           "−28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 4 = 28.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "7",
@@ -3032,6 +3199,10 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 5 = 40.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "8",
@@ -3076,6 +3247,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 5 = 25.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "5",
@@ -3123,6 +3298,10 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 9 = 18.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "2",
@@ -3168,6 +3347,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 3 = 6.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "2",
@@ -3214,6 +3397,10 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 2 = 10.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "5",
@@ -3261,6 +3448,10 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 5 = 30.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "6",
@@ -3306,6 +3497,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 2 = 4.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "2",
@@ -3350,6 +3545,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 2 = 6.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "3",
@@ -3395,6 +3594,10 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 6 = 30.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "5",
@@ -3442,6 +3645,10 @@
           "−54.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 9 = 54.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "6",
@@ -3489,6 +3696,10 @@
           "−56.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 8 = 56.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "7",
@@ -3536,6 +3747,10 @@
           "−36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 4 = 36.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "9",
@@ -3581,6 +3796,10 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 4 = 16.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-two-negatives",
         "numbers": [
           "4",
@@ -3628,6 +3847,10 @@
           "−16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 8 = 16.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "2",
@@ -3673,6 +3896,10 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 6 = 30.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "5",
@@ -3720,6 +3947,10 @@
           "−32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 8 = 32.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-one-negative",
         "numbers": [
           "4",
@@ -3767,6 +3998,10 @@
           "−56.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 7 = 56.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "8",
@@ -3814,6 +4049,10 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 3 = 21.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-no-multiply-sign",
         "numbers": [
           "7",
@@ -3861,6 +4100,10 @@
           "−45.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 9 = 45.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-easy-product-of",
         "numbers": [
           "5",
@@ -3910,6 +4153,10 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 7 = 35.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "5",
@@ -3957,6 +4204,10 @@
           "−21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 7 = 21.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "3",
@@ -4004,6 +4255,10 @@
           "−42.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 14 = 42.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "14",
@@ -4052,6 +4307,9 @@
           "48.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 4 x 3 = 48."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "4",
@@ -4100,6 +4358,10 @@
           "−75.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 15 = 75.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "15",
@@ -4148,6 +4410,10 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 15 x 8 = 120.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "15",
@@ -4193,6 +4459,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 5 x 4 = 60."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "3",
@@ -4239,6 +4508,10 @@
           "48.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 8 = 48.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "6",
@@ -4283,6 +4556,10 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 15 = 90.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "6",
@@ -4328,6 +4605,9 @@
           "80.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 4 x 4 = 80."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "5",
@@ -4376,6 +4656,10 @@
           "−78.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 13 = 78.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "6",
@@ -4423,6 +4707,10 @@
           "−76.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 19 = 76.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "19",
@@ -4473,6 +4761,10 @@
           "−70.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 14 = 70.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "14",
@@ -4523,6 +4815,10 @@
           "−54.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 18 = 54.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "18",
@@ -4573,6 +4869,10 @@
           "−144.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 16 x 9 = 144.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "16",
@@ -4620,6 +4920,10 @@
           "−68.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 17 = 68.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "17",
@@ -4668,6 +4972,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 2 x 3 = 30."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "5",
@@ -4714,6 +5021,10 @@
           "49.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 7 = 49.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "7",
@@ -4760,6 +5071,10 @@
           "−48.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 8 = 48.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "6",
@@ -4807,6 +5122,10 @@
           "−110.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 22 = 110.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "22",
@@ -4857,6 +5176,10 @@
           "−32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 8 = 32.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "4",
@@ -4904,6 +5227,10 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 6 = 12.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "2",
@@ -4949,6 +5276,10 @@
           "42.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 7 = 42.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "6",
@@ -4993,6 +5324,10 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 9 = 81.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "9",
@@ -5037,6 +5372,9 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 3 x 4 = 36."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "3",
@@ -5085,6 +5423,10 @@
           "−84.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 12 x 7 = 84.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "12",
@@ -5130,6 +5472,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 4 x 2 = 24."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "3",
@@ -5176,6 +5521,10 @@
           "54.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 6 = 54.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "9",
@@ -5222,6 +5571,10 @@
           "−48.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 12 = 48.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "12",
@@ -5272,6 +5625,10 @@
           "−51.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 17 = 51.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "17",
@@ -5322,6 +5679,10 @@
           "−18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 9 = 18.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "2",
@@ -5367,6 +5728,10 @@
           "63.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 9 = 63.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "7",
@@ -5413,6 +5778,10 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 3 = 15.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "5",
@@ -5458,6 +5827,9 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 4 x 2 = 16."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "2",
@@ -5506,6 +5878,10 @@
           "−90.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 18 = 90.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "18",
@@ -5556,6 +5932,10 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 5 = 20.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "4",
@@ -5603,6 +5983,10 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 5 = 30.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "6",
@@ -5648,6 +6032,9 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 4 x 5 = 100."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "5",
@@ -5696,6 +6083,10 @@
           "−84.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 14 = 84.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "14",
@@ -5744,6 +6135,10 @@
           "112.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 14 x 8 = 112.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "14",
@@ -5789,6 +6184,10 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 8 = 72.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "9",
@@ -5835,6 +6234,10 @@
           "−115.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 23 = 115.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "23",
@@ -5885,6 +6288,10 @@
           "−44.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 11 = 44.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "4",
@@ -5932,6 +6339,10 @@
           "−100.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 20 = 100.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "20",
@@ -5982,6 +6393,10 @@
           "−57.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 19 = 57.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "19",
@@ -6030,6 +6445,10 @@
           "56.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 8 = 56.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-big-two-negatives",
         "numbers": [
           "7",
@@ -6074,6 +6493,9 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 4 x 4 = 32."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "2",
@@ -6122,6 +6544,10 @@
           "−54.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 9 = 54.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "6",
@@ -6169,6 +6595,10 @@
           "−36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 12 = 36.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "3",
@@ -6216,6 +6646,10 @@
           "−98.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 14 x 7 = 98.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "14",
@@ -6261,6 +6695,10 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 12 x 6 = 72.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "12",
@@ -6308,6 +6746,10 @@
           "−64.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 16 = 64.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "16",
@@ -6358,6 +6800,10 @@
           "−135.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 15 x 9 = 135.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "15",
@@ -6403,6 +6849,9 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 3 x 2 = 18."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "3",
@@ -6451,6 +6900,10 @@
           "−69.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 3 x 23 = 69.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-debts",
         "numbers": [
           "23",
@@ -6499,6 +6952,9 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 2 x 3 = 12."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "2",
@@ -6545,6 +7001,10 @@
           "33.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 11 x 3 = 33.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "11",
@@ -6590,6 +7050,9 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 2 x 2 x 2 = 8."
+        },
         "templateId": "INT-9.02/t-std-three-factors",
         "numbers": [
           "2",
@@ -6638,6 +7101,10 @@
           "−64.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 16 x 4 = 64.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-two-digit",
         "numbers": [
           "16",
@@ -6685,6 +7152,10 @@
           "−36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 6 = 36.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-std-temperature",
         "numbers": [
           "6",
@@ -6734,6 +7205,10 @@
           "−70.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 14 x 5 = 70.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "14",
@@ -6828,6 +7303,10 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 5 = 30.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "4",
@@ -6927,6 +7406,10 @@
           "−54.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 6 = 54.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "9",
@@ -7019,6 +7502,10 @@
           "95.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 19 x 5 = 95.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-big-two-negatives",
         "numbers": [
           "19",
@@ -7063,6 +7550,10 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 12 x 6 = 72.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-big-two-negatives",
         "numbers": [
           "12",
@@ -7109,6 +7600,10 @@
           "−24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 4 = 24.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "5",
@@ -7206,6 +7701,10 @@
           "105.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 15 x 7 = 105.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-big-two-negatives",
         "numbers": [
           "15",
@@ -7250,6 +7749,10 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 4 = 32.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "8",
@@ -7346,6 +7849,10 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 4 = 20.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "5",
@@ -7440,6 +7947,10 @@
           "−72.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 8 = 72.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "9",
@@ -7534,6 +8045,10 @@
           "−84.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 12 x 7 = 84.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "12",
@@ -7626,6 +8141,10 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 5 = 40.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "8",
@@ -7720,6 +8239,10 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 5 = 20.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "4",
@@ -7816,6 +8339,10 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 5 = 30.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "6",
@@ -7910,6 +8437,10 @@
           "−24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 4 = 24.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "6",
@@ -8004,6 +8535,10 @@
           "−25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 5 = 25.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "5",
@@ -8150,6 +8685,10 @@
           "48.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 8 x 6 = 48.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "8",
@@ -8246,6 +8785,10 @@
           "−60.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 10 x 6 = 60.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "10",
@@ -8338,6 +8881,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 6 x 6 = 36.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "6",
@@ -8432,6 +8979,10 @@
           "102.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 17 x 6 = 102.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-big-two-negatives",
         "numbers": [
           "17",
@@ -8478,6 +9029,10 @@
           "−56.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 7 x 8 = 56.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "7",
@@ -8570,6 +9125,10 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 4 = 36.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "9",
@@ -8664,6 +9223,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 3 = 27.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "9",
@@ -8758,6 +9321,10 @@
           "45.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 9 x 5 = 45.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "9",
@@ -8854,6 +9421,10 @@
           "−96.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 12 x 8 = 96.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "12",
@@ -8946,6 +9517,10 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 4 x 3 = 12.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "4",
@@ -9042,6 +9617,10 @@
           "−52.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 13 x 4 = 52.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "13",
@@ -9134,6 +9713,10 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 6 = 30.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-chain",
         "numbers": [
           "5",
@@ -9230,6 +9813,10 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 5 x 3 = 15.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
           "5",
@@ -9327,6 +9914,10 @@
           "57.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 19 x 3 = 57.",
+          "INT-9.02/s2": "The signs were the same, so the answer is positive."
+        },
         "templateId": "INT-9.02/t-exam-big-two-negatives",
         "numbers": [
           "19",
@@ -9373,6 +9964,10 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 10 x 3 = 30.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "10",
@@ -9467,6 +10062,10 @@
           "−55.00"
         ],
         "form": null,
+        "whys": {
+          "INT-9.02/s1": "You multiplied the sizes: 11 x 5 = 55.",
+          "INT-9.02/s2": "The signs were different, so the answer is negative."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "11",

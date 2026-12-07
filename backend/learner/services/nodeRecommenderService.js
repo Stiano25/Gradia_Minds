@@ -126,7 +126,7 @@ const toResponse = (node, reason) => {
   };
 };
 
-export const recommendNodeTask = async (learnerId, grade, options = {}) => {
+const pickNodeTask = async (learnerId, grade, options = {}) => {
   const targetGrade = parseGradeNumber(grade);
 
   // Server-only summaries: stuck, needsRefresh, nextCheckAt and recentMistakes
@@ -178,4 +178,38 @@ export const recommendNodeTask = async (learnerId, grade, options = {}) => {
   if (nextNew) return toResponse(nextNew, 'next_new');
 
   return { nodeId: null, reason: 'none' };
+};
+
+// Where a learner stopped a node, read from their saved answers so a second phone can resume too.
+// Only the three lesson steps the player shows: 1 Show me, 2 Try it, 3 On my own.
+const STEP_OF_ANSWER_PHASE = { you_do_check: 2, we_do: 2, practise: 3, round: 3 };
+
+const defaultGetLastPhase = async (learnerId, nodeId) => {
+  const db = (await import('../../config/supabase.js')).getDbClient();
+  const { data, error } = await db
+    .from('learner_node_answers')
+    .select('phase')
+    .eq('learner_id', learnerId)
+    .eq('node_id', nodeId)
+    .order('answered_at', { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  return data && data[0] ? data[0].phase : null;
+};
+
+export const recommendNodeTask = async (learnerId, grade, options = {}) => {
+  const pick = await pickNodeTask(learnerId, grade, options);
+  // Only a "continue" pick has a stopping point. Callers that inject their own levels or
+  // summaries (tests, the catalog) skip the lookup unless they also inject getLastPhase.
+  if (!pick || !pick.nodeId || pick.reason !== 'continue') return pick;
+  const injected = options.getSummaries || options.getLevels;
+  const getLastPhase = options.getLastPhase || (injected ? null : defaultGetLastPhase);
+  if (!getLastPhase) return pick;
+  try {
+    const step = STEP_OF_ANSWER_PHASE[await getLastPhase(learnerId, pick.nodeId)];
+    return step ? { ...pick, step } : pick;
+  } catch (error) {
+    console.error(`recommendNodeTask: no stopping point for ${pick.nodeId}: ${error && error.message ? error.message : error}`);
+    return pick;
+  }
 };

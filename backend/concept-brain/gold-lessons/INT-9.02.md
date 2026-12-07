@@ -5,11 +5,11 @@ Family: Integers (INT) · Level 9.02 · Hard prerequisites: INT-9.01 (add and su
 **Why this node:** the sign rule is the place learners memorise without understanding. The gold lesson shows how to teach the rule through a pattern first, so the rule is a conclusion, not a slogan. It is the template for divide (9.03) and combined operations (9.04).
 
 ## Step boxes
-| ID | Step | If it fails, step down to |
-|---|---|---|
-| INT-9.02/s1 | Multiply the sizes, ignoring signs | ROOT-multiplication-facts |
-| INT-9.02/s2 | Decide the sign: same signs give +, different signs give − | stay (INT-9.02) |
-| INT-9.02/s3 | Write the answer with its sign | INT-9.01 |
+| ID | Step | If it fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-9.02/s1 | Multiply the sizes, ignoring signs | ROOT-multiplication-facts | You multiplied the sizes, ignoring the signs. |
+| INT-9.02/s2 | Decide the sign: same signs give +, different signs give − | stay (INT-9.02) | You chose the right sign for the answer. |
+| INT-9.02/s3 | Write the answer with its sign | INT-9.01 | You wrote the answer with its sign. |
 
 ## I do
 **Example A: 4 × (−3)**

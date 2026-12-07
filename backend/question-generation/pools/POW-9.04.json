@@ -167,6 +167,9 @@
         {
           "label": null,
           "prompt": "Write 3^3 × 3^2 as a single power.",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 3 + 2 = 5."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -246,6 +249,9 @@
         {
           "label": null,
           "prompt": "Simplify k^3 × k^8.",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 3 + 8 = 11."
+          },
           "answer": {
             "value": {
               "t": "mono",
@@ -345,6 +351,9 @@
         {
           "label": null,
           "prompt": "Evaluate 5^1 × 5^1.",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 1 + 1 = 2."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -421,6 +430,9 @@
         {
           "label": null,
           "prompt": "Express k × k^2 as a single term.",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 1 + 2 = 3."
+          },
           "answer": {
             "value": {
               "t": "mono",
@@ -522,6 +534,9 @@
         {
           "label": null,
           "prompt": "Simplify 4x^6 × 4x^2.",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 6 + 2 = 8."
+          },
           "answer": {
             "value": {
               "t": "mono",
@@ -622,6 +637,9 @@
         {
           "label": null,
           "prompt": "Write 2^2 × 2^3 × 2^4 as a single power of 2.",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 2 + 3 + 4 = 9."
+          },
           "answer": {
             "value": {
               "t": "primes",
@@ -889,6 +907,9 @@
         {
           "label": null,
           "prompt": "A rectangle has length 6x^4 cm and width 5x^4 cm. Find its area in terms of x. (Area = length × width. Leave out the units when you type.)",
+          "why": {
+            "POW-9.04/s2": "You added the indices: 4 + 4 = 8."
+          },
           "answer": {
             "value": {
               "t": "mono",
@@ -1465,6 +1486,9 @@
           "label": null,
           "prompt": "Express 4m^3 × 3m^3 × 3m^4 as a single term in its simplest form.",
           "marks": 3,
+          "why": {
+            "POW-9.04/s2": "You added the indices: 3 + 3 + 4 = 10."
+          },
           "answer": {
             "value": {
               "t": "mono",

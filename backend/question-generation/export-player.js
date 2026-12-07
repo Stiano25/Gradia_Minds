@@ -94,7 +94,8 @@ function parseSteps(body, nodeId) {
     if (cells.length < 4 || !cells[1].startsWith(`${nodeId}/s`)) continue;
     const down = strip(cells[3]);
     const m = /^stay\b/i.test(down) ? null : down.match(/[A-Z]+-[\w.-]+/);
-    steps.push({ id: cells[1], label: strip(cells[2]), prereq: m ? m[0] : null });
+    const why = cells[4] ? strip(cells[4]) : '';
+    steps.push({ id: cells[1], label: strip(cells[2]), prereq: m ? m[0] : null, why: why || null });
   }
   return steps;
 }
@@ -147,7 +148,8 @@ function parseWeDo(body) {
     const t = itemText(l);
     if (t === null || !/^\d+\./.test(l.trim())) continue;
     const parts = t.split('→');
-    const prompt = strip(parts[0]).replace(/[.:]$/, '');
+    const aimed = /\((?:aimed at )?(s\d+)[^)]*\)/i.exec(strip(t));
+    const prompt = strip(parts[0]).replace(/\s*\((?:aimed at )?s\d+[^)]*\)\s*/i, ' ').trim().replace(/[.:]$/, '');
     const bold = [...t.matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
     let ansRaw = null;
     if (bold.length) ansRaw = bold[bold.length - 1];
@@ -158,7 +160,7 @@ function parseWeDo(body) {
     const accepted = ansRaw ? lessonAccepted(ansRaw) : null;
     let answer = null;
     if (accepted) { answer = ansRaw.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').split(/\s+or\s+/)[0].trim(); if (!accepted.includes(answer)) accepted.unshift(answer); }
-    out.push({ prompt, stepId: null, answer, accepted: accepted || [] });
+    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: accepted || [] });
   }
   return out;
 }
@@ -172,8 +174,10 @@ function parseCheckDistractors(body, mod, warnings) {
   let row = -1;
   for (const l of (body || '').split('\n')) {
     if (!l.startsWith('|')) continue;
-    const cells = l.split('|').map((c) => c.trim());
-    if (cells.length < 5 || /^[-\s:]+$/.test(cells[1]) || /^wrong answer/i.test(cells[1])) continue;
+    let cells = l.split('|').map((c) => c.trim());
+    // generated lessons have a 6-column table with an ID column first (NODE/m1 | wrong answer | ...); gold lessons have 5
+    if (cells.length > 6 && /\/m\d+$/.test(cells[1])) cells = [cells[0], ...cells.slice(2)];
+    if (cells.length < 5 || /^[-\s:]+$/.test(cells[1]) || /^(id$|wrong answer)/i.test(cells[1])) continue;
     row++;
     const m = mods[row];
     if (!m) continue;
@@ -206,6 +210,8 @@ function flatten(q) {
       answer: p.answer.display,
       accepted,
       form: p.form ?? null,
+      ...(p.round ? { round: p.round, exact: p.exact } : {}),
+      ...(p.why ? { whys: p.why } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
       distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
@@ -251,6 +257,26 @@ function keysFor(bundle) {
 // ---------- validation ----------
 function must(cond, msg) { if (!cond) throw new Error(msg); }
 const isStr = (x) => typeof x === 'string' && x.length > 0;
+
+// ---------- step "why" line (shown on a right answer) ----------
+// Only the named placeholders are allowed. A numbered placeholder is only valid when that
+// position can always be filled, i.e. its number is no larger than the smallest numbers.length
+// among the node's questions. `minLen` is Infinity when there are no questions (nothing to fill).
+const WHY_PLACEHOLDER = /\{[^}]*\}/g;
+function validateStepWhy(why, minLen, id, sid) {
+  must(why.length >= 3 && why.length <= 120, `${id}: step ${sid} why must be 3..120 characters (got ${why.length})`);
+  for (const t of why.match(WHY_PLACEHOLDER) || []) {
+    must(/^\{n[1-4]\}$/.test(t) || t === '{answer}', `${id}: step ${sid} why has unknown placeholder ${t}`);
+  }
+  for (let k = 1; k <= 4; k++) {
+    if (why.includes(`{n${k}}`)) must(k <= minLen, `${id}: step ${sid} why uses {n${k}} but a question has only ${minLen} number(s)`);
+  }
+}
+function minNumbersLength(b) {
+  let min = Infinity;
+  for (const band of BAND_NAMES) for (const q of b.bands?.[band] || []) min = Math.min(min, (q.numbers || []).length);
+  return min;
+}
 // ---------- tile lesson style (see concept-brain/gold-lessons/UNDERSTAND-FIRST-SCREENS.md) ----------
 const MAX_WORDS = 12; // an instruction line is about 8 words; more than this is a paragraph
 const RESERVED_TARGETS = ['tiles', 'tile-last']; // tiles on a build or join screen
@@ -385,7 +411,19 @@ export function validateBundle(b, warnings = []) {
   must(b.prereqNodeId === null || isStr(b.prereqNodeId), `${id}: bad prereqNodeId`);
   must(b.prereqTitle === null || isStr(b.prereqTitle), `${id}: bad prereqTitle`);
   must(Array.isArray(b.steps) && b.steps.length >= 3, `${id}: steps`);
-  b.steps.forEach((s) => must(isStr(s.id) && isStr(s.label) && (s.prereq === null || isStr(s.prereq)), `${id}: bad step ${s.id}`));
+  const minLen = minNumbersLength(b);
+  b.steps.forEach((s) => {
+    must(isStr(s.id) && isStr(s.label) && (s.prereq === null || isStr(s.prereq)), `${id}: bad step ${s.id}`);
+    must(s.why === null || s.why === undefined || typeof s.why === 'string', `${id}: step ${s.id} why must be a string or null`);
+    if (typeof s.why === 'string') validateStepWhy(s.why, minLen, id, s.id);
+  });
+  // A line written for one exact question: a known step, plain text, no placeholders left over.
+  for (const band of BAND_NAMES) for (const q of b.bands?.[band] || []) {
+    for (const [sid, line] of Object.entries(q.whys || {})) {
+      must(b.steps.some((s) => s.id === sid), `${id}: ${q.id} whys names unknown step ${sid}`);
+      must(typeof line === 'string' && line.length >= 3 && line.length <= 120 && !/[{}]/.test(line), `${id}: ${q.id} whys line for ${sid} is not plain text of 3..120 characters`);
+    }
+  }
   must(isStr(b.iDo?.heading) && Array.isArray(b.iDo.lines) && b.iDo.lines.length > 0, `${id}: iDo`);
   b.iDo.lines.forEach((l) => must(['say', 'work', 'result'].includes(l.kind) && isStr(l.text), `${id}: iDo line`));
   must(b.iDo.mistake === null || (isStr(b.iDo.mistake.wrong) && isStr(b.iDo.mistake.note)), `${id}: iDo.mistake`);
@@ -472,9 +510,10 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '');
   youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
   const weDo = parseWeDo(section(md, 'We do') || '');
-  const wsteps = WE_DO_STEPS[mod.nodeId];
+  // gold lessons use the hand-set map; generated lessons mark each line "(aimed at sN)"
+  const wsteps = WE_DO_STEPS[mod.nodeId] || (weDo.every((w) => w.aimed) ? weDo.map((w) => w.aimed) : null);
   if (!wsteps || wsteps.length !== weDo.length) throw new Error(`${mod.nodeId}: no We do step assignment for ${weDo.length} lines`);
-  weDo.forEach((w, i) => { w.stepId = `${mod.nodeId}/${wsteps[i]}`; });
+  weDo.forEach((w, i) => { w.stepId = `${mod.nodeId}/${wsteps[i]}`; delete w.aimed; });
   const ladder = nodes.filter((n) => n.familyId === byId.get(mod.nodeId).familyId && n.kind === 'node').sort((a, b) => a.grade - b.grade || a.order - b.order);
   const next = ladder[ladder.findIndex((n) => n.id === mod.nodeId) + 1] ?? null;
   if (!iDoParsed.chosenIsA) warnings.push(`${mod.nodeId}: Example A has no crossed-out mistake; used Example B for I do`);

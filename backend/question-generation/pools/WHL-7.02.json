@@ -1,0 +1,1369 @@
+{
+  "nodeId": "WHL-7.02",
+  "seed": 3919672758,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "WHL-7.02/s1",
+    "WHL-7.02/s2",
+    "WHL-7.02/s3",
+    "WHL-7.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "WHL-7.02/m1",
+      "did": "left out the zero that holds the hundred thousands place",
+      "step": "WHL-7.02/s2",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "Count the digits. A number with millions has seven digits. Is there a hundreds-of-thousands digit?"
+    },
+    {
+      "id": "WHL-7.02/m2",
+      "did": "wrote 26 thousand as 260 thousand",
+      "step": "WHL-7.02/s2",
+      "reveals": [
+        "WHL-7.01"
+      ],
+      "feedback": "Twenty-six thousand is 26 in the thousands group, which is 026. Not 260."
+    },
+    {
+      "id": "WHL-7.02/m3",
+      "did": "added 26 and 8 as plain numbers, ignoring thousand",
+      "step": "WHL-7.02/s1",
+      "reveals": [
+        "WHL-7.02"
+      ],
+      "feedback": "Thousand means times 1,000. Is 26 as big as twenty-six thousand?"
+    },
+    {
+      "id": "WHL-7.02/m4",
+      "did": "put the 8 in the tens place instead of the ones",
+      "step": "WHL-7.02/s3",
+      "reveals": [
+        "WHL-7.02"
+      ],
+      "feedback": "The last group is 008 (eight ones), not 080. Read your number back."
+    }
+  ],
+  "questions": [
+    {
+      "id": "WHL-7.02/q01",
+      "nodeId": "WHL-7.02",
+      "band": "easy",
+      "templateId": "WHL-7.02/t-easy-group-th",
+      "kind": "plain",
+      "wording": "Write the number in the thousands group",
+      "context": null,
+      "params": {
+        "Mg": 7,
+        "Th": 94,
+        "R": 99
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "In 7,094,099, what number is in the thousands group?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 94,
+              "d": 1
+            },
+            "display": "94",
+            "display_sup": "94"
+          },
+          "accepted": [
+            "94",
+            "94.0",
+            "+94",
+            "94.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 940,
+                "d": 1
+              },
+              "display": "940",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 99,
+                "d": 1
+              },
+              "display": "99",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q02",
+      "nodeId": "WHL-7.02",
+      "band": "easy",
+      "templateId": "WHL-7.02/t-easy-numerals",
+      "kind": "plain",
+      "wording": "Write in numerals",
+      "context": null,
+      "params": {
+        "Mg": 2,
+        "Th": 98,
+        "R": 55
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write in numerals: two million, ninety eight thousand and fifty five.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2098055,
+              "d": 1
+            },
+            "display": "2098055",
+            "display_sup": "2098055"
+          },
+          "accepted": [
+            "2098055",
+            "2098055.0",
+            "+2098055",
+            "2098055.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 298055,
+                "d": 1
+              },
+              "display": "298055",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2980055,
+                "d": 1
+              },
+              "display": "2980055",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2000153,
+                "d": 1
+              },
+              "display": "2000153",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q03",
+      "nodeId": "WHL-7.02",
+      "band": "easy",
+      "templateId": "WHL-7.02/t-easy-group-mg",
+      "kind": "plain",
+      "wording": "Write the number in the millions group",
+      "context": null,
+      "params": {
+        "Mg": 9,
+        "Th": 81,
+        "R": 34
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "In 9,081,034, what number is in the millions group?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 810,
+                "d": 1
+              },
+              "display": "810",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 1
+              },
+              "display": "34",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 340,
+                "d": 1
+              },
+              "display": "340",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q04",
+      "nodeId": "WHL-7.02",
+      "band": "easy",
+      "templateId": "WHL-7.02/t-easy-figures",
+      "kind": "plain",
+      "wording": "Write in figures",
+      "context": null,
+      "params": {
+        "Mg": 1,
+        "Th": 77,
+        "R": 88
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write in figures: one million, seventy seven thousand and eighty eight.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1077088,
+              "d": 1
+            },
+            "display": "1077088",
+            "display_sup": "1077088"
+          },
+          "accepted": [
+            "1077088",
+            "1077088.0",
+            "+1077088",
+            "1077088.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1770088,
+                "d": 1
+              },
+              "display": "1770088",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 177088,
+                "d": 1
+              },
+              "display": "177088",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1077880,
+                "d": 1
+              },
+              "display": "1077880",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q05",
+      "nodeId": "WHL-7.02",
+      "band": "standard",
+      "templateId": "WHL-7.02/t-std-before-thousand",
+      "kind": "plain",
+      "wording": "Read the number",
+      "context": null,
+      "params": {
+        "Mg": 4,
+        "Th": 43,
+        "R": 71
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Read 4,043,071. What number comes just before the word \"thousand\"?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 43,
+              "d": 1
+            },
+            "display": "43",
+            "display_sup": "43"
+          },
+          "accepted": [
+            "43",
+            "43.0",
+            "+43",
+            "43.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 430,
+                "d": 1
+              },
+              "display": "430",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 71,
+                "d": 1
+              },
+              "display": "71",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q06",
+      "nodeId": "WHL-7.02",
+      "band": "standard",
+      "templateId": "WHL-7.02/t-std-numerals",
+      "kind": "plain",
+      "wording": "Write in numerals",
+      "context": null,
+      "params": {
+        "Mg": 47,
+        "Th": 60,
+        "R": 27
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write in numerals: forty seven million, sixty thousand and twenty seven.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 47060027,
+              "d": 1
+            },
+            "display": "47060027",
+            "display_sup": "47060027"
+          },
+          "accepted": [
+            "47060027",
+            "47060027.0",
+            "+47060027",
+            "47060027.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 47600027,
+                "d": 1
+              },
+              "display": "47600027",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47000087,
+                "d": 1
+              },
+              "display": "47000087",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47060270,
+                "d": 1
+              },
+              "display": "47060270",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q07",
+      "nodeId": "WHL-7.02",
+      "band": "standard",
+      "templateId": "WHL-7.02/t-std-group-rest",
+      "kind": "plain",
+      "wording": "Write the number in the rest group",
+      "context": null,
+      "params": {
+        "Mg": 3,
+        "Th": 94,
+        "R": 82
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "In 3,094,082, what number is in the rest group (ones)?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 82,
+              "d": 1
+            },
+            "display": "82",
+            "display_sup": "82"
+          },
+          "accepted": [
+            "82",
+            "82.0",
+            "+82",
+            "82.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 940,
+                "d": 1
+              },
+              "display": "940",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 820,
+                "d": 1
+              },
+              "display": "820",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q08",
+      "nodeId": "WHL-7.02",
+      "band": "standard",
+      "templateId": "WHL-7.02/t-std-shift",
+      "kind": "plain",
+      "wording": "Find the number that is 20,000 more",
+      "context": null,
+      "params": {
+        "Mg": 7,
+        "Th": 10,
+        "R": 16
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What number is 20,000 more than 7,010,016?",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7030016,
+              "d": 1
+            },
+            "display": "7030016",
+            "display_sup": "7030016"
+          },
+          "accepted": [
+            "7030016",
+            "7030016.0",
+            "+7030016",
+            "7030016.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7010016,
+                "d": 1
+              },
+              "display": "7010016",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7012016,
+                "d": 1
+              },
+              "display": "7012016",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7210016,
+                "d": 1
+              },
+              "display": "7210016",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q09",
+      "nodeId": "WHL-7.02",
+      "band": "standard",
+      "templateId": "WHL-7.02/t-std-town",
+      "kind": "word",
+      "wording": "Write in numerals",
+      "context": "town",
+      "params": {
+        "Mg": 60,
+        "Th": 41,
+        "R": 64
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a town has sixty million, forty one thousand and sixty four people. Write that number in numerals.",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 60041064,
+              "d": 1
+            },
+            "display": "60041064",
+            "display_sup": "60041064"
+          },
+          "accepted": [
+            "60041064",
+            "60041064.0",
+            "+60041064",
+            "60041064.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60000105,
+                "d": 1
+              },
+              "display": "60000105",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60041640,
+                "d": 1
+              },
+              "display": "60041640",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60410064,
+                "d": 1
+              },
+              "display": "60410064",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WHL-7.02/q10",
+      "nodeId": "WHL-7.02",
+      "band": "exam",
+      "templateId": "WHL-7.02/t-exam-groups",
+      "kind": "plain",
+      "wording": "Write the number in a group",
+      "context": null,
+      "params": {
+        "Mg": 3,
+        "Th": 20,
+        "R": 23
+      },
+      "stem": "The number is 3,020,023.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the number in the thousands group.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 1
+              },
+              "display": "23",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write the number in the millions group.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 23,
+                "d": 1
+              },
+              "display": "23",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 230,
+                "d": 1
+              },
+              "display": "230",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence find the sum of your two answers.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 23,
+              "d": 1
+            },
+            "display": "23",
+            "display_sup": "23"
+          },
+          "accepted": [
+            "23",
+            "23.0",
+            "+23",
+            "23.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.02/q11",
+      "nodeId": "WHL-7.02",
+      "band": "exam",
+      "templateId": "WHL-7.02/t-exam-numerals",
+      "kind": "plain",
+      "wording": "Write in numerals",
+      "context": null,
+      "params": {
+        "Mg": 6,
+        "Th": 35,
+        "R": 99
+      },
+      "stem": "A number is read as six million, thirty five thousand and ninety nine.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the number in numerals.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6035099,
+              "d": 1
+            },
+            "display": "6035099",
+            "display_sup": "6035099"
+          },
+          "accepted": [
+            "6035099",
+            "6035099.0",
+            "+6035099",
+            "6035099.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6350099,
+                "d": 1
+              },
+              "display": "6350099",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 635099,
+                "d": 1
+              },
+              "display": "635099",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6000134,
+                "d": 1
+              },
+              "display": "6000134",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write, in numerals, the number that is 20,000 more than your answer.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6055099,
+              "d": 1
+            },
+            "display": "6055099",
+            "display_sup": "6055099"
+          },
+          "accepted": [
+            "6055099",
+            "6055099.0",
+            "+6055099",
+            "6055099.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6035099,
+                "d": 1
+              },
+              "display": "6035099",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6037099,
+                "d": 1
+              },
+              "display": "6037099",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6235099,
+                "d": 1
+              },
+              "display": "6235099",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "WHL-7.02/q12",
+      "nodeId": "WHL-7.02",
+      "band": "exam",
+      "templateId": "WHL-7.02/t-exam-county",
+      "kind": "word",
+      "wording": "Write in numerals",
+      "context": "county",
+      "params": {
+        "Mg": 80,
+        "Th": 60,
+        "R": 26
+      },
+      "stem": "Imagine a county budget is KSh eighty million, sixty thousand and twenty six.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the budget in numerals.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 80060026,
+              "d": 1
+            },
+            "display": "80060026",
+            "display_sup": "80060026"
+          },
+          "accepted": [
+            "80060026",
+            "80060026.0",
+            "+80060026",
+            "80060026.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 80000086,
+                "d": 1
+              },
+              "display": "80000086",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80600026,
+                "d": 1
+              },
+              "display": "80600026",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80060260,
+                "d": 1
+              },
+              "display": "80060260",
+              "mistakeId": "WHL-7.02/m4",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write, in numerals, the budget 100,000 shillings more.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 80160026,
+              "d": 1
+            },
+            "display": "80160026",
+            "display_sup": "80160026"
+          },
+          "accepted": [
+            "80160026",
+            "80160026.0",
+            "+80160026",
+            "80160026.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 80060026,
+                "d": 1
+              },
+              "display": "80060026",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80070026,
+                "d": 1
+              },
+              "display": "80070026",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 81060026,
+                "d": 1
+              },
+              "display": "81060026",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "WHL-7.02/q13",
+      "nodeId": "WHL-7.02",
+      "band": "exam",
+      "templateId": "WHL-7.02/t-exam-shift",
+      "kind": "plain",
+      "wording": "Write the number in the thousands group",
+      "context": null,
+      "params": {
+        "Mg": 6,
+        "Th": 42,
+        "R": 32
+      },
+      "stem": "The number is 6,042,032.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the number in the thousands group.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 42,
+              "d": 1
+            },
+            "display": "42",
+            "display_sup": "42"
+          },
+          "accepted": [
+            "42",
+            "42.0",
+            "+42",
+            "42.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 420,
+                "d": 1
+              },
+              "display": "420",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence write the number that is 1,000 more.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6043032,
+              "d": 1
+            },
+            "display": "6043032",
+            "display_sup": "6043032"
+          },
+          "accepted": [
+            "6043032",
+            "6043032.0",
+            "+6043032",
+            "6043032.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6042032,
+                "d": 1
+              },
+              "display": "6042032",
+              "mistakeId": "WHL-7.02/m1",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6042132,
+                "d": 1
+              },
+              "display": "6042132",
+              "mistakeId": "WHL-7.02/m3",
+              "reveals": [
+                "WHL-7.02"
+              ],
+              "failingStep": "WHL-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6052032,
+                "d": 1
+              },
+              "display": "6052032",
+              "mistakeId": "WHL-7.02/m2",
+              "reveals": [
+                "WHL-7.01"
+              ],
+              "failingStep": "WHL-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

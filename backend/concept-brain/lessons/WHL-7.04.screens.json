@@ -1,0 +1,136 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [ { "t": "Imagine a bus company carries 2,350 passengers a day for 30 days. How many passengers is that altogether?" } ]
+   ]
+  },
+  {
+   "instruction": "Name the parts. Press the buttons.",
+   "reveal": [
+    {
+     "button": "One day",
+     "rows": [
+      [ { "t": "2,350 passengers" } ]
+     ],
+     "lines": [ "This is one day's passengers." ]
+    },
+    {
+     "button": "30 days",
+     "rows": [
+      [ { "t": "30 days" } ]
+     ],
+     "lines": [ "This is how many days." ]
+    }
+   ]
+  },
+  {
+   "instruction": "Decide the operation.",
+   "check": {
+    "question": "2,350 a day for 30 days. Which operation finds the total?",
+    "choices": [
+     { "t": "Multiply", "ok": true, "why": "30 groups of 2,350 means multiply." },
+     { "t": "Add", "why": "Adding 30 gives a number barely bigger than one day. That is too small." },
+     { "t": "Divide", "why": "Dividing makes the number smaller. The total must be much bigger than one day." }
+    ]
+   }
+  },
+  {
+   "instruction": "Multiply. Press the buttons.",
+   "reveal": [
+    { "button": "Set it up", "rows": [ [ { "t": "2,350 × 30" } ] ] },
+    { "button": "Work it out", "rows": [ [ { "t": "2,350 × 30 = 70,500" } ] ] }
+   ]
+  },
+  {
+   "instruction": "Check by rounding.",
+   "check": {
+    "question": "About how big should the answer be?",
+    "choices": [
+     { "t": "About 60,000", "ok": true, "why": "2,350 is near 2,000, and 2,000 × 30 = 60,000. 70,500 is close." },
+     { "t": "About 6,000", "why": "That is far too small. Even one day is 2,350." },
+     { "t": "About 600,000", "why": "That is ten times too big. Check your zeros." }
+    ]
+   }
+  },
+  {
+   "instruction": "A common mistake.",
+   "big": [
+    [ { "t": "2,350 a day for 30 days" } ]
+   ],
+   "mistake": { "wrong": "2,350 + 30 = 2,380", "note": "Adding 30 is barely more than one day. 30 days of passengers must be far more." }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Baraka added 2,350 + 30. Why is that wrong?",
+    "choices": [
+     { "t": "30 days means multiply, not add", "ok": true, "why": "We want 30 groups of 2,350, which is multiplication." },
+     { "t": "It is correct", "why": "It is not. One day alone has 2,350 passengers, so 30 days must be far bigger." },
+     { "t": "He should divide", "why": "Dividing makes the number smaller, but we want a bigger total." }
+    ]
+   }
+  },
+  {
+   "instruction": "Two steps. Press the buttons.",
+   "big": [
+    [ { "t": "Imagine a school has 1,250 learners and each needs 8 books. The store has 3,400 books. The rest come in cartons of 100. How many cartons?" } ]
+   ],
+   "reveal": [
+    { "button": "Books needed", "rows": [ [ { "t": "1,250 × 8 = 10,000" } ] ] },
+    { "button": "Still needed", "rows": [ [ { "t": "10,000 − 3,400 = 6,600" } ] ] },
+    { "button": "Cartons", "rows": [ [ { "t": "6,600 ÷ 100 = 66" } ] ] }
+   ]
+  },
+  {
+   "instruction": "Order the steps.",
+   "check": {
+    "question": "Why multiply before you subtract here?",
+    "choices": [
+     { "t": "You need the total before taking away", "ok": true, "why": "First find all the books needed, then take off the ones already in the store." },
+     { "t": "Multiply is always first", "why": "Not always. It is first here because the total must be found before subtracting." },
+     { "t": "Order never matters", "why": "Order matters. Subtracting first would give the wrong number of books." }
+    ]
+   }
+  },
+  {
+   "instruction": "Not every question multiplies.",
+   "check": {
+    "question": "A question says \"shared equally among 8\". Which operation?",
+    "choices": [
+     { "t": "Divide", "ok": true, "why": "Sharing equally means splitting into equal groups, so divide." },
+     { "t": "Multiply", "why": "Multiplying would make more, not share out." },
+     { "t": "Add", "why": "Adding does not split anything into groups." }
+    ]
+   }
+  },
+  {
+   "instruction": "Sometimes you subtract. Press the buttons.",
+   "big": [
+    [ { "t": "Imagine a matatu earns KSh 14,500 a day for 26 days, then spends KSh 120,000. How much is left?" } ]
+   ],
+   "reveal": [
+    { "button": "Earnings", "rows": [ [ { "t": "14,500 × 26 = 377,000" } ] ] },
+    { "button": "Left", "rows": [ [ { "t": "377,000 − 120,000 = 257,000" } ] ] }
+   ]
+  },
+  {
+   "instruction": "Ready to try alone?",
+   "check": {
+    "question": "The next question collects 4,500 kg a day for 18 days, then packs into 90 kg bags. What is the first step?",
+    "choices": [
+     { "t": "Multiply 4,500 by 18", "ok": true, "why": "First find the total maize, then pack it into bags." },
+     { "t": "Add 4,500 and 18", "why": "Adding gives a tiny number. 18 days of maize must be far more than one day." },
+     { "t": "Divide 4,500 by 90", "why": "That skips the total. You cannot pack days you have not added up yet." }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "How many bags does it fill?",
+ "weDoInstructions": [
+  "Find the number of trays.",
+  "How much is left? Type the number only.",
+  "How many tanks does one village fill?"
+ ]
+}

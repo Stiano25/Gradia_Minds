@@ -513,3 +513,14 @@ test('loadLearnerAnswers reads every page when there are more than 1000 rows', a
   ]);
   assert.deepEqual([...new Set(orderCols)], ['answered_at', 'id']);
 });
+
+test('a close answer counts as a miss in mastery, exactly like a wrong one', () => {
+  const build = (result) => [
+    row({ question_id: 'q1', session_id: 's1', result, answered_at: at(0), received_at: at(0) }),
+    row({ question_id: 'q1', session_id: 's1', result: 'correct', answered_at: at(0, 1), received_at: at(0, 1) })
+  ];
+  assert.deepEqual(
+    computeNodeSummaries(build('close'), { now: now(1) }),
+    computeNodeSummaries(build('wrong'), { now: now(1) })
+  );
+});

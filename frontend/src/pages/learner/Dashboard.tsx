@@ -1,293 +1,172 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Download, BookOpen, CheckCircle2, TrendingUp } from 'lucide-react'
-import { StaggeredEntry } from '@/components/animations/StaggeredEntry'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { LearnerPage } from '@/components/layout/LearnerPage'
-import { WelcomeHeader } from '@/components/learner/WelcomeHeader'
-import { SubjectNavigation } from '@/components/learner/SubjectNavigation'
-import { DailyExerciseCard } from '@/components/learner/DailyExerciseCard'
-import { QuestNextCard, type NextTaskResponse, type NextNodeTask } from '@/components/learner/QuestNextCard'
+import { WelcomeBubble, givenName, type BubbleMode } from '@/components/learner/WelcomeHeader'
+import { QuestNextCard } from '@/components/learner/QuestNextCard'
 import { ModalityPreferencePrompt } from '@/components/learner/ModalityPreferencePrompt'
+import { prefersReducedMotion, useLearnerFrame } from '@/components/learner/home/FrameContext'
+import {
+  ASK_ERR,
+  ASK_NONE,
+  WELCOME,
+  toHomeLesson,
+  type HomeFlags,
+  type HomeView,
+  type NextNodeTask,
+  type NextTaskResponse,
+} from '@/components/learner/home/homeData'
 import { useAuthStore } from '@/store/useAuthStore'
-import { api } from '@/lib/api'
-import { usesQuestNavigation, parseGradeNumber } from '@/lib/complexityBands'
+import { api, type LearnerNodeCatalog } from '@/lib/api'
+import { isGrade7to9 } from '@/lib/complexityBands'
 
-type ProgressReport = {
-  learner: { name?: string | null; grade?: string | null; email?: string | null }
-  generatedAt: string
-  summary: {
-    stepsFinished?: number
-    stepsTotal?: number
-    lessonsTracked: number
-    completed: number
-    inProgress: number
-    averageScore: number | null
-  }
-  masteryCounts: Record<string, number>
-  skillsNeedingPractice: Array<{
-    skillFocus: string
-    learningOutcomeKey: string
-    status: string
-  }>
-  recentLessons: Array<{
-    lessonId: string
-    title: string
-    progress: number
-    completed: boolean
-    scorePercentage: number | null
-    lastAccessed?: string | null
-  }>
+type Loaded = {
+  loading: boolean
+  error: string | null
+  data: NextTaskResponse | NextNodeTask | null
+  flags: HomeFlags
+  catalog: LearnerNodeCatalog | null
 }
 
+const START: Loaded = { loading: true, error: null, data: null, flags: { finished: null, started: null }, catalog: null }
+
+/**
+ * Learner home. The avatar welcomes the child from the band (a short
+ * conversation), then the band folds and two cards slide up: the next lesson
+ * and a quick practice round.
+ */
 export const LearnerDashboard = () => {
   const user = useAuthStore((s) => s.user)
-  const questNav = usesQuestNavigation(user?.grade)
-  const gradeNumber = parseGradeNumber(user?.grade)
-  const isGrade7to9 = Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9
-  const [report, setReport] = useState<ProgressReport | null>(null)
-  const [reportError, setReportError] = useState<string | null>(null)
-  const [loadingReport, setLoadingReport] = useState(true)
-  const [nextTask, setNextTask] = useState<NextTaskResponse | NextNodeTask | null>(null)
-  const [nextTaskError, setNextTaskError] = useState<string | null>(null)
-  const [loadingNextTask, setLoadingNextTask] = useState(questNav || isGrade7to9)
+  const frame = useLearnerFrame()
+  const nodeGrade = isGrade7to9(user?.grade)
+  const [state, setState] = useState<Loaded>(START)
+  const [bubble, setBubble] = useState<BubbleMode>('load')
+  const [convKey, setConvKey] = useState(0)
+  const bubbleRef = useRef<BubbleMode>('load')
+  const convTimers = useRef<number[]>([])
+  const tapTimer = useRef<number | null>(null)
+  const request = useRef(0)
 
-  useEffect(() => {
-    if (questNav) {
-      setLoadingReport(false)
+  const load = useCallback(async () => {
+    const id = ++request.current
+    setState((s) => ({ ...s, loading: true, error: null }))
+    const [next, extra] = await Promise.allSettled([
+      api.learner.getNextTask() as Promise<NextTaskResponse | NextNodeTask>,
+      nodeGrade ? api.learner.getNodeCatalog() : api.learner.getProgressReport(),
+    ])
+    if (id !== request.current) return
+    if (next.status === 'rejected') {
+      setState({ ...START, loading: false, error: next.reason instanceof Error ? next.reason.message : 'Could not load your next lesson.' })
       return
     }
-    let cancelled = false
-    const load = async () => {
-      setLoadingReport(true)
-      setReportError(null)
-      try {
-        const data = (await api.learner.getProgressReport()) as unknown as ProgressReport
-        if (!cancelled) setReport(data)
-      } catch (err) {
-        if (!cancelled) {
-          setReportError(err instanceof Error ? err.message : 'Could not load progress')
+    let flags: HomeFlags = { finished: null, started: null }
+    let catalog: LearnerNodeCatalog | null = null
+    if (extra.status === 'fulfilled') {
+      if (nodeGrade) {
+        catalog = extra.value as LearnerNodeCatalog
+        const list = catalog.lessons ?? []
+        flags = { finished: list.some((l) => l.mastered), started: list.some((l) => l.mastered || l.inProgress) }
+      } else {
+        const sum = (extra.value as { summary?: { completed?: number; stepsFinished?: number; inProgress?: number; lessonsTracked?: number } }).summary
+        if (sum) {
+          const finished = (sum.completed ?? 0) > 0 || (sum.stepsFinished ?? 0) > 0
+          flags = { finished, started: finished || (sum.inProgress ?? 0) > 0 || (sum.lessonsTracked ?? 0) > 0 }
         }
-      } finally {
-        if (!cancelled) setLoadingReport(false)
       }
     }
-    load()
-    return () => {
-      cancelled = true
-    }
-  }, [])
+    setState({ loading: false, error: null, data: next.value, flags, catalog })
+  }, [nodeGrade])
 
   useEffect(() => {
-    if (!questNav && !isGrade7to9) return
-    let cancelled = false
-    const load = async () => {
-      setLoadingNextTask(true)
-      setNextTaskError(null)
-      try {
-        const data = (await api.learner.getNextTask()) as NextTaskResponse | NextNodeTask
-        if (!cancelled) setNextTask(data)
-      } catch (err) {
-        if (!cancelled) {
-          setNextTask(null)
-          setNextTaskError(err instanceof Error ? err.message : 'Could not load your next lesson.')
-        }
-      } finally {
-        if (!cancelled) setLoadingNextTask(false)
-      }
-    }
-    load()
+    void load()
     return () => {
-      cancelled = true
+      request.current++
     }
-  }, [questNav, isGrade7to9])
+  }, [load])
 
-  const handlePrintReport = () => {
-    window.print()
+  const view: HomeView = useMemo(() => {
+    if (state.loading) return { kind: 'load' }
+    if (state.error) return { kind: 'err', message: state.error }
+    const lesson = toHomeLesson(state.data, state.flags, state.catalog)
+    return lesson ? { kind: 'lesson', lesson } : { kind: 'none' }
+  }, [state])
+
+  const name = givenName(user?.name)
+  const first = view.kind === 'lesson' && view.lesson.status === 'first'
+  const line1 = first ? (name ? `Hi ${name}, welcome to Gradia!` : 'Hi, welcome to Gradia!') : name ? `Welcome back, ${name}!` : 'Welcome back!'
+  const line2 = view.kind === 'lesson' ? view.lesson.ask : view.kind === 'err' ? ASK_ERR : ASK_NONE
+
+
+  // The welcome conversation: starts when the lesson is known, folds the band at the end.
+  const clearConv = () => {
+    convTimers.current.forEach(clearTimeout)
+    convTimers.current = []
   }
+  const { setFolded } = frame
+  useEffect(() => {
+    clearConv()
+    if (view.kind === 'load') {
+      bubbleRef.current = 'load'
+      setBubble('load')
+      setFolded(false)
+      return
+    }
+    if (prefersReducedMotion()) {
+      bubbleRef.current = 'settled'
+      setBubble('settled')
+      setFolded(true)
+      return
+    }
+    bubbleRef.current = 'conv'
+    setBubble('conv')
+    setConvKey((k) => k + 1)
+    setFolded(false)
+    convTimers.current.push(window.setTimeout(() => setFolded(true), WELCOME.foldAt))
+    convTimers.current.push(
+      window.setTimeout(() => {
+        bubbleRef.current = 'settled'
+        setBubble('settled')
+      }, WELCOME.foldAt + 600),
+    )
+    return clearConv
+  }, [view.kind, setFolded])
+
+  // Tapping the avatar shows the question again for a few seconds.
+  useEffect(() => {
+    frame.avatarTap.current = () => {
+      if (bubbleRef.current !== 'settled') return
+      if (tapTimer.current) clearTimeout(tapTimer.current)
+      setFolded(false)
+      tapTimer.current = window.setTimeout(() => setFolded(true), WELCOME.tapFoldAfter)
+    }
+    const tap = frame.avatarTap
+    return () => {
+      tap.current = null
+    }
+  }, [frame.avatarTap, setFolded])
+
+  useEffect(
+    () => () => {
+      clearConv()
+      if (tapTimer.current) clearTimeout(tapTimer.current)
+      setFolded(false)
+    },
+    [setFolded],
+  )
 
   return (
-    <LearnerPage>
-      <StaggeredEntry instant={questNav}>
-            <div className="print:hidden">
-              {questNav ? (
-                <div className="space-y-3 sm:space-y-[calc(16_*_var(--ev-s))]">
-                  <QuestNextCard
-                    data={nextTask}
-                    loading={loadingNextTask}
-                    error={nextTaskError}
-                    showGreeting
-                  />
-                </div>
-              ) : (
-                <>
-                  {isGrade7to9 ? (
-                    <div className="space-y-3 sm:space-y-[calc(16_*_var(--ev-s))] mb-4">
-                      <QuestNextCard
-                        data={nextTask}
-                        loading={loadingNextTask}
-                        error={nextTaskError}
-                      />
-                    </div>
-                  ) : null}
-                  <WelcomeHeader />
-                  {isGrade7to9 ? null : <SubjectNavigation />}
-                  <DailyExerciseCard />
-                </>
-              )}
-            </div>
-
-            {!questNav && (
-            <div
-              id="learner-progress-report"
-              className="mt-6 bg-white/90 rounded-ev-lg border-2 border-ev-line p-5 sm:p-6 print:border-0 print:p-0"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div>
-                  <h2
-                    className="text-xl font-black text-ev-ink"
-                   
-                  >
-                    My progress
-                  </h2>
-                  <p className="text-xs text-ev-muted" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                    {report?.learner?.name ? `${report.learner.name} · ` : ''}
-                    {report?.learner?.grade ? `Grade ${report.learner.grade}` : 'Learner report'}
-                    {report?.generatedAt
-                      ? ` · ${new Date(report.generatedAt).toLocaleDateString()}`
-                      : ''}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handlePrintReport}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ev-blue text-gradia-ink text-sm font-semibold hover:brightness-105 print:hidden"
-                  style={{ fontFamily: 'Manrope, sans-serif' }}
-                >
-                  <Download className="w-4 h-4" />
-                  Save PDF report
-                </button>
-              </div>
-
-              {loadingReport ? (
-                <p className="text-sm text-ev-muted" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                  Loading progress…
-                </p>
-              ) : reportError ? (
-                <p className="text-sm text-ev-red-edge" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                  {reportError}
-                </p>
-              ) : report ? (
-                <div className="space-y-5">
-                  {(report.summary.stepsTotal ?? 0) > 0 && (
-                    <p className="text-sm font-bold text-ev-ink">
-                      Steps finished: {report.summary.stepsFinished ?? 0} of {report.summary.stepsTotal}
-                    </p>
-                  )}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="rounded-ev-sm bg-ev-blue-soft border border-gradia-mint-dark p-3">
-                      <div className="flex items-center gap-2 text-ev-blue-edge mb-1">
-                        <BookOpen className="w-4 h-4" />
-                        <span className="text-[10px] font-bold uppercase tracking-wide">Tracked</span>
-                      </div>
-                      <p className="text-2xl font-black text-ev-ink">{report.summary.lessonsTracked}</p>
-                    </div>
-                    <div className="rounded-ev-sm bg-emerald-50 border border-emerald-100 p-3">
-                      <div className="flex items-center gap-2 text-ev-green-edge mb-1">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span className="text-[10px] font-bold uppercase tracking-wide">Done</span>
-                      </div>
-                      <p className="text-2xl font-black text-ev-ink">{report.summary.completed}</p>
-                    </div>
-                    <div className="rounded-ev-sm bg-ev-pink-soft border border-amber-100 p-3">
-                      <div className="flex items-center gap-2 text-ev-pink-edge mb-1">
-                        <TrendingUp className="w-4 h-4" />
-                        <span className="text-[10px] font-bold uppercase tracking-wide">In progress</span>
-                      </div>
-                      <p className="text-2xl font-black text-ev-ink">{report.summary.inProgress}</p>
-                    </div>
-                    <div className="rounded-ev-sm bg-gradia-mint border border-gradia-mint-dark p-3">
-                      <div className="flex items-center gap-2 text-gradia-deep mb-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wide">Avg score</span>
-                      </div>
-                      <p className="text-2xl font-black text-ev-ink">
-                        {report.summary.averageScore != null ? `${report.summary.averageScore}%` : '—'}
-                      </p>
-                    </div>
-                  </div>
-
-                  {report.skillsNeedingPractice.length > 0 && (
-                    <div>
-                      <h3
-                        className="text-sm font-bold text-ev-ink mb-2"
-                        style={{ fontFamily: 'Manrope, sans-serif' }}
-                      >
-                        Skills needing practice
-                      </h3>
-                      <ul className="space-y-1">
-                        {report.skillsNeedingPractice.map((s) => (
-                          <li
-                            key={s.learningOutcomeKey}
-                            className="text-sm text-slate-700"
-                            style={{ fontFamily: 'Manrope, sans-serif' }}
-                          >
-                            {s.skillFocus}{' '}
-                            <span className="text-xs text-ev-pink-edge capitalize">({s.status})</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  <div>
-                    <h3
-                      className="text-sm font-bold text-ev-ink mb-2"
-                      style={{ fontFamily: 'Manrope, sans-serif' }}
-                    >
-                      Recent lessons
-                    </h3>
-                    {report.recentLessons.length === 0 ? (
-                      <p className="text-sm text-ev-muted" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                        No lesson progress yet. Start a lesson to build your report.
-                      </p>
-                    ) : (
-                      <div className="space-y-2">
-                        {report.recentLessons.slice(0, 12).map((row) => (
-                          <Link
-                            key={row.lessonId}
-                            to={isGrade7to9 ? `/learner/player/${row.lessonId}` : `/learner/lessons/${row.lessonId}`}
-                            className="flex items-center justify-between gap-3 p-3 rounded-ev-sm border border-ev-line bg-white hover:border-ev-blue transition-all print:border-ev-line"
-                          >
-                            <div className="min-w-0">
-                              <p
-                                className="text-sm font-semibold text-ev-ink truncate"
-                                style={{ fontFamily: 'Manrope, sans-serif' }}
-                              >
-                                {row.title}
-                              </p>
-                              <p className="text-[11px] text-ev-muted" style={{ fontFamily: 'Manrope, sans-serif' }}>
-                                {row.completed ? 'Completed' : `${row.progress}% progress`}
-                              </p>
-                            </div>
-                            <span
-                              className="text-sm font-bold text-ev-blue-edge shrink-0"
-                              style={{ fontFamily: 'Manrope, sans-serif' }}
-                            >
-                              {row.scorePercentage != null ? `${row.scorePercentage}%` : '—'}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ) : null}
-            </div>
-            )}
-      </StaggeredEntry>
-
-      <div className="print:hidden">
-        <ModalityPreferencePrompt />
-      </div>
-    </LearnerPage>
+    <>
+      {frame.slot ? createPortal(<WelcomeBubble mode={bubble} line1={line1} line2={line2} convKey={convKey} />, frame.slot) : null}
+      <LearnerPage home>
+        <div className="lh-cards print:hidden">
+          <div className="lh-lesson">
+            <QuestNextCard view={view} onRetry={() => void load()} />
+          </div>
+          {/* Practice card hidden until a real quick-round endpoint exists. */}
+        </div>
+        <div className="print:hidden">
+          <ModalityPreferencePrompt />
+        </div>
+      </LearnerPage>
+    </>
   )
 }

@@ -1,74 +1,184 @@
-// INT-8.04: generated from concept-brain/lessons/INT-8.04.md by build-modules.js. Do not edit by hand.
+// INT-8.04 Subtract integers on a number line.
+// answer = x - y; check = walk the line one jump at a time from x (left to take away a positive, right to take away a negative).
+import { rat } from '../lib/answers.js';
+
+const N = 'INT-8.04';
+const M = (n) => `${N}/m${n}`;
+const S = (n) => `${N}/s${n}`;
+const GIRLS = ['Wanjiku', 'Akinyi', 'Njeri', 'Zawadi', 'Wanjiru', 'Amina'];
+
+const abs = Math.abs;
+const mn = (x) => (x < 0 ? `−${-x}` : `${x}`);
+const br = (x) => (x < 0 ? `(−${-x})` : `${x}`);
+const walk = (x, y) => { let p = x; for (let i = 0; i < abs(y); i++) p += y > 0 ? -1 : 1; return p; };
+
+// wrong answers for x - y, tried in the order given
+function wrongs(x, y, order) {
+  const ans = x - y;
+  const make = {
+    1: () => x + y, // moved the wrong way (or turned it round)
+    2: () => (x < 0 ? abs(x) - y : null), // ignored the minus on the first number
+    3: () => abs(x) + abs(y), // added the sizes and lost the sign
+    4: () => x - Math.sign(y) * (abs(y) - 1), // counted the start as step 1: one jump short
+  };
+  const out = [], seen = [ans];
+  for (const k of order) {
+    const v = make[k]();
+    if (v === null || seen.includes(v)) continue;
+    seen.push(v);
+    out.push({ value: rat(v), mistake: M(k) });
+    if (out.length === 3) break;
+  }
+  if (out.length < 2) throw new Error('too few distractors');
+  return out;
+}
+const part = (x, y, prompt, order, extra = {}) => ({ ...extra, prompt, answer: rat(x - y), check: rat(walk(x, y)), distractors: wrongs(x, y, order) });
+
 export default {
-  "nodeId": "INT-8.04",
-  "pending": true,
-  "source": "lesson",
-  "steps": [
-    "INT-8.04/s1",
-    "INT-8.04/s2",
-    "INT-8.04/s3",
-    "INT-8.04/s4"
-  ],
-  "stepBoxes": [
-    {
-      "id": "INT-8.04/s1",
-      "text": "Put a dot at the first number, on its own side of 0",
-      "stepDown": "INT-8.02"
-    },
-    {
-      "id": "INT-8.04/s2",
-      "text": "Look at the sign of the number you take away: take away a positive, move left; take away a negative, move right",
-      "stepDown": "INT-8.03"
-    },
-    {
-      "id": "INT-8.04/s3",
-      "text": "Move that many steps (count the jumps, not the dots)",
-      "stepDown": "ROOT-whole-number-line"
-    },
-    {
-      "id": "INT-8.04/s4",
-      "text": "Read the number you land on, with its sign",
-      "stepDown": "INT-8.02"
-    }
-  ],
-  "mistakes": {
-    "INT-8.04/m1": {
-      "id": "INT-8.04/m1",
-      "did": "treated it as 4 − 3, or moved right from −3",
-      "step": "INT-8.04/s2",
-      "reveals": [
-        "INT-8.03",
-        "INT-9.01"
-      ],
-      "feedback": "You take away 4, a positive. Which way does that move you?"
-    },
-    "INT-8.04/m2": {
-      "id": "INT-8.04/m2",
-      "did": "ignored the minus on 3 and worked out 3 − 4",
-      "step": "INT-8.04/s1",
-      "reveals": [
-        "INT-8.02"
-      ],
-      "feedback": "Where does the dot start? Is −3 left or right of 0?"
-    },
-    "INT-8.04/m3": {
-      "id": "INT-8.04/m3",
-      "did": "added the sizes 3 + 4 and lost the sign",
-      "step": "INT-8.04/s4",
-      "reveals": [
-        "INT-8.02"
-      ],
-      "feedback": "Which side of 0 did you finish? Is your answer less than −3?"
-    },
-    "INT-8.04/m4": {
-      "id": "INT-8.04/m4",
-      "did": "counted the starting dot as step 1, so moved only 3 steps",
-      "step": "INT-8.04/s3",
-      "reveals": [
-        "ROOT-whole-number-line"
-      ],
-      "feedback": "Count jumps, not dots. 4 jumps left from −3 lands where?"
-    }
+  nodeId: N,
+  steps: [S(1), S(2), S(3), S(4)],
+  mistakes: {
+    [M(1)]: { id: M(1), did: 'treated it as 4 − 3, or moved right from −3', step: S(2), reveals: ['INT-8.03'], feedback: 'You take away 4, a positive. Which way does that move you?' },
+    [M(2)]: { id: M(2), did: 'ignored the minus on 3 and worked out 3 − 4', step: S(1), reveals: ['INT-8.02'], feedback: 'Where does the dot start? Is −3 left or right of 0?' },
+    [M(3)]: { id: M(3), did: 'added the sizes 3 + 4 and lost the sign', step: S(4), reveals: ['INT-8.02'], feedback: 'Which side of 0 did you finish? Is your answer less than −3?' },
+    [M(4)]: { id: M(4), did: 'counted the starting dot as step 1, so moved only 3 steps', step: S(3), reveals: ['ROOT-whole-number-line'], feedback: 'Count jumps, not dots. 4 jumps left from −3 lands where?' },
   },
-  "templates": []
+  templates: [
+    // ---------------- easy (4) ----------------
+    {
+      id: `${N}/t-easy-below-zero`, band: 'easy', kind: 'plain', wording: 'Work out',
+      sample: (rng) => { const a = rng.int(1, 5); return { a, b: a + rng.int(1, 5) }; },
+      build({ a, b }) {
+        return { wording: 'Work out', parts: [part(a, b, `Work out ${a} − ${b}.`, [1, 4, 3])] };
+      },
+    },
+    {
+      id: `${N}/t-easy-subtract-from`, band: 'easy', kind: 'plain', wording: 'Subtract ... from ...',
+      sample: (rng) => { const a = rng.int(1, 4); return { a, b: a + rng.int(2, 5) }; },
+      build({ a, b }) {
+        return { wording: 'Subtract ... from ...', parts: [part(a, b, `Subtract ${b} from ${a}.`, [1, 4, 3])] };
+      },
+    },
+    {
+      id: `${N}/t-easy-take-negative`, band: 'easy', kind: 'plain', wording: 'Take away',
+      sample: (rng) => ({ a: rng.int(1, 6), b: rng.int(2, 6) }),
+      build({ a, b }) {
+        return { wording: 'Take away', parts: [part(a, -b, `Take away ${br(-b)} from ${a}.`, [1, 4, 3])] };
+      },
+    },
+    {
+      id: `${N}/t-easy-negative-first`, band: 'easy', kind: 'plain', wording: 'Use the number line to subtract',
+      sample: (rng) => ({ a: rng.int(1, 6), b: rng.int(1, 6) }),
+      build({ a, b }) {
+        return { wording: 'Use the number line to subtract', parts: [part(-a, b, `Use the number line to subtract ${br(-a)} − ${b}.`, [1, 2, 3, 4])] };
+      },
+    },
+    // ---------------- standard (5) ----------------
+    {
+      id: `${N}/t-std-two-negatives-up`, band: 'standard', kind: 'plain', wording: 'Work out',
+      sample: (rng) => { const a = rng.int(1, 6); return { a, b: a + rng.int(1, 5) }; },
+      build({ a, b }) {
+        return { wording: 'Work out', parts: [part(-a, -b, `Work out ${br(-a)} − ${br(-b)}.`, [1, 2, 4])] };
+      },
+    },
+    {
+      id: `${N}/t-std-negative-minus-positive`, band: 'standard', kind: 'plain', wording: 'Find ... minus ...',
+      sample: (rng) => ({ a: rng.int(2, 9), b: rng.int(2, 9) }),
+      build({ a, b }) {
+        return { wording: 'Find ... minus ...', parts: [part(-a, b, `Find ${mn(-a)} minus ${b}.`, [3, 1, 2, 4])] };
+      },
+    },
+    {
+      id: `${N}/t-std-two-negatives-down`, band: 'standard', kind: 'plain', wording: 'Subtract ... from ...',
+      sample: (rng) => { const b = rng.int(2, 7); return { a: b + rng.int(1, 4), b }; },
+      build({ a, b }) {
+        return { wording: 'Subtract ... from ...', parts: [part(-a, -b, `Subtract ${br(-b)} from ${br(-a)}.`, [1, 2, 4, 3])] };
+      },
+    },
+    {
+      id: `${N}/t-std-freezer`, band: 'standard', kind: 'word', wording: 'Find the new temperature',
+      sample: (rng) => { const s = rng.int(1, 6); return { s, d: s + rng.int(2, 9) }; },
+      build({ s, d }) {
+        return {
+          wording: 'Find the new temperature', context: 'freezer',
+          parts: [part(s, d, `Imagine a freezer is at ${s} °C. The temperature drops by ${d} degrees. Write the subtraction and find the new temperature. Leave out the units when you type.`, [1, 4, 3])],
+        };
+      },
+    },
+    {
+      id: `${N}/t-std-hill-pit`, band: 'standard', kind: 'word', wording: 'How many metres higher?',
+      sample: (rng) => ({ h: rng.int(3, 15), p: rng.int(2, 9) }),
+      build({ h, p }) {
+        return {
+          wording: 'How many metres higher?', context: 'hill-and-pit',
+          parts: [part(h, -p, `Imagine the top of a hill is ${h} m above sea level and the bottom of a pit is ${mn(-p)} m. How many metres higher is the hill than the pit? Work out ${h} − ${br(-p)}. Leave out the units when you type.`, [1, 4, 3])],
+        };
+      },
+    },
+    // ---------------- exam (4) ----------------
+    {
+      id: `${N}/t-exam-nyahururu`, band: 'exam', kind: 'word', wording: 'Write a subtraction, then use your answer',
+      sample: (rng) => { const n = rng.int(1, 5); return { n, f: rng.int(2, 8), T: rng.int(4, 12) }; },
+      build({ n, f, T }) {
+        const a = -n - f;
+        return {
+          wording: 'Write a subtraction, then use your answer',
+          context: 'nyahururu',
+          stem: `Imagine the temperature at 6 a.m. in Nyahururu is ${mn(-n)} °C.`,
+          parts: [
+            part(-n, f, `It falls by ${f} degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.`, [1, 2, 4, 3], { label: '(a)', marks: 2 }),
+            part(T, a, `At noon it is ${T} °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.`, [1, 4, 3], { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-nairobi`, band: 'exam', kind: 'word', wording: 'How many degrees warmer, then use it',
+      sample: (rng) => ({ n: rng.int(15, 26), m: rng.int(2, 9) }),
+      build({ n, m }) {
+        const a = n + m;
+        return {
+          wording: 'How many degrees warmer, then use it',
+          context: 'nairobi-mt-kenya',
+          stem: `Imagine Nairobi is ${n} °C at noon and the top of Mt Kenya is ${mn(-m)} °C.`,
+          parts: [
+            part(n, -m, `How many degrees warmer is Nairobi than the top of Mt Kenya? Work out ${n} − ${br(-m)}. Type the number of degrees.`, [1, 4, 3], { label: '(a)', marks: 2 }),
+            part(-m, a, `Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.`, [1, 2, 3, 4], { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-tower-lift`, band: 'exam', kind: 'word', wording: 'Find the number of floors, then use it',
+      sample: (rng) => ({ p: rng.int(2, 8), q: rng.int(2, 6), g: rng.int(1, 6) }),
+      build({ p, q, g }) {
+        const a = p + q;
+        return {
+          wording: 'Find the number of floors, then use it',
+          context: 'tower-lift',
+          stem: `The ground floor of a tower is 0. Floors below it have a minus sign. Floor ${p} is above the ground and floor ${mn(-q)} is a basement.`,
+          parts: [
+            part(p, -q, `How many floors higher is floor ${p} than floor ${mn(-q)}? Work out ${p} − ${br(-q)}. Type the number of floors.`, [1, 4, 3], { label: '(a)', marks: 2 }),
+            part(g, a, `A lift starts on floor ${g} and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).`, [1, 4, 3], { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+    {
+      id: `${N}/t-exam-cancelled-debt`, band: 'exam', kind: 'word', wording: 'Take away a debt, then take away another',
+      sample: (rng) => { const a = rng.int(4, 9) * 10; return { name: rng.pick(GIRLS), a, b: rng.int(1, 8) * 10, c: rng.int(1, 6) * 10 }; },
+      build({ name, a, b, c }) {
+        const r1 = -a + b;
+        return {
+          wording: 'Take away a debt, then take away another',
+          context: 'cancelled-debt',
+          stem: `Imagine ${name}'s money position is ${mn(-a)} (she owes KSh ${a}). A debt is a negative amount. When a debt is taken away, you subtract a negative number.`,
+          parts: [
+            part(-a, -b, `The shop takes away a debt of KSh ${b} from her. Work out ${br(-a)} − ${br(-b)} to find her new money position. Type it as an integer, without the units.`, [1, 2, 4, 3], { label: '(a)', marks: 2 }),
+            part(r1, -c, `Then a friend takes away another debt of KSh ${c}. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.`, [1, 4, 3, 2], { label: '(b)', marks: 2 }),
+          ],
+        };
+      },
+    },
+  ],
 };

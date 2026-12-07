@@ -1,0 +1,163 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     { "t": "In 3,274,189, find the total value of the digit 7." }
+    ]
+   ]
+  },
+  {
+   "instruction": "Split the number into groups of three. Press the buttons.",
+   "reveal": [
+    {
+     "button": "Groups from the right",
+     "rows": [
+      [ { "t": "3 | 274 | 189" } ]
+     ],
+     "lines": [ "Millions group 3, thousands group 274, ones group 189." ]
+    },
+    {
+     "button": "Find the 7",
+     "rows": [
+      [ { "t": "4 = thousands, 7 = ten thousands, 2 = hundred thousands" } ]
+     ],
+     "lines": [ "Inside 274, the 7 is the middle digit, so ten thousands." ]
+    }
+   ]
+  },
+  {
+   "instruction": "Check. Which place is the 7 in?",
+   "check": {
+    "question": "Which place is the digit 7 in?",
+    "choices": [
+     { "t": "Ten thousands", "ok": true, "why": "The 7 is the middle digit of the thousands group, so it is ten thousands." },
+     { "t": "Thousands", "why": "The 4 is the thousands. The 7 sits one place higher." },
+     { "t": "Hundred thousands", "why": "The 2 is the hundred thousands. The 7 sits one place lower." }
+    ]
+   }
+  },
+  {
+   "instruction": "Work out what the 7 is worth.",
+   "big": [
+    [ { "t": "7 × 10,000" } ]
+   ],
+   "check": {
+    "question": "What is the total value of the 7?",
+    "choices": [
+     { "t": "70,000", "ok": true, "why": "7 × 10,000 = 70,000. Write the digit, then four zeros." },
+     { "t": "7", "why": "7 is only the digit. Here it stands for seven ten thousands." },
+     { "t": "7,000", "why": "That would be the 7 in the thousands place, one place lower." },
+     { "t": "700,000", "why": "That would be the 7 in the hundred thousands place, one place higher." }
+    ]
+   }
+  },
+  {
+   "instruction": "A common mistake.",
+   "big": [
+    [ { "t": "3,274,189" } ]
+   ],
+   "mistake": { "wrong": "Total value of 7 = 7", "note": "7 is only the digit. In this number it means seven ten thousands, far more than 7." }
+  },
+  {
+   "instruction": "Same digit, different place. Press the buttons.",
+   "big": [
+    [ { "t": "9,162,045" } ]
+   ],
+   "reveal": [
+    {
+     "button": "The 9",
+     "rows": [
+      [ { "t": "9 × 1,000,000 = 9,000,000" } ]
+     ],
+     "lines": [ "The 9 sits in the millions place." ]
+    },
+    {
+     "button": "The 6",
+     "rows": [
+      [ { "t": "6 × 10,000 = 60,000" } ]
+     ],
+     "lines": [ "The 6 sits in the ten thousands place." ]
+    }
+   ]
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Baraka says the 6 in 9,162,045 is worth 600. What is wrong?",
+    "choices": [
+     { "t": "The 6 is worth 60,000, not 600", "ok": true, "why": "The 6 is in the ten thousands place, so 6 × 10,000 = 60,000." },
+     { "t": "600 is right", "why": "600 would be the 6 in the hundreds place. Count the places from the right again." },
+     { "t": "The 6 is worth 6,000", "why": "6,000 would be the 6 in the thousands place, still too small." }
+    ]
+   }
+  },
+  {
+   "instruction": "Compare two digits. Press the buttons.",
+   "big": [
+    [ { "t": "In 25,306,418, find the difference between the total values of 5 and 3." } ]
+   ],
+   "reveal": [
+    { "button": "Value of the 5", "rows": [ [ { "t": "5 × 1,000,000 = 5,000,000" } ] ] },
+    { "button": "Value of the 3", "rows": [ [ { "t": "3 × 100,000 = 300,000" } ] ] },
+    { "button": "Difference", "rows": [ [ { "t": "5,000,000 − 300,000 = 4,700,000" } ] ] }
+   ]
+  },
+  {
+   "instruction": "Predict before you press. Which is bigger?",
+   "check": {
+    "question": "In 25,306,418, which digit has the bigger value: 5 or 3?",
+    "choices": [
+     { "t": "The 5", "ok": true, "why": "The 5 is in the millions, the 3 in the hundred thousands. Millions beat hundred thousands." },
+     { "t": "The 3", "why": "The 3 is one place lower than the 5, so it is worth less." },
+     { "t": "They are equal", "why": "Different places have different values. The millions place is ten times the hundred thousands." }
+    ]
+   }
+  },
+  {
+   "instruction": "State the rule.",
+   "check": {
+    "question": "How do you find the total value of a digit?",
+    "choices": [
+     { "t": "Multiply the digit by its place value", "ok": true, "why": "Total value = digit × place value. The digit, then the zeros of its place." },
+     { "t": "Just write the digit", "why": "The digit alone is not its value. Its place changes its worth." },
+     { "t": "Add the digit to its place", "why": "Adding is wrong. A 7 in the ten thousands is 7 × 10,000, not 7 + 10,000." }
+    ]
+   }
+  },
+  {
+   "instruction": "The rule, then test it.",
+   "big": [
+    [ { "t": "Total value = digit × place value" } ]
+   ],
+   "reveal": [
+    {
+     "button": "Test the rule",
+     "rows": [
+      [ { "t": "7 × 10,000 = 70,000" } ]
+     ],
+     "lines": [ "Check by counting: the 7 is in the ten thousands place." ]
+    }
+   ]
+  },
+  {
+   "instruction": "Ready to try alone?",
+   "check": {
+    "question": "In 8,452,630, what is the total value of the 5?",
+    "choices": [
+     { "t": "50,000", "ok": true, "why": "The 5 is in the ten thousands place, so 5 × 10,000 = 50,000." },
+     { "t": "5,000", "why": "The 5 is not in the thousands place. Count the places again." },
+     { "t": "500,000", "why": "That would be the 5 in the hundred thousands place." },
+     { "t": "5", "why": "5 is only the digit. Its value here is far bigger." }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Write the total value of the digit 5.",
+ "weDoInstructions": [
+  "Find the total value of the 9.",
+  "Find the total value of the 6.",
+  "Find the total value of the 4."
+ ]
+}

@@ -1,72 +1,77 @@
-import { useAuthStore } from '@/store/useAuthStore'
-import { LazyLottie } from '@/components/ui/LazyLottie'
-
-export const greetingForNow = () => {
-  const hour = new Date().getHours()
-  if (hour >= 5 && hour < 12) return 'Good morning'
-  if (hour >= 12 && hour < 17) return 'Good afternoon'
-  return 'Good evening'
-}
+import { useEffect, useState } from 'react'
+import { WELCOME } from '@/components/learner/home/homeData'
 
 /** First given name, keeping hyphenated / double-barrelled tokens intact. */
 export const givenName = (name?: string | null) => (name || '').trim().split(/\s+/)[0] || ''
 
-type StripTone = 'page' | 'onColor'
-
-/**
- * Compact identity for the shared hero. Name sits on its own line and wraps —
- * never ellipsizes mid-word. Time-of-day is a quiet label so it doesn't
- * compete with the status copy below.
- */
-export const LearnerIdentityStrip = ({ tone = 'page' }: { tone?: StripTone }) => {
-  const user = useAuthStore((s) => s.user)
-  const onColor = tone === 'onColor'
-  const name = givenName(user?.name)
-  const grade = user?.grade
-
+/** Types the text in one letter at a time. The not-yet-typed part still takes its space, so the bubble keeps one size. */
+const Typed = ({ text, start, ms }: { text: string; start: number; ms: number }) => {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (now: number) => {
+      const k = (now - t0 - start) / ms
+      setN(Math.max(0, Math.min(text.length, Math.ceil(k * text.length))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [text, start, ms])
   return (
-    <div
-      className="flex min-w-0 items-start gap-2.5"
-      data-welcome-header="true"
-      data-identity-strip={tone}
-    >
-      <div
-        className={`relative mt-0.5 h-10 w-10 shrink-0 overflow-hidden rounded-full ${
-          onColor ? 'bg-white/20 ring-2 ring-white/55' : 'bg-ev-pink-soft ring-2 ring-ev-pink/70'
-        }`}
-        aria-hidden
-      >
-        <div className="absolute -bottom-2 -right-1 h-12 w-12">
-          <LazyLottie animationKey="happyBoy" style={{ width: '100%', height: '100%' }} />
-        </div>
-      </div>
-      <div className="min-w-0 flex-1">
-        <p
-          className={`text-[11px] font-bold uppercase tracking-wide ${
-            onColor ? 'text-white/80' : 'text-ev-muted'
-          }`}
-        >
-          {greetingForNow()}
-          {grade ? ` · Grade ${grade}` : ''}
-        </p>
-        {name ? (
-          <p
-            data-identity-name="true"
-            className={`max-w-full text-xl font-black leading-tight [overflow-wrap:anywhere] sm:text-2xl ${
-              onColor ? 'text-white' : 'text-ev-ink'
-            }`}
-          >
-            {name}!
-          </p>
-        ) : null}
-      </div>
-    </div>
+    <>
+      <span aria-hidden>{text.slice(0, n)}</span>
+      <span aria-hidden style={{ visibility: 'hidden' }}>
+        {text.slice(n)}
+      </span>
+      <span className="sr-only">{text}</span>
+    </>
   )
 }
 
-/** Browse dashboards only — quest dashboards fold this into the hero. */
-export const WelcomeHeader = () => (
-  <div className="mb-4">
-    <LearnerIdentityStrip tone="page" />
+export type BubbleMode = 'load' | 'conv' | 'settled'
+
+const Dots = ({ className }: { className: string }) => (
+  <span className={`lh-dots ${className}`} aria-hidden>
+    <i />
+    <i />
+    <i />
+  </span>
+)
+
+/**
+ * The avatar says hi: a white speech bubble from the avatar in the band.
+ *  load     only typing dots (calm, while the lesson is being found)
+ *  conv     dots, line 1 types, fades, dots again, line 2 (the question) types into the same bubble
+ *  settled  just line 2, already there (shown again when the avatar is tapped)
+ * It is drawn inside the band by the learner home (see Dashboard).
+ */
+export const WelcomeBubble = ({ mode, line1, line2, convKey }: { mode: BubbleMode; line1: string; line2: string; convKey: number }) => (
+  <div className="lh-greet" aria-live="polite">
+    {mode === 'load' ? (
+      <div className="lh-bub ldb">
+        <span className="lh-tdots" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="sr-only">Finding your next lesson</span>
+      </div>
+    ) : mode === 'conv' ? (
+      <div className="lh-bub conv" key={convKey}>
+        <Dots className="d1" />
+        <Dots className="d2" />
+        <p className="lh-l1">
+          <Typed text={line1} start={WELCOME.line1Start} ms={WELCOME.line1Ms} />
+        </p>
+        <p className="lh-l2">
+          <Typed text={line2} start={WELCOME.line2Start} ms={WELCOME.line2Ms} />
+        </p>
+      </div>
+    ) : (
+      <div className="lh-bub settled">
+        <p className="lh-l2">{line2}</p>
+      </div>
+    )}
   </div>
 )

@@ -3,12 +3,12 @@ Family: Integers (INT) · Level 9.01 · Hard prerequisites: INT-8.03 (add intege
 **Why this node:** the number line is gone, so the learner needs a rule that works in the head. The famous wrong answers are treating −3 − 4 as 4 − 3, and reading "minus a negative" as plain minus. It feeds multiply and divide (9.02, 9.03), combined operations (9.04), graphs and motion.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-9.01/s1 | Clear double signs: minus a negative becomes plus, minus a positive stays minus | INT-8.04 |
-| INT-9.01/s2 | Same signs: add the sizes and keep that sign | INT-8.03 |
-| INT-9.01/s3 | Different signs: take the smaller size away from the bigger size | ROOT-whole-numbers-subtract |
-| INT-9.01/s4 | Give the answer the sign of the bigger size | INT-8.03 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-9.01/s1 | Clear double signs: minus a negative becomes plus, minus a positive stays minus | INT-8.04 | You turned minus a negative into a plus sign. |
+| INT-9.01/s2 | Same signs: add the sizes and keep that sign | INT-8.03 | You added the sizes and kept the same sign. |
+| INT-9.01/s3 | Different signs: take the smaller size away from the bigger size | ROOT-whole-numbers-subtract | You took the smaller size away from the bigger size. |
+| INT-9.01/s4 | Give the answer the sign of the bigger size | INT-8.03 | You gave the answer the sign of the bigger size. |
 
 ## I do
 **Example A (plain): Work out −3 − 4.**

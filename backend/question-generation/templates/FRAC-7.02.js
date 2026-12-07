@@ -9,6 +9,13 @@ const S = (n) => `${N}/s${n}`;
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const lcm2 = (a, b) => (a / gcd(a, b)) * b;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// Number-filled why line for step s1 (common denominator), written from the same numbers the question was built from.
+const listWords = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const denomWhy = (items) => {
+  const ds = items.map((i) => i.d);
+  const L = items.reduce((l, i) => lcm2(l, i.d), 1);
+  return { [`${N}/s1`]: `The common denominator of ${listWords(ds)} is ${L}.` };
+};
 function take(answer, cands, n = 3) {
   const out = [];
   for (const c of cands) {
@@ -49,7 +56,7 @@ function sumPart(items, prompt, extra = {}) {
       mistake: M(3),
     })),
   ];
-  return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
+  return { ...extra, prompt, answer: ans, check, why: denomWhy(items), distractors: take(ans, cands) };
 }
 const total = (items) => items.reduce((s, i) => s + (i.w * i.d + i.n) / i.d, 0);
 

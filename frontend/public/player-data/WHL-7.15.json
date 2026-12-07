@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.15/s1",
       "label": "Write each number as a product of primes (index form)",
-      "prereq": "WHL-7.13"
+      "prereq": "WHL-7.13",
+      "why": "You wrote the number as a product of primes."
     },
     {
       "id": "WHL-7.15/s2",
       "label": "List every prime that appears in any number",
-      "prereq": "WHL-7.13"
+      "prereq": "WHL-7.13",
+      "why": "You listed every prime that appears in the numbers."
     },
     {
       "id": "WHL-7.15/s3",
       "label": "For each prime, keep its highest power",
-      "prereq": null
+      "prereq": null,
+      "why": "You kept the highest power of each prime."
     },
     {
       "id": "WHL-7.15/s4",
       "label": "Multiply the kept powers",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied the kept powers to get the LCM."
     }
   ],
   "iDo": {
@@ -510,6 +514,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "10",
@@ -692,6 +699,9 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 9 is 36."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "12",
@@ -736,6 +746,9 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4 and 6 is 12."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "4",
@@ -780,6 +793,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "12",
@@ -824,6 +840,9 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 8 is 40."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "10",
@@ -868,6 +887,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 8 is 24."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "6",
@@ -912,6 +934,9 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 10 is 40."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "8",
@@ -1050,6 +1075,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15 and 12 is 60."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "15",
@@ -1094,6 +1122,9 @@
           "45.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15 and 9 is 45."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "15",
@@ -1138,6 +1169,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "12",
@@ -1410,6 +1444,9 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 4 is 20."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "10",
@@ -1501,6 +1538,9 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 4 is 20."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "10",
@@ -1545,6 +1585,9 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 6 is 18."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "9",
@@ -1675,6 +1718,9 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4 and 14 is 28."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "4",
@@ -1719,6 +1765,9 @@
           "70.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 14 and 10 is 70."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "14",
@@ -1806,6 +1855,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 8 is 24."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "6",
@@ -2027,6 +2079,9 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 4 is 12."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "6",
@@ -2071,6 +2126,9 @@
           "42.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 14 and 6 is 42."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "14",
@@ -2212,6 +2270,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15 and 6 is 30."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "15",
@@ -2299,6 +2360,9 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "9",
@@ -2343,6 +2407,9 @@
           "84.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 14 and 12 is 84."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "14",
@@ -2387,6 +2454,9 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "6",
@@ -2480,6 +2550,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15 and 10 is 30."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "15",
@@ -2524,6 +2597,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "6",
@@ -2568,6 +2644,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+        },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
           "6",
@@ -2660,6 +2739,9 @@
           "56.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 14 is 56."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "8",
@@ -2847,6 +2929,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+        },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
           "12",
@@ -2940,6 +3025,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -2986,6 +3074,9 @@
           "225.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 75 and 45 is 225."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "75",
@@ -3030,6 +3121,9 @@
           "45.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 15 is 45."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -3076,6 +3170,9 @@
           "240.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6, 16 and 20 is 240."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "6",
@@ -3121,6 +3218,9 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 18 and 45 is 90."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "18",
@@ -3165,6 +3265,9 @@
           "140.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 20 and 14 is 140."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -3211,6 +3314,9 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 18 is 72."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -3257,6 +3363,9 @@
           "80.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 16 and 10 is 80."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -3303,6 +3412,9 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 100 and 40 is 200."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "100",
@@ -3390,6 +3502,9 @@
           "84.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 6 and 7 is 84."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -3478,6 +3593,9 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 30 and 24 is 120."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "30",
@@ -3522,6 +3640,9 @@
           "280.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 5, 8 and 14 is 280."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "5",
@@ -3567,6 +3688,9 @@
           "110.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 55 and 22 is 110."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "55",
@@ -3611,6 +3735,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 20 is 60."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -3786,6 +3913,9 @@
           "360.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 45 and 24 is 360."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "45",
@@ -3830,6 +3960,9 @@
           "108.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 54 and 36 is 108."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "54",
@@ -3874,6 +4007,9 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 18 and 12 is 36."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "18",
@@ -3918,6 +4054,9 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 50 and 20 is 100."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "50",
@@ -3962,6 +4101,9 @@
           "108.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 54 and 12 is 108."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "54",
@@ -4006,6 +4148,9 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 108 and 72 is 216."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "108",
@@ -4050,6 +4195,9 @@
           "84.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 6 and 14 is 84."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -4095,6 +4243,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15 and 20 is 60."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -4141,6 +4292,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15 and 12 is 60."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -4187,6 +4341,9 @@
           "260.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 10 and 13 is 260."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -4232,6 +4389,9 @@
           "234.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 39 and 18 is 234."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "39",
@@ -4276,6 +4436,9 @@
           "252.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9, 12 and 14 is 252."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "9",
@@ -4321,6 +4484,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 5 and 6 is 60."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -4366,6 +4532,9 @@
           "176.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 16 and 22 is 176."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "16",
@@ -4410,6 +4579,9 @@
           "216.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 54 and 72 is 216."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "54",
@@ -4497,6 +4669,9 @@
           "240.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 5, 16 and 24 is 240."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "5",
@@ -4542,6 +4717,9 @@
           "252.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 9 and 14 is 252."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -4587,6 +4765,9 @@
           "270.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 45 and 54 is 270."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "45",
@@ -4631,6 +4812,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -4677,6 +4861,9 @@
           "280.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 5, 7 and 8 is 280."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "5",
@@ -4714,6 +4901,9 @@
           "168.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 7, 8 and 12 is 168."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "7",
@@ -4759,6 +4949,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12 and 20 is 60."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -4805,6 +4998,9 @@
           "210.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6, 10 and 14 is 210."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "6",
@@ -4850,6 +5046,9 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -4896,6 +5095,9 @@
           "280.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8, 14 and 20 is 280."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "8",
@@ -4941,6 +5143,9 @@
           "210.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 5, 6 and 21 is 210."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "5",
@@ -4986,6 +5191,9 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 36 and 24 is 72."
+        },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
           "36",
@@ -5030,6 +5238,9 @@
           "210.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 5, 6 and 7 is 210."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "5",
@@ -5067,6 +5278,9 @@
           "220.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 10 and 22 is 220."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -5112,6 +5326,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -5158,6 +5375,9 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 5, 6 and 8 is 120."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "5",
@@ -5203,6 +5423,9 @@
           "198.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 18 and 33 is 198."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "18",
@@ -5247,6 +5470,9 @@
           "210.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6, 15 and 21 is 210."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "6",
@@ -5292,6 +5518,9 @@
           "80.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 16 and 20 is 80."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -5338,6 +5567,9 @@
           "140.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 5 and 7 is 140."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -5375,6 +5607,9 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 18 and 15 is 90."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -5421,6 +5656,9 @@
           "280.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 56 and 35 is 280."
+        },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
           "56",
@@ -5465,6 +5703,9 @@
           "156.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 4, 6 and 13 is 156."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "4",
@@ -5510,6 +5751,9 @@
           "180.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9, 12 and 30 is 180."
+        },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
           "9",
@@ -5555,6 +5799,9 @@
           "180.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 18 and 20 is 180."
+        },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
           "8",
@@ -5603,6 +5850,9 @@
           "360.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 18, 24 and 30 is 360."
+        },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
           "18",
@@ -5648,6 +5898,9 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "9",
@@ -5737,6 +5990,9 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 8 is 40."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "10",
@@ -5826,6 +6082,9 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 15, 20 and 24 is 120."
+        },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
           "15",
@@ -5871,6 +6130,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "8",
@@ -5960,6 +6222,9 @@
           "144.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 16, 24 and 36 is 144."
+        },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
           "16",
@@ -6005,6 +6270,9 @@
           "180.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 20, 30 and 45 is 180."
+        },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
           "20",
@@ -6050,6 +6318,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "6",
@@ -6139,6 +6410,9 @@
           "60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "10",
@@ -6318,6 +6592,9 @@
           "180.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 12, 18 and 30 is 180."
+        },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
           "12",
@@ -6363,6 +6640,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 8 and 12 is 24."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "8",
@@ -6497,6 +6777,9 @@
           "360.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 24, 36 and 40 is 360."
+        },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
           "24",
@@ -6632,6 +6915,9 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+        },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
           "6",

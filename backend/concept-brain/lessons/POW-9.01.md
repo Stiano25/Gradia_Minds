@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.01 · Hard prerequisites: POW-7.01 (sq
 **Why this node:** a cube is the square idea with one more factor. The famous wrong answer is n³ = n × 3 (7³ = 21). It feeds cube roots (9.02), repeated multiplication as a power (9.03) and the volume of a sphere (VOL-9.04).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.01/s1 | Write the number as three factors: n × n × n (not n × 3) | POW-7.01 |
-| POW-9.01/s2 | Multiply the first two: n × n, which is the square | ROOT-multiplication-facts |
-| POW-9.01/s3 | Multiply that result by n once more, and stop | stay (POW-9.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.01/s1 | Write the number as three factors: n × n × n (not n × 3) | POW-7.01 | You wrote the number as three equal factors. |
+| POW-9.01/s2 | Multiply the first two: n × n, which is the square | ROOT-multiplication-facts | You multiplied the first two factors to get the square. |
+| POW-9.01/s3 | Multiply that result by n once more, and stop | stay (POW-9.01) | You multiplied by the base once more and stopped. |
 
 ## I do
 **Example A (plain): Work out 4³.**
@@ -29,9 +29,9 @@ Family: Powers and roots (POW) · Level 9.01 · Hard prerequisites: POW-7.01 (sq
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. 9³ (s2) → 9 × 9 = 81, then 81 × 9 = **729**.
-2. 10³ (s3) → 10 × 10 = 100, then 100 × 10 = **1000**. Stop after three 10s.
-3. 0.3³ (s2) → 0.3 × 0.3 = 0.09, then 0.09 × 0.3 = **0.027**.
+1. 9³ → (s2) 9 × 9 = 81, then 81 × 9 = **729**.
+2. 10³ → (s3) 10 × 10 = 100, then 100 × 10 = **1000**. Stop after three 10s.
+3. 0.3³ → (s2) 0.3 × 0.3 = 0.09, then 0.09 × 0.3 = **0.027**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

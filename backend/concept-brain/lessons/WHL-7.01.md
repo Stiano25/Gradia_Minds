@@ -26,14 +26,14 @@ Family: Whole numbers and factors (WHL) · Level 7.01 · Hard prerequisites: ROO
 5. Check: the 5 is in the millions and the 3 is just below it, so the gap must be a bit less than 5,000,000. 4,700,000 fits.
 
 ## You do (check) — typed
-**In 8,452,630, write the total value of the digit 5.** Answer: **50000** (5 is in the ten thousands place). Accept "50000" or "50,000".
+**In 8,452,630, write the total value of the digit 5.** Answer: **50000** (5 is in the ten thousands place). Accept "50000". The keypad has no comma, so "50,000" is not marked wrong: show a gentle nudge "Type the number without commas, like 50000" and let them retype.
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. (aimed at s3) What is the total value of the 9 in 9,162,045? → 9 is in the millions place: 9 × 1,000,000 = **9,000,000**.
-2. (aimed at s2) Find the total value of the 6 in 9,162,045. → digits from the left: 9 millions, 1 hundred thousand, 6 ten thousands. 6 × 10,000 = **60,000**.
-3. (aimed at s1) Find the total value of the 4 in 90,042,500. → the zeros hold places: 4 sits in the ten thousands. 4 × 10,000 = **40,000**.
+1. (aimed at s3) What is the total value of the 9 in 9,162,045? → 9 is in the millions place: 9 × 1,000,000 = 9,000,000, typed **9000000**.
+2. (aimed at s2) Find the total value of the 6 in 9,162,045. → count from the right: 5 ones, 4 tens, 0 hundreds, 2 thousands, 6 ten thousands. 6 × 10,000 = 60,000, typed **60000**.
+3. (aimed at s1) Find the total value of the 4 in 90,042,500. → groups: 90 million, 042 thousand, 500. The 4 is the middle digit of the thousands group, so it is ten thousands. 4 × 10,000 = 40,000, typed **40000**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -49,10 +49,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 8,452,630, digit 5) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.01/m1 | 5 | gave the digit itself as its value | s3 | ROOT-place-value-of-4-6-digit-numbers | "5 is the digit. The question asks what it is worth here. Which column is it in?" |
-| WHL-7.01/m2 | 50 | counted the 5 as the tens place, ignoring the commas | s2 | WHL-7.01 | "Is 50 as big as 8,452,630 suggests? Count the places from the right again." |
-| WHL-7.01/m3 | 5000 | stopped at the thousands group and took the 5 as thousands | s1 | WHL-7.01 | "The 5 is in the thousands group, but not the thousands place. Which place inside 452 is it?" |
-| WHL-7.01/m4 | 500000 | counted one place too far and named hundred thousands | s2 | WHL-7.01 | "Count the places from the right: ones, tens, hundreds, thousands, ten thousands. Which one is the 5?" |
+| WHL-7.01/m1 | 5 | gave the digit itself as its value | s3 | ROOT-place-value-of-4-6-digit-numbers | "The digit alone is not its value. The question asks what it is worth here. Which column is it in?" |
+| WHL-7.01/m2 | 50 | counted the 5 as the tens place, ignoring the commas | s2 | WHL-7.01 | "Is that big enough for a number with so many digits? Count the places from the right again." |
+| WHL-7.01/m3 | 5000 | stopped at the thousands group and took the 5 as thousands | s1 | WHL-7.01 | "The digit is in that group, but not in its first place. Which place inside the group is it?" |
+| WHL-7.01/m4 | 500000 | counted one place too far and named hundred thousands | s2 | WHL-7.01 | "Count the places from the right: ones, tens, hundreds, then the next group. Which one is the digit?" |
 
 ## Wording variations
 "Write the total value of", "What is the value of the digit ... in the number", "Find the place value of", "Write the digit 5 in expanded form", "Find the difference between the total values of the two 4s in ...".

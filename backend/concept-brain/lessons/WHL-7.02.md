@@ -32,13 +32,13 @@ Family: Whole numbers and factors (WHL) · Level 7.02 · Hard prerequisites: WHL
 ## We do
 1. (aimed at s2) Write nine hundred thousand and forty in numerals. → 900 thousand and 40: thousands group 900, rest group 040 (the 0 holds the hundreds place) → **900040**.
 2. (aimed at s3) Write fifty-two million and six in numerals. → 52 | 000 | 006 → **52000006**.
-3. (aimed at s4) Write 3,060,500 in words. → 3 million, 60 thousand, 500 → **three million, sixty thousand, five hundred**.
+3. (aimed at s4) Read 3,060,500 aloud. What number do you say just before the word "thousand"? → groups 3 | 060 | 500, so: three million, sixty thousand, five hundred → typed **60**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: Write five million, three hundred in numerals. (5000300)
 - Standard: Write two hundred million, four hundred and eight thousand in numerals. (200408000)
-- Exam-style: "(a) Write in numerals: six million, thirty thousand, four hundred and fifty. [2 marks] (b) Hence write, in words, the number that is 20,000 more than your answer to (a). [2 marks]" (a) 6,030,450 (b) 6,050,450, six million, fifty thousand, four hundred and fifty.
+- Exam-style: "(a) Write in numerals: six million, thirty thousand, four hundred and fifty. [2 marks] (b) Hence write, in numerals, the number that is 20,000 more than your answer to (a). [2 marks]" (a) 6,030,450 (b) 6,050,450 (read: six million, fifty thousand, four hundred and fifty).
 
 ## Re-teach
 - **Diagram (for answers with missing or extra digits): place value chart with three boxes.** Columns for Millions | Thousands | Ones, each box three digits wide. Each part from the words is dropped into its box, empty places filled with 0. Template: `groupBoxes`.

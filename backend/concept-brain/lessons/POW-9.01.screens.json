@@ -1,0 +1,454 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ]
+  },
+  {
+   "instruction": "Tap the big number.",
+   "big": [
+    [
+     {
+      "t": "2",
+      "role": "base"
+     },
+     {
+      "t": "^3",
+      "role": "index"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "base",
+    "done": "The big number is the base. It is the number we multiply."
+   }
+  },
+  {
+   "instruction": "Now tap the small raised number.",
+   "big": [
+    [
+     {
+      "t": "2",
+      "role": "base"
+     },
+     {
+      "t": "^3",
+      "role": "index"
+     }
+    ]
+   ],
+   "tap": {
+    "role": "index",
+    "done": "That is the index. Next we find out what it says."
+   }
+  },
+  {
+   "instruction": "Quick check.",
+   "big": [
+    [
+     {
+      "t": "5"
+     },
+     {
+      "t": "^4"
+     }
+    ]
+   ],
+   "check": {
+    "question": "In 5^4, which number is the index?",
+    "choices": [
+     {
+      "t": "4",
+      "ok": true,
+      "why": "Yes. The small raised number is the index."
+     },
+     {
+      "t": "5",
+      "why": "5 is the big number, the base. The index is the small raised one."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "See what 2^3 means. Press the button.",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Unfold 2^3",
+     "rows": [
+      [
+       {
+        "t": "2 × 2 × 2"
+       }
+      ]
+     ],
+     "lines": [
+      "Three 2s, multiplied together."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "What does 4^3 mean?",
+    "choices": [
+     {
+      "t": "4 × 4 × 4",
+      "ok": true,
+      "why": "Yes. Three 4s multiplied together."
+     },
+     {
+      "t": "4 × 3",
+      "why": "That is only two numbers. The small 3 says how many 4s."
+     },
+     {
+      "t": "4 + 3",
+      "why": "Adding is not it. The small 3 counts the 4s we multiply."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Build a 3 by 3 by 3 cube. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "3"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "One layer: 3 × 3",
+     "rows": [
+      [
+       {
+        "t": "3 × 3 = 9"
+       }
+      ]
+     ],
+     "lines": [
+      "One flat layer has 9 blocks."
+     ]
+    },
+    {
+     "button": "Stack 3 layers",
+     "rows": [
+      [
+       {
+        "t": "9 × 3 = 27"
+       }
+      ]
+     ],
+     "lines": [
+      "3 layers of 9 blocks make 27 blocks."
+     ]
+    },
+    {
+     "button": "Say it with a power",
+     "rows": [
+      [
+       {
+        "t": "3"
+       },
+       {
+        "t": "^3"
+       },
+       {
+        "t": " = 3 × 3 × 3 = 27"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Quick check.",
+   "check": {
+    "question": "3 × 3 = 9 is only one layer. What finishes 3^3?",
+    "choices": [
+     {
+      "t": "Multiply 9 by 3 once more",
+      "ok": true,
+      "why": "Yes. Three 3s in all: 3 × 3 × 3."
+     },
+     {
+      "t": "Stop at 9",
+      "why": "9 is one layer. The cube needs all 3 layers."
+     },
+     {
+      "t": "Multiply 9 by 9",
+      "why": "That uses four 3s. A cube has only three."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Now say it yourself.",
+   "big": [
+    [
+     {
+      "t": "n"
+     },
+     {
+      "t": "^3"
+     },
+     {
+      "t": " = ?"
+     }
+    ]
+   ],
+   "check": {
+    "question": "What does n^3 mean?",
+    "choices": [
+     {
+      "t": "n × n × n",
+      "ok": true,
+      "why": "Yes. Three n's multiplied together."
+     },
+     {
+      "t": "n × 3",
+      "why": "That multiplies n only once by 3."
+     },
+     {
+      "t": "n + n + n",
+      "why": "That adds. A power multiplies."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "You found the rule. Press the buttons.",
+   "reveal": [
+    {
+     "button": "The rule",
+     "rows": [
+      [
+       {
+        "t": "n"
+       },
+       {
+        "t": "^3"
+       },
+       {
+        "t": " = n × n × n"
+       }
+      ]
+     ],
+     "lines": [
+      "Three n's multiplied. Not n × 3."
+     ]
+    },
+    {
+     "button": "Three steps",
+     "lines": [
+      "1. Write the number three times.",
+      "2. Multiply the first two.",
+      "3. Multiply by the number once more. Then stop."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "When does this NOT work? Think.",
+   "big": [
+    [
+     {
+      "t": "2"
+     },
+     {
+      "t": "^4"
+     }
+    ]
+   ],
+   "check": {
+    "question": "Does the cube idea fit 2^4?",
+    "choices": [
+     {
+      "t": "No. The 4 means four 2s",
+      "ok": true,
+      "why": "Yes. Only a small 3 makes a cube. This is four 2s."
+     },
+     {
+      "t": "Yes. Every power is a cube",
+      "why": "Only a small 3 makes a cube. Other numbers count other amounts of 2s."
+     },
+     {
+      "t": "Yes. Work out 2 × 4",
+      "why": "2 × 4 is only two numbers. The 4 says four 2s."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Kamau wrote 4^3 = 12. What went wrong?",
+    "choices": [
+     {
+      "t": "He worked out 4 × 3",
+      "ok": true,
+      "why": "Yes. 4^3 is three 4s: 4 × 4 × 4."
+     },
+     {
+      "t": "He worked out 4 + 3",
+      "why": "4 + 3 is 7. He got 12, so he multiplied 4 by 3."
+     },
+     {
+      "t": "Nothing. 12 is right",
+      "why": "12 is too small. One layer alone is 4 × 4 = 16."
+     }
+    ]
+   },
+   "mistake": {
+    "wrong": "4^3 = 4 × 3 = 12",
+    "note": "4^3 is a 4 by 4 by 4 box. One layer alone is 16 blocks, so 12 is too small."
+   }
+  },
+  {
+   "instruction": "Work out 4^3. Press the buttons.",
+   "big": [
+    [
+     {
+      "t": "4"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ],
+   "reveal": [
+    {
+     "button": "Write three 4s",
+     "rows": [
+      [
+       {
+        "t": "4 × 4 × 4"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Multiply the first two",
+     "rows": [
+      [
+       {
+        "t": "4 × 4 = 16"
+       }
+      ]
+     ]
+    },
+    {
+     "button": "Multiply by 4 once more",
+     "rows": [
+      [
+       {
+        "t": "16 × 4 = 64"
+       }
+      ]
+     ],
+     "lines": [
+      "Stop. Only three 4s."
+     ]
+    },
+    {
+     "button": "Sense check",
+     "rows": [
+      [
+       {
+        "t": "64 is bigger than 16 ✓"
+       }
+      ]
+     ],
+     "lines": [
+      "One layer is 16. A cube must be bigger."
+     ]
+    }
+   ]
+  },
+  {
+   "instruction": "Your turn. Work out 5^3.",
+   "big": [
+    [
+     {
+      "t": "5"
+     },
+     {
+      "t": "^3"
+     }
+    ]
+   ],
+   "check": {
+    "question": "What is 5^3?",
+    "choices": [
+     {
+      "t": "125",
+      "ok": true,
+      "why": "Yes. 5 × 5 = 25, then 25 × 5 = 125."
+     },
+     {
+      "t": "15",
+      "why": "That is 5 × 3. Write three 5s and multiply."
+     },
+     {
+      "t": "25",
+      "why": "25 is one layer, 5 × 5. Multiply by 5 once more."
+     },
+     {
+      "t": "625",
+      "why": "That is 25 × 25: four 5s. Three is enough."
+     }
+    ]
+   }
+  },
+  {
+   "instruction": "Last check. Pick the true line.",
+   "check": {
+    "question": "Which line is true?",
+    "choices": [
+     {
+      "t": "2^3 = 2 × 2 × 2 = 8",
+      "ok": true,
+      "why": "Yes. Three 2s multiplied: 2 × 2 = 4, 4 × 2 = 8."
+     },
+     {
+      "t": "2^3 = 2 × 3 = 6",
+      "why": "The small 3 counts the 2s. It is not multiplied."
+     },
+     {
+      "t": "2^3 = 2 + 3 = 5",
+      "why": "A power multiplies the base. It does not add."
+     }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Work out. Write the answer as a number.",
+ "weDoInstructions": [
+  "Work out. Multiply the first two, then once more.",
+  "Work out. Stop after three 10s.",
+  "Work out. Write the answer as a decimal."
+ ]
+}

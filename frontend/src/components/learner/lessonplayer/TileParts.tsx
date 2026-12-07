@@ -17,6 +17,18 @@ export function replay(el: Element | null | undefined, cls: string) {
   el.classList.add(cls)
 }
 
+/**
+ * A hand-drawn circle round a number. The SVG sits behind the digits (z-index -1 inside the number's own stacking context)
+ * and reaches well past the number on every side (see .tl-ring), so the stroke never crosses a digit.
+ */
+function Ring() {
+  return (
+    <svg className="tl-ring" aria-hidden="true">
+      <ellipse cx="50%" cy="50%" rx="48%" ry="48%" pathLength={1} />
+    </svg>
+  )
+}
+
 /** The raised number. When its value changes it rolls up like an odometer. */
 function Roll({ value }: { value: string }) {
   const [cur, setCur] = useState(value)
@@ -73,11 +85,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
           const hlc = hl?.[pid] === 'y' ? 'tl-hl' : hl?.[pid] === 'r' ? 'tl-hlr' : ''
           const canTap = !!tapRole && part.role === tapRole
           const wrongTap = !!tapRole && !canTap && !!part.role
-          const ring = rings?.has(pid) ? (
-            <svg className="tl-ring" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="29" transform="rotate(-80 32 32)" />
-            </svg>
-          ) : null
+          const ring = rings?.has(pid) ? <Ring /> : null
           const interact = (el: HTMLElement) => (canTap ? onTap?.(pid, el) : wrongTap ? onWrong?.(pid, el) : undefined)
           const props = (extra: string) => ({
             'data-pid': pid,
@@ -109,11 +117,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
             const nTap = !!tapRole && next.role === tapRole
             const nWrong = !!tapRole && !nTap && !!next.role
             const nInteract = (el: HTMLElement) => (nTap ? onTap?.(npid, el) : nWrong ? onWrong?.(npid, el) : undefined)
-            const nRing = rings?.has(npid) ? (
-              <svg className="tl-ring" viewBox="0 0 64 64" aria-hidden="true">
-                <circle cx="32" cy="32" r="29" transform="rotate(-80 32 32)" />
-              </svg>
-            ) : null
+            const nRing = rings?.has(npid) ? <Ring /> : null
             nodes.push(
               <span key={i} className="tl-pw">
                 <span {...props('tl-base')}>

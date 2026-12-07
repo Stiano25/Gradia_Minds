@@ -1,0 +1,132 @@
+/*
+ * Pages and system states: loading (pieces arrive), problems, empty, the player strip, the saving mark,
+ * leave-lesson sheet, resume inside the home card, and the status tiles (Icons C).
+ * Copied from handover/mockups/states-feedback/src2.html (sections 7, 8, 9, 10, 13). Classes are all prefixed st-.
+ * prefers-reduced-motion: the end state stays, the motion goes (see the block at the bottom).
+ */
+@keyframes st-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes st-fade { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes st-fadeo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes st-showit { from { opacity: 0; } to { opacity: 1; } }
+@keyframes st-draw { to { stroke-dashoffset: 0; } }
+@keyframes st-swipe { to { transform: scaleX(1); } }
+@keyframes st-dropin { from { transform: translateY(-110%); } to { transform: none; } }
+@keyframes st-lift { to { transform: translateY(-110%); } }
+@keyframes st-upm { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes st-pop2 { from { transform: translate(-50%, -40%) scale(.92); opacity: 0; } to { transform: translate(-50%, -46%); opacity: 1; } }
+@keyframes st-fill2 { from { background: #DEDCE8; } }
+@keyframes st-pcd { 0% { opacity: 0; transform: translateY(-34px); } 55% { opacity: 1; transform: translateY(7px); } 78% { transform: translateY(-2px); } 100% { opacity: 1; transform: none; } }
+@keyframes st-wob { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-1.2deg) translateY(-3px); } 75% { transform: rotate(1.2deg) translateY(-3px); } }
+
+/* ---------- drawn art: ink outline, flat fills, one light edge ---------- */
+.st-dr { display: block; fill: none; stroke: #14111F; stroke-width: var(--sw, 3); stroke-linecap: round; stroke-linejoin: round; overflow: visible; flex: none; }
+.st-dr .fy { fill: #FFC81E; }
+.st-dr .fg { fill: #05BE55; }
+.st-dr .fw { fill: #fff; }
+.st-dr .fm { fill: #E7F9EE; }
+.st-dr .hi { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: calc(var(--sw, 3) * .7); }
+.st-dr text { fill: #14111F; stroke: none; font: 800 30px 'Baloo 2', system-ui, sans-serif; }
+
+/* ---------- shared text and buttons ---------- */
+.st-root { font-family: Lexend, system-ui, sans-serif; color: #14111F; line-height: 1.55; font-size: 17px; }
+.st-root *, .st-root *::before, .st-root *::after { box-sizing: border-box; }
+.st-gb { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; max-width: 320px; min-height: 58px; margin: 16px auto 0; padding: 0 16px; border: 0; border-radius: 14px; background: #05BE55; box-shadow: 0 5px 0 #038A43; color: #fff; font: 700 22px 'Baloo 2', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.st-gb.ink { background: #14111F; box-shadow: 0 5px 0 #000; }
+.st-gb:focus-visible, .st-tb:focus-visible { outline: 3px solid #14111F; outline-offset: 3px; }
+.st-tb { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 320px; min-height: 48px; margin: 4px auto 0; padding: 0; border: 0; background: none; font: 600 17px Lexend, system-ui, sans-serif; color: #14111F; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* ---------- 9 problems A: big picture, two ways out ---------- */
+.st-pr { text-align: center; padding: 28px 16px 24px; }
+.st-mc { width: 210px; height: 210px; border-radius: 50%; background: #E7F9EE; display: grid; place-items: center; margin: 0 auto; animation: st-pop .55s cubic-bezier(.2, 1.5, .4, 1) .15s both; }
+.st-mc .st-dr { width: 160px; height: 160px; }
+.st-pr h2 { margin: 14px 0 0; font: 800 32px/1.1 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }
+.st-pr p { margin: 6px auto 0; max-width: 32ch; }
+.st-pr .st-retry { margin-top: 8px; font: 600 15px Lexend, system-ui, sans-serif; color: #6E6A82; }
+.st-pr .st-retry b { font-weight: 700; color: #14111F; display: inline-block; min-width: .62em; text-align: left; }
+@media (max-width: 520px) {
+  .st-mc { width: 196px; height: 196px; }
+  .st-mc .st-dr { width: 148px; height: 148px; }
+  .st-pr h2 { font-size: 28px; margin-top: 10px; }
+  .st-pr .st-gb { margin-top: 12px; }
+}
+
+/* the slim ink strip at the top of the player (saving and offline problems) */
+.st-strip { position: relative; z-index: 4; display: flex; align-items: center; gap: 14px; width: 100vw; margin: 0 calc(50% - 50vw) 12px; padding: 12px 18px; background: #14111F; color: #fff; animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both; }
+.st-strip.st-top { margin-top: -20px; }
+.st-strip.go { animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both, st-lift .5s ease-in 3.4s forwards; }
+.st-strip .st-dr { flex: none; width: 46px; height: 46px; background: #fff; border-radius: 12px; padding: 4px; }
+.st-strip .st-pst { flex: 1; min-width: 0; }
+.st-strip b { display: block; font: 700 19px/1.2 'Baloo 2', system-ui, sans-serif; }
+.st-strip span { display: block; font-size: 14px; line-height: 1.35; opacity: .92; }
+
+/* ---------- 10 empty C: how close you are ---------- */
+.st-em { text-align: center; padding: 28px 16px 24px; }
+.st-em .st-pic { display: flex; justify-content: center; animation: st-pop .55s cubic-bezier(.2, 1.5, .4, 1) .15s both; }
+.st-em .st-pic .st-dr { width: 130px; height: 130px; }
+.st-em h2 { margin: 10px 0 0; font: 800 34px/1.1 'Baloo 2', system-ui, sans-serif; text-wrap: balance; }
+.st-em > p { margin: 6px auto 0; max-width: 32ch; }
+.st-pgr { max-width: 300px; margin: 12px auto 0; }
+.st-pgr .pb { height: 12px; border-radius: 6px; background: #E2E0EC; overflow: hidden; border: 2px solid #14111F; }
+.st-pgr .pb i { display: block; height: 100%; background: #05BE55; transform-origin: 0 50%; transform: scaleX(0); animation: st-swipe 1s .6s both; }
+.st-pgr p { margin: 8px 0 0; font: 500 15px Lexend, system-ui, sans-serif; color: #6E6A82; }
+.st-pgr p b { font-weight: 700; color: #14111F; }
+@media (max-width: 520px) { .st-em h2 { font-size: 28px; } }
+
+/* ---------- 8 loading C: pieces arrive ---------- */
+.st-arr > * { --d: .3s; animation: st-pcd .7s var(--d) both; }
+.st-arr > :nth-child(2) { --d: .7s; }
+.st-arr > :nth-child(3) { --d: 1.1s; }
+.st-arr > :nth-child(4) { --d: 1.5s; }
+.st-arr > :nth-child(5) { --d: 1.9s; }
+.st-arr > :nth-child(6) { --d: 2.3s; }
+.st-arr > :nth-child(n + 7) { --d: 2.6s; }
+.st-arr.slow > :last-child { animation: st-pcd .7s var(--d) both, st-wob 1.6s ease-in-out infinite; }
+.st-piece { background: #FAFAFD; border: 3px dashed #B9B6CB; border-radius: 14px; }
+.st-slow { margin: 18px 0 0; text-align: center; font: 600 17px Lexend, system-ui, sans-serif; color: #6E6A82; animation: st-showit .5s both; }
+
+/* saving: a green line runs once round the answer box, then a tick inside it */
+.tl-ansbox.st-saving { overflow: visible; }
+.st-runb { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
+.st-runb rect { x: 0; y: 0; width: 100%; height: 100%; rx: 10px; fill: none; stroke: #05BE55; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: st-draw 1.2s ease-in-out .3s forwards; }
+.st-svk { position: absolute; right: 16px; top: 50%; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%; background: #05BE55; color: #fff; display: grid; place-items: center; font-style: normal; animation: st-pop .45s cubic-bezier(.2, 2, .4, 1) 1.6s both; pointer-events: none; }
+
+/* ---------- 7 coming and going C ---------- */
+.st-dim { position: fixed; inset: 0; z-index: 140; background: rgba(20, 17, 31, .55); animation: st-fadeo .4s both; }
+.st-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 141; margin: 0 auto; max-width: 576px; background: #fff; text-align: center; border-radius: 28px 28px 0 0; padding: 62px 22px 22px; animation: st-upm .6s cubic-bezier(.2, 1.1, .4, 1) .2s both; box-shadow: 0 -14px 34px rgba(20, 17, 31, .22); }
+.st-sheet .st-av { position: absolute; left: 50%; top: -48px; margin-left: -48px; width: 96px; height: 96px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 4px #fff, 0 8px 20px rgba(20, 17, 31, .2); overflow: hidden; line-height: 0; }
+.st-sheet h2 { margin: 0; font: 800 26px/1.15 'Baloo 2', system-ui, sans-serif; }
+.st-sheet p { margin: 4px 0 0; }
+.st-sheet .st-sgt { margin: 6px 0 14px; font: 500 14px Lexend, system-ui, sans-serif; color: #6E6A82; }
+.st-sheet .st-sgt b { font-weight: 600; color: #14111F; }
+.st-sheet .st-gb { margin-top: 0; max-width: none; }
+.st-sg5 { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+.st-sg5 i { width: 36px; height: 8px; border-radius: 4px; background: #DEDCE8; }
+.st-sg5 i.on { background: #05BE55; animation: st-fill2 .3s both; }
+@media (min-width: 900px) {
+  .st-sheet { left: 50%; top: 50%; bottom: auto; right: auto; width: 440px; max-width: none; margin: 0; transform: translate(-50%, -46%); border-radius: 26px; padding: 62px 26px 20px; animation: st-pop2 .45s cubic-bezier(.2, 1.4, .4, 1) .2s both; box-shadow: 0 24px 60px rgba(20, 17, 31, .4); }
+}
+
+/* resume inside the home lesson card */
+.st-resume { margin-top: 14px; border-top: 2px solid #E2E0EC; padding-top: 14px; text-align: left; font-family: Lexend, system-ui, sans-serif; color: #14111F; }
+.st-resume b { display: block; font: 800 22px/1.15 'Baloo 2', system-ui, sans-serif; }
+.st-resume small { display: block; font: 500 15px Lexend, system-ui, sans-serif; color: #038A43; }
+.st-resume .st-sg5 { justify-content: flex-start; }
+.st-resume .st-sg5 i { flex: 1; width: auto; }
+.st-resume .st-sgt { margin: 6px 0 0; font: 500 14px Lexend, system-ui, sans-serif; color: #6E6A82; }
+.st-resume .st-sgt b { display: inline; font: 600 1em Lexend, system-ui, sans-serif; color: #14111F; }
+.st-again { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; margin-top: 6px; padding: 0; border: 0; background: none; font: 600 17px Lexend, system-ui, sans-serif; color: #14111F; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.st-again:focus-visible { outline: 3px solid #14111F; outline-offset: 3px; }
+
+/* ---------- 13 icons C: a tile only means a status ---------- */
+.st-tile { display: inline-grid; place-items: center; width: var(--s, 34px); height: var(--s, 34px); border-radius: calc(var(--s, 34px) * .3); flex: none; background: var(--bg); color: var(--fg); box-shadow: 0 3px 0 var(--edge); }
+.st-tile svg { width: 56%; height: 56%; stroke-width: 2.4; }
+.st-tile.right, .st-tile.saved { --bg: #05BE55; --edge: #038A43; --fg: #fff; }
+.st-tile.wrong { --bg: #E5484D; --edge: #B8323A; --fg: #fff; }
+.st-tile.locked { --bg: #14111F; --edge: #000; --fg: #FFC81E; }
+.st-tile.offline { --bg: #FFC81E; --edge: #C99A06; --fg: #14111F; }
+
+@media (prefers-reduced-motion: reduce) {
+  .st-mc, .st-em .st-pic, .st-strip, .st-strip.go, .st-sheet, .st-dim, .st-slow, .st-svk, .st-arr > *, .st-arr.slow > :last-child, .st-pgr .pb i, .st-sg5 i.on { animation: none !important; }
+  .st-pgr .pb i { transform: none; }
+  .st-runb rect { animation: none; stroke-dashoffset: 0; }
+}

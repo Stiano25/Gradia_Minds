@@ -5,7 +5,9 @@ import { getNode } from '../../concept-brain/index.js';
 export const PHASES = ['i_do', 'you_do_check', 'we_do', 'practise', 'round'];
 export const SLOTS = ['node', 'review', 'probe'];
 export const BANDS = ['easy', 'standard', 'exam'];
-export const RESULTS = ['correct', 'wrong', 'wrong_form'];
+export const RESULTS = ['correct', 'wrong', 'wrong_form', 'close'];
+// A 'close' answer is a wrong answer one small slip from right; slip says which kind.
+export const SLIPS = ['sign', 'rounding', 'places'];
 
 const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 const ISO_DATETIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/;
@@ -63,6 +65,7 @@ export function validateAnswer(learnerId, item) {
   }
 
   if (!RESULTS.includes(item.result)) return bad('invalid result');
+  if (item.result === 'close' ? !SLIPS.includes(item.slip) : item.slip != null) return bad('invalid slip');
 
   if (!Number.isInteger(item.attempt_number) || item.attempt_number < 1 || item.attempt_number > ATTEMPT_MAX) return bad('invalid attempt_number');
   if (typeof item.hint_used !== 'boolean') return bad('invalid hint_used');
@@ -105,6 +108,9 @@ export function validateAnswer(learnerId, item) {
     position_in_round: item.position_in_round ?? null,
     answered_at: answeredAt.toISOString(),
   };
+
+  // The slip column exists only after the 'close' migration; plain rows must not mention it.
+  if (item.result === 'close') row.slip = item.slip;
 
   return { ok: true, row };
 }

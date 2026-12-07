@@ -1,0 +1,1480 @@
+{
+  "nodeId": "POW-9.02",
+  "seed": 873110421,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "POW-9.02/s1",
+    "POW-9.02/s2",
+    "POW-9.02/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "POW-9.02/m1",
+      "did": "divided the number by 3",
+      "step": "POW-9.02/s2",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "∛1728 is the number that, multiplied by itself three times, makes 1728. Is 576 × 576 × 576 close?"
+    },
+    {
+      "id": "POW-9.02/m2",
+      "did": "kept each prime once and ignored the indices (2 × 3)",
+      "step": "POW-9.02/s2",
+      "reveals": [
+        "WHL-7.13"
+      ],
+      "feedback": "2⁶ has six 2s, so more than one 2 goes in each group. Divide the index by 3."
+    },
+    {
+      "id": "POW-9.02/m3",
+      "did": "halved the indices, as for a square root (2³ × 3)",
+      "step": "POW-9.02/s2",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "For a cube root the indices are divided by 3, not 2. Try 24 × 24 × 24."
+    },
+    {
+      "id": "POW-9.02/m4",
+      "did": "worked out 2² and dropped the 3",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "POW-9.02"
+      ],
+      "feedback": "3³ also gives a group: one 3. Multiply every prime you kept."
+    },
+    {
+      "id": "POW-9.02/m5",
+      "did": "squared the 2 and the 3 instead of dividing the indices (2² × 3²)",
+      "step": "POW-9.02/s2",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "Divide each index by 3. 3³ becomes 3¹, not 3²."
+    },
+    {
+      "id": "POW-9.02/m6",
+      "did": "forgot that 1 litre is 1000 cm³, so the edge is in the wrong unit",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "ROOT-measure-length-in-cm-and-m"
+      ],
+      "feedback": "Change the litres into cm³ first (× 1000). Then take the cube root."
+    },
+    {
+      "id": "POW-9.02/m7",
+      "did": "changed litres to cm³ but stopped before the cube root",
+      "step": "POW-9.02/s2",
+      "reveals": [
+        "POW-9.02"
+      ],
+      "feedback": "The edge is the cube root of the volume. Take the cube root of the cm³."
+    },
+    {
+      "id": "POW-9.02/m8",
+      "did": "multiplied the root by the extra factor itself instead of its cube root",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "POW-9.02"
+      ],
+      "feedback": "The extra factor also needs its own cube root. For 1000 that is 10, not 1000."
+    },
+    {
+      "id": "POW-9.02/m9",
+      "did": "added the cube root of the extra factor instead of multiplying",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "ROOT-multiplication-facts"
+      ],
+      "feedback": "The root of a product is the product of the roots. Multiply, do not add."
+    },
+    {
+      "id": "POW-9.02/m10",
+      "did": "added the extra length to the volume instead of to the edge",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "The edge grows by 1 m. Add 1 to the edge first, then cube it."
+    },
+    {
+      "id": "POW-9.02/m11",
+      "did": "multiplied the new edge by 3 instead of cubing it",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "Volume of a cube is edge × edge × edge, not edge × 3."
+    },
+    {
+      "id": "POW-9.02/m12",
+      "did": "squared the new edge instead of cubing it",
+      "step": "POW-9.02/s3",
+      "reveals": [
+        "POW-9.01"
+      ],
+      "feedback": "Squaring gives the floor only. A cube needs one more factor of the edge."
+    }
+  ],
+  "questions": [
+    {
+      "id": "POW-9.02/q01",
+      "nodeId": "POW-9.02",
+      "band": "easy",
+      "templateId": "POW-9.02/t-easy-find-root",
+      "kind": "plain",
+      "wording": "Find the cube root of",
+      "context": null,
+      "params": {
+        "a": 8
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the cube root of 512.",
+          "why": {
+            "POW-9.02/s1": "You wrote 512 in index form: 2^9.",
+            "POW-9.02/s2": "You divided the index by 3: 2^9 became 2^3.",
+            "POW-9.02/s3": "You kept 2^3 = 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q02",
+      "nodeId": "POW-9.02",
+      "band": "easy",
+      "templateId": "POW-9.02/t-easy-given-primes",
+      "kind": "plain",
+      "wording": "Use the primes to find",
+      "context": null,
+      "params": {
+        "p": 2,
+        "q": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Given that 1000 = 2^3 × 5^3, find ∛1000.",
+          "why": {
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q03",
+      "nodeId": "POW-9.02",
+      "band": "easy",
+      "templateId": "POW-9.02/t-easy-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "a": 15
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate ∛3375.",
+          "why": {
+            "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 3 × 5 = 15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1125,
+                "d": 1
+              },
+              "display": "1125",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 225,
+                "d": 1
+              },
+              "display": "225",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q04",
+      "nodeId": "POW-9.02",
+      "band": "easy",
+      "templateId": "POW-9.02/t-easy-store-word",
+      "kind": "word",
+      "wording": "Find the edge",
+      "context": "store",
+      "params": {
+        "a": 10
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a cube-shaped store has a volume of 1000 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-9.02/s1": "You wrote 1000 in index form: 2^3 × 5^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 5 = 10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q05",
+      "nodeId": "POW-9.02",
+      "band": "standard",
+      "templateId": "POW-9.02/t-std-find-root",
+      "kind": "plain",
+      "wording": "Find the cube root of",
+      "context": null,
+      "params": {
+        "a": 18
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the cube root of 5832.",
+          "why": {
+            "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1944,
+                "d": 1
+              },
+              "display": "1944",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q06",
+      "nodeId": "POW-9.02",
+      "band": "standard",
+      "templateId": "POW-9.02/t-std-prime-form",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "p": 7,
+        "q": 3,
+        "i": 3,
+        "j": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate ∛(7^3 × 3^6).",
+          "why": {
+            "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 7^3 became 7.",
+            "POW-9.02/s3": "You multiplied the primes left: 9 × 7 = 63."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 63,
+              "d": 1
+            },
+            "display": "63",
+            "display_sup": "63"
+          },
+          "accepted": [
+            "63",
+            "63.0",
+            "+63",
+            "63.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 83349,
+                "d": 1
+              },
+              "display": "83349",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 189,
+                "d": 1
+              },
+              "display": "189",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q07",
+      "nodeId": "POW-9.02",
+      "band": "standard",
+      "templateId": "POW-9.02/t-std-prime-power",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "p": 3,
+        "k": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out ∛(3^6).",
+          "why": {
+            "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+            "POW-9.02/s3": "You kept 3^2 = 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 243,
+                "d": 1
+              },
+              "display": "243",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q08",
+      "nodeId": "POW-9.02",
+      "band": "standard",
+      "templateId": "POW-9.02/t-std-habitat-word",
+      "kind": "word",
+      "wording": "Find the edge",
+      "context": "habitat",
+      "params": {
+        "a": 21
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a cube-shaped habitat on Mars has a volume of 9261 m^3. Find the length of one edge in m. (Leave out the units when you type.)",
+          "why": {
+            "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 3^3 became 3 and 7^3 became 7.",
+            "POW-9.02/s3": "You multiplied the primes left: 3 × 7 = 21."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 21,
+              "d": 1
+            },
+            "display": "21",
+            "display_sup": "21"
+          },
+          "accepted": [
+            "21",
+            "21.0",
+            "+21",
+            "21.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3087,
+                "d": 1
+              },
+              "display": "3087",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 441,
+                "d": 1
+              },
+              "display": "441",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q09",
+      "nodeId": "POW-9.02",
+      "band": "standard",
+      "templateId": "POW-9.02/t-std-tank-word",
+      "kind": "word",
+      "wording": "Find the side of a cube",
+      "context": "water-tank",
+      "params": {
+        "a": 16
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Imagine a cube-shaped water tank can hold 4096 m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)",
+          "why": {
+            "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+            "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+            "POW-9.02/s3": "You kept 2^4 = 16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POW-9.02/q10",
+      "nodeId": "POW-9.02",
+      "band": "exam",
+      "templateId": "POW-9.02/t-exam-litres-word",
+      "kind": "word",
+      "wording": "Express, then find the cube root",
+      "context": "litre-tank",
+      "params": {
+        "a": 18
+      },
+      "stem": "Imagine a cube-shaped tank holds 5832 litres. One litre is 1000 cm^3.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Express 5832 as a product of prime factors, in index form.",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+            "POW-9.02/s2": "You stopped at the index form: the indices of 5832 are not divided by 3 yet."
+          },
+          "answer": {
+            "value": {
+              "t": "primes",
+              "f": {
+                "2": 3,
+                "3": 6
+              }
+            },
+            "display": "2^3 × 3^6",
+            "display_sup": "2³ × 3⁶"
+          },
+          "accepted": [
+            "2^3 × 3^6",
+            "2³ × 3⁶",
+            "2^3 x 3^6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 1,
+                  "3": 1
+                }
+              },
+              "display": "2 × 3",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "primes",
+                "f": {
+                  "2": 2,
+                  "3": 2
+                }
+              },
+              "display": "2^2 × 3^2",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence find the cube root of 5832.",
+          "marks": 1,
+          "why": {
+            "POW-9.02/s1": "You wrote 5832 in index form: 2^3 × 3^6.",
+            "POW-9.02/s2": "You divided the indices by 3: 2^3 became 2 and 3^6 became 3^2.",
+            "POW-9.02/s3": "You multiplied the primes left: 2 × 9 = 18."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1944,
+                "d": 1
+              },
+              "display": "1944",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 54,
+                "d": 1
+              },
+              "display": "54",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the length of one edge of the tank in cm.",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 18 × 10 = 180.",
+            "POW-9.02/s3": "You also took the cube root of 1000: 18 × 10 = 180."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 180,
+              "d": 1
+            },
+            "display": "180",
+            "display_sup": "180"
+          },
+          "accepted": [
+            "180",
+            "180.0",
+            "+180",
+            "180.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "POW-9.02/m6",
+              "reveals": [
+                "ROOT-measure-length-in-cm-and-m"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5832000,
+                "d": 1
+              },
+              "display": "5832000",
+              "mistakeId": "POW-9.02/m7",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "POW-9.02/q11",
+      "nodeId": "POW-9.02",
+      "band": "exam",
+      "templateId": "POW-9.02/t-exam-times-1000",
+      "kind": "plain",
+      "wording": "Find the cube root, then scale",
+      "context": null,
+      "params": {
+        "a": 16
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the cube root of 4096.",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
+            "POW-9.02/s2": "You divided the index by 3: 2^12 became 2^4.",
+            "POW-9.02/s3": "You kept 2^4 = 16."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "POW-9.02/m5",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find the cube root of 4096 × 1000.",
+          "marks": 1,
+          "why": {
+            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 1000: 16 × 10 = 160.",
+            "POW-9.02/s3": "You also took the cube root of 1000: 16 × 10 = 160."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 160,
+              "d": 1
+            },
+            "display": "160",
+            "display_sup": "160"
+          },
+          "accepted": [
+            "160",
+            "160.0",
+            "+160",
+            "160.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 16000,
+                "d": 1
+              },
+              "display": "16000",
+              "mistakeId": "POW-9.02/m8",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 1
+              },
+              "display": "26",
+              "mistakeId": "POW-9.02/m9",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "POW-9.02/q12",
+      "nodeId": "POW-9.02",
+      "band": "exam",
+      "templateId": "POW-9.02/t-exam-container-word",
+      "kind": "word",
+      "wording": "Find the edge, then the next volume",
+      "context": "container",
+      "params": {
+        "a": 9
+      },
+      "stem": "Imagine a cube-shaped container has a volume of 729 m^3.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the length of one edge in m.",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 729 in index form: 3^6.",
+            "POW-9.02/s2": "You divided the index by 3: 3^6 became 3^2.",
+            "POW-9.02/s3": "You kept 3^2 = 9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 243,
+                "d": 1
+              },
+              "display": "243",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "A second cube-shaped container has edges 1 m longer. Use your answer to (a) to find its volume in m^3.",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s3": "You cubed the new edge 10: 10 × 10 × 10 = 1000."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1000,
+              "d": 1
+            },
+            "display": "1000",
+            "display_sup": "1000"
+          },
+          "accepted": [
+            "1000",
+            "1000.0",
+            "+1000",
+            "1000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 730,
+                "d": 1
+              },
+              "display": "730",
+              "mistakeId": "POW-9.02/m10",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "POW-9.02/m11",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "POW-9.02/m12",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "POW-9.02/q13",
+      "nodeId": "POW-9.02",
+      "band": "exam",
+      "templateId": "POW-9.02/t-exam-given-primes",
+      "kind": "plain",
+      "wording": "Given the primes, find the cube root",
+      "context": null,
+      "params": {
+        "p": 3,
+        "q": 5
+      },
+      "stem": "Given that N = 3^6 × 5^3.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find ∛N. (N is 91125.)",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s1": "You wrote 91125 in index form: 3^6 × 5^3.",
+            "POW-9.02/s2": "You divided the indices by 3: 3^6 became 3^2 and 5^3 became 5.",
+            "POW-9.02/s3": "You multiplied the primes left: 9 × 5 = 45."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 45,
+              "d": 1
+            },
+            "display": "45",
+            "display_sup": "45"
+          },
+          "accepted": [
+            "45",
+            "45.0",
+            "+45",
+            "45.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30375,
+                "d": 1
+              },
+              "display": "30375",
+              "mistakeId": "POW-9.02/m1",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 1
+              },
+              "display": "15",
+              "mistakeId": "POW-9.02/m2",
+              "reveals": [
+                "WHL-7.13"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 135,
+                "d": 1
+              },
+              "display": "135",
+              "mistakeId": "POW-9.02/m3",
+              "reveals": [
+                "POW-9.01"
+              ],
+              "failingStep": "POW-9.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 1
+              },
+              "display": "9",
+              "mistakeId": "POW-9.02/m4",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Use your answer to (a) to find ∛(8N).",
+          "marks": 2,
+          "why": {
+            "POW-9.02/s2": "You divided each index by 3 first, then brought in the cube root of 8: 45 × 2 = 90.",
+            "POW-9.02/s3": "You also took the cube root of 8: 45 × 2 = 90."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 90,
+              "d": 1
+            },
+            "display": "90",
+            "display_sup": "90"
+          },
+          "accepted": [
+            "90",
+            "90.0",
+            "+90",
+            "90.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 360,
+                "d": 1
+              },
+              "display": "360",
+              "mistakeId": "POW-9.02/m8",
+              "reveals": [
+                "POW-9.02"
+              ],
+              "failingStep": "POW-9.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 1
+              },
+              "display": "47",
+              "mistakeId": "POW-9.02/m9",
+              "reveals": [
+                "ROOT-multiplication-facts"
+              ],
+              "failingStep": "POW-9.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

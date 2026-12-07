@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api } from '@/lib/api'
 
 export type PathLesson = {
@@ -88,7 +88,7 @@ export const strandHasCompletedPath = (strand: PathStrand) => {
   return withLessons.length > 0 && withLessons.every((unit) => unit.isFullyCompleted)
 }
 
-let inFlight: Promise<LearnerPathResponse> | null = null
+let inFlight: Promise<LearnerPathResponse | null> | null = null
 
 const empty: LearnerPathResponse = { grade: null, currentLessonId: null, subjects: [] }
 
@@ -100,7 +100,7 @@ const fetchPath = () => {
         currentLessonId: data?.currentLessonId ?? null,
         subjects: Array.isArray(data?.subjects) ? data.subjects : [],
       }))
-      .catch(() => empty)
+      .catch(() => null)
       .finally(() => {
         inFlight = null
       })
@@ -108,9 +108,15 @@ const fetchPath = () => {
   return inFlight
 }
 
-export const useLearnerPath = ({ enabled = true }: { enabled?: boolean } = {}) => {
+/**
+ * `timeoutMs` is optional: when set, `error` turns true if the path has not arrived by then
+ * (the request keeps running, and a late answer still fills `path` and clears `error`).
+ */
+export const useLearnerPath = ({ enabled = true, timeoutMs }: { enabled?: boolean; timeoutMs?: number } = {}) => {
   const [path, setPath] = useState<LearnerPathResponse>(empty)
   const [loading, setLoading] = useState(enabled)
+  const [error, setError] = useState(false)
+  const [tick, setTick] = useState(0)
 
   useEffect(() => {
     if (!enabled) {
@@ -120,15 +126,28 @@ export const useLearnerPath = ({ enabled = true }: { enabled?: boolean } = {}) =
     }
     let cancelled = false
     setLoading(true)
+    setError(false)
+    const timer = timeoutMs
+      ? setTimeout(() => {
+          if (cancelled) return
+          setError(true)
+          setLoading(false)
+        }, timeoutMs)
+      : null
     fetchPath().then((data) => {
+      if (timer) clearTimeout(timer)
       if (cancelled) return
-      setPath(data)
+      setPath(data ?? empty)
+      setError(!data)
       setLoading(false)
     })
     return () => {
       cancelled = true
+      if (timer) clearTimeout(timer)
     }
-  }, [enabled])
+  }, [enabled, timeoutMs, tick])
 
-  return { path, loading }
+  const refetch = useCallback(() => setTick((t) => t + 1), [])
+
+  return { path, loading, error, refetch }
 }

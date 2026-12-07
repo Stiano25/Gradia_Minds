@@ -1,0 +1,122 @@
+{
+ "iDoScreens": [
+  {
+   "instruction": "Here is today's question. Don't solve it yet. Just look.",
+   "big": [
+    [ { "t": "Find the next two terms of 5, 9, 13, 17, ..." } ]
+   ]
+  },
+  {
+   "instruction": "Find the gaps. Press the buttons.",
+   "reveal": [
+    { "button": "First gap", "rows": [ [ { "t": "9 − 5 = 4" } ] ] },
+    { "button": "Second gap", "rows": [ [ { "t": "13 − 9 = 4" } ] ] },
+    { "button": "Third gap", "rows": [ [ { "t": "17 − 13 = 4" } ] ], "lines": [ "Every gap is 4." ] }
+   ]
+  },
+  {
+   "instruction": "Check. The gap stays the same.",
+   "check": {
+    "question": "What is the gap between neighbours?",
+    "choices": [
+     { "t": "4", "ok": true, "why": "Each term is 4 more than the one before it." },
+     { "t": "5", "why": "5 is the first term, not the gap. Subtract neighbours to find the gap." },
+     { "t": "13", "why": "That is one of the terms, not the gap." }
+    ]
+   }
+  },
+  {
+   "instruction": "Find the rule.",
+   "check": {
+    "question": "What is the rule of this sequence?",
+    "choices": [
+     { "t": "Add 4", "ok": true, "why": "Every gap is 4, so add 4 each time." },
+     { "t": "Add 5", "why": "5 is the first term. Test it: 5 + 5 = 10, but the next term is 9." },
+     { "t": "Double", "why": "Doubling gives 5, 10, 20. That does not match 5, 9, 13." }
+    ]
+   }
+  },
+  {
+   "instruction": "Use the rule. Press the buttons.",
+   "reveal": [
+    { "button": "Next term", "rows": [ [ { "t": "17 + 4 = 21" } ] ] },
+    { "button": "One more", "rows": [ [ { "t": "21 + 4 = 25" } ] ], "lines": [ "Answer: 21, 25" ] }
+   ]
+  },
+  {
+   "instruction": "A common mistake.",
+   "big": [
+    [ { "t": "5, 9, 13, 17, ..." } ]
+   ],
+   "mistake": { "wrong": "17 + 5 = 22", "note": "Adding the first term is a guess. The gap was 4, so 22 breaks the pattern." }
+  },
+  {
+   "instruction": "Spot the mistake.",
+   "check": {
+    "question": "Wanjiru wrote 17 + 5 = 22. What is wrong?",
+    "choices": [
+     { "t": "The gap is 4, not 5", "ok": true, "why": "17 − 13 = 4, so the next term is 17 + 4." },
+     { "t": "It is right", "why": "It is not. The gap between neighbours is 4." },
+     { "t": "She should subtract", "why": "The terms are going up, so add the gap, not subtract." }
+    ]
+   }
+  },
+  {
+   "instruction": "A decreasing sequence. Press the buttons.",
+   "big": [
+    [ { "t": "100, 94, 88, 82, ..." } ]
+   ],
+   "reveal": [
+    { "button": "Gaps", "rows": [ [ { "t": "100 − 94 = 6" }, { "t": "94 − 88 = 6" }, { "t": "88 − 82 = 6" } ] ] },
+    { "button": "Rule", "rows": [ [ { "t": "subtract 6" } ] ], "lines": [ "The rule can be \"subtract\" too." ] }
+   ]
+  },
+  {
+   "instruction": "Count the steps to a far term.",
+   "check": {
+    "question": "From term 1 to term 10, how many steps are there?",
+    "choices": [
+     { "t": "9", "ok": true, "why": "From term 1 to term 10 you move 9 times." },
+     { "t": "10", "why": "There are 10 terms but only 9 moves between them." },
+     { "t": "6", "why": "6 is the gap, not the number of steps." }
+    ]
+   }
+  },
+  {
+   "instruction": "Jump to the 10th term. Press the buttons.",
+   "reveal": [
+    { "button": "9 steps of 6", "rows": [ [ { "t": "9 × 6 = 54" } ] ] },
+    { "button": "From 100", "rows": [ [ { "t": "100 − 54 = 46" } ] ], "lines": [ "The 10th term is 46." ] }
+   ]
+  },
+  {
+   "instruction": "State the rule of a sequence.",
+   "check": {
+    "question": "To find the next term, what do you do?",
+    "choices": [
+     { "t": "Add the same gap to the last term", "ok": true, "why": "The gap between neighbours stays the same, so add it once." },
+     { "t": "Add the first term", "why": "The first term is not the gap. Test it on the first pair." },
+     { "t": "Double the last term", "why": "Doubling only works for some patterns. Check the gaps first." }
+    ]
+   }
+  },
+  {
+   "instruction": "Ready to try alone?",
+   "check": {
+    "question": "In 4, 11, 18, 25, the rule is add 7. What comes next?",
+    "choices": [
+     { "t": "32, 39", "ok": true, "why": "25 + 7 = 32 and 32 + 7 = 39." },
+     { "t": "29, 33", "why": "That adds the first term 4. The gap is 7, not 4." },
+     { "t": "50, 100", "why": "Doubling does not match the gaps of 7." },
+     { "t": "33, 42", "why": "The gap grows, but here it stays 7 each time." }
+    ]
+   }
+  }
+ ],
+ "youDoInstruction": "Write the next two terms.",
+ "weDoInstructions": [
+  "Find the next term.",
+  "Find the missing term.",
+  "How much does she save in week 8? Type the number."
+ ]
+}

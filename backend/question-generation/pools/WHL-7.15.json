@@ -78,6 +78,9 @@
         {
           "label": null,
           "prompt": "Find the LCM of 10 and 4.",
+          "why": {
+            "WHL-7.15/s4": "The LCM of 10 and 4 is 20."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -327,6 +330,9 @@
         {
           "label": null,
           "prompt": "Find the smallest number that is divisible by both 15 and 10.",
+          "why": {
+            "WHL-7.15/s4": "The LCM of 15 and 10 is 30."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -403,6 +409,9 @@
         {
           "label": null,
           "prompt": "Find the lowest common multiple of 32 and 36.",
+          "why": {
+            "WHL-7.15/s4": "The LCM of 32 and 36 is 288."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -482,6 +491,9 @@
         {
           "label": null,
           "prompt": "Find the LCM of 20, 25 and 30.",
+          "why": {
+            "WHL-7.15/s4": "The LCM of 20, 25 and 30 is 300."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -644,6 +656,9 @@
         {
           "label": null,
           "prompt": "Imagine two matatus leave a stage together at 8:00 am. One leaves every 14 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
+          "why": {
+            "WHL-7.15/s4": "The LCM of 14 and 12 is 84."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -720,6 +735,9 @@
         {
           "label": null,
           "prompt": "Find the LCM of 54 and 72.",
+          "why": {
+            "WHL-7.15/s4": "The LCM of 54 and 72 is 216."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -939,6 +957,9 @@
           "label": "(c)",
           "prompt": "Hence, find the LCM of 84 and 90.",
           "marks": 1,
+          "why": {
+            "WHL-7.15/s4": "The LCM of 84 and 90 is 1260."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1114,6 +1135,9 @@
           "label": null,
           "prompt": "Find the LCM of 18, 24 and 30.",
           "marks": 3,
+          "why": {
+            "WHL-7.15/s4": "The LCM of 18, 24 and 30 is 360."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1193,6 +1217,9 @@
           "label": "(a)",
           "prompt": "Find the lowest common multiple of 12 and 10.",
           "marks": 2,
+          "why": {
+            "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+          },
           "answer": {
             "value": {
               "t": "rat",

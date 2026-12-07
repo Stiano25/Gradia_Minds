@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success Variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: design board: the small moments that make the profiles page feel alive.
+   IDEA: background texture, loading and success, each with options to compare live.
+   PICTURE: the real stage at laptop size (and phone for texture), animated, with replay.
+   COLOUR and TYPE: green-to-deep stage, ink, white, yellow accents; Encode Sans + Lexend.
+   LAYOUT: three sections, options side by side, picks bar at the bottom. */
+:root{color-scheme:light;--green:#05BE55;--deep:#038A43;--ink:#14111F;--yellow:#FFC81E;--g100:#F2F1F6;--g200:#E2E0EC;--g700:#4A465C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g100);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+svg.lucide{width:1em;height:1em;flex:none}
+.h{font-family:'Encode Sans',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+.intro{padding:32px 0 8px}.intro .h{font-size:clamp(28px,3.6vw,40px)}
+.intro p{max-width:74ch;color:var(--g700);margin:10px 0 0}
+.sec{padding:30px 0;border-top:1px solid var(--g200)}.sec:first-of-type{border-top:0}
+.sec>.h{font-size:26px}
+.lead{color:var(--g700);margin:4px 0 18px;max-width:80ch}
+.opts{display:grid;gap:22px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.o{display:flex;flex-direction:column;gap:10px}
+.lab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lab .h{font-size:18px}
+.btns{display:flex;gap:8px}
+.pick,.rep{min-height:40px;padding:6px 14px;border-radius:12px;border:2px solid var(--g200);background:#fff;font-size:15px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.o.sel .pick{background:var(--green);border-color:var(--green);color:#fff}
+.o.sel .dev{box-shadow:0 0 0 4px var(--green)}
+.why{font-size:15px;color:var(--g700);margin:0}
+.pair{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:12px;align-items:start}
+.dev{position:relative;overflow:hidden;background:var(--ink);border-radius:12px;border:6px solid var(--ink)}
+.dev.ph{border-radius:24px;border-width:6px}
+.vp{position:absolute;top:0;left:0;transform-origin:0 0}
+/* stage */
+.st{position:relative;width:100%;height:100%;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#05BE55 0%,#038A43 75%)}
+.tex{position:absolute;inset:0;pointer-events:none}
+.tex svg{position:absolute;inset:0;width:100%;height:100%}
+.t-grain{background:url(grain.png) repeat;background-size:300px;mix-blend-mode:overlay;opacity:.55}
+.glow{position:absolute;border-radius:50%;filter:blur(60px)}
+.t-grid{background-image:linear-gradient(rgba(255,255,255,.13) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.13) 1.5px,transparent 1.5px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.ph .t-grid{background-size:32px 32px}
+.sym{position:absolute;font:600 1em 'Encode Sans',sans-serif;color:#fff;opacity:.14;line-height:1}
+.logo{position:absolute;top:28px;left:28px;height:72px}
+.ph .logo{top:16px;left:16px;height:36px}
+.so{position:absolute;top:30px;right:30px;font-size:22px;font-weight:600;display:flex;gap:10px;align-items:center}
+.ph .so{top:18px;right:16px;font-size:18px}
+.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+.ph .ctr{justify-content:flex-start;padding-top:96px;gap:24px}
+.q{font-family:'Encode Sans',sans-serif;font-weight:600;letter-spacing:-.02em;font-size:52px;margin:0;text-align:center;line-height:1.05}
+.ph .q{font-size:30px}
+.row{display:flex;gap:40px;align-items:flex-start}
+.ph .row{flex-wrap:wrap;justify-content:center;gap:20px 18px;max-width:260px}
+.p{display:flex;flex-direction:column;align-items:center;gap:10px}
+.a{width:140px;height:140px;border-radius:26%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.ph .a{width:104px;height:104px}
+.a svg{width:100%;height:100%;display:block}
+.nm{font:600 22px 'Encode Sans',sans-serif}.ph .nm{font-size:18px}
+.sub{font-size:17px;opacity:.9;margin-top:-6px}
+/* loading */
+.sk .a{background:rgba(255,255,255,.14);filter:none;position:relative;overflow:hidden}
+.sk .a::after,.sk .bar::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);animation:shim 1.2s infinite}
+.sk .bar{position:relative;overflow:hidden;height:16px;border-radius:8px;background:rgba(255,255,255,.14)}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.fadein{animation:fi .45s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.breath{height:120px;animation:br 1.4s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.05);opacity:1}}
+.dots3{display:flex;gap:12px}.dots3 i{width:14px;height:14px;border-radius:50%;background:#fff;animation:bo 1s infinite}
+.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes bo{0%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-12px);opacity:1}}
+.deal .p{animation:dl .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes dl{from{opacity:0;transform:translateY(60px) rotate(-6deg)}to{opacity:1;transform:none}}
+.lmsg{font-size:20px;opacity:.9;margin:0}
+/* PIN success */
+.pin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:64px}
+.pin .a{width:180px;height:180px}
+.pin .col{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.pin .q{text-align:left;font-size:48px}
+.boxes{display:flex;gap:16px}
+.boxes b{width:96px;height:112px;border-radius:22px;background:#fff;display:grid;place-items:center}
+.boxes b::before{content:'';width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.s1 .boxes b{animation:yb .25s both}
+.s1 .boxes b:nth-child(2){animation-delay:.15s}.s1 .boxes b:nth-child(3){animation-delay:.3s}.s1 .boxes b:nth-child(4){animation-delay:.45s}
+@keyframes yb{to{background:#FFC81E;transform:translateY(-6px)}}
+.s1 .zoom{animation:zm 1s .9s cubic-bezier(.6,0,.4,1) both}
+@keyframes zm{to{transform:scale(7);opacity:0}}
+.white{position:absolute;inset:0;background:#fff;color:var(--ink);display:grid;place-items:center;opacity:0;animation:fi .5s 1.5s both}
+.white .q{font-size:52px}
+.s2 .conf{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;border-radius:4px;background:var(--c);animation:cf 1.3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.s2 .pop{animation:pp .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pp{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pill{display:inline-flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);font:600 26px 'Encode Sans',sans-serif;padding:20px 30px;border-radius:999px}
+.s3 .boxes{animation:fo .3s .1s both}
+@keyframes fo{to{opacity:0;transform:scale(.9)}}
+.s3 .pillw{position:absolute;animation:pi .4s .35s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pi{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.s3 .a{animation:rg 1s .3s both}
+@keyframes rg{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 28px rgba(255,255,255,0)}}
+.fadeaway{animation:fo .4s .8s both}
+.fly{z-index:3;animation:fly .9s .8s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes fly{to{left:40px;top:34px;width:76px;height:76px}}
+.home{position:absolute;inset:0;background:#fff;color:#14111F;opacity:0;animation:fi .5s 1.1s both;padding:34px 40px}
+.hbar{display:flex;align-items:center;gap:18px;padding-left:96px;min-height:76px}
+.hcard{margin-top:44px;background:#E7F9EE;border-radius:28px;padding:32px 36px;max-width:620px}
+.hbtn{display:inline-block;margin-top:18px;background:#05BE55;color:#fff;font-weight:600;padding:14px 26px;border-radius:20px;box-shadow:0 5px 0 #038A43}
+.burst{position:absolute;left:930px;top:462px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#FFC81E;transform:scale(0);animation:bu .8s .75s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes bu{to{transform:scale(50)}}
+.byel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;opacity:0;animation:fi .4s 1.45s both}
+.grow{position:absolute;left:302px;top:310px;width:180px;height:180px;border-radius:26%;opacity:0;animation:gr .9s .8s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes gr{0%{opacity:1}100%{opacity:1;left:0;top:0;width:1280px;height:800px;border-radius:0}}
+.gav{z-index:3;animation:ga .9s .8s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes ga{to{left:550px;top:230px;width:180px;height:180px}}
+.gtxt{position:absolute;left:0;right:0;top:450px;text-align:center;opacity:0;animation:fi .4s 1.5s both}
+.bar2{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:4}
+.bar2 .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:12px;font-size:15px}
+.bar2 b{color:var(--yellow);font-weight:600}
+.copy{background:var(--yellow);color:var(--ink);font-weight:600;padding:10px 16px;border-radius:14px;min-height:44px}
+@media(max-width:1000px){.opts.three,.opts.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="intro"><p class="h">After the right PIN: four takes on "fill and zoom"</p><p>Press Replay on any of them to watch it again. Pick the one you like, or tell me which parts to mix.</p></div></div>
+<main class="wrap" id="board"></main>
+<div class="bar2"><div class="wrap"><span id="sum">Your picks: none yet</span><button class="copy" id="copy">Copy my picks</button></div></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const ic=n=>`<i data-lucide="${n}"></i>`;
+/* ---------- avatar drawing kit ---------- */
+let uid=0;
+const rg=(id,a,b,cx='35%',cy='30%')=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const lg=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+function eye(x,y,r,p){const px=x-r*.14,py=y-r*.16;return `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}ew)"/><circle cx="${px}" cy="${py}" r="${r*.64}" fill="url(#${p}ep)"/><circle cx="${px-r*.24}" cy="${py-r*.26}" r="${r*.17}" fill="#fff"/><path d="M${px+r*.26} ${py+r*.06} l${r*.06} ${r*.14} l${r*.14} ${r*.06} l-${r*.14} ${r*.06} l-${r*.06} ${r*.14} l-${r*.06} -${r*.14} l-${r*.14} -${r*.06} l${r*.14} -${r*.06}z" fill="#fff"/>`}
+const ripples=(x,y,r,c,o)=>[r+44,r+24].map(R=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${c}" opacity="${o}"/>`).join('');
+const dots=c=>[[30,40,2],[60,22,1.5],[24,96,1.5],[176,30,2],[150,58,1.2],[48,64,1]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+function tile(a,b,body,defs,p){return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${lg(p+'bg',a,b)}${rg(p+'ew','#fff','#E4E1EE','40%','35%')}${rg(p+'ep','#3A3360','#0E0B18','40%','35%')}<linearGradient id="${p}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${p}c"><rect width="200" height="200" rx="52"/></clipPath>${defs}</defs><g clip-path="url(#${p}c)"><rect width="200" height="200" fill="url(#${p}bg)"/>${body}<rect width="200" height="200" fill="url(#${p}gl)"/></g></svg>`}
+const SK={a:['#B57A52','#7E4D31'],b:['#9A6240','#643B24'],c:['#C9915F','#8C5A35'],d:['#7E5036','#4E2E1C']};
+function kid(p,o){
+  const s2=SK[o.skin][1],hairC=o.hairC||'#1B1212';
+  const back={scarf:`<path d="M62 128 Q60 52 128 50 Q196 52 194 128 Q194 176 152 190 L104 190 Q62 176 62 128Z" fill="${o.scarfC}"/>`,locs:[70,80,90,166,176,186].map(x=>`<rect x="${x-5}" y="96" width="10" height="74" rx="5" fill="${hairC}"/>`).join(''),puffs:`<circle cx="80" cy="76" r="24" fill="${hairC}"/><circle cx="176" cy="76" r="24" fill="${hairC}"/>`}[o.hair]||'';
+  const front={short:`<path d="M74 116 Q72 62 128 60 Q184 62 182 116 Q170 90 128 88 Q88 90 74 116Z" fill="${hairC}"/>`,puffs:`<path d="M76 110 Q80 70 128 68 Q176 70 180 110 Q160 92 128 92 Q96 92 76 110Z" fill="${hairC}"/>`,locs:`<path d="M72 118 Q70 62 128 60 Q186 62 184 118 Q172 88 128 86 Q86 88 72 118Z" fill="${hairC}"/>`,scarf:`<path d="M76 112 Q128 66 180 112 Q128 92 76 112Z" fill="${o.scarfC}"/>`}[o.hair]||'';
+  return `${back}
+  <path d="M30 236 Q34 184 128 180 Q222 184 226 236Z" fill="${o.shirt}"/>${o.shirtExtra||''}
+  <rect x="114" y="164" width="28" height="22" fill="${s2}"/>
+  ${o.hair==='scarf'?'':`<circle cx="74" cy="126" r="10" fill="${s2}"/><circle cx="182" cy="126" r="10" fill="${s2}"/>`}
+  <circle cx="128" cy="120" r="${o.hair==='scarf'?50:54}" fill="url(#${p}sk)"/>
+  ${front}
+  ${eye(108,122,13,p)}${eye(149,122,13,p)}
+  <ellipse cx="94" cy="142" rx="9" ry="5" fill="#FF7A8A" opacity=".4"/><ellipse cx="162" cy="142" rx="9" ry="5" fill="#FF7A8A" opacity=".4"/>
+  <path d="M125 136 q3 3 6 0" stroke="${s2}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M117 150 Q128 159 139 150" stroke="#3A1E14" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="104" cy="92" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-25 104 92)"/>
+  ${o.gear||''}`;
+}
+const skinDef=(p,k)=>rg(p+'sk',SK[k][0],SK[k][1]);
+const AV={
+ engineer:{n:'Engineer',draw(p){return tile('#3BE38A','#038A43',
+  `<g fill="#fff" opacity=".2"><rect x="6" y="120" width="16" height="80"/><rect x="24" y="96" width="14" height="104"/><rect x="40" y="110" width="12" height="90"/><circle cx="31" cy="92" r="9"/><rect x="2" y="150" width="60" height="50"/></g>${ripples(128,124,60,'#fff',.08)}`+
+  kid(p,{skin:'a',hair:'short',shirt:'#FF7A1A',shirtExtra:'<rect x="94" y="182" width="9" height="30" fill="#ECEAF2"/><rect x="154" y="182" width="9" height="30" fill="#ECEAF2"/>',
+   gear:`<path d="M74 100 Q76 50 128 48 Q180 50 182 100Z" fill="url(#${p}ht)"/><rect x="122" y="48" width="12" height="50" rx="6" fill="#FFE07A"/><rect x="64" y="94" width="128" height="13" rx="6.5" fill="#F0B000"/>`}),
+  skinDef(p,'a')+rg(p+'ht','#FFE27A','#FFB800'),p)}},
+ doctor:{n:'Doctor',draw(p){return tile('#F2FCF6','#B5ECCC',
+  `<g fill="#fff"><rect x="26" y="34" width="22" height="66" rx="6"/><rect x="4" y="56" width="66" height="22" rx="6"/></g>${ripples(128,124,60,'#9EE2BB',.3)}`+
+  kid(p,{skin:'b',hair:'puffs',shirt:'#FFFFFF',shirtExtra:'<path d="M108 182 L128 206 L148 182" fill="#7FE0A8"/><path d="M108 182 L122 212 M148 182 L134 212" stroke="#C9C6D6" stroke-width="2"/><path d="M100 184 Q96 204 118 206 M156 184 Q160 200 146 202" stroke="#14111F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="146" cy="202" r="6" fill="#C9C6D6" stroke="#14111F" stroke-width="2.5"/>'}),
+  skinDef(p,'b'),p)}},
+ astronaut:{n:'Astronaut',draw(p){return tile('#3A3358','#14111F',
+  `${dots('#fff')}<circle cx="36" cy="150" r="16" fill="#FFC81E" opacity=".85"/><ellipse cx="36" cy="150" rx="26" ry="5" fill="none" stroke="#FFC81E" stroke-width="2" opacity=".7"/>${ripples(128,122,64,'#fff',.05)}`+
+  kid(p,{skin:'c',hair:'short',shirt:'#F4F3F8',shirtExtra:'<circle cx="156" cy="198" r="7" fill="#05BE55"/><rect x="96" y="186" width="20" height="10" rx="3" fill="#C9C6D6"/>',
+   gear:`<circle cx="128" cy="120" r="72" fill="#fff" opacity=".07"/><circle cx="128" cy="120" r="72" fill="none" stroke="#F4F3F8" stroke-width="12"/><path d="M76 82 Q128 36 180 82 Q128 60 76 82Z" fill="#FFC81E"/>`}),
+  skinDef(p,'c'),p)}},
+ ranger:{n:'Wildlife ranger',draw(p){return tile('#FFE47E','#FFB800',
+  `<g fill="#14111F" opacity=".22"><rect x="30" y="108" width="4" height="60"/><ellipse cx="32" cy="106" rx="30" ry="8"/><rect x="176" y="70" width="3" height="40"/><ellipse cx="178" cy="68" rx="20" ry="5"/></g>${ripples(128,124,60,'#fff',.22)}`+
+  kid(p,{skin:'d',hair:'locs',shirt:'#6E8B3D',shirtExtra:'<rect x="146" y="190" width="22" height="16" rx="3" fill="#5A7330"/>',
+   gear:`<ellipse cx="128" cy="90" rx="78" ry="15" fill="#B48A4E"/><path d="M86 90 Q88 50 128 48 Q168 50 170 90Z" fill="url(#${p}hat)"/><rect x="87" y="78" width="82" height="8" fill="#6B4A22"/>`}),
+  skinDef(p,'d')+rg(p+'hat','#D9B57A','#A97F45'),p)}},
+ coder:{n:'Coder',draw(p){return tile('#05BE55','#026B34',
+  `<g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".22"><path d="M34 40 L16 58 L34 76 M62 40 L80 58 L62 76 M54 34 L42 82"/></g>${ripples(128,124,60,'#fff',.08)}`+
+  kid(p,{skin:'b',hair:'scarf',scarfC:'#FFC81E',shirt:'#14111F',shirtExtra:'<rect x="112" y="186" width="32" height="6" rx="3" fill="#05BE55"/>',
+   gear:`<path d="M70 124 Q70 52 128 50 Q186 52 186 124" stroke="#14111F" stroke-width="9" fill="none"/><rect x="58" y="108" width="22" height="36" rx="10" fill="#14111F"/><rect x="176" y="108" width="22" height="36" rx="10" fill="#14111F"/><rect x="62" y="114" width="6" height="24" rx="3" fill="#05BE55"/>`}),
+  skinDef(p,'b'),p)}},
+ parent:{n:'Parent',draw(p){return tile('#3A3358','#14111F',
+  `${ripples(128,124,60,'#fff',.05)}`+
+  kid(p,{skin:'a',hair:'short',hairC:'#2A1E1A',shirt:'#F4F3F8',shirtExtra:'<path d="M110 182 L128 198 L146 182" fill="#05BE55"/><path d="M150 192 l10 -4 l10 4 v8 q0 8 -10 12 q-10 -4 -10 -12z" fill="#05BE55"/><path d="M155 198 l4 4 l7 -7" stroke="#fff" stroke-width="2.5" fill="none"/>',
+   gear:`<rect x="91" y="110" width="34" height="26" rx="10" fill="none" stroke="#14111F" stroke-width="3.5"/><rect x="132" y="110" width="34" height="26" rx="10" fill="none" stroke="#14111F" stroke-width="3.5"/><path d="M125 121 h7" stroke="#14111F" stroke-width="3.5"/>`}),
+  skinDef(p,'a'),p)}}
+};
+AV.none={n:'Default (not picked yet)',draw(p){return tile('#F2FCF6','#BDEFD2',
+  `${ripples(128,124,60,'#9EE2BB',.3)}<g fill="#6CCB97"><circle cx="118" cy="104" r="40"/><path d="M38 236 Q42 164 118 160 Q194 164 198 236Z"/></g>`,'',p)}};
+const avSvg=k=>AV[k].draw('v'+(uid++)+'_');
+const W={lap:[1280,800],ph:[390,844]};
+/* textures */
+function contours(m){const [w,h]=W[m];let out='';
+  const set=(cx,cy,base,n)=>{for(let i=1;i<=n;i++){const r=base*i;let d='';for(let k=0;k<=72;k++){const a=k/72*Math.PI*2;const rr=r*(1+.07*Math.sin(3*a+i*.7)+.04*Math.sin(5*a-i));d+=(k?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)*.8).toFixed(1)}out+=`<path d="${d}Z"/>`}};
+  if(m==='lap'){set(1180,60,46,9);set(40,820,52,7)}else{set(380,40,30,8);set(10,860,34,6)}
+  return `<div class="tex"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="1.8" opacity=".24">${out}</g></svg></div>`}
+function grain(m){const L=m==='lap';return `<div class="tex"><div class="glow" style="left:${L?-120:-80}px;top:${L?-160:-100}px;width:${L?620:300}px;height:${L?520:280}px;background:#FFC81E;opacity:.22"></div><div class="glow" style="right:${L?-140:-90}px;bottom:${L?-180:-120}px;width:${L?640:320}px;height:${L?520:300}px;background:#7FF0B0;opacity:.3"></div><div class="tex t-grain"></div></div>`}
+function symbols(m){const L=m==='lap',ch=['+','−','×','÷','=','π','√','%','∑','½','∞','x²'];
+  const pts=L?[[90,170,64,-12],[230,640,46,8],[420,90,38,14],[1010,130,58,-8],[1160,330,44,10],[1090,640,70,-14],[640,740,40,6],[60,420,40,18],[860,560,36,-6],[330,330,30,10],[960,330,30,-16],[520,600,28,12]]
+   :[[30,150,40,-12],[320,180,30,10],[40,520,34,8],[330,520,40,-10],[180,790,30,6],[300,730,28,-14],[60,760,26,12],[200,250,24,-8]];
+  return `<div class="tex">${pts.map(([x,y,s,r],i)=>`<span class="sym" style="left:${x}px;top:${y}px;font-size:${s}px;transform:rotate(${r}deg)">${ch[i%ch.length]}</span>`).join('')}</div>`}
+const grid=()=>`<div class="tex t-grid"></div>`;
+const TEX={contour:contours,grain,symbols,grid,none:()=>''};
+/* page content */
+const fam=[['Parent','parent','Parent'],['Amani','engineer','Grade 7'],['Wanjiru','astronaut','Grade 8'],['Baraka','ranger','Grade 9']];
+const tiles=(cls='')=>`<div class="row ${cls}">${fam.map(([n,a,s],i)=>`<div class="p" style="animation-delay:${i*.09}s"><div class="a">${avSvg(a)}</div><span class="nm">${n}</span><span class="sub">${s}</span></div>`).join('')}</div>`;
+const chrome=`<img class="logo" src="mark-white.svg" alt=""><span class="so">${ic('log-out')} Sign out</span>`;
+const pageStage=(m,tex,inner)=>`<div class="st ${m}">${TEX[tex](m)}${chrome}${inner}</div>`;
+const plainPage=m=>`<div class="ctr"><p class="q">Who is learning today?</p>${tiles()}</div>`;
+
+const fill=`<div class="boxes"><b></b><b></b><b></b><b></b></div>`;
+const pinCol=n=>`<div class="col"><p class="q">Hi ${n},<br>type your PIN</p>${fill}</div>`;
+const gst=(m,cls,inner)=>`<div class="st ${m} s1 ${cls}">${grain(m)}${inner}</div>`;
+const SEC=[
+ {id:'S',t:'Success: variations on "fill and zoom"',lead:'All of them start the same way: the four boxes turn yellow one after another. What happens next is different. They play for about two seconds, then land on the learning home. They use the grain-and-glow background you picked.',cls:'two',o:[
+  ['S1a','Zoom to white','The avatar zooms towards you and fades, and the screen opens into a white "Welcome back, Amani". This is the one you picked.',m=>gst(m,'',`<div class="pin"><div class="a zoom">${avSvg('engineer')}</div>${pinCol('Amani')}</div><div class="white"><p class="q">Welcome back, Amani</p></div>`)],
+  ['S1b','Fly to home','The avatar shrinks and flies to the top-left corner, where it sits on the learning home. The home page fades in around it, so the child sees "it\'s me" carry through.',m=>gst(m,'',`<div class="pin fadeaway">${'<div class="a" style="visibility:hidden"></div>'}${pinCol('Amani')}</div>
+    <div class="home"><div class="hbar"><span class="hav"></span><div><p class="h" style="font-size:30px">Welcome back, Amani</p><p style="margin:2px 0 0;color:#4A465C">Grade 7 · Maths</p></div></div><div class="hcard"><p style="margin:0;color:#4A465C;font-size:16px">Continue where you left off</p><p class="h" style="font-size:34px;margin-top:6px">Integers: adding negatives</p><span class="hbtn">Continue</span></div></div>
+    <div class="a fly" style="position:absolute;left:302px;top:310px;width:180px;height:180px">${avSvg('engineer')}</div>`)],
+  ['S1c','Yellow burst','From the last box, a yellow circle grows until it fills the screen. "Welcome back, Amani" then appears in ink with the avatar. Bright and energetic, using the brand\'s accent colour.',m=>gst(m,'',`<div class="pin"><div class="a">${avSvg('engineer')}</div>${pinCol('Amani')}</div><span class="burst"></span><div class="byel"><div class="a" style="width:120px;height:120px">${avSvg('engineer')}</div><p class="q" style="color:#14111F">Welcome back, Amani</p></div>`)],
+  ['S1d','Into your colour','The avatar tile itself grows to fill the screen, so every child lands in their own avatar\'s colour (ink for this astronaut, yellow for a ranger, and so on). The welcome then appears on top. It feels personal.',m=>gst(m,'',`<div class="pin"><div class="a" style="visibility:hidden"></div>${pinCol('Wanjiru')}</div><div class="grow" style="background:linear-gradient(135deg,#3A3358,#14111F)"></div><div class="a gav" style="position:absolute;left:302px;top:310px;width:180px;height:180px">${avSvg('astronaut')}</div><div class="gtxt"><p class="q">Welcome back, Wanjiru</p></div>`)]]}
+];
+const picks={},phase={};
+function frame(k,m){return `<div class="dev ${m}" data-f="${k}${m}"><div class="vp" data-w="${W[m][0]}" data-h="${W[m][1]}"></div></div>`}
+document.getElementById('board').innerHTML=SEC.map(s=>`<section class="sec"><p class="h">${s.t}</p><p class="lead">${s.lead}</p><div class="opts ${s.cls}">${s.o.map(([k,t,w])=>`<div class="o" data-s="${s.id}" data-k="${k}"><div class="lab"><span class="h">${k} · ${t}</span><span class="btns">${s.id!=='T'?`<button class="rep" data-rep="${k}">${ic('rotate-ccw')} Replay</button>`:''}<button class="pick">${ic('check')} Pick</button></span></div>
+  ${s.phone?`<div class="pair">${frame(k,'lap')}${frame(k,'ph')}</div>`:frame(k,'lap')}<p class="why">${w}</p></div>`).join('')}</div></section>`).join('');
+const find=k=>{for(const s of SEC)for(const o of s.o)if(o[0]===k)return [s,o]};
+function render(k){const [s,o]=find(k);['lap','ph'].forEach(m=>{const vp=document.querySelector(`[data-f="${k}${m}"] .vp`);if(!vp)return;vp.innerHTML=o[3](m,phase[k])});window.lucide&&lucide.createIcons();fit()}
+function play(k){const [s]=find(k);if(s.loop){phase[k]='load';render(k);clearTimeout(play['t'+k]);play['t'+k]=setTimeout(()=>{phase[k]='done';render(k)},2000)}else render(k)}
+SEC.forEach(s=>s.o.forEach(o=>play(o[0])));
+
+document.getElementById('board').addEventListener('click',e=>{
+  const r=e.target.closest('[data-rep]');if(r){play(r.dataset.rep);return}
+  const p=e.target.closest('.pick');if(!p)return;const o=p.closest('.o');
+  document.querySelectorAll(`.o[data-s="${o.dataset.s}"]`).forEach(x=>x.classList.toggle('sel',x===o));picks[o.dataset.s]=o.dataset.k;
+  const v=['S'].map(s=>picks[s]).filter(Boolean);document.getElementById('sum').innerHTML=v.length?`Your picks: <b>${v.join(', ')}</b>`:'Your picks: none yet';
+});
+document.getElementById('copy').onclick=async()=>{const b=document.getElementById('copy');try{await navigator.clipboard.writeText(document.getElementById('sum').textContent);b.textContent='Copied'}catch(_){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy my picks',1800)};
+function fit(){document.querySelectorAll('.dev').forEach(d=>{const vp=d.querySelector('.vp'),Wd=+vp.dataset.w,H=+vp.dataset.h,s=d.clientWidth/Wd;vp.style.width=Wd+'px';vp.style.height=H+'px';vp.style.transform=`scale(${s})`;d.style.height=(H*s+(d.offsetHeight-d.clientHeight))+'px'})}
+const ro=new ResizeObserver(fit);document.querySelectorAll('.dev').forEach(d=>ro.observe(d));fit();
+}
+</script>
+</body>
+</html>

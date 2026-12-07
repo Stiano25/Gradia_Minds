@@ -18,16 +18,16 @@ export function StepBoxes({ steps, active = null, failed = [] }: Props) {
           const isFailed = failed.includes(st.id)
           const isActive = active === st.id
           const tone = isFailed
-            ? 'border-[#FFC81E] bg-[#FFC81E] text-[#14111F] ring-2 ring-[#FFC81E]'
+            ? 'border-[#14111F] bg-[#FFC81E] text-[#14111F]'
             : isActive
-              ? 'border-[#05BE55] bg-[#05BE55] text-white ring-2 ring-[#05BE55]'
-              : 'border-gray-300 bg-white text-[#14111F]'
+              ? 'border-[#14111F] bg-[#05BE55] text-white'
+              : 'border-[#E2E0EC] bg-white text-[#14111F]'
           return (
             <li
               key={st.id}
               aria-label={`Step ${i + 1}: ${prettyPowers(st.label)}`}
               aria-current={isActive ? 'step' : undefined}
-              className={`flex h-8 min-w-[32px] items-center justify-center rounded-full border px-3 text-sm font-semibold transition-colors ${tone}`}
+              className={`flex h-9 min-w-[36px] items-center justify-center rounded-md border-2 px-3 font-sans text-sm font-semibold transition-colors ${tone}`}
             >
               {i + 1}
             </li>

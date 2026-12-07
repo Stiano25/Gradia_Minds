@@ -11,6 +11,7 @@ import { Signup } from '@/pages/landing/Signup'
 import { NotFound } from '@/pages/NotFound'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { ToastContainer } from '@/components/ui/ToastContainer'
+import { Logo } from '@/components/brand/Logo'
 
 // Heavy admin/learner pages load only when navigated to
 const AdminDashboard = lazy(() =>
@@ -103,10 +104,14 @@ const ProfilePicker = lazy(() =>
 const Privacy = lazy(() =>
   import('@/pages/legal/Privacy').then((m) => ({ default: m.Privacy }))
 )
+// Dev-only: renders lesson-player states with fake data, no API calls. Not registered in production builds.
+const PlayerPreview = import.meta.env.DEV
+  ? lazy(() => import('@/pages/dev/PlayerPreview').then((m) => ({ default: m.PlayerPreview })))
+  : null
 
 const PageFallback = () => (
-  <div className="min-h-[40vh] flex items-center justify-center">
-    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-gradia-deep" />
+  <div className="ls-fb" role="status" aria-label="Loading">
+    <Logo variant="mark" tone="light" alt="" />
   </div>
 )
 
@@ -196,6 +201,16 @@ function App() {
             </Suspense>
           }
         />
+        {import.meta.env.DEV && PlayerPreview && (
+          <Route
+            path="/dev/player-preview"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <PlayerPreview />
+              </Suspense>
+            }
+          />
+        )}
         <Route
           path="/profiles"
           element={

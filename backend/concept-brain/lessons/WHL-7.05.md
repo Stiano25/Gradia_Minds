@@ -32,7 +32,7 @@ Family: Whole numbers and factors (WHL) · Level 7.05 · Hard prerequisites: WHL
 ## We do
 1. (aimed at s2) Find the next term of 3, 6, 12, 24, ... → gaps 3, 6, 12 are not the same, so try dividing: 6 ÷ 3 = 2, so "multiply by 2": 24 × 2 = **48**.
 2. (aimed at s4) Find the missing term in 12, 19, __, 33, 40. → gap 7; 19 + 7 = **26** (check 33 − 7 = 26).
-3. (aimed at s3) Imagine Wanjiru saves KSh 50 in week 1, KSh 80 in week 2 and KSh 110 in week 3, and keeps the same pattern. How much does she save in week 8? → add 30 each week, 7 steps from week 1: 50 + 7 × 30 = **KSh 260**.
+3. (aimed at s3) Imagine Wanjiru saves KSh 50 in week 1, KSh 80 in week 2 and KSh 110 in week 3, and keeps the same pattern. How much does she save in week 8? Type the number only. → add 30 each week, 7 steps from week 1: 50 + 7 × 30 = **260** (KSh 260).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -48,10 +48,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 4, 11, 18, 25, ...) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.05/m1 | 29, 33 | kept adding the first term, 4 | s1 | ROOT-number-patterns | "Is 25 + 4 the same jump as 18 to 25? Work out the gap between neighbours." |
-| WHL-7.05/m2 | 50, 100 | guessed doubling without testing it | s2 | WHL-7.05 | "Does 4 doubled give 11? Check the rule on the first pair." |
-| WHL-7.05/m3 | 33, 42 | let the gap grow each time (8, then 9) | s3 | ROOT-number-patterns | "The gaps so far are 7, 7, 7. Why would the next one change?" |
-| WHL-7.05/m4 | 39, 46 | jumped a whole gap twice, skipping a term | s4 | WHL-7.05 | "The next term is one step after 25. How many steps did you take?" |
+| WHL-7.05/m1 | 29, 33 | kept adding the first term, 4 | s1 | ROOT-number-patterns | "Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time." |
+| WHL-7.05/m2 | 50, 100 | guessed doubling without testing it | s2 | WHL-7.05 | "Test your rule on the first pair of terms. Does it turn the first term into the second?" |
+| WHL-7.05/m3 | 33, 42 | let the gap grow each time (8, then 9) | s3 | ROOT-number-patterns | "Look at the gaps so far. If they are all the same, why would the next one change?" |
+| WHL-7.05/m4 | 39, 46 | jumped a whole gap twice, skipping a term | s4 | WHL-7.05 | "The next term is one step after the last term shown. How many steps did you take?" |
 
 ## Wording variations
 "Write the next two terms", "Find the missing term", "State the rule", "Find the 10th term", "Continue the pattern", "Is ... a term of the sequence?".
