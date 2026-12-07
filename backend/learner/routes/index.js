@@ -12,6 +12,7 @@ import {
 } from '../controllers/learnerController.js';
 import { getProgressReport } from '../controllers/progressReportController.js';
 import { getLessonChoices, getNextTask } from '../controllers/nextTaskController.js';
+import { getReviewPicks } from '../controllers/reviewPicksController.js';
 import {
   getLesson,
   getLessonCatalog,
@@ -53,6 +54,7 @@ router.patch('/profile', updateLearnerProfile);
 router.get('/skill-mastery', getSkillMastery);
 router.get('/progress-report', getProgressReport);
 router.get('/next-task', getNextTask);
+router.get('/review-picks', getReviewPicks);
 router.get('/lesson-choices', getLessonChoices);
 router.get('/lesson-catalog', getLessonCatalog);
 router.post('/lesson-selections', postLessonSelection);
