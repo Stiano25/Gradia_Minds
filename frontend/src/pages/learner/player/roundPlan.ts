@@ -4,10 +4,20 @@
 
 export type SlotKind = 'node' | 'review' | 'probe'
 
+export type ReviewBand = 'easy' | 'standard' | 'exam'
+
 export interface RoundSlot {
   kind: SlotKind
   /** The lesson the question comes from. */
   nodeId: string
+  /** Review slots only: the band to draw the question from. Absent means easy. */
+  band?: ReviewBand
+}
+
+/** One entry of the server's weakest-first review list. */
+export interface ReviewPick {
+  nodeId: string
+  band: ReviewBand
 }
 
 export interface PractisedLesson {
@@ -25,8 +35,25 @@ export function parseNodeId(id: string): { family: string; grade: number } | nul
   return { family: m[1], grade: Number(m[2]) }
 }
 
+/**
+ * The lesson to review. Prefers the server's weakest-first order (only lessons in
+ * `candidates`, which are playable and not the current lesson); with no usable server
+ * pick it falls back to the practised lesson reviewed longest ago.
+ */
+function pickReview(
+  practisedOthers: PractisedLesson[],
+  reviewPicks: ReviewPick[],
+  candidates: Set<string>,
+  taken: string[] = []
+): { nodeId: string; band: ReviewBand } | null {
+  const server = reviewPicks.find((p) => candidates.has(p.nodeId) && !taken.includes(p.nodeId))
+  if (server) return { nodeId: server.nodeId, band: server.band }
+  const old = pickOldestReview(practisedOthers.filter((p) => !taken.includes(p.nodeId)))
+  return old ? { nodeId: old, band: 'easy' } : null
+}
+
 /** The practised lesson (not the current one) that was reviewed longest ago. */
-function pickReview(practisedOthers: PractisedLesson[]): string | null {
+function pickOldestReview(practisedOthers: PractisedLesson[]): string | null {
   if (!practisedOthers.length) return null
   const sorted = [...practisedOthers].sort(
     (a, b) => (a.lastReviewedAt ?? -Infinity) - (b.lastReviewedAt ?? -Infinity)
@@ -75,9 +102,12 @@ export function planRound(opts: {
   roundNumber: number
   practised: PractisedLesson[]
   playableNodeIds: string[]
+  /** Server weakest-first list; empty or missing means use the old rule. */
+  reviewPicks?: ReviewPick[]
   random?: () => number
 }): RoundSlot[] {
   const { currentNodeId, roundNumber, practised, playableNodeIds } = opts
+  const reviewPicks = opts.reviewPicks ?? []
   const random = opts.random ?? Math.random
   const playable = new Set(playableNodeIds)
   const slots: RoundSlot[] = [{ kind: 'node', nodeId: currentNodeId }]
@@ -90,17 +120,19 @@ export function planRound(opts: {
   const practisedOthers = practised.filter((p) => p.nodeId !== currentNodeId && playable.has(p.nodeId))
   const practisedIds = new Set(practised.map((p) => p.nodeId))
 
-  const reviewNodeId = pickReview(practisedOthers)
+  const candidates = new Set(playableNodeIds.filter((id) => id !== currentNodeId))
+  const review = pickReview(practisedOthers, reviewPicks, candidates)
+  const reviewNodeId = review?.nodeId ?? null
   const probeNodeId = pickProbe({ currentNodeId, playableNodeIds, practisedIds })
 
   const extras: RoundSlot[] = []
-  if (reviewNodeId) extras.push({ kind: 'review', nodeId: reviewNodeId })
+  if (review) extras.push({ kind: 'review', nodeId: review.nodeId, band: review.band })
 
   if (probeNodeId) {
     extras.push({ kind: 'probe', nodeId: probeNodeId })
   } else if (practisedOthers.length >= 2) {
-    const second = pickReview(practisedOthers.filter((p) => p.nodeId !== reviewNodeId))
-    if (second) extras.push({ kind: 'review', nodeId: second })
+    const second = pickReview(practisedOthers, reviewPicks, candidates, reviewNodeId ? [reviewNodeId] : [])
+    if (second) extras.push({ kind: 'review', nodeId: second.nodeId, band: second.band })
   }
 
   const tail: RoundSlot[] = [

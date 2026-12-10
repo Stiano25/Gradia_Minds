@@ -32,7 +32,8 @@ export const masteryConfig = Object.freeze({
     afterDays: 21, // not practised for this long
     amount: 0.05 // estimate drop per afterDays period without practice, never below pInit
   },
-  recentMistakesLimit: 10 // keep this many wrong first tries for the recentMistakes summary
+  recentMistakesLimit: 10, // keep this many wrong first tries for the recentMistakes summary
+  reviewPicksMax: 6 // most lessons the weakest-first review list returns
 });
 
 // Human-facing name for each mastery level, keyed by level number. Reports and,

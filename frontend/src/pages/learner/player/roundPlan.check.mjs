@@ -100,6 +100,28 @@ assert.deepEqual(scoreRoundAnswer('node', 0, 'correct'), { score: 1, total: 1 })
 assert.deepEqual(scoreRoundAnswer('node', 0, 'wrong'), { score: 0, total: 1 })
 assert.deepEqual(scoreRoundAnswer('node', 0, 'wrong_form'), { score: 0, total: 1 })
 assert.deepEqual(scoreRoundAnswer('node', 1, 'correct'), { score: 0, total: 0 })
+// Server weakest-first picks win over the old rule, carry their band, skip the current and unplayable lessons
+{
+  const base = {
+    currentNodeId: 'POW-9.04', roundNumber: 2,
+    practised: [practised('FRAC-7.02', 500), practised('WHL-7.15', null)],
+    playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'WHL-7.15'],
+    random: () => 0.5,
+  }
+  const plan = planRound({ ...base, reviewPicks: [{ nodeId: 'POW-9.04', band: 'exam' }, { nodeId: 'GONE-9.01', band: 'exam' }, { nodeId: 'FRAC-7.02', band: 'standard' }] })
+  const review = plan.find((s) => s.kind === 'review')
+  assert.equal(review.nodeId, 'FRAC-7.02')
+  assert.equal(review.band, 'standard')
+  // Empty list: old rule, band easy
+  const old = planRound({ ...base, reviewPicks: [] }).find((s) => s.kind === 'review')
+  assert.equal(old.nodeId, 'WHL-7.15')
+  assert.equal(old.band, 'easy')
+  // Two reviews take two different server picks
+  const two = planRound({ ...base, playableNodeIds: ['POW-9.04', 'FRAC-7.02', 'WHL-7.15'], reviewPicks: [{ nodeId: 'FRAC-7.02', band: 'exam' }, { nodeId: 'WHL-7.15', band: 'standard' }] })
+    .filter((s) => s.kind === 'review')
+  assert.deepEqual(two.map((s) => s.nodeId).sort(), ['FRAC-7.02', 'WHL-7.15'])
+}
+
 assert.deepEqual(scoreRoundAnswer('node', 1, 'wrong'), { score: 0, total: 0 })
 assert.deepEqual(scoreRoundAnswer('review', 0, 'correct'), { score: 1, total: 1 })
 assert.deepEqual(scoreRoundAnswer('review', 0, 'wrong'), { score: 0, total: 1 })
