@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 8.01 · Hard prerequisites: POW-7.04 (sq
 **Why this node:** the table only holds numbers from 1 to 10 (squares) or 1 to 100 (roots), so the new skill is reading it correctly and then putting the answer back to the right size. The famous wrong answers are a row and column swap, and scaling the answer by 10 instead of 100. It feeds square roots by calculator (8.02) and the later table work in trigonometry.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-8.01/s1 | Write the number as A × 10^n so that A is in the table (1 to 10 for a square; 1 to 100 with n even for a root) | DEC-8.06 |
-| POW-8.01/s2 | Find A in the table: the row is the first two digits, the column is the third digit, the add column is the fourth | stay (POW-8.01) |
-| POW-8.01/s3 | Scale back: for a square, 10^n becomes 10^(2n); for a root, 10^n becomes 10^(n/2) | DEC-R.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-8.01/s1 | Write the number as A × 10^n so that A is in the table (1 to 10 for a square; 1 to 100 with n even for a root) | DEC-8.06 | You wrote the number as a table number times a power of ten. |
+| POW-8.01/s2 | Find A in the table: the row is the first two digits, the column is the third digit, the add column is the fourth | stay (POW-8.01) | You read across to the row, then the column, without swapping them. |
+| POW-8.01/s3 | Scale back: for a square, 10^n becomes 10^(2n); for a root, 10^n becomes 10^(n/2) | DEC-R.01 | You scaled back by squaring or halving the power of ten. |
 
 ## I do
 **Example A (square): Use tables to find 62.8².**

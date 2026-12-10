@@ -3,12 +3,12 @@ Family: Powers and roots (POW) · Level 7.05 · Hard prerequisites: POW-7.02 (sq
 **Why this node:** a fraction is rooted top and bottom separately, and a decimal gets half as many places. The famous wrong answer is √0.09 = 0.03 (root of the digits, places kept). It feeds the Pythagorean relationship with decimals and fractions, and squares and roots by tables and calculator.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-7.05/s1 | Read √ as "multiply by itself to give this". It undoes squaring: not halving, not squaring. | POW-7.04 |
-| POW-7.05/s2 | Fraction: take the root of the top and the root of the bottom. Decimal: take the root of the digits as a whole number. | POW-7.04 |
-| POW-7.05/s3 | Fraction: root of top over root of bottom. Decimal: put the point so the answer has half as many places. | POW-7.03 |
-| POW-7.05/s4 | Check: square your answer. It must give the number back. | POW-7.02 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-7.05/s1 | Read √ as "multiply by itself to give this". It undoes squaring: not halving, not squaring. | POW-7.04 | You read √ as the number that multiplies by itself, not as half. |
+| POW-7.05/s2 | Fraction: take the root of the top and the root of the bottom. Decimal: take the root of the digits as a whole number. | POW-7.04 | You rooted the top and the bottom, or the digits as a whole number. |
+| POW-7.05/s3 | Fraction: root of top over root of bottom. Decimal: put the point so the answer has half as many places. | POW-7.03 | You kept the roots top over bottom, or halved the decimal places. |
+| POW-7.05/s4 | Check: square your answer. It must give the number back. | POW-7.02 | You squared your answer, so it had to give the number back. |
 
 ## I do
 **Example A (fraction): Find √(25/36).**

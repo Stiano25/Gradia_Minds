@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 8.02 · Hard prerequisites: POW-7.04 (sq
 **Why this node:** the maths is the same as before, but now the work is keying: which key, and where the root sign stops. The famous wrong answer is √(5² + 12²) keyed so the root only covers the first term. It feeds trigonometry with a calculator (RIGHT-9.07) and the Pythagoras work.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-8.02/s1 | Choose the key that matches the sign: x² to square, √ to take a root | POW-7.04 |
-| POW-8.02/s2 | Press √ first, key everything that sits under the root sign, then close the bracket | stay (POW-8.02) |
-| POW-8.02/s3 | Press = , copy the display, and round only at the end, as the question says | DEC-8.04 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-8.02/s1 | Choose the key that matches the sign: x² to square, √ to take a root | POW-7.04 | You picked the key that matched the sign, x² or √. |
+| POW-8.02/s2 | Press √ first, key everything that sits under the root sign, then close the bracket | stay (POW-8.02) | You put everything under the root inside one bracket. |
+| POW-8.02/s3 | Press = , copy the display, and round only at the end, as the question says | DEC-8.04 | You copied the display and rounded only at the end, as asked. |
 
 ## I do
 **Example A (sum under a root): Use a calculator to find √(5² + 12²).**

@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 7.03 · Hard prerequisites: DEC-7.03 (mu
 **Why this node:** squaring a decimal below 1 gives a smaller number, and the decimal places double. The famous wrong answer is 0.3² = 0.9. It feeds square roots of decimals (7.05) and areas of squares with decimal sides.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-7.03/s1 | Ignore the decimal point and square the digits as a whole number (0.4 → 4² = 16) | POW-7.01 |
-| POW-7.03/s2 | Count the decimal places in the number, then double that count | DEC-7.03 |
-| POW-7.03/s3 | Put the point in so the answer has that many places (add zeros in front if needed) | DEC-7.03 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-7.03/s1 | Ignore the decimal point and square the digits as a whole number (0.4 → 4² = 16) | POW-7.01 | You squared the digits as a whole number and set the point aside. |
+| POW-7.03/s2 | Count the decimal places in the number, then double that count | DEC-7.03 | You doubled the number of decimal places, since two copies were multiplied. |
+| POW-7.03/s3 | Put the point in so the answer has that many places (add zeros in front if needed) | DEC-7.03 | You put the point back with that many places, adding zeros where needed. |
 
 ## I do
 **Example A (plain): Work out 0.3².**

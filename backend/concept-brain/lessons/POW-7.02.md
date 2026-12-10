@@ -3,12 +3,12 @@ Family: Powers and roots (POW) · Level 7.02 · Hard prerequisites: FRAC-7.05 (m
 **Why this node:** squaring a fraction means squaring the top and the bottom. The famous wrong answer is (2/3)² = 4/3, which squares only the top. It feeds square roots of fractions (7.05) and, later, areas with fractional sides.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-7.02/s1 | Write the number as one fraction (a mixed number becomes an improper fraction) | ROOT-mixed-numbers-to-improper-fractions |
-| POW-7.02/s2 | Square the top number | POW-7.01 |
-| POW-7.02/s3 | Square the bottom number too, and keep it as the bottom | FRAC-7.05 |
-| POW-7.02/s4 | Simplify if the top and bottom share a factor | ROOT-fractions-simplify-fractions |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-7.02/s1 | Write the number as one fraction (a mixed number becomes an improper fraction) | ROOT-mixed-numbers-to-improper-fractions | You made sure the number was one fraction before squaring. |
+| POW-7.02/s2 | Square the top number | POW-7.01 | You squared the top number, because both copies multiply on top. |
+| POW-7.02/s3 | Square the bottom number too, and keep it as the bottom | FRAC-7.05 | You squared the bottom too, keeping it as the bottom of the answer. |
+| POW-7.02/s4 | Simplify if the top and bottom share a factor | ROOT-fractions-simplify-fractions | You divided top and bottom by a shared factor to simplify. |
 
 ## I do
 **Example A (plain): Work out (3/5)².**

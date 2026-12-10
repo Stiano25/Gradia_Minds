@@ -3,12 +3,12 @@ Family: Powers and roots (POW) · Level 7.04 · Hard prerequisites: POW-7.01 (sq
 **Why this node:** the square root undoes the square. The famous wrong answers are halving the number (√81 = 40.5) or squaring it. For big numbers, prime factors in pairs find the root. It feeds the Pythagorean relationship and squares and roots by tables and calculator.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-7.04/s1 | Ask: which number multiplied by itself gives this one? (√ undoes squaring) | POW-7.01 |
-| POW-7.04/s2 | Find it: use a square you know, or split into prime factors and take one number from each pair | WHL-7.13 |
-| POW-7.04/s3 | Multiply the numbers you took from the pairs | ROOT-multiplication-facts |
-| POW-7.04/s4 | Check: square your answer. It must give the number back. | POW-7.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-7.04/s1 | Ask: which number multiplied by itself gives this one? (√ undoes squaring) | POW-7.01 | You asked what number multiplied by itself gave the number under the root. |
+| POW-7.04/s2 | Find it: use a square you know, or split into prime factors and take one number from each pair | WHL-7.13 | You found the root from a square you knew or from factor pairs. |
+| POW-7.04/s3 | Multiply the numbers you took from the pairs | ROOT-multiplication-facts | You multiplied the numbers you took out of the pairs. |
+| POW-7.04/s4 | Check: square your answer. It must give the number back. | POW-7.01 | You squared your answer to check it gave the number back. |
 
 ## I do
 **Example A (plain): Find √49.**
