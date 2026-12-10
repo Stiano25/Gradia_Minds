@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.08 · Hard prerequisites: FRAC-7.07 (recipro
 **Why this node:** dividing by a whole number is sharing a fraction into equal parts, so each part is smaller. The famous wrong answers are "flipped the wrong fraction", "flipped both" and "did not flip". It feeds 7.09 (whole number divided by a fraction) and 7.10.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.08/s1 | Write the whole number over 1 | FRAC-7.07 |
-| FRAC-7.08/s2 | Flip the number you divide by (the second one) and change ÷ to × | FRAC-7.07 |
-| FRAC-7.08/s3 | Multiply the tops, then multiply the bottoms | FRAC-7.05 |
-| FRAC-7.08/s4 | Simplify the answer | FRAC-7.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.08/s1 | Write the whole number over 1 | FRAC-7.07 | You wrote the whole number over 1 so it looked like a fraction. |
+| FRAC-7.08/s2 | Flip the number you divide by (the second one) and change ÷ to × | FRAC-7.07 | You flipped the second number and changed the sign to times. |
+| FRAC-7.08/s3 | Multiply the tops, then multiply the bottoms | FRAC-7.05 | You multiplied the tops and then the bottoms. |
+| FRAC-7.08/s4 | Simplify the answer | FRAC-7.01 | You simplified the answer by cancelling common factors. |
 
 ## I do
 **Example A (plain): 3/4 ÷ 2**

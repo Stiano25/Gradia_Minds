@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.09 · Hard prerequisites: FRAC-7.07 (recipro
 **Why this node:** here the question is "how many pieces fit?", so the answer gets bigger, not smaller. The famous wrong answers are 3 ÷ 1/2 = 1 1/2 (flipped the whole number or did not flip) and halving the whole number. It feeds 7.10 and 7.11, and every "how many pieces can be cut" word question.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.09/s1 | Say it as "how many pieces fit?" and guess: more or less than the whole number? | FRAC-7.08 |
-| FRAC-7.09/s2 | Flip the fraction you divide by (the second one) and change ÷ to × | FRAC-7.07 |
-| FRAC-7.09/s3 | Multiply the whole number by the new top, then divide by the new bottom | FRAC-7.04 |
-| FRAC-7.09/s4 | Sense-check: dividing by a fraction less than 1 gives a bigger answer | stay (FRAC-7.09) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.09/s1 | Say it as "how many pieces fit?" and guess: more or less than the whole number? | FRAC-7.08 | You asked how many pieces fit and expected more than the whole number. |
+| FRAC-7.09/s2 | Flip the fraction you divide by (the second one) and change ÷ to × | FRAC-7.07 | You flipped the fraction and changed the division to a multiplication. |
+| FRAC-7.09/s3 | Multiply the whole number by the new top, then divide by the new bottom | FRAC-7.04 | You multiplied the whole number by the new top, then divided by the bottom. |
+| FRAC-7.09/s4 | Sense-check: dividing by a fraction less than 1 gives a bigger answer | stay (FRAC-7.09) | You checked the answer came out bigger, as dividing by a small piece does. |
 
 ## I do
 **Example A (plain): 3 ÷ 1/2**

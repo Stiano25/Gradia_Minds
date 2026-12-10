@@ -3,12 +3,12 @@ Family: Fractions (FRAC) · Level 7.12 · Hard prerequisites: FRAC-7.02 (add fra
 **Why this node:** the pattern is the same as a whole-number sequence, but the common difference is a fraction, so every step needs a common denominator. The famous wrong answers are subtracting tops and bottoms separately and adding the first term instead of the difference. It feeds nth-term work in algebra.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| FRAC-7.12/s1 | Find the common difference: later term minus earlier term | FRAC-7.03 |
-| FRAC-7.12/s2 | Check the same difference works for the next pair | stay (FRAC-7.12) |
-| FRAC-7.12/s3 | Add the difference to the last term (subtract it if the terms go down) | FRAC-7.02 |
-| FRAC-7.12/s4 | Simplify; turn improper into mixed | ROOT-mixed-numbers-to-improper-fractions |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| FRAC-7.12/s1 | Find the common difference: later term minus earlier term | FRAC-7.03 | You found the jump by taking the earlier term from the later one. |
+| FRAC-7.12/s2 | Check the same difference works for the next pair | stay (FRAC-7.12) | You checked the same jump worked on the next pair. |
+| FRAC-7.12/s3 | Add the difference to the last term (subtract it if the terms go down) | FRAC-7.02 | You added the jump to the last term to get the next one. |
+| FRAC-7.12/s4 | Simplify; turn improper into mixed | ROOT-mixed-numbers-to-improper-fractions | You simplified the term, or wrote it as a mixed number. |
 
 ## I do
 **Example A (plain): Find the common difference and the next term of 1/3, 5/6, 4/3, ...**
