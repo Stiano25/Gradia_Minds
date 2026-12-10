@@ -8,7 +8,7 @@ import { loadModules } from './build.js';
 import { generateModule, lessonPath, TEMPLATES_DIR } from '../concept-brain/lessons/build-modules.js';
 import { splitLesson, stepRows } from '../concept-brain/lessons/lib/parse.js';
 import { rebuild, sameQuestion, BANDS } from './lib/engine.js';
-import { equal, mark, parseTyped, format, acceptedForms } from './lib/answers.js';
+import { equal, mark, parseTyped, format, acceptedForms, padDp } from './lib/answers.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
@@ -91,7 +91,7 @@ export function validatePool(pool, mod, brain, goldText) {
     for (const p of q.parts) {
       if (/undefined|NaN|\[object/.test((q.stem || '') + p.prompt)) err('prompt-text', `${at} prompt has broken text`);
       if (!equal(p.answer.value, again.parts[q.parts.indexOf(p)].answer.value)) err('answer', `${at} answer wrong`);
-      if (p.answer.display !== format(p.answer.value, { style: p.form === 'improper' ? 'fraction' : mod.displayStyle })) err('display', `${at} display differs from the value`);
+      if (p.answer.display !== padDp(format(p.answer.value, { style: p.form === 'improper' ? 'fraction' : mod.displayStyle }), p.dp)) err('display', `${at} display differs from the value`);
       // accepted forms must all read back to the answer, and the answer must mark correct
       const forms = acceptedForms(p.answer.value);
       if (JSON.stringify(forms) !== JSON.stringify(p.accepted)) err('accepted', `${at} accepted forms differ from the recomputed ones`);

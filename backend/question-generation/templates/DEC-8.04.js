@@ -76,7 +76,7 @@ function dpWhy(n, p, k) {
   const s = digitsOf(Math.abs(n), p);
   const drop = p - k;
   const cut = dec(Number(s.slice(0, s.length - drop)), k);
-  const ans = show(roundAt(n, p, k).m, k);
+  const ans = dec(roundAt(n, p, k).m, k); // keeps the trailing zero: 12.697 to 2 d.p. is 12.70
   const decider = s[s.length - drop];
   const places = `${k} place${k === 1 ? '' : 's'}`;
   const after = k === 1 ? 'that place' : 'those places';
@@ -97,16 +97,16 @@ function wrongDp(n, p, k) {
   const decider = Math.floor(Math.abs(n) / pow10(p - k - 1)) % 10; // the digit just after the kept place
   const sign = n < 0 ? -1 : 1;
   const out = {
-    1: { value: rv(kept.m, k), mistake: M(1) },                     // cut off without rounding
-    4: { value: rv(roundAt(n, p, k + 1).m, k + 1), mistake: M(4) }, // kept one place too many
-    5: { value: rv(roundAt(n, p, 0).m, 0), mistake: M(5) },         // rounded to a whole number
+    1: { value: rv(kept.m, k), dp: k, mistake: M(1) },                   // cut off without rounding
+    4: { value: rv(roundAt(n, p, k + 1).m, k + 1), dp: k + 1, mistake: M(4) },// kept one place too many
+    5: { value: rv(roundAt(n, p, 0).m, 0), dp: 0, mistake: M(5) },       // rounded to a whole number
   };
   // "one place fewer" is only a slip of its own when it is not the whole number (k = 1, which is m5)
-  if (k !== 1) out[2] = { value: rv(roundAt(n, p, k - 1).m, k - 1), mistake: M(2) };
+  if (k !== 1) out[2] = { value: rv(roundAt(n, p, k - 1).m, k - 1), dp: k - 1, mistake: M(2) };
   if (decider >= 5) {
     const t = Math.abs(kept.m);
     const nines = (String(t).match(/9+$/) || [''])[0].length;      // 9 + 1 = 10: the carry is forgotten
-    if (nines) out[3] = { value: rv(sign * (t - (pow10(nines) - 1)), k), mistake: M(3) };
+    if (nines) out[3] = { value: rv(sign * (t - (pow10(nines) - 1)), k), dp: k, mistake: M(3) };
   }
   return out;
 }
@@ -118,6 +118,7 @@ function dpPart(n, p, k, prompt, order, extra = {}) {
     ...extra,
     prompt,
     round: { places: k },
+    dp: k,
     exact: Number(dec(n, p)),
     answer,
     check: rv(roundByCarry(n, p, k).m, k),
@@ -129,7 +130,7 @@ function dpPart(n, p, k, prompt, order, extra = {}) {
 
 // The same mistakes carried through a "hence work out N times your answer" part.
 const timesAll = (f, cands) =>
-  cands.map((c) => (c ? { value: rat(c.value.n * f, c.value.d), mistake: c.mistake } : null));
+  cands.map((c) => (c ? { value: rat(c.value.n * f, c.value.d), dp: c.dp, mistake: c.mistake } : null));
 
 // The "hence work out f times your answer" part: it carries the same mistakes through.
 function timesPart(n, p, k, f, prompt, extra = {}) {
@@ -138,6 +139,7 @@ function timesPart(n, p, k, f, prompt, extra = {}) {
     ...extra,
     prompt,
     answer,
+    dp: k,
     check: rv(f * roundByCarry(n, p, k).m, k),
     distractors: take(answer, timesAll(f, [1, 2, 4, 3, 5].map((id) => wrongDp(n, p, k)[id]))),
   };

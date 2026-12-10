@@ -87,6 +87,7 @@
             "places": 1
           },
           "exact": "8.874",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -110,6 +111,7 @@
                 "d": 5
               },
               "display": "8.8",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -123,6 +125,7 @@
                 "d": 100
               },
               "display": "8.87",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -136,6 +139,7 @@
                 "d": 1
               },
               "display": "9",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -173,6 +177,7 @@
             "places": 2
           },
           "exact": "3.5234",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -196,6 +201,7 @@
                 "d": 2
               },
               "display": "3.5",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -209,6 +215,7 @@
                 "d": 1000
               },
               "display": "3.523",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -222,6 +229,7 @@
                 "d": 1
               },
               "display": "4",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -259,6 +267,7 @@
             "places": 2
           },
           "exact": "8.126",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -282,6 +291,7 @@
                 "d": 25
               },
               "display": "8.12",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -295,6 +305,7 @@
                 "d": 500
               },
               "display": "8.126",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -308,6 +319,7 @@
                 "d": 10
               },
               "display": "8.1",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -345,6 +357,7 @@
             "places": 2
           },
           "exact": "160.5534",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -368,6 +381,7 @@
                 "d": 5
               },
               "display": "160.6",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -381,6 +395,7 @@
                 "d": 1000
               },
               "display": "160.553",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -394,6 +409,7 @@
                 "d": 1
               },
               "display": "161",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -431,6 +447,7 @@
             "places": 2
           },
           "exact": "83.6199",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -454,6 +471,7 @@
                 "d": 100
               },
               "display": "83.61",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -467,6 +485,7 @@
                 "d": 5
               },
               "display": "83.6",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -480,6 +499,7 @@
                 "d": 1
               },
               "display": "84",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -517,6 +537,7 @@
             "places": 1
           },
           "exact": "2.6898",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -540,6 +561,7 @@
                 "d": 5
               },
               "display": "2.6",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -553,6 +575,7 @@
                 "d": 100
               },
               "display": "2.69",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -566,6 +589,7 @@
                 "d": 1
               },
               "display": "3",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -596,21 +620,22 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 12.69.",
             "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 7 is 5 or more, so 12.69 went up to 12.7.",
-            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 12.7."
+            "DEC-8.04/s3": "The decider 7 is 5 or more, so 12.69 went up to 12.70.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 12.70."
           },
           "round": {
             "places": 2
           },
           "exact": "12.697",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
               "n": 127,
               "d": 10
             },
-            "display": "12.7",
-            "display_sup": "12.7"
+            "display": "12.70",
+            "display_sup": "12.70"
           },
           "accepted": [
             "127/10",
@@ -626,6 +651,7 @@
                 "d": 100
               },
               "display": "12.69",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -638,7 +664,8 @@
                 "n": 63,
                 "d": 5
               },
-              "display": "12.6",
+              "display": "12.60",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m3",
               "reveals": [
                 "DEC-7.01"
@@ -652,6 +679,7 @@
                 "d": 1000
               },
               "display": "12.697",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -689,6 +717,7 @@
             "places": 3
           },
           "exact": "9.55893",
+          "dp": 3,
           "answer": {
             "value": {
               "t": "rat",
@@ -712,6 +741,7 @@
                 "d": 500
               },
               "display": "9.558",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -725,6 +755,7 @@
                 "d": 10000
               },
               "display": "9.5589",
+              "dp": 4,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -738,6 +769,7 @@
                 "d": 25
               },
               "display": "9.56",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -775,6 +807,7 @@
             "places": 1
           },
           "exact": "87.7358",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -798,6 +831,7 @@
                 "d": 50
               },
               "display": "87.74",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -811,6 +845,7 @@
                 "d": 1
               },
               "display": "88",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -849,6 +884,7 @@
             "places": 2
           },
           "exact": "92.2389",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -872,6 +908,7 @@
                 "d": 100
               },
               "display": "92.23",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -885,6 +922,7 @@
                 "d": 1000
               },
               "display": "92.239",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -898,6 +936,7 @@
                 "d": 5
               },
               "display": "92.2",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -910,6 +949,7 @@
           "label": "(b)",
           "prompt": "Hence estimate the cost of 3 kg.",
           "marks": 2,
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -933,6 +973,7 @@
                 "d": 100
               },
               "display": "276.69",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -946,6 +987,7 @@
                 "d": 5
               },
               "display": "276.6",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -959,6 +1001,7 @@
                 "d": 1000
               },
               "display": "276.717",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -998,6 +1041,7 @@
                 "d": 1
               },
               "display": "270",
+              "dp": -1,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -1011,6 +1055,7 @@
                 "d": 1
               },
               "display": "277",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1024,6 +1069,7 @@
                 "d": 1
               },
               "display": "300",
+              "dp": -2,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -1063,6 +1109,7 @@
             "places": 1
           },
           "exact": "75.4505",
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
@@ -1086,6 +1133,7 @@
                 "d": 5
               },
               "display": "75.4",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -1099,6 +1147,7 @@
                 "d": 20
               },
               "display": "75.45",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1112,6 +1161,7 @@
                 "d": 1
               },
               "display": "75",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -1124,14 +1174,15 @@
           "label": "(b)",
           "prompt": "Hence work out 4 × your answer to (a).",
           "marks": 2,
+          "dp": 1,
           "answer": {
             "value": {
               "t": "rat",
               "n": 302,
               "d": 1
             },
-            "display": "302",
-            "display_sup": "302"
+            "display": "302.0",
+            "display_sup": "302.0"
           },
           "accepted": [
             "302",
@@ -1147,6 +1198,7 @@
                 "d": 5
               },
               "display": "301.6",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -1159,7 +1211,8 @@
                 "n": 1509,
                 "d": 5
               },
-              "display": "301.8",
+              "display": "301.80",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1173,6 +1226,7 @@
                 "d": 1
               },
               "display": "300",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -1212,6 +1266,7 @@
             "places": 2
           },
           "exact": "866.2423",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -1235,6 +1290,7 @@
                 "d": 5
               },
               "display": "866.2",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -1248,6 +1304,7 @@
                 "d": 500
               },
               "display": "866.242",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1261,6 +1318,7 @@
                 "d": 1
               },
               "display": "866",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -1273,6 +1331,7 @@
           "label": "(b)",
           "prompt": "Hence work out the total for 2 bills.",
           "marks": 2,
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
@@ -1296,6 +1355,7 @@
                 "d": 5
               },
               "display": "1732.4",
+              "dp": 1,
               "mistakeId": "DEC-8.04/m2",
               "reveals": [
                 "DEC-8.04"
@@ -1309,6 +1369,7 @@
                 "d": 250
               },
               "display": "1732.484",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1322,6 +1383,7 @@
                 "d": 1
               },
               "display": "1732",
+              "dp": 0,
               "mistakeId": "DEC-8.04/m5",
               "reveals": [
                 "WHL-7.03"
@@ -1354,21 +1416,22 @@
           "why": {
             "DEC-8.04/s1": "You kept 2 places after the point and wrote 43.69.",
             "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
-            "DEC-8.04/s3": "The decider 8 is 5 or more, so 43.69 went up to 43.7.",
-            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 43.7."
+            "DEC-8.04/s3": "The decider 8 is 5 or more, so 43.69 went up to 43.70.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 43.70."
           },
           "round": {
             "places": 2
           },
           "exact": "43.6989",
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
               "n": 437,
               "d": 10
             },
-            "display": "43.7",
-            "display_sup": "43.7"
+            "display": "43.70",
+            "display_sup": "43.70"
           },
           "accepted": [
             "437/10",
@@ -1384,6 +1447,7 @@
                 "d": 100
               },
               "display": "43.69",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -1396,7 +1460,8 @@
                 "n": 218,
                 "d": 5
               },
-              "display": "43.6",
+              "display": "43.60",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m3",
               "reveals": [
                 "DEC-7.01"
@@ -1410,6 +1475,7 @@
                 "d": 1000
               },
               "display": "43.699",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1422,14 +1488,15 @@
           "label": "(b)",
           "prompt": "Hence work out the mass of 5 such bags.",
           "marks": 2,
+          "dp": 2,
           "answer": {
             "value": {
               "t": "rat",
               "n": 437,
               "d": 2
             },
-            "display": "218.5",
-            "display_sup": "218.5"
+            "display": "218.50",
+            "display_sup": "218.50"
           },
           "accepted": [
             "437/2",
@@ -1445,6 +1512,7 @@
                 "d": 20
               },
               "display": "218.45",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m1",
               "reveals": [
                 "DEC-8.04"
@@ -1458,6 +1526,7 @@
                 "d": 200
               },
               "display": "218.495",
+              "dp": 3,
               "mistakeId": "DEC-8.04/m4",
               "reveals": [
                 "DEC-7.01"
@@ -1470,7 +1539,8 @@
                 "n": 218,
                 "d": 1
               },
-              "display": "218",
+              "display": "218.00",
+              "dp": 2,
               "mistakeId": "DEC-8.04/m3",
               "reveals": [
                 "DEC-7.01"
