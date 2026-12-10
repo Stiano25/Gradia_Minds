@@ -33,6 +33,7 @@ function multPart(p, c, prompt, extra = {}) {
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(addUp(p, c)),
+    why: { [S(1)]: `You underlined ${num(p)} and ${c} and multiplied.` },
     distractors: take(rat(A), [d(2, p), exact, d(3, p + c), d(3, Math.abs(p - c))]),
   };
 }
@@ -42,6 +43,10 @@ function shareOnly(total, s, prompt, extra = {}) {
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(fits(total, s)),
+    why: {
+      [S(1)]: `You underlined ${num(total)} and ${s} and divided.`,
+      [S(3)]: `You shared ${num(total)} into ${s} groups: ${num(A)} in each.`,
+    },
     distractors: take(rat(A), [d(5, total * s), d(3, total - s), s % 10 === 0 ? d(4, A * 10) : null, d(3, total + s)]),
   };
 }
@@ -51,6 +56,10 @@ function twoStep(p, c, s, prompt, extra = {}) {
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(fits(addUp(p, c), s)),
+    why: {
+      [S(1)]: `You used all three numbers: ${num(p)}, ${c} and ${num(s)}.`,
+      [S(3)]: `You multiplied ${num(p)} by ${c} and divided by ${num(s)}: ${num(A)}.`,
+    },
     distractors: take(rat(A), [
       d(1, T), d(2, p % s === 0 ? p / s : 0), d(3, p % c === 0 ? p / c : p + c),
       s % 10 === 0 ? d(4, A * 10) : null, d(5, T * s),
@@ -133,6 +142,10 @@ export default {
           parts: [{
             prompt: `Imagine a matatu earns KSh ${num(e)} a day for ${c} days and then spends KSh ${num(x)} on fuel and repairs. How much is left? ${NOTE}`,
             answer: rat(A), check: rat(addUp(e, c) - x),
+            why: {
+              [S(1)]: `You multiplied ${num(e)} by ${c}, then took away ${num(x)}.`,
+              [S(3)]: `You did not stop at ${num(e * c)}: the ${num(x)} for fuel and repairs came off.`,
+            },
             distractors: take(rat(A), [d(1, e * c), d(3, e * c + x), d(2, e - x), d(3, e * c - x + e)]),
           }],
         };
@@ -153,6 +166,10 @@ export default {
           parts: [{
             prompt: `Imagine ${num(V)} litres of water is shared equally among ${n} villages. Each village fills tanks of ${num(t)} litres. How many tanks does one village fill? ${NOTE}`,
             answer: rat(A), check: rat(fits(V / n, t)),
+            why: {
+              [S(1)]: `You used all three numbers: ${num(V)}, ${n} and ${num(t)}.`,
+              [S(3)]: `You shared ${num(V)} litres among ${n} villages, then by ${num(t)}: ${A} tanks.`,
+            },
             distractors: take(rat(A), [d(1, V / n), d(2, V / t), d(5, V * n / t), t % 10 === 0 ? d(4, A * 10) : null]),
           }],
         };
@@ -185,6 +202,10 @@ export default {
           parts: [{
             prompt: `Imagine a school has ${num(l)} learners and each needs ${b} exercise books. The store already has ${num(stock)} books. The rest come in cartons of ${carton}. How many cartons must be ordered?`,
             answer: rat(A), check: rat(fits(addUp(l, b) - stock, carton)),
+            why: {
+              [S(1)]: `You used the ${num(l)} learners, ${b} books each and ${num(stock)} in the store.`,
+              [S(3)]: `You took ${num(stock)} from ${num(need)} and divided by ${carton}: ${A} cartons.`,
+            },
             distractors: take(rat(A), [d(1, need - stock), d(2, need / carton), d(3, (need + stock) / carton), carton % 10 === 0 ? d(4, A * 10) : null]),
           }],
         };
@@ -212,12 +233,20 @@ export default {
               label: '(b)', marks: 1,
               prompt: `Hence find how many are left after ${num(D)} die.`,
               answer: rat(left), check: rat(addUp(P, T) - D),
+              why: {
+                [S(1)]: `You took ${num(D)} away from ${num(total)}: ${num(left)}.`,
+                [S(3)]: `You did not stop at ${num(total)}: you took away the ${num(D)} that died.`,
+              },
               distractors: take(rat(left), [d(1, total), d(3, total + D), d(2, D)]),
             },
             {
               label: '(c)', marks: 2,
               prompt: `The seedlings left are planted in rows of ${R}. How many rows are there?`,
               answer: rat(left / R), check: rat(fits(left, R)),
+              why: {
+                [S(1)]: `You underlined ${num(left)} and rows of ${R} and divided.`,
+                [S(3)]: `You shared ${num(left)} into rows of ${R}: ${num(left / R)} rows.`,
+              },
               distractors: take(rat(left / R), [d(1, left), d(2, total / R), d(5, left * R), R % 10 === 0 ? d(4, (left / R) * 10) : null]),
             },
           ],
@@ -238,12 +267,20 @@ export default {
               label: '(b)', marks: 1,
               prompt: `Hence find the money collected in ${c} days, in KSh.`,
               answer: rat(money), check: rat(addUp(f, total)),
+              why: {
+                [S(1)]: `You multiplied ${num(total)} passengers by KSh ${f}: KSh ${num(money)}.`,
+                [S(3)]: `You did not stop at one day's money: you multiplied by all ${c} days.`,
+              },
               distractors: take(rat(money), [d(1, total), d(3, total + f), d(2, q * f)]),
             },
             {
               label: '(c)', marks: 2,
               prompt: `The money is shared equally among ${b} buses. How much does each bus get? ${NOTE}`,
               answer: rat(money / b), check: rat(fits(money, b)),
+              why: {
+                [S(1)]: `You underlined KSh ${num(money)} and the ${b} buses and divided.`,
+                [S(3)]: `You shared KSh ${num(money)} among ${b} buses: KSh ${num(money / b)} each.`,
+              },
               distractors: take(rat(money / b), [d(1, money), d(5, money * b), d(2, total / b), b % 10 === 0 ? d(4, (money / b) * 10) : null]),
             },
           ],
@@ -270,12 +307,20 @@ export default {
               label: '(a)', marks: 2,
               prompt: `How much energy is left for storage in ${c} days? ${NOTE}`,
               answer: rat(stored), check: rat(addUp(e - w, c)),
+              why: {
+                [S(1)]: `You took ${num(w)} from ${num(e)} and multiplied by ${c}: ${num(stored)}.`,
+                [S(3)]: `You did not stop at ${num(total)} kWh: you took away the village's ${num(w)} each day.`,
+              },
               distractors: take(rat(stored), [d(1, total), d(3, (e + w) * c), d(2, e - w), d(3, total - w)]),
             },
             {
               label: '(b)', marks: 2,
               prompt: `Hence find how many batteries of ${cap} kWh are needed to store all of it. ${NOTE}`,
               answer: rat(stored / cap), check: rat(fits(addUp(e - w, c), cap)),
+              why: {
+                [S(1)]: `You underlined ${num(stored)} kWh and ${cap} kWh batteries and divided.`,
+                [S(3)]: `You divided ${num(stored)} kWh by ${cap}: ${num(stored / cap)} batteries.`,
+              },
               distractors: take(rat(stored / cap), [d(1, stored), d(2, total / cap), d(5, stored * cap), cap % 10 === 0 ? d(4, (stored / cap) * 10) : null]),
             },
           ],
@@ -302,6 +347,10 @@ export default {
               label: '(b)', marks: 2,
               prompt: `Hence find the number of trucks needed to carry them all if each truck carries ${truck} containers.`,
               answer: rat(total / truck), check: rat(fits(addUp(per, ships), truck)),
+              why: {
+                [S(1)]: `You underlined ${num(total)} containers and ${truck} per truck and divided.`,
+                [S(3)]: `You divided ${num(total)} containers by ${truck}: ${num(total / truck)} trucks.`,
+              },
               distractors: take(rat(total / truck), [d(1, total), d(5, total * truck), d(3, total - truck), d(3, total + truck)]),
             },
           ],

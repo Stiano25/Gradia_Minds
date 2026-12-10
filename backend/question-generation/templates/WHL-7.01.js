@@ -42,11 +42,39 @@ const wrongPlace = (k, d, p) => ({
 const totalCands = (n, p, order = [1, 2, 3, 4]) => order.map((k) => ({ value: rat(wrongTotal(k, digitAt(n, p), p)), mistake: M(k) }));
 const placeCands = (n, p, order = [1, 2, 3, 4]) => order.map((k) => ({ value: rat(wrongPlace(k, digitAt(n, p), p)), mistake: M(k) }));
 
+// Number-filled why lines, written from the same n and p the question was built from.
+const PLACE_NAMES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions', 'ten millions'];
+const GROUP_NAMES = ['ones', 'thousands', 'millions'];
+// 8452630 -> "8 millions, 452 thousands, 630 ones" (empty groups left out, 1 named once)
+const groupsOf = (n) => String(n)
+  .split(/(?=(?:\d{3})+$)/)
+  .map((g, i, gs) => ({ v: Number(g), name: GROUP_NAMES[gs.length - 1 - i] }))
+  .filter((g) => g.v !== 0)
+  .map((g) => `${g.v} ${g.v === 1 && g.name !== 'ones' ? g.name.slice(0, -1) : g.name}`)
+  .join(', ');
+const groupWhy = (n) => ({ [S(1)]: `You split the digits into groups of three: ${groupsOf(n)}.` });
+const placeWhy = (n, p) => ({ [S(2)]: `You counted ${p} place${p === 1 ? '' : 's'} from the right: the ${digitAt(n, p)} is in the ${PLACE_NAMES[p]} place.` });
+const totalWhy = (n, p) => ({ [S(3)]: `You multiplied the digit by its place value: ${digitAt(n, p)} × ${fmt(10 ** p)} = ${fmt(totalValue(n, p))}.` });
+// For a place-value question: the right answer names the place and does not multiply the digit by it.
+const placeOnlyWhy = (n, p) => ({ [S(3)]: `You named the place itself, the ${PLACE_NAMES[p]} place, not ${digitAt(n, p)} × ${fmt(10 ** p)}.` });
+// For the "hence" parts: the two total values are already on the page, so every step gets a line that fits.
+const combineWhy = (a, b, verb, ans) => ({
+  [S(1)]: 'You kept every digit inside its own group of three while you worked.',
+  [S(2)]: `You matched each digit to its place before ${verb === 'difference' ? 'subtracting' : 'adding'}: ${fmt(a)} and ${fmt(b)}.`,
+  [S(3)]: `You ${verb === 'difference' ? 'subtracted' : 'added'} the two total values: ${fmt(a)} ${verb === 'difference' ? '−' : '+'} ${fmt(b)} = ${fmt(ans)}.`,
+});
+const zeroWhy = (n, p) => ({
+  [S(1)]: 'You changed the digit inside its group and left the other groups alone.',
+  [S(2)]: `You found the ${PLACE_NAMES[p]} place and put 0 there: ${fmt(n - totalValue(n, p))}.`,
+  [S(3)]: `You took the digit's total value away: ${fmt(n)} − ${fmt(totalValue(n, p))} = ${fmt(n - totalValue(n, p))}.`,
+});
+
 const totalPart = (n, p, prompt, extra = {}, order) => ({
   ...extra,
   prompt,
   answer: rat(totalValue(n, p)),
   check: rat(totalValueCheck(n, p)),
+  why: { ...groupWhy(n), ...placeWhy(n, p), ...totalWhy(n, p) },
   distractors: take(rat(totalValue(n, p)), totalCands(n, p, order)),
 });
 const placePart = (n, p, prompt, extra = {}, order) => ({
@@ -54,6 +82,7 @@ const placePart = (n, p, prompt, extra = {}, order) => ({
   prompt,
   answer: rat(10 ** p),
   check: rat(Number('1' + '0'.repeat(p))),
+  why: { ...groupWhy(n), ...placeWhy(n, p), ...placeOnlyWhy(n, p) },
   distractors: take(rat(10 ** p), placeCands(n, p, order)),
 });
 
@@ -191,6 +220,7 @@ export default {
               prompt: 'Hence find the difference between your answers to (a) and (b).',
               answer: ans,
               check: rat(Number(String(d1) + '0'.repeat(p1)) - Number(String(d2) + '0'.repeat(p2))),
+              why: combineWhy(totalValue(n, p1), totalValue(n, p2), 'difference', totalValue(n, p1) - totalValue(n, p2)),
               distractors: take(ans, cands),
             },
           ],
@@ -215,6 +245,7 @@ export default {
               prompt: `Hence find the number that is left when the digit ${d} is changed to 0.`,
               answer: ans,
               check: rat(swapped),
+              why: zeroWhy(n, p),
               distractors: take(ans, [1, 2, 3, 4].map((k) => ({ value: rat(n - wrongTotal(k, d, p)), mistake: M(k) }))),
             },
           ],
@@ -241,6 +272,7 @@ export default {
               prompt: `Hence write the total value of the digit ${d}.`,
               answer: ans,
               check: rat(totalValueCheck(n, p)),
+              why: { ...groupWhy(n), ...placeWhy(n, p), ...totalWhy(n, p) },
               distractors: take(ans, totalCands(n, p, [1, 2, 3, 4])),
             },
           ],
@@ -266,6 +298,7 @@ export default {
               prompt: 'Hence find the sum of your answers to (a) and (b).',
               answer: ans,
               check: rat(Number(String(d1) + '0'.repeat(p1)) + Number(String(d2) + '0'.repeat(p2))),
+              why: combineWhy(totalValue(n, p1), totalValue(n, p2), 'sum', totalValue(n, p1) + totalValue(n, p2)),
               distractors: take(ans, cands),
             },
           ],

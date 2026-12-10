@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.13 · Hard prerequisites: WHL
 **Why this node:** it is the first step-by-step procedure in the family: split a number into primes only. The famous wrong answer is stopping early with a composite factor such as 4 or 6. It feeds GCD and LCM (7.14, 7.15), which both start from prime factors.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.13/s1 | Find the smallest prime that divides the number (try 2, 3, 5, 7, 11 ...) | WHL-7.08 |
-| WHL-7.13/s2 | Divide, write the answer, and repeat on it until you reach 1 | ROOT-whole-numbers-divide |
-| WHL-7.13/s3 | Check every factor in your list is prime (no 4, 6, 9 ...) | WHL-7.07 |
-| WHL-7.13/s4 | Write in index form (2 × 2 × 3 = 2² × 3) and multiply back to check | ROOT-multiplication-facts |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.13/s1 | Find the smallest prime that divides the number (try 2, 3, 5, 7, 11 ...) | WHL-7.08 | You found the smallest prime that divides the number. |
+| WHL-7.13/s2 | Divide, write the answer, and repeat on it until you reach 1 | ROOT-whole-numbers-divide | You divided again and again until you reached 1. |
+| WHL-7.13/s3 | Check every factor in your list is prime (no 4, 6, 9 ...) | WHL-7.07 | You checked that every factor in your list was prime. |
+| WHL-7.13/s4 | Write in index form (2 × 2 × 3 = 2² × 3) and multiply back to check | ROOT-multiplication-facts | You wrote the factors in index form and multiplied back. |
 
 ## I do
 **Example A (plain): Write 180 as a product of prime factors.**

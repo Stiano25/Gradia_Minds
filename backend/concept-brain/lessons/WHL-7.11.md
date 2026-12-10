@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.11 · Hard prerequisites: WHL
 **Why this node:** nothing new to learn, it joins two tests you already know: a number is divisible by 6 when it passes the test for 2 AND the test for 3. The famous wrong answer is to pass only one of them. It feeds prime factorisation (7.13).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.11/s1 | Look at the last digit: is it even (0, 2, 4, 6, 8)? | WHL-7.08 |
-| WHL-7.11/s2 | Add all the digits to get the digit sum | ROOT-add-several-digits |
-| WHL-7.11/s3 | Is the digit sum in the 3 times table? | WHL-7.09 |
-| WHL-7.11/s4 | Divisible by 6 only if both tests pass. State the verdict. | stay (WHL-7.11) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.11/s1 | Look at the last digit: is it even (0, 2, 4, 6, 8)? | WHL-7.08 | You checked that the last digit was even. |
+| WHL-7.11/s2 | Add all the digits to get the digit sum | ROOT-add-several-digits | You added all the digits to get the digit sum. |
+| WHL-7.11/s3 | Is the digit sum in the 3 times table? | WHL-7.09 | You checked the digit sum against the 3 times table. |
+| WHL-7.11/s4 | Divisible by 6 only if both tests pass. State the verdict. | stay (WHL-7.11) | You said yes only when both tests passed. |
 
 ## I do
 **Example A (plain): Is 462 divisible by 6?**

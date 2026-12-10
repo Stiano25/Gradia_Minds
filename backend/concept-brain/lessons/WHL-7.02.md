@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.02 · Hard prerequisites: WHL
 **Why this node:** the new part is moving both ways between words and digits for numbers with millions and thousands. The famous wrong answer is writing the small part with no place (twenty-six thousand written as 26) or dropping the zero of an empty place. It feeds rounding and big-number work (7.03, 7.04).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.02/s1 | Split the words at "million" and "thousand": the number is a millions part, a thousands part and a rest part | WHL-7.01 |
-| WHL-7.02/s2 | Write each part as a group of three digits. An empty place gets a 0 | WHL-7.01 |
-| WHL-7.02/s3 | Join the groups from left to right (millions, thousands, rest) | stay (WHL-7.02) |
-| WHL-7.02/s4 | Going the other way (digits to words): name each group, then say its word | WHL-7.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.02/s1 | Split the words at "million" and "thousand": the number is a millions part, a thousands part and a rest part | WHL-7.01 | You split the words at million and thousand. |
+| WHL-7.02/s2 | Write each part as a group of three digits. An empty place gets a 0 | WHL-7.01 | You wrote each part as a group of three digits. |
+| WHL-7.02/s3 | Join the groups from left to right (millions, thousands, rest) | stay (WHL-7.02) | You joined the groups from left to right. |
+| WHL-7.02/s4 | Going the other way (digits to words): name each group, then say its word | WHL-7.01 | You named each group and said its word. |
 
 ## I do
 **Example A (words to numerals): Write in numerals: three million, two hundred and five thousand, six hundred.**

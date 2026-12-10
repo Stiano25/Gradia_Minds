@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.04/s1",
       "label": "Underline each number and decide the operation each sentence needs",
-      "prereq": null
+      "prereq": null,
+      "why": "You underlined the numbers and chose the operation."
     },
     {
       "id": "WHL-7.04/s2",
       "label": "Do the multiplying or adding first to get the total",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": "You multiplied or added first to get the total."
     },
     {
       "id": "WHL-7.04/s3",
       "label": "Do the sharing or grouping step (divide)",
-      "prereq": "ROOT-long-division"
+      "prereq": "ROOT-long-division",
+      "why": "You divided to share or to make groups."
     },
     {
       "id": "WHL-7.04/s4",
       "label": "Sense-check by rounding the numbers and estimating",
-      "prereq": "WHL-7.03"
+      "prereq": "WHL-7.03",
+      "why": "You rounded the numbers to sense-check the answer."
     }
   ],
   "iDo": {
@@ -464,6 +468,10 @@
           "40000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 160,000 and 4 and divided.",
+          "WHL-7.04/s3": "You shared 160,000 into 4 groups: 40,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "160",
@@ -509,6 +517,10 @@
           "35000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 245,000 and 7 and divided.",
+          "WHL-7.04/s3": "You shared 245,000 into 7 groups: 35,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "245",
@@ -554,6 +566,9 @@
           "152000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 8,000 and 19 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "8",
@@ -599,6 +614,9 @@
           "55000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 5,000 and 11 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "5",
@@ -644,6 +662,9 @@
           "62500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,250 and 50 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "1",
@@ -689,6 +710,9 @@
           "47000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,350 and 20 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "2",
@@ -734,6 +758,9 @@
           "112000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 8,000 and 14 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "8",
@@ -779,6 +806,10 @@
           "15000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 90,000 and 6 and divided.",
+          "WHL-7.04/s3": "You shared 90,000 into 6 groups: 15,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "90",
@@ -824,6 +855,10 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 30 and divided.",
+          "WHL-7.04/s3": "You shared 6,000 into 30 groups: 200 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "6",
@@ -869,6 +904,9 @@
           "192000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 9,600 and 20 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "9",
@@ -914,6 +952,10 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,000 and 15 and divided.",
+          "WHL-7.04/s3": "You shared 3,000 into 15 groups: 200 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "3",
@@ -959,6 +1001,10 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 4,000 and 40 and divided.",
+          "WHL-7.04/s3": "You shared 4,000 into 40 groups: 100 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "4",
@@ -1004,6 +1050,10 @@
           "35000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 210,000 and 6 and divided.",
+          "WHL-7.04/s3": "You shared 210,000 into 6 groups: 35,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "210",
@@ -1049,6 +1099,10 @@
           "24000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 72,000 and 3 and divided.",
+          "WHL-7.04/s3": "You shared 72,000 into 3 groups: 24,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "72",
@@ -1094,6 +1148,10 @@
           "250.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,750 and 15 and divided.",
+          "WHL-7.04/s3": "You shared 3,750 into 15 groups: 250 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "3",
@@ -1139,6 +1197,9 @@
           "24000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,000 and 12 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "2",
@@ -1184,6 +1245,10 @@
           "55000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 330,000 and 6 and divided.",
+          "WHL-7.04/s3": "You shared 330,000 into 6 groups: 55,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "330",
@@ -1229,6 +1294,10 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,600 and 30 and divided.",
+          "WHL-7.04/s3": "You shared 3,600 into 30 groups: 120 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "3",
@@ -1274,6 +1343,10 @@
           "15000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 45,000 and 3 and divided.",
+          "WHL-7.04/s3": "You shared 45,000 into 3 groups: 15,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "45",
@@ -1319,6 +1392,10 @@
           "12000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 72,000 and 6 and divided.",
+          "WHL-7.04/s3": "You shared 72,000 into 6 groups: 12,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "72",
@@ -1364,6 +1441,10 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 4,800 and 40 and divided.",
+          "WHL-7.04/s3": "You shared 4,800 into 40 groups: 120 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "4",
@@ -1409,6 +1490,9 @@
           "48000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 8,000 and 6 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "8",
@@ -1454,6 +1538,10 @@
           "35000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 140,000 and 4 and divided.",
+          "WHL-7.04/s3": "You shared 140,000 into 4 groups: 35,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "140",
@@ -1499,6 +1587,9 @@
           "42000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 7 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "6",
@@ -1544,6 +1635,9 @@
           "32000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 4,000 and 8 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "4",
@@ -1589,6 +1683,10 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 12,000 and 40 and divided.",
+          "WHL-7.04/s3": "You shared 12,000 into 40 groups: 300 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "12",
@@ -1634,6 +1732,9 @@
           "115200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 9,600 and 12 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "9",
@@ -1679,6 +1780,10 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,160 and 18 and divided.",
+          "WHL-7.04/s3": "You shared 2,160 into 18 groups: 120 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "2",
@@ -1724,6 +1829,9 @@
           "12000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,000 and 6 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "2",
@@ -1769,6 +1877,10 @@
           "15000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 120,000 and 8 and divided.",
+          "WHL-7.04/s3": "You shared 120,000 into 8 groups: 15,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "120",
@@ -1814,6 +1926,10 @@
           "12000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 84,000 and 7 and divided.",
+          "WHL-7.04/s3": "You shared 84,000 into 7 groups: 12,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "84",
@@ -1859,6 +1975,9 @@
           "144000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 9,600 and 15 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "9",
@@ -1904,6 +2023,10 @@
           "15000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 135,000 and 9 and divided.",
+          "WHL-7.04/s3": "You shared 135,000 into 9 groups: 15,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "135",
@@ -1949,6 +2072,10 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,600 and 12 and divided.",
+          "WHL-7.04/s3": "You shared 3,600 into 12 groups: 300 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "3",
@@ -1994,6 +2121,9 @@
           "288000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 9,600 and 30 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "9",
@@ -2039,6 +2169,9 @@
           "100000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 5,000 and 20 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "5",
@@ -2084,6 +2217,9 @@
           "117500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,350 and 50 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "2",
@@ -2129,6 +2265,9 @@
           "34000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,000 and 17 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "2",
@@ -2174,6 +2313,10 @@
           "12000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 48,000 and 4 and divided.",
+          "WHL-7.04/s3": "You shared 48,000 into 4 groups: 12,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "48",
@@ -2219,6 +2362,10 @@
           "24000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 144,000 and 6 and divided.",
+          "WHL-7.04/s3": "You shared 144,000 into 6 groups: 24,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "144",
@@ -2264,6 +2411,9 @@
           "114000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 19 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "6",
@@ -2309,6 +2459,9 @@
           "84000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 14 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "6",
@@ -2354,6 +2507,9 @@
           "21000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,000 and 7 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "3",
@@ -2399,6 +2555,9 @@
           "96000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 16 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "6",
@@ -2444,6 +2603,9 @@
           "170000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,400 and 50 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "3",
@@ -2489,6 +2651,9 @@
           "102000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,400 and 30 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "3",
@@ -2534,6 +2699,9 @@
           "135000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 4,500 and 30 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "4",
@@ -2579,6 +2747,9 @@
           "28000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 4,000 and 7 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "4",
@@ -2624,6 +2795,10 @@
           "40000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 360,000 and 9 and divided.",
+          "WHL-7.04/s3": "You shared 360,000 into 9 groups: 40,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "360",
@@ -2669,6 +2844,9 @@
           "37500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,250 and 30 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "1",
@@ -2714,6 +2892,10 @@
           "150.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,000 and 20 and divided.",
+          "WHL-7.04/s3": "You shared 3,000 into 20 groups: 150 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "3",
@@ -2759,6 +2941,9 @@
           "44000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 4,000 and 11 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "4",
@@ -2804,6 +2989,10 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,440 and 12 and divided.",
+          "WHL-7.04/s3": "You shared 1,440 into 12 groups: 120 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "1",
@@ -2849,6 +3038,9 @@
           "25000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,250 and 20 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
           "1",
@@ -2894,6 +3086,9 @@
           "36000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 6 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "6",
@@ -2939,6 +3134,10 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,200 and 12 and divided.",
+          "WHL-7.04/s3": "You shared 1,200 into 12 groups: 100 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "1",
@@ -2984,6 +3183,10 @@
           "250.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 10,000 and 40 and divided.",
+          "WHL-7.04/s3": "You shared 10,000 into 40 groups: 250 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "10",
@@ -3029,6 +3232,9 @@
           "66000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 6,000 and 11 and multiplied."
+        },
         "templateId": "WHL-7.04/t-easy-hall",
         "numbers": [
           "6",
@@ -3074,6 +3280,10 @@
           "200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,400 and 12 and divided.",
+          "WHL-7.04/s3": "You shared 2,400 into 12 groups: 200 in each."
+        },
         "templateId": "WHL-7.04/t-easy-divide",
         "numbers": [
           "2",
@@ -3119,6 +3329,10 @@
           "40000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 200,000 and 5 and divided.",
+          "WHL-7.04/s3": "You shared 200,000 into 5 groups: 40,000 in each."
+        },
         "templateId": "WHL-7.04/t-easy-prize",
         "numbers": [
           "200",
@@ -3166,6 +3380,10 @@
           "228000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 18,000 by 21, then took away 150,000.",
+          "WHL-7.04/s3": "You did not stop at 378,000: the 150,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "18",
@@ -3213,6 +3431,10 @@
           "400000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 16,000 by 30, then took away 80,000.",
+          "WHL-7.04/s3": "You did not stop at 480,000: the 80,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "16",
@@ -3260,6 +3482,10 @@
           "282000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 16,000 by 27, then took away 150,000.",
+          "WHL-7.04/s3": "You did not stop at 432,000: the 150,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "16",
@@ -3307,6 +3533,10 @@
           "383000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 21,000 by 23, then took away 100,000.",
+          "WHL-7.04/s3": "You did not stop at 483,000: the 100,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "21",
@@ -3354,6 +3584,10 @@
           "460.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 800, 23 and 40.",
+          "WHL-7.04/s3": "You multiplied 800 by 23 and divided by 40: 460."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "800",
@@ -3399,6 +3633,10 @@
           "810.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,350, 18 and 30.",
+          "WHL-7.04/s3": "You multiplied 1,350 by 18 and divided by 30: 810."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "1",
@@ -3445,6 +3683,10 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,400 learners, 12 books each and 13,560 in the store.",
+          "WHL-7.04/s3": "You took 13,560 from 16,800 and divided by 120: 27 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -3493,6 +3735,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 32,000, 8 and 1,000.",
+          "WHL-7.04/s3": "You shared 32,000 litres among 8 villages, then by 1,000: 4 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "32",
@@ -3540,6 +3786,10 @@
           "41.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 950 learners, 8 books each and 5,550 in the store.",
+          "WHL-7.04/s3": "You took 5,550 from 7,600 and divided by 50: 41 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "950",
@@ -3587,6 +3837,10 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 52,800, 4 and 1,200.",
+          "WHL-7.04/s3": "You shared 52,800 litres among 4 villages, then by 1,200: 11 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "52",
@@ -3634,6 +3888,10 @@
           "210000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 14,500 by 20, then took away 80,000.",
+          "WHL-7.04/s3": "You did not stop at 290,000: the 80,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "14",
@@ -3681,6 +3939,10 @@
           "1020.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 3,600, 17 and 60.",
+          "WHL-7.04/s3": "You multiplied 3,600 by 17 and divided by 60: 1,020."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "3",
@@ -3727,6 +3989,10 @@
           "1380.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,800, 23 and 30.",
+          "WHL-7.04/s3": "You multiplied 1,800 by 23 and divided by 30: 1,380."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "1",
@@ -3773,6 +4039,10 @@
           "540.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 900, 36 and 60.",
+          "WHL-7.04/s3": "You multiplied 900 by 36 and divided by 60: 540."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "900",
@@ -3818,6 +4088,10 @@
           "600.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,200, 20 and 40.",
+          "WHL-7.04/s3": "You multiplied 1,200 by 20 and divided by 40: 600."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "1",
@@ -3864,6 +4138,10 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,600 learners, 6 books each and 6,720 in the store.",
+          "WHL-7.04/s3": "You took 6,720 from 9,600 and divided by 120: 24 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -3912,6 +4190,10 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 800 learners, 6 books each and 1,920 in the store.",
+          "WHL-7.04/s3": "You took 1,920 from 4,800 and divided by 120: 24 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "800",
@@ -3959,6 +4241,10 @@
           "375.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 450, 25 and 30.",
+          "WHL-7.04/s3": "You multiplied 450 by 25 and divided by 30: 375."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "450",
@@ -4004,6 +4290,10 @@
           "270.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 750, 18 and 50.",
+          "WHL-7.04/s3": "You multiplied 750 by 18 and divided by 50: 270."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "750",
@@ -4049,6 +4339,10 @@
           "375000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 21,000 by 25, then took away 150,000.",
+          "WHL-7.04/s3": "You did not stop at 525,000: the 150,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "21",
@@ -4096,6 +4390,10 @@
           "348000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 16,000 by 28, then took away 100,000.",
+          "WHL-7.04/s3": "You did not stop at 448,000: the 100,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "16",
@@ -4143,6 +4441,10 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,600 learners, 9 books each and 10,560 in the store.",
+          "WHL-7.04/s3": "You took 10,560 from 14,400 and divided by 120: 32 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -4191,6 +4493,10 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 40,000, 8 and 500.",
+          "WHL-7.04/s3": "You shared 40,000 litres among 8 villages, then by 500: 10 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "40",
@@ -4237,6 +4543,10 @@
           "240.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 450, 16 and 30.",
+          "WHL-7.04/s3": "You multiplied 450 by 16 and divided by 30: 240."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "450",
@@ -4282,6 +4592,10 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 48,000, 8 and 1,500.",
+          "WHL-7.04/s3": "You shared 48,000 litres among 8 villages, then by 1,500: 4 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "48",
@@ -4329,6 +4643,10 @@
           "234000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 16,000 by 24, then took away 150,000.",
+          "WHL-7.04/s3": "You did not stop at 384,000: the 150,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "16",
@@ -4376,6 +4694,10 @@
           "1350.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 2,700, 30 and 60.",
+          "WHL-7.04/s3": "You multiplied 2,700 by 30 and divided by 60: 1,350."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "2",
@@ -4422,6 +4744,10 @@
           "259000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 14,500 by 22, then took away 60,000.",
+          "WHL-7.04/s3": "You did not stop at 319,000: the 60,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "14",
@@ -4469,6 +4795,10 @@
           "420.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 2,700, 14 and 90.",
+          "WHL-7.04/s3": "You multiplied 2,700 by 14 and divided by 90: 420."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "2",
@@ -4515,6 +4845,10 @@
           "31.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,400 learners, 9 books each and 11,050 in the store.",
+          "WHL-7.04/s3": "You took 11,050 from 12,600 and divided by 50: 31 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -4563,6 +4897,10 @@
           "240.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 500, 12 and 25.",
+          "WHL-7.04/s3": "You multiplied 500 by 12 and divided by 25: 240."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "500",
@@ -4608,6 +4946,10 @@
           "975.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,500, 39 and 60.",
+          "WHL-7.04/s3": "You multiplied 1,500 by 39 and divided by 60: 975."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "1",
@@ -4654,6 +4996,10 @@
           "346000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 14,500 by 28, then took away 60,000.",
+          "WHL-7.04/s3": "You did not stop at 406,000: the 60,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "14",
@@ -4701,6 +5047,10 @@
           "640.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,000, 16 and 25.",
+          "WHL-7.04/s3": "You multiplied 1,000 by 16 and divided by 25: 640."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "1",
@@ -4747,6 +5097,10 @@
           "44.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,400 learners, 6 books each and 4,000 in the store.",
+          "WHL-7.04/s3": "You took 4,000 from 8,400 and divided by 100: 44 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -4795,6 +5149,10 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 20,000, 4 and 500.",
+          "WHL-7.04/s3": "You shared 20,000 litres among 4 villages, then by 500: 10 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "20",
@@ -4841,6 +5199,10 @@
           "55.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 950 learners, 9 books each and 1,950 in the store.",
+          "WHL-7.04/s3": "You took 1,950 from 8,550 and divided by 120: 55 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "950",
@@ -4880,6 +5242,10 @@
           "232000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 16,000 by 22, then took away 120,000.",
+          "WHL-7.04/s3": "You did not stop at 352,000: the 120,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "16",
@@ -4927,6 +5293,10 @@
           "510.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,500, 17 and 50.",
+          "WHL-7.04/s3": "You multiplied 1,500 by 17 and divided by 50: 510."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "1",
@@ -4973,6 +5343,10 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 17,500, 5 and 500.",
+          "WHL-7.04/s3": "You shared 17,500 litres among 5 villages, then by 500: 7 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "17",
@@ -5019,6 +5393,10 @@
           "1080.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,200, 18 and 20.",
+          "WHL-7.04/s3": "You multiplied 1,200 by 18 and divided by 20: 1,080."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "1",
@@ -5065,6 +5443,10 @@
           "162500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 12,500 by 21, then took away 100,000.",
+          "WHL-7.04/s3": "You did not stop at 262,500: the 100,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "12",
@@ -5112,6 +5494,10 @@
           "34.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,600 learners, 9 books each and 11,000 in the store.",
+          "WHL-7.04/s3": "You took 11,000 from 14,400 and divided by 100: 34 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -5160,6 +5546,10 @@
           "1200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 5,400, 20 and 90.",
+          "WHL-7.04/s3": "You multiplied 5,400 by 20 and divided by 90: 1,200."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "5",
@@ -5206,6 +5596,10 @@
           "750.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 2,000, 15 and 40.",
+          "WHL-7.04/s3": "You multiplied 2,000 by 15 and divided by 40: 750."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "2",
@@ -5252,6 +5646,10 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,600 learners, 12 books each and 15,700 in the store.",
+          "WHL-7.04/s3": "You took 15,700 from 19,200 and divided by 100: 35 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -5300,6 +5698,10 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 86,400, 6 and 1,200.",
+          "WHL-7.04/s3": "You shared 86,400 litres among 6 villages, then by 1,200: 12 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "86",
@@ -5347,6 +5749,10 @@
           "336000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 18,000 by 22, then took away 60,000.",
+          "WHL-7.04/s3": "You did not stop at 396,000: the 60,000 for fuel and repairs came off."
+        },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
           "18",
@@ -5394,6 +5800,10 @@
           "2400.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,200, 40 and 20.",
+          "WHL-7.04/s3": "You multiplied 1,200 by 40 and divided by 20: 2,400."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "1",
@@ -5440,6 +5850,10 @@
           "665.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 3,150, 19 and 90.",
+          "WHL-7.04/s3": "You multiplied 3,150 by 19 and divided by 90: 665."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "3",
@@ -5486,6 +5900,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 51,200, 8 and 800.",
+          "WHL-7.04/s3": "You shared 51,200 litres among 8 villages, then by 800: 8 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "51",
@@ -5532,6 +5950,10 @@
           "600.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 2,500, 12 and 50.",
+          "WHL-7.04/s3": "You multiplied 2,500 by 12 and divided by 50: 600."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "2",
@@ -5578,6 +6000,10 @@
           "53.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used the 1,600 learners, 12 books each and 12,840 in the store.",
+          "WHL-7.04/s3": "You took 12,840 from 19,200 and divided by 120: 53 cartons."
+        },
         "templateId": "WHL-7.04/t-std-books",
         "numbers": [
           "1",
@@ -5626,6 +6052,10 @@
           "390.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 1,500, 13 and 50.",
+          "WHL-7.04/s3": "You multiplied 1,500 by 13 and divided by 50: 390."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "1",
@@ -5672,6 +6102,10 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 35,000, 5 and 1,000.",
+          "WHL-7.04/s3": "You shared 35,000 litres among 5 villages, then by 1,000: 7 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "35",
@@ -5719,6 +6153,10 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 60,000, 6 and 2,000.",
+          "WHL-7.04/s3": "You shared 60,000 litres among 6 villages, then by 2,000: 5 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "60",
@@ -5766,6 +6204,10 @@
           "330.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 450, 22 and 30.",
+          "WHL-7.04/s3": "You multiplied 450 by 22 and divided by 30: 330."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "450",
@@ -5811,6 +6253,10 @@
           "1200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 2,500, 24 and 50.",
+          "WHL-7.04/s3": "You multiplied 2,500 by 24 and divided by 50: 1,200."
+        },
         "templateId": "WHL-7.04/t-std-maize",
         "numbers": [
           "2",
@@ -5857,6 +6303,10 @@
           "1485.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 900, 33 and 20.",
+          "WHL-7.04/s3": "You multiplied 900 by 33 and divided by 20: 1,485."
+        },
         "templateId": "WHL-7.04/t-std-calc",
         "numbers": [
           "900",
@@ -5902,6 +6352,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You used all three numbers: 18,000, 4 and 1,500.",
+          "WHL-7.04/s3": "You shared 18,000 litres among 4 villages, then by 1,500: 3 tanks."
+        },
         "templateId": "WHL-7.04/t-std-tanks",
         "numbers": [
           "18",
@@ -5951,6 +6405,10 @@
           "46200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 300 from 2,400 and multiplied by 22: 46,200.",
+          "WHL-7.04/s3": "You did not stop at 52,800 kWh: you took away the village's 300 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "2",
@@ -5997,6 +6455,10 @@
           "231.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 46,200 kWh and 200 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 46,200 kWh by 200: 231 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "2",
@@ -6044,6 +6506,9 @@
           "46800.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "1",
@@ -6090,6 +6555,10 @@
           "2340000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 50: KSh 2,340,000.",
+          "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "1",
@@ -6137,6 +6606,10 @@
           "234000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined KSh 2,340,000 and the 10 buses and divided.",
+          "WHL-7.04/s3": "You shared KSh 2,340,000 among 10 buses: KSh 234,000 each."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "1",
@@ -6185,6 +6658,10 @@
           "18000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 300 from 1,800 and multiplied by 12: 18,000.",
+          "WHL-7.04/s3": "You did not stop at 21,600 kWh: you took away the village's 300 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -6231,6 +6708,10 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 18,000 kWh and 200 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 18,000 kWh by 200: 90 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -6278,6 +6759,9 @@
           "93000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,100 and 30 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "3",
@@ -6324,6 +6808,10 @@
           "9300000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 93,000 passengers by KSh 100: KSh 9,300,000.",
+          "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 30 days."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "3",
@@ -6371,6 +6859,10 @@
           "1550000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined KSh 9,300,000 and the 6 buses and divided.",
+          "WHL-7.04/s3": "You shared KSh 9,300,000 among 6 buses: KSh 1,550,000 each."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "3",
@@ -6419,6 +6911,10 @@
           "25200.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 400 from 1,800 and multiplied by 18: 25,200.",
+          "WHL-7.04/s3": "You did not stop at 32,400 kWh: you took away the village's 400 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -6465,6 +6961,10 @@
           "252.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 25,200 kWh and 100 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 25,200 kWh by 100: 252 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -6512,6 +7012,9 @@
           "54050.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,350 and 23 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "2",
@@ -6558,6 +7061,10 @@
           "4324000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 54,050 passengers by KSh 80: KSh 4,324,000.",
+          "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 23 days."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "2",
@@ -6605,6 +7112,10 @@
           "432400.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined KSh 4,324,000 and the 10 buses and divided.",
+          "WHL-7.04/s3": "You shared KSh 4,324,000 among 10 buses: KSh 432,400 each."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "2",
@@ -6653,6 +7164,9 @@
           "46800.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "1",
@@ -6699,6 +7213,10 @@
           "2808000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 60: KSh 2,808,000.",
+          "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "1",
@@ -6746,6 +7264,10 @@
           "561600.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined KSh 2,808,000 and the 5 buses and divided.",
+          "WHL-7.04/s3": "You shared KSh 2,808,000 among 5 buses: KSh 561,600 each."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "1",
@@ -6794,6 +7316,9 @@
           "20000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 800 and 25 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "25",
@@ -6838,6 +7363,10 @@
           "14000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 6,000 away from 20,000: 14,000.",
+          "WHL-7.04/s3": "You did not stop at 20,000: you took away the 6,000 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "25",
@@ -6885,6 +7414,10 @@
           "280.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 14,000 and rows of 50 and divided.",
+          "WHL-7.04/s3": "You shared 14,000 into rows of 50: 280 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "25",
@@ -6932,6 +7465,9 @@
           "25500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,500 and 17 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "17",
@@ -6977,6 +7513,10 @@
           "19380.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 6,120 away from 25,500: 19,380.",
+          "WHL-7.04/s3": "You did not stop at 25,500: you took away the 6,120 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "17",
@@ -7025,6 +7565,10 @@
           "323.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 19,380 and rows of 60 and divided.",
+          "WHL-7.04/s3": "You shared 19,380 into rows of 60: 323 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "17",
@@ -7073,6 +7617,10 @@
           "168.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 25,200 kWh and 150 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 25,200 kWh by 150: 168 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -7120,6 +7668,9 @@
           "48400.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,200 and 22 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "2",
@@ -7166,6 +7717,10 @@
           "2904000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 48,400 passengers by KSh 60: KSh 2,904,000.",
+          "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 22 days."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "2",
@@ -7213,6 +7768,10 @@
           "484000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined KSh 2,904,000 and the 6 buses and divided.",
+          "WHL-7.04/s3": "You shared KSh 2,904,000 among 6 buses: KSh 484,000 each."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "2",
@@ -7253,6 +7812,10 @@
           "30800.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 11: 30,800.",
+          "WHL-7.04/s3": "You did not stop at 33,000 kWh: you took away the village's 200 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -7299,6 +7862,10 @@
           "308.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 30,800 kWh and 100 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 30,800 kWh by 100: 308 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -7346,6 +7913,9 @@
           "19500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,500 and 13 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "13",
@@ -7391,6 +7961,10 @@
           "10850.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 8,650 away from 19,500: 10,850.",
+          "WHL-7.04/s3": "You did not stop at 19,500: you took away the 8,650 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "13",
@@ -7439,6 +8013,10 @@
           "217.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 10,850 and rows of 50 and divided.",
+          "WHL-7.04/s3": "You shared 10,850 into rows of 50: 217 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "13",
@@ -7487,6 +8065,10 @@
           "62400.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 400 from 3,000 and multiplied by 24: 62,400.",
+          "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 400 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -7533,6 +8115,10 @@
           "624.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 62,400 kWh and 100 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 62,400 kWh by 100: 624 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -7580,6 +8166,9 @@
           "33000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,500 and 22 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "22",
@@ -7625,6 +8214,10 @@
           "30120.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 2,880 away from 33,000: 30,120.",
+          "WHL-7.04/s3": "You did not stop at 33,000: you took away the 2,880 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "22",
@@ -7673,6 +8266,10 @@
           "502.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 30,120 and rows of 60 and divided.",
+          "WHL-7.04/s3": "You shared 30,120 into rows of 60: 502 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "22",
@@ -7721,6 +8318,10 @@
           "19000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 200 from 1,200 and multiplied by 19: 19,000.",
+          "WHL-7.04/s3": "You did not stop at 22,800 kWh: you took away the village's 200 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -7767,6 +8368,10 @@
           "95.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 19,000 kWh and 200 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 19,000 kWh by 200: 95 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "1",
@@ -7814,6 +8419,9 @@
           "30000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,250 and 24 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "24",
@@ -7859,6 +8467,10 @@
           "25500.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 4,500 away from 30,000: 25,500.",
+          "WHL-7.04/s3": "You did not stop at 30,000: you took away the 4,500 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "24",
@@ -7907,6 +8519,10 @@
           "425.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 25,500 and rows of 60 and divided.",
+          "WHL-7.04/s3": "You shared 25,500 into rows of 60: 425 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "24",
@@ -7955,6 +8571,9 @@
           "1800.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 200 and 9 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-port",
         "numbers": [
           "9",
@@ -7999,6 +8618,10 @@
           "300.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,800 containers and 6 per truck and divided.",
+          "WHL-7.04/s3": "You divided 1,800 containers by 6: 300 trucks."
+        },
         "templateId": "WHL-7.04/t-exam-port",
         "numbers": [
           "9",
@@ -8045,6 +8668,9 @@
           "62000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 3,100 and 20 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "3",
@@ -8091,6 +8717,10 @@
           "6200000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You multiplied 62,000 passengers by KSh 100: KSh 6,200,000.",
+          "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 20 days."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "3",
@@ -8138,6 +8768,10 @@
           "1550000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined KSh 6,200,000 and the 4 buses and divided.",
+          "WHL-7.04/s3": "You shared KSh 6,200,000 among 4 buses: KSh 1,550,000 each."
+        },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
           "3",
@@ -8186,6 +8820,9 @@
           "2100.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 150 and 14 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-port",
         "numbers": [
           "14",
@@ -8230,6 +8867,10 @@
           "525.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 2,100 containers and 4 per truck and divided.",
+          "WHL-7.04/s3": "You divided 2,100 containers by 4: 525 trucks."
+        },
         "templateId": "WHL-7.04/t-exam-port",
         "numbers": [
           "14",
@@ -8276,6 +8917,10 @@
           "59400.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 300 from 3,000 and multiplied by 22: 59,400.",
+          "WHL-7.04/s3": "You did not stop at 66,000 kWh: you took away the village's 300 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -8322,6 +8967,10 @@
           "495.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 59,400 kWh and 120 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 59,400 kWh by 120: 495 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -8369,6 +9018,9 @@
           "30000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,500 and 20 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "20",
@@ -8414,6 +9066,10 @@
           "18720.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 11,280 away from 30,000: 18,720.",
+          "WHL-7.04/s3": "You did not stop at 30,000: you took away the 11,280 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "20",
@@ -8462,6 +9118,10 @@
           "312.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 18,720 and rows of 60 and divided.",
+          "WHL-7.04/s3": "You shared 18,720 into rows of 60: 312 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "20",
@@ -8510,6 +9170,10 @@
           "58800.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 21: 58,800.",
+          "WHL-7.04/s3": "You did not stop at 63,000 kWh: you took away the village's 200 each day."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -8556,6 +9220,10 @@
           "980.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 58,800 kWh and 60 kWh batteries and divided.",
+          "WHL-7.04/s3": "You divided 58,800 kWh by 60: 980 batteries."
+        },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
           "3",
@@ -8603,6 +9271,9 @@
           "51000.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 1,500 and 34 and multiplied."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "34",
@@ -8648,6 +9319,10 @@
           "33950.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You took 17,050 away from 51,000: 33,950.",
+          "WHL-7.04/s3": "You did not stop at 51,000: you took away the 17,050 that died."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "34",
@@ -8696,6 +9371,10 @@
           "679.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.04/s1": "You underlined 33,950 and rows of 50 and divided.",
+          "WHL-7.04/s3": "You shared 33,950 into rows of 50: 679 rows."
+        },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
           "34",

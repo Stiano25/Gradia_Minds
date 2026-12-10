@@ -3,12 +3,12 @@ Family: Whole numbers and factors (WHL) · Level 7.12 · Hard prerequisites: ROO
 **Why this node:** the test for 11 is new: the digits take turns being added and subtracted. The famous wrong answer is to add all the digits (the test for 3 and 9). It feeds prime factorisation (7.13), where 11 appears as a prime.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| WHL-7.12/s1 | Mark the digits as plus, minus, plus, minus ... from the left | stay (WHL-7.12) |
-| WHL-7.12/s2 | Add the plus digits. Add the minus digits. | ROOT-add-several-digits |
-| WHL-7.12/s3 | Subtract the two totals | ROOT-add-and-subtract-whole-numbers |
-| WHL-7.12/s4 | Is the result 0 or a multiple of 11 (11, 22, -11 ...)? State the verdict. | WHL-7.09 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| WHL-7.12/s1 | Mark the digits as plus, minus, plus, minus ... from the left | stay (WHL-7.12) | You marked the digits plus, minus, plus, minus from the left. |
+| WHL-7.12/s2 | Add the plus digits. Add the minus digits. | ROOT-add-several-digits | You added the plus digits and the minus digits. |
+| WHL-7.12/s3 | Subtract the two totals | ROOT-add-and-subtract-whole-numbers | You subtracted the two totals. |
+| WHL-7.12/s4 | Is the result 0 or a multiple of 11 (11, 22, -11 ...)? State the verdict. | WHL-7.09 | You checked whether the result was 0 or a multiple of 11. |
 
 ## I do
 **Example A (plain): Is 2,717 divisible by 11?**

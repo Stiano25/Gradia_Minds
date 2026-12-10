@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.06/s1",
       "label": "Look at the ones digit only. Ignore every other digit.",
-      "prereq": "ROOT-skip-counting-in-2s"
+      "prereq": "ROOT-skip-counting-in-2s",
+      "why": "You looked at the ones digit only."
     },
     {
       "id": "WHL-7.06/s2",
       "label": "Ones digit 0, 2, 4, 6 or 8 means even. Ones digit 1, 3, 5, 7 or 9 means odd.",
-      "prereq": "ROOT-skip-counting-in-2s"
+      "prereq": "ROOT-skip-counting-in-2s",
+      "why": "You used the ones digit to decide even or odd."
     },
     {
       "id": "WHL-7.06/s3",
       "label": "For sums and products use the rules: even + even = even, odd + odd = even, odd + even = odd, odd × odd = odd, anything × even = even.",
-      "prereq": null
+      "prereq": null,
+      "why": "You used the sum or product rule."
     },
     {
       "id": "WHL-7.06/s4",
       "label": "To get the next even number: add 1 to an odd number, add 2 to an even number. Then check the ones digit of your answer.",
-      "prereq": null
+      "prereq": null,
+      "why": "You added 1 or 2 and checked the ones digit."
     }
   ],
   "iDo": {
@@ -477,6 +481,11 @@
           "38.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 37 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 38 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 37 + 1 = 38."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "37"
@@ -522,6 +531,10 @@
           "89.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 88 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 88 + 1 = 89."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "88"
@@ -566,6 +579,10 @@
           "29.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 28 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 28 + 1 = 29."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "28"
@@ -610,6 +627,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "59",
@@ -658,6 +678,11 @@
           "74.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 73 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 74 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 73 + 1 = 74."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "73"
@@ -703,6 +728,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "43",
@@ -751,6 +779,10 @@
           "79.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 78 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 78 + 1 = 79."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "78"
@@ -795,6 +827,11 @@
           "84.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 83 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 84 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 83 + 1 = 84."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "83"
@@ -840,6 +877,11 @@
           "238.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 237 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 238 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 237 + 1 = 238."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "237"
@@ -885,6 +927,11 @@
           "326.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 325 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 326 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 325 + 1 = 326."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "325"
@@ -930,6 +977,11 @@
           "34.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 33 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 34 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 33 + 1 = 34."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "33"
@@ -975,6 +1027,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "84",
@@ -1023,6 +1078,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "41",
@@ -1071,6 +1129,11 @@
           "72.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 71 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 72 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 71 + 1 = 72."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "71"
@@ -1116,6 +1179,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "41",
@@ -1164,6 +1230,10 @@
           "75.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 74 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 74 + 1 = 75."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "74"
@@ -1208,6 +1278,10 @@
           "65.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 64 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 64 + 1 = 65."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "64"
@@ -1252,6 +1326,11 @@
           "636.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 635 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 636 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 635 + 1 = 636."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "635"
@@ -1297,6 +1376,10 @@
           "63.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 62 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the even number: 62 + 1 = 63."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "62"
@@ -1341,6 +1424,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "73",
@@ -1389,6 +1475,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "87",
@@ -1437,6 +1526,10 @@
           "41.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 40 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the even number: 40 + 1 = 41."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "40"
@@ -1480,6 +1573,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "22",
@@ -1520,6 +1616,10 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 24 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 24 + 1 = 25."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "24"
@@ -1564,6 +1664,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "26",
@@ -1612,6 +1715,11 @@
           "112.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 111 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 112 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 111 + 1 = 112."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "111"
@@ -1657,6 +1765,11 @@
           "188.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 187 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 188 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 187 + 1 = 188."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "187"
@@ -1702,6 +1815,11 @@
           "578.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 577 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 578 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 577 + 1 = 578."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "577"
@@ -1747,6 +1865,11 @@
           "92.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 91 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 92 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 91 + 1 = 92."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "91"
@@ -1792,6 +1915,11 @@
           "62.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 61 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 62 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 61 + 1 = 62."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "61"
@@ -1836,6 +1964,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "25",
@@ -1876,6 +2007,10 @@
           "69.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 68 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 68 + 1 = 69."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "68"
@@ -1919,6 +2054,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "27",
@@ -1959,6 +2097,10 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 20 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the even number: 20 + 1 = 21."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "20"
@@ -2003,6 +2145,11 @@
           "86.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 85 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 86 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 85 + 1 = 86."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "85"
@@ -2048,6 +2195,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "86",
@@ -2096,6 +2246,11 @@
           "98.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 97 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 98 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 97 + 1 = 98."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "97"
@@ -2141,6 +2296,10 @@
           "51.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 50 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the even number: 50 + 1 = 51."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "50"
@@ -2185,6 +2344,10 @@
           "91.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 90 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the even number: 90 + 1 = 91."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "90"
@@ -2229,6 +2392,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "72",
@@ -2277,6 +2443,11 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 21 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 22 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 21 + 1 = 22."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "21"
@@ -2322,6 +2493,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "69",
@@ -2370,6 +2544,11 @@
           "82.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 81 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 82 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 81 + 1 = 82."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "81"
@@ -2415,6 +2594,11 @@
           "576.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 575 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 576 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 575 + 1 = 576."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "575"
@@ -2460,6 +2644,11 @@
           "496.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 495 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 496 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 495 + 1 = 496."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "495"
@@ -2505,6 +2694,11 @@
           "518.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 517 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 518 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 517 + 1 = 518."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "517"
@@ -2549,6 +2743,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "58",
@@ -2589,6 +2786,10 @@
           "45.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 44 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 44 + 1 = 45."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "44"
@@ -2633,6 +2834,11 @@
           "328.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 327 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 328 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 327 + 1 = 328."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "327"
@@ -2678,6 +2884,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "23",
@@ -2726,6 +2935,10 @@
           "71.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 70 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the even number: 70 + 1 = 71."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "70"
@@ -2770,6 +2983,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "41",
@@ -2818,6 +3034,10 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 34 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 34 + 1 = 35."
+        },
         "templateId": "WHL-7.06/t-easy-next-odd",
         "numbers": [
           "34"
@@ -2862,6 +3082,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-easy-sums",
         "numbers": [
           "98",
@@ -2910,6 +3133,11 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 35 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 36 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 35 + 1 = 36."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "35"
@@ -2955,6 +3183,11 @@
           "484.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 483 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 484 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 483 + 1 = 484."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "483"
@@ -3000,6 +3233,11 @@
           "660.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 659 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 660 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 659 + 1 = 660."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "659"
@@ -3044,6 +3282,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 13 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 14 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 13 + 1 = 14."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "13"
@@ -3089,6 +3332,11 @@
           "236.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 235 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 236 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 235 + 1 = 236."
+        },
         "templateId": "WHL-7.06/t-easy-tickets",
         "numbers": [
           "235"
@@ -3134,6 +3382,11 @@
           "94.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 93 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 94 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 93 + 1 = 94."
+        },
         "templateId": "WHL-7.06/t-easy-next-even",
         "numbers": [
           "93"
@@ -3181,6 +3434,10 @@
           "8544.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 8545 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 8545 - 1 = 8544."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "8545"
@@ -3224,6 +3481,10 @@
           "1578.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 1579 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 1579 - 1 = 1578."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "1579"
@@ -3267,6 +3528,11 @@
           "1220.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 1219 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 1220 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 1219 + 1 = 1220."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "1219"
@@ -3311,6 +3577,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "71",
@@ -3359,6 +3628,10 @@
           "3287.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 3286 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the even number: 3286 + 1 = 3287."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "3286"
@@ -3403,6 +3676,10 @@
           "9854.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 9855 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 9855 - 1 = 9854."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "9855"
@@ -3445,6 +3722,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "77",
@@ -3485,6 +3765,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "37",
@@ -3532,6 +3815,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "93",
@@ -3572,6 +3858,10 @@
           "2575.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 2574 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 2574 + 1 = 2575."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "2574"
@@ -3616,6 +3906,10 @@
           "5867.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5866 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the even number: 5866 + 1 = 5867."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "5866"
@@ -3660,6 +3954,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "64",
@@ -3708,6 +4005,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "24",
@@ -3756,6 +4056,10 @@
           "4705.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 4704 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the even number: 4704 + 1 = 4705."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "4704"
@@ -3800,6 +4104,10 @@
           "5050.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5051 ends in 1.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 5051 - 1 = 5050."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "5051"
@@ -3843,6 +4151,10 @@
           "4259.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 4258 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 4258 + 1 = 4259."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "4258"
@@ -3887,6 +4199,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "29",
@@ -3935,6 +4250,10 @@
           "7982.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 7983 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 7983 - 1 = 7982."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "7983"
@@ -3978,6 +4297,10 @@
           "7682.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 7683 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 7683 - 1 = 7682."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "7683"
@@ -4020,6 +4343,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "96",
@@ -4059,6 +4385,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "20",
@@ -4099,6 +4428,10 @@
           "6808.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 6809 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 6809 - 1 = 6808."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "6809"
@@ -4142,6 +4475,11 @@
           "8982.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 8981 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 8982 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 8981 + 1 = 8982."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "8981"
@@ -4187,6 +4525,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "84",
@@ -4235,6 +4576,10 @@
           "9049.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 9048 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 9048 + 1 = 9049."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "9048"
@@ -4279,6 +4624,10 @@
           "2706.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 2707 ends in 7.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 2707 - 1 = 2706."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "2707"
@@ -4322,6 +4671,11 @@
           "9242.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 9241 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 9242 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 9241 + 1 = 9242."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "9241"
@@ -4367,6 +4721,11 @@
           "5990.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5989 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 5990 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 5989 + 1 = 5990."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "5989"
@@ -4411,6 +4770,10 @@
           "6404.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 6405 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 6405 - 1 = 6404."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "6405"
@@ -4454,6 +4817,11 @@
           "5458.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5457 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 5458 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 5457 + 1 = 5458."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "5457"
@@ -4498,6 +4866,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "45",
@@ -4538,6 +4909,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "20",
@@ -4586,6 +4960,10 @@
           "8530.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 8531 ends in 1.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 8531 - 1 = 8530."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "8531"
@@ -4629,6 +5007,11 @@
           "9180.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 9179 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 9180 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 9179 + 1 = 9180."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "9179"
@@ -4673,6 +5056,10 @@
           "7554.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 7555 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 7555 - 1 = 7554."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "7555"
@@ -4715,6 +5102,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "76",
@@ -4755,6 +5145,11 @@
           "1794.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 1793 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 1794 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 1793 + 1 = 1794."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "1793"
@@ -4800,6 +5195,11 @@
           "4894.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 4893 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 4894 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 4893 + 1 = 4894."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "4893"
@@ -4845,6 +5245,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "46",
@@ -4893,6 +5296,11 @@
           "6296.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 6295 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 6296 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 6295 + 1 = 6296."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "6295"
@@ -4938,6 +5346,10 @@
           "3744.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 3745 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 3745 - 1 = 3744."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "3745"
@@ -4980,6 +5392,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "40",
@@ -5020,6 +5435,10 @@
           "1554.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 1555 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 1555 - 1 = 1554."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "1555"
@@ -5063,6 +5482,10 @@
           "3002.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 3003 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 3003 - 1 = 3002."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "3003"
@@ -5106,6 +5529,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "67",
@@ -5154,6 +5580,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "78",
@@ -5202,6 +5631,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "76",
@@ -5249,6 +5681,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "27",
@@ -5289,6 +5724,10 @@
           "7540.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 7541 ends in 1.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 7541 - 1 = 7540."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "7541"
@@ -5331,6 +5770,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "64",
@@ -5371,6 +5813,11 @@
           "5528.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5527 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 5528 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 5527 + 1 = 5528."
+        },
         "templateId": "WHL-7.06/t-std-next-even",
         "numbers": [
           "5527"
@@ -5416,6 +5863,10 @@
           "2899.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 2898 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 2898 + 1 = 2899."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "2898"
@@ -5460,6 +5911,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "65",
@@ -5508,6 +5962,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "27",
@@ -5556,6 +6013,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-std-crates",
         "numbers": [
           "68",
@@ -5604,6 +6064,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-std-products",
         "numbers": [
           "96",
@@ -5652,6 +6115,10 @@
           "7388.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 7389 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 7389 - 1 = 7388."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "7389"
@@ -5695,6 +6162,10 @@
           "2104.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 2105 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 2105 - 1 = 2104."
+        },
         "templateId": "WHL-7.06/t-std-largest-below",
         "numbers": [
           "2105"
@@ -5738,6 +6209,10 @@
           "5339.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5338 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the even number: 5338 + 1 = 5339."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "5338"
@@ -5782,6 +6257,10 @@
           "6821.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 6820 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the even number: 6820 + 1 = 6821."
+        },
         "templateId": "WHL-7.06/t-std-next-odd",
         "numbers": [
           "6820"
@@ -5828,6 +6307,10 @@
           "8548.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 8549 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 8549 - 1 = 8548."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "8549"
@@ -5871,6 +6354,11 @@
           "8550.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit: 8548 ends in 8.",
+          "WHL-7.06/s2": "You checked the ones digit of 8550: it ends in 0.",
+          "WHL-7.06/s4": "You added 1 to 8549: 8550."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "8549",
@@ -5916,6 +6404,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "81",
@@ -5964,6 +6455,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "2",
@@ -6013,6 +6507,10 @@
           "5742.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5743 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 5743 - 1 = 5742."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "5743"
@@ -6056,6 +6554,11 @@
           "5744.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit: 5742 ends in 2.",
+          "WHL-7.06/s2": "You checked the ones digit of 5744: it ends in 4.",
+          "WHL-7.06/s4": "You added 1 to 5743: 5744."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "5743",
@@ -6101,6 +6604,10 @@
           "9978.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 9979 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 9979 - 1 = 9978."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "9979"
@@ -6144,6 +6651,11 @@
           "9980.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit: 9978 ends in 8.",
+          "WHL-7.06/s2": "You checked the ones digit of 9980: it ends in 0.",
+          "WHL-7.06/s4": "You added 1 to 9979: 9980."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "9979",
@@ -6189,6 +6701,11 @@
           "80.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 79 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 80 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 79 + 1 = 80."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "79"
@@ -6233,6 +6750,11 @@
           "96.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 95 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 96 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 95 + 1 = 96."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "80",
@@ -6279,6 +6801,10 @@
           "176.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s2": "You kept both answers even and added them: 80 + 96 = 176.",
+          "WHL-7.06/s4": "You added your two answers: 80 + 96 = 176."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "80",
@@ -6326,6 +6852,11 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 17 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 18 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 17 + 1 = 18."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "17"
@@ -6371,6 +6902,11 @@
           "56.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 55 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 56 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 55 + 1 = 56."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "18",
@@ -6417,6 +6953,10 @@
           "74.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s2": "You kept both answers even and added them: 18 + 56 = 74.",
+          "WHL-7.06/s4": "You added your two answers: 18 + 56 = 74."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "18",
@@ -6463,6 +7003,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 even sums."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "13",
@@ -6503,6 +7046,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "0",
@@ -6552,6 +7098,11 @@
           "676.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 675 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 676 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 675 + 1 = 676."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "675",
@@ -6599,6 +7150,10 @@
           "6694.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 6695 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 6695 - 1 = 6694."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "675",
@@ -6645,6 +7200,11 @@
           "284.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 283 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 284 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 283 + 1 = 284."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "283",
@@ -6692,6 +7252,10 @@
           "6128.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 6129 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 6129 - 1 = 6128."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "283",
@@ -6738,6 +7302,11 @@
           "392.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 391 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 392 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 391 + 1 = 392."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "391",
@@ -6785,6 +7354,10 @@
           "1708.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 1709 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 1709 - 1 = 1708."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "391",
@@ -6831,6 +7404,11 @@
           "730.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 729 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 730 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 729 + 1 = 730."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "729",
@@ -6877,6 +7455,10 @@
           "2384.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 2385 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 2385 - 1 = 2384."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "729",
@@ -6923,6 +7505,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "89",
@@ -6970,6 +7555,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "1",
@@ -7011,6 +7599,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "43",
@@ -7058,6 +7649,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "1",
@@ -7099,6 +7693,11 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 39 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 40 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 39 + 1 = 40."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "39"
@@ -7143,6 +7742,11 @@
           "38.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 37 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 38 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 37 + 1 = 38."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "40",
@@ -7189,6 +7793,10 @@
           "78.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s2": "You kept both answers even and added them: 40 + 38 = 78.",
+          "WHL-7.06/s4": "You added your two answers: 40 + 38 = 78."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "40",
@@ -7236,6 +7844,11 @@
           "938.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 937 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 938 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 937 + 1 = 938."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "937",
@@ -7283,6 +7896,10 @@
           "5474.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 5475 ends in 5.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 5475 - 1 = 5474."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "937",
@@ -7329,6 +7946,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "28",
@@ -7377,6 +7997,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "2",
@@ -7426,6 +8049,11 @@
           "456.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 455 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 456 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 455 + 1 = 456."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "455",
@@ -7473,6 +8101,10 @@
           "3192.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 3193 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 3193 - 1 = 3192."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "455",
@@ -7519,6 +8151,11 @@
           "50.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 49 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 50 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 49 + 1 = 50."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "49"
@@ -7563,6 +8200,11 @@
           "62.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 61 ends in 1.",
+          "WHL-7.06/s2": "You checked the ones digit: 62 ends in 2.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 61 + 1 = 62."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "50",
@@ -7609,6 +8251,10 @@
           "112.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s2": "You kept both answers even and added them: 50 + 62 = 112.",
+          "WHL-7.06/s4": "You added your two answers: 50 + 62 = 112."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "50",
@@ -7656,6 +8302,10 @@
           "4788.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 4789 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 4789 - 1 = 4788."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "4789"
@@ -7699,6 +8349,11 @@
           "4790.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit: 4788 ends in 8.",
+          "WHL-7.06/s2": "You checked the ones digit of 4790: it ends in 0.",
+          "WHL-7.06/s4": "You added 1 to 4789: 4790."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "4789",
@@ -7744,6 +8399,11 @@
           "444.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 443 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 444 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 443 + 1 = 444."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "443",
@@ -7791,6 +8451,10 @@
           "3142.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 3143 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 3143 - 1 = 3142."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "443",
@@ -7837,6 +8501,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 even sums."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "33",
@@ -7884,6 +8551,9 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 0 odd products."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "2",
@@ -7925,6 +8595,11 @@
           "436.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 435 ends in 5.",
+          "WHL-7.06/s2": "You checked the ones digit: 436 ends in 6.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 435 + 1 = 436."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "435",
@@ -7972,6 +8647,10 @@
           "1098.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 1099 ends in 9.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 1099 - 1 = 1098."
+        },
         "templateId": "WHL-7.06/t-exam-pairs",
         "numbers": [
           "435",
@@ -8018,6 +8697,10 @@
           "8902.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 8903 ends in 3.",
+          "WHL-7.06/s4": "You took 1 away from the odd number: 8903 - 1 = 8902."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "8903"
@@ -8061,6 +8744,11 @@
           "8904.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit: 8902 ends in 2.",
+          "WHL-7.06/s2": "You checked the ones digit of 8904: it ends in 4.",
+          "WHL-7.06/s4": "You added 1 to 8903: 8904."
+        },
         "templateId": "WHL-7.06/t-exam-tickets",
         "numbers": [
           "8903",
@@ -8106,6 +8794,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "77",
@@ -8154,6 +8845,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 2 odd products."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "1",
@@ -8203,6 +8897,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 even sum."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "18",
@@ -8251,6 +8948,9 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s3": "You used the rule on all 3 pairs and counted 1 odd product."
+        },
         "templateId": "WHL-7.06/t-exam-count",
         "numbers": [
           "1",
@@ -8300,6 +9000,11 @@
           "74.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 73 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 74 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 73 + 1 = 74."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "73"
@@ -8345,6 +9050,11 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 19 ends in 9.",
+          "WHL-7.06/s2": "You checked the ones digit: 20 ends in 0.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 19 + 1 = 20."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "74",
@@ -8390,6 +9100,10 @@
           "94.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s2": "You kept both answers even and added them: 74 + 20 = 94.",
+          "WHL-7.06/s4": "You added your two answers: 74 + 20 = 94."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "74",
@@ -8437,6 +9151,11 @@
           "48.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 47 ends in 7.",
+          "WHL-7.06/s2": "You checked the ones digit: 48 ends in 8.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 47 + 1 = 48."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "47"
@@ -8482,6 +9201,11 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s1": "You looked at the ones digit only: 13 ends in 3.",
+          "WHL-7.06/s2": "You checked the ones digit: 14 ends in 4.",
+          "WHL-7.06/s4": "You added 1 to the odd number: 13 + 1 = 14."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "48",
@@ -8528,6 +9252,10 @@
           "62.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.06/s2": "You kept both answers even and added them: 48 + 14 = 62.",
+          "WHL-7.06/s4": "You added your two answers: 48 + 14 = 62."
+        },
         "templateId": "WHL-7.06/t-exam-chain",
         "numbers": [
           "48",
