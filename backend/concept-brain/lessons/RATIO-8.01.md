@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.1 · Hard prere
 **Why this node:** a ratio is simplified exactly like a fraction: divide both parts by their GCD. The new things are putting both parts in the same unit first, and dividing (never subtracting). The famous wrong answers are 600 : 2 left in mixed units and stopping before the ratio is fully simplified. It feeds fraction and ratio conversion (8.2), comparing ratios (8.3) and rates (8.4).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.01/s1 | Write both quantities in the same unit (skip if they already are) | ROOT-grams-and-kilograms |
-| RATIO-8.01/s2 | Find the GCD of the two numbers | WHL-7.14 |
-| RATIO-8.01/s3 | Divide both numbers by the GCD, keeping the order of the question | ROOT-whole-numbers-divide |
-| RATIO-8.01/s4 | Check that the two new numbers share no common factor | stay (RATIO-8.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.01/s1 | Write both quantities in the same unit (skip if they already are) | ROOT-grams-and-kilograms | You put both amounts in the same unit before comparing them. |
+| RATIO-8.01/s2 | Find the GCD of the two numbers | WHL-7.14 | You found the biggest number that divides both amounts exactly. |
+| RATIO-8.01/s3 | Divide both numbers by the GCD, keeping the order of the question | ROOT-whole-numbers-divide | You divided both parts by the GCD, so the ratio kept its value. |
+| RATIO-8.01/s4 | Check that the two new numbers share no common factor | stay (RATIO-8.01) | You checked the two new numbers shared no factor except 1. |
 
 ## I do
 **Example A (plain): Write 12 : 18 in simplest form.**

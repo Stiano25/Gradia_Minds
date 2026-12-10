@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 9.1 · Hard prere
 **Why this node:** two or more quantities change at once, and each one needs its own direct or indirect decision. The famous wrong answer treats every quantity as direct. It feeds rate of work (9.02) and combined rate (9.03).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-9.01/s1 | List every quantity that changes (old value and new value) and mark the one you want as x | stay (RATIO-9.01) |
-| RATIO-9.01/s2 | For each changing quantity ask: if it goes up, does x go up (direct) or down (indirect)? | RATIO-8.09 |
-| RATIO-9.01/s3 | Write its factor: direct is new ÷ old, indirect is old ÷ new | RATIO-8.08 |
-| RATIO-9.01/s4 | Multiply the starting value by all the factors, cancelling before you multiply | FRAC-7.04 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-9.01/s1 | List every quantity that changes (old value and new value) and mark the one you want as x | stay (RATIO-9.01) | You listed every quantity that changed and marked the one you wanted. |
+| RATIO-9.01/s2 | For each changing quantity ask: if it goes up, does x go up (direct) or down (indirect)? | RATIO-8.09 | You asked which way each quantity pulled x, up or down. |
+| RATIO-9.01/s3 | Write its factor: direct is new ÷ old, indirect is old ÷ new | RATIO-8.08 | You wrote new over old for direct and old over new for indirect. |
+| RATIO-9.01/s4 | Multiply the starting value by all the factors, cancelling before you multiply | FRAC-7.04 | You multiplied the starting value by all the factors, cancelling first. |
 
 ## I do
 **Example A (plain): "6 workers pack 120 boxes in 4 days. How many days do 9 workers need to pack 360 boxes?"**

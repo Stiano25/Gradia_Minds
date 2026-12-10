@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 9.3 · Hard prere
 **Why this node:** two workers or pipes act together, so you add their rates (fractions of the job per hour), not their times. The famous wrong answer is adding the times. A pipe that drains is a rate you subtract.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-9.03/s1 | Turn each time into a rate: the fraction of the job done in one hour (1 ÷ time) | RATIO-9.02 |
-| RATIO-9.03/s2 | Add the rates of those who help (subtract the rate of one that undoes the job) | FRAC-7.02 |
-| RATIO-9.03/s3 | Flip the combined rate to get the time for the whole job: 1 ÷ rate | stay (RATIO-9.03) |
-| RATIO-9.03/s4 | Check: together must be quicker than the quickest one alone (slower if one drains) | stay (RATIO-9.03) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-9.03/s1 | Turn each time into a rate: the fraction of the job done in one hour (1 ÷ time) | RATIO-9.02 | You turned each time into the share of the job done in one hour. |
+| RATIO-9.03/s2 | Add the rates of those who help (subtract the rate of one that undoes the job) | FRAC-7.02 | You added the rates of those helping, and subtracted the one draining. |
+| RATIO-9.03/s3 | Flip the combined rate to get the time for the whole job: 1 ÷ rate | stay (RATIO-9.03) | You flipped the combined rate to get the time for the whole job. |
+| RATIO-9.03/s4 | Check: together must be quicker than the quickest one alone (slower if one drains) | stay (RATIO-9.03) | You checked together was quicker than the quickest one alone. |
 
 ## I do
 **Example A (plain): "Wanjiru can paint a wall in 3 hours. Otieno can paint it in 6 hours. How long do they take together?"**

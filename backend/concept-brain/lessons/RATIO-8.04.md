@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.4 · Hard prere
 **Why this node:** a rate is an amount for ONE unit of something else (price per kg, km per litre). The method is always "divide by the thing after per". The famous wrong answers are dividing the wrong way round (8 ÷ 100 for km per litre) and multiplying instead of dividing. It feeds direct proportion (8.8), speed, best buys and rate of work (9.2).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.04/s1 | Find the word "per": the quantity after it goes on the bottom (you divide by it) | stay (RATIO-8.04) |
-| RATIO-8.04/s2 | Divide the other amount by it to get the amount for ONE unit | ROOT-long-division |
-| RATIO-8.04/s3 | Write the answer with both units (KSh per kg, km per litre) | stay (RATIO-8.04) |
-| RATIO-8.04/s4 | To use the rate or compare two rates: multiply by the number of units, or compare the "for one" amounts | RATIO-8.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.04/s1 | Find the word "per": the quantity after it goes on the bottom (you divide by it) | stay (RATIO-8.04) | You divided by the quantity that comes after the word per. |
+| RATIO-8.04/s2 | Divide the other amount by it to get the amount for ONE unit | ROOT-long-division | You shared the amount equally to get the value of one unit. |
+| RATIO-8.04/s3 | Write the answer with both units (KSh per kg, km per litre) | stay (RATIO-8.04) | You wrote both units, so the rate showed what one unit gets. |
+| RATIO-8.04/s4 | To use the rate or compare two rates: multiply by the number of units, or compare the "for one" amounts | RATIO-8.01 | You multiplied by the number of units, or compared the per-one amounts. |
 
 ## I do
 **Example A (plain): Imagine 5 kg of sugar cost KSh 600. Find the price per kg.**

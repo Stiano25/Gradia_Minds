@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 9.2 · Hard prere
 **Why this node:** instead of juggling factors, find how much one worker does in one day and build every answer from that rate. The famous wrong answers are "more workers, more days" and forgetting the job size changed. It feeds combined rate of work (9.03).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-9.02/s1 | Find the work one worker does in one day: job size ÷ (workers × days) | ROOT-long-division |
-| RATIO-9.02/s2 | Multiply by the new number of workers: the work the group does in one day | ROOT-multiplication-facts |
-| RATIO-9.02/s3 | Divide the work still to do by the group's work per day to get the days | stay (RATIO-9.02) |
-| RATIO-9.02/s4 | Check: workers × days × one-worker rate gives back the job size | RATIO-9.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-9.02/s1 | Find the work one worker does in one day: job size ÷ (workers × days) | ROOT-long-division | You divided the job by the workers and the days. |
+| RATIO-9.02/s2 | Multiply by the new number of workers: the work the group does in one day | ROOT-multiplication-facts | You multiplied one worker's day by the size of the new group. |
+| RATIO-9.02/s3 | Divide the work still to do by the group's work per day to get the days | stay (RATIO-9.02) | You divided the work left by the group's work per day. |
+| RATIO-9.02/s4 | Check: workers × days × one-worker rate gives back the job size | RATIO-9.01 | You checked the workers, days and rate multiplied back to the job. |
 
 ## I do
 **Example A (plain): "3 workers plant 180 trees in 4 days. How many days do 6 workers need to plant 360 trees?"**

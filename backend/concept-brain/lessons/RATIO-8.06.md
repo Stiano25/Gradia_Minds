@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.6 · Hard prere
 **Why this node:** the ratio now tells you how the old amount becomes the new amount, written new : old. The new idea is turning that ratio into one multiplier (a fraction) and multiplying the quantity by it. The famous wrong answers are the flipped fraction and sharing the quantity as in 8.05. It feeds percentage change (8.07) and scale and enlargement later.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.06/s1 | Read the ratio as **new : old** (first number is the new amount, second is the old) | RATIO-8.05 |
-| RATIO-8.06/s2 | Write the multiplier as the fraction new/old | ROOT-fractions-write-one-number-as-a-fraction-of-another |
-| RATIO-8.06/s3 | Multiply the quantity by that fraction | FRAC-7.04 |
-| RATIO-8.06/s4 | Check: an increase must give a bigger number, a decrease a smaller one | stay (RATIO-8.06) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.06/s1 | Read the ratio as **new : old** (first number is the new amount, second is the old) | RATIO-8.05 | You read the first number as new and the second as old. |
+| RATIO-8.06/s2 | Write the multiplier as the fraction new/old | ROOT-fractions-write-one-number-as-a-fraction-of-another | You wrote the multiplier as new over old, ready to multiply. |
+| RATIO-8.06/s3 | Multiply the quantity by that fraction | FRAC-7.04 | You multiplied the old amount by the new-over-old fraction. |
+| RATIO-8.06/s4 | Check: an increase must give a bigger number, a decrease a smaller one | stay (RATIO-8.06) | You checked an increase gave bigger and a decrease gave smaller. |
 
 ## I do
 **Example A (plain): Increase 40 in the ratio 3 : 2.**

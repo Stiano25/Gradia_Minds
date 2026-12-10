@@ -3,12 +3,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.8 · Hard prere
 **Why this node:** two quantities go up and down together at a steady rate, so you find the value of one unit and scale it. The famous wrong answers are adding the difference (more books, "a few more shillings") and treating an indirect situation as direct. It feeds indirect proportion (8.09), compound proportion (9.1) and scale and similarity.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| RATIO-8.08/s1 | Write the known pair with labels: for example 5 kg ↔ KSh 600 | RATIO-8.04 |
-| RATIO-8.08/s2 | Divide to find the value of **one** unit | RATIO-8.04 |
-| RATIO-8.08/s3 | Multiply the one-unit value by the number you want | ROOT-multiplication-facts |
-| RATIO-8.08/s4 | Check: more in must give more out (both numbers grow together) | stay (RATIO-8.08) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| RATIO-8.08/s1 | Write the known pair with labels: for example 5 kg ↔ KSh 600 | RATIO-8.04 | You wrote the known pair side by side with its labels. |
+| RATIO-8.08/s2 | Divide to find the value of **one** unit | RATIO-8.04 | You divided to find what one unit was worth. |
+| RATIO-8.08/s3 | Multiply the one-unit value by the number you want | ROOT-multiplication-facts | You multiplied the one-unit value by the number you wanted. |
+| RATIO-8.08/s4 | Check: more in must give more out (both numbers grow together) | stay (RATIO-8.08) | You checked both numbers grew together, so more in gave more out. |
 
 ## I do
 **Example A (plain): Imagine 3 exercise books cost KSh 180. Find the cost of 7 books.**
