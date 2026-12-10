@@ -3,11 +3,11 @@ Family: Integers (INT) · Level 8.01 · Hard prerequisites: ROOT-whole-number-li
 **Why this node:** this is where negative numbers first appear, as real things: debt, cold, floors below ground. The famous wrong answer is dropping the sign (writing 4 for "4 below zero"). It feeds the number line (8.02).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-8.01/s1 | Name the zero point of the situation (ground floor, 0 °C, "no money, no debt") | stay (INT-8.01) |
-| INT-8.01/s2 | Find the size: how far from zero? (subtract if two amounts are given) | ROOT-whole-number-line-and-subtraction |
-| INT-8.01/s3 | Above zero or below zero? Write + (or nothing) for above, − for below | stay (INT-8.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-8.01/s1 | Name the zero point of the situation (ground floor, 0 °C, "no money, no debt") | stay (INT-8.01) | You found the zero point of the story first. |
+| INT-8.01/s2 | Find the size: how far from zero? (subtract if two amounts are given) | ROOT-whole-number-line-and-subtraction | You found how far the number was from zero. |
+| INT-8.01/s3 | Above zero or below zero? Write + (or nothing) for above, − for below | stay (INT-8.01) | You used the side of zero to choose the sign. |
 
 ## I do
 **Example A (plain): Imagine at dawn in Nakuru it is 4 degrees below zero. Write the temperature as an integer.**

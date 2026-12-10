@@ -10,22 +10,26 @@
     {
       "id": "INT-8.02/s1",
       "label": "Draw the line: mark 0, positives to the right, negatives to the left, equal gaps",
-      "prereq": "ROOT-whole-number-line"
+      "prereq": "ROOT-whole-number-line",
+      "why": "You drew the line with zero in the middle and negatives left."
     },
     {
       "id": "INT-8.02/s2",
       "label": "Place each number by its distance from 0, on its own side",
-      "prereq": "INT-8.01"
+      "prereq": "INT-8.01",
+      "why": "You placed each number its own distance from zero."
     },
     {
       "id": "INT-8.02/s3",
       "label": "Read left to right: further left means smaller",
-      "prereq": null
+      "prereq": null,
+      "why": "You read left to right, so further left was smaller."
     },
     {
       "id": "INT-8.02/s4",
       "label": "Write the answer in the order asked (smallest first, or largest first, or with < and >)",
-      "prereq": null
+      "prereq": null,
+      "why": "You wrote the numbers in the order the question asked."
     }
   ],
   "iDo": {
@@ -706,6 +710,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "2",
@@ -744,6 +751,10 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 3 and counted 4 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "4",
@@ -782,6 +793,9 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "2",
@@ -830,6 +844,10 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 1 and counted 2 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "2",
@@ -868,6 +886,10 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 2 and counted 3 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "3",
@@ -906,6 +928,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "2",
@@ -1164,6 +1189,10 @@
           "−2.00 −1.00 6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −2 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −2 first and 6 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "2",
@@ -1203,6 +1232,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 3 and counted 7 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "7",
@@ -1241,6 +1274,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "8",
@@ -1499,6 +1535,10 @@
           "−6.00 −1.00 5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 5 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "5",
@@ -1546,6 +1586,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -1594,6 +1637,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 1 and counted 3 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −2."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "3",
@@ -1842,6 +1889,10 @@
           "−5.00 −2.00 2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −5 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −5 first and 2 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "2",
@@ -1889,6 +1940,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -1937,6 +1991,9 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −9, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "4",
@@ -1985,6 +2042,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 4 and counted 8 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "8",
@@ -2023,6 +2084,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "8",
@@ -2061,6 +2125,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "2",
@@ -2099,6 +2166,9 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -2147,6 +2217,9 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −1 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "3",
@@ -2185,6 +2258,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "3",
@@ -2223,6 +2299,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 2 and counted 4 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −2."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "4",
@@ -2471,6 +2551,10 @@
           "−6.00 −5.00 3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 3 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "6",
@@ -2510,6 +2594,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 2 and counted 5 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −3."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "5",
@@ -2548,6 +2636,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −2, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "6",
@@ -2596,6 +2687,9 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "3",
@@ -2844,6 +2938,10 @@
           "−6.00 −1.00 1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 1 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "1",
@@ -2891,6 +2989,10 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 3 and counted 8 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −5."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "8",
@@ -3139,6 +3241,10 @@
           "−6.00 −4.00 2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 2 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "6",
@@ -3178,6 +3284,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "9",
@@ -3216,6 +3325,10 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 1 and counted 6 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −5."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "6",
@@ -3464,6 +3577,10 @@
           "−4.00 −3.00 5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −4 first and 5 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "3",
@@ -3713,6 +3830,10 @@
           "−6.00 −4.00 5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 5 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "4",
@@ -3760,6 +3881,9 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "6",
@@ -3798,6 +3922,9 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −8 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "8",
@@ -3836,6 +3963,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "4",
@@ -3874,6 +4004,9 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "3",
@@ -3922,6 +4055,9 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "9",
@@ -3960,6 +4096,10 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 4 and counted 5 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "5",
@@ -4208,6 +4348,10 @@
           "−6.00 −3.00 1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 1 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "1",
@@ -4247,6 +4391,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 2 and counted 6 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "6",
@@ -4495,6 +4643,10 @@
           "−6.00 −5.00 6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 6 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "6",
@@ -4744,6 +4896,10 @@
           "−5.00 −3.00 5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −5 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −5 first and 5 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "5",
@@ -4993,6 +5149,10 @@
           "−4.00 −3.00 3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −4 first and 3 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "3",
@@ -5250,6 +5410,10 @@
           "−4.00 −2.00 2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −4 first and 2 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "2",
@@ -5297,6 +5461,9 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "6",
@@ -5337,6 +5504,9 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "6",
@@ -5385,6 +5555,9 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −7, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "7",
@@ -5433,6 +5606,9 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "7",
@@ -5471,6 +5647,9 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −9, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -5519,6 +5698,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 1 and counted 4 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −3."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "4",
@@ -5557,6 +5740,9 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −7, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -5605,6 +5791,9 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "3",
@@ -5643,6 +5832,9 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line."
+        },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
           "8",
@@ -5891,6 +6083,10 @@
           "−4.00 −1.00 2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −4 first and 2 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "1",
@@ -6148,6 +6344,10 @@
           "−4.00 −1.00 4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −4 first and 4 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "4",
@@ -6187,6 +6387,9 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -6445,6 +6648,10 @@
           "−4.00 −3.00 2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −4 first and 2 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-easy-order3",
         "numbers": [
           "2",
@@ -6484,6 +6691,9 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
           "1",
@@ -6532,6 +6742,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at 1 and counted 5 steps.",
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+        },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
           "5",
@@ -6572,6 +6786,9 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "3",
@@ -6712,6 +6929,10 @@
           "5.0 0.0 −3.0 −8.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 5 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 5 first and −8 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "3",
@@ -6758,6 +6979,9 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to 3: 12."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "9",
@@ -6804,6 +7028,9 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "6",
@@ -6852,6 +7079,9 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to 5: 11."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "6",
@@ -6898,6 +7128,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −7 and counted 3 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −4."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "3",
@@ -6934,6 +7168,10 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −2 and counted 10 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 8."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "10",
@@ -6970,6 +7208,9 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to 9: 15."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "6",
@@ -7016,6 +7257,9 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "7",
@@ -7066,6 +7310,9 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "4",
@@ -7302,6 +7549,10 @@
           "−9.0 −5.0 −4.0 −2.0 3.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −9 first and 3 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "3",
@@ -7349,6 +7600,9 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to −4: 4."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "8",
@@ -7387,6 +7641,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −3 and counted 1 step.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −2."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "1",
@@ -7515,6 +7773,10 @@
           "9.0 5.0 −2.0 −10.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 9 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 9 first and −10 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "5",
@@ -7563,6 +7825,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −2, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "6",
@@ -7799,6 +8064,10 @@
           "−7.0 −6.0 3.0 5.0 9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "6",
@@ -8034,6 +8303,10 @@
           "−7.0 −6.0 2.0 3.0 9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "6",
@@ -8173,6 +8446,10 @@
           "4.0 3.0 −1.0 −6.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 4 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 4 first and −6 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "6",
@@ -8311,6 +8588,10 @@
           "3.0 −1.0 −5.0 −6.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 3 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 3 first and −6 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "3",
@@ -8357,6 +8638,9 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −7 up to 9: 16."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "7",
@@ -8589,6 +8873,10 @@
           "−9.0 −7.0 −2.0 −1.0 9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −9 first and 9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "9",
@@ -8628,6 +8916,10 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −6 and counted 11 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 5."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "11",
@@ -8664,6 +8956,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −3 and counted 6 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 3."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "6",
@@ -8702,6 +8998,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −5 and counted 1 step.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −4."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "1",
@@ -8830,6 +9130,10 @@
           "9.0 0.0 −2.0 −3.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 9 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 9 first and −3 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "3",
@@ -9064,6 +9368,10 @@
           "−9.0 −8.0 0.0 6.0 8.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −9 first and 8 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "0",
@@ -9203,6 +9511,10 @@
           "6.0 −2.0 −3.0 −5.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 6 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 6 first and −5 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "5",
@@ -9243,6 +9555,9 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "3",
@@ -9293,6 +9608,10 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −5 and counted 3 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −2."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "3",
@@ -9331,6 +9650,9 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "3",
@@ -9373,6 +9695,9 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −3, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "3",
@@ -9421,6 +9746,9 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to −6: 2."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "8",
@@ -9465,6 +9793,9 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to −3: 5."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "8",
@@ -9697,6 +10028,10 @@
           "−7.0 −3.0 2.0 3.0 9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "7",
@@ -9746,6 +10081,10 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −7 and counted 6 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −1."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "6",
@@ -9874,6 +10213,10 @@
           "8.0 2.0 −1.0 −8.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 8 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 8 first and −8 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "2",
@@ -9920,6 +10263,10 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −2 and counted 9 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 7."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "9",
@@ -10048,6 +10395,10 @@
           "6.0 0.0 −3.0 −8.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 6 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 6 first and −8 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "3",
@@ -10282,6 +10633,10 @@
           "−7.0 −1.0 6.0 7.0 9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "6",
@@ -10329,6 +10684,9 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to 7: 13."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "6",
@@ -10465,6 +10823,10 @@
           "7.0 5.0 −8.0 −10.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 7 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 7 first and −10 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "7",
@@ -10513,6 +10875,10 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −8 and counted 5 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −3."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "5",
@@ -10737,6 +11103,10 @@
           "−6.0 −5.0 3.0 5.0 7.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 7 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "3",
@@ -10784,6 +11154,9 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to −2: 6."
+        },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
           "8",
@@ -10830,6 +11203,9 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "7",
@@ -11066,6 +11442,10 @@
           "−10.0 −7.0 −3.0 −2.0 1.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −10 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −10 first and 1 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "7",
@@ -11107,6 +11487,9 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −2, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "6",
@@ -11157,6 +11540,9 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+        },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
           "2",
@@ -11297,6 +11683,10 @@
           "7.0 4.0 −4.0 −9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 7 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 7 first and −9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "7",
@@ -11435,6 +11825,10 @@
           "4.0 −4.0 −6.0 −8.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 4 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 4 first and −8 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "8",
@@ -11565,6 +11959,10 @@
           "3.0 2.0 −3.0 −9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 3 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 3 first and −9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "2",
@@ -11611,6 +12009,10 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −2 and counted 7 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 5."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "7",
@@ -11649,6 +12051,10 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −9 and counted 5 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: −4."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "5",
@@ -11685,6 +12091,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −6 and counted 9 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 3."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "9",
@@ -11721,6 +12131,10 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −4 and counted 10 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 6."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "10",
@@ -11849,6 +12263,10 @@
           "9.0 5.0 −1.0 −6.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 9 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 9 first and −6 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-descending",
         "numbers": [
           "9",
@@ -12083,6 +12501,10 @@
           "−8.0 −7.0 −4.0 7.0 9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −8 first and 9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "8",
@@ -12130,6 +12552,10 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −8 and counted 11 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 3."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "11",
@@ -12166,6 +12592,10 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at −4 and counted 5 steps.",
+          "INT-8.02/s3": "You moved right, so the number got bigger: 1."
+        },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
           "5",
@@ -12390,6 +12820,10 @@
           "−2.0 −1.0 0.0 5.0 7.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −2 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −2 first and 7 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-std-order5",
         "numbers": [
           "2",
@@ -12531,6 +12965,10 @@
           "12.0 0.0 −2.0 −11.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 12 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 12 first and −11 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -12578,6 +13016,9 @@
           "23.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −11 up to 12: 23."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -12721,6 +13162,10 @@
           "6.0 0.0 −4.0 −9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 6 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 6 first and −9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -12768,6 +13213,9 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to 6: 15."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -12911,6 +13359,10 @@
           "−11.0 −5.0 2.0 25.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −11 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −11 first and 25 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -12958,6 +13410,9 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −11 up to −5: 6."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13009,6 +13464,9 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −11 up to 25: 36."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13153,6 +13611,10 @@
           "12.0 0.0 −3.0 −12.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 12 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 12 first and −12 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -13200,6 +13662,9 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −12 up to 12: 24."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -13335,6 +13800,10 @@
           "−10.0 −3.0 3.0 23.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −10 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −10 first and 23 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13382,6 +13851,9 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −10 up to −3: 7."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13433,6 +13905,9 @@
           "33.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −10 up to 23: 33."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13577,6 +14052,10 @@
           "−9.0 −4.0 8.0 20.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −9 first and 20 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13624,6 +14103,9 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to −4: 5."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13675,6 +14157,9 @@
           "29.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to 20: 29."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -13939,6 +14424,10 @@
           "−50.00 −10.00 50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −50 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −50 first and 50 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
           "50",
@@ -13976,6 +14465,9 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −50 up to 50: 100."
+        },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
           "50",
@@ -14108,6 +14600,10 @@
           "−10.0 −1.0 6.0 19.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −10 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −10 first and 19 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -14155,6 +14651,9 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −10 up to −1: 9."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -14206,6 +14705,9 @@
           "29.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −10 up to 19: 29."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -14350,6 +14852,10 @@
           "11.0 0.0 −2.0 −15.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 11 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 11 first and −15 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -14397,6 +14903,9 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −15 up to 11: 26."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -14540,6 +15049,10 @@
           "−8.0 −3.0 2.0 18.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −8 first and 18 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -14587,6 +15100,9 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to −3: 5."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -14638,6 +15154,9 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to 18: 26."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -14902,6 +15421,10 @@
           "−70.00 −10.00 20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −70 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −70 first and 20 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
           "70",
@@ -14947,6 +15470,9 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −70 up to 20: 90."
+        },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
           "70",
@@ -15087,6 +15613,10 @@
           "−12.0 −3.0 4.0 23.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −12 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −12 first and 23 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15134,6 +15664,9 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −12 up to −3: 9."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15185,6 +15718,9 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −12 up to 23: 35."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15329,6 +15865,10 @@
           "−6.0 −3.0 1.0 24.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 24 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15376,6 +15916,9 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to −3: 3."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15419,6 +15962,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to 24: 30."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15683,6 +16229,10 @@
           "−80.00 −60.00 20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −80 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −80 first and 20 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
           "60",
@@ -15720,6 +16270,9 @@
           "100.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −80 up to 20: 100."
+        },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
           "60",
@@ -15860,6 +16413,10 @@
           "−6.0 −3.0 4.0 23.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −6 first and 23 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15907,6 +16464,9 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to −3: 3."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -15950,6 +16510,9 @@
           "29.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −6 up to 23: 29."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -16094,6 +16657,10 @@
           "−9.0 −2.0 1.0 22.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −9 first and 22 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -16141,6 +16708,9 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to −2: 7."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -16192,6 +16762,9 @@
           "31.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to 22: 31."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -16336,6 +16909,10 @@
           "11.0 0.0 −2.0 −10.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 11 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 11 first and −10 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -16383,6 +16960,9 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −10 up to 11: 21."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -16814,6 +17394,10 @@
           "−9.0 −6.0 −3.0 0.0 3.0 4.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −9 first and 4 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-six",
         "numbers": [
           "4",
@@ -16864,6 +17448,10 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at the smallest number, −9, and counted 3 steps.",
+          "INT-8.02/s3": "You moved right from −9, so the number got bigger: −6."
+        },
         "templateId": "INT-8.02/t-exam-six",
         "numbers": [
           "9",
@@ -16997,6 +17585,10 @@
           "7.0 0.0 −6.0 −11.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 7 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 7 first and −11 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -17044,6 +17636,9 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −11 up to 7: 18."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -17475,6 +18070,10 @@
           "−8.0 −4.0 −3.0 0.0 2.0 3.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −8 first and 3 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-six",
         "numbers": [
           "8",
@@ -17525,6 +18124,10 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s2": "You started at the smallest number, −8, and counted 3 steps.",
+          "INT-8.02/s3": "You moved right from −8, so the number got bigger: −5."
+        },
         "templateId": "INT-8.02/t-exam-six",
         "numbers": [
           "8",
@@ -17658,6 +18261,10 @@
           "−12.0 −1.0 7.0 18.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −12 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −12 first and 18 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -17705,6 +18312,9 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −12 up to −1: 11."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -17756,6 +18366,9 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −12 up to 18: 30."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -17900,6 +18513,10 @@
           "−8.0 −2.0 4.0 18.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −8 first and 18 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -17947,6 +18564,9 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to −2: 6."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -17998,6 +18618,9 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −8 up to 18: 26."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -18142,6 +18765,10 @@
           "−7.0 −1.0 2.0 21.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
+          "INT-8.02/s4": "You put −7 first and 21 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -18189,6 +18816,9 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −7 up to −1: 6."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -18240,6 +18870,9 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −7 up to 21: 28."
+        },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
           "5",
@@ -18384,6 +19017,10 @@
           "5.0 0.0 −6.0 −9.0"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You knew 5 was greatest, because it is furthest right on the line.",
+          "INT-8.02/s4": "You put 5 first and −9 last, the way the question asked."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",
@@ -18431,6 +19068,9 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.02/s3": "You counted the steps from −9 up to 5: 14."
+        },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
           "0",

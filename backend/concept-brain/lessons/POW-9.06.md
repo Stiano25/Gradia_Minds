@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.06 · Hard prerequisites: POW-9.04 (mu
 **Why this node:** a bracket with a power outside, like (a³)². This is the one place where multiplying the indices is right (3 × 2 = 6), and the famous wrong answer is adding them (a⁵), the 9.04 law used by habit. It feeds fractional indices (9.09).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.06/s1 | Give the outside index to every part of the bracket (number and letter) | stay (POW-9.06) |
-| POW-9.06/s2 | For each letter, multiply its index by the outside index | POW-9.04 |
-| POW-9.06/s3 | For a number in the bracket, work out the number to the outside index | POW-9.03 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.06/s1 | Give the outside index to every part of the bracket (number and letter) | stay (POW-9.06) | You gave the outside index to the number and the letter. |
+| POW-9.06/s2 | For each letter, multiply its index by the outside index | POW-9.04 | You multiplied the indices here, instead of adding them. |
+| POW-9.06/s3 | For a number in the bracket, work out the number to the outside index | POW-9.03 | You raised the number to the outside index as well. |
 
 ## I do
 **Example A (plain): (2³)²**

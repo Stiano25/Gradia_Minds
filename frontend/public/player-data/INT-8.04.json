@@ -10,22 +10,26 @@
     {
       "id": "INT-8.04/s1",
       "label": "Put a dot at the first number, on its own side of 0",
-      "prereq": "INT-8.02"
+      "prereq": "INT-8.02",
+      "why": "You started the dot on the first number, minus sign and all."
     },
     {
       "id": "INT-8.04/s2",
       "label": "Look at the sign of the number you take away: take away a positive, move left; take away a negative, move right",
-      "prereq": "INT-8.03"
+      "prereq": "INT-8.03",
+      "why": "Taking away a positive moved left; taking away a negative moved right."
     },
     {
       "id": "INT-8.04/s3",
       "label": "Move that many steps (count the jumps, not the dots)",
-      "prereq": "ROOT-whole-number-line"
+      "prereq": "ROOT-whole-number-line",
+      "why": "You counted jumps, not the dots they land on."
     },
     {
       "id": "INT-8.04/s4",
       "label": "Read the number you land on, with its sign",
-      "prereq": "INT-8.02"
+      "prereq": "INT-8.02",
+      "why": "You read the landing point with the sign it had."
     }
   ],
   "iDo": {
@@ -569,6 +573,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 9 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "3",
@@ -605,6 +615,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "3",
@@ -643,6 +659,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "2",
@@ -681,6 +703,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "3",
@@ -719,6 +747,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "2",
@@ -755,6 +789,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "6",
@@ -793,6 +833,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "8",
@@ -831,6 +877,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "4",
@@ -867,6 +919,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "2",
@@ -905,6 +963,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "3",
@@ -941,6 +1005,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 8 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "5",
@@ -979,6 +1049,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "5",
@@ -1025,6 +1101,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "6",
@@ -1063,6 +1145,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "5",
@@ -1101,6 +1189,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −8 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "3",
@@ -1147,6 +1241,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "5",
@@ -1185,6 +1285,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −9 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "6",
@@ -1231,6 +1337,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "2",
@@ -1267,6 +1379,12 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "6",
@@ -1305,6 +1423,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "4",
@@ -1343,6 +1467,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "7",
@@ -1381,6 +1511,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "1",
@@ -1419,6 +1555,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "1",
@@ -1455,6 +1597,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "4",
@@ -1493,6 +1641,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away 1, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 1 jump along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "4",
@@ -1539,6 +1693,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away 1, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 1 jump along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "3",
@@ -1583,6 +1743,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 8 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "6",
@@ -1621,6 +1787,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "5",
@@ -1659,6 +1831,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "6",
@@ -1705,6 +1883,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "5",
@@ -1741,6 +1925,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "3",
@@ -1779,6 +1969,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "3",
@@ -1817,6 +2013,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "6",
@@ -1863,6 +2065,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "4",
@@ -1909,6 +2117,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "7",
@@ -1947,6 +2161,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "2",
@@ -1993,6 +2213,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "6",
@@ -2031,6 +2257,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "5",
@@ -2069,6 +2301,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.04/s2": "You took away 2, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "2",
@@ -2113,6 +2351,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "3",
@@ -2151,6 +2395,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away 10, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "5",
@@ -2189,6 +2439,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "3",
@@ -2225,6 +2481,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "5",
@@ -2263,6 +2525,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −9 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "5",
@@ -2309,6 +2577,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-subtract-from",
         "numbers": [
           "9",
@@ -2347,6 +2621,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "4",
@@ -2385,6 +2665,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.04/s2": "You took away 1, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 1 jump along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "1",
@@ -2431,6 +2717,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "3",
@@ -2469,6 +2761,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "1",
@@ -2505,6 +2803,12 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "5",
@@ -2543,6 +2847,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "2",
@@ -2581,6 +2891,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "4",
@@ -2619,6 +2935,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 2, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "1",
@@ -2655,6 +2977,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "2",
@@ -2693,6 +3021,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 2, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "5",
@@ -2737,6 +3071,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "5",
@@ -2773,6 +3113,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-take-negative",
         "numbers": [
           "6",
@@ -2811,6 +3157,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "2",
@@ -2849,6 +3201,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-below-zero",
         "numbers": [
           "4",
@@ -2887,6 +3245,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 1, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 1 jump along the line.",
+          "INT-8.04/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-easy-negative-first",
         "numbers": [
           "5",
@@ -2933,6 +3297,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "1",
@@ -2979,6 +3349,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "4",
@@ -3015,6 +3391,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 13, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 15 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "13",
@@ -3053,6 +3435,12 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "3",
@@ -3093,6 +3481,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "3",
@@ -3139,6 +3533,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "3",
@@ -3185,6 +3585,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "7",
@@ -3231,6 +3637,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "4",
@@ -3277,6 +3689,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −11, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "7",
@@ -3321,6 +3739,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "5",
@@ -3365,6 +3789,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 15, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 21 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "15",
@@ -3405,6 +3835,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "6",
@@ -3451,6 +3887,12 @@
           "−14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −14 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "8",
@@ -3497,6 +3939,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "8",
@@ -3543,6 +3991,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "4",
@@ -3581,6 +4035,12 @@
           "−12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "9",
@@ -3625,6 +4085,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "2",
@@ -3669,6 +4135,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "5",
@@ -3709,6 +4181,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 10, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "3",
@@ -3745,6 +4223,12 @@
           "23.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 14, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 23 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "14",
@@ -3783,6 +4267,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 9, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 15 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "9",
@@ -3823,6 +4313,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "5",
@@ -3869,6 +4365,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "3",
@@ -3905,6 +4407,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "4",
@@ -3949,6 +4457,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "4",
@@ -3995,6 +4509,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "5",
@@ -4039,6 +4559,12 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 13, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 22 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "13",
@@ -4077,6 +4603,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 11, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on 18 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "11",
@@ -4117,6 +4649,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "6",
@@ -4163,6 +4701,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "2",
@@ -4207,6 +4751,12 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 8 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "4",
@@ -4245,6 +4795,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −1, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "1",
@@ -4291,6 +4847,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "3",
@@ -4329,6 +4891,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "6",
@@ -4375,6 +4943,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "7",
@@ -4421,6 +4995,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "4",
@@ -4465,6 +5045,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 12, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 21 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "12",
@@ -4505,6 +5091,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −7, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "4",
@@ -4549,6 +5141,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "3",
@@ -4595,6 +5193,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "3",
@@ -4631,6 +5235,12 @@
           "2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "2",
@@ -4675,6 +5285,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "5",
@@ -4721,6 +5337,12 @@
           "−1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on −1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "2",
@@ -4765,6 +5387,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 9 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "5",
@@ -4805,6 +5433,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-down",
         "numbers": [
           "6",
@@ -4849,6 +5483,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −6, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "6",
@@ -4893,6 +5533,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on 16 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "8",
@@ -4931,6 +5577,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on 11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "3",
@@ -4969,6 +5621,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on 14 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "6",
@@ -5007,6 +5665,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "4",
@@ -5053,6 +5717,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −2, on the left side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "2",
@@ -5099,6 +5769,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away 12, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 12 jumps along the line.",
+          "INT-8.04/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "6",
@@ -5135,6 +5811,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 10, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 16 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "10",
@@ -5175,6 +5857,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 11, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 11 jumps along the line.",
+          "INT-8.04/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "4",
@@ -5211,6 +5899,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 15, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 18 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-hill-pit",
         "numbers": [
           "15",
@@ -5251,6 +5945,12 @@
           "−8.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 12, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 12 jumps along the line.",
+          "INT-8.04/s4": "You landed on −8 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "4",
@@ -5287,6 +5987,12 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-two-negatives-up",
         "numbers": [
           "3",
@@ -5333,6 +6039,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away 2, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "3",
@@ -5379,6 +6091,12 @@
           "−15.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on −15 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-negative-minus-positive",
         "numbers": [
           "8",
@@ -5425,6 +6143,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-std-freezer",
         "numbers": [
           "6",
@@ -5463,6 +6187,12 @@
           "28.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 19, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 28 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "19",
@@ -5503,6 +6233,12 @@
           "−37.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.04/s2": "You took away 28, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 28 jumps along the line.",
+          "INT-8.04/s4": "You landed on −37 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "19",
@@ -5548,6 +6284,12 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 23, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 32 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "23",
@@ -5588,6 +6330,12 @@
           "−41.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.04/s2": "You took away 32, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 32 jumps along the line.",
+          "INT-8.04/s4": "You landed on −41 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "23",
@@ -5633,6 +6381,12 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on 5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -5674,6 +6428,12 @@
           "1.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 1 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -5715,6 +6475,12 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -5762,6 +6528,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
+          "INT-8.04/s3": "You counted 50 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -5810,6 +6582,12 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −80, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
+          "INT-8.04/s3": "You counted 40 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
@@ -5856,6 +6634,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
+          "INT-8.04/s3": "You counted 40 jumps along the line.",
+          "INT-8.04/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
@@ -5904,6 +6688,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+          "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on −11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -5950,6 +6740,12 @@
           "23.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 12, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −11, so you moved right.",
+          "INT-8.04/s3": "You counted 11 jumps along the line.",
+          "INT-8.04/s4": "You landed on 23 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -5991,6 +6787,12 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
+          "INT-8.04/s3": "You counted 40 jumps along the line.",
+          "INT-8.04/s4": "You landed on −20 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
@@ -6038,6 +6840,12 @@
           "40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
+          "INT-8.04/s3": "You counted 60 jumps along the line.",
+          "INT-8.04/s4": "You landed on 40 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
@@ -6086,6 +6894,12 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −20 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -6132,6 +6946,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -6180,6 +7000,12 @@
           "−9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −9 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -6226,6 +7052,12 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 11, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 20 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -6265,6 +7097,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 17, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on 21 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "17",
@@ -6305,6 +7143,12 @@
           "−25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away 21, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 21 jumps along the line.",
+          "INT-8.04/s4": "You landed on −25 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "17",
@@ -6350,6 +7194,12 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 16, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 25 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "16",
@@ -6390,6 +7240,12 @@
           "−34.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+          "INT-8.04/s2": "You took away 25, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 25 jumps along the line.",
+          "INT-8.04/s4": "You landed on −34 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "16",
@@ -6435,6 +7291,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -6478,6 +7340,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+          "INT-8.04/s2": "You took away 10, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -6517,6 +7385,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 25, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "25",
@@ -6557,6 +7431,12 @@
           "−35.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 30, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −35 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "25",
@@ -6602,6 +7482,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 17 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -6643,6 +7529,12 @@
           "−50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −50 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -6690,6 +7582,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
+          "INT-8.04/s3": "You counted 60 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -6736,6 +7634,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −80, so you moved right.",
+          "INT-8.04/s3": "You counted 80 jumps along the line.",
+          "INT-8.04/s4": "You landed on 30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -6783,6 +7687,12 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 30, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
+          "INT-8.04/s3": "You counted 60 jumps along the line.",
+          "INT-8.04/s4": "You landed on 90 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -6823,6 +7733,12 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
@@ -6870,6 +7786,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
+          "INT-8.04/s3": "You counted 60 jumps along the line.",
+          "INT-8.04/s4": "You landed on 30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
@@ -6916,6 +7838,12 @@
           "10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -6959,6 +7887,12 @@
           "−6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 10, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -6998,6 +7932,12 @@
           "31.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 23, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
+          "INT-8.04/s3": "You counted 8 jumps along the line.",
+          "INT-8.04/s4": "You landed on 31 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "23",
@@ -7038,6 +7978,12 @@
           "−39.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −8, on the left side of zero.",
+          "INT-8.04/s2": "You took away 31, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 31 jumps along the line.",
+          "INT-8.04/s4": "You landed on −39 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nairobi",
         "numbers": [
           "23",
@@ -7085,6 +8031,12 @@
           "−7.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 3 jumps along the line.",
+          "INT-8.04/s4": "You landed on −7 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -7131,6 +8083,12 @@
           "12.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
+          "INT-8.04/s3": "You counted 7 jumps along the line.",
+          "INT-8.04/s4": "You landed on 12 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -7172,6 +8130,12 @@
           "−5.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away 10, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −5 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7213,6 +8177,12 @@
           "−20.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
+          "INT-8.04/s3": "You counted 50 jumps along the line.",
+          "INT-8.04/s4": "You landed on −20 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -7259,6 +8229,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -7307,6 +8283,12 @@
           "−50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −80, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −50 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
@@ -7356,6 +8338,12 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
@@ -7402,6 +8390,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
+          "INT-8.04/s3": "You counted 50 jumps along the line.",
+          "INT-8.04/s4": "You landed on 30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -7448,6 +8442,12 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7491,6 +8491,12 @@
           "−3.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+          "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 4 jumps along the line.",
+          "INT-8.04/s4": "You landed on −3 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7532,6 +8538,12 @@
           "−11.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −11 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -7578,6 +8590,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 7, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −11, so you moved right.",
+          "INT-8.04/s3": "You counted 11 jumps along the line.",
+          "INT-8.04/s4": "You landed on 18 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",
@@ -7617,6 +8635,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 9 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7660,6 +8684,12 @@
           "−4.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+          "INT-8.04/s2": "You took away 9, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on −4 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7701,6 +8731,12 @@
           "−50.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −50 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
@@ -7750,6 +8786,12 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
@@ -7796,6 +8838,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 6 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7839,6 +8887,12 @@
           "−2.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on −2 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-tower-lift",
         "numbers": [
           "0",
@@ -7880,6 +8934,12 @@
           "−40.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -7926,6 +8986,12 @@
           "0.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
+          "INT-8.04/s3": "You counted 40 jumps along the line.",
+          "INT-8.04/s4": "You landed on 0 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
@@ -7974,6 +9040,12 @@
           "−30.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −30 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -8023,6 +9095,12 @@
           "−10.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
@@ -8069,6 +9147,12 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 11, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −11, so you moved right.",
+          "INT-8.04/s3": "You counted 11 jumps along the line.",
+          "INT-8.04/s4": "You landed on 22 and read its sign there."
+        },
         "templateId": "INT-8.04/t-exam-nyahururu",
         "numbers": [
           "6",

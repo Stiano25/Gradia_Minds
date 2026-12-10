@@ -3,12 +3,12 @@ Family: Integers (INT) · Level 8.03 · Hard prerequisites: INT-8.02 (represent 
 **Why this node:** adding becomes a walk on the line: positive moves right, negative moves left. The famous wrong answers are adding the sizes and ignoring the minus (−5 + 3 = 8), and losing the sign of the answer. It feeds subtracting on the line (8.04), adding without a line (9.1) and equations.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| INT-8.03/s1 | Put a dot at the first number, on its own side of 0 | INT-8.02 |
-| INT-8.03/s2 | Look at the sign of the number you add: plus moves right, minus moves left | stay (INT-8.03) |
-| INT-8.03/s3 | Move that many steps (count the jumps, not the dots) | ROOT-whole-number-line |
-| INT-8.03/s4 | Read the number you land on, with its sign | INT-8.02 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| INT-8.03/s1 | Put a dot at the first number, on its own side of 0 | INT-8.02 | You started on the first number's own side of zero. |
+| INT-8.03/s2 | Look at the sign of the number you add: plus moves right, minus moves left | stay (INT-8.03) | A plus moved you right and a minus moved you left. |
+| INT-8.03/s3 | Move that many steps (count the jumps, not the dots) | ROOT-whole-number-line | You counted jumps, not the dots they land on. |
+| INT-8.03/s4 | Read the number you land on, with its sign | INT-8.02 | You read the landing point with the sign it had. |
 
 ## I do
 **Example A (plain): Work out 2 + (−5).**

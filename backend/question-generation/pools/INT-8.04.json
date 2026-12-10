@@ -68,6 +68,12 @@
         {
           "label": null,
           "prompt": "Work out 5 − 7.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at 5, on the right side of zero.",
+            "INT-8.04/s2": "You took away 7, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 7 jumps along the line.",
+            "INT-8.04/s4": "You landed on −2 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -130,6 +136,12 @@
         {
           "label": null,
           "prompt": "Subtract 8 from 4.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+            "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 8 jumps along the line.",
+            "INT-8.04/s4": "You landed on −4 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -192,6 +204,12 @@
         {
           "label": null,
           "prompt": "Take away (−4) from 6.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+            "INT-8.04/s2": "You took away a negative, −4, so you moved right.",
+            "INT-8.04/s3": "You counted 4 jumps along the line.",
+            "INT-8.04/s4": "You landed on 10 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -255,6 +273,12 @@
         {
           "label": null,
           "prompt": "Use the number line to subtract (−3) − 4.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+            "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 4 jumps along the line.",
+            "INT-8.04/s4": "You landed on −7 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -330,6 +354,12 @@
         {
           "label": null,
           "prompt": "Work out (−5) − (−10).",
+          "why": {
+            "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+            "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+            "INT-8.04/s3": "You counted 10 jumps along the line.",
+            "INT-8.04/s4": "You landed on 5 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -406,6 +436,12 @@
         {
           "label": null,
           "prompt": "Find −5 minus 3.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+            "INT-8.04/s2": "You took away 3, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 3 jumps along the line.",
+            "INT-8.04/s4": "You landed on −8 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -481,6 +517,12 @@
         {
           "label": null,
           "prompt": "Subtract (−6) from (−9).",
+          "why": {
+            "INT-8.04/s1": "You put the dot at −9, on the left side of zero.",
+            "INT-8.04/s2": "You took away a negative, −6, so you moved right.",
+            "INT-8.04/s3": "You counted 6 jumps along the line.",
+            "INT-8.04/s4": "You landed on −3 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -556,6 +598,12 @@
         {
           "label": null,
           "prompt": "Imagine a freezer is at 2 °C. The temperature drops by 4 degrees. Write the subtraction and find the new temperature. Leave out the units when you type.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at 2, on the right side of zero.",
+            "INT-8.04/s2": "You took away 4, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 4 jumps along the line.",
+            "INT-8.04/s4": "You landed on −2 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -618,6 +666,12 @@
         {
           "label": null,
           "prompt": "Imagine the top of a hill is 14 m above sea level and the bottom of a pit is −8 m. How many metres higher is the hill than the pit? Work out 14 − (−8). Leave out the units when you type.",
+          "why": {
+            "INT-8.04/s1": "You put the dot at 14, on the right side of zero.",
+            "INT-8.04/s2": "You took away a negative, −8, so you moved right.",
+            "INT-8.04/s3": "You counted 8 jumps along the line.",
+            "INT-8.04/s4": "You landed on 22 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -683,6 +737,12 @@
           "label": "(a)",
           "prompt": "It falls by 5 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at −2, on the left side of zero.",
+            "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 5 jumps along the line.",
+            "INT-8.04/s4": "You landed on −7 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -743,6 +803,12 @@
           "label": "(b)",
           "prompt": "At noon it is 8 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at 8, on the right side of zero.",
+            "INT-8.04/s2": "You took away a negative, −7, so you moved right.",
+            "INT-8.04/s3": "You counted 7 jumps along the line.",
+            "INT-8.04/s4": "You landed on 15 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -808,6 +874,12 @@
           "label": "(a)",
           "prompt": "How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 20 − (−3). Type the number of degrees.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at 20, on the right side of zero.",
+            "INT-8.04/s2": "You took away a negative, −3, so you moved right.",
+            "INT-8.04/s3": "You counted 3 jumps along the line.",
+            "INT-8.04/s4": "You landed on 23 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -856,6 +928,12 @@
           "label": "(b)",
           "prompt": "Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at −3, on the left side of zero.",
+            "INT-8.04/s2": "You took away 23, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 23 jumps along the line.",
+            "INT-8.04/s4": "You landed on −26 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -934,6 +1012,12 @@
           "label": "(a)",
           "prompt": "How many floors higher is floor 3 than floor −5? Work out 3 − (−5). Type the number of floors.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at 3, on the right side of zero.",
+            "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+            "INT-8.04/s3": "You counted 5 jumps along the line.",
+            "INT-8.04/s4": "You landed on 8 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -982,6 +1066,12 @@
           "label": "(b)",
           "prompt": "A lift starts on floor 1 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at 1, on the right side of zero.",
+            "INT-8.04/s2": "You took away 8, a positive, so you moved left.",
+            "INT-8.04/s3": "You counted 8 jumps along the line.",
+            "INT-8.04/s4": "You landed on −7 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1048,6 +1138,12 @@
           "label": "(a)",
           "prompt": "The shop takes away a debt of KSh 50 from her. Work out (−40) − (−50) to find her new money position. Type it as an integer, without the units.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+            "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
+            "INT-8.04/s3": "You counted 50 jumps along the line.",
+            "INT-8.04/s4": "You landed on 10 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1109,6 +1205,12 @@
           "label": "(b)",
           "prompt": "Then a friend takes away another debt of KSh 30. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
           "marks": 2,
+          "why": {
+            "INT-8.04/s1": "You put the dot at 10, on the right side of zero.",
+            "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+            "INT-8.04/s3": "You counted 30 jumps along the line.",
+            "INT-8.04/s4": "You landed on 40 and read its sign there."
+          },
           "answer": {
             "value": {
               "t": "rat",

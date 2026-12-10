@@ -3,12 +3,12 @@ Family: Powers and roots (POW) · Level 9.08 · Hard prerequisites: FRAC-8.01 (r
 **Why this node:** a negative index means "flip": a⁻ⁿ = 1/aⁿ. It comes from the divide law when the top index is smaller than the bottom one (2² ÷ 2⁵ = 2⁻³). The famous wrong answer is a negative number (2⁻³ = −8). It feeds powers of 10 and logarithms (9.10). Not checked against the KICD design; flagged as Innodems-unchecked.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.08/s1 | Find the base the negative index belongs to (only the part directly before it) | stay (POW-9.08) |
-| POW-9.08/s2 | Flip it: write 1 over the base and make the index positive (a⁻ⁿ = 1/aⁿ) | FRAC-8.01 |
-| POW-9.08/s3 | Work out the power on the bottom (aⁿ means n copies of a, not a × n) | POW-9.03 |
-| POW-9.08/s4 | Multiply any number in front by the fraction, then simplify | FRAC-7.04 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.08/s1 | Find the base the negative index belongs to (only the part directly before it) | stay (POW-9.08) | You found the base the minus index belonged to. |
+| POW-9.08/s2 | Flip it: write 1 over the base and make the index positive (a⁻ⁿ = 1/aⁿ) | FRAC-8.01 | You flipped it to 1 over the base and made the index positive. |
+| POW-9.08/s3 | Work out the power on the bottom (aⁿ means n copies of a, not a × n) | POW-9.03 | You worked out the power on the bottom by multiplying copies. |
+| POW-9.08/s4 | Multiply any number in front by the fraction, then simplify | FRAC-7.04 | You multiplied the number in front by the fraction, then simplified. |
 
 ## I do
 **Example A (plain): 2⁻³**

@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.05 · Hard prerequisites: POW-9.03 (wr
 **Why this node:** the twin of the multiply law (9.04): same base on top and bottom, and the indices are subtracted, top minus bottom. The famous wrong answers are adding the indices (the 9.04 law used by habit) and dividing them (a⁶ ÷ a² = a³). It feeds the zero index (9.07) and negative indices (9.08).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.05/s1 | Check the bases are the same | stay (POW-9.05) |
-| POW-9.05/s2 | Subtract the indices: top index minus bottom index (a letter on its own has index 1) | POW-9.03 |
-| POW-9.05/s3 | Keep the base. Divide any numbers in front. | ROOT-whole-numbers-divide |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.05/s1 | Check the bases are the same | stay (POW-9.05) | You checked that both bases were the same first. |
+| POW-9.05/s2 | Subtract the indices: top index minus bottom index (a letter on its own has index 1) | POW-9.03 | You subtracted the indices, because dividing cancels the bottom copies. |
+| POW-9.05/s3 | Keep the base. Divide any numbers in front. | ROOT-whole-numbers-divide | You kept the base, because cancelling never changes the base. |
 
 ## I do
 **Example A (plain): 2⁷ ÷ 2³**

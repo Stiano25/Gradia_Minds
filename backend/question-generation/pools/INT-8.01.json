@@ -78,6 +78,10 @@
         {
           "label": null,
           "prompt": "Imagine Zawadi has KSh 60 and owes Wekesa KSh 70. Her money position is the money she has minus the money she owes. Write it as an integer. Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 70 − 60 = 10.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -153,6 +157,10 @@
         {
           "label": null,
           "prompt": "The ground floor is 0. Floors below it have a minus sign. A lift starts on floor 2 and goes down 4 floors. Which floor does it stop at? Write it as an integer.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 2 = 2.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −2."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -228,6 +236,10 @@
         {
           "label": null,
           "prompt": "Imagine the temperature at dawn in Nakuru is 4 °C and it falls by 5 degrees. Represent the new temperature using a positive or negative number. Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 5 − 4 = 1.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −1."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -305,6 +317,10 @@
         {
           "label": null,
           "prompt": "Imagine Zawadi has KSh 90 in her purse and owes Mwangi KSh 60. What number shows her money position? Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
+            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 30."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -381,6 +397,10 @@
         {
           "label": null,
           "prompt": "A tower has floors above the ground and basements below it. The ground floor is 0. A lift starts on floor 7 and goes down 11 floors. Write the floor where it stops as an integer.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 11 − 7 = 4.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −4."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -457,6 +477,10 @@
         {
           "label": null,
           "prompt": "Imagine Wanjiru, a hawker, sold goods worth KSh 280 today. She owes her supplier KSh 380. Her position is what she has minus what she owes. Write her position as an integer. Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 380 − 280 = 100.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −100."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -533,6 +557,10 @@
         {
           "label": null,
           "prompt": "Imagine Wanjiku is on a boat 3 m above sea level. She then dives down 13 m. Represent her new position, compared with sea level, using a positive or negative number. Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 13 − 3 = 10.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −10."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -608,6 +636,10 @@
         {
           "label": null,
           "prompt": "Imagine the temperature on Mt Kenya at sunset is 5 °C. By morning it has fallen by 12 degrees. What number shows the morning temperature? Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 12 − 5 = 7.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −7."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -684,6 +716,10 @@
         {
           "label": null,
           "prompt": "Imagine Zawadi's mobile-money account shows KSh 50. She sends KSh 90, so the account is overdrawn. The balance is what she had minus what she sent. Write the balance as an integer. Leave out the units when you type.",
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 50 = 40.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −40."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -763,6 +799,10 @@
           "label": "(a)",
           "prompt": "Write Wanjiru's money position as an integer. Leave out the units when you type.",
           "marks": 2,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 140 − 70 = 70.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −70."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -823,6 +863,10 @@
           "label": "(b)",
           "prompt": "Imagine Otieno owes KSh 60 and has no money. Write his money position as an integer.",
           "marks": 1,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 60 − 0 = 60.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −60."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -870,6 +914,10 @@
           "label": "(c)",
           "prompt": "By how many shillings is Wanjiru's position lower than Otieno's? Use your answers to (a) and (b).",
           "marks": 1,
+          "why": {
+            "INT-8.01/s2": "You found the gap between the two positions: 70 − 60 = 10.",
+            "INT-8.01/s3": "Both positions were below zero, but the gap between them was positive."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -950,6 +998,10 @@
           "label": "(a)",
           "prompt": "Write her money position as an integer. Leave out the units when you type.",
           "marks": 2,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 170 − 90 = 80.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −80."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1010,6 +1062,10 @@
           "label": "(b)",
           "prompt": "The next day customers pay her KSh 90. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).",
           "marks": 2,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 80 = 10.",
+            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 10."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1089,6 +1145,10 @@
           "label": "(a)",
           "prompt": "Write the midnight temperature as a positive or negative number. Leave out the units when you type.",
           "marks": 2,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 9 − 4 = 5.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −5."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1149,6 +1209,10 @@
           "label": "(b)",
           "prompt": "By noon the next day it has warmed up by 8 degrees from the midnight temperature in (a). Write the noon temperature as a positive or negative number. Use your answer to (a).",
           "marks": 2,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 8 − 5 = 3.",
+            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1229,6 +1293,10 @@
           "label": "(a)",
           "prompt": "Write the floor where the lift stops as an integer.",
           "marks": 1,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 7 − 4 = 3.",
+            "INT-8.01/s3": "It was below zero, so you gave that size a minus sign: −3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1289,6 +1357,10 @@
           "label": "(b)",
           "prompt": "Kamau then goes up 4 floors from the floor in (a). Write the floor he reaches as an integer. Use your answer to (a).",
           "marks": 2,
+          "why": {
+            "INT-8.01/s2": "You took the smaller amount from the bigger: 4 − 3 = 1.",
+            "INT-8.01/s3": "It was above zero, so that size kept a plus sign: 1."
+          },
           "answer": {
             "value": {
               "t": "rat",

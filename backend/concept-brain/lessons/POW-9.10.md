@@ -3,11 +3,11 @@ Family: Powers and roots (POW) · Level 9.10 · Hard prerequisites: POW-9.03 (wr
 **Why this node:** the common logarithm of a power of 10 is its index: log 1000 = 3 because 1000 = 10³. Numbers below 1 give negative logs (log 0.001 = −3). The famous wrong answers are counting digits instead of zeros, and losing the minus sign. The Grade 9 course stops at powers of 10, so there are no log laws or log tables here. Not checked against the KICD design; flagged as Innodems-unchecked.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| POW-9.10/s1 | Write the number as a power of 10 (a number below 1 gives a negative index) | POW-9.08 |
-| POW-9.10/s2 | The log is the index: log of 10ⁿ is n (log asks "10 to what power gives this number?") | stay (POW-9.10) |
-| POW-9.10/s3 | If the question has several logs, find each log first, then add or subtract the answers | INT-9.01 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| POW-9.10/s1 | Write the number as a power of 10 (a number below 1 gives a negative index) | POW-9.08 | You wrote the number as a power of ten first. |
+| POW-9.10/s2 | The log is the index: log of 10ⁿ is n (log asks "10 to what power gives this number?") | stay (POW-9.10) | You read the index off as the log, not the number. |
+| POW-9.10/s3 | If the question has several logs, find each log first, then add or subtract the answers | INT-9.01 | You found each log first, then added or subtracted them. |
 
 ## I do
 **Example A (plain): log 1000**

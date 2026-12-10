@@ -12,6 +12,23 @@ const mn = (x) => (x < 0 ? `−${-x}` : `${x}`);
 const br = (x) => (x < 0 ? `(−${-x})` : `${x}`);
 const walk = (x, y) => { let p = x; for (let i = 0; i < abs(y); i++) p += y > 0 ? -1 : 1; return p; };
 
+// Number-filled why lines for the four steps, from the two numbers in the question.
+// Taking away a positive moves left; taking away a negative moves right.
+const whyDiff = (x, y) => {
+  const ans = x - y;
+  const out = {
+    [S(1)]: `You put the dot at ${mn(x)}, on the ${x < 0 ? 'left' : 'right'} side of zero.`,
+  };
+  if (y !== 0) {
+    out[S(2)] = y > 0
+      ? `You took away ${y}, a positive, so you moved left.`
+      : `You took away a negative, ${mn(y)}, so you moved right.`;
+    out[S(3)] = `You counted ${abs(y)} jump${abs(y) === 1 ? '' : 's'} along the line.`;
+  }
+  out[S(4)] = `You landed on ${mn(ans)} and read its sign there.`;
+  return out;
+};
+
 // wrong answers for x - y, tried in the order given
 function wrongs(x, y, order) {
   const ans = x - y;
@@ -32,7 +49,7 @@ function wrongs(x, y, order) {
   if (out.length < 2) throw new Error('too few distractors');
   return out;
 }
-const part = (x, y, prompt, order, extra = {}) => ({ ...extra, prompt, answer: rat(x - y), check: rat(walk(x, y)), distractors: wrongs(x, y, order) });
+const part = (x, y, prompt, order, extra = {}) => ({ ...extra, prompt, answer: rat(x - y), check: rat(walk(x, y)), distractors: wrongs(x, y, order), why: whyDiff(x, y) });
 
 export default {
   nodeId: N,
