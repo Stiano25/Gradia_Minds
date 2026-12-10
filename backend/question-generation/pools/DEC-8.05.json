@@ -77,6 +77,12 @@
         {
           "label": null,
           "prompt": "Round 3.289 to 2 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 3.",
+            "DEC-8.05/s2": "You counted 2 figures from that 3 and kept 3.2.",
+            "DEC-8.05/s3": "The next figure 8 is 5 or more, so 3.2 went up to 3.3.",
+            "DEC-8.05/s4": "You kept the place value, so 3.3 still has 2 figures."
+          },
           "round": {
             "nearest": 0.1
           },
@@ -157,6 +163,12 @@
         {
           "label": null,
           "prompt": "Give 0.08669 correct to 2 s.f.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 8.",
+            "DEC-8.05/s2": "You counted 2 figures from that 8 and kept 0.086.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 0.086 went up to 0.087.",
+            "DEC-8.05/s4": "You kept the place value, so 0.087 still has 2 figures."
+          },
           "round": {
             "nearest": 0.001
           },
@@ -236,6 +248,12 @@
         {
           "label": null,
           "prompt": "Write 2.9264 correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 2.",
+            "DEC-8.05/s2": "You counted 3 figures from that 2 and kept 2.92.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 2.92 went up to 2.93.",
+            "DEC-8.05/s4": "You kept the place value, so 2.93 still has 3 figures."
+          },
           "round": {
             "nearest": 0.01
           },
@@ -316,6 +334,12 @@
         {
           "label": null,
           "prompt": "Write the width to 2 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 6.",
+            "DEC-8.05/s2": "You counted 2 figures from that 6 and kept 0.0061.",
+            "DEC-8.05/s3": "The next figure 9 is 5 or more, so 0.0061 went up to 0.0062.",
+            "DEC-8.05/s4": "You kept the place value, so 0.0062 still has 2 figures."
+          },
           "round": {
             "nearest": 0.0001
           },
@@ -395,6 +419,12 @@
         {
           "label": null,
           "prompt": "Write 94.4826 correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 9.",
+            "DEC-8.05/s2": "You counted 3 figures from that 9 and kept 94.4.",
+            "DEC-8.05/s3": "The next figure 8 is 5 or more, so 94.4 went up to 94.5.",
+            "DEC-8.05/s4": "You kept the place value, so 94.5 still has 3 figures."
+          },
           "round": {
             "nearest": 0.1
           },
@@ -475,6 +505,12 @@
         {
           "label": null,
           "prompt": "Write 43870 correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 4.",
+            "DEC-8.05/s2": "You counted 3 figures from that 4 and kept 43800.",
+            "DEC-8.05/s3": "The next figure 7 is 5 or more, so 43800 went up to 43900.",
+            "DEC-8.05/s4": "You kept the place value, so 43900 still has 3 figures."
+          },
           "round": {
             "nearest": 100
           },
@@ -555,6 +591,12 @@
         {
           "label": null,
           "prompt": "Write the amount correct to 2 s.f.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 2.",
+            "DEC-8.05/s2": "You counted 2 figures from that 2 and kept 280000.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 280000 went up to 290000.",
+            "DEC-8.05/s4": "You kept the place value, so 290000 still has 2 figures."
+          },
           "round": {
             "nearest": 10000
           },
@@ -635,6 +677,12 @@
         {
           "label": null,
           "prompt": "Write the time correct to 3 significant figures.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 4.",
+            "DEC-8.05/s2": "You counted 3 figures from that 4 and kept 0.0405.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 0.0405 went up to 0.0406.",
+            "DEC-8.05/s4": "You kept the place value, so 0.0406 still has 3 figures."
+          },
           "round": {
             "nearest": 0.0001
           },
@@ -714,6 +762,12 @@
         {
           "label": null,
           "prompt": "Give the volume to 2 s.f.",
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 9.",
+            "DEC-8.05/s2": "You counted 2 figures from that 9 and kept 9.8.",
+            "DEC-8.05/s3": "The next figure 9 is 5 or more, so 9.8 went up to 9.9.",
+            "DEC-8.05/s4": "You kept the place value, so 9.9 still has 2 figures."
+          },
           "round": {
             "nearest": 0.1
           },
@@ -782,6 +836,12 @@
           "label": "(a)",
           "prompt": "Write the length correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 5.",
+            "DEC-8.05/s2": "You counted 3 figures from that 5 and kept 5.64.",
+            "DEC-8.05/s3": "The next figure 7 is 5 or more, so 5.64 went up to 5.65.",
+            "DEC-8.05/s4": "You kept the place value, so 5.65 still has 3 figures."
+          },
           "round": {
             "nearest": 0.01
           },
@@ -908,6 +968,12 @@
           "label": "(c)",
           "prompt": "Write your answer to (b) correct to 2 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 1.",
+            "DEC-8.05/s2": "You counted 2 figures from that 1 and kept 11.",
+            "DEC-8.05/s3": "The next figure 3 is 4 or less, so 11 stayed as it was.",
+            "DEC-8.05/s4": "You kept the place value, so 11 still has 2 figures."
+          },
           "round": {
             "nearest": 1
           },
@@ -977,6 +1043,12 @@
           "label": "(a)",
           "prompt": "Write the number correct to 2 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 5.",
+            "DEC-8.05/s2": "You counted 2 figures from that 5 and kept 51000.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 51000 went up to 52000.",
+            "DEC-8.05/s4": "You kept the place value, so 52000 still has 2 figures."
+          },
           "round": {
             "nearest": 1000
           },
@@ -1042,6 +1114,12 @@
           "label": "(b)",
           "prompt": "Write the same number correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 5.",
+            "DEC-8.05/s2": "You counted 3 figures from that 5 and kept 51600.",
+            "DEC-8.05/s3": "The next figure 6 is 5 or more, so 51600 went up to 51700.",
+            "DEC-8.05/s4": "You kept the place value, so 51700 still has 3 figures."
+          },
           "round": {
             "nearest": 100
           },
@@ -1124,6 +1202,12 @@
           "label": "(a)",
           "prompt": "Write the amount correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 7.",
+            "DEC-8.05/s2": "You counted 3 figures from that 7 and kept 778000.",
+            "DEC-8.05/s3": "The next figure 5 is 5 or more, so 778000 went up to 779000.",
+            "DEC-8.05/s4": "You kept the place value, so 779000 still has 3 figures."
+          },
           "round": {
             "nearest": 1000
           },
@@ -1189,6 +1273,12 @@
           "label": "(b)",
           "prompt": "Hence write your answer to (a) to 1 significant figure.",
           "marks": 2,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 7.",
+            "DEC-8.05/s2": "You counted 1 figure from that 7 and kept 700000.",
+            "DEC-8.05/s3": "The next figure 7 is 5 or more, so 700000 went up to 800000.",
+            "DEC-8.05/s4": "You kept the place value, so 800000 still has 1 figure."
+          },
           "round": {
             "nearest": 100000
           },
@@ -1271,6 +1361,12 @@
           "label": "(a)",
           "prompt": "Write the mass correct to 3 significant figures.",
           "marks": 1,
+          "why": {
+            "DEC-8.05/s1": "The first figure that is not zero was the 9.",
+            "DEC-8.05/s2": "You counted 3 figures from that 9 and kept 0.00976.",
+            "DEC-8.05/s3": "The next figure 8 is 5 or more, so 0.00976 went up to 0.00977.",
+            "DEC-8.05/s4": "You kept the place value, so 0.00977 still has 3 figures."
+          },
           "round": {
             "nearest": 0.00001
           },

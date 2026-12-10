@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 7.4 · Hard prerequisites: DEC-7.01 (place value
 **Why this node:** divide as in long division, with the point in the answer straight above the point in the number. The famous wrong answers are a misplaced point (7.56 ÷ 4 = 18.9 or 189) and dividing the whole and decimal parts separately (1.14). It feeds dividing by a decimal (7.05) and changing fractions to decimals (8.01).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-7.04/s1 | Put the point in the answer straight above the point in the number | DEC-7.01 |
-| DEC-7.04/s2 | Divide digit by digit as in long division, bringing down every digit (a zero holds a place) | ROOT-long-division |
-| DEC-7.04/s3 | If a remainder is left, write zeros after the last digit and keep dividing | WHL-7.04 |
-| DEC-7.04/s4 | Sense check: multiply your answer by the divisor | stay (DEC-7.04) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-7.04/s1 | Put the point in the answer straight above the point in the number | DEC-7.01 | You put the point in the answer straight above the point. |
+| DEC-7.04/s2 | Divide digit by digit as in long division, bringing down every digit (a zero holds a place) | ROOT-long-division | You divided digit by digit and brought down every digit. |
+| DEC-7.04/s3 | If a remainder is left, write zeros after the last digit and keep dividing | WHL-7.04 | You wrote zeros after the last digit and carried on dividing. |
+| DEC-7.04/s4 | Sense check: multiply your answer by the divisor | stay (DEC-7.04) | You multiplied your answer by the divisor to check it. |
 
 ## I do
 **Example A: 8.4 ÷ 3**

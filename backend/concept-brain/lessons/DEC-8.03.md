@@ -5,12 +5,12 @@ Family: Decimals (DEC) · Level 8.03 · Hard prerequisites: DEC-8.02 (fraction t
 **Notation used in this lesson.** Brackets hold the repeating digits: 0.(3) = 0.333..., 0.1(6) = 0.1666..., 0.(45) = 0.4545... In sums the exact fraction is used (1/3 for 0.(3)).
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.03/s1 | Write x = the decimal and count the digits in the repeating block | DEC-8.02 |
-| DEC-8.03/s2 | Multiply x by 10 (one-digit block) or 100 (two-digit block) so the repeats line up. If digits come before the repeat, first multiply so the repeat starts just after the point | DEC-7.01 |
-| DEC-8.03/s3 | Subtract the smaller line from the bigger line: the endless tail cancels | ROOT-decimals-add-and-subtract |
-| DEC-8.03/s4 | Solve for x and simplify | LINEQ-7.02 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.03/s1 | Write x = the decimal and count the digits in the repeating block | DEC-8.02 | You called the decimal x and counted the digits in the repeat. |
+| DEC-8.03/s2 | Multiply x by 10 (one-digit block) or 100 (two-digit block) so the repeats line up. If digits come before the repeat, first multiply so the repeat starts just after the point | DEC-7.01 | You multiplied by 10 or 100 so the repeats lined up. |
+| DEC-8.03/s3 | Subtract the smaller line from the bigger line: the endless tail cancels | ROOT-decimals-add-and-subtract | You subtracted the two lines, so the endless tail cancelled out. |
+| DEC-8.03/s4 | Solve for x and simplify | LINEQ-7.02 | You solved for x and simplified the fraction. |
 
 ## I do
 **Example A (plain): Write 0.(7) as a fraction.**

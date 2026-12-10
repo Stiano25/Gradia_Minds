@@ -67,6 +67,29 @@ function cutAt(n, p, k) {
   return { m: n < 0 ? -m : m, k };
 }
 
+// Number-filled why lines for the four steps, worked out from the question's own number.
+// `cut` is the number written with only the kept digits (3.24), `ans` is the rounded answer (3.25),
+// and `decider` is the single digit just after the kept places.
+// A trailing zero after the point is dropped, so 43.70 reads as 43.7: the same as the answer the player shows.
+const show = (m, k) => dec(m, k).replace(/\.(\d*?)0+$/, '.$1').replace(/\.$/, '');
+function dpWhy(n, p, k) {
+  const s = digitsOf(Math.abs(n), p);
+  const drop = p - k;
+  const cut = dec(Number(s.slice(0, s.length - drop)), k);
+  const ans = show(roundAt(n, p, k).m, k);
+  const decider = s[s.length - drop];
+  const places = `${k} place${k === 1 ? '' : 's'}`;
+  const after = k === 1 ? 'that place' : 'those places';
+  return {
+    [S(1)]: `You kept ${places} after the point and wrote ${cut}.`,
+    [S(2)]: `You looked at the ${decider} only, the digit just after ${after}.`,
+    [S(3)]: Number(decider) >= 5
+      ? `The decider ${decider} is 5 or more, so ${cut} went up to ${ans}.`
+      : `The decider ${decider} is 4 or less, so ${cut} stayed as it was.`,
+    [S(4)]: `You dropped the digits after ${after}, so the answer is ${ans}.`,
+  };
+}
+
 
 // ---- the named mistakes of this node, each computed from the question's own number ----
 function wrongDp(n, p, k) {
@@ -98,6 +121,8 @@ function dpPart(n, p, k, prompt, order, extra = {}) {
     exact: Number(dec(n, p)),
     answer,
     check: rv(roundByCarry(n, p, k).m, k),
+    // A "Hence ..." part carries on from the rounding above, so it keeps the step lines only.
+    ...(/\bHence\b/.test(prompt) ? {} : { why: dpWhy(n, p, k) }),
     distractors: take(answer, order.map((id) => wrongDp(n, p, k)[id])),
   };
 }

@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 7.1 · Hard prerequisites: ROOT-decimals-to-hund
 **Why this node:** place value names the column a digit sits in, and total value is the digit times that column. The famous wrong answers are skipping a zero (7 in 4.0753 is called 0.7), counting places from the wrong end, and giving the digit itself. It feeds every other decimal node, rounding and standard form.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-7.01/s1 | Write the column names after the point: tenths, hundredths, thousandths, ten-thousandths | ROOT-decimals-to-hundredths |
-| DEC-7.01/s2 | Count from the point (left to right) to the digit, including zeros | stay (DEC-7.01) |
-| DEC-7.01/s3 | Total value = the digit × the value of its column | ROOT-multiplication-facts |
-| DEC-7.01/s4 | Sense check: the first place after the point is the biggest | stay (DEC-7.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-7.01/s1 | Write the column names after the point: tenths, hundredths, thousandths, ten-thousandths | ROOT-decimals-to-hundredths | You named the columns after the point, in order from the point. |
+| DEC-7.01/s2 | Count from the point (left to right) to the digit, including zeros | stay (DEC-7.01) | You counted from the point to the digit, counting the zeros too. |
+| DEC-7.01/s3 | Total value = the digit × the value of its column | ROOT-multiplication-facts | You multiplied the digit by the value of its column. |
+| DEC-7.01/s4 | Sense check: the first place after the point is the biggest | stay (DEC-7.01) | You checked the answer was the right size for its column. |
 
 ## I do
 **Example A: the total value of the digit 2 in 5.28**

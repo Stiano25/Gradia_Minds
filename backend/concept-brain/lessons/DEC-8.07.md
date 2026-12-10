@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level 8.07 · Hard prerequisites: DEC-7.03 (multiply d
 **Why this node:** several operations in one line, with decimals in every step. The famous wrong answer is working left to right (8.4 - 0.6 x 2.5 = 19.5), and the next most common is a misplaced point in the product. It brings real-life word questions with money, and feeds interest and bills nodes.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-8.07/s1 | Do the brackets first | stay (DEC-8.07) |
-| DEC-8.07/s2 | Then multiply and divide, left to right, using the decimal rules | DEC-7.03 |
-| DEC-8.07/s3 | Then add and subtract, left to right | DEC-7.01 |
-| DEC-8.07/s4 | Round only at the end, as asked, and sense-check by rounding | DEC-8.04 |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-8.07/s1 | Do the brackets first | stay (DEC-8.07) | You worked out the brackets before anything else. |
+| DEC-8.07/s2 | Then multiply and divide, left to right, using the decimal rules | DEC-7.03 | You multiplied and divided next, working left to right. |
+| DEC-8.07/s3 | Then add and subtract, left to right | DEC-7.01 | You added and subtracted last, working left to right. |
+| DEC-8.07/s4 | Round only at the end, as asked, and sense-check by rounding | DEC-8.04 | You rounded only at the end, as the question asked. |
 
 ## I do
 **Example A (plain): Work out 3.6 + 2.4 ÷ 0.4**

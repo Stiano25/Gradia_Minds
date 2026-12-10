@@ -77,6 +77,30 @@ function cutAt(n, p, k) {
   return { m: n < 0 ? -m : m, k };
 }
 
+// Number-filled why lines for the four steps, worked out from the question's own number.
+// `fig` is the first figure that is not zero, `kept` is the number written with only the kept
+// figures (4500000) and `ans` is the answer with the same figures and the zeros filled in (4600000).
+function sigWhy(n0, p0, sf) {
+  const n = p0 < 0 ? n0 * pow10(-p0) : n0;   // a whole number to tens or hundreds: write it out first
+  const p = p0 < 0 ? 0 : p0;
+  const s = digitsOf(Math.abs(n), p);
+  const e = firstFigPow(n, p);
+  const k = sf - 1 - e;
+  const drop = p - k;
+  const fig = s[s.length - p - 1 - e];
+  const kept = dec(Number(s.slice(0, s.length - drop)), k);
+  const ans = dec(roundAt(n, p, k).m, k).replace(/\.(\d*?)0+$/, '.$1').replace(/\.$/, '');
+  const decider = s[s.length - drop];
+  return {
+    [S(1)]: `The first figure that is not zero was the ${fig}.`,
+    [S(2)]: `You counted ${sf} figure${sf === 1 ? '' : 's'} from that ${fig} and kept ${kept}.`,
+    [S(3)]: Number(decider) >= 5
+      ? `The next figure ${decider} is 5 or more, so ${kept} went up to ${ans}.`
+      : `The next figure ${decider} is 4 or less, so ${kept} stayed as it was.`,
+    [S(4)]: `You kept the place value, so ${ans} still has ${sf} figure${sf === 1 ? '' : 's'}.`,
+  };
+}
+
 // ---- the named mistakes of this node, each computed from the question's own number ----
 // k is the decimal place the wanted figure falls on, so k + 1 - sf is the place of the first figure.
 function wrongSig(n, p, k, sf) {
@@ -106,6 +130,10 @@ function sigPart(n, p, sf, prompt, order, extra = {}) {
     exact: valueOf(n, p),
     answer,
     check: rv(roundByCarry(n, p, k).m, k),
+    // A "Hence ..." part carries on from the rounding above, so it keeps the step lines only.
+    // The exception is a "Hence ..." part that counts significant figures of its own answer
+    // ("Hence write your answer to (a) to 1 s.f."): that is a fresh rounding, so the lines are filled.
+    ...(/\bHence\b/.test(prompt) && !/\bsignificant figures?\b/.test(prompt) ? {} : { why: sigWhy(n, p, sf) }),
     distractors: take(answer, order.map((id) => wrongSig(n, p, k, sf)[id])),
   };
 }

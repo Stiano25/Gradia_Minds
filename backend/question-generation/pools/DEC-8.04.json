@@ -77,6 +77,12 @@
         {
           "label": null,
           "prompt": "Round 8.874 to 1 decimal place.",
+          "why": {
+            "DEC-8.04/s1": "You kept 1 place after the point and wrote 8.8.",
+            "DEC-8.04/s2": "You looked at the 7 only, the digit just after that place.",
+            "DEC-8.04/s3": "The decider 7 is 5 or more, so 8.8 went up to 8.9.",
+            "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 8.9."
+          },
           "round": {
             "places": 1
           },
@@ -157,6 +163,12 @@
         {
           "label": null,
           "prompt": "Round off 3.5234 to 2 decimal places.",
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 3.52.",
+            "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 3 is 4 or less, so 3.52 stayed as it was.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 3.52."
+          },
           "round": {
             "places": 2
           },
@@ -237,6 +249,12 @@
         {
           "label": null,
           "prompt": "Give 8.126 correct to 2 d.p.",
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 8.12.",
+            "DEC-8.04/s2": "You looked at the 6 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 6 is 5 or more, so 8.12 went up to 8.13.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 8.13."
+          },
           "round": {
             "places": 2
           },
@@ -317,6 +335,12 @@
         {
           "label": null,
           "prompt": "Write the bill to the nearest cent.",
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 160.55.",
+            "DEC-8.04/s2": "You looked at the 3 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 3 is 4 or less, so 160.55 stayed as it was.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 160.55."
+          },
           "round": {
             "places": 2
           },
@@ -397,6 +421,12 @@
         {
           "label": null,
           "prompt": "Round 83.6199 to 2 decimal places.",
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 83.61.",
+            "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 9 is 5 or more, so 83.61 went up to 83.62.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 83.62."
+          },
           "round": {
             "places": 2
           },
@@ -477,6 +507,12 @@
         {
           "label": null,
           "prompt": "Give the time to 1 d.p.",
+          "why": {
+            "DEC-8.04/s1": "You kept 1 place after the point and wrote 2.6.",
+            "DEC-8.04/s2": "You looked at the 8 only, the digit just after that place.",
+            "DEC-8.04/s3": "The decider 8 is 5 or more, so 2.6 went up to 2.7.",
+            "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 2.7."
+          },
           "round": {
             "places": 1
           },
@@ -557,6 +593,12 @@
         {
           "label": null,
           "prompt": "Write 12.697 to the nearest hundredth.",
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 12.69.",
+            "DEC-8.04/s2": "You looked at the 7 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 7 is 5 or more, so 12.69 went up to 12.7.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 12.7."
+          },
           "round": {
             "places": 2
           },
@@ -637,6 +679,12 @@
         {
           "label": null,
           "prompt": "Give 9.55893 correct to 3 decimal places.",
+          "why": {
+            "DEC-8.04/s1": "You kept 3 places after the point and wrote 9.558.",
+            "DEC-8.04/s2": "You looked at the 9 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 9 is 5 or more, so 9.558 went up to 9.559.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 9.559."
+          },
           "round": {
             "places": 3
           },
@@ -717,6 +765,12 @@
         {
           "label": null,
           "prompt": "Round the distance to 1 decimal place.",
+          "why": {
+            "DEC-8.04/s1": "You kept 1 place after the point and wrote 87.7.",
+            "DEC-8.04/s2": "You looked at the 3 only, the digit just after that place.",
+            "DEC-8.04/s3": "The decider 3 is 4 or less, so 87.7 stayed as it was.",
+            "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 87.7."
+          },
           "round": {
             "places": 1
           },
@@ -785,6 +839,12 @@
           "label": "(a)",
           "prompt": "Write the price correct to 2 decimal places.",
           "marks": 1,
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 92.23.",
+            "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 8 is 5 or more, so 92.23 went up to 92.24.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 92.24."
+          },
           "round": {
             "places": 2
           },
@@ -993,6 +1053,12 @@
           "label": "(a)",
           "prompt": "Round the number to 1 decimal place.",
           "marks": 1,
+          "why": {
+            "DEC-8.04/s1": "You kept 1 place after the point and wrote 75.4.",
+            "DEC-8.04/s2": "You looked at the 5 only, the digit just after that place.",
+            "DEC-8.04/s3": "The decider 5 is 5 or more, so 75.4 went up to 75.5.",
+            "DEC-8.04/s4": "You dropped the digits after that place, so the answer is 75.5."
+          },
           "round": {
             "places": 1
           },
@@ -1136,6 +1202,12 @@
           "label": "(a)",
           "prompt": "Write the bill to the nearest cent.",
           "marks": 1,
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 866.24.",
+            "DEC-8.04/s2": "You looked at the 2 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 2 is 4 or less, so 866.24 stayed as it was.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 866.24."
+          },
           "round": {
             "places": 2
           },
@@ -1279,6 +1351,12 @@
           "label": "(a)",
           "prompt": "Write the mass to 2 decimal places.",
           "marks": 1,
+          "why": {
+            "DEC-8.04/s1": "You kept 2 places after the point and wrote 43.69.",
+            "DEC-8.04/s2": "You looked at the 8 only, the digit just after those places.",
+            "DEC-8.04/s3": "The decider 8 is 5 or more, so 43.69 went up to 43.7.",
+            "DEC-8.04/s4": "You dropped the digits after those places, so the answer is 43.7."
+          },
           "round": {
             "places": 2
           },

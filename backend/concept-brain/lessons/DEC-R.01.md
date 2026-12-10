@@ -3,12 +3,12 @@ Family: Decimals (DEC) · Level R.1 · Hard prerequisites: none (refresher) · B
 **Why this node:** this is a Grade 6 refresher. The digits never change, only their place value does. The famous wrong answers are "just add zeros after the point" (6.7 × 100 = 6.700) and moving the point the wrong number of places. It feeds unit changes (cm, m, km, g, kg) and standard form.
 
 ## Step boxes
-| ID | Step the learner types | If this step fails, step down to |
-|---|---|---|
-| DEC-R.01/s1 | Count the zeros in 10, 100 or 1000 | ROOT-place-value-of-4-6-digit-numbers |
-| DEC-R.01/s2 | To multiply, move the point that many places to the right (fill gaps with zeros) | ROOT-decimals-to-hundredths |
-| DEC-R.01/s3 | To divide, move the point that many places to the left | ROOT-decimals-to-hundredths |
-| DEC-R.01/s4 | Sense check: multiplying makes it bigger, dividing makes it smaller | stay (DEC-R.01) |
+| ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
+|---|---|---|---|
+| DEC-R.01/s1 | Count the zeros in 10, 100 or 1000 | ROOT-place-value-of-4-6-digit-numbers | You counted the zeros in 10, 100 or 1000. |
+| DEC-R.01/s2 | To multiply, move the point that many places to the right (fill gaps with zeros) | ROOT-decimals-to-hundredths | You moved the point right, filling the gaps with zeros. |
+| DEC-R.01/s3 | To divide, move the point that many places to the left | ROOT-decimals-to-hundredths | You moved the point left that many places to divide. |
+| DEC-R.01/s4 | Sense check: multiplying makes it bigger, dividing makes it smaller | stay (DEC-R.01) | You checked the answer grew for multiplying and shrank for dividing. |
 
 ## I do
 **Example A: 3.4 × 10**
