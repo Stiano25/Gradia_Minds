@@ -31,6 +31,7 @@ If a node has no lesson `.md` or no template, skip it and say so.
 - Assume the reader has just learned this. Use plain words and no jargon beyond the lesson's own terms.
 
 ## Hard rules
+- **Rounded decimals keep their zero.** Where an answer or a why line shows a rounded decimal (money, d.p., s.f.), write it with the asked number of places: 12.70, not 12.7. In a template set `dp` on the part and on each distractor (see `handover/log-trailing-zero-display.md` and `templates/DEC-8.04.js`). Never change the shown answer any other way.
 - **Git:** do not run `git checkout`, `switch`, `reset`, `clean`, `stash` or `pull`. The one exception is `git checkout -- <file>`, to restore files the export rewrote that are not these ten nodes.
 - **No commit or push.** Never write the word "claude".
 - **Do not change** `lib/engine.js`, `export-player.js`, the frontend, or any other node.
