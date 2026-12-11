@@ -6,8 +6,8 @@ import { rat } from '../lib/answers.js';
 const N = 'INT-8.01';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
-const GIRLS = ['Amina', 'Wanjiku', 'Akinyi', 'Njeri', 'Zawadi', 'Wanjiru'];
-const BOYS = ['Mwangi', 'Kamau', 'Otieno', 'Wekesa', 'Baraka'];
+const GIRLS = ['Esther', 'Mary', 'Sarah', 'Ruth', 'Faith', 'Grace'];
+const BOYS = ['John', 'Peter', 'David', 'James', 'Daniel'];
 
 const abs = Math.abs;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -47,7 +47,7 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'found the size but left off the minus sign', step: S(3), reveals: [N], feedback: 'Does Amina have more than she owes, or less? Which side of zero is that?' },
+    [M(1)]: { id: M(1), did: 'found the size but left off the minus sign', step: S(3), reveals: [N], feedback: 'Does Esther have more than she owes, or less? Which side of zero is that?' },
     [M(2)]: { id: M(2), did: 'added the two amounts instead of finding the gap', step: S(2), reveals: ['ROOT-whole-number-line-and-subtraction'], feedback: 'Her KSh 200 pays back part of the debt. How much is left to pay?' },
     [M(3)]: { id: M(3), did: 'added the amounts, then put a minus on the total', step: S(2), reveals: ['ROOT-whole-number-line-and-subtraction'], feedback: 'Her KSh 200 is not extra debt. It cancels part of it.' },
     [M(4)]: { id: M(4), did: 'used only the debt and forgot the money she has', step: S(2), reveals: [N], feedback: 'She has KSh 200 too. Use both amounts.' },

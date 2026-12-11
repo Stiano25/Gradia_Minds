@@ -4,8 +4,8 @@ import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.04';
 const M = (n) => `${N}/m${n}`;
-const GIRLS = ['Akinyi', 'Wanjiru', 'Njeri', 'Wanjiku'];
-const BOYS = ['Otieno', 'Kamau', 'Mutua', 'Kiprono'];
+const GIRLS = ['Sarah', 'Grace', 'Ruth', 'Mary'];
+const BOYS = ['David', 'Daniel', 'James', 'Peter'];
 const abs = (x) => Math.abs(x);
 
 // ---- independent route: evaluate the printed sum text ----

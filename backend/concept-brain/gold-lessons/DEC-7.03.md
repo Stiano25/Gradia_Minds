@@ -20,8 +20,8 @@ Family: Decimals (DEC) · Level 7.03 · Hard prerequisite: DEC-7.02 (multiply a 
 4. Sense check: 0.4 is less than 1, so the answer is less than 0.3. 0.12 fits.
 5. ~~1.2~~ (margin note: "Too big. A part of 0.3 can't be bigger than 0.3.")
 
-**Example B (word, colour marks): "Ribbon costs KES 12.50 per metre. Wanjiku buys 0.4 m. Find the cost."**
-- Marks, one at a time: "cost" circled (Asked), "KES 12.50 per metre" double underline (Rate), "0.4 m" solid underline (Given amount), "Wanjiku" and "Ribbon" greyed (Not useful).
+**Example B (word, colour marks): "Ribbon costs KES 12.50 per metre. Grace buys 0.4 m. Find the cost."**
+- Marks, one at a time: "cost" circled (Asked), "KES 12.50 per metre" double underline (Rate), "0.4 m" solid underline (Given amount), "Grace" and "Ribbon" greyed (Not useful).
 - Equation: 12.5 × 0.4
 - 125 × 4 = 500. Places: 1 + 1 = 2 → 5.00 = **KES 5**
 - Sense check: 12.5 × 0.4 is a bit less than half of 12.5, about 5. ✓

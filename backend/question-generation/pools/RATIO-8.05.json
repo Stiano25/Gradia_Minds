@@ -337,15 +337,15 @@
           5,
           2
         ],
-        "n1": "Wanjiku",
-        "n2": "Baraka",
+        "n1": "Mary",
+        "n2": "Peter",
         "T": 350
       },
       "stem": null,
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiku and Baraka share KSh 350 in the ratio 5 : 2. How much does each get? Type Wanjiku's share first. Leave out the units when you type.",
+          "prompt": "Imagine Mary and Peter share KSh 350 in the ratio 5 : 2. How much does each get? Type Mary's share first. Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
             "RATIO-8.05/s2": "You divided 350 by 7: one part is 50.",
@@ -762,15 +762,15 @@
           1,
           5
         ],
-        "n1": "Otieno",
-        "n2": "Akinyi",
+        "n1": "David",
+        "n2": "Sarah",
         "T": 780
       },
       "stem": null,
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Otieno and Akinyi share a prize of KSh 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
+          "prompt": "Imagine David and Sarah share a prize of KSh 780 in the ratio 1 : 5. Find the larger share. Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 1 + 5 = 6 parts.",
             "RATIO-8.05/s2": "You divided 780 by 6: one part is 130."
@@ -847,15 +847,15 @@
           7,
           4
         ],
-        "n1": "Wanjiru",
-        "n2": "Baraka",
+        "n1": "Grace",
+        "n2": "Peter",
         "T": 3300
       },
       "stem": null,
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Wanjiru and Baraka share a profit of KSh 3,300 in the ratio 7 : 4. How much more does Wanjiru get than Baraka? Leave out the units when you type.",
+          "prompt": "Imagine Grace and Peter share a profit of KSh 3,300 in the ratio 7 : 4. How much more does Grace get than Peter? Leave out the units when you type.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 7 + 4 = 11 parts.",
             "RATIO-8.05/s2": "You divided 3300 by 11: one part is 300."
@@ -1469,15 +1469,15 @@
           2,
           1
         ],
-        "n1": "Wanjiru",
-        "n2": "Otieno",
+        "n1": "Grace",
+        "n2": "David",
         "T": 180
       },
-      "stem": "Imagine Wanjiru and Otieno share 180 kg of maize in the ratio 2 : 1.",
+      "stem": "Imagine Grace and David share 180 kg of maize in the ratio 2 : 1.",
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Find each share. Type Wanjiru's share first. Leave out the units when you type.",
+          "prompt": "Find each share. Type Grace's share first. Leave out the units when you type.",
           "marks": 2,
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 2 + 1 = 3 parts.",
@@ -1591,7 +1591,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "How much more maize does Wanjiru get than Otieno? Leave out the units when you type.",
+          "prompt": "How much more maize does Grace get than David? Leave out the units when you type.",
           "marks": 1,
           "answer": {
             "value": {
@@ -1666,10 +1666,10 @@
           5,
           6
         ],
-        "name": "Wanjiku",
+        "name": "Mary",
         "T": 176
       },
-      "stem": "Imagine Wanjiku keeps goats and sheep. For every 5 goats there are 6 sheep. There are 176 animals altogether.",
+      "stem": "Imagine Mary keeps goats and sheep. For every 5 goats there are 6 sheep. There are 176 animals altogether.",
       "parts": [
         {
           "label": "(a)",

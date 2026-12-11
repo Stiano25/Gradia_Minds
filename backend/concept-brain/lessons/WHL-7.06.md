@@ -59,7 +59,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 "Is the number even or odd?", "State whether ... is an even or an odd number", "Write down the next even number", "Write the odd number just before ...", "Which of these is not an even number?", "wanted vs unwanted": "Pick the even numbers" and "Pick the numbers that are not even".
 
 ## Contexts
-- Kenya-ambitious: Imagine Wanjiru numbers 1 248 match tickets; tickets with even numbers go to the left gate, odd to the right gate.
+- Kenya-ambitious: Imagine Grace numbers 1 248 match tickets; tickets with even numbers go to the left gate, odd to the right gate.
 - World: house numbers in a street, even on one side and odd on the other.
 - Future/imagination: Imagine a robot that sorts crates on a space station by even and odd labels.
 

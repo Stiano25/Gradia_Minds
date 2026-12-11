@@ -640,9 +640,9 @@
       }
     },
     {
-      "instruction": "@point Is Brian right? [[Pick]] one.",
+      "instruction": "@point Is David right? [[Pick]] one.",
       "check": {
-        "question": "Brian wrote (−8) ÷ (−2) = −4.",
+        "question": "David wrote (−8) ÷ (−2) = −4.",
         "choices": [
           {
             "t": "Right",
@@ -4029,7 +4029,7 @@
       },
       {
         "id": "INT-9.03/f2-01",
-        "prompt": "Imagine 4 friends, including Njeri, share a debt of KSh 32 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends, including Ruth, share a debt of KSh 32 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-8",
         "accepted": [
@@ -4483,7 +4483,7 @@
       },
       {
         "id": "INT-9.03/f12-01",
-        "prompt": "Imagine 3 friends, including Wanjiku, share a debt of KSh 27 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends, including Mary, share a debt of KSh 27 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-9",
         "accepted": [
@@ -4689,7 +4689,7 @@
       },
       {
         "id": "INT-9.03/f16-01",
-        "prompt": "Imagine 5 friends, including Njeri, share a debt of KSh 25 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 5 friends, including Ruth, share a debt of KSh 25 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-5",
         "accepted": [
@@ -4791,7 +4791,7 @@
       },
       {
         "id": "INT-9.03/f18-01",
-        "prompt": "Imagine 4 friends, including Wanjiku, share a debt of KSh 24 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends, including Mary, share a debt of KSh 24 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-6",
         "accepted": [
@@ -4842,7 +4842,7 @@
       },
       {
         "id": "INT-9.03/f19-01",
-        "prompt": "Imagine 5 friends, including Wanjiru, share a debt of KSh 35 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 5 friends, including Grace, share a debt of KSh 35 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-7",
         "accepted": [
@@ -4995,7 +4995,7 @@
       },
       {
         "id": "INT-9.03/f22-01",
-        "prompt": "Imagine 4 friends, including Wanjiru, share a debt of KSh 20 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends, including Grace, share a debt of KSh 20 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-5",
         "accepted": [
@@ -5797,7 +5797,7 @@
       },
       {
         "id": "INT-9.03/f43-01",
-        "prompt": "Imagine 6 friends, including Wanjiku, share a debt of KSh 24 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 6 friends, including Mary, share a debt of KSh 24 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-4",
         "accepted": [
@@ -6197,7 +6197,7 @@
       },
       {
         "id": "INT-9.03/f53-01",
-        "prompt": "Imagine 6 friends, including Wanjiru, share a debt of KSh 42 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 6 friends, including Grace, share a debt of KSh 42 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-7",
         "accepted": [
@@ -6248,7 +6248,7 @@
       },
       {
         "id": "INT-9.03/f54-01",
-        "prompt": "Imagine 5 friends, including Wanjiku, share a debt of KSh 45 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 5 friends, including Mary, share a debt of KSh 45 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-9",
         "accepted": [
@@ -6399,7 +6399,7 @@
       },
       {
         "id": "INT-9.03/f59-01",
-        "prompt": "Imagine 3 friends, including Njeri, share a debt of KSh 12 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends, including Ruth, share a debt of KSh 12 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-4",
         "accepted": [
@@ -6450,7 +6450,7 @@
       },
       {
         "id": "INT-9.03/f60-01",
-        "prompt": "Imagine 5 friends, including Wanjiru, share a debt of KSh 40 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 5 friends, including Grace, share a debt of KSh 40 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-8",
         "accepted": [
@@ -6605,7 +6605,7 @@
       },
       {
         "id": "INT-9.03/f63-01",
-        "prompt": "Imagine 3 friends, including Njeri, share a debt of KSh 15 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends, including Ruth, share a debt of KSh 15 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-5",
         "accepted": [
@@ -6707,7 +6707,7 @@
       },
       {
         "id": "INT-9.03/f65-01",
-        "prompt": "Imagine 6 friends, including Wanjiku, share a debt of KSh 36 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 6 friends, including Mary, share a debt of KSh 36 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-6",
         "accepted": [
@@ -6958,7 +6958,7 @@
       },
       {
         "id": "INT-9.03/f75-01",
-        "prompt": "Imagine 4 friends, including Wanjiru, share a debt of KSh 16 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends, including Grace, share a debt of KSh 16 equally.\nWrite a division and work out each friend's share. A debt is a negative amount. Leave out the units when you type.",
         "context": "shared-debt",
         "answer": "-4",
         "accepted": [
@@ -7317,7 +7317,7 @@
       },
       {
         "id": "INT-9.03/f4-01.1",
-        "prompt": "Imagine bank fees take KSh 140 from Wanjiku's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
         "context": "fees",
         "answer": "-35",
         "accepted": [
@@ -7368,7 +7368,7 @@
       },
       {
         "id": "INT-9.03/f4-01.2",
-        "prompt": "Imagine bank fees take KSh 140 from Wanjiku's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Answer: -35\n(b) At the same monthly change, the fees reach KSh 140 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 140 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Answer: -35\n(b) At the same monthly change, the fees reach KSh 140 in total. Find the number of months. Leave out the units when you type.",
         "context": "fees",
         "answer": "4",
         "accepted": [
@@ -7623,7 +7623,7 @@
       },
       {
         "id": "INT-9.03/f8-01.1",
-        "prompt": "Imagine bank fees take KSh 100 from Wanjiku's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
         "context": "fees",
         "answer": "-20",
         "accepted": [
@@ -7674,7 +7674,7 @@
       },
       {
         "id": "INT-9.03/f8-01.2",
-        "prompt": "Imagine bank fees take KSh 100 from Wanjiku's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Answer: -20\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 100 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Answer: -20\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
         "context": "fees",
         "answer": "3",
         "accepted": [
@@ -7931,7 +7931,7 @@
       },
       {
         "id": "INT-9.03/f11-01.1",
-        "prompt": "Imagine bank fees take KSh 160 from Wanjiku's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
         "context": "fees",
         "answer": "-40",
         "accepted": [
@@ -7982,7 +7982,7 @@
       },
       {
         "id": "INT-9.03/f11-01.2",
-        "prompt": "Imagine bank fees take KSh 160 from Wanjiku's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Answer: -40\n(b) At the same monthly change, the fees reach KSh 80 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 160 from Mary's account in total, spread over 4 equal months. Each fee is a negative change.\n(a) Answer: -40\n(b) At the same monthly change, the fees reach KSh 80 in total. Find the number of months. Leave out the units when you type.",
         "context": "fees",
         "answer": "2",
         "accepted": [
@@ -8033,7 +8033,7 @@
       },
       {
         "id": "INT-9.03/f12-01.1",
-        "prompt": "Imagine bank fees take KSh 180 from Akinyi's account in total, spread over 6 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
         "context": "fees",
         "answer": "-30",
         "accepted": [
@@ -8084,7 +8084,7 @@
       },
       {
         "id": "INT-9.03/f12-01.2",
-        "prompt": "Imagine bank fees take KSh 180 from Akinyi's account in total, spread over 6 equal months. Each fee is a negative change.\n(a) Answer: -30\n(b) At the same monthly change, the fees reach KSh 240 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 180 from Sarah's account in total, spread over 6 equal months. Each fee is a negative change.\n(a) Answer: -30\n(b) At the same monthly change, the fees reach KSh 240 in total. Find the number of months. Leave out the units when you type.",
         "context": "fees",
         "answer": "8",
         "accepted": [
@@ -8135,7 +8135,7 @@
       },
       {
         "id": "INT-9.03/f13-01.1",
-        "prompt": "Imagine bank fees take KSh 150 from Wanjiku's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
         "context": "fees",
         "answer": "-30",
         "accepted": [
@@ -8186,7 +8186,7 @@
       },
       {
         "id": "INT-9.03/f13-01.2",
-        "prompt": "Imagine bank fees take KSh 150 from Wanjiku's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Answer: -30\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 150 from Mary's account in total, spread over 5 equal months. Each fee is a negative change.\n(a) Answer: -30\n(b) At the same monthly change, the fees reach KSh 60 in total. Find the number of months. Leave out the units when you type.",
         "context": "fees",
         "answer": "2",
         "accepted": [
@@ -9002,7 +9002,7 @@
       },
       {
         "id": "INT-9.03/f22-01.1",
-        "prompt": "Imagine bank fees take KSh 135 from Wanjiru's account in total, spread over 3 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.\n(a) Write the total change as a negative number, then find the change each month. Leave out the units when you type.",
         "context": "fees",
         "answer": "-45",
         "accepted": [
@@ -9053,7 +9053,7 @@
       },
       {
         "id": "INT-9.03/f22-01.2",
-        "prompt": "Imagine bank fees take KSh 135 from Wanjiru's account in total, spread over 3 equal months. Each fee is a negative change.\n(a) Answer: -45\n(b) At the same monthly change, the fees reach KSh 360 in total. Find the number of months. Leave out the units when you type.",
+        "prompt": "Imagine bank fees take KSh 135 from Grace's account in total, spread over 3 equal months. Each fee is a negative change.\n(a) Answer: -45\n(b) At the same monthly change, the fees reach KSh 360 in total. Find the number of months. Leave out the units when you type.",
         "context": "fees",
         "answer": "8",
         "accepted": [

@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.04/s1",
       "label": "Underline each number and decide the operation each sentence needs",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "WHL-7.04/s2",
       "label": "Do the multiplying or adding first to get the total",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": null
     },
     {
       "id": "WHL-7.04/s3",
       "label": "Do the sharing or grouping step (divide)",
-      "prereq": "ROOT-long-division"
+      "prereq": "ROOT-long-division",
+      "why": null
     },
     {
       "id": "WHL-7.04/s4",
       "label": "Sense-check by rounding the numbers and estimating",
-      "prereq": "WHL-7.03"
+      "prereq": "WHL-7.03",
+      "why": null
     }
   ],
   "iDo": {
@@ -179,7 +183,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Baraka added 2,350 + 30. Why is that wrong?",
+        "question": "David added 2,350 + 30. Why is that wrong?",
         "choices": [
           {
             "t": "30 days means multiply, not add",

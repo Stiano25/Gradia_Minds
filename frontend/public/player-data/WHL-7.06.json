@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.06/s1",
       "label": "Look at the ones digit only. Ignore every other digit.",
-      "prereq": "ROOT-skip-counting-in-2s"
+      "prereq": "ROOT-skip-counting-in-2s",
+      "why": null
     },
     {
       "id": "WHL-7.06/s2",
       "label": "Ones digit 0, 2, 4, 6 or 8 means even. Ones digit 1, 3, 5, 7 or 9 means odd.",
-      "prereq": "ROOT-skip-counting-in-2s"
+      "prereq": "ROOT-skip-counting-in-2s",
+      "why": null
     },
     {
       "id": "WHL-7.06/s3",
       "label": "For sums and products use the rules: even + even = even, odd + odd = even, odd + even = odd, odd × odd = odd, anything × even = even.",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "WHL-7.06/s4",
       "label": "To get the next even number: add 1 to an odd number, add 2 to an even number. Then check the ones digit of your answer.",
-      "prereq": null
+      "prereq": null,
+      "why": null
     }
   ],
   "iDo": {
@@ -147,7 +151,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Wanjiru says 6,513 is even because it starts with 6. What is wrong?",
+        "question": "Grace says 6,513 is even because it starts with 6. What is wrong?",
         "choices": [
           {
             "t": "Only the ones digit decides",
@@ -290,7 +294,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Baraka wrote the next even after 4,837 as 4,839. What is wrong?",
+        "question": "David wrote the next even after 4,837 as 4,839. What is wrong?",
         "choices": [
           {
             "t": "Adding 2 to an odd gives another odd",
@@ -830,7 +834,7 @@
       },
       {
         "id": "WHL-7.06/f9-01",
-        "prompt": "Imagine Wanjiru numbers 237 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 237 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "238",
         "accepted": [
@@ -875,7 +879,7 @@
       },
       {
         "id": "WHL-7.06/f10-01",
-        "prompt": "Imagine Wanjiru numbers 325 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 325 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "326",
         "accepted": [
@@ -1242,7 +1246,7 @@
       },
       {
         "id": "WHL-7.06/f18-01",
-        "prompt": "Imagine Wanjiru numbers 635 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 635 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "636",
         "accepted": [
@@ -1602,7 +1606,7 @@
       },
       {
         "id": "WHL-7.06/f26-01",
-        "prompt": "Imagine Wanjiru numbers 111 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 111 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "112",
         "accepted": [
@@ -1647,7 +1651,7 @@
       },
       {
         "id": "WHL-7.06/f27-01",
-        "prompt": "Imagine Wanjiru numbers 187 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 187 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "188",
         "accepted": [
@@ -1692,7 +1696,7 @@
       },
       {
         "id": "WHL-7.06/f28-01",
-        "prompt": "Imagine Wanjiru numbers 577 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 577 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "578",
         "accepted": [
@@ -2405,7 +2409,7 @@
       },
       {
         "id": "WHL-7.06/f45-01",
-        "prompt": "Imagine Wanjiru numbers 575 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 575 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "576",
         "accepted": [
@@ -2450,7 +2454,7 @@
       },
       {
         "id": "WHL-7.06/f46-01",
-        "prompt": "Imagine Wanjiru numbers 495 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 495 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "496",
         "accepted": [
@@ -2495,7 +2499,7 @@
       },
       {
         "id": "WHL-7.06/f48-01",
-        "prompt": "Imagine Wanjiru numbers 517 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 517 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "518",
         "accepted": [
@@ -2623,7 +2627,7 @@
       },
       {
         "id": "WHL-7.06/f51-01",
-        "prompt": "Imagine Wanjiru numbers 327 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 327 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "328",
         "accepted": [
@@ -2945,7 +2949,7 @@
       },
       {
         "id": "WHL-7.06/f59-01",
-        "prompt": "Imagine Wanjiru numbers 483 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 483 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "484",
         "accepted": [
@@ -2990,7 +2994,7 @@
       },
       {
         "id": "WHL-7.06/f60-01",
-        "prompt": "Imagine Wanjiru numbers 659 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 659 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "660",
         "accepted": [
@@ -3079,7 +3083,7 @@
       },
       {
         "id": "WHL-7.06/f63-01",
-        "prompt": "Imagine Wanjiru numbers 235 match tickets. Write the next even ticket number.",
+        "prompt": "Imagine Grace numbers 235 match tickets. Write the next even ticket number.",
         "context": "tickets",
         "answer": "236",
         "accepted": [

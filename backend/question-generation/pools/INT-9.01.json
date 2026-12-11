@@ -629,12 +629,12 @@
       "wording": "Work out the balance",
       "context": "cancelled-debt",
       "params": {
-        "name": "Wanjiku",
+        "name": "Mary",
         "a": 28,
         "b": 17,
         "c": 53
       },
-      "stem": "Imagine Wanjiku's account owes KSh 28, so her balance is -28. A shop cancels a debt of KSh 17, which takes away -17. She then pays out KSh 53.",
+      "stem": "Imagine Mary's account owes KSh 28, so her balance is -28. A shop cancels a debt of KSh 17, which takes away -17. She then pays out KSh 53.",
       "parts": [
         {
           "label": null,

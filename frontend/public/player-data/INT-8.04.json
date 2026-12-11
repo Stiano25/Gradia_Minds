@@ -10,22 +10,26 @@
     {
       "id": "INT-8.04/s1",
       "label": "Put a dot at the first number, on its own side of 0",
-      "prereq": "INT-8.02"
+      "prereq": "INT-8.02",
+      "why": null
     },
     {
       "id": "INT-8.04/s2",
       "label": "Look at the sign of the number you take away: take away a positive, move left; take away a negative, move right",
-      "prereq": "INT-8.03"
+      "prereq": "INT-8.03",
+      "why": null
     },
     {
       "id": "INT-8.04/s3",
       "label": "Move that many steps (count the jumps, not the dots)",
-      "prereq": "ROOT-whole-number-line"
+      "prereq": "ROOT-whole-number-line",
+      "why": null
     },
     {
       "id": "INT-8.04/s4",
       "label": "Read the number you land on, with its sign",
-      "prereq": "INT-8.02"
+      "prereq": "INT-8.02",
+      "why": null
     }
   ],
   "iDo": {
@@ -5703,7 +5707,7 @@
       },
       {
         "id": "INT-8.04/f4-01.1",
-        "prompt": "Imagine Njeri's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -5752,7 +5756,7 @@
       },
       {
         "id": "INT-8.04/f4-01.2",
-        "prompt": "Imagine Njeri's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "10",
         "accepted": [
@@ -5798,7 +5802,7 @@
       },
       {
         "id": "INT-8.04/f5-01.1",
-        "prompt": "Imagine Akinyi's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -5847,7 +5851,7 @@
       },
       {
         "id": "INT-8.04/f5-01.2",
-        "prompt": "Imagine Akinyi's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -5979,7 +5983,7 @@
       },
       {
         "id": "INT-8.04/f7-01.1",
-        "prompt": "Imagine Zawadi's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -6028,7 +6032,7 @@
       },
       {
         "id": "INT-8.04/f7-01.2",
-        "prompt": "Imagine Zawadi's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "40",
         "accepted": [
@@ -6074,7 +6078,7 @@
       },
       {
         "id": "INT-8.04/f8-01.1",
-        "prompt": "Imagine Akinyi's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -6123,7 +6127,7 @@
       },
       {
         "id": "INT-8.04/f8-01.2",
-        "prompt": "Imagine Akinyi's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -6631,7 +6635,7 @@
       },
       {
         "id": "INT-8.04/f15-01.1",
-        "prompt": "Imagine Zawadi's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -6680,7 +6684,7 @@
       },
       {
         "id": "INT-8.04/f15-01.2",
-        "prompt": "Imagine Zawadi's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "10",
         "accepted": [
@@ -6726,7 +6730,7 @@
       },
       {
         "id": "INT-8.04/f16-01.1",
-        "prompt": "Imagine Akinyi's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -6773,7 +6777,7 @@
       },
       {
         "id": "INT-8.04/f16-01.2",
-        "prompt": "Imagine Akinyi's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: 30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: 30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "90",
         "accepted": [
@@ -6811,7 +6815,7 @@
       },
       {
         "id": "INT-8.04/f17-01.1",
-        "prompt": "Imagine Akinyi's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -6860,7 +6864,7 @@
       },
       {
         "id": "INT-8.04/f17-01.2",
-        "prompt": "Imagine Akinyi's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -7201,7 +7205,7 @@
       },
       {
         "id": "INT-8.04/f22-01.1",
-        "prompt": "Imagine Amina's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -7250,7 +7254,7 @@
       },
       {
         "id": "INT-8.04/f22-01.2",
-        "prompt": "Imagine Amina's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -7295,7 +7299,7 @@
       },
       {
         "id": "INT-8.04/f23-01.1",
-        "prompt": "Imagine Wanjiku's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -7344,7 +7348,7 @@
       },
       {
         "id": "INT-8.04/f23-01.2",
-        "prompt": "Imagine Wanjiku's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -7392,7 +7396,7 @@
       },
       {
         "id": "INT-8.04/f24-01.2",
-        "prompt": "Imagine Zawadi's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -20\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "30",
         "accepted": [
@@ -7689,7 +7693,7 @@
       },
       {
         "id": "INT-8.04/f29-01.1",
-        "prompt": "Imagine Akinyi's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -7738,7 +7742,7 @@
       },
       {
         "id": "INT-8.04/f29-01.2",
-        "prompt": "Imagine Akinyi's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -50\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -7868,7 +7872,7 @@
       },
       {
         "id": "INT-8.04/f31-01.1",
-        "prompt": "Imagine Njeri's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -7917,7 +7921,7 @@
       },
       {
         "id": "INT-8.04/f31-01.2",
-        "prompt": "Imagine Njeri's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -40\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "0",
         "accepted": [
@@ -7962,7 +7966,7 @@
       },
       {
         "id": "INT-8.04/f32-01.1",
-        "prompt": "Imagine Wanjiku's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Imagine Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -8011,7 +8015,7 @@
       },
       {
         "id": "INT-8.04/f32-01.2",
-        "prompt": "Imagine Wanjiku's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Imagine Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) Answer: -30\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "context": "cancelled-debt",
         "answer": "-10",
         "accepted": [

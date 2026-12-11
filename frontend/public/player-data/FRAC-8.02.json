@@ -10,22 +10,26 @@
     {
       "id": "FRAC-8.02/s1",
       "label": "Spot the × and ÷ parts and do them before any + or -",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "FRAC-8.02/s2",
       "label": "Work each × or ÷ part: multiply across, or flip the second fraction to divide",
-      "prereq": "FRAC-7.10"
+      "prereq": "FRAC-7.10",
+      "why": null
     },
     {
       "id": "FRAC-8.02/s3",
       "label": "Then add and subtract left to right, using a common denominator",
-      "prereq": "FRAC-7.02"
+      "prereq": "FRAC-7.02",
+      "why": null
     },
     {
       "id": "FRAC-8.02/s4",
       "label": "Simplify; turn improper into mixed",
-      "prereq": "ROOT-mixed-numbers-to-improper-fractions"
+      "prereq": "ROOT-mixed-numbers-to-improper-fractions",
+      "why": null
     }
   ],
   "iDo": {
@@ -3351,6 +3355,53 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f2-01",
+        "prompt": "Evaluate 3 1/2 - 2/3 ÷ 1/2.",
+        "context": null,
+        "answer": "2 1/6",
+        "accepted": [
+          "13/6",
+          "2 1/6"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "2",
+          "3",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "5 2/3",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2 3/4",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f3-01",
         "prompt": "Work out 2/3 + 2/5 × 2/3.",
         "context": null,
@@ -3539,6 +3590,57 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f7-01",
+        "prompt": "Find the value of 2 1/2 - 5/8 ÷ 2/3 + 1/2.",
+        "context": null,
+        "answer": "2 1/16",
+        "accepted": [
+          "33/16",
+          "2 1/16",
+          "2.0625",
+          "2.06250"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "5",
+          "8",
+          "2",
+          "3",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1 14/15",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "15/16",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 1/16",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f8-01",
         "prompt": "Calculate 2 3/4 × 2/3 + 7/8, giving your answer as a mixed number.",
         "context": null,
@@ -3684,6 +3786,57 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f11-01",
+        "prompt": "Find the value of 4 1/2 - 1/5 ÷ 1/4 + 1/2.",
+        "context": null,
+        "answer": "4 1/5",
+        "accepted": [
+          "21/5",
+          "4 1/5",
+          "4.2",
+          "4.20"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "4",
+          "1",
+          "2",
+          "1",
+          "5",
+          "1",
+          "4",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3 3/4",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "3 1/5",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f12-01",
         "prompt": "Find the value of 4 1/3 - 1/6 × 1/2 + 3/5.",
         "context": null,
@@ -3772,6 +3925,57 @@
           },
           {
             "value": "1 7/8",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f14-01",
+        "prompt": "Find the value of 3 1/2 - 1/3 ÷ 1/2 + 2/3.",
+        "context": null,
+        "answer": "3 1/2",
+        "accepted": [
+          "7/2",
+          "3 1/2",
+          "3.5",
+          "3.50"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "1",
+          "3",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/6",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "7",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
             "reveals": [
@@ -3969,6 +4173,54 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f19-01",
+        "prompt": "Evaluate 2 1/2 - 1/2 ÷ 1/4.",
+        "context": null,
+        "answer": "1/2",
+        "accepted": [
+          "1/2",
+          "0.5",
+          "0.50"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "1",
+          "2",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2 3/8",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1 1/2",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "8",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f20-01",
         "prompt": "Calculate 2 1/2 × 5/6 + 1/3, giving your answer as a mixed number.",
         "context": null,
@@ -4112,6 +4364,152 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f23-01",
+        "prompt": "Find the value of 3 1/2 - 4/5 ÷ 2/5 + 1/2.",
+        "context": null,
+        "answer": "2",
+        "accepted": [
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "4",
+          "5",
+          "2",
+          "5",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "7 1/4",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "3 1/2",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f24-01",
+        "prompt": "Evaluate 2 2/5 - 3/5 ÷ 7/8.",
+        "context": null,
+        "answer": "1 5/7",
+        "accepted": [
+          "12/7",
+          "1 5/7"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "2",
+          "2",
+          "5",
+          "3",
+          "5",
+          "7",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "24/35",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 7/8",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/35",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f25-01",
+        "prompt": "Work out 4/5 + 3/5 × 1/2.",
+        "context": null,
+        "answer": "1 1/10",
+        "accepted": [
+          "11/10",
+          "1 1/10",
+          "1.1",
+          "1.10"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
+        "numbers": [
+          "4",
+          "5",
+          "3",
+          "5",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "7/10",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "7/15",
+            "mistakeId": "FRAC-8.02/m2",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 19/30",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f26-01",
         "prompt": "Find the value of 4 1/2 - 2/3 × 1/2 + 3/4.",
         "context": null,
@@ -4199,6 +4597,53 @@
             "value": "4/9",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f28-01",
+        "prompt": "Work out 1 4/5 + 1/2 × 2/3.",
+        "context": null,
+        "answer": "2 2/15",
+        "accepted": [
+          "32/15",
+          "2 2/15"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 8/15",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
             "reveals": [
               "FRAC-8.02"
             ]
@@ -4299,6 +4744,55 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f31-01",
+        "prompt": "Evaluate 3 3/4 - 1/2 ÷ 4/5.",
+        "context": null,
+        "answer": "3 1/8",
+        "accepted": [
+          "25/8",
+          "3 1/8",
+          "3.125",
+          "3.1250"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "3",
+          "3",
+          "4",
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "5/8",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "3 7/20",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1 1/4",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f32-01",
         "prompt": "Find the value of 4 1/3 - 1/4 ÷ 2/5 + 1/4.",
         "context": null,
@@ -4348,25 +4842,117 @@
         ]
       },
       {
-        "id": "FRAC-8.02/f36-01",
-        "prompt": "Evaluate 4 1/2 - 1/4 ÷ 2/5.",
+        "id": "FRAC-8.02/f33-01",
+        "prompt": "Simplify 7/8 ÷ 7/8 - 1/3.",
         "context": null,
-        "answer": "3 7/8",
+        "answer": "2/3",
         "accepted": [
-          "31/8",
-          "3 7/8",
-          "3.875",
-          "3.8750"
+          "2/3"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-div-sub",
+        "numbers": [
+          "7",
+          "8",
+          "7",
+          "8",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "0",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 8/13",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f34-01",
+        "prompt": "Calculate 1 1/3 × 1/2 + 3/4, giving your answer as a mixed number.",
+        "context": null,
+        "answer": "1 5/12",
+        "accepted": [
+          "17/12",
+          "1 5/12"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-8.02/t-std-times-add-mixed",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "1 2/3",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "5/7",
+            "mistakeId": "FRAC-8.02/m2",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 1/8",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f35-01",
+        "prompt": "Evaluate 2 1/4 - 1/2 ÷ 4/5.",
+        "context": null,
+        "answer": "1 5/8",
+        "accepted": [
+          "13/8",
+          "1 5/8",
+          "1.625",
+          "1.6250"
         ],
         "form": null,
         "templateId": "FRAC-8.02/t-std-sub-div-mixed",
         "numbers": [
-          "4",
-          "1",
           "2",
           "1",
           "4",
+          "1",
           "2",
+          "4",
           "5"
         ],
         "distractors": [
@@ -4379,7 +4965,7 @@
             ]
           },
           {
-            "value": "10 5/8",
+            "value": "2 3/16",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
             "reveals": [
@@ -4387,7 +4973,7 @@
             ]
           },
           {
-            "value": "2 9/10",
+            "value": "13/20",
             "mistakeId": "FRAC-8.02/m3",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
@@ -4443,6 +5029,104 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f38-01",
+        "prompt": "Work out 2 1/4 + 3/8 × 1/2.",
+        "context": null,
+        "answer": "2 7/16",
+        "accepted": [
+          "39/16",
+          "2 7/16",
+          "2.4375",
+          "2.43750"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
+        "numbers": [
+          "2",
+          "1",
+          "4",
+          "3",
+          "8",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-8.02/m2",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "3 7/12",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "3/16",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f39-01",
+        "prompt": "Calculate 1 1/2 × 1/2 + 3/8, giving your answer as a mixed number.",
+        "context": null,
+        "answer": "1 1/8",
+        "accepted": [
+          "9/8",
+          "1 1/8",
+          "1.125",
+          "1.1250"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-8.02/t-std-times-add-mixed",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "1",
+          "2",
+          "3",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 5/16",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-8.02/m2",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f40-01",
         "prompt": "Work out 1 3/4 + 1/3 × 1/3.",
         "context": null,
@@ -4485,6 +5169,245 @@
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f41-01",
+        "prompt": "Simplify 1/4 ÷ 1/3 - 1/5.",
+        "context": null,
+        "answer": "11/20",
+        "accepted": [
+          "11/20",
+          "0.55",
+          "0.550"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-div-sub",
+        "numbers": [
+          "1",
+          "4",
+          "1",
+          "3",
+          "1",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1 7/8",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 2/15",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f42-01",
+        "prompt": "Find the value of 4 1/3 - 5/6 ÷ 4/5 + 1/2.",
+        "context": null,
+        "answer": "3 19/24",
+        "accepted": [
+          "91/24",
+          "3 19/24"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "4",
+          "1",
+          "3",
+          "5",
+          "6",
+          "4",
+          "5",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3 131/150",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1 1/24",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2 19/24",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f43-01",
+        "prompt": "Simplify 3/5 ÷ 1/2 - 2/3.",
+        "context": null,
+        "answer": "8/15",
+        "accepted": [
+          "8/15"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-div-sub",
+        "numbers": [
+          "3",
+          "5",
+          "1",
+          "2",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1 1/5",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "4/15",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f44-01",
+        "prompt": "Find the value of 3 1/2 - 1/2 ÷ 7/8 + 5/6.",
+        "context": null,
+        "answer": "3 16/21",
+        "accepted": [
+          "79/21",
+          "3 16/21"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "1",
+          "2",
+          "7",
+          "8",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "4 11/42",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2 7/12",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "4/7",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f45-01",
+        "prompt": "Evaluate 2 1/2 - 1/2 ÷ 4/5.",
+        "context": null,
+        "answer": "1 7/8",
+        "accepted": [
+          "15/8",
+          "1 7/8",
+          "1.875",
+          "1.8750"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "5/8",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2 1/10",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "0",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
             ]
           }
         ]
@@ -4588,6 +5511,246 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f48-01",
+        "prompt": "Work out 1/4 + 7/8 × 2/3.",
+        "context": null,
+        "answer": "5/6",
+        "accepted": [
+          "5/6"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
+        "numbers": [
+          "1",
+          "4",
+          "7",
+          "8",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-8.02/m2",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 1/84",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f49-01",
+        "prompt": "Evaluate 5 3/5 - 1/2 ÷ 1/8.",
+        "context": null,
+        "answer": "1 3/5",
+        "accepted": [
+          "8/5",
+          "1 3/5",
+          "1.6",
+          "1.60"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "5",
+          "3",
+          "5",
+          "1",
+          "2",
+          "1",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "40 4/5",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "5 7/20",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f50-01",
+        "prompt": "Evaluate 2 4/5 - 1/3 ÷ 1/6.",
+        "context": null,
+        "answer": "4/5",
+        "accepted": [
+          "4/5",
+          "0.8",
+          "0.80"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "2",
+          "4",
+          "5",
+          "1",
+          "3",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2 67/90",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f51-01",
+        "prompt": "Evaluate 2 1/2 - 3/4 ÷ 1/2.",
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "3",
+          "4",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3 1/2",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 5/6",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1 1/2",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f52-01",
+        "prompt": "Find the value of 4 1/2 - 1/6 × 1/6 + 3/4.",
+        "context": null,
+        "answer": "5 2/9",
+        "accepted": [
+          "47/9",
+          "5 2/9"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "4",
+          "1",
+          "2",
+          "1",
+          "6",
+          "1",
+          "6",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "1 17/36",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "4 1/4",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1/36",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f53-01",
         "prompt": "Work out 1/2 + 1/2 × 3/4.",
         "context": null,
@@ -4628,6 +5791,55 @@
             "value": "3/4",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f54-01",
+        "prompt": "Find the value of 3 1/2 - 1/5 ÷ 1/3 + 2/3.",
+        "context": null,
+        "answer": "3 17/30",
+        "accepted": [
+          "107/30",
+          "3 17/30"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "1",
+          "5",
+          "1",
+          "3",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/2",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "2 7/30",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
             ]
@@ -4682,30 +5894,40 @@
         ]
       },
       {
-        "id": "FRAC-8.02/f60-01",
-        "prompt": "Evaluate 2 1/2 - 1/4 ÷ 2/5.",
+        "id": "FRAC-8.02/f56-01",
+        "prompt": "Find the value of 3 1/2 - 3/4 ÷ 1/2 + 1/4.",
         "context": null,
-        "answer": "1 7/8",
+        "answer": "2 1/4",
         "accepted": [
-          "15/8",
-          "1 7/8",
-          "1.875",
-          "1.8750"
+          "9/4",
+          "2 1/4",
+          "2.25",
+          "2.250"
         ],
         "form": null,
-        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "templateId": "FRAC-8.02/t-std-three-operations",
         "numbers": [
-          "2",
+          "3",
           "1",
           "2",
-          "1",
+          "3",
           "4",
+          "1",
           "2",
-          "5"
+          "1",
+          "4"
         ],
         "distractors": [
           {
-            "value": "5/8",
+            "value": "3 1/12",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1 1/2",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
@@ -4713,7 +5935,89 @@
             ]
           },
           {
-            "value": "2 2/5",
+            "value": "1 3/4",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f57-01",
+        "prompt": "Calculate 2 1/2 × 3/5 + 4/5, giving your answer as a mixed number.",
+        "context": null,
+        "answer": "2 3/10",
+        "accepted": [
+          "23/10",
+          "2 3/10",
+          "2.3",
+          "2.30"
+        ],
+        "form": "mixed",
+        "templateId": "FRAC-8.02/t-std-times-add-mixed",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "3",
+          "5",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1 1/25",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1 1/2",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "7/10",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f58-01",
+        "prompt": "Find the value of 3 1/2 - 3/4 ÷ 2/5 + 1/3.",
+        "context": null,
+        "answer": "1 23/24",
+        "accepted": [
+          "47/24",
+          "1 23/24"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "3",
+          "1",
+          "2",
+          "3",
+          "4",
+          "2",
+          "5",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "3 8/15",
             "mistakeId": "FRAC-8.02/m6",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
@@ -4721,11 +6025,117 @@
             ]
           },
           {
-            "value": "0",
-            "mistakeId": "FRAC-8.02/m7",
+            "value": "7 5/24",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "3 3/10",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f59-01",
+        "prompt": "Find the value of 2 1/2 - 3/4 ÷ 3/4 + 1/5.",
+        "context": null,
+        "answer": "1 7/10",
+        "accepted": [
+          "17/10",
+          "1 7/10",
+          "1.7",
+          "1.70"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-three-operations",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "3",
+          "4",
+          "3",
+          "4",
+          "1",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "2 8/15",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
-              "FRAC-7.02"
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 3/10",
+            "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f61-01",
+        "prompt": "Simplify 1/2 ÷ 4/5 - 1/2.",
+        "context": null,
+        "answer": "1/8",
+        "accepted": [
+          "1/8",
+          "0.125",
+          "0.1250"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-std-div-sub",
+        "numbers": [
+          "1",
+          "2",
+          "4",
+          "5",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1 2/3",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1 1/10",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "5/8",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
             ]
           }
         ]
@@ -4778,1395 +6188,12 @@
             ]
           }
         ]
-      },
-      {
-        "id": "FRAC-8.02/f63-01",
-        "prompt": "Find the value of 2 1/3 - 1/4 ÷ 2/5 + 1/2.",
-        "context": null,
-        "answer": "2 5/24",
-        "accepted": [
-          "53/24",
-          "2 5/24"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "2",
-          "1",
-          "3",
-          "1",
-          "4",
-          "2",
-          "5",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "1 7/30",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "5/8",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1 5/24",
-            "mistakeId": "FRAC-8.02/m5",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f65-01",
-        "prompt": "Simplify 7/8 ÷ 3/4 - 2/5.",
-        "context": null,
-        "answer": "23/30",
-        "accepted": [
-          "23/30"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "7",
-          "8",
-          "3",
-          "4",
-          "2",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "2 1/2",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "16/35",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f67-01",
-        "prompt": "Find the value of 3 1/3 - 5/6 ÷ 1/2 + 1/6.",
-        "context": null,
-        "answer": "1 5/6",
-        "accepted": [
-          "11/6",
-          "1 5/6"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "3",
-          "1",
-          "3",
-          "5",
-          "6",
-          "1",
-          "2",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/2",
-            "mistakeId": "FRAC-8.02/m5",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3 1/12",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "5 1/6",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f70-01",
-        "prompt": "Simplify 1/3 ÷ 1/8 - 3/8.",
-        "context": null,
-        "answer": "2 7/24",
-        "accepted": [
-          "55/24",
-          "2 7/24"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "1",
-          "3",
-          "1",
-          "8",
-          "3",
-          "8"
-        ],
-        "distractors": [
-          {
-            "value": "5/24",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "0",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "2 2/3",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f71-01",
-        "prompt": "Work out 2/3 + 7/8 × 1/2.",
-        "context": null,
-        "answer": "1 5/48",
-        "accepted": [
-          "53/48",
-          "1 5/48"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
-        "numbers": [
-          "2",
-          "3",
-          "7",
-          "8",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "7/16",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3/16",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "37/48",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f72-01",
-        "prompt": "Simplify 1/2 ÷ 3/5 - 1/2.",
-        "context": null,
-        "answer": "1/3",
-        "accepted": [
-          "1/3"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "1",
-          "2",
-          "3",
-          "5",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "2/3",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "5",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "7/10",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f74-01",
-        "prompt": "Work out 1/2 + 1/2 × 1/4.",
-        "context": null,
-        "answer": "5/8",
-        "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
-        "numbers": [
-          "1",
-          "2",
-          "1",
-          "2",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1/8",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f76-01",
-        "prompt": "Work out 2 3/4 + 2/3 × 1/2.",
-        "context": null,
-        "answer": "3 1/12",
-        "accepted": [
-          "37/12",
-          "3 1/12"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
-        "numbers": [
-          "2",
-          "3",
-          "4",
-          "2",
-          "3",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "3 1/2",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f77-01",
-        "prompt": "Evaluate 3 1/2 - 1/2 ÷ 3/5.",
-        "context": null,
-        "answer": "2 2/3",
-        "accepted": [
-          "8/3",
-          "2 2/3"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
-        "numbers": [
-          "3",
-          "1",
-          "2",
-          "1",
-          "2",
-          "3",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3 1/5",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f78-01",
-        "prompt": "Simplify 1/2 ÷ 2/5 - 4/5.",
-        "context": null,
-        "answer": "9/20",
-        "accepted": [
-          "9/20",
-          "0.45",
-          "0.450"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "1",
-          "2",
-          "2",
-          "5",
-          "4",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/20",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "0",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1 1/4",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f79-01",
-        "prompt": "Work out 1 1/4 + 1/2 × 1/6.",
-        "context": null,
-        "answer": "1 1/3",
-        "accepted": [
-          "4/3",
-          "1 1/3"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
-        "numbers": [
-          "1",
-          "1",
-          "4",
-          "1",
-          "2",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "3/8",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "1 7/12",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1/12",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f81-01",
-        "prompt": "Find the value of 4 1/4 - 1/3 ÷ 1/8 + 1/6.",
-        "context": null,
-        "answer": "1 3/4",
-        "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "4",
-          "1",
-          "4",
-          "1",
-          "3",
-          "1",
-          "8",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "4 3/8",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "31 1/2",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "4 1/24",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f84-01",
-        "prompt": "Evaluate 3 3/5 - 2/5 ÷ 1/3.",
-        "context": null,
-        "answer": "2 2/5",
-        "accepted": [
-          "12/5",
-          "2 2/5",
-          "2.4",
-          "2.40"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
-        "numbers": [
-          "3",
-          "3",
-          "5",
-          "2",
-          "5",
-          "1",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/5",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3 7/15",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "9 3/5",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f85-01",
-        "prompt": "Evaluate 3 4/5 - 1/3 ÷ 1/8.",
-        "context": null,
-        "answer": "1 2/15",
-        "accepted": [
-          "17/15",
-          "1 2/15"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
-        "numbers": [
-          "3",
-          "4",
-          "5",
-          "1",
-          "3",
-          "1",
-          "8"
-        ],
-        "distractors": [
-          {
-            "value": "27 11/15",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3 17/40",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "2 2/3",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f87-01",
-        "prompt": "Find the value of 2 3/4 - 1/3 × 3/4 + 4/5.",
-        "context": null,
-        "answer": "3 3/10",
-        "accepted": [
-          "33/10",
-          "3 3/10",
-          "3.3",
-          "3.30"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "2",
-          "3",
-          "4",
-          "1",
-          "3",
-          "3",
-          "4",
-          "4",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1 3/10",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1 7/10",
-            "mistakeId": "FRAC-8.02/m5",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f88-01",
-        "prompt": "Find the value of 4 1/2 - 1/3 ÷ 7/8 + 1/2.",
-        "context": null,
-        "answer": "4 13/21",
-        "accepted": [
-          "97/21",
-          "4 13/21"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "4",
-          "1",
-          "2",
-          "1",
-          "3",
-          "7",
-          "8",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "4 17/24",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "5 11/42",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "2 3/8",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f89-01",
-        "prompt": "Find the value of 4 1/3 - 1/2 ÷ 5/6 + 2/5.",
-        "context": null,
-        "answer": "4 2/15",
-        "accepted": [
-          "62/15",
-          "4 2/15"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "4",
-          "1",
-          "3",
-          "1",
-          "2",
-          "5",
-          "6",
-          "2",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "4 19/60",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "5",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3 1/15",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f91-01",
-        "prompt": "Calculate 2 1/2 × 1/2 + 2/3, giving your answer as a mixed number.",
-        "context": null,
-        "answer": "1 11/12",
-        "accepted": [
-          "23/12",
-          "1 11/12"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-8.02/t-std-times-add-mixed",
-        "numbers": [
-          "2",
-          "1",
-          "2",
-          "1",
-          "2",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/4",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "7/12",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "2 11/12",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f93-01",
-        "prompt": "Work out 1 5/8 + 1/2 × 3/8.",
-        "context": null,
-        "answer": "1 13/16",
-        "accepted": [
-          "29/16",
-          "1 13/16",
-          "1.8125",
-          "1.81250"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
-        "numbers": [
-          "1",
-          "5",
-          "8",
-          "1",
-          "2",
-          "3",
-          "8"
-        ],
-        "distractors": [
-          {
-            "value": "3/16",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "51/64",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f95-01",
-        "prompt": "Evaluate 4 1/4 - 2/3 ÷ 5/6.",
-        "context": null,
-        "answer": "3 9/20",
-        "accepted": [
-          "69/20",
-          "3 9/20",
-          "3.45",
-          "3.450"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
-        "numbers": [
-          "4",
-          "1",
-          "4",
-          "2",
-          "3",
-          "5",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "4 3/10",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f96-01",
-        "prompt": "Work out 5/8 + 1/2 × 1/2.",
-        "context": null,
-        "answer": "7/8",
-        "accepted": [
-          "7/8",
-          "0.875",
-          "0.8750"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
-        "numbers": [
-          "5",
-          "8",
-          "1",
-          "2",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "9/16",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f98-01",
-        "prompt": "Simplify 3/8 ÷ 1/3 - 3/4.",
-        "context": null,
-        "answer": "3/8",
-        "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "3",
-          "8",
-          "1",
-          "3",
-          "3",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/8",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "5/36",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f99-01",
-        "prompt": "Find the value of 4 3/4 - 3/5 ÷ 1/6 + 3/5.",
-        "context": null,
-        "answer": "1 3/4",
-        "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "4",
-          "3",
-          "4",
-          "3",
-          "5",
-          "1",
-          "6",
-          "3",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "5 1/4",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "25 1/2",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "5 13/180",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f100-01",
-        "prompt": "Calculate 2 1/3 × 5/6 + 3/4, giving your answer as a mixed number.",
-        "context": null,
-        "answer": "2 25/36",
-        "accepted": [
-          "97/36",
-          "2 25/36"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-8.02/t-std-times-add-mixed",
-        "numbers": [
-          "2",
-          "1",
-          "3",
-          "5",
-          "6",
-          "3",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/18",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "3 25/36",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1 8/11",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f101-01",
-        "prompt": "Simplify 2/5 ÷ 2/3 - 1/6.",
-        "context": null,
-        "answer": "13/30",
-        "accepted": [
-          "13/30"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "2",
-          "5",
-          "2",
-          "3",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1/15",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1 1/2",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f102-01",
-        "prompt": "Simplify 1/2 ÷ 7/8 - 1/2.",
-        "context": null,
-        "answer": "1/14",
-        "accepted": [
-          "1/14"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "1",
-          "2",
-          "7",
-          "8",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/4",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "4/7",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3/14",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f103-01",
-        "prompt": "Calculate 2 3/4 × 1/4 + 1/2, giving your answer as a mixed number.",
-        "context": null,
-        "answer": "1 3/16",
-        "accepted": [
-          "19/16",
-          "1 3/16",
-          "1.1875",
-          "1.18750"
-        ],
-        "form": "mixed",
-        "templateId": "FRAC-8.02/t-std-times-add-mixed",
-        "numbers": [
-          "2",
-          "3",
-          "4",
-          "1",
-          "4",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "13/22",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "11/16",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f105-01",
-        "prompt": "Simplify 1/5 ÷ 3/5 - 1/4.",
-        "context": null,
-        "answer": "1/12",
-        "accepted": [
-          "1/12"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-div-sub",
-        "numbers": [
-          "1",
-          "5",
-          "3",
-          "5",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "0",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "4/7",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "2 3/4",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f107-01",
-        "prompt": "Find the value of 4 2/3 - 1/6 × 5/8 + 1/2.",
-        "context": null,
-        "answer": "5 1/16",
-        "accepted": [
-          "81/16",
-          "5 1/16",
-          "5.0625",
-          "5.06250"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-std-three-operations",
-        "numbers": [
-          "4",
-          "2",
-          "3",
-          "1",
-          "6",
-          "5",
-          "8",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "3 5/16",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1 5/12",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "5/48",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
       }
     ],
     "exam": [
       {
         "id": "FRAC-8.02/f1-01.1",
-        "prompt": "Imagine Achieng has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Achieng also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Achieng make with the milk?",
+        "prompt": "Imagine Sarah has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Sarah also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Sarah make with the milk?",
         "context": "scones",
         "answer": "12",
         "accepted": [
@@ -6208,7 +6235,7 @@
       },
       {
         "id": "FRAC-8.02/f1-01.2",
-        "prompt": "Imagine Achieng has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Achieng also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour Achieng needs for all the batches and the cake.",
+        "prompt": "Imagine Sarah has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 2/5 kg of flour. Sarah also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour Sarah needs for all the batches and the cake.",
         "context": "scones",
         "answer": "8 1/20",
         "accepted": [
@@ -6348,8 +6375,92 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f3-01.1",
+        "prompt": "(a) Work out 2/3 ÷ 5/8.",
+        "context": null,
+        "answer": "1 1/15",
+        "accepted": [
+          "16/15",
+          "1 1/15"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-hence-divide-add",
+        "numbers": [
+          "2",
+          "3",
+          "5",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "15/16",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f3-01.2",
+        "prompt": "(a) Answer: 1 1/15\n(b) Hence work out 2/3 ÷ 5/8 - 1/3.",
+        "context": null,
+        "answer": "11/15",
+        "accepted": [
+          "11/15"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-hence-divide-add",
+        "numbers": [
+          "1",
+          "1",
+          "15",
+          "2",
+          "3",
+          "5",
+          "8",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1 1/15",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "1/12",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f4-01.1",
-        "prompt": "Imagine Njoroge has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Njoroge also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Njoroge make with the milk?",
+        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Daniel also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Daniel make with the milk?",
         "context": "scones",
         "answer": "15",
         "accepted": [
@@ -6391,7 +6502,7 @@
       },
       {
         "id": "FRAC-8.02/f4-01.2",
-        "prompt": "Imagine Njoroge has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Njoroge also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Njoroge needs for all the batches and the cake.",
+        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/3 kg of flour. Daniel also needs 2 3/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Daniel needs for all the batches and the cake.",
         "context": "scones",
         "answer": "7 3/4",
         "accepted": [
@@ -6442,7 +6553,7 @@
       },
       {
         "id": "FRAC-8.02/f5-01.1",
-        "prompt": "Imagine Mwajuma has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Mwajuma has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Mwajuma make with the string?",
+        "prompt": "Imagine Ruth has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Ruth has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Ruth make with the string?",
         "context": "bracelets",
         "answer": "5",
         "accepted": [
@@ -6484,7 +6595,7 @@
       },
       {
         "id": "FRAC-8.02/f5-01.2",
-        "prompt": "Imagine Mwajuma has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Mwajuma has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 5\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Imagine Ruth has 2 m of string. One bracelet needs 2/5 m of string and 1/2 kg of beads. Ruth has 7 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 5\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "5 1/4",
         "accepted": [
@@ -6534,8 +6645,91 @@
         ]
       },
       {
+        "id": "FRAC-8.02/f6-01.1",
+        "prompt": "Imagine Grace has 10 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Grace has 5 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
+        "context": "bracelets",
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-bracelets-word",
+        "numbers": [
+          "10",
+          "5",
+          "6",
+          "1",
+          "3",
+          "5",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "8 1/3",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1/12",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f6-01.2",
+        "prompt": "Imagine Grace has 10 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Grace has 5 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "context": "bracelets",
+        "answer": "1 1/3",
+        "accepted": [
+          "4/3",
+          "1 1/3"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-bracelets-word",
+        "numbers": [
+          "10",
+          "5",
+          "6",
+          "1",
+          "3",
+          "5",
+          "1",
+          "3",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "4",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "5 11/36",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
         "id": "FRAC-8.02/f7-01.1",
-        "prompt": "Imagine Kiprono has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Kiprono has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Kiprono make with the string?",
+        "prompt": "Imagine Peter has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Peter make with the string?",
         "context": "bracelets",
         "answer": "6",
         "accepted": [
@@ -6577,7 +6771,7 @@
       },
       {
         "id": "FRAC-8.02/f7-01.2",
-        "prompt": "Imagine Kiprono has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Kiprono has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 6\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Imagine Peter has 5 m of string. One bracelet needs 5/6 m of string and 1/4 kg of beads. Peter has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 6\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "8",
         "accepted": [
@@ -6628,7 +6822,7 @@
       },
       {
         "id": "FRAC-8.02/f8-01.1",
-        "prompt": "Imagine Barasa has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. Barasa has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Barasa make with the string?",
+        "prompt": "Imagine James has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. James has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can James make with the string?",
         "context": "bracelets",
         "answer": "4",
         "accepted": [
@@ -6670,7 +6864,7 @@
       },
       {
         "id": "FRAC-8.02/f8-01.2",
-        "prompt": "Imagine Barasa has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. Barasa has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 4\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Imagine James has 3 m of string. One bracelet needs 3/4 m of string and 1/3 kg of beads. James has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 4\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "5 5/12",
         "accepted": [
@@ -6801,7 +6995,7 @@
       },
       {
         "id": "FRAC-8.02/f10-01.1",
-        "prompt": "Imagine Njoroge has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Njoroge also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Njoroge make with the milk?",
+        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Daniel also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Daniel make with the milk?",
         "context": "scones",
         "answer": "24",
         "accepted": [
@@ -6843,7 +7037,7 @@
       },
       {
         "id": "FRAC-8.02/f10-01.2",
-        "prompt": "Imagine Njoroge has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Njoroge also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 24\n(b) Use your answer to (a) to find how many kg of flour Njoroge needs for all the batches and the cake.",
+        "prompt": "Imagine Daniel has 9 cups of milk. One batch of scones needs 3/8 cup of milk and 1/4 kg of flour. Daniel also needs 3 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 24\n(b) Use your answer to (a) to find how many kg of flour Daniel needs for all the batches and the cake.",
         "context": "scones",
         "answer": "9 1/2",
         "accepted": [
@@ -6894,7 +7088,7 @@
       },
       {
         "id": "FRAC-8.02/f11-01.1",
-        "prompt": "Imagine Barasa has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. Barasa also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Barasa make with the milk?",
+        "prompt": "Imagine James has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can James make with the milk?",
         "context": "scones",
         "answer": "12",
         "accepted": [
@@ -6936,7 +7130,7 @@
       },
       {
         "id": "FRAC-8.02/f11-01.2",
-        "prompt": "Imagine Barasa has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. Barasa also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour Barasa needs for all the batches and the cake.",
+        "prompt": "Imagine James has 9 cups of milk. One batch of scones needs 3/4 cup of milk and 1/4 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of flour James needs for all the batches and the cake.",
         "context": "scones",
         "answer": "4 1/2",
         "accepted": [
@@ -7076,7 +7270,7 @@
       },
       {
         "id": "FRAC-8.02/f13-01.1",
-        "prompt": "Imagine Achieng has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Achieng also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Achieng make with the milk?",
+        "prompt": "Imagine Sarah has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Sarah also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Sarah make with the milk?",
         "context": "scones",
         "answer": "3",
         "accepted": [
@@ -7118,7 +7312,7 @@
       },
       {
         "id": "FRAC-8.02/f13-01.2",
-        "prompt": "Imagine Achieng has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Achieng also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 3\n(b) Use your answer to (a) to find how many kg of flour Achieng needs for all the batches and the cake.",
+        "prompt": "Imagine Sarah has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 2/5 kg of flour. Sarah also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 3\n(b) Use your answer to (a) to find how many kg of flour Sarah needs for all the batches and the cake.",
         "context": "scones",
         "answer": "2 9/20",
         "accepted": [
@@ -7259,7 +7453,7 @@
       },
       {
         "id": "FRAC-8.02/f16-01.1",
-        "prompt": "Imagine Wanjiru has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Wanjiru has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Wanjiru make with the string?",
+        "prompt": "Imagine Grace has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
         "context": "bracelets",
         "answer": "8",
         "accepted": [
@@ -7301,7 +7495,7 @@
       },
       {
         "id": "FRAC-8.02/f16-01.2",
-        "prompt": "Imagine Wanjiru has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Wanjiru has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Imagine Grace has 3 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/3 kg of beads. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "6 2/15",
         "accepted": [
@@ -7350,7 +7544,7 @@
       },
       {
         "id": "FRAC-8.02/f17-01.1",
-        "prompt": "Imagine Chebet has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Chebet also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Chebet make with the milk?",
+        "prompt": "Imagine Mary has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Mary also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Mary make with the milk?",
         "context": "scones",
         "answer": "18",
         "accepted": [
@@ -7392,7 +7586,7 @@
       },
       {
         "id": "FRAC-8.02/f17-01.2",
-        "prompt": "Imagine Chebet has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Chebet also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour Chebet needs for all the batches and the cake.",
+        "prompt": "Imagine Mary has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 1/4 kg of flour. Mary also needs 3 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour Mary needs for all the batches and the cake.",
         "context": "scones",
         "answer": "7 3/4",
         "accepted": [
@@ -7525,7 +7719,7 @@
       },
       {
         "id": "FRAC-8.02/f19-01.1",
-        "prompt": "Imagine Wanjiru has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Wanjiru has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Wanjiru make with the string?",
+        "prompt": "Imagine Grace has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Grace make with the string?",
         "context": "bracelets",
         "answer": "16",
         "accepted": [
@@ -7567,7 +7761,7 @@
       },
       {
         "id": "FRAC-8.02/f19-01.2",
-        "prompt": "Imagine Wanjiru has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Wanjiru has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 16\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "prompt": "Imagine Grace has 6 m of string. One bracelet needs 3/8 m of string and 2/5 kg of beads. Grace has 9 1/2 kg of beads. (Leave out the units when you type.)\n(a) Answer: 16\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
         "context": "bracelets",
         "answer": "3 1/10",
         "accepted": [
@@ -7698,7 +7892,7 @@
       },
       {
         "id": "FRAC-8.02/f21-01.1",
-        "prompt": "Imagine Otieno has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. Otieno also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Otieno make with the milk?",
+        "prompt": "Imagine David has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. David also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can David make with the milk?",
         "context": "scones",
         "answer": "18",
         "accepted": [
@@ -7740,7 +7934,7 @@
       },
       {
         "id": "FRAC-8.02/f21-01.2",
-        "prompt": "Imagine Otieno has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. Otieno also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour Otieno needs for all the batches and the cake.",
+        "prompt": "Imagine David has 15 cups of milk. One batch of scones needs 5/6 cup of milk and 2/5 kg of flour. David also needs 2 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 18\n(b) Use your answer to (a) to find how many kg of flour David needs for all the batches and the cake.",
         "context": "scones",
         "answer": "9 7/10",
         "accepted": [
@@ -7781,6 +7975,99 @@
           },
           {
             "value": "7 1/5",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f22-01.1",
+        "prompt": "Imagine Mary has 10 m of string. One bracelet needs 5/6 m of string and 2/5 kg of beads. Mary has 8 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Mary make with the string?",
+        "context": "bracelets",
+        "answer": "12",
+        "accepted": [
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-bracelets-word",
+        "numbers": [
+          "10",
+          "5",
+          "6",
+          "2",
+          "5",
+          "8",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "8 1/3",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1/12",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f22-01.2",
+        "prompt": "Imagine Mary has 10 m of string. One bracelet needs 5/6 m of string and 2/5 kg of beads. Mary has 8 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 12\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
+        "context": "bracelets",
+        "answer": "3 19/20",
+        "accepted": [
+          "79/20",
+          "3 19/20",
+          "3.95",
+          "3.950"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-bracelets-word",
+        "numbers": [
+          "10",
+          "5",
+          "6",
+          "2",
+          "5",
+          "8",
+          "3",
+          "4",
+          "12"
+        ],
+        "distractors": [
+          {
+            "value": "11/20",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "8 43/60",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "4 4/5",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
@@ -7870,6 +8157,93 @@
           {
             "value": "11/12",
             "mistakeId": "FRAC-8.02/m5",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f24-01.1",
+        "prompt": "(a) Work out 3/4 ÷ 3/8.",
+        "context": null,
+        "answer": "2",
+        "accepted": [
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-hence-divide-add",
+        "numbers": [
+          "3",
+          "4",
+          "3",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "9/32",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-8.02/f24-01.2",
+        "prompt": "(a) Answer: 2\n(b) Hence work out 3/4 ÷ 3/8 + 5/8.",
+        "context": null,
+        "answer": "2 5/8",
+        "accepted": [
+          "21/8",
+          "2 5/8",
+          "2.625",
+          "2.6250"
+        ],
+        "form": null,
+        "templateId": "FRAC-8.02/t-exam-hence-divide-add",
+        "numbers": [
+          "2",
+          "3",
+          "4",
+          "3",
+          "8",
+          "5",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "7/9",
+            "mistakeId": "FRAC-8.02/m2",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "1 1/8",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
@@ -8184,7 +8558,7 @@
       },
       {
         "id": "FRAC-8.02/f29-01.1",
-        "prompt": "Imagine Wanjiru has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Wanjiru also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Wanjiru make with the milk?",
+        "prompt": "Imagine Grace has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Grace make with the milk?",
         "context": "scones",
         "answer": "15",
         "accepted": [
@@ -8226,7 +8600,7 @@
       },
       {
         "id": "FRAC-8.02/f29-01.2",
-        "prompt": "Imagine Wanjiru has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Wanjiru also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Wanjiru needs for all the batches and the cake.",
+        "prompt": "Imagine Grace has 9 cups of milk. One batch of scones needs 3/5 cup of milk and 1/4 kg of flour. Grace also needs 1 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Grace needs for all the batches and the cake.",
         "context": "scones",
         "answer": "5",
         "accepted": [
@@ -8413,7 +8787,7 @@
       },
       {
         "id": "FRAC-8.02/f32-01.1",
-        "prompt": "Imagine Barasa has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. Barasa also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Barasa make with the milk?",
+        "prompt": "Imagine James has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can James make with the milk?",
         "context": "scones",
         "answer": "8",
         "accepted": [
@@ -8455,7 +8829,7 @@
       },
       {
         "id": "FRAC-8.02/f32-01.2",
-        "prompt": "Imagine Barasa has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. Barasa also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of flour Barasa needs for all the batches and the cake.",
+        "prompt": "Imagine James has 3 cups of milk. One batch of scones needs 3/8 cup of milk and 1/3 kg of flour. James also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 8\n(b) Use your answer to (a) to find how many kg of flour James needs for all the batches and the cake.",
         "context": "scones",
         "answer": "4 1/6",
         "accepted": [
@@ -8495,368 +8869,6 @@
           {
             "value": "1 5/6",
             "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f33-01.1",
-        "prompt": "(a) Work out 1/4 ÷ 3/8.",
-        "context": null,
-        "answer": "2/3",
-        "accepted": [
-          "2/3"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-hence-divide-add",
-        "numbers": [
-          "1",
-          "4",
-          "3",
-          "8"
-        ],
-        "distractors": [
-          {
-            "value": "3/32",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1 1/2",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f33-01.2",
-        "prompt": "(a) Answer: 2/3\n(b) Hence work out 1/4 ÷ 3/8 + 3/4.",
-        "context": null,
-        "answer": "1 5/12",
-        "accepted": [
-          "17/12",
-          "1 5/12"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-hence-divide-add",
-        "numbers": [
-          "2",
-          "3",
-          "1",
-          "4",
-          "3",
-          "8",
-          "3",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "5/12",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "2/9",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "5/7",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f34-01.1",
-        "prompt": "Imagine Njoroge has 5 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Njoroge has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) How many bracelets can Njoroge make with the string?",
-        "context": "bracelets",
-        "answer": "6",
-        "accepted": [
-          "6",
-          "6.0",
-          "+6",
-          "6.00"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-bracelets-word",
-        "numbers": [
-          "5",
-          "5",
-          "6",
-          "1",
-          "3",
-          "6",
-          "3",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "4 1/6",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f34-01.2",
-        "prompt": "Imagine Njoroge has 5 m of string. One bracelet needs 5/6 m of string and 1/3 kg of beads. Njoroge has 6 3/4 kg of beads. (Leave out the units when you type.)\n(a) Answer: 6\n(b) Use your answer to (a) to find how many kg of beads are left after making all the bracelets.",
-        "context": "bracelets",
-        "answer": "4 3/4",
-        "accepted": [
-          "19/4",
-          "4 3/4",
-          "4.75",
-          "4.750"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-bracelets-word",
-        "numbers": [
-          "5",
-          "5",
-          "6",
-          "1",
-          "3",
-          "6",
-          "3",
-          "4",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "6 25/36",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f37-01.1",
-        "prompt": "Imagine Kiprono has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 1/4 kg of flour. Kiprono also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Kiprono make with the milk?",
-        "context": "scones",
-        "answer": "3",
-        "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-scones-word",
-        "numbers": [
-          "2",
-          "2",
-          "3",
-          "1",
-          "4",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/3",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f37-01.2",
-        "prompt": "Imagine Kiprono has 2 cups of milk. One batch of scones needs 2/3 cup of milk and 1/4 kg of flour. Kiprono also needs 1 1/2 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 3\n(b) Use your answer to (a) to find how many kg of flour Kiprono needs for all the batches and the cake.",
-        "context": "scones",
-        "answer": "2 1/4",
-        "accepted": [
-          "9/4",
-          "2 1/4",
-          "2.25",
-          "2.250"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-scones-word",
-        "numbers": [
-          "2",
-          "2",
-          "3",
-          "1",
-          "4",
-          "1",
-          "1",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "1 1/2",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "1 1/8",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f38-01.1",
-        "prompt": "Imagine Mwajuma has 6 cups of milk. One batch of scones needs 2/5 cup of milk and 1/4 kg of flour. Mwajuma also needs 2 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) How many batches of scones can Mwajuma make with the milk?",
-        "context": "scones",
-        "answer": "15",
-        "accepted": [
-          "15",
-          "15.0",
-          "+15",
-          "15.00"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-scones-word",
-        "numbers": [
-          "6",
-          "2",
-          "5",
-          "1",
-          "4",
-          "2",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "2 2/5",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1/15",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-8.02/f38-01.2",
-        "prompt": "Imagine Mwajuma has 6 cups of milk. One batch of scones needs 2/5 cup of milk and 1/4 kg of flour. Mwajuma also needs 2 1/4 kg of flour for a cake. (Leave out the units when you type.)\n(a) Answer: 15\n(b) Use your answer to (a) to find how many kg of flour Mwajuma needs for all the batches and the cake.",
-        "context": "scones",
-        "answer": "6",
-        "accepted": [
-          "6",
-          "6.0",
-          "+6",
-          "6.00"
-        ],
-        "form": null,
-        "templateId": "FRAC-8.02/t-exam-scones-word",
-        "numbers": [
-          "6",
-          "2",
-          "5",
-          "1",
-          "4",
-          "2",
-          "1",
-          "4",
-          "15"
-        ],
-        "distractors": [
-          {
-            "value": "3 3/4",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "4 5/16",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "FRAC-8.02/m2",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-7.02"

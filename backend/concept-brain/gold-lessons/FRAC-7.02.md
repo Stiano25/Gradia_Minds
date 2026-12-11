@@ -37,7 +37,7 @@ Family: Fractions (FRAC) · Level 7.02 · Hard prerequisites: FRAC-7.01 (compare
 ## You do — rounds of 5 (illustration)
 - Easy: 1/4 + 2/4, then 1/2 + 1/4 (one denominator is a multiple of the other).
 - Standard: 2/3 + 1/5, 1 1/2 + 2 1/3.
-- Exam-style: "Work out 2 1/2 + 1 1/3 + 3/4, giving your answer as a mixed number. [3 marks]" (4 7/12). Word: "Wanjiru walks 3/4 km to school, then 2/3 km to the shop. How far does she walk altogether? [2 marks]" (1 5/12 km). Also 3 5/8 + 2 3/4 (6 3/8).
+- Exam-style: "Work out 2 1/2 + 1 1/3 + 3/4, giving your answer as a mixed number. [3 marks]" (4 7/12). Word: "Grace walks 3/4 km to school, then 2/3 km to the shop. How far does she walk altogether? [2 marks]" (1 5/12 km). Also 3 5/8 + 2 3/4 (6 3/8).
 
 ## Re-teach
 - **Diagram: fraction bars.** Two bars the same length; cut into halves and thirds, then both into sixths so pieces match, then count. Template: `fractionBars`.

@@ -88,7 +88,7 @@ function improperPart(op, prompt, extra = {}) {
   return { ...extra, prompt, answer: ans, check, distractors: take(ans, cands) };
 }
 
-const NAMES = ['Wanjiru', 'Otieno', 'Achieng', 'Kiprono', 'Mwajuma', 'Njoroge', 'Chebet', 'Barasa'];
+const NAMES = ['Grace', 'David', 'Sarah', 'Peter', 'Ruth', 'Daniel', 'Mary', 'James'];
 // mixed numbers with a small top once improper, so a whole number of items divides cleanly
 const SMALL_MIXED = [
   { w: 1, n: 1, d: 2 }, { w: 1, n: 1, d: 4 }, { w: 2, n: 1, d: 2 }, { w: 1, n: 3, d: 4 },

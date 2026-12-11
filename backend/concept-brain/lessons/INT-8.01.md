@@ -26,20 +26,20 @@ Family: Integers (INT) · Level 8.01 · Hard prerequisites: ROOT-whole-number-li
 5. Check: 2 − 5 gives −3 as well.
 
 ## You do (check) — typed
-**Imagine Amina has KSh 200 and she owes Mwangi KSh 350. Her money position is the money she has minus the money she owes. Write it as an integer.** Answer: **−150** (350 − 200 = 150, and she is below zero). The code accepts "-150" and "−150" (both minus signs), not "150".
+**Imagine Grace has KSh 200 and she owes Daniel KSh 350. Her money position is the money she has minus the money she owes. Write it as an integer.** Answer: **−150** (350 − 200 = 150, and she is below zero). The code accepts "-150" and "−150" (both minus signs), not "150".
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
 
 ## We do
 1. A shop cellar is 2 floors below the ground floor. Write its floor as an integer (s1) → zero is the ground floor, size 2, below → **−2**.
-2. Imagine Kamau has KSh 500 and owes KSh 800. Write his money position as an integer (s2) → size is 800 − 500 = 300, and he owes more than he has, so below zero → **−300**.
+2. Imagine Peter has KSh 500 and owes KSh 800. Write his money position as an integer (s2) → size is 800 − 500 = 300, and he owes more than he has, so below zero → **−300**.
 3. Imagine a kite flies 25 m above the ground. Write its height as an integer (s3) → above zero, so the sign is plus → **+25** (or just 25).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: "Imagine a diver is 6 m below sea level. Write it as an integer." (−6)
-- Standard: "Imagine Otieno has KSh 90 and owes KSh 140. Write his money position as an integer." (−50)
-- Exam-style: "Imagine Zawadi has KSh 120 and owes KSh 200. (a) Write her money position as an integer. [2 marks] (b) Imagine Kamau owes KSh 60 and has no money. Write his position as an integer. [1 mark] (c) By how many shillings is Zawadi's position lower than Kamau's? Use (a) and (b). [1 mark]" (−80; −60; 20). [4 marks]
+- Standard: "Imagine David has KSh 90 and owes KSh 140. Write his money position as an integer." (−50)
+- Exam-style: "Imagine Mary has KSh 120 and owes KSh 200. (a) Write her money position as an integer. [2 marks] (b) Imagine Peter owes KSh 60 and has no money. Write his position as an integer. [1 mark] (c) By how many shillings is Mary's position lower than Peter's? Use (a) and (b). [1 mark]" (−80; −60; 20). [4 marks]
 
 ## Re-teach
 - **Diagram (for dropped-sign answers): vertical thermometer with a zero line.** Above the line is +, below is −. "4 below zero" goes 4 marks under the line. Template: `verticalNumberLine`.
@@ -47,9 +47,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - **Other method: lift buttons.** Ground is 0, floors under it are −1, −2, −3. Count the buttons from 0.
 
 ## Mistake map
-| ID | Wrong answer (for the Amina question) | What they did | Failing step | Reveals | Feedback |
+| ID | Wrong answer (for the Grace question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-8.01/m1 | 150 | found the size but left off the minus sign | INT-8.01/s3 | INT-8.01 | "Does Amina have more than she owes, or less? Which side of zero is that?" |
+| INT-8.01/m1 | 150 | found the size but left off the minus sign | INT-8.01/s3 | INT-8.01 | "Does Grace have more than she owes, or less? Which side of zero is that?" |
 | INT-8.01/m2 | 550 | added the two amounts instead of finding the gap | INT-8.01/s2 | ROOT-whole-number-line-and-subtraction | "Her KSh 200 pays back part of the debt. How much is left to pay?" |
 | INT-8.01/m3 | −550 | added the amounts, then put a minus on the total | INT-8.01/s2 | ROOT-whole-number-line-and-subtraction | "Her KSh 200 is not extra debt. It cancels part of it." |
 | INT-8.01/m4 | −350 | used only the debt and forgot the money she has | INT-8.01/s2 | INT-8.01 | "She has KSh 200 too. Use both amounts." |
@@ -65,9 +65,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 
 ## Word-question marks
 Roles from `word-roles.json`, shown for the check question.
-- "Imagine Amina" (Not useful)
+- "Imagine Grace" (Not useful)
 - "has KSh 200" (Given amount)
-- "owes Mwangi KSh 350" (Given amount, with "owes" as Connecting words pointing to below zero)
+- "owes Daniel KSh 350" (Given amount, with "owes" as Connecting words pointing to below zero)
 - "money she has minus the money she owes" (Connecting words)
 - "Write it as an integer" (Asked)
 

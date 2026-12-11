@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.02/s1",
       "label": "Split the words at \"million\" and \"thousand\": the number is a millions part, a thousands part and a rest part",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": null
     },
     {
       "id": "WHL-7.02/s2",
       "label": "Write each part as a group of three digits. An empty place gets a 0",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": null
     },
     {
       "id": "WHL-7.02/s3",
       "label": "Join the groups from left to right (millions, thousands, rest)",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "WHL-7.02/s4",
       "label": "Going the other way (digits to words): name each group, then say its word",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": null
     }
   ],
   "iDo": {
@@ -217,7 +221,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Wanjiru wrote 3,000,805. What went wrong?",
+        "question": "Grace wrote 3,000,805. What went wrong?",
         "choices": [
           {
             "t": "She added 205 instead of 205 thousand",

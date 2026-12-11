@@ -11,12 +11,12 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 9.3 · Hard prere
 | RATIO-9.03/s4 | Check: together must be quicker than the quickest one alone (slower if one drains) | stay (RATIO-9.03) |
 
 ## I do
-**Example A (plain): "Wanjiru can paint a wall in 3 hours. Otieno can paint it in 6 hours. How long do they take together?"**
-1. Wanjiru: 1/3 of the wall each hour. Otieno: 1/6 of the wall each hour.
+**Example A (plain): "Grace can paint a wall in 3 hours. David can paint it in 6 hours. How long do they take together?"**
+1. Grace: 1/3 of the wall each hour. David: 1/6 of the wall each hour.
 2. Together in one hour: 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2 of the wall
 3. Time for the whole wall: 1 ÷ 1/2 = **2 hours**
-4. Check: 2 hours is less than 3 hours, the quickest alone ✓. In 2 hours Wanjiru does 2/3 and Otieno 1/3, total 1 wall ✓
-5. ~~3 + 6 = 9 hours~~ (margin note: "Wanjiru alone takes 3 hours. Two people together cannot take longer than one person alone. Add what they do in an hour, not how long they take.")
+4. Check: 2 hours is less than 3 hours, the quickest alone ✓. In 2 hours Grace does 2/3 and David 1/3, total 1 wall ✓
+5. ~~3 + 6 = 9 hours~~ (margin note: "Grace alone takes 3 hours. Two people together cannot take longer than one person alone. Add what they do in an hour, not how long they take.")
 
 **Example B (a pipe that drains): "A tap fills a tank in 4 hours. A leak empties the full tank in 12 hours. How long does the tank take to fill with the leak?"**
 1. Tap: 1/4 each hour (wanted). Leak: 1/12 each hour (unwanted, so subtract).
@@ -32,7 +32,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 9.3 · Hard prere
 ## We do
 1. "A fills a tank in 4 hours, B in 12 hours. Together?" (s1, s2) → 1/4 + 1/12 = 3/12 + 1/12 = 4/12 = 1/3 → **3 hours**.
 2. "A tap fills a tank in 6 hours. A drain empties it in 12 hours. Both open?" (s2) → subtract: 1/6 − 1/12 = 1/12 → **12 hours**.
-3. "Musa weeds a farm in 6 days. Musa and Chebet together take 4 days. How long would Chebet take alone?" (s2, s3) → Chebet's rate = 1/4 − 1/6 = 3/12 − 2/12 = 1/12 → **12 days**.
+3. "Musa weeds a farm in 6 days. Musa and Mary together take 4 days. How long would Mary take alone?" (s2, s3) → Mary's rate = 1/4 − 1/6 = 3/12 − 2/12 = 1/12 → **12 days**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

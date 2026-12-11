@@ -52,7 +52,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Baraka rounded 4,350 to 4,000. What is wrong?",
+    "question": "David rounded 4,350 to 4,000. What is wrong?",
     "choices": [
      { "t": "4,000 is the nearest thousand, not hundred", "ok": true, "why": "He rounded to the wrong place. The question asks for hundreds." },
      { "t": "It is right", "why": "It is not. The nearest hundred is 4,400." },

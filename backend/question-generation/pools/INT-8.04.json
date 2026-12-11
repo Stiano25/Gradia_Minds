@@ -1037,12 +1037,12 @@
       "wording": "Take away a debt, then take away another",
       "context": "cancelled-debt",
       "params": {
-        "name": "Wanjiru",
+        "name": "Grace",
         "a": 40,
         "b": 50,
         "c": 30
       },
-      "stem": "Imagine Wanjiru's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+      "stem": "Imagine Grace's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
       "parts": [
         {
           "label": "(a)",

@@ -606,9 +606,9 @@
       }
     },
     {
-      "instruction": "@point Is Brian right? [[Pick]] one.",
+      "instruction": "@point Is David right? [[Pick]] one.",
       "check": {
-        "question": "Brian wrote 4 − 9 − (−3) = 2.",
+        "question": "David wrote 4 − 9 − (−3) = 2.",
         "choices": [
           {
             "t": "Right",
@@ -627,7 +627,7 @@
       }
     },
     {
-      "instruction": "@point [[Pick]] what Brian missed.",
+      "instruction": "@point [[Pick]] what David missed.",
       "size": "sm",
       "big": [
         [
@@ -3677,7 +3677,7 @@
       },
       {
         "id": "INT-9.01/f6-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 21, so her balance is -21. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -21 - (-18) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Grace's account owes KSh 21, so her balance is -21. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -21 - (-18) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-32",
         "accepted": [
@@ -3823,7 +3823,7 @@
       },
       {
         "id": "INT-9.01/f9-01",
-        "prompt": "Imagine Njeri's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 47.\nWork out -26 - (-16) - 47 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 47.\nWork out -26 - (-16) - 47 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-57",
         "accepted": [
@@ -4261,7 +4261,7 @@
       },
       {
         "id": "INT-9.01/f18-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 41.\nWork out -29 - (-9) - 41 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Mary's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 41.\nWork out -29 - (-9) - 41 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-61",
         "accepted": [
@@ -4319,7 +4319,7 @@
       },
       {
         "id": "INT-9.01/f19-01",
-        "prompt": "Imagine Akinyi's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -25 - (-18) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Sarah's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 29.\nWork out -25 - (-18) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-36",
         "accepted": [
@@ -4567,7 +4567,7 @@
       },
       {
         "id": "INT-9.01/f24-01",
-        "prompt": "Imagine Njeri's account owes KSh 38, so her balance is -38. A shop cancels a debt of KSh 12, which takes away -12. She then pays out KSh 55.\nWork out -38 - (-12) - 55 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's account owes KSh 38, so her balance is -38. A shop cancels a debt of KSh 12, which takes away -12. She then pays out KSh 55.\nWork out -38 - (-12) - 55 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-81",
         "accepted": [
@@ -4625,7 +4625,7 @@
       },
       {
         "id": "INT-9.01/f25-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 54.\nWork out -45 - (-8) - 54 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Grace's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 54.\nWork out -45 - (-8) - 54 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-91",
         "accepted": [
@@ -4778,7 +4778,7 @@
       },
       {
         "id": "INT-9.01/f28-01",
-        "prompt": "Imagine Akinyi's account owes KSh 27, so her balance is -27. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 17.\nWork out -27 - (-9) - 17 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Sarah's account owes KSh 27, so her balance is -27. A shop cancels a debt of KSh 9, which takes away -9. She then pays out KSh 17.\nWork out -27 - (-9) - 17 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-35",
         "accepted": [
@@ -4836,7 +4836,7 @@
       },
       {
         "id": "INT-9.01/f29-01",
-        "prompt": "Imagine Akinyi's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 63.\nWork out -45 - (-8) - 63 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Sarah's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 63.\nWork out -45 - (-8) - 63 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-100",
         "accepted": [
@@ -4996,7 +4996,7 @@
       },
       {
         "id": "INT-9.01/f32-01",
-        "prompt": "Imagine Njeri's account owes KSh 44, so her balance is -44. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 45.\nWork out -44 - (-7) - 45 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's account owes KSh 44, so her balance is -44. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 45.\nWork out -44 - (-7) - 45 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-82",
         "accepted": [
@@ -5054,7 +5054,7 @@
       },
       {
         "id": "INT-9.01/f33-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 50.\nWork out -39 - (-18) - 50 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Mary's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 18, which takes away -18. She then pays out KSh 50.\nWork out -39 - (-18) - 50 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-71",
         "accepted": [
@@ -5251,7 +5251,7 @@
       },
       {
         "id": "INT-9.01/f37-01",
-        "prompt": "Imagine Njeri's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 37.\nWork out -26 - (-13) - 37 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's account owes KSh 26, so her balance is -26. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 37.\nWork out -26 - (-13) - 37 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-50",
         "accepted": [
@@ -5413,7 +5413,7 @@
       },
       {
         "id": "INT-9.01/f41-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 34, so her balance is -34. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 33.\nWork out -34 - (-16) - 33 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Mary's account owes KSh 34, so her balance is -34. A shop cancels a debt of KSh 16, which takes away -16. She then pays out KSh 33.\nWork out -34 - (-16) - 33 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-51",
         "accepted": [
@@ -5758,7 +5758,7 @@
       },
       {
         "id": "INT-9.01/f48-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 29.\nWork out -25 - (-7) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Grace's account owes KSh 25, so her balance is -25. A shop cancels a debt of KSh 7, which takes away -7. She then pays out KSh 29.\nWork out -25 - (-7) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-47",
         "accepted": [
@@ -5911,7 +5911,7 @@
       },
       {
         "id": "INT-9.01/f51-01",
-        "prompt": "Imagine Akinyi's account owes KSh 31, so her balance is -31. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 31.\nWork out -31 - (-8) - 31 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Sarah's account owes KSh 31, so her balance is -31. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 31.\nWork out -31 - (-8) - 31 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-54",
         "accepted": [
@@ -5969,7 +5969,7 @@
       },
       {
         "id": "INT-9.01/f52-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 33, so her balance is -33. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 56.\nWork out -33 - (-13) - 56 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Mary's account owes KSh 33, so her balance is -33. A shop cancels a debt of KSh 13, which takes away -13. She then pays out KSh 56.\nWork out -33 - (-13) - 56 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-76",
         "accepted": [
@@ -6027,7 +6027,7 @@
       },
       {
         "id": "INT-9.01/f53-01",
-        "prompt": "Imagine Wanjiru's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 36.\nWork out -45 - (-5) - 36 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Grace's account owes KSh 45, so her balance is -45. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 36.\nWork out -45 - (-5) - 36 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-76",
         "accepted": [
@@ -6238,7 +6238,7 @@
       },
       {
         "id": "INT-9.01/f57-01",
-        "prompt": "Imagine Njeri's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 11, which takes away -11. She then pays out KSh 59.\nWork out -39 - (-11) - 59 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's account owes KSh 39, so her balance is -39. A shop cancels a debt of KSh 11, which takes away -11. She then pays out KSh 59.\nWork out -39 - (-11) - 59 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-87",
         "accepted": [
@@ -6296,7 +6296,7 @@
       },
       {
         "id": "INT-9.01/f58-01",
-        "prompt": "Imagine Njeri's account owes KSh 36, so her balance is -36. A shop cancels a debt of KSh 14, which takes away -14. She then pays out KSh 56.\nWork out -36 - (-14) - 56 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's account owes KSh 36, so her balance is -36. A shop cancels a debt of KSh 14, which takes away -14. She then pays out KSh 56.\nWork out -36 - (-14) - 56 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-78",
         "accepted": [
@@ -6354,7 +6354,7 @@
       },
       {
         "id": "INT-9.01/f60-01",
-        "prompt": "Imagine Wanjiku's account owes KSh 23, so her balance is -23. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 29.\nWork out -23 - (-8) - 29 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Mary's account owes KSh 23, so her balance is -23. A shop cancels a debt of KSh 8, which takes away -8. She then pays out KSh 29.\nWork out -23 - (-8) - 29 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-44",
         "accepted": [
@@ -6456,7 +6456,7 @@
       },
       {
         "id": "INT-9.01/f63-01",
-        "prompt": "Imagine Akinyi's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 50.\nWork out -29 - (-5) - 50 to find her balance. Leave out the units when you type.",
+        "prompt": "Imagine Sarah's account owes KSh 29, so her balance is -29. A shop cancels a debt of KSh 5, which takes away -5. She then pays out KSh 50.\nWork out -29 - (-5) - 50 to find her balance. Leave out the units when you type.",
         "context": "cancelled-debt",
         "answer": "-74",
         "accepted": [

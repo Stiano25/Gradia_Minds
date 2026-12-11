@@ -37,7 +37,7 @@ Family: Fractions (FRAC) · Level 7.08 · Hard prerequisites: FRAC-7.07 (recipro
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: 1/2 ÷ 2 (1/4), then 3/4 ÷ 3 (1/4).
 - Standard: 5/6 ÷ 5 (1/6), 3/8 ÷ 6 (1/16), 1 1/2 ÷ 4 (3/8).
-- Exam-style: "Wanjiru has 3/4 of a litre of milk. (a) She shares it equally into 6 cups. How much milk is in each cup? [2 marks] (b) She drinks 2 cups. How much milk does she drink? [1 mark] (c) How much milk is left? [1 mark]" (1/8 litre; 1/4 litre; 1/2 litre). [4 marks]
+- Exam-style: "Grace has 3/4 of a litre of milk. (a) She shares it equally into 6 cups. How much milk is in each cup? [2 marks] (b) She drinks 2 cups. How much milk does she drink? [1 mark] (c) How much milk is left? [1 mark]" (1/8 litre; 1/4 litre; 1/2 litre). [4 marks]
 
 ## Re-teach
 - **Diagram (for "flipped the wrong fraction" and "did not flip" answers): area model.** A rectangle cut into 4 columns with 3 shaded (3/4). Cut across into 2 rows to share between 2; one row of the shaded part is one share. Count the small boxes: 3 out of 8. Template: `areaModelShare`.

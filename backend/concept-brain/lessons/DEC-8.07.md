@@ -18,8 +18,8 @@ Family: Decimals (DEC) · Level 8.07 · Hard prerequisites: DEC-7.03 (multiply d
 4. Sense check: 2.4 ÷ 0.4 is about 2 ÷ 0.5 = 4, or a bit more, so 3.6 + 6 is about 9 or 10. 9.6 fits.
 5. ~~(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15~~ (margin note: "That adds first. 15 is much too big: the sum is about 4 + 4 = 8, not 15. Divide before you add.")
 
-**Example B (word, colour marks): "Imagine a pencil costs KSh 12.50 and an eraser costs KSh 8.75. Njeri buys 4 pencils and 2 erasers and pays with KSh 100. Find her change."**
-- Marks, one at a time: "change" circled (Asked), "KSh 12.50" and "KSh 8.75" double underline (Rate, price for one), "4 pencils", "2 erasers" and "KSh 100" solid underline (Given amount), "pays with" wavy underline (Connecting words), "Njeri" greyed (Not useful).
+**Example B (word, colour marks): "Imagine a pencil costs KSh 12.50 and an eraser costs KSh 8.75. Grace buys 4 pencils and 2 erasers and pays with KSh 100. Find her change."**
+- Marks, one at a time: "change" circled (Asked), "KSh 12.50" and "KSh 8.75" double underline (Rate, price for one), "4 pencils", "2 erasers" and "KSh 100" solid underline (Given amount), "pays with" wavy underline (Connecting words), "Grace" greyed (Not useful).
 - Equation: 100 − (4 × 12.5 + 2 × 8.75)
 - Brackets: 4 × 12.5 = 50 and 2 × 8.75 = 17.5, so the bracket is 50 + 17.5 = 67.5
 - Subtract: 100 − 67.5 = **KSh 32.50**
@@ -71,7 +71,7 @@ Kenya-ambitious: Imagine a school shop sells exercise books at KSh 35.50 and pen
 | "KSh 100" | Given amount |
 | "pays with" | Connecting words |
 | "Find her change" | Asked |
-| "Njeri" | Not useful |
+| "Grace" | Not useful |
 
 ## Checked sums
 ```sums

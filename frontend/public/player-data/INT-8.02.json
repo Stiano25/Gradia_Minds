@@ -10,22 +10,26 @@
     {
       "id": "INT-8.02/s1",
       "label": "Draw the line: mark 0, positives to the right, negatives to the left, equal gaps",
-      "prereq": "ROOT-whole-number-line"
+      "prereq": "ROOT-whole-number-line",
+      "why": null
     },
     {
       "id": "INT-8.02/s2",
       "label": "Place each number by its distance from 0, on its own side",
-      "prereq": "INT-8.01"
+      "prereq": "INT-8.01",
+      "why": null
     },
     {
       "id": "INT-8.02/s3",
       "label": "Read left to right: further left means smaller",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "INT-8.02/s4",
       "label": "Write the answer in the order asked (smallest first, or largest first, or with < and >)",
-      "prereq": null
+      "prereq": null,
+      "why": null
     }
   ],
   "iDo": {
@@ -13717,7 +13721,7 @@
       },
       {
         "id": "INT-8.02/f7-01.1",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −50, Baraka 50, Chebet −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
         "context": "shopkeepers",
         "answer": "-50 and -10 and 50",
         "accepted": [
@@ -13966,7 +13970,7 @@
       },
       {
         "id": "INT-8.02/f7-01.2",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −50, Baraka 50, Chebet −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -50 and -10 and 50\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -50 and -10 and 50\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
         "context": "shopkeepers",
         "answer": "100",
         "accepted": [
@@ -14680,7 +14684,7 @@
       },
       {
         "id": "INT-8.02/f11-01.1",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −70, Baraka 20, Chebet −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
         "context": "shopkeepers",
         "answer": "-70 and -10 and 20",
         "accepted": [
@@ -14937,7 +14941,7 @@
       },
       {
         "id": "INT-8.02/f11-01.2",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −70, Baraka 20, Chebet −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -70 and -10 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.\n(a) Answer: -70 and -10 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
         "context": "shopkeepers",
         "answer": "90",
         "accepted": [
@@ -15461,7 +15465,7 @@
       },
       {
         "id": "INT-8.02/f14-01.1",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −60, Baraka 20, Chebet −80. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
+        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.\n(a) Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.",
         "context": "shopkeepers",
         "answer": "-80 and -60 and 20",
         "accepted": [
@@ -15710,7 +15714,7 @@
       },
       {
         "id": "INT-8.02/f14-01.2",
-        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Awino −60, Baraka 20, Chebet −80. A minus sign means the shopkeeper owes money.\n(a) Answer: -80 and -60 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
+        "prompt": "Imagine the money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.\n(a) Answer: -80 and -60 and 20\n(b) How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).",
         "context": "shopkeepers",
         "answer": "100",
         "accepted": [

@@ -18,7 +18,7 @@ Family: Whole numbers and factors (WHL) · Level 7.07 · Hard prerequisites: ROO
 4. No prime divides 29, so 29 is **prime**.
 5. ~~9 is prime because it is odd~~ (margin note: "9 = 3 × 3, so 9 has three factors: 1, 3 and 9. A prime has only two. Odd does not mean prime.")
 
-**Example B (a word question): Imagine Wanjiru has 91 beads and wants to put them in equal rows, with more than 1 bead in a row and more than 1 row. Is that possible?**
+**Example B (a word question): Imagine Grace has 91 beads and wants to put them in equal rows, with more than 1 bead in a row and more than 1 row. Is that possible?**
 1. She can do it only if 91 is composite. Test the primes.
 2. 2: 91 is odd, no. 3: 9 + 1 = 10, not in the 3 table, no. 5: ends in 1, no.
 3. 7: 7 × 13 = 91. It divides exactly.

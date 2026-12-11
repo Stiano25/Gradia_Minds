@@ -37,7 +37,7 @@ Family: Fractions (FRAC) · Level 7.10 · Hard prerequisites: FRAC-7.05 (multipl
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 - Easy: 1/2 ÷ 1/4 (2), 3/4 ÷ 1/4 (3).
 - Standard: 2/3 ÷ 4/9 (1 1/2), 5/8 ÷ 3/4 (5/6).
-- Exam-style: "Imagine Wafula has 5/6 kg of sugar. (a) He packs it into small bags that each hold 1/12 kg. How many bags does he fill? [2 marks] (b) Imagine he sells each bag for KSh 15. How much does he get for all the bags in (a)? [1 mark] (c) He gives 3 of the bags to a neighbour. What fraction of his sugar is that? [2 marks]" (10 bags; KSh 150; 3 bags = 1/4 kg, and 1/4 ÷ 5/6 = 3/10). [5 marks]
+- Exam-style: "Imagine David has 5/6 kg of sugar. (a) He packs it into small bags that each hold 1/12 kg. How many bags does he fill? [2 marks] (b) Imagine he sells each bag for KSh 15. How much does he get for all the bags in (a)? [1 mark] (c) He gives 3 of the bags to a neighbour. What fraction of his sugar is that? [2 marks]" (10 bags; KSh 150; 3 bags = 1/4 kg, and 1/4 ÷ 5/6 = 3/10). [5 marks]
 
 ## Re-teach
 - **Diagram (for "did not flip" answers): area model with "how many fit".** Draw a bar for 3/4, mark off pieces of 2/5 on a bar cut into twentieths (3/4 = 15/20, 2/5 = 8/20). Count how many 8s fit into 15. Template: `areaModelHowManyFit`.

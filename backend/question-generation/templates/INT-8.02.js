@@ -246,7 +246,7 @@ export default {
         return {
           wording: 'Arrange the money positions, then find the gap',
           context: 'shopkeepers',
-          stem: `Imagine the money positions of three shopkeepers, in KSh, are: Awino ${mn(-x)}, Baraka ${y}, Chebet ${mn(-z)}. A minus sign means the shopkeeper owes money.`,
+          stem: `Imagine the money positions of three shopkeepers, in KSh, are: Mary ${mn(-x)}, David ${y}, Grace ${mn(-z)}. A minus sign means the shopkeeper owes money.`,
           parts: [
             orderPart(ps, 'asc', 'Write the money positions in order, lowest first. Type the numbers with commas between them. Leave out the units.', [3, 1, 2], { label: '(a)', marks: 2 }),
             gapPart(asc[0], asc[2], 'How many shillings more does the shopkeeper with the highest position have than the one with the lowest? Use your list in (a).', { label: '(b)', marks: 2 }),

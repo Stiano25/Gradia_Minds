@@ -587,9 +587,9 @@
    }
   },
   {
-   "instruction": "@point Is Brian right? [[Pick]] one.",
+   "instruction": "@point Is David right? [[Pick]] one.",
    "check": {
-    "question": "Brian wrote 3 + 2 × (−4) = −20.",
+    "question": "David wrote 3 + 2 × (−4) = −20.",
     "choices": [
      {
       "t": "Right",
@@ -608,7 +608,7 @@
    }
   },
   {
-   "instruction": "@point [[Pick]] what Brian missed.",
+   "instruction": "@point [[Pick]] what David missed.",
    "size": "sm",
    "big": [
     [

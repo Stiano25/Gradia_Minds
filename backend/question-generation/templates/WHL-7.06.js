@@ -145,7 +145,7 @@ export default {
       id: `${N}/t-easy-tickets`, band: 'easy', kind: 'word', wording: 'Write the next even number',
       sample: (rng) => ({ n: sampleOdd(rng, 101, 999) }),
       build({ n }) {
-        return { wording: 'Write the next even number', context: 'tickets', parts: [nextEvenPart(n, `Imagine Wanjiru numbers ${n} match tickets. Write the next even ticket number.`)] };
+        return { wording: 'Write the next even number', context: 'tickets', parts: [nextEvenPart(n, `Imagine Grace numbers ${n} match tickets. Write the next even ticket number.`)] };
       },
     },
     {

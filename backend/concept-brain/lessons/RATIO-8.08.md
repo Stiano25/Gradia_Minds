@@ -32,7 +32,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.8 · Hard prere
 ## We do
 1. 6 pens cost KSh 90. Find the cost of 10 pens. (s2) → one pen 90 ÷ 6 = 15, then 15 × 10 = **KSh 150**.
 2. A bus travels 180 km in 3 hours at a steady speed. How far in 5 hours? (s3) → 180 ÷ 3 = 60 km per hour, 60 × 5 = **300 km**.
-3. "Imagine 9 oranges cost KSh 135. How many oranges can Njeri buy with KSh 300?" (s2, s4) → one orange 135 ÷ 9 = 15, so 300 ÷ 15 = **20 oranges**. (Check: more money, more oranges. The Asked is a number of oranges, so you divide.)
+3. "Imagine 9 oranges cost KSh 135. How many oranges can Grace buy with KSh 300?" (s2, s4) → one orange 135 ÷ 9 = 15, so 300 ÷ 15 = **20 oranges**. (Check: more money, more oranges. The Asked is a number of oranges, so you divide.)
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -64,7 +64,7 @@ Kenya-ambitious: Imagine the cost of sugar or maize flour by the kg, fuel for a 
 - "same rate", "steady speed": Rate.
 - "How much do 8 kg cost", "How long": Asked.
 - "If", "at the same rate": Condition.
-- "Imagine", "Njeri": Not useful.
+- "Imagine", "Grace": Not useful.
 
 ## Checked sums
 ```sums

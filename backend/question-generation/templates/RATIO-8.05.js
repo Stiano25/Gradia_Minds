@@ -5,7 +5,7 @@ import { rat, list } from '../lib/answers.js';
 
 const N = 'RATIO-8.05';
 const M = (n) => `${N}/m${n}`;
-const NAMES = ['Wanjiru', 'Baraka', 'Akinyi', 'Njeri', 'Otieno', 'Wanjiku'];
+const NAMES = ['Grace', 'Peter', 'Sarah', 'Ruth', 'David', 'Mary'];
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
 const money = (n) => n.toLocaleString('en-US');
 

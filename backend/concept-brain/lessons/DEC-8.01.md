@@ -61,7 +61,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 "Write as a decimal", "Express 3/8 as a decimal", "Convert to a decimal", "Change ... to a terminating decimal", "Give your answer as a decimal", "Write 0.375 as a fraction in its simplest form" (the reverse, a wanted-versus-unwanted pair with 3/8).
 
 ## Contexts
-Kenya-ambitious: Imagine Wanjiru gets 17 out of 20 in a test and writes her score as a decimal; Imagine 3 litres of juice shared among 8 cups. World: a football player scores in 7/20 of his matches. Future: Imagine a drone battery that is 7/8 full.
+Kenya-ambitious: Imagine Grace gets 17 out of 20 in a test and writes her score as a decimal; Imagine 3 litres of juice shared among 8 cups. World: a football player scores in 7/20 of his matches. Future: Imagine a drone battery that is 7/8 full.
 
 ## Checked sums
 ```sums

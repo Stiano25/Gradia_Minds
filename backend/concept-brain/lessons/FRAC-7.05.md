@@ -36,7 +36,7 @@ Family: Fractions (FRAC) · Level 7.05 · Hard prerequisites: FRAC-7.04 (multipl
 ## You do — rounds of 5 (illustration)
 - Easy: 1/2 × 1/5 (1/10), then 2/3 × 1/4 (1/6).
 - Standard: 5/6 × 3/10 (1/4), 4/9 × 3/10 (2/15).
-- Exam-style: "Imagine 3/4 of Kamau's farm is planted with maize. By Friday, 2/3 of the maize part is harvested. (a) What fraction of the whole farm is harvested? [2 marks] (b) 4/5 of the harvested maize is sold. What fraction of the whole farm is that? [2 marks]" (1/2; 2/5). [4 marks]
+- Exam-style: "Imagine 3/4 of David's farm is planted with maize. By Friday, 2/3 of the maize part is harvested. (a) What fraction of the whole farm is harvested? [2 marks] (b) 4/5 of the harvested maize is sold. What fraction of the whole farm is that? [2 marks]" (1/2; 2/5). [4 marks]
 
 ## Re-teach
 - **Diagram (for answers that add or keep a bottom): area model.** Draw a square. Cut it into 4 columns and shade 3, then into 5 rows and shade 2. The double-shaded part is 6 small boxes out of 20. Template: `areaModelFractions`.
@@ -60,7 +60,7 @@ Kenya-ambitious (part of a maize field harvested, a fraction of a class that wal
 ## Word-question marks
 | Phrase | Role |
 |---|---|
-| "3/4 of Kamau's farm" | Total or whole |
+| "3/4 of David's farm" | Total or whole |
 | "2/3 of the maize part" | Rate |
 | "What fraction of the whole farm" | Asked |
 | "By Friday" | Not useful |

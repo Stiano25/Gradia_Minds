@@ -4,7 +4,7 @@ import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.02';
 const M = (n) => `${N}/m${n}`;
-const GIRLS = ['Akinyi', 'Wanjiru', 'Njeri', 'Wanjiku'];
+const GIRLS = ['Sarah', 'Grace', 'Ruth', 'Mary'];
 
 // ---- two independent routes to a product ----
 const abs = (x) => Math.abs(x);

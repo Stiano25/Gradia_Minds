@@ -64,7 +64,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 "Write as a fraction in its simplest form", "Express the recurring decimal as a fraction", "Convert 0.(45) to a fraction", "Show that 0.(3) = 1/3", "Hence, or otherwise, ...", "Change to a fraction. Do not use a calculator" (the reverse of DEC-8.02, a wanted-versus-unwanted pair).
 
 ## Contexts
-Kenya-ambitious: Imagine Baraka runs the same 45 m stretch again and again, so the fraction of a lap grows 0.45, 0.4545, ...; what fraction is it in the end? World: Imagine a machine fills 0.(3) of a tank every minute. Future: Imagine a computer shows 0.(6) on its screen and you give the exact fraction.
+Kenya-ambitious: Imagine David runs the same 45 m stretch again and again, so the fraction of a lap grows 0.45, 0.4545, ...; what fraction is it in the end? World: Imagine a machine fills 0.(3) of a tank every minute. Future: Imagine a computer shows 0.(6) on its screen and you give the exact fraction.
 
 ## Checked sums
 ```sums

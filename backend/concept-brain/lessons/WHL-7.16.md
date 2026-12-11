@@ -11,8 +11,8 @@ Family: Whole numbers and factors (WHL) · Level 7.16 · Hard prerequisites: WHL
 | WHL-7.16/s4 | Answer in words with the unit, and check it fits the story | stay (WHL-7.16) |
 
 ## I do
-**Example A (GCD story): "Imagine Wanjiru has 48 mangoes and 60 oranges. She packs them into identical bags with no fruit left over. She wants as many bags as possible. How many bags can she make?"**
-- Marks one at a time: "How many bags" circled (Asked), "48 mangoes" and "60 oranges" boxed (Given amount), "identical bags" and "no fruit left over" dotted underline (Condition), "as many bags as possible" wavy underline (Connecting words: it points to GCD), "Wanjiru" greyed (Not useful).
+**Example A (GCD story): "Imagine Grace has 48 mangoes and 60 oranges. She packs them into identical bags with no fruit left over. She wants as many bags as possible. How many bags can she make?"**
+- Marks one at a time: "How many bags" circled (Asked), "48 mangoes" and "60 oranges" boxed (Given amount), "identical bags" and "no fruit left over" dotted underline (Condition), "as many bags as possible" wavy underline (Connecting words: it points to GCD), "Grace" greyed (Not useful).
 1. The fruit is shared into equal bags with none left: this is **GCD**. (Splitting into equal groups.)
 2. 48 = 2⁴ × 3 and 60 = 2² × 3 × 5
 3. Shared primes: 2 and 3. Lowest powers: 2² and 3. GCD = 4 × 3 = **12**
@@ -27,14 +27,14 @@ Family: Whole numbers and factors (WHL) · Level 7.16 · Hard prerequisites: WHL
 4. Check: 60 ÷ 15 = 4 and 60 ÷ 20 = 3, both exact, and no smaller number works.
 
 ## You do (check) — typed
-**"Imagine Odhiambo has 72 red beads and 108 blue beads. He makes identical bracelets with no beads left over, and he wants as many bracelets as possible. How many bracelets can he make?"** Answer: **36** (72 = 2³ × 3², 108 = 2² × 3³; GCD = 2² × 3² = 36). Accept "36" only.
+**"Imagine David has 72 red beads and 108 blue beads. He makes identical bracelets with no beads left over, and he wants as many bracelets as possible. How many bracelets can he make?"** Answer: **36** (72 = 2³ × 3², 108 = 2² × 3³; GCD = 2² × 3² = 36). Accept "36" only.
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 
 ## We do
 1. "Imagine a school has 40 boys and 56 girls. They form teams of the same size, boys only or girls only. What is the biggest team size?" (s2) → equal teams, biggest size: GCD of 40 and 56 = 8. **8 learners per team** (5 boys' teams and 7 girls' teams).
 2. "Imagine two bells ring every 9 minutes and every 12 minutes. Both ring at noon. When do they next ring together?" (s3) → LCM of 9 and 12 = 36. **36 minutes later, at 12:36 pm.**
-3. "Imagine Chebet runs round a track in 40 seconds and Ali in 50 seconds. They start together. After how many laps by Chebet do they next meet at the start line?" (s4, the Asked is laps, not seconds) → LCM of 40 and 50 = 200 seconds. 200 ÷ 40 = **5 laps** (Ali does 200 ÷ 50 = 4).
+3. "Imagine Mary runs round a track in 40 seconds and Ali in 50 seconds. They start together. After how many laps by Mary do they next meet at the start line?" (s4, the Asked is laps, not seconds) → LCM of 40 and 50 = 200 seconds. 200 ÷ 40 = **5 laps** (Ali does 200 ÷ 50 = 4).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -63,7 +63,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 Kenya-ambitious: Imagine packing fruit for a market, matatu stage timetables, cutting fencing wire for a school garden. World: tiling a floor, lights on a stage flashing in patterns. Future: Imagine two satellites that pass over the same point every 15 and 20 minutes.
 
 ## Word-question marks
-Example A in I do: Asked = "How many bags". Given amount = "48 mangoes", "60 oranges". Condition = "identical bags", "no fruit left over". Connecting words = "as many bags as possible" (points to GCD). Not useful = "Wanjiru". Example B: Asked = "When do they next leave together". Rate = "every 15 minutes", "every 20 minutes". Given amount = "6:00 am". Connecting words = "next ... together" (points to LCM). Not useful = "matatu A", "matatu B" as names. Check question: Asked = "How many bracelets". Given amount = "72 red beads", "108 blue beads". Condition = "identical bracelets", "no beads left over". Connecting words = "as many bracelets as possible". Not useful = "Odhiambo".
+Example A in I do: Asked = "How many bags". Given amount = "48 mangoes", "60 oranges". Condition = "identical bags", "no fruit left over". Connecting words = "as many bags as possible" (points to GCD). Not useful = "Grace". Example B: Asked = "When do they next leave together". Rate = "every 15 minutes", "every 20 minutes". Given amount = "6:00 am". Connecting words = "next ... together" (points to LCM). Not useful = "matatu A", "matatu B" as names. Check question: Asked = "How many bracelets". Given amount = "72 red beads", "108 blue beads". Condition = "identical bracelets", "no beads left over". Connecting words = "as many bracelets as possible". Not useful = "David".
 
 ## Checked sums
 ```sums

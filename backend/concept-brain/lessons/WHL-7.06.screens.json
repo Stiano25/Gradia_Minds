@@ -45,7 +45,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Wanjiru says 6,513 is even because it starts with 6. What is wrong?",
+    "question": "Grace says 6,513 is even because it starts with 6. What is wrong?",
     "choices": [
      { "t": "Only the ones digit decides", "ok": true, "why": "The ones digit is 3, so the number is odd." },
      { "t": "She is right", "why": "She is not. The first digit does not decide even or odd." },
@@ -99,7 +99,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Baraka wrote the next even after 4,837 as 4,839. What is wrong?",
+    "question": "David wrote the next even after 4,837 as 4,839. What is wrong?",
     "choices": [
      { "t": "Adding 2 to an odd gives another odd", "ok": true, "why": "4,839 ends in 9, which is odd. The next even is 4,838." },
      { "t": "It is right", "why": "It is not. 4,839 is odd." },

@@ -18,7 +18,7 @@ Family: Fractions (FRAC) · Level 8.03 · Hard prerequisites: FRAC-8.02 (order o
 3. Sense-check: 2/3 of something smaller than 1 must be smaller than 2/3. 1/2 is.
 4. ~~2/3 × 1/2 + 1/4 = 1/3 + 1/4 = 7/12~~ (margin note: "The brackets say add first. 1/2 + 1/4 is 3/4, and 2/3 of 3/4 is 1/2. Your 7/12 is too big, so the brackets were ignored.")
 
-**Example B (word question, mixed numbers): Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 1/4 m for one gift and 3/4 m for another. She cuts the rest into pieces of 1/2 m. How many pieces?**
+**Example B (word question, mixed numbers): Imagine Grace has 5 1/2 m of ribbon. She uses 1 1/4 m for one gift and 3/4 m for another. She cuts the rest into pieces of 1/2 m. How many pieces?**
 1. Write the story as a sum, with brackets for what is used: (5 1/2 - (1 1/4 + 3/4)) ÷ 1/2.
 2. Inner bracket: 1 1/4 + 3/4 = 2. Outer bracket: 5 1/2 - 2 = 3 1/2.
 3. Divide: 3 1/2 ÷ 1/2 = 7/2 × 2/1 = **7 pieces**.
@@ -32,7 +32,7 @@ Family: Fractions (FRAC) · Level 8.03 · Hard prerequisites: FRAC-8.02 (order o
 ## We do
 1. (1 1/2 + 2 1/4) × 2/3 (s1) → 1 1/2 + 2 1/4 = 3 3/4 = 15/4. Then 15/4 × 2/3 = **2 1/2**.
 2. 4 - (1 1/2 + 3/4) (s2) → bracket: 1 1/2 + 3/4 = 2 1/4. Then 4 - 2 1/4 = **1 3/4**.
-3. Imagine a tank holds 12 litres. Atieno uses 2 1/4 litres to wash and 3/4 litre to cook. The rest is shared equally into 3 buckets. Litres in each bucket? (s3) → (12 - (2 1/4 + 3/4)) ÷ 3 = (12 - 3) ÷ 3 = **3 litres**.
+3. Imagine a tank holds 12 litres. Mary uses 2 1/4 litres to wash and 3/4 litre to cook. The rest is shared equally into 3 buckets. Litres in each bucket? (s3) → (12 - (2 1/4 + 3/4)) ÷ 3 = (12 - 3) ÷ 3 = **3 litres**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
@@ -61,7 +61,7 @@ Kenya-ambitious (Imagine a farmer with plots, ribbon cut for gifts, a water tank
 
 ## Word-question marks
 Roles from `word-roles.json`, shown for Example B.
-- "Imagine Wanjiru has" (Not useful)
+- "Imagine Grace has" (Not useful)
 - "5 1/2 m of ribbon" (Total or whole)
 - "uses 1 1/4 m" and "3/4 m" (Given amount, with Connecting words "uses")
 - "the rest" (Connecting words)

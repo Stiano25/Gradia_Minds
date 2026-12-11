@@ -31,7 +31,7 @@ Family: Powers and roots (POW) · Level 7.01 · Hard prerequisites: ROOT-multipl
 ## We do
 1. 9² (s2) → two copies of 9 → 9 × 9 = **81**.
 2. 15² (s3) → 15 × 15 = 15 × 10 + 15 × 5 = 150 + 75 = **225**.
-3. Mwajuma says 10² = 20 (s1) → the small 2 is not "times 2". It is 10 × 10 = **100**.
+3. Grace says 10² = 20 (s1) → the small 2 is not "times 2". It is 10 × 10 = **100**.
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

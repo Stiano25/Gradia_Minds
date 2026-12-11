@@ -592,9 +592,9 @@
    }
   },
   {
-   "instruction": "@point Is Brian right? [[Pick]] one.",
+   "instruction": "@point Is David right? [[Pick]] one.",
    "check": {
-    "question": "Brian wrote (−8) ÷ (−2) = −4.",
+    "question": "David wrote (−8) ÷ (−2) = −4.",
     "choices": [
      {
       "t": "Right",

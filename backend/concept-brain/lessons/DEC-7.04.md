@@ -18,8 +18,8 @@ Family: Decimals (DEC) · Level 7.4 · Hard prerequisites: DEC-7.01 (place value
 4. Sense check: 8.4 is close to 9, and 9 ÷ 3 = 3. 2.8 fits. Also 3 × 2.8 = 8.4. ✓
 5. ~~8.4 ÷ 3 = 28~~ (margin note: "3 × 28 = 84, not 8.4. 8.4 is about 9, and 9 ÷ 3 is only 3. 28 is far too big. The point must stay in the answer.")
 
-**Example B (word, a remainder needs a zero): "Imagine Otieno pours 9.3 litres of juice equally into 6 jugs. How many litres are in each jug?"**
-- Marks, one at a time: "How many litres are in each jug" circled (Asked), "9.3 litres of juice" box (Total or whole), "6 jugs" solid underline (Given amount), "equally into" shaded (Connecting words), "Otieno" greyed (Not useful).
+**Example B (word, a remainder needs a zero): "Imagine David pours 9.3 litres of juice equally into 6 jugs. How many litres are in each jug?"**
+- Marks, one at a time: "How many litres are in each jug" circled (Asked), "9.3 litres of juice" box (Total or whole), "6 jugs" solid underline (Given amount), "equally into" shaded (Connecting words), "David" greyed (Not useful).
 - Equation: 9.3 ÷ 6
 - 9 ÷ 6 = 1 remainder 3. Bring down 3: 33 ÷ 6 = 5 remainder 3. Write a zero: 30 ÷ 6 = 5. So 9.30 ÷ 6 = 1.55.
 - Answer: **1.55 litres**
@@ -60,12 +60,12 @@ Family: Decimals (DEC) · Level 7.4 · Hard prerequisites: DEC-7.01 (place value
 Kenya-ambitious (sharing litres of milk or kg of beans equally among households), world (a distance divided by the number of days of a trip), future/imagination (a rover charges 7.56 units over 4 equal sessions).
 
 ## Word-question marks
-Example B: "Imagine Otieno pours 9.3 litres of juice equally into 6 jugs. How many litres are in each jug?"
+Example B: "Imagine David pours 9.3 litres of juice equally into 6 jugs. How many litres are in each jug?"
 - "How many litres are in each jug": Asked (circle).
 - "9.3 litres of juice": Total or whole (box).
 - "6 jugs": Given amount (solid underline).
 - "equally into": Connecting words (shaded).
-- "Otieno": Not useful (greyed).
+- "David": Not useful (greyed).
 
 ## Checked sums
 ```sums

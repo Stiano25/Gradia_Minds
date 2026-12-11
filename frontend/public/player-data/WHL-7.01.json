@@ -10,17 +10,20 @@
     {
       "id": "WHL-7.01/s1",
       "label": "Split the number into groups of three from the right and name the groups (ones, thousands, millions)",
-      "prereq": "ROOT-place-value-of-4-6-digit-numbers"
+      "prereq": "ROOT-place-value-of-4-6-digit-numbers",
+      "why": null
     },
     {
       "id": "WHL-7.01/s2",
       "label": "Find the place of the digit: count from the right (ones, tens, hundreds, then the next group)",
-      "prereq": "ROOT-place-value-of-4-6-digit-numbers"
+      "prereq": "ROOT-place-value-of-4-6-digit-numbers",
+      "why": null
     },
     {
       "id": "WHL-7.01/s3",
       "label": "Total value = the digit × the place value (write the digit, then the zeros)",
-      "prereq": "ROOT-multiplication-facts"
+      "prereq": "ROOT-multiplication-facts",
+      "why": null
     }
   ],
   "iDo": {
@@ -202,7 +205,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Baraka says the 6 in 9,162,045 is worth 600. What is wrong?",
+        "question": "David says the 6 in 9,162,045 is worth 600. What is wrong?",
         "choices": [
           {
             "t": "The 6 is worth 60,000, not 600",

@@ -5,8 +5,8 @@ import { rat } from '../lib/answers.js';
 const N = 'INT-8.03';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
-const GIRLS = ['Wanjiku', 'Akinyi', 'Njeri', 'Zawadi', 'Wanjiru', 'Amina'];
-const BOYS = ['Wekesa', 'Mwangi', 'Kamau', 'Otieno', 'Baraka'];
+const GIRLS = ['Mary', 'Sarah', 'Ruth', 'Faith', 'Grace', 'Esther'];
+const BOYS = ['James', 'John', 'Peter', 'David', 'Daniel'];
 
 const abs = Math.abs;
 const mn = (x) => (x < 0 ? `−${-x}` : `${x}`);

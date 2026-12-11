@@ -18,8 +18,8 @@ Family: Decimals (DEC) · Level 7.2 · Hard prerequisites: DEC-7.01 (place value
 4. Sense check: 2.4 is a bit more than 2, and 3 lots of 2 is 6. A bit more than 6 fits 7.2.
 5. ~~2 × 3 = 6, 4 × 3 = 12, so 6.12~~ (margin note: "3 lots of 0.4 alone is 1.2, so the answer is at least 6 + 1.2 = 7.2. 6.12 is too small. The 4 is tenths, not units.")
 
-**Example B (word): "Imagine a bottle holds 1.25 litres. Chebet buys 8 bottles. How many litres is that altogether?"**
-- Marks, one at a time: "How many litres" circled (Asked), "1.25 litres" per bottle double underline (Rate), "8 bottles" solid underline (Given amount), "Chebet" greyed (Not useful).
+**Example B (word): "Imagine a bottle holds 1.25 litres. Grace buys 8 bottles. How many litres is that altogether?"**
+- Marks, one at a time: "How many litres" circled (Asked), "1.25 litres" per bottle double underline (Rate), "8 bottles" solid underline (Given amount), "Grace" greyed (Not useful).
 - Equation: 1.25 × 8
 - 125 × 8 = 1000. Two places: 10.00 = **10 litres**
 - Sense check: 1.25 is 1 and a quarter. 8 × 1 = 8 and 8 quarters = 2. So 10 litres. ✓
@@ -59,11 +59,11 @@ Family: Decimals (DEC) · Level 7.2 · Hard prerequisites: DEC-7.01 (place value
 Kenya-ambitious (litres of milk per cow times a number of cows, kg of maize per bag), world (a car using 7.5 litres per 100 km over several trips), future/imagination (a solar drone gains 2.35 km of range per charge-hour for 6 hours).
 
 ## Word-question marks
-Example B: "Imagine a bottle holds 1.25 litres. Chebet buys 8 bottles. How many litres is that altogether?"
+Example B: "Imagine a bottle holds 1.25 litres. Grace buys 8 bottles. How many litres is that altogether?"
 - "How many litres is that altogether": Asked (circle).
 - "1.25 litres" (per bottle): Rate (double underline).
 - "8 bottles": Given amount (solid underline).
-- "Chebet": Not useful (greyed).
+- "Grace": Not useful (greyed).
 
 ## Checked sums
 ```sums

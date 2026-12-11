@@ -634,11 +634,11 @@
       "wording": "Write a division and work out",
       "context": "shared-debt",
       "params": {
-        "name": "Wanjiku",
+        "name": "Mary",
         "n": 5,
         "q": 9
       },
-      "stem": "Imagine 5 friends, including Wanjiku, share a debt of KSh 45 equally.",
+      "stem": "Imagine 5 friends, including Mary, share a debt of KSh 45 equally.",
       "parts": [
         {
           "label": null,
@@ -945,12 +945,12 @@
       "wording": "Find the fee each month, then the time",
       "context": "fees",
       "params": {
-        "name": "Akinyi",
+        "name": "Sarah",
         "e": 5,
         "r": 2,
         "u": 4
       },
-      "stem": "Imagine bank fees take KSh 50 from Akinyi's account in total, spread over 5 equal months. Each fee is a negative change.",
+      "stem": "Imagine bank fees take KSh 50 from Sarah's account in total, spread over 5 equal months. Each fee is a negative change.",
       "parts": [
         {
           "label": "(a)",

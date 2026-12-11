@@ -106,7 +106,7 @@ export default {
         const t = shown(a, d, 3);
         return {
           wording: 'Continue the pattern', context: 'savings',
-          parts: [nextPart(a, d, 3, `Imagine Wanjiru saves KSh ${t[0]} in week 1, KSh ${t[1]} in week 2 and KSh ${t[2]} in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)`)],
+          parts: [nextPart(a, d, 3, `Imagine Grace saves KSh ${t[0]} in week 1, KSh ${t[1]} in week 2 and KSh ${t[2]} in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)`)],
         };
       },
     },

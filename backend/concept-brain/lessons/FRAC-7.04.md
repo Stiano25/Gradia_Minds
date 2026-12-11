@@ -37,7 +37,7 @@ Family: Fractions (FRAC) · Level 7.04 · Hard prerequisites: ROOT-fraction-of-a
 ## You do — rounds of 5 (illustration)
 - Easy: 3 × 1/5 (3/5), then 2 × 3/8 (3/4).
 - Standard: 5 × 3/10 (1 1/2), 7 × 2/3 (4 2/3).
-- Exam-style: "Imagine Achieng's water bottle holds 3/8 of a litre. (a) She fills it 4 times on a hike. How many litres is that? [2 marks] (b) On a 3-day trip she needs three times the amount in (a). How many litres is that? [2 marks]" (1 1/2 litres; 4 1/2 litres). [4 marks]
+- Exam-style: "Imagine Grace's water bottle holds 3/8 of a litre. (a) She fills it 4 times on a hike. How many litres is that? [2 marks] (b) On a 3-day trip she needs three times the amount in (a). How many litres is that? [2 marks]" (1 1/2 litres; 4 1/2 litres). [4 marks]
 
 ## Re-teach
 - **Diagram (for answers that change the bottom): area model, one bar repeated.** Draw one bar cut in eighths with 3 shaded, then repeat it 4 times. Count all the shaded eighths: 12 of them. Template: `areaModelFractionByWhole`.

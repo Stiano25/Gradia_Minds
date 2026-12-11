@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.03/s1",
       "label": "Underline the digit in the place you are rounding to",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": null
     },
     {
       "id": "WHL-7.03/s2",
       "label": "Look at the digit just to its right",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": null
     },
     {
       "id": "WHL-7.03/s3",
       "label": "5 or more: add 1 to the underlined digit. 4 or less: leave it",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "WHL-7.03/s4",
       "label": "Change every digit to the right of it into 0",
-      "prereq": "WHL-7.01"
+      "prereq": "WHL-7.01",
+      "why": null
     }
   ],
   "iDo": {
@@ -180,7 +184,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Baraka rounded 4,350 to 4,000. What is wrong?",
+        "question": "David rounded 4,350 to 4,000. What is wrong?",
         "choices": [
           {
             "t": "4,000 is the nearest thousand, not hundred",

@@ -32,7 +32,7 @@ Family: Whole numbers and factors (WHL) · Level 7.05 · Hard prerequisites: WHL
 ## We do
 1. (aimed at s2) Find the next term of 3, 6, 12, 24, ... → gaps 3, 6, 12 are not the same, so try dividing: 6 ÷ 3 = 2, so "multiply by 2": 24 × 2 = **48**.
 2. (aimed at s4) Find the missing term in 12, 19, __, 33, 40. → gap 7; 19 + 7 = **26** (check 33 − 7 = 26).
-3. (aimed at s3) Imagine Wanjiru saves KSh 50 in week 1, KSh 80 in week 2 and KSh 110 in week 3, and keeps the same pattern. How much does she save in week 8? Type the number only. → add 30 each week, 7 steps from week 1: 50 + 7 × 30 = **260** (KSh 260).
+3. (aimed at s3) Imagine Grace saves KSh 50 in week 1, KSh 80 in week 2 and KSh 110 in week 3, and keeps the same pattern. How much does she save in week 8? Type the number only. → add 30 each week, 7 steps from week 1: 50 + 7 × 30 = **260** (KSh 260).
 
 ## You do — rounds of 5 (illustration)
 Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.

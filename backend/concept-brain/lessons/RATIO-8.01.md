@@ -18,7 +18,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.1 · Hard prere
 4. Check: 2 and 3 share no factor except 1. Multiply back: 2 × 6 = 12 and 3 × 6 = 18.
 5. ~~12 − 6 : 18 − 6 = 6 : 12~~ (margin note: "6 : 12 simplifies to 1 : 2, but 12 : 18 is 2 : 3. Multiply 2 : 3 back by 6 and you get 12 : 18. Ratios are divided, not subtracted.")
 
-**Example B (different units): Wanjiru's garden is 3 m long and 250 cm wide. Write length : width in simplest form.**
+**Example B (different units): Grace's garden is 3 m long and 250 cm wide. Write length : width in simplest form.**
 1. Same unit: 3 m = 300 cm, so 300 : 250.
 2. GCD of 300 and 250 is 50.
 3. 300 ÷ 50 = 6 and 250 ÷ 50 = 5, so **6 : 5**.

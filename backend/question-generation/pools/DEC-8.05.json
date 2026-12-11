@@ -317,7 +317,7 @@
           "label": null,
           "prompt": "Write the width to 2 significant figures.",
           "round": {
-            "nearest": 0.0001
+            "nearest": 0.00009999999999999999
           },
           "exact": "0.00619",
           "answer": {
@@ -636,7 +636,7 @@
           "label": null,
           "prompt": "Write the time correct to 3 significant figures.",
           "round": {
-            "nearest": 0.0001
+            "nearest": 0.00009999999999999999
           },
           "exact": "0.040568",
           "answer": {
@@ -1272,7 +1272,7 @@
           "prompt": "Write the mass correct to 3 significant figures.",
           "marks": 1,
           "round": {
-            "nearest": 0.00001
+            "nearest": 0.000009999999999999999
           },
           "exact": "0.009768",
           "answer": {

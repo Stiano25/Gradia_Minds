@@ -658,9 +658,9 @@
       }
     },
     {
-      "instruction": "@point Is Brian right? [[Pick]] one.",
+      "instruction": "@point Is David right? [[Pick]] one.",
       "check": {
-        "question": "Brian wrote (−4) × (−2) = −8.",
+        "question": "David wrote (−4) × (−2) = −8.",
         "choices": [
           {
             "t": "Right",
@@ -679,7 +679,7 @@
       }
     },
     {
-      "instruction": "@point [[Pick]] what Brian missed.",
+      "instruction": "@point [[Pick]] what David missed.",
       "big": [
         [
           {
@@ -4243,7 +4243,7 @@
       },
       {
         "id": "INT-9.02/f3-01",
-        "prompt": "Imagine Njeri owes KSh 14 to each of 3 friends. A debt counts as a negative amount, so each debt is (-14). Work out 3 × (-14) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Ruth owes KSh 14 to each of 3 friends. A debt counts as a negative amount, so each debt is (-14). Work out 3 × (-14) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-42",
         "accepted": [
@@ -4346,7 +4346,7 @@
       },
       {
         "id": "INT-9.02/f5-01",
-        "prompt": "Imagine Akinyi owes KSh 15 to each of 5 friends. A debt counts as a negative amount, so each debt is (-15). Work out 5 × (-15) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Sarah owes KSh 15 to each of 5 friends. A debt counts as a negative amount, so each debt is (-15). Work out 5 × (-15) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-75",
         "accepted": [
@@ -4695,7 +4695,7 @@
       },
       {
         "id": "INT-9.02/f14-01",
-        "prompt": "Imagine Wanjiru owes KSh 19 to each of 4 friends. A debt counts as a negative amount, so each debt is (-19). Work out 4 × (-19) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Grace owes KSh 19 to each of 4 friends. A debt counts as a negative amount, so each debt is (-19). Work out 4 × (-19) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-76",
         "accepted": [
@@ -4749,7 +4749,7 @@
       },
       {
         "id": "INT-9.02/f15-01",
-        "prompt": "Imagine Wanjiku owes KSh 14 to each of 5 friends. A debt counts as a negative amount, so each debt is (-14). Work out 5 × (-14) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 14 to each of 5 friends. A debt counts as a negative amount, so each debt is (-14). Work out 5 × (-14) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-70",
         "accepted": [
@@ -4803,7 +4803,7 @@
       },
       {
         "id": "INT-9.02/f17-01",
-        "prompt": "Imagine Akinyi owes KSh 18 to each of 3 friends. A debt counts as a negative amount, so each debt is (-18). Work out 3 × (-18) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Sarah owes KSh 18 to each of 3 friends. A debt counts as a negative amount, so each debt is (-18). Work out 3 × (-18) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-54",
         "accepted": [
@@ -4908,7 +4908,7 @@
       },
       {
         "id": "INT-9.02/f20-01",
-        "prompt": "Imagine Wanjiku owes KSh 17 to each of 4 friends. A debt counts as a negative amount, so each debt is (-17). Work out 4 × (-17) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 17 to each of 4 friends. A debt counts as a negative amount, so each debt is (-17). Work out 4 × (-17) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-68",
         "accepted": [
@@ -5110,7 +5110,7 @@
       },
       {
         "id": "INT-9.02/f24-01",
-        "prompt": "Imagine Wanjiku owes KSh 22 to each of 5 friends. A debt counts as a negative amount, so each debt is (-22). Work out 5 × (-22) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 22 to each of 5 friends. A debt counts as a negative amount, so each debt is (-22). Work out 5 × (-22) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-110",
         "accepted": [
@@ -5559,7 +5559,7 @@
       },
       {
         "id": "INT-9.02/f37-01",
-        "prompt": "Imagine Njeri owes KSh 12 to each of 4 friends. A debt counts as a negative amount, so each debt is (-12). Work out 4 × (-12) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Ruth owes KSh 12 to each of 4 friends. A debt counts as a negative amount, so each debt is (-12). Work out 4 × (-12) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-48",
         "accepted": [
@@ -5613,7 +5613,7 @@
       },
       {
         "id": "INT-9.02/f39-01",
-        "prompt": "Imagine Wanjiku owes KSh 17 to each of 3 friends. A debt counts as a negative amount, so each debt is (-17). Work out 3 × (-17) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 17 to each of 3 friends. A debt counts as a negative amount, so each debt is (-17). Work out 3 × (-17) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-51",
         "accepted": [
@@ -5866,7 +5866,7 @@
       },
       {
         "id": "INT-9.02/f46-01",
-        "prompt": "Imagine Wanjiku owes KSh 18 to each of 5 friends. A debt counts as a negative amount, so each debt is (-18). Work out 5 × (-18) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 18 to each of 5 friends. A debt counts as a negative amount, so each debt is (-18). Work out 5 × (-18) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-90",
         "accepted": [
@@ -6071,7 +6071,7 @@
       },
       {
         "id": "INT-9.02/f52-01",
-        "prompt": "Imagine Wanjiku owes KSh 14 to each of 6 friends. A debt counts as a negative amount, so each debt is (-14). Work out 6 × (-14) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 14 to each of 6 friends. A debt counts as a negative amount, so each debt is (-14). Work out 6 × (-14) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-84",
         "accepted": [
@@ -6222,7 +6222,7 @@
       },
       {
         "id": "INT-9.02/f56-01",
-        "prompt": "Imagine Wanjiru owes KSh 23 to each of 5 friends. A debt counts as a negative amount, so each debt is (-23). Work out 5 × (-23) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Grace owes KSh 23 to each of 5 friends. A debt counts as a negative amount, so each debt is (-23). Work out 5 × (-23) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-115",
         "accepted": [
@@ -6327,7 +6327,7 @@
       },
       {
         "id": "INT-9.02/f59-01",
-        "prompt": "Imagine Wanjiku owes KSh 20 to each of 5 friends. A debt counts as a negative amount, so each debt is (-20). Work out 5 × (-20) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Mary owes KSh 20 to each of 5 friends. A debt counts as a negative amount, so each debt is (-20). Work out 5 × (-20) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-100",
         "accepted": [
@@ -6381,7 +6381,7 @@
       },
       {
         "id": "INT-9.02/f60-01",
-        "prompt": "Imagine Wanjiru owes KSh 19 to each of 3 friends. A debt counts as a negative amount, so each debt is (-19). Work out 3 × (-19) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Grace owes KSh 19 to each of 3 friends. A debt counts as a negative amount, so each debt is (-19). Work out 3 × (-19) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-57",
         "accepted": [
@@ -6734,7 +6734,7 @@
       },
       {
         "id": "INT-9.02/f70-01",
-        "prompt": "Imagine Akinyi owes KSh 16 to each of 4 friends. A debt counts as a negative amount, so each debt is (-16). Work out 4 × (-16) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Sarah owes KSh 16 to each of 4 friends. A debt counts as a negative amount, so each debt is (-16). Work out 4 × (-16) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-64",
         "accepted": [
@@ -6888,7 +6888,7 @@
       },
       {
         "id": "INT-9.02/f75-01",
-        "prompt": "Imagine Wanjiru owes KSh 23 to each of 3 friends. A debt counts as a negative amount, so each debt is (-23). Work out 3 × (-23) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Imagine Grace owes KSh 23 to each of 3 friends. A debt counts as a negative amount, so each debt is (-23). Work out 3 × (-23) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-69",
         "accepted": [
@@ -7193,7 +7193,7 @@
     "exam": [
       {
         "id": "INT-9.02/f1-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiku KSh 14 in fees. She makes 5 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Mary KSh 14 in fees. She makes 5 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-70",
         "accepted": [
@@ -7244,7 +7244,7 @@
       },
       {
         "id": "INT-9.02/f1-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiku KSh 14 in fees. She makes 5 transfers this week.\n(a) Answer: -70\n(b) Her balance was KSh 146 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Mary KSh 14 in fees. She makes 5 transfers this week.\n(a) Answer: -70\n(b) Her balance was KSh 146 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "76",
         "accepted": [
@@ -7291,7 +7291,7 @@
       },
       {
         "id": "INT-9.02/f2-01.1",
-        "prompt": "Imagine Wanjiru is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Imagine Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-30",
         "accepted": [
@@ -7344,7 +7344,7 @@
       },
       {
         "id": "INT-9.02/f2-01.2",
-        "prompt": "Imagine Wanjiru is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Answer: -30\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Answer: -30\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-34",
         "accepted": [
@@ -7394,7 +7394,7 @@
       },
       {
         "id": "INT-9.02/f3-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 9 in fees. She makes 6 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 9 in fees. She makes 6 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-54",
         "accepted": [
@@ -7445,7 +7445,7 @@
       },
       {
         "id": "INT-9.02/f3-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 9 in fees. She makes 6 transfers this week.\n(a) Answer: -54\n(b) Her balance was KSh 87 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 9 in fees. She makes 6 transfers this week.\n(a) Answer: -54\n(b) Her balance was KSh 87 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "33",
         "accepted": [
@@ -7588,7 +7588,7 @@
       },
       {
         "id": "INT-9.02/f6-01.1",
-        "prompt": "Imagine Njeri is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Imagine Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-24",
         "accepted": [
@@ -7641,7 +7641,7 @@
       },
       {
         "id": "INT-9.02/f6-01.2",
-        "prompt": "Imagine Njeri is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Answer: -24\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Answer: -24\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-29",
         "accepted": [
@@ -7837,7 +7837,7 @@
       },
       {
         "id": "INT-9.02/f9-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 5 in fees. She makes 4 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 5 in fees. She makes 4 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-20",
         "accepted": [
@@ -7888,7 +7888,7 @@
       },
       {
         "id": "INT-9.02/f9-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 5 in fees. She makes 4 transfers this week.\n(a) Answer: -20\n(b) Her balance was KSh 38 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 5 in fees. She makes 4 transfers this week.\n(a) Answer: -20\n(b) Her balance was KSh 38 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "18",
         "accepted": [
@@ -7935,7 +7935,7 @@
       },
       {
         "id": "INT-9.02/f10-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 9 in fees. She makes 8 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 9 in fees. She makes 8 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-72",
         "accepted": [
@@ -7986,7 +7986,7 @@
       },
       {
         "id": "INT-9.02/f10-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 9 in fees. She makes 8 transfers this week.\n(a) Answer: -72\n(b) Her balance was KSh 95 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 9 in fees. She makes 8 transfers this week.\n(a) Answer: -72\n(b) Her balance was KSh 95 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "23",
         "accepted": [
@@ -8033,7 +8033,7 @@
       },
       {
         "id": "INT-9.02/f11-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 12 in fees. She makes 7 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 12 in fees. She makes 7 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-84",
         "accepted": [
@@ -8084,7 +8084,7 @@
       },
       {
         "id": "INT-9.02/f11-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 12 in fees. She makes 7 transfers this week.\n(a) Answer: -84\n(b) Her balance was KSh 119 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 12 in fees. She makes 7 transfers this week.\n(a) Answer: -84\n(b) Her balance was KSh 119 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "35",
         "accepted": [
@@ -8327,7 +8327,7 @@
       },
       {
         "id": "INT-9.02/f15-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 6 in fees. She makes 5 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 6 in fees. She makes 5 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-30",
         "accepted": [
@@ -8378,7 +8378,7 @@
       },
       {
         "id": "INT-9.02/f15-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 6 in fees. She makes 5 transfers this week.\n(a) Answer: -30\n(b) Her balance was KSh 103 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 6 in fees. She makes 5 transfers this week.\n(a) Answer: -30\n(b) Her balance was KSh 103 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "73",
         "accepted": [
@@ -8425,7 +8425,7 @@
       },
       {
         "id": "INT-9.02/f16-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiku KSh 6 in fees. She makes 4 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Mary KSh 6 in fees. She makes 4 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-24",
         "accepted": [
@@ -8476,7 +8476,7 @@
       },
       {
         "id": "INT-9.02/f16-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiku KSh 6 in fees. She makes 4 transfers this week.\n(a) Answer: -24\n(b) Her balance was KSh 98 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Mary KSh 6 in fees. She makes 4 transfers this week.\n(a) Answer: -24\n(b) Her balance was KSh 98 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "74",
         "accepted": [
@@ -8523,7 +8523,7 @@
       },
       {
         "id": "INT-9.02/f17-01.1",
-        "prompt": "Imagine Wanjiru is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Imagine Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-25",
         "accepted": [
@@ -8576,7 +8576,7 @@
       },
       {
         "id": "INT-9.02/f17-01.2",
-        "prompt": "Imagine Wanjiru is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Answer: -25\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Answer: -25\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-30",
         "accepted": [
@@ -8773,7 +8773,7 @@
       },
       {
         "id": "INT-9.02/f22-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Njeri KSh 10 in fees. She makes 6 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Ruth KSh 10 in fees. She makes 6 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-60",
         "accepted": [
@@ -8824,7 +8824,7 @@
       },
       {
         "id": "INT-9.02/f22-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Njeri KSh 10 in fees. She makes 6 transfers this week.\n(a) Answer: -60\n(b) Her balance was KSh 109 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Ruth KSh 10 in fees. She makes 6 transfers this week.\n(a) Answer: -60\n(b) Her balance was KSh 109 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "49",
         "accepted": [
@@ -9017,7 +9017,7 @@
       },
       {
         "id": "INT-9.02/f25-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 7 in fees. She makes 8 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 7 in fees. She makes 8 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-56",
         "accepted": [
@@ -9068,7 +9068,7 @@
       },
       {
         "id": "INT-9.02/f25-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 7 in fees. She makes 8 transfers this week.\n(a) Answer: -56\n(b) Her balance was KSh 73 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 7 in fees. She makes 8 transfers this week.\n(a) Answer: -56\n(b) Her balance was KSh 73 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "17",
         "accepted": [
@@ -9409,7 +9409,7 @@
       },
       {
         "id": "INT-9.02/f29-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 12 in fees. She makes 8 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 12 in fees. She makes 8 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-96",
         "accepted": [
@@ -9460,7 +9460,7 @@
       },
       {
         "id": "INT-9.02/f29-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 12 in fees. She makes 8 transfers this week.\n(a) Answer: -96\n(b) Her balance was KSh 136 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 12 in fees. She makes 8 transfers this week.\n(a) Answer: -96\n(b) Her balance was KSh 136 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "40",
         "accepted": [
@@ -9605,7 +9605,7 @@
       },
       {
         "id": "INT-9.02/f31-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 13 in fees. She makes 4 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 13 in fees. She makes 4 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-52",
         "accepted": [
@@ -9656,7 +9656,7 @@
       },
       {
         "id": "INT-9.02/f31-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 13 in fees. She makes 4 transfers this week.\n(a) Answer: -52\n(b) Her balance was KSh 115 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 13 in fees. She makes 4 transfers this week.\n(a) Answer: -52\n(b) Her balance was KSh 115 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "63",
         "accepted": [
@@ -9801,7 +9801,7 @@
       },
       {
         "id": "INT-9.02/f33-01.1",
-        "prompt": "Imagine Wanjiru is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Imagine Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-15",
         "accepted": [
@@ -9854,7 +9854,7 @@
       },
       {
         "id": "INT-9.02/f33-01.2",
-        "prompt": "Imagine Wanjiru is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Answer: -15\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Answer: -15\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-20",
         "accepted": [
@@ -9952,7 +9952,7 @@
       },
       {
         "id": "INT-9.02/f36-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 10 in fees. She makes 3 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 10 in fees. She makes 3 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-30",
         "accepted": [
@@ -10003,7 +10003,7 @@
       },
       {
         "id": "INT-9.02/f36-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Wanjiru KSh 10 in fees. She makes 3 transfers this week.\n(a) Answer: -30\n(b) Her balance was KSh 66 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Grace KSh 10 in fees. She makes 3 transfers this week.\n(a) Answer: -30\n(b) Her balance was KSh 66 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "36",
         "accepted": [
@@ -10050,7 +10050,7 @@
       },
       {
         "id": "INT-9.02/f37-01.1",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 11 in fees. She makes 5 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 11 in fees. She makes 5 transfers this week.\n(a) Find the total change in her balance from the fees. A fee is a negative change. Leave out the units when you type.",
         "context": "fees",
         "answer": "-55",
         "accepted": [
@@ -10101,7 +10101,7 @@
       },
       {
         "id": "INT-9.02/f37-01.2",
-        "prompt": "Imagine each mobile-money transfer costs Akinyi KSh 11 in fees. She makes 5 transfers this week.\n(a) Answer: -55\n(b) Her balance was KSh 127 before the transfers. Find her balance after the fees. Leave out the units when you type.",
+        "prompt": "Imagine each mobile-money transfer costs Sarah KSh 11 in fees. She makes 5 transfers this week.\n(a) Answer: -55\n(b) Her balance was KSh 127 before the transfers. Find her balance after the fees. Leave out the units when you type.",
         "context": "fees",
         "answer": "72",
         "accepted": [

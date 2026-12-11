@@ -649,9 +649,9 @@
       }
     },
     {
-      "instruction": "@point Is Brian right? [[Pick]] one.",
+      "instruction": "@point Is David right? [[Pick]] one.",
       "check": {
-        "question": "Brian wrote 3 + 2 × (−4) = −20.",
+        "question": "David wrote 3 + 2 × (−4) = −20.",
         "choices": [
           {
             "t": "Right",
@@ -670,7 +670,7 @@
       }
     },
     {
-      "instruction": "@point [[Pick]] what Brian missed.",
+      "instruction": "@point [[Pick]] what David missed.",
       "size": "sm",
       "big": [
         [
@@ -3760,7 +3760,7 @@
       },
       {
         "id": "INT-9.04/f2-01",
-        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Njeri gets 8 right and 2 wrong.\nWrite a calculation and work out Njeri's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Ruth gets 8 right and 2 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "18",
         "accepted": [
@@ -3905,7 +3905,7 @@
       },
       {
         "id": "INT-9.04/f5-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 20 equally. Kiprono had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends share a bill of KSh 20 equally. Peter had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "7",
         "accepted": [
@@ -3956,7 +3956,7 @@
       },
       {
         "id": "INT-9.04/f6-01",
-        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Njeri gets 7 right and 3 wrong.\nWrite a calculation and work out Njeri's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 3 points for each wrong answer. Ruth gets 7 right and 3 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "12",
         "accepted": [
@@ -4060,7 +4060,7 @@
       },
       {
         "id": "INT-9.04/f8-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 21 equally. Mutua had KSh 15 in his mobile-money account before paying his share.\nWrite a calculation and work out Mutua's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends share a bill of KSh 21 equally. James had KSh 15 in his mobile-money account before paying his share.\nWrite a calculation and work out James's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "8",
         "accepted": [
@@ -4111,7 +4111,7 @@
       },
       {
         "id": "INT-9.04/f9-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 28 equally. Kiprono had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends share a bill of KSh 28 equally. Peter had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "-3",
         "accepted": [
@@ -4521,7 +4521,7 @@
       },
       {
         "id": "INT-9.04/f17-01",
-        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 2 points for each wrong answer. Njeri gets 4 right and 4 wrong.\nWrite a calculation and work out Njeri's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 3 points for each right answer and takes away 2 points for each wrong answer. Ruth gets 4 right and 4 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "4",
         "accepted": [
@@ -4573,7 +4573,7 @@
       },
       {
         "id": "INT-9.04/f18-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 12 equally. Kiprono had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends share a bill of KSh 12 equally. Peter had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "13",
         "accepted": [
@@ -4829,7 +4829,7 @@
       },
       {
         "id": "INT-9.04/f24-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 15 equally. Otieno had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out Otieno's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends share a bill of KSh 15 equally. David had KSh 12 in his mobile-money account before paying his share.\nWrite a calculation and work out David's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "7",
         "accepted": [
@@ -4975,7 +4975,7 @@
       },
       {
         "id": "INT-9.04/f27-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 32 equally. Kamau had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Kamau's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends share a bill of KSh 32 equally. Daniel had KSh 4 in his mobile-money account before paying his share.\nWrite a calculation and work out Daniel's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "-4",
         "accepted": [
@@ -5028,7 +5028,7 @@
       },
       {
         "id": "INT-9.04/f28-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Njeri gets 5 right and 4 wrong.\nWrite a calculation and work out Njeri's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 4 points for each wrong answer. Ruth gets 5 right and 4 wrong.\nWrite a calculation and work out Ruth's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "4",
         "accepted": [
@@ -5238,7 +5238,7 @@
       },
       {
         "id": "INT-9.04/f32-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 9 equally. Kamau had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Kamau's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends share a bill of KSh 9 equally. Daniel had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Daniel's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "15",
         "accepted": [
@@ -5752,7 +5752,7 @@
       },
       {
         "id": "INT-9.04/f42-01",
-        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Wanjiku gets 8 right and 4 wrong.\nWrite a calculation and work out Wanjiku's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 8 right and 4 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "28",
         "accepted": [
@@ -5845,7 +5845,7 @@
       },
       {
         "id": "INT-9.04/f44-01",
-        "prompt": "Imagine 4 friends share a bill of KSh 32 equally. Mutua had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out Mutua's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 4 friends share a bill of KSh 32 equally. James had KSh 16 in his mobile-money account before paying his share.\nWrite a calculation and work out James's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "8",
         "accepted": [
@@ -5896,7 +5896,7 @@
       },
       {
         "id": "INT-9.04/f45-01",
-        "prompt": "Imagine 2 friends share a bill of KSh 12 equally. Kiprono had KSh 10 in his mobile-money account before paying his share.\nWrite a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 2 friends share a bill of KSh 12 equally. Peter had KSh 10 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "4",
         "accepted": [
@@ -6085,7 +6085,7 @@
       },
       {
         "id": "INT-9.04/f50-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Wanjiru gets 7 right and 5 wrong.\nWrite a calculation and work out Wanjiru's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 7 right and 5 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "18",
         "accepted": [
@@ -6189,7 +6189,7 @@
       },
       {
         "id": "INT-9.04/f53-01",
-        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Wanjiku gets 7 right and 3 wrong.\nWrite a calculation and work out Wanjiku's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 7 right and 3 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "26",
         "accepted": [
@@ -6241,7 +6241,7 @@
       },
       {
         "id": "INT-9.04/f54-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Wanjiru gets 7 right and 2 wrong.\nWrite a calculation and work out Wanjiru's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 7 right and 2 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "24",
         "accepted": [
@@ -6336,7 +6336,7 @@
       },
       {
         "id": "INT-9.04/f56-01",
-        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Wanjiku gets 5 right and 2 wrong.\nWrite a calculation and work out Wanjiku's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 5 points for each right answer and takes away 3 points for each wrong answer. Mary gets 5 right and 2 wrong.\nWrite a calculation and work out Mary's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "19",
         "accepted": [
@@ -6388,7 +6388,7 @@
       },
       {
         "id": "INT-9.04/f57-01",
-        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Wanjiru gets 3 right and 5 wrong.\nWrite a calculation and work out Wanjiru's total points. Leave out the units when you type.",
+        "prompt": "Imagine a quiz game gives 4 points for each right answer and takes away 2 points for each wrong answer. Grace gets 3 right and 5 wrong.\nWrite a calculation and work out Grace's total points. Leave out the units when you type.",
         "context": "quiz-points",
         "answer": "2",
         "accepted": [
@@ -6641,7 +6641,7 @@
       },
       {
         "id": "INT-9.04/f63-01",
-        "prompt": "Imagine 3 friends share a bill of KSh 18 equally. Kiprono had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Kiprono's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
+        "prompt": "Imagine 3 friends share a bill of KSh 18 equally. Peter had KSh 18 in his mobile-money account before paying his share.\nWrite a calculation and work out Peter's balance after paying his share. A payment is a negative amount. Leave out the units when you type.",
         "context": "shared-bill",
         "answer": "12",
         "accepted": [
@@ -6834,7 +6834,7 @@
       },
       {
         "id": "INT-9.04/f2-01.1",
-        "prompt": "Imagine Kiprono is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-2",
         "accepted": [
@@ -6888,7 +6888,7 @@
       },
       {
         "id": "INT-9.04/f2-01.2",
-        "prompt": "Imagine Kiprono is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -2\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Imagine Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -2\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -7271,7 +7271,7 @@
       },
       {
         "id": "INT-9.04/f5-01.1",
-        "prompt": "Imagine Wanjiku's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-405",
         "accepted": [
@@ -7318,7 +7318,7 @@
       },
       {
         "id": "INT-9.04/f5-01.2",
-        "prompt": "Imagine Wanjiku's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Answer: -405\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Imagine Mary's mobile-money account holds KSh 480. She pays 3 bills of KSh 120 each. The bank also charges KSh 135 in total, split equally over 3 months, and takes one part now.\n(a) Answer: -405\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "75",
         "accepted": [
@@ -7363,7 +7363,7 @@
       },
       {
         "id": "INT-9.04/f6-01.1",
-        "prompt": "Imagine Njeri's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-360",
         "accepted": [
@@ -7410,7 +7410,7 @@
       },
       {
         "id": "INT-9.04/f6-01.2",
-        "prompt": "Imagine Njeri's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -360\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's mobile-money account holds KSh 425. She pays 4 bills of KSh 80 each. The bank also charges KSh 160 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -360\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "65",
         "accepted": [
@@ -7619,7 +7619,7 @@
       },
       {
         "id": "INT-9.04/f8-01.1",
-        "prompt": "Imagine Mutua is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-6",
         "accepted": [
@@ -7665,7 +7665,7 @@
       },
       {
         "id": "INT-9.04/f8-01.2",
-        "prompt": "Imagine Mutua is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -6\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Imagine James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -6\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-12",
         "accepted": [
@@ -8048,7 +8048,7 @@
       },
       {
         "id": "INT-9.04/f12-01.1",
-        "prompt": "Imagine Wanjiku's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-165",
         "accepted": [
@@ -8095,7 +8095,7 @@
       },
       {
         "id": "INT-9.04/f12-01.2",
-        "prompt": "Imagine Wanjiku's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Answer: -165\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Imagine Mary's mobile-money account holds KSh 215. She pays 2 bills of KSh 70 each. The bank also charges KSh 50 in total, split equally over 2 months, and takes one part now.\n(a) Answer: -165\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "50",
         "accepted": [
@@ -8140,7 +8140,7 @@
       },
       {
         "id": "INT-9.04/f13-01.1",
-        "prompt": "Imagine Njeri's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Write a calculation and work out the total change in her balance. A payment is a negative change. Leave out the units when you type.",
         "context": "account",
         "answer": "-260",
         "accepted": [
@@ -8187,7 +8187,7 @@
       },
       {
         "id": "INT-9.04/f13-01.2",
-        "prompt": "Imagine Njeri's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -260\n(b) Find her balance after these payments. Leave out the units when you type.",
+        "prompt": "Imagine Ruth's mobile-money account holds KSh 283. She pays 4 bills of KSh 60 each. The bank also charges KSh 80 in total, split equally over 4 months, and takes one part now.\n(a) Answer: -260\n(b) Find her balance after these payments. Leave out the units when you type.",
         "context": "account",
         "answer": "23",
         "accepted": [
@@ -8232,7 +8232,7 @@
       },
       {
         "id": "INT-9.04/f14-01.1",
-        "prompt": "Imagine Mutua is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-1",
         "accepted": [
@@ -8286,7 +8286,7 @@
       },
       {
         "id": "INT-9.04/f14-01.2",
-        "prompt": "Imagine Mutua is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -1\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Imagine James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -1\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-5",
         "accepted": [
@@ -8427,7 +8427,7 @@
       },
       {
         "id": "INT-9.04/f16-01.1",
-        "prompt": "Imagine Otieno is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -8481,7 +8481,7 @@
       },
       {
         "id": "INT-9.04/f16-01.2",
-        "prompt": "Imagine Otieno is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Imagine David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -8536,7 +8536,7 @@
       },
       {
         "id": "INT-9.04/f17-01.1",
-        "prompt": "Imagine Kamau is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Imagine Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -8590,7 +8590,7 @@
       },
       {
         "id": "INT-9.04/f17-01.2",
-        "prompt": "Imagine Kamau is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Imagine Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-8",
         "accepted": [
@@ -9395,7 +9395,7 @@
       },
       {
         "id": "INT-9.04/f24-01.2",
-        "prompt": "Imagine Kamau is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Imagine Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Answer: -3\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
         "context": "diver",
         "answer": "-6",
         "accepted": [

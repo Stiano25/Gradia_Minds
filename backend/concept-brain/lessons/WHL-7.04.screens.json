@@ -64,7 +64,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Baraka added 2,350 + 30. Why is that wrong?",
+    "question": "David added 2,350 + 30. Why is that wrong?",
     "choices": [
      { "t": "30 days means multiply, not add", "ok": true, "why": "We want 30 groups of 2,350, which is multiplication." },
      { "t": "It is correct", "why": "It is not. One day alone has 2,350 passengers, so 30 days must be far bigger." },

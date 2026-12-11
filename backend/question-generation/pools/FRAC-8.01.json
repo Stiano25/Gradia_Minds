@@ -1053,7 +1053,7 @@
       "wording": "How long does it take",
       "context": "printer",
       "params": {
-        "name": "Achieng",
+        "name": "Sarah",
         "x": {
           "w": 1,
           "n": 1,
@@ -1061,7 +1061,7 @@
         },
         "k": 5
       },
-      "stem": "Imagine Achieng's printer prints 1 1/4 pages every second. (Leave out the units when you type.)",
+      "stem": "Imagine Sarah's printer prints 1 1/4 pages every second. (Leave out the units when you type.)",
       "parts": [
         {
           "label": "(a)",
@@ -1196,7 +1196,7 @@
       "wording": "How many can be made",
       "context": "cloth",
       "params": {
-        "name": "Njoroge",
+        "name": "Daniel",
         "x": {
           "w": 1,
           "n": 2,
@@ -1204,7 +1204,7 @@
         },
         "k": 10
       },
-      "stem": "Imagine Njoroge has 10 metres of cloth. One dress needs 1 2/3 metres of cloth. (Leave out the units when you type.)",
+      "stem": "Imagine Daniel has 10 metres of cloth. One dress needs 1 2/3 metres of cloth. (Leave out the units when you type.)",
       "parts": [
         {
           "label": "(a)",
@@ -1268,7 +1268,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to find how many dresses Njoroge can make.",
+          "prompt": "Use your answer to (a) to find how many dresses Daniel can make.",
           "marks": 2,
           "answer": {
             "value": {

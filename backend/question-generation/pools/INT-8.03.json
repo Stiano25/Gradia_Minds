@@ -511,7 +511,7 @@
       "wording": "What is her money position now?",
       "context": "debt",
       "params": {
-        "name": "Zawadi",
+        "name": "Faith",
         "a": 8,
         "b": 6
       },
@@ -519,7 +519,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine Zawadi owes KSh 8, so her money position is −8. A friend gives her KSh 6. Write her money position now as an integer. Leave out the units when you type.",
+          "prompt": "Imagine Faith owes KSh 8, so her money position is −8. A friend gives her KSh 6. Write her money position now as an integer. Leave out the units when you type.",
           "answer": {
             "value": {
               "t": "rat",
@@ -738,12 +738,12 @@
       "wording": "Write the sum and find the floor, then use it",
       "context": "basement-lift",
       "params": {
-        "name": "Wekesa",
+        "name": "James",
         "a": 4,
         "u": 9,
         "d": 2
       },
-      "stem": "Imagine Wekesa's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.",
+      "stem": "Imagine James's lift starts on floor −4, a basement. Floors below the ground floor have a minus sign.",
       "parts": [
         {
           "label": "(a)",
@@ -1041,12 +1041,12 @@
       "wording": "Find the profit or loss, then add the next day",
       "context": "trader-week",
       "params": {
-        "name": "Wanjiku",
+        "name": "Mary",
         "a": 70,
         "b": 150,
         "c": 90
       },
-      "stem": "Imagine Wanjiku sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 150.",
+      "stem": "Imagine Mary sells vegetables. A loss is a negative number and a profit is a positive number, in KSh. On Monday she makes a loss of KSh 70. On Tuesday she makes a profit of KSh 150.",
       "parts": [
         {
           "label": "(a)",
