@@ -18,7 +18,10 @@ import {
   setupParentPin,
   enterProfile,
   createChildProfile,
-  deleteChildProfile
+  deleteChildProfile,
+  cooldownSecondsForFailures,
+  lookupGradiaId,
+  loginWithGradiaId
 } from '../family/services/profileService.js';
 import { User } from '../models/User.js';
 import * as consentService from '../family/services/consentService.js';
@@ -96,7 +99,7 @@ test('Middleware: account token cannot reach learner or parent routes without pr
   assert.equal(res5.statusCode, 403);
 });
 
-test('Profile Service: PIN verification and 5-attempt lockout security', async () => {
+test('Profile Service: PIN verification and growing cooldown security', async () => {
   const parentId = 'parent-lockout-test';
   const childId = 'child-lockout-test';
   const correctPin = '1234';
@@ -131,31 +134,29 @@ test('Profile Service: PIN verification and 5-attempt lockout security', async (
   };
 
   try {
-    // 1. Wrong PIN attempt 1
+    // 1. First three wrong PINs are free
     const res1 = await enterProfile(parentId, childId, '0000');
     assert.equal(res1.success, false);
     assert.equal(res1.locked, false);
-    assert.equal(res1.remainingAttempts, 4);
+    assert.equal(res1.remainingAttempts, 2);
+    await enterProfile(parentId, childId, '0000');
+    const res3 = await enterProfile(parentId, childId, '0000');
+    assert.equal(res3.locked, false);
+    assert.equal(res3.remainingAttempts, 0);
 
-    // 2. Wrong PIN attempts 2, 3, 4
-    await enterProfile(parentId, childId, '0000');
-    await enterProfile(parentId, childId, '0000');
+    // 2. 4th wrong PIN -> 30 second cooldown
     const res4 = await enterProfile(parentId, childId, '0000');
-    assert.equal(res4.remainingAttempts, 1);
-
-    // 3. 5th consecutive failed attempt -> TRIGGERS 15-MINUTE LOCKOUT
-    const res5 = await enterProfile(parentId, childId, '0000');
-    assert.equal(res5.success, false);
-    assert.equal(res5.locked, true);
-    assert.equal(res5.remainingAttempts, 0);
+    assert.equal(res4.success, false);
+    assert.equal(res4.locked, true);
+    assert.equal(res4.retryAfterSeconds, 30);
     assert.ok(mockUser.profile_locked_until);
 
-    // 4. Attempt while locked (even with correct PIN) -> BLOCKED
+    // 3. Attempt while locked (even with correct PIN) -> BLOCKED
     const resLocked = await enterProfile(parentId, childId, correctPin);
     assert.equal(resLocked.success, false);
     assert.equal(resLocked.locked, true);
 
-    // 5. Unlock time expires -> Correct PIN unlocks and resets failed counter
+    // 4. Unlock time expires -> Correct PIN unlocks and resets failed counter
     mockUser.profileLockedUntil = new Date(Date.now() - 1000).toISOString(); // Expired lock
     mockUser.profile_locked_until = mockUser.profileLockedUntil;
     const resSuccess = await enterProfile(parentId, childId, correctPin);
@@ -174,8 +175,10 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
   const originalCount = User.countChildrenByParentId;
   const originalCreate = User.create;
   const originalDelete = User.deleteById;
+  const originalFindByGradiaId = User.findByGradiaId;
 
   User.countChildrenByParentId = async () => 2;
+  User.findByGradiaId = async () => null;
   User.create = async (payload) => {
     return {
       id: 'child-new-id',
@@ -223,10 +226,12 @@ test('Profile Service: child creation enforces KDPA consent and pilot grade rest
     assert.equal(child.grade, 8);
     assert.equal(child.role, 'learner');
     assert.equal(child.hasPin, true);
+    assert.match(child.gradiaId, /^bob\d$/);
   } finally {
     User.countChildrenByParentId = originalCount;
     User.create = originalCreate;
     User.deleteById = originalDelete;
+    User.findByGradiaId = originalFindByGradiaId;
   }
 });
 
@@ -254,5 +259,163 @@ test('Profile Service: a seventh child is rejected', async () => {
   } finally {
     User.countChildrenByParentId = originalCount;
     User.create = originalCreate;
+  }
+});
+
+test('Gradia ID: validation, uniqueness and auto-generation on child creation', async () => {
+  const originals = {
+    count: User.countChildrenByParentId,
+    create: User.create,
+    del: User.deleteById,
+    find: User.findByGradiaId
+  };
+  const taken = new Set(['amani7']);
+  let created = null;
+  User.countChildrenByParentId = async () => 0;
+  User.findByGradiaId = async (id) => (taken.has(id) ? { id: 'someone' } : null);
+  User.create = async (payload) => {
+    created = payload;
+    return { id: 'new-child', ...payload };
+  };
+  User.deleteById = async () => true;
+  const deps = {
+    recordConsentFn: async () => ({ id: 'c' }),
+    db: { from: () => ({ upsert: async () => ({ error: null }) }) }
+  };
+  const base = { name: 'Amani Otieno', grade: 7, pin: '1234', consent: true };
+
+  try {
+    for (const bad of ['ab', '7amani', 'has space', 'under_score', 'a'.repeat(21)]) {
+      await assert.rejects(
+        () => createChildProfile('p1', { ...base, gradiaId: bad }, {}, deps),
+        (err) => err.status === 400 && /gradia id/i.test(err.message),
+        `should reject ${bad}`
+      );
+    }
+
+    // Duplicate (case-insensitive) -> 409
+    await assert.rejects(
+      () => createChildProfile('p1', { ...base, gradiaId: 'Amani7' }, {}, deps),
+      (err) => err.status === 409 && /already taken/i.test(err.message)
+    );
+
+    // Valid, lowercased
+    const ok = await createChildProfile('p1', { ...base, gradiaId: 'Amani8' }, {}, deps);
+    assert.equal(ok.gradiaId, 'amani8');
+    assert.equal(created.gradiaId, 'amani8');
+
+    // Auto-generated: first name, letters only, plus a digit, unique
+    const auto = await createChildProfile('p1', { ...base, name: "Wa-njiru K." }, {}, deps);
+    assert.match(auto.gradiaId, /^wanjiru\d$/);
+    assert.match(auto.gradiaId, /^[a-z][a-z0-9]{2,19}$/);
+
+    // Very short name still yields a valid ID
+    const short = await createChildProfile('p1', { ...base, name: 'Jo' }, {}, deps);
+    assert.match(short.gradiaId, /^jo\d$/);
+  } finally {
+    User.countChildrenByParentId = originals.count;
+    User.create = originals.create;
+    User.deleteById = originals.del;
+    User.findByGradiaId = originals.find;
+  }
+});
+
+test('Gradia ID: growing cooldown math', () => {
+  assert.equal(cooldownSecondsForFailures(1), 0);
+  assert.equal(cooldownSecondsForFailures(3), 0);
+  assert.equal(cooldownSecondsForFailures(4), 30);
+  assert.equal(cooldownSecondsForFailures(5), 60);
+  assert.equal(cooldownSecondsForFailures(6), 120);
+  assert.equal(cooldownSecondsForFailures(7), 240);
+  assert.equal(cooldownSecondsForFailures(8), 480);
+  assert.equal(cooldownSecondsForFailures(9), 900);
+  assert.equal(cooldownSecondsForFailures(50), 900);
+});
+
+test('Gradia ID: lookup returns only the first name; login success, failure and cooldown', async () => {
+  const pinHash = await bcrypt.hash('4321', 10);
+  let row = {
+    id: 'kid-1',
+    name: 'Amani Otieno',
+    role: 'learner',
+    grade: 7,
+    parentId: 'parent-1',
+    pin_hash: pinHash,
+    gradia_id: 'amani7',
+    profile_failed_pins: 0,
+    profile_locked_until: null
+  };
+  const originalFind = User.findByGradiaId;
+  const originalUpdate = User.updateById;
+  User.findByGradiaId = async (id, opts = {}) =>
+    String(id).toLowerCase() === 'amani7' ? User.mapToModel(row, { includePinHash: opts.includePinHash }) : null;
+  User.updateById = async (id, updates) => {
+    row = { ...row, ...updates };
+    return User.mapToModel(row);
+  };
+
+  try {
+    // Lookup: first name only, nothing else
+    const found = await lookupGradiaId('Amani7');
+    assert.deepEqual(found, { displayName: 'Amani' });
+    assert.equal(await lookupGradiaId('nobody1'), null);
+    assert.equal(await lookupGradiaId('x'), null);
+
+    // Not loggable: parent role, or no PIN
+    const savedRow = row;
+    row = { ...savedRow, role: 'parent' };
+    assert.equal(await lookupGradiaId('amani7'), null);
+    row = { ...savedRow, pin_hash: null };
+    assert.equal(await lookupGradiaId('amani7'), null);
+    row = savedRow;
+
+    // Unknown ID gives the same generic failure as a wrong PIN would not reveal
+    const unknown = await loginWithGradiaId('nobody1', '4321');
+    assert.equal(unknown.success, false);
+    assert.equal(unknown.locked, false);
+
+    // Wrong PIN x3 free, 4th locks for 30s
+    for (let i = 0; i < 3; i += 1) {
+      const r = await loginWithGradiaId('amani7', '0000');
+      assert.equal(r.success, false);
+      assert.equal(r.locked, false);
+    }
+    const locked = await loginWithGradiaId('amani7', '0000');
+    assert.equal(locked.locked, true);
+    assert.equal(locked.retryAfterSeconds, 30);
+
+    // Correct PIN during cooldown is still blocked
+    const blocked = await loginWithGradiaId('amani7', '4321');
+    assert.equal(blocked.locked, true);
+    assert.ok(blocked.retryAfterSeconds >= 1 && blocked.retryAfterSeconds <= 30);
+
+    // Cooldown expires; another wrong PIN doubles to 60s
+    row = { ...row, profile_locked_until: new Date(Date.now() - 1000).toISOString() };
+    const second = await loginWithGradiaId('amani7', '0000');
+    assert.equal(second.retryAfterSeconds, 60);
+
+    // Cooldown expires; correct PIN succeeds, resets counters, issues profile token
+    row = { ...row, profile_locked_until: new Date(Date.now() - 1000).toISOString() };
+    const ok = await loginWithGradiaId('AMANI7', '4321');
+    assert.equal(ok.success, true);
+    assert.equal(row.profile_failed_pins, 0);
+    assert.equal(row.profile_locked_until, null);
+    const decoded = verifyProfileToken(ok.profileToken);
+    assert.equal(decoded.tokenType, 'profile');
+    assert.equal(decoded.parentId, 'parent-1');
+    assert.equal(ok.token, ok.profileToken);
+    assert.equal(ok.user.gradiaId, 'amani7');
+
+    // No hash leak anywhere in responses
+    for (const payload of [found, unknown, locked, blocked, ok]) {
+      const text = JSON.stringify(payload);
+      assert.ok(!/pin_?hash|\$2[aby]\$/i.test(text), 'response must not contain PIN hash');
+    }
+
+    // Bad PIN format is a 400
+    await assert.rejects(() => loginWithGradiaId('amani7', '12'), (err) => err.status === 400);
+  } finally {
+    User.findByGradiaId = originalFind;
+    User.updateById = originalUpdate;
   }
 });

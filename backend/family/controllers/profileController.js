@@ -2,6 +2,8 @@ import {
   listFamilyProfiles,
   setupParentPin,
   enterProfile,
+  lookupGradiaId,
+  loginWithGradiaId,
   createChildProfile,
   updateChildProfile,
   resetProfilePin,
@@ -58,6 +60,30 @@ export const enterProfileHandler = async (req, res) => {
   } catch (error) {
     logger.error('Error unlocking profile:', error.message || error);
     res.status(error.status || 500).json({ error: error.message || 'Failed to unlock profile' });
+  }
+};
+
+export const gradiaLookupHandler = async (req, res) => {
+  try {
+    const result = await lookupGradiaId((req.body || {}).gradiaId);
+    if (!result) return res.status(404).json({ error: 'We could not find that Gradia ID.' });
+    res.json(result);
+  } catch (error) {
+    logger.error('Error looking up Gradia ID:', error.message || error);
+    res.status(error.status || 500).json({ error: 'Something went wrong. Please try again.' });
+  }
+};
+
+export const gradiaLoginHandler = async (req, res) => {
+  try {
+    const { gradiaId, pin } = req.body || {};
+    const result = await loginWithGradiaId(gradiaId, pin);
+    if (result.locked) return res.status(423).json(result);
+    if (!result.success) return res.status(401).json(result);
+    res.json(result);
+  } catch (error) {
+    logger.error('Error in Gradia ID login:', error.message || error);
+    res.status(error.status || 500).json({ error: error.status && error.status < 500 ? error.message : 'Something went wrong. Please try again.' });
   }
 };
 
@@ -147,6 +173,8 @@ export default {
   getProfiles,
   setupParentPinHandler,
   enterProfileHandler,
+  gradiaLookupHandler,
+  gradiaLoginHandler,
   createChildHandler,
   updateChildHandler,
   resetPinHandler,

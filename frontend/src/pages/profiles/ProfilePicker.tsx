@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, LogOut, Lock, AlertCircle, AlertTriangle, Pencil, X } from 'lucide-react'
+import { Plus, Lock, AlertCircle, AlertTriangle, X } from 'lucide-react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api } from '@/lib/api'
 import type { FamilyProfile } from '@/types'
 import { PinPad } from '@/components/auth/PinPad'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
 import { Avatar, DEFAULT_AVATAR_ID } from '@/components/avatars'
-import { Logo } from '@/components/brand/Logo'
-import { ProfilesStage } from '@/components/profiles/ProfilesStage'
+import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
+import { LgBack, LgBrand } from '@/pages/landing/LoginParts'
+import '@/styles/login-flow.css'
 
 // Admin accounts have no children: their own card unlocks the admin area
 const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as string) === 'admin'
@@ -38,6 +39,7 @@ export const ProfilePicker = () => {
   const [childBirthYear, setChildBirthYear] = useState<number>(2012)
   const [childAvatar, setChildAvatar] = useState<string>(DEFAULT_AVATAR_ID)
   const [childPin, setChildPin] = useState('')
+  const [childGradiaId, setChildGradiaId] = useState('')
   const [childConsent, setChildConsent] = useState(true)
   const [submittingChild, setSubmittingChild] = useState(false)
   const [childError, setChildError] = useState<string | null>(null)
@@ -77,7 +79,16 @@ export const ProfilePicker = () => {
     setSelectedProfile(profile)
   }
 
-  const handlePinSubmit = async (pin: string) => {
+  const handlePinSubmit = async (
+    pin: string
+  ): Promise<{
+    success: boolean
+    message?: string
+    locked?: boolean
+    remainingAttempts?: number
+    lockedUntil?: string
+    retryAfterSeconds?: number
+  }> => {
     if (!selectedProfile) return { success: false }
 
     const res = await enterProfile(selectedProfile.id, pin)
@@ -91,7 +102,20 @@ export const ProfilePicker = () => {
       message: res.message,
       locked: res.locked,
       remainingAttempts: res.remainingAttempts,
+      lockedUntil: res.lockedUntil,
+      retryAfterSeconds: res.retryAfterSeconds,
     }
+  }
+
+  // Learner PIN pad: same unlock call, mapped to what the pad needs (cooldown seconds on a lock)
+  const handleLearnerPin = async (pin: string): Promise<LoginPinResult> => {
+    const res = await handlePinSubmit(pin)
+    if (res.success) return { success: true }
+    const { lockedUntil } = res
+    const retryAfterSeconds =
+      res.retryAfterSeconds ??
+      (lockedUntil ? Math.max(1, Math.ceil((Date.parse(lockedUntil) - Date.now()) / 1000)) : undefined)
+    return { success: false, locked: res.locked, retryAfterSeconds }
   }
 
   // Runs after the PIN success animation; same steps as before, only the timing moved
@@ -184,11 +208,13 @@ export const ProfilePicker = () => {
         avatar: childAvatar,
         pin: childPin,
         consent: true,
+        ...(childGradiaId.trim() ? { gradiaId: childGradiaId.trim().toLowerCase() } : {}),
       }, parentUnlockToken)
 
       setShowAddChildModal(false)
       setChildName('')
       setChildPin('')
+      setChildGradiaId('')
       await loadProfiles()
     } catch (err: any) {
       if (err.status === 401 || err.status === 403) {
@@ -203,10 +229,12 @@ export const ProfilePicker = () => {
     }
   }
 
-  const parent = profiles.find((p) => p.role === 'parent') || null
-  const learners = profiles.filter((p) => p.role !== 'parent')
+  const learners = profiles.filter((p) => p.role !== 'parent' && !isAdminProfile(p))
   const noLearners = !loading && learners.length === 0
   const canAddChild = profiles.filter((p) => p.role === 'learner').length < 6
+  const adminProfile = isAdminProfile(parentProfile) ? parentProfile : null
+  // Learners type their PIN on the new pad; parent and admin keep the PIN modal
+  const learnerPinProfile = selectedProfile && !isAdminProfile(selectedProfile) && selectedProfile.role !== 'parent' ? selectedProfile : null
 
   const inputClass =
     'w-full px-4 py-2.5 rounded-2xl border-2 border-[#E2E0EC] focus:border-[#05BE55] outline-none text-sm text-[#14111F] bg-white'
@@ -217,144 +245,110 @@ export const ProfilePicker = () => {
 
   const renderTile = (profile: FamilyProfile) => {
     const isAdmin = isAdminProfile(profile)
-    const isParent = profile.role === 'parent' || isAdmin
     return (
-      <button
-        key={profile.id}
-        type="button"
-        onClick={() => handleProfileClick(profile)}
-        className="group flex flex-col items-center gap-2.5 cursor-pointer transition-transform duration-200 hover:-translate-y-2 focus-visible:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 focus:outline-none"
-      >
-        <div className="relative w-[104px] h-[104px] md:w-[140px] md:h-[140px] rounded-[26%] transition-shadow duration-200 group-hover:shadow-[0_0_0_4px_#fff] group-focus-visible:shadow-[0_0_0_4px_#fff] drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)]">
-          <Avatar id={profile.avatar} name={profile.name} size={140} className="w-full! h-full! rounded-[26%] overflow-hidden" />
-          {profile.isLocked && (
-            <div className="absolute -right-[7%] -bottom-[7%] w-[32%] h-[32%] rounded-full bg-[#14111F] border-[3px] border-white flex items-center justify-center text-white">
-              <Lock className="w-1/2 h-1/2" />
-            </div>
-          )}
-        </div>
-        <div className="flex flex-col items-center gap-0.5 max-w-[140px]">
-          <span className="font-brand font-semibold text-[18px] md:text-[22px] leading-[1.15] truncate max-w-full">
-            {profile.name}
+      <button key={profile.id} type="button" onClick={() => handleProfileClick(profile)} className="lg-pc">
+        <span className="lg-avsq" style={{ width: 76, height: 76 }}>
+          <Avatar id={profile.avatar} name={profile.name} size={76} />
+        </span>
+        <span className="nm">{profile.name}</span>
+        {isAdmin && <small>Admin</small>}
+        {profile.isLocked && (
+          <span className="lock" aria-label="Locked">
+            <Lock className="w-3.5 h-3.5" />
           </span>
-          <span className="text-[15px] md:text-[17px] opacity-90 whitespace-nowrap">
-            {isAdmin ? 'Admin' : isParent ? 'Parent' : `Grade ${profile.grade || 7}`}
-          </span>
-        </div>
+        )}
       </button>
     )
   }
 
   return (
-    <ProfilesStage className="min-h-screen overflow-hidden flex flex-col items-center justify-center gap-6 md:gap-11 px-5 pt-24 pb-7 md:pt-7">
-      <Logo
-        variant="mark"
-        tone="white"
-        className="absolute top-4 left-4 md:top-7 md:left-7 h-[36px] md:h-[72px] w-auto"
-      />
-
-      <button
-        onClick={() => {
-          logout()
-          navigate('/login')
-        }}
-        className="absolute top-4 right-4 md:top-7 md:right-7 inline-flex items-center gap-2.5 text-[18px] md:text-[22px] font-semibold px-4 py-2.5 rounded-[14px] hover:bg-white/14 transition-colors cursor-pointer"
-      >
-        <LogOut className="w-[1.25em] h-[1.25em]" />
-        Sign out
-      </button>
-
-      <h1 className="relative font-brand font-semibold tracking-[-0.02em] leading-[1.05] text-center text-[30px] md:text-[52px] text-balance">
-        {noLearners ? 'Welcome! Add your first learner.' : 'Who is learning today?'}
-      </h1>
-
-      {error && (
-        <div className="relative p-4 rounded-2xl bg-[#FDE8EA] text-[#A8232F] text-sm flex items-center gap-2 max-w-md">
-          <AlertCircle className="w-5 h-5 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
-
-      {loading ? (
-        <div className="relative w-full flex flex-wrap items-start justify-center gap-5 md:gap-10" aria-busy="true">
-          <style>{`
-            @keyframes pf-shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-            @keyframes pf-fade{from{opacity:0}to{opacity:1}}
-            .pf-sweep::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);animation:pf-shim 1.2s infinite}
-            .pf-fadein{animation:pf-fade .45s ease both}
-            @media (prefers-reduced-motion: reduce){.pf-sweep::after,.pf-fadein{animation:none}}
-          `}</style>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="flex flex-col items-center gap-2.5">
-              <div className="pf-sweep relative overflow-hidden w-[104px] h-[104px] md:w-[140px] md:h-[140px] rounded-[26%] bg-white/14" />
-              <div className="pf-sweep relative overflow-hidden w-[90px] h-4 rounded-lg bg-white/14" />
-            </div>
-          ))}
-        </div>
+    <div className="lg-root">
+      <main className="lg-ph">
+      {learnerPinProfile ? (
+        <>
+          <LgBack label={`Not ${learnerPinProfile.name}?`} onClick={() => setSelectedProfile(null)} />
+          <div className="lg-who">
+            <span className="lg-avsq" style={{ width: 84, height: 84 }}>
+              <Avatar id={learnerPinProfile.avatar} name={learnerPinProfile.name} size={84} />
+            </span>
+            <h1 className="lg-h1">Hi {learnerPinProfile.name}</h1>
+            <p className="lg-sub">Type your 4-digit PIN</p>
+          </div>
+          <LoginPinPad key={learnerPinProfile.id} onSubmit={handleLearnerPin} onSuccess={handlePinSuccess} />
+        </>
       ) : (
-        <div className="pf-fadein relative w-full flex flex-col items-center gap-6 md:gap-11">
-          <style>{`@keyframes pf-fade{from{opacity:0}to{opacity:1}}.pf-fadein{animation:pf-fade .45s ease both}@media (prefers-reduced-motion: reduce){.pf-fadein{animation:none}}`}</style>
-          <div className="relative w-full flex flex-col items-center md:flex-row md:items-start md:justify-center gap-5 md:gap-10">
-            {parent && renderTile(parent)}
+        <>
+          <div className="lg-bar">
+            <LgBrand />
+            {parentProfile && !adminProfile && (
+              <button type="button" className="lg-chip" onClick={() => handleProfileClick(parentProfile)}>
+                Parent area
+              </button>
+            )}
+          </div>
 
-            <div className="w-[55%] h-[2px] md:w-[2px] md:h-auto md:self-stretch md:mt-2.5 md:mb-[50px] md:mx-1 bg-white/45" />
+          <h1 className="lg-h1" style={{ marginTop: 28 }}>
+            {noLearners ? 'Welcome! Add your first learner.' : "Who's learning?"}
+          </h1>
+          <p className="lg-sub">{noLearners ? 'Add a child to get started.' : 'Tap your face.'}</p>
 
-            <div
-              className={`grid gap-x-[18px] gap-y-5 justify-items-center md:flex md:flex-wrap md:items-start md:justify-center md:gap-10 ${
-                learners.length === 0 ? 'grid-cols-1' : 'grid-cols-2'
-              }`}
-            >
+          {error && (
+            <div className="lg-err flex items-center gap-2" role="alert">
+              <AlertCircle className="w-5 h-5 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {loading ? (
+            <div className="lg-pk" aria-busy="true">
+              {[0, 1].map((i) => (
+                <div key={i} className="lg-pc" style={{ background: '#F2F1F6', minHeight: 140 }} />
+              ))}
+            </div>
+          ) : (
+            <div className="lg-pk">
+              {adminProfile && renderTile(adminProfile)}
               {learners.map(renderTile)}
-
-              {canAddChild && !isAdminProfile(parent) && (
-                <button
-                  type="button"
-                  onClick={handleAddChildClick}
-                  className="flex flex-col items-center gap-2.5 cursor-pointer focus:outline-none"
-                >
-                  <div className="w-[104px] h-[104px] md:w-[140px] md:h-[140px] rounded-[26%] border-[3px] border-dashed border-white/75 flex items-center justify-center">
-                    <Plus className="w-[32%] h-[32%]" />
-                  </div>
-                  <div className="flex flex-col items-center gap-0.5 max-w-[140px]">
-                    <span className="font-brand font-semibold text-[18px] md:text-[22px] leading-[1.15]">
-                      {noLearners ? 'Add your first child' : 'Add child'}
-                    </span>
-                    {noLearners && <span className="text-[15px] md:text-[17px] opacity-90">Grades 7 to 9</span>}
-                  </div>
+              {canAddChild && !adminProfile && (
+                <button type="button" onClick={handleAddChildClick} className="lg-pc add">
+                  <span
+                    className="lg-av"
+                    style={{ width: 76, height: 76, background: '#F1F0F5', color: '#5a566a' }}
+                    aria-hidden="true"
+                  >
+                    <Plus className="w-8 h-8" />
+                  </span>
+                  <span style={{ font: "400 15px 'Lexend', sans-serif", color: '#5a566a' }}>Add a child</span>
                 </button>
               )}
             </div>
-          </div>
-
-          {parentProfile && parentProfile.hasPin && !isAdminProfile(parentProfile) && (
-            <button
-              onClick={() => {
-                setSelectedProfile(parentProfile)
-              }}
-              className="relative inline-flex items-center gap-2 text-[17px] font-semibold px-[22px] py-3 rounded-full border-2 border-white/85 hover:bg-white/14 transition-colors cursor-pointer"
-            >
-              <Pencil className="w-5 h-5" />
-              Manage profiles
-            </button>
           )}
-        </div>
+
+          <div className="lg-sp" />
+          <div className="lg-hand">the app remembers you on this phone</div>
+          <button
+            type="button"
+            className="lg-ghost mut"
+            style={{ marginTop: 6 }}
+            onClick={() => {
+              logout()
+              navigate('/login')
+            }}
+          >
+            Not your phone? Sign out
+          </button>
+        </>
       )}
 
-      {/* MODAL 1: Enter PIN Modal */}
+      {/* MODAL 1: Parent / admin PIN */}
       <AnimatePresence>
-        {selectedProfile && (
+        {selectedProfile && !learnerPinProfile && (
           <PinPad
             title={`Enter PIN for ${selectedProfile.name}`}
-            profileName={
-              isAdminProfile(selectedProfile)
-                ? 'Admin Access'
-                : selectedProfile.role === 'parent'
-                  ? 'Parent Access'
-                  : `Grade ${selectedProfile.grade} Learner`
-            }
+            profileName={isAdminProfile(selectedProfile) ? 'Admin Access' : 'Parent Access'}
             avatarId={selectedProfile.avatar}
             name={selectedProfile.name}
-            isParent={selectedProfile.role === 'parent' || isAdminProfile(selectedProfile)}
+            isParent
             isLocked={selectedProfile.isLocked}
             lockedUntil={selectedProfile.lockedUntil}
             onComplete={handlePinSubmit}
@@ -440,6 +434,22 @@ export const ProfilePicker = () => {
                     required
                   />
                   <p className="text-xs text-[#4A465C] mt-1">First name or nickname only. No full names required.</p>
+                </div>
+
+                {/* Optional Gradia ID */}
+                <div>
+                  <label className={labelClass}>Gradia ID (optional)</label>
+                  <input
+                    type="text"
+                    value={childGradiaId}
+                    onChange={(e) => setChildGradiaId(e.target.value.replace(/\s/g, '').toLowerCase())}
+                    placeholder="e.g. amani7"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    className={inputClass}
+                  />
+                  <p className="text-xs text-[#4A465C] mt-1">The short name your child types to log in on any phone. Leave blank to skip.</p>
                 </div>
 
                 {/* Grade Selection (7, 8, 9) */}
@@ -547,7 +557,8 @@ export const ProfilePicker = () => {
           </div>
         )}
       </AnimatePresence>
-    </ProfilesStage>
+      </main>
+    </div>
   )
 }
 

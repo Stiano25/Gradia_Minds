@@ -294,12 +294,14 @@ class ApiClient {
         error?: string;
         status?: number;
         problems?: string[];
+        retryAfterSeconds?: number;
       };
       if (error.details) errorObj.details = error.details;
       if (error.hint) errorObj.hint = error.hint;
       if (error.code) errorObj.code = error.code;
       if (error.error) errorObj.error = error.error;
       if (Array.isArray(error.problems)) errorObj.problems = error.problems;
+      if (typeof error.retryAfterSeconds === 'number') errorObj.retryAfterSeconds = error.retryAfterSeconds;
       errorObj.status = response.status;
       throw errorObj;
     }
@@ -662,6 +664,23 @@ class ApiClient {
         body: JSON.stringify({ pin }),
       }),
 
+    gradiaLookup: (gradiaId: string) =>
+      this.request<{ displayName: string }>('/profiles/gradia/lookup', {
+        method: 'POST',
+        body: JSON.stringify({ gradiaId }),
+      }),
+
+    gradiaLogin: (gradiaId: string, pin: string) =>
+      this.request<{
+        success?: boolean;
+        profileToken?: string;
+        token?: string;
+        user?: User;
+      }>('/profiles/gradia/login', {
+        method: 'POST',
+        body: JSON.stringify({ gradiaId, pin }),
+      }),
+
     createChild: (data: {
       name: string;
       grade: number;
@@ -670,6 +689,7 @@ class ApiClient {
       avatar?: string;
       pin: string;
       consent: boolean;
+      gradiaId?: string;
     }, parentProfileToken?: string) =>
       this.request<{ message: string; child: FamilyProfile }>('/profiles/children', {
         method: 'POST',

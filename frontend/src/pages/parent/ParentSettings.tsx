@@ -266,6 +266,11 @@ export const ParentSettings = () => {
                       <div className="min-w-0 flex-1">
                         <p className="gp-h truncate text-lg leading-tight">{child.name}</p>
                         <p className="gp-pill mt-1">Grade {child.grade || 7}</p>
+                        {child.gradiaId && (
+                          <p className="mt-1 text-xs text-[#4A465C]">
+                            Gradia ID: <b className="font-brand text-sm text-[#14111F]">{child.gradiaId}</b>
+                          </p>
+                        )}
                       </div>
                       <div className="flex shrink-0 items-center">
                         <button

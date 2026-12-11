@@ -14,7 +14,8 @@ export function createRateLimiter({
   windowMs = 15 * 60 * 1000,
   max = 100,
   message = 'Too many requests, please try again later.',
-  skip = () => false
+  skip = () => false,
+  keyGenerator = null
 } = {}) {
   // Store: ip -> array of request timestamps
   const hits = new Map();
@@ -50,8 +51,10 @@ export function createRateLimiter({
       req.socket?.remoteAddress ||
       'unknown';
 
+    const key = keyGenerator ? keyGenerator(req, ip) : ip;
+
     const now = Date.now();
-    const timestamps = hits.get(ip) || [];
+    const timestamps = hits.get(key) || [];
     const validTimestamps = timestamps.filter((t) => now - t < windowMs);
 
     const remaining = Math.max(0, max - validTimestamps.length);
@@ -74,7 +77,7 @@ export function createRateLimiter({
     }
 
     validTimestamps.push(now);
-    hits.set(ip, validTimestamps);
+    hits.set(key, validTimestamps);
     next();
   };
 }
@@ -86,6 +89,17 @@ export const authLimiter = createRateLimiter({
   message: 'Too many authentication attempts from this IP, please try again in 15 minutes.'
 });
 
+/**
+ * Gradia ID learner login/lookup: keyed by IP + lowercased Gradia ID so a class on one
+ * wifi is not blocked as a whole, while guessing a single ID is still capped.
+ */
+export const gradiaLoginLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: 'Too many attempts. Please wait a few minutes and try again.',
+  keyGenerator: (req, ip) => `${ip}|${String(req.body?.gradiaId || '').trim().toLowerCase()}`
+});
+
 /** Standard API rate limit to prevent denial of service */
 export const apiLimiter = createRateLimiter({
   windowMs: 60 * 1000, // 1 minute
@@ -93,4 +107,4 @@ export const apiLimiter = createRateLimiter({
   message: 'Too many requests, please slow down.'
 });
 
-export default { createRateLimiter, authLimiter, apiLimiter };
+export default { createRateLimiter, authLimiter, gradiaLoginLimiter, apiLimiter };
