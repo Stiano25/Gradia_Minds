@@ -45,7 +45,11 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
   const grade7 = catalog.lessons.filter((lesson) => lesson.grade === '7');
 
-  assert.deepEqual(grade7.map((lesson) => lesson.nodeId), ['WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15', 'FRAC-7.02', 'DEC-7.03']);
+  assert.deepEqual(grade7.map((lesson) => lesson.nodeId), [
+    'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15',
+    'FRAC-7.02',
+    'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05'
+  ]);
   assert.deepEqual(grade7.map((lesson) => lesson.familyName), [
     'Whole numbers and factors',
     'Whole numbers and factors',
@@ -55,6 +59,10 @@ test('family grouping and order: Grade 7 playable nodes grouped by family in sch
     'Whole numbers and factors',
     'Whole numbers and factors',
     'Fractions',
+    'Decimals',
+    'Decimals',
+    'Decimals',
+    'Decimals',
     'Decimals'
   ]);
 });
@@ -63,7 +71,10 @@ test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => 
   const catalog = await listNodeCatalog('learner-1', '7', { getLevels: noLevels });
 
   assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '8').map((lesson) => lesson.nodeId), [
-    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'DEC-8.04', 'DEC-8.05', 'RATIO-8.05'
+    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04',
+    'FRAC-8.01', 'FRAC-8.02',
+    'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07',
+    'RATIO-8.05'
   ]);
   assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '9').map((lesson) => lesson.nodeId), [
     'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'

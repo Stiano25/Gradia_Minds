@@ -52,6 +52,12 @@ function withVariants(list) {
   return uniq(out);
 }
 
+// A recurring decimal is written with brackets round the repeating digits (0.(3), 0.8(3), 1.(18))
+// and is typed exactly as written, spaces ignored.
+const RECURRING_TEXT = /^-?\d+\.\d*\(\d+\)$/;
+// A standard-form answer (5.2 x 10^-4) is typed as written too; x, * or × may join the two parts.
+const SCI_TEXT = /^-?\d+(?:\.\d+)?\s*[x×*]\s*10\^?-?\d+$/i;
+const typedAsWritten = (s) => RECURRING_TEXT.test(s) || SCI_TEXT.test(s);
 // Parse an answer written in a lesson ("p⁷", "17/12 or 1 5/12", "36 and 48") into accepted forms. null if unreadable.
 function lessonAccepted(raw) {
   const clean = (s) => s.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').trim();
@@ -72,6 +78,7 @@ function lessonAccepted(raw) {
     parsed = parseRat(opt) || parseMono(opt) || parsePrimes(opt);
     if (parsed) { forms.push(...flattenAccepted(acceptedForms(parsed))); ok = true; }
     forms.push(opt);
+    if (typedAsWritten(opt)) ok = true;
   }
   return ok ? withVariants(uniq(forms)) : null;
 }
@@ -183,8 +190,9 @@ function parseCheckDistractors(body, mod, warnings) {
     if (!m) continue;
     let raw = strip(cells[1]);
     if (/\(for\b|e\.g\.|≠/i.test(raw)) continue;
-    raw = raw.replace(/\s*\([^)]*\)\s*$/, '').trim();
-    if (!raw || /[a-z]{3,}/i.test(raw.replace(/\band\b/g, '')) || !/^[\d\s.\-−+/^a-z⁰¹²³⁴⁵⁶⁷⁸⁹]+$/i.test(raw)) continue;
+    // A bracketed recurring decimal keeps its brackets; any other trailing note is dropped.
+    if (!typedAsWritten(raw)) raw = raw.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if (!raw || /[a-z]{3,}/i.test(raw.replace(/\band\b/g, '')) || !/^[\d\s.\-−+/^a-z⁰¹²³⁴⁵⁶⁷⁸⁹()]+$/i.test(raw)) continue;
     const steps = strip(cells[3]).split('/').map((x) => `${mod.nodeId}/${x.trim()}`);
     if (!steps.includes(m.step)) throw new Error(`${mod.nodeId}: Mistake map row ${row + 1} (${raw}) step ${cells[3]} does not match ${m.id} (${m.step})`);
     out.push({ value: raw, mistakeId: m.id, failingStep: m.step });
@@ -248,6 +256,8 @@ function keysFor(bundle) {
     if (/[-−]/.test(a)) keys.add('minus');
     if (a.includes('^')) keys.add('caret');
     if (/\./.test(a)) keys.add('dot');
+    if (/\(\d+\)/.test(a)) keys.add('recurring');
+    if (/[x×*]\s*10\^/i.test(a)) keys.add('times10');
     if (/recurring|̇|\.\.\./.test(a)) keys.add('recurring');
     if (/\//.test(a)) keys.add('fraction');
   }

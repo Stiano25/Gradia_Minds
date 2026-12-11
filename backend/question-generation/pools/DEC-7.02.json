@@ -1,0 +1,1449 @@
+{
+  "nodeId": "DEC-7.02",
+  "seed": 1579544185,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-7.02/s1",
+    "DEC-7.02/s2",
+    "DEC-7.02/s3",
+    "DEC-7.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-7.02/m1",
+      "did": "multiplied the whole part only and kept the rest",
+      "step": "DEC-7.02/s1",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "The part after the point is multiplied too. Count it as well as the whole part."
+    },
+    {
+      "id": "DEC-7.02/m2",
+      "did": "forgot to put the point back",
+      "step": "DEC-7.02/s3",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "A decimal times a whole number keeps the same number of places. Put the point back."
+    },
+    {
+      "id": "DEC-7.02/m3",
+      "did": "put the point one place too far left",
+      "step": "DEC-7.02/s2",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Count the places in the number you are multiplying. The answer needs the same number."
+    },
+    {
+      "id": "DEC-7.02/m4",
+      "did": "forgot to carry",
+      "step": "DEC-7.02/s1",
+      "reveals": [
+        "WHL-7.04"
+      ],
+      "feedback": "Recheck the digit multiplication and carry the tens into the next column."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-7.02/q01",
+      "nodeId": "DEC-7.02",
+      "band": "easy",
+      "templateId": "DEC-7.02/t-easy-work-out",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "n": 58,
+        "p": 1,
+        "f": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 5.8 × 6.",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 58 × 6 = 348.",
+            "DEC-7.02/s2": "You counted 1 decimal place in 5.8.",
+            "DEC-7.02/s3": "You put the point back in 348 to give 1 decimal place: 34.8.",
+            "DEC-7.02/s4": "You rounded 5.8 to 6, and 6 × 6 is near 34.8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 174,
+              "d": 5
+            },
+            "display": "34.8",
+            "display_sup": "34.8"
+          },
+          "accepted": [
+            "174/5",
+            "34 4/5",
+            "34.8",
+            "34.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 348,
+                "d": 1
+              },
+              "display": "348",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 87,
+                "d": 25
+              },
+              "display": "3.48",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 154,
+                "d": 5
+              },
+              "display": "30.8",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q02",
+      "nodeId": "DEC-7.02",
+      "band": "easy",
+      "templateId": "DEC-7.02/t-easy-calculate",
+      "kind": "plain",
+      "wording": "Calculate",
+      "context": null,
+      "params": {
+        "n": 42,
+        "p": 1,
+        "f": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Calculate 6 × 4.2.",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 42 × 6 = 252.",
+            "DEC-7.02/s2": "You counted 1 decimal place in 4.2.",
+            "DEC-7.02/s3": "You put the point back in 252 to give 1 decimal place: 25.2.",
+            "DEC-7.02/s4": "You rounded 4.2 to 4, and 4 × 6 is near 25.2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 126,
+              "d": 5
+            },
+            "display": "25.2",
+            "display_sup": "25.2"
+          },
+          "accepted": [
+            "126/5",
+            "25 1/5",
+            "25.2",
+            "25.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 63,
+                "d": 25
+              },
+              "display": "2.52",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 121,
+                "d": 5
+              },
+              "display": "24.2",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 252,
+                "d": 1
+              },
+              "display": "252",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q03",
+      "nodeId": "DEC-7.02",
+      "band": "easy",
+      "templateId": "DEC-7.02/t-easy-product-of",
+      "kind": "plain",
+      "wording": "Find the product",
+      "context": null,
+      "params": {
+        "n": 258,
+        "p": 2,
+        "f": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the product of 2.58 and 4.",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 258 × 4 = 1032.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 2.58.",
+            "DEC-7.02/s3": "You put the point back in 1032 to give 2 decimal places: 10.32.",
+            "DEC-7.02/s4": "You rounded 2.58 to 3, and 3 × 4 is near 10.32."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 258,
+              "d": 25
+            },
+            "display": "10.32",
+            "display_sup": "10.32"
+          },
+          "accepted": [
+            "258/25",
+            "10 8/25",
+            "10.32",
+            "10.320"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 429,
+                "d": 50
+              },
+              "display": "8.58",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 129,
+                "d": 125
+              },
+              "display": "1.032",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1032,
+                "d": 1
+              },
+              "display": "1032",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q04",
+      "nodeId": "DEC-7.02",
+      "band": "easy",
+      "templateId": "DEC-7.02/t-easy-litres",
+      "kind": "word",
+      "wording": "How many litres altogether",
+      "context": "bottle",
+      "params": {
+        "n": 167,
+        "p": 2,
+        "f": 4,
+        "who": "Kamau"
+      },
+      "stem": "Imagine a bottle holds 1.67 litres. Kamau buys 4 bottles.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres are in the bottles altogether?",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 167 × 4 = 668.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 1.67.",
+            "DEC-7.02/s3": "You put the point back in 668 to give 2 decimal places: 6.68.",
+            "DEC-7.02/s4": "You rounded 1.67 to 2, and 2 × 4 is near 6.68."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 167,
+              "d": 25
+            },
+            "display": "6.68",
+            "display_sup": "6.68"
+          },
+          "accepted": [
+            "167/25",
+            "6 17/25",
+            "6.68",
+            "6.680"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 467,
+                "d": 100
+              },
+              "display": "4.67",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 668,
+                "d": 1
+              },
+              "display": "668",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 167,
+                "d": 250
+              },
+              "display": "0.668",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q05",
+      "nodeId": "DEC-7.02",
+      "band": "standard",
+      "templateId": "DEC-7.02/t-std-two-places",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "n": 571,
+        "p": 2,
+        "f": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 5.71 × 5.",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 571 × 5 = 2855.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 5.71.",
+            "DEC-7.02/s3": "You put the point back in 2855 to give 2 decimal places: 28.55.",
+            "DEC-7.02/s4": "You rounded 5.71 to 6, and 6 × 5 is near 28.55."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 571,
+              "d": 20
+            },
+            "display": "28.55",
+            "display_sup": "28.55"
+          },
+          "accepted": [
+            "571/20",
+            "28 11/20",
+            "28.55",
+            "28.550"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2855,
+                "d": 1
+              },
+              "display": "2855",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 511,
+                "d": 20
+              },
+              "display": "25.55",
+              "mistakeId": "DEC-7.02/m4",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2571,
+                "d": 100
+              },
+              "display": "25.71",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q06",
+      "nodeId": "DEC-7.02",
+      "band": "standard",
+      "templateId": "DEC-7.02/t-std-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "n": 3928,
+        "p": 3,
+        "f": 4
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate 4 lots of 3.928.",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 3928 × 4 = 15712.",
+            "DEC-7.02/s2": "You counted 3 decimal places in 3.928.",
+            "DEC-7.02/s3": "You put the point back in 15712 to give 3 decimal places: 15.712.",
+            "DEC-7.02/s4": "You rounded 3.928 to 4, and 4 × 4 is near 15.712."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1964,
+              "d": 125
+            },
+            "display": "15.712",
+            "display_sup": "15.712"
+          },
+          "accepted": [
+            "1964/125",
+            "15 89/125",
+            "15.712",
+            "15.7120"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 982,
+                "d": 625
+              },
+              "display": "1.5712",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15712,
+                "d": 1
+              },
+              "display": "15712",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6341,
+                "d": 500
+              },
+              "display": "12.682",
+              "mistakeId": "DEC-7.02/m4",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q07",
+      "nodeId": "DEC-7.02",
+      "band": "standard",
+      "templateId": "DEC-7.02/t-std-car",
+      "kind": "word",
+      "wording": "Fuel used over several trips",
+      "context": "car",
+      "params": {
+        "n": 45,
+        "p": 1,
+        "f": 6
+      },
+      "stem": "Imagine a car uses 4.5 litres of fuel for every 100 km.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres does it use in 6 trips of 100 km?",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 45 × 6 = 270.",
+            "DEC-7.02/s2": "You counted 1 decimal place in 4.5.",
+            "DEC-7.02/s3": "You put the point back in 270 to give 1 decimal place: 27.",
+            "DEC-7.02/s4": "You rounded 4.5 to 5, and 5 × 6 is near 27."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 1
+            },
+            "display": "27",
+            "display_sup": "27"
+          },
+          "accepted": [
+            "27",
+            "27.0",
+            "+27",
+            "27.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 2
+              },
+              "display": "24.5",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 10
+              },
+              "display": "2.7",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 270,
+                "d": 1
+              },
+              "display": "270",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q08",
+      "nodeId": "DEC-7.02",
+      "band": "standard",
+      "templateId": "DEC-7.02/t-std-maize",
+      "kind": "word",
+      "wording": "Mass of several bags",
+      "context": "maize",
+      "params": {
+        "n": 378,
+        "p": 2,
+        "f": 5
+      },
+      "stem": "Imagine one bag of maize weighs 3.78 kg.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the total mass of 5 such bags, in kg?",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 378 × 5 = 1890.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 3.78.",
+            "DEC-7.02/s3": "You put the point back in 1890 to give 2 decimal places: 18.9.",
+            "DEC-7.02/s4": "You rounded 3.78 to 4, and 4 × 5 is near 18.9."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 189,
+              "d": 10
+            },
+            "display": "18.9",
+            "display_sup": "18.9"
+          },
+          "accepted": [
+            "189/10",
+            "18 9/10",
+            "18.9",
+            "18.90"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1890,
+                "d": 1
+              },
+              "display": "1890",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 789,
+                "d": 50
+              },
+              "display": "15.78",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 189,
+                "d": 100
+              },
+              "display": "1.89",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q09",
+      "nodeId": "DEC-7.02",
+      "band": "standard",
+      "templateId": "DEC-7.02/t-std-drone",
+      "kind": "word",
+      "wording": "Range gained by a drone",
+      "context": "drone",
+      "params": {
+        "n": 793,
+        "p": 2,
+        "f": 5
+      },
+      "stem": "Imagine a solar drone gains 7.93 km of range for each hour of charge.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much range does it gain in 5 hours?",
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 793 × 5 = 3965.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 7.93.",
+            "DEC-7.02/s3": "You put the point back in 3965 to give 2 decimal places: 39.65.",
+            "DEC-7.02/s4": "You rounded 7.93 to 8, and 8 × 5 is near 39.65."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 793,
+              "d": 20
+            },
+            "display": "39.65",
+            "display_sup": "39.65"
+          },
+          "accepted": [
+            "793/20",
+            "39 13/20",
+            "39.65",
+            "39.650"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 793,
+                "d": 200
+              },
+              "display": "3.965",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 711,
+                "d": 20
+              },
+              "display": "35.55",
+              "mistakeId": "DEC-7.02/m4",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3593,
+                "d": 100
+              },
+              "display": "35.93",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.02/q10",
+      "nodeId": "DEC-7.02",
+      "band": "exam",
+      "templateId": "DEC-7.02/t-exam-ribbon",
+      "kind": "word",
+      "wording": "Lengths of ribbon",
+      "context": "ribbon",
+      "params": {
+        "n": 223,
+        "p": 2,
+        "f": 7,
+        "who": "Njeri"
+      },
+      "stem": "Imagine a ribbon is 2.23 m long. Njeri has 7 such ribbons.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out the total length of the ribbons, in metres.",
+          "marks": 2,
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 223 × 7 = 1561.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 2.23.",
+            "DEC-7.02/s3": "You put the point back in 1561 to give 2 decimal places: 15.61.",
+            "DEC-7.02/s4": "You rounded 2.23 to 2, and 2 × 7 is near 15.61."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1561,
+              "d": 100
+            },
+            "display": "15.61",
+            "display_sup": "15.61"
+          },
+          "accepted": [
+            "1561/100",
+            "15 61/100",
+            "15.61",
+            "15.610"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1423,
+                "d": 100
+              },
+              "display": "14.23",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1561,
+                "d": 1
+              },
+              "display": "1561",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1441,
+                "d": 100
+              },
+              "display": "14.41",
+              "mistakeId": "DEC-7.02/m4",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find the total length of 10 times as many ribbons.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1561,
+              "d": 10
+            },
+            "display": "156.1",
+            "display_sup": "156.1"
+          },
+          "accepted": [
+            "1561/10",
+            "156 1/10",
+            "156.1",
+            "156.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1423,
+                "d": 10
+              },
+              "display": "142.3",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 15610,
+                "d": 1
+              },
+              "display": "15610",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1561,
+                "d": 100
+              },
+              "display": "15.61",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Hence, find the total length of twice as many ribbons.",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1561,
+              "d": 50
+            },
+            "display": "31.22",
+            "display_sup": "31.22"
+          },
+          "accepted": [
+            "1561/50",
+            "31 11/50",
+            "31.22",
+            "31.220"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1423,
+                "d": 50
+              },
+              "display": "28.46",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3122,
+                "d": 1
+              },
+              "display": "3122",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1561,
+                "d": 500
+              },
+              "display": "3.122",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "DEC-7.02/q11",
+      "nodeId": "DEC-7.02",
+      "band": "exam",
+      "templateId": "DEC-7.02/t-exam-ten-times",
+      "kind": "plain",
+      "wording": "A product, then ten times it",
+      "context": null,
+      "params": {
+        "n": 385,
+        "p": 2,
+        "f": 5
+      },
+      "stem": "The decimal is 3.85.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 3.85 × 5.",
+          "marks": 2,
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 385 × 5 = 1925.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 3.85.",
+            "DEC-7.02/s3": "You put the point back in 1925 to give 2 decimal places: 19.25.",
+            "DEC-7.02/s4": "You rounded 3.85 to 4, and 4 × 5 is near 19.25."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 77,
+              "d": 4
+            },
+            "display": "19.25",
+            "display_sup": "19.25"
+          },
+          "accepted": [
+            "77/4",
+            "19 1/4",
+            "19.25",
+            "19.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1925,
+                "d": 1
+              },
+              "display": "1925",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 317,
+                "d": 20
+              },
+              "display": "15.85",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 77,
+                "d": 40
+              },
+              "display": "1.925",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, work out 10 × your answer to (a).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 385,
+              "d": 2
+            },
+            "display": "192.5",
+            "display_sup": "192.5"
+          },
+          "accepted": [
+            "385/2",
+            "192 1/2",
+            "192.5",
+            "192.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 317,
+                "d": 2
+              },
+              "display": "158.5",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 19250,
+                "d": 1
+              },
+              "display": "19250",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 77,
+                "d": 4
+              },
+              "display": "19.25",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-7.02/q12",
+      "nodeId": "DEC-7.02",
+      "band": "exam",
+      "templateId": "DEC-7.02/t-exam-hundred-times",
+      "kind": "plain",
+      "wording": "A product, then one hundred times it",
+      "context": null,
+      "params": {
+        "n": 98,
+        "p": 1,
+        "f": 7
+      },
+      "stem": "The decimal is 9.8.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the product of 7 and 9.8.",
+          "marks": 2,
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 98 × 7 = 686.",
+            "DEC-7.02/s2": "You counted 1 decimal place in 9.8.",
+            "DEC-7.02/s3": "You put the point back in 686 to give 1 decimal place: 68.6.",
+            "DEC-7.02/s4": "You rounded 9.8 to 10, and 10 × 7 is near 68.6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 343,
+              "d": 5
+            },
+            "display": "68.6",
+            "display_sup": "68.6"
+          },
+          "accepted": [
+            "343/5",
+            "68 3/5",
+            "68.6",
+            "68.60"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 343,
+                "d": 50
+              },
+              "display": "6.86",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 318,
+                "d": 5
+              },
+              "display": "63.6",
+              "mistakeId": "DEC-7.02/m4",
+              "reveals": [
+                "WHL-7.04"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 319,
+                "d": 5
+              },
+              "display": "63.8",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, work out 100 × your answer to (a).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6860,
+              "d": 1
+            },
+            "display": "6860",
+            "display_sup": "6860"
+          },
+          "accepted": [
+            "6860",
+            "6860.0",
+            "+6860",
+            "6860.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6380,
+                "d": 1
+              },
+              "display": "6380",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 68600,
+                "d": 1
+              },
+              "display": "68600",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 686,
+                "d": 1
+              },
+              "display": "686",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-7.02/q13",
+      "nodeId": "DEC-7.02",
+      "band": "exam",
+      "templateId": "DEC-7.02/t-exam-cows",
+      "kind": "word",
+      "wording": "Milk from a herd",
+      "context": "cow",
+      "params": {
+        "n": 548,
+        "p": 2,
+        "f": 9
+      },
+      "stem": "Imagine one cow gives 5.48 litres of milk in a day. A farmer has 9 cows.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out the litres of milk from the herd in one day.",
+          "marks": 2,
+          "why": {
+            "DEC-7.02/s1": "You ignored the point and multiplied 548 × 9 = 4932.",
+            "DEC-7.02/s2": "You counted 2 decimal places in 5.48.",
+            "DEC-7.02/s3": "You put the point back in 4932 to give 2 decimal places: 49.32.",
+            "DEC-7.02/s4": "You rounded 5.48 to 5, and 5 × 9 is near 49.32."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1233,
+              "d": 25
+            },
+            "display": "49.32",
+            "display_sup": "49.32"
+          },
+          "accepted": [
+            "1233/25",
+            "49 8/25",
+            "49.32",
+            "49.320"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1137,
+                "d": 25
+              },
+              "display": "45.48",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4932,
+                "d": 1
+              },
+              "display": "4932",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1233,
+                "d": 250
+              },
+              "display": "4.932",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find the litres from 10 times as many cows.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2466,
+              "d": 5
+            },
+            "display": "493.2",
+            "display_sup": "493.2"
+          },
+          "accepted": [
+            "2466/5",
+            "493 1/5",
+            "493.2",
+            "493.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2274,
+                "d": 5
+              },
+              "display": "454.8",
+              "mistakeId": "DEC-7.02/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49320,
+                "d": 1
+              },
+              "display": "49320",
+              "mistakeId": "DEC-7.02/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1233,
+                "d": 25
+              },
+              "display": "49.32",
+              "mistakeId": "DEC-7.02/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

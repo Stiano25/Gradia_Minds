@@ -1,0 +1,1379 @@
+{
+  "nodeId": "DEC-8.06",
+  "seed": 4030676746,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-8.06/s1",
+    "DEC-8.06/s2",
+    "DEC-8.06/s3",
+    "DEC-8.06/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-8.06/m1",
+      "did": "kept the first number but used the wrong sign on the power",
+      "step": "DEC-8.06/s3",
+      "reveals": [
+        "DEC-8.06"
+      ],
+      "feedback": "A small number below 1 needs a negative power. Check by multiplying back: 5.2 x 10^4 is 52000, which is far too big."
+    },
+    {
+      "id": "DEC-8.06/m2",
+      "did": "counted the zeros after the point instead of the places the point moves",
+      "step": "DEC-8.06/s2",
+      "reveals": [
+        "DEC-R.01"
+      ],
+      "feedback": "Count the places the point moves to get just after the first digit that is not zero, not the zeros."
+    },
+    {
+      "id": "DEC-8.06/m3",
+      "did": "counted every digit after the point",
+      "step": "DEC-8.06/s2",
+      "reveals": [
+        "DEC-R.01"
+      ],
+      "feedback": "Count from the point to just after the first digit that is not zero. The digits after it do not count."
+    },
+    {
+      "id": "DEC-8.06/m4",
+      "did": "stopped the point too early, so the first number is 10 or more",
+      "step": "DEC-8.06/s1",
+      "reveals": [
+        "DEC-8.06"
+      ],
+      "feedback": "The first number must be from 1 up to 10. If it is 52 or 72, move the point one more place and add one to the power."
+    },
+    {
+      "id": "DEC-8.06/m5",
+      "did": "stopped the point before the first digit that is not zero",
+      "step": "DEC-8.06/s1",
+      "reveals": [
+        "DEC-8.05"
+      ],
+      "feedback": "The first number must be 1 or more. 0.52 is below 1, so the point goes right after the 5."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-8.06/q01",
+      "nodeId": "DEC-8.06",
+      "band": "easy",
+      "templateId": "e-small-sf",
+      "kind": "plain",
+      "wording": "Write ... in standard form",
+      "context": null,
+      "params": {
+        "n": 72,
+        "p": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 0.0000072 in standard form.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 7.2.",
+            "DEC-8.06/s2": "You counted 6 places to just after that digit.",
+            "DEC-8.06/s3": "The number 0.0000072 is below 1, so the power is negative.",
+            "DEC-8.06/s4": "You wrote 7.2, then x 10, then the power -6."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "7.2 x 10^-6"
+            },
+            "display": "7.2 x 10^-6",
+            "display_sup": "7.2 x 10^-6"
+          },
+          "accepted": [
+            "7.2 x 10^-6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "7.2 x 10^6"
+              },
+              "display": "7.2 x 10^6",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "72 x 10^-7"
+              },
+              "display": "72 x 10^-7",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.72 x 10^-5"
+              },
+              "display": "0.72 x 10^-5",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q02",
+      "nodeId": "DEC-8.06",
+      "band": "easy",
+      "templateId": "e-big-sf",
+      "kind": "plain",
+      "wording": "Write ... in standard form",
+      "context": null,
+      "params": {
+        "n": 4360000,
+        "p": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 4360000 in standard form.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 4.36.",
+            "DEC-8.06/s2": "You counted 6 places to just after that digit.",
+            "DEC-8.06/s3": "The number 4360000 is 10 or more, so the power is positive.",
+            "DEC-8.06/s4": "You wrote 4.36, then x 10, then the power 6."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "4.36 x 10^6"
+            },
+            "display": "4.36 x 10^6",
+            "display_sup": "4.36 x 10^6"
+          },
+          "accepted": [
+            "4.36 x 10^6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "43.6 x 10^5"
+              },
+              "display": "43.6 x 10^5",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "4.36 x 10^-6"
+              },
+              "display": "4.36 x 10^-6",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.436 x 10^7"
+              },
+              "display": "0.436 x 10^7",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q03",
+      "nodeId": "DEC-8.06",
+      "band": "easy",
+      "templateId": "e-ord-big",
+      "kind": "plain",
+      "wording": "Write ... as an ordinary number",
+      "context": null,
+      "params": {
+        "n": 96800000,
+        "p": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 9.68 x 10^7 as an ordinary number.",
+          "why": {
+            "DEC-8.06/s1": "You kept the first number 9.68 and moved its point instead.",
+            "DEC-8.06/s2": "You moved the point 7 places to the right.",
+            "DEC-8.06/s3": "A positive power moves the point right, so the answer is bigger.",
+            "DEC-8.06/s4": "You wrote the digits without the power: 96800000."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 96800000,
+              "d": 1
+            },
+            "display": "96800000",
+            "display_sup": "96800000"
+          },
+          "accepted": [
+            "96800000",
+            "96800000.0",
+            "+96800000",
+            "96800000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9680000,
+                "d": 1
+              },
+              "display": "9680000",
+              "mistakeId": "DEC-8.06/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 121,
+                "d": 125000000
+              },
+              "display": "0.000000968",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 968000000,
+                "d": 1
+              },
+              "display": "968000000",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q04",
+      "nodeId": "DEC-8.06",
+      "band": "easy",
+      "templateId": "e-word-thin",
+      "kind": "word",
+      "wording": "Write a thickness in standard form",
+      "context": null,
+      "params": {
+        "n": 581,
+        "p": 7
+      },
+      "stem": "Imagine one sheet of paper is 0.0000581 m thick.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the thickness of one sheet in standard form.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 5.81.",
+            "DEC-8.06/s2": "You counted 5 places to just after that digit.",
+            "DEC-8.06/s3": "The number 0.0000581 is below 1, so the power is negative.",
+            "DEC-8.06/s4": "You wrote 5.81, then x 10, then the power -5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "5.81 x 10^-5"
+            },
+            "display": "5.81 x 10^-5",
+            "display_sup": "5.81 x 10^-5"
+          },
+          "accepted": [
+            "5.81 x 10^-5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "5.81 x 10^5"
+              },
+              "display": "5.81 x 10^5",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "58.1 x 10^-6"
+              },
+              "display": "58.1 x 10^-6",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "5.81 x 10^-4"
+              },
+              "display": "5.81 x 10^-4",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q05",
+      "nodeId": "DEC-8.06",
+      "band": "standard",
+      "templateId": "s-express-small",
+      "kind": "plain",
+      "wording": "Express as a number in standard form",
+      "context": null,
+      "params": {
+        "n": 42,
+        "p": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express 0.000042 as a number in standard form.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 4.2.",
+            "DEC-8.06/s2": "You counted 5 places to just after that digit.",
+            "DEC-8.06/s3": "The number 0.000042 is below 1, so the power is negative.",
+            "DEC-8.06/s4": "You wrote 4.2, then x 10, then the power -5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "4.2 x 10^-5"
+            },
+            "display": "4.2 x 10^-5",
+            "display_sup": "4.2 x 10^-5"
+          },
+          "accepted": [
+            "4.2 x 10^-5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.42 x 10^-4"
+              },
+              "display": "0.42 x 10^-4",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "4.2 x 10^5"
+              },
+              "display": "4.2 x 10^5",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "42 x 10^-6"
+              },
+              "display": "42 x 10^-6",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q06",
+      "nodeId": "DEC-8.06",
+      "band": "standard",
+      "templateId": "s-form-an",
+      "kind": "plain",
+      "wording": "Give ... in the form a x 10^n",
+      "context": null,
+      "params": {
+        "n": 3640,
+        "p": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Give 3640 in the form a x 10^n.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 3.64.",
+            "DEC-8.06/s2": "You counted 3 places to just after that digit.",
+            "DEC-8.06/s3": "The number 3640 is 10 or more, so the power is positive.",
+            "DEC-8.06/s4": "You wrote 3.64, then x 10, then the power 3."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "3.64 x 10^3"
+            },
+            "display": "3.64 x 10^3",
+            "display_sup": "3.64 x 10^3"
+          },
+          "accepted": [
+            "3.64 x 10^3"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "36.4 x 10^2"
+              },
+              "display": "36.4 x 10^2",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.364 x 10^4"
+              },
+              "display": "0.364 x 10^4",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "3.64 x 10^-3"
+              },
+              "display": "3.64 x 10^-3",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q07",
+      "nodeId": "DEC-8.06",
+      "band": "standard",
+      "templateId": "s-ord-small",
+      "kind": "plain",
+      "wording": "Write ... as an ordinary number",
+      "context": null,
+      "params": {
+        "n": 436,
+        "p": 7
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 4.36 x 10^-5 as an ordinary number.",
+          "why": {
+            "DEC-8.06/s1": "You kept the first number 4.36 and moved its point instead.",
+            "DEC-8.06/s2": "You moved the point 5 places to the left.",
+            "DEC-8.06/s3": "A negative power moves the point left, so the answer is below 1.",
+            "DEC-8.06/s4": "You wrote the digits without the power: 0.00004360000000000001."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 109,
+              "d": 2500000
+            },
+            "display": "0.0000436",
+            "display_sup": "0.0000436"
+          },
+          "accepted": [
+            "109/2500000",
+            "0.0000436",
+            "0.00004360"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 109,
+                "d": 25000000
+              },
+              "display": "0.00000436",
+              "mistakeId": "DEC-8.06/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 436000,
+                "d": 1
+              },
+              "display": "436000",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 109,
+                "d": 250000
+              },
+              "display": "0.000436",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q08",
+      "nodeId": "DEC-8.06",
+      "band": "standard",
+      "templateId": "s-word-cell",
+      "kind": "word",
+      "wording": "Write a width in standard form",
+      "context": null,
+      "params": {
+        "n": 27,
+        "p": 7,
+        "who": "Achieng"
+      },
+      "stem": "Imagine Achieng reads that a red blood cell is about 0.0000027 m across.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write this width in standard form.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 2.7.",
+            "DEC-8.06/s2": "You counted 6 places to just after that digit.",
+            "DEC-8.06/s3": "The number 0.0000027 is below 1, so the power is negative.",
+            "DEC-8.06/s4": "You wrote 2.7, then x 10, then the power -6."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "2.7 x 10^-6"
+            },
+            "display": "2.7 x 10^-6",
+            "display_sup": "2.7 x 10^-6"
+          },
+          "accepted": [
+            "2.7 x 10^-6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "2.7 x 10^6"
+              },
+              "display": "2.7 x 10^6",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "27 x 10^-7"
+              },
+              "display": "27 x 10^-7",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.27 x 10^-5"
+              },
+              "display": "0.27 x 10^-5",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q09",
+      "nodeId": "DEC-8.06",
+      "band": "standard",
+      "templateId": "s-fix",
+      "kind": "plain",
+      "wording": "Rewrite a wrong standard form",
+      "context": null,
+      "params": {
+        "n": 27,
+        "p": 7,
+        "who": "Amina"
+      },
+      "stem": "Imagine Amina wrote 27 x 10^-7.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Rewrite the same number in correct standard form.",
+          "why": {
+            "DEC-8.06/s1": "You put the point after the first digit that is not zero: 2.7.",
+            "DEC-8.06/s2": "You counted 6 places to just after that digit.",
+            "DEC-8.06/s3": "The number 0.0000027 is below 1, so the power is negative.",
+            "DEC-8.06/s4": "You wrote 2.7, then x 10, then the power -6."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "2.7 x 10^-6"
+            },
+            "display": "2.7 x 10^-6",
+            "display_sup": "2.7 x 10^-6"
+          },
+          "accepted": [
+            "2.7 x 10^-6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "27 x 10^-7"
+              },
+              "display": "27 x 10^-7",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2.7 x 10^6"
+              },
+              "display": "2.7 x 10^6",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.27 x 10^-5"
+              },
+              "display": "0.27 x 10^-5",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.06/q10",
+      "nodeId": "DEC-8.06",
+      "band": "exam",
+      "templateId": "x-paper-stack",
+      "kind": "word",
+      "wording": "Standard form through a paper stack",
+      "context": null,
+      "params": {
+        "tn": 77,
+        "tp": 5,
+        "cn": 78000,
+        "cp": 0
+      },
+      "stem": "Imagine one sheet of paper is 0.00077 m thick. A stack is made from 78000 sheets.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write the thickness of one sheet in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "7.7 x 10^-4"
+            },
+            "display": "7.7 x 10^-4",
+            "display_sup": "7.7 x 10^-4"
+          },
+          "accepted": [
+            "7.7 x 10^-4"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "7.7 x 10^4"
+              },
+              "display": "7.7 x 10^4",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "77 x 10^-5"
+              },
+              "display": "77 x 10^-5",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.77 x 10^-3"
+              },
+              "display": "0.77 x 10^-3",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Write the number of sheets in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "7.8 x 10^4"
+            },
+            "display": "7.8 x 10^4",
+            "display_sup": "7.8 x 10^4"
+          },
+          "accepted": [
+            "7.8 x 10^4"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "78 x 10^3"
+              },
+              "display": "78 x 10^3",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "7.8 x 10^-4"
+              },
+              "display": "7.8 x 10^-4",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.78 x 10^5"
+              },
+              "display": "0.78 x 10^5",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(c) Work out the height of the stack in metres, in standard form. (You may use 7.7 x 7.8 = 60.06.)",
+          "marks": 2,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "6.006 x 10^1"
+            },
+            "display": "6.006 x 10^1",
+            "display_sup": "6.006 x 10^1"
+          },
+          "accepted": [
+            "6.006 x 10^1"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "6.006 x 10^-1"
+              },
+              "display": "6.006 x 10^-1",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "6.006 x 10^2"
+              },
+              "display": "6.006 x 10^2",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "60.06 x 10^0"
+              },
+              "display": "60.06 x 10^0",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.06/q11",
+      "nodeId": "DEC-8.06",
+      "band": "exam",
+      "templateId": "x-times-1000",
+      "kind": "plain",
+      "wording": "Standard form, then x 1000",
+      "context": null,
+      "params": {
+        "n": 74,
+        "p": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write 0.00074 in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "7.4 x 10^-4"
+            },
+            "display": "7.4 x 10^-4",
+            "display_sup": "7.4 x 10^-4"
+          },
+          "accepted": [
+            "7.4 x 10^-4"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "7.4 x 10^4"
+              },
+              "display": "7.4 x 10^4",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "74 x 10^-5"
+              },
+              "display": "74 x 10^-5",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.74 x 10^-3"
+              },
+              "display": "0.74 x 10^-3",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence, write 0.00074 x 1000 in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "7.4 x 10^-1"
+            },
+            "display": "7.4 x 10^-1",
+            "display_sup": "7.4 x 10^-1"
+          },
+          "accepted": [
+            "7.4 x 10^-1"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "7.4 x 10^0"
+              },
+              "display": "7.4 x 10^0",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "7.4 x 10^-2"
+              },
+              "display": "7.4 x 10^-2",
+              "mistakeId": "DEC-8.06/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "74 x 10^-2"
+              },
+              "display": "74 x 10^-2",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "DEC-8.06/q12",
+      "nodeId": "DEC-8.06",
+      "band": "exam",
+      "templateId": "x-fund",
+      "kind": "word",
+      "wording": "Standard form and millions",
+      "context": null,
+      "params": {
+        "n": 604000000,
+        "p": 0,
+        "who": "Achieng"
+      },
+      "stem": "Imagine Achieng reads that a school fund raised 604000000 shillings.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write the amount in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "6.04 x 10^8"
+            },
+            "display": "6.04 x 10^8",
+            "display_sup": "6.04 x 10^8"
+          },
+          "accepted": [
+            "6.04 x 10^8"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "6.04 x 10^-8"
+              },
+              "display": "6.04 x 10^-8",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "60.4 x 10^7"
+              },
+              "display": "60.4 x 10^7",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.604 x 10^9"
+              },
+              "display": "0.604 x 10^9",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Write the amount in millions of shillings.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 604,
+              "d": 1
+            },
+            "display": "604",
+            "display_sup": "604"
+          },
+          "accepted": [
+            "604",
+            "604.0",
+            "+604",
+            "604.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 6040,
+                "d": 1
+              },
+              "display": "6040",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 302,
+                "d": 5
+              },
+              "display": "60.4",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60400,
+                "d": 1
+              },
+              "display": "60400",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "DEC-8.06/q13",
+      "nodeId": "DEC-8.06",
+      "band": "exam",
+      "templateId": "x-chip",
+      "kind": "word",
+      "wording": "Standard form of a tiny width",
+      "context": null,
+      "params": {
+        "n": 2,
+        "p": 8,
+        "e": -8
+      },
+      "stem": "Imagine one switch inside a phone chip is a rectangle.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) The width of one switch is 0.00000002 m. Write this width in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "2 x 10^-8"
+            },
+            "display": "2 x 10^-8",
+            "display_sup": "2 x 10^-8"
+          },
+          "accepted": [
+            "2 x 10^-8"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "2 x 10^8"
+              },
+              "display": "2 x 10^8",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "20 x 10^-9"
+              },
+              "display": "20 x 10^-9",
+              "mistakeId": "DEC-8.06/m4",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.2 x 10^-7"
+              },
+              "display": "0.2 x 10^-7",
+              "mistakeId": "DEC-8.06/m5",
+              "reveals": [
+                "DEC-8.05"
+              ],
+              "failingStep": "DEC-8.06/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "2 x 10^-5"
+            },
+            "display": "2 x 10^-5",
+            "display_sup": "2 x 10^-5"
+          },
+          "accepted": [
+            "2 x 10^-5"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "2 x 10^-4"
+              },
+              "display": "2 x 10^-4",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2 x 10^-6"
+              },
+              "display": "2 x 10^-6",
+              "mistakeId": "DEC-8.06/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2 x 10^5"
+              },
+              "display": "2 x 10^5",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(c) Write your answer to part (b) as an ordinary number.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 50000
+            },
+            "display": "0.00002",
+            "display_sup": "0.00002"
+          },
+          "accepted": [
+            "1/50000",
+            "0.00002",
+            "0.000020"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 500000
+              },
+              "display": "0.000002",
+              "mistakeId": "DEC-8.06/m3",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200000,
+                "d": 1
+              },
+              "display": "200000",
+              "mistakeId": "DEC-8.06/m1",
+              "reveals": [
+                "DEC-8.06"
+              ],
+              "failingStep": "DEC-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5000
+              },
+              "display": "0.0002",
+              "mistakeId": "DEC-8.06/m2",
+              "reveals": [
+                "DEC-R.01"
+              ],
+              "failingStep": "DEC-8.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

@@ -5,7 +5,11 @@ import { recommendNodeTask, sortBySchoolOrder } from '../learner/services/nodeRe
 import { getNextTask, nextTaskResolvers } from '../learner/controllers/nextTaskController.js';
 
 // The Grade 7 nodes with a playable lesson today (frontend/public/player-data/index.json).
-const PLAYABLE_GRADE_7 = ['WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15', 'FRAC-7.02', 'DEC-7.03'];
+const PLAYABLE_GRADE_7 = [
+  'WHL-7.01', 'WHL-7.02', 'WHL-7.03', 'WHL-7.04', 'WHL-7.05', 'WHL-7.06', 'WHL-7.15',
+  'FRAC-7.02',
+  'DEC-7.01', 'DEC-7.02', 'DEC-7.03', 'DEC-7.04', 'DEC-7.05'
+];
 
 const noLevels = async () => ({});
 
@@ -61,11 +65,13 @@ test('a Grade 9 learner gets a Grade 9 node with a lesson', async () => {
 });
 
 test('returns none when every playable node of the grade is Learned', async () => {
-  // All 24 playable nodes across grades 7, 8 and 9 are Learned.
+  // Every playable node across grades 7, 8 and 9 is Learned.
   const ids = [
     ...PLAYABLE_GRADE_7,
-    'FRAC-7.02', 'DEC-7.03',
-    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04', 'FRAC-8.01', 'FRAC-8.02', 'RATIO-8.05',
+    'INT-8.01', 'INT-8.02', 'INT-8.03', 'INT-8.04',
+    'FRAC-8.01', 'FRAC-8.02',
+    'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07',
+    'RATIO-8.05',
     'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04', 'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04'
   ];
   const levels = async () => Object.fromEntries(ids.map((id) => [id, { level: 5 }]));

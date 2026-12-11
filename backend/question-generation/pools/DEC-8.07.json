@@ -1,0 +1,1460 @@
+{
+  "nodeId": "DEC-8.07",
+  "seed": 4047454365,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-8.07/s1",
+    "DEC-8.07/s2",
+    "DEC-8.07/s3",
+    "DEC-8.07/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-8.07/m1",
+      "did": "worked left to right instead of multiplying first",
+      "step": "DEC-8.07/s2",
+      "reveals": [
+        "DEC-8.07"
+      ],
+      "feedback": "Multiply comes before adding or subtracting. Do the product on its own first."
+    },
+    {
+      "id": "DEC-8.07/m2",
+      "did": "forgot the point in the product",
+      "step": "DEC-8.07/s2",
+      "reveals": [
+        "DEC-7.03"
+      ],
+      "feedback": "Count the decimal places in both numbers, then put that many back in the product."
+    },
+    {
+      "id": "DEC-8.07/m3",
+      "did": "counted too few decimal places in the product",
+      "step": "DEC-8.07/s2",
+      "reveals": [
+        "DEC-7.03"
+      ],
+      "feedback": "Add the decimal places of the two numbers you multiplied. Every place has to come back."
+    },
+    {
+      "id": "DEC-8.07/m4",
+      "did": "subtracted the wrong way round",
+      "step": "DEC-8.07/s3",
+      "reveals": [
+        "DEC-8.07"
+      ],
+      "feedback": "Start with the first number and take the second one away. Which is which?"
+    },
+    {
+      "id": "DEC-8.07/m5",
+      "did": "added the product instead of subtracting it",
+      "step": "DEC-8.07/s3",
+      "reveals": [
+        "DEC-8.07"
+      ],
+      "feedback": "Read the sign in front of the product. Is it + or -?"
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-8.07/q01",
+      "nodeId": "DEC-8.07",
+      "band": "easy",
+      "templateId": "DEC-8.07/e-plus-times",
+      "kind": "plain",
+      "wording": "Work out two operations",
+      "context": null,
+      "params": {
+        "a": 2500,
+        "b": 3600,
+        "c": 5000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2.5 + 3.6 x 5.",
+          "why": {
+            "DEC-8.07/s2": "You did the product first: 3.6 x 5 = 18.",
+            "DEC-8.07/s3": "Then you added: 2.5 + 18 = 20.5.",
+            "DEC-8.07/s4": "Sense-check: the answer is more than 2.5, as it should be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 41,
+              "d": 2
+            },
+            "display": "20.5",
+            "display_sup": "20.5"
+          },
+          "accepted": [
+            "41/2",
+            "20 1/2",
+            "20.5",
+            "20.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 43,
+                "d": 10
+              },
+              "display": "4.3",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 365,
+                "d": 2
+              },
+              "display": "182.5",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 61,
+                "d": 2
+              },
+              "display": "30.5",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q02",
+      "nodeId": "DEC-8.07",
+      "band": "easy",
+      "templateId": "DEC-8.07/e-minus-times",
+      "kind": "plain",
+      "wording": "Subtract a product",
+      "context": null,
+      "params": {
+        "a": 12800,
+        "b": 1300,
+        "c": 3000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 12.8 - 1.3 x 3.",
+          "why": {
+            "DEC-8.07/s2": "You did the product first: 1.3 x 3 = 3.9.",
+            "DEC-8.07/s3": "Then you subtracted: 12.8 - 3.9 = 8.9.",
+            "DEC-8.07/s4": "Sense-check: the answer is less than 12.8, as it should be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 89,
+              "d": 10
+            },
+            "display": "8.9",
+            "display_sup": "8.9"
+          },
+          "accepted": [
+            "89/10",
+            "8 9/10",
+            "8.9",
+            "8.90"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 69,
+                "d": 2
+              },
+              "display": "34.5",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 167,
+                "d": 10
+              },
+              "display": "16.7",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1241,
+                "d": 100
+              },
+              "display": "12.41",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q03",
+      "nodeId": "DEC-8.07",
+      "band": "easy",
+      "templateId": "DEC-8.07/e-bracket",
+      "kind": "plain",
+      "wording": "Brackets first",
+      "context": null,
+      "params": {
+        "a": 7100,
+        "b": 9900,
+        "c": 1200
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 7.1 x (9.9 - 1.2).",
+          "why": {
+            "DEC-8.07/s1": "You did the bracket first: 9.9 - 1.2 = 8.7.",
+            "DEC-8.07/s2": "Then you multiplied: 7.1 x 8.7 = 61.77.",
+            "DEC-8.07/s4": "Sense-check: the bracket gave 8.7, and 7.1 of those is 61.77."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6177,
+              "d": 100
+            },
+            "display": "61.77",
+            "display_sup": "61.77"
+          },
+          "accepted": [
+            "6177/100",
+            "61 77/100",
+            "61.77",
+            "61.770"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7881,
+                "d": 100
+              },
+              "display": "78.81",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6177,
+                "d": 1000
+              },
+              "display": "6.177",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6177,
+                "d": 10
+              },
+              "display": "617.7",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q04",
+      "nodeId": "DEC-8.07",
+      "band": "easy",
+      "templateId": "DEC-8.07/e-change-note",
+      "kind": "word",
+      "wording": "Change from a note",
+      "context": "pencil",
+      "params": {
+        "a": 100000,
+        "b": 18000,
+        "c": 2000
+      },
+      "stem": "Imagine a pencil costs KSh 18 and Amina buys 2 pencils.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "She pays with a KSh 100 note. How much change does she get?",
+          "why": {
+            "DEC-8.07/s2": "You did the product first: 18 x 2 = 36.",
+            "DEC-8.07/s3": "Then you subtracted: 100 - 36 = 64.",
+            "DEC-8.07/s4": "Sense-check: the answer is less than 100, as it should be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 64,
+              "d": 1
+            },
+            "display": "64",
+            "display_sup": "64"
+          },
+          "accepted": [
+            "64",
+            "64.0",
+            "+64",
+            "64.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 136,
+                "d": 1
+              },
+              "display": "136",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 482,
+                "d": 5
+              },
+              "display": "96.4",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q05",
+      "nodeId": "DEC-8.07",
+      "band": "standard",
+      "templateId": "DEC-8.07/s-div-product",
+      "kind": "plain",
+      "wording": "Divide, then take a product away",
+      "context": null,
+      "params": {
+        "a": 10500,
+        "b": 500,
+        "c": 800,
+        "e": 2000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 10.5 ÷ 0.5 - 0.8 x 2.",
+          "why": {
+            "DEC-8.07/s2": "You divided: 10.5 ÷ 0.5 = 21, and multiplied: 0.8 x 2 = 1.6.",
+            "DEC-8.07/s3": "Then you subtracted: 21 - 1.6 = 19.4.",
+            "DEC-8.07/s4": "Sense-check: 19.4 is less than 21, because something was taken away."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 97,
+              "d": 5
+            },
+            "display": "19.4",
+            "display_sup": "19.4"
+          },
+          "accepted": [
+            "97/5",
+            "19 2/5",
+            "19.4",
+            "19.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 202,
+                "d": 5
+              },
+              "display": "40.4",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 113,
+                "d": 5
+              },
+              "display": "22.6",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 521,
+                "d": 25
+              },
+              "display": "20.84",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q06",
+      "nodeId": "DEC-8.07",
+      "band": "standard",
+      "templateId": "DEC-8.07/s-bracket-div",
+      "kind": "plain",
+      "wording": "Brackets, then divide",
+      "context": null,
+      "params": {
+        "a": 1300,
+        "b": 5500,
+        "c": 400
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out (1.3 + 5.5) ÷ 0.4.",
+          "why": {
+            "DEC-8.07/s1": "You did the bracket first: 1.3 + 5.5 = 6.8.",
+            "DEC-8.07/s2": "Then you divided: 6.8 ÷ 0.4 = 17.",
+            "DEC-8.07/s4": "Sense-check: 17 x 0.4 gives back 6.8, so the division is right."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 17,
+              "d": 1
+            },
+            "display": "17",
+            "display_sup": "17"
+          },
+          "accepted": [
+            "17",
+            "17.0",
+            "+17",
+            "17.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 301,
+                "d": 20
+              },
+              "display": "15.05",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 170,
+                "d": 1
+              },
+              "display": "170",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 10
+              },
+              "display": "1.7",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q07",
+      "nodeId": "DEC-8.07",
+      "band": "standard",
+      "templateId": "DEC-8.07/s-times-string",
+      "kind": "plain",
+      "wording": "Three multiplications",
+      "context": null,
+      "params": {
+        "a": 3200,
+        "b": 4200,
+        "c": 6000
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 3.2 x 4.2 x 6.",
+          "why": {
+            "DEC-8.07/s2": "You multiplied left to right: 3.2 x 4.2 = 13.44, then x 6 = 80.64.",
+            "DEC-8.07/s3": "There is nothing to add or subtract, so the product 80.64 is the answer.",
+            "DEC-8.07/s4": "Sense-check: 13.44 is about 13.44, and 6 of them is 80.64."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2016,
+              "d": 25
+            },
+            "display": "80.64",
+            "display_sup": "80.64"
+          },
+          "accepted": [
+            "2016/25",
+            "80 16/25",
+            "80.64",
+            "80.640"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4032,
+                "d": 5
+              },
+              "display": "806.4",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1008,
+                "d": 125
+              },
+              "display": "8.064",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8064,
+                "d": 1
+              },
+              "display": "8064",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q08",
+      "nodeId": "DEC-8.07",
+      "band": "standard",
+      "templateId": "DEC-8.07/s-market",
+      "kind": "word",
+      "wording": "Cost of a shopping list",
+      "context": "market",
+      "params": {
+        "p1": 27000,
+        "n1": 2000,
+        "p2": 6000,
+        "n2": 5000
+      },
+      "stem": "Imagine a mango costs KSh 27 and an orange costs KSh 6. Zawadi buys 2 mangoes and 5 oranges.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out how much she spends altogether.",
+          "why": {
+            "DEC-8.07/s2": "You did both products: 27 x 2 = 54 and 6 x 5 = 30.",
+            "DEC-8.07/s3": "Then you added them: 54 + 30 = 84.",
+            "DEC-8.07/s4": "Sense-check: 84 is bigger than either product, as an addition should be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 84,
+              "d": 1
+            },
+            "display": "84",
+            "display_sup": "84"
+          },
+          "accepted": [
+            "84",
+            "84.0",
+            "+84",
+            "84.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 66,
+                "d": 1
+              },
+              "display": "66",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 840,
+                "d": 1
+              },
+              "display": "840",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 42,
+                "d": 5
+              },
+              "display": "8.4",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q09",
+      "nodeId": "DEC-8.07",
+      "band": "standard",
+      "templateId": "DEC-8.07/s-round-sf",
+      "kind": "plain",
+      "wording": "Round to 3 significant figures",
+      "context": null,
+      "params": {
+        "a": 9670,
+        "b": 4300,
+        "c": 20500
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 9.67 x 4.3 - 20.5. Give your answer correct to 3 significant figures.",
+          "why": {
+            "DEC-8.07/s2": "You multiplied first: 9.67 x 4.3 = 41.581.",
+            "DEC-8.07/s3": "Then you subtracted, which gave 21.081 before any rounding.",
+            "DEC-8.07/s4": "Only at the end did you round 21.081 to 3 significant figures: 21.1."
+          },
+          "round": {
+            "nearest": 0.1
+          },
+          "exact": "21.081",
+          "dp": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 211,
+              "d": 10
+            },
+            "display": "21.1",
+            "display_sup": "21.1"
+          },
+          "accepted": [
+            "211/10",
+            "21 1/10",
+            "21.1",
+            "21.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 62081,
+                "d": 1000
+              },
+              "display": "62.081",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 211,
+                "d": 100
+              },
+              "display": "2.11",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.07/q10",
+      "nodeId": "DEC-8.07",
+      "band": "exam",
+      "templateId": "DEC-8.07/x-rice",
+      "kind": "word",
+      "wording": "Rice: cost, change, one figure",
+      "context": "rice",
+      "params": {
+        "m": 1900,
+        "p": 13700
+      },
+      "stem": "Imagine rice costs KSh 13.7 per kilogram. Amani buys 1.9 kg of rice.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) Work out the cost of the rice.",
+          "marks": 1,
+          "why": {
+            "DEC-8.07/s2": "You multiplied: 1.9 x 13.7 = 26.03.",
+            "DEC-8.07/s4": "Sense-check: 13.7 is about 14, and 26.03 fits that size."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2603,
+              "d": 100
+            },
+            "display": "26.03",
+            "display_sup": "26.03"
+          },
+          "accepted": [
+            "2603/100",
+            "26 3/100",
+            "26.03",
+            "26.030"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2603,
+                "d": 10
+              },
+              "display": "260.3",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2603,
+                "d": 1000
+              },
+              "display": "2.603",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2603,
+                "d": 1
+              },
+              "display": "2603",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) She pays with a KSh 100 note. Use your answer to (a) to find her change.",
+          "marks": 2,
+          "why": {
+            "DEC-8.07/s3": "You subtracted: 100 - 26.03 = 73.97.",
+            "DEC-8.07/s4": "Sense-check: 73.97 + 26.03 gives back 100, so the subtraction is right."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7397,
+              "d": 100
+            },
+            "display": "73.97",
+            "display_sup": "73.97"
+          },
+          "accepted": [
+            "7397/100",
+            "73 97/100",
+            "73.97",
+            "73.970"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12603,
+                "d": 100
+              },
+              "display": "126.03",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7397,
+                "d": 10
+              },
+              "display": "739.7",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7397,
+                "d": 1000
+              },
+              "display": "7.397",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "(c) Write her change correct to 1 significant figure.",
+          "marks": 1,
+          "why": {
+            "DEC-8.07/s4": "You rounded 73.97 to 1 significant figure: 70."
+          },
+          "round": {
+            "nearest": 10
+          },
+          "exact": "73.97",
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 70,
+              "d": 1
+            },
+            "display": "70",
+            "display_sup": "70"
+          },
+          "accepted": [
+            "70",
+            "70.0",
+            "+70",
+            "70.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 74,
+                "d": 1
+              },
+              "display": "74",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 700,
+                "d": 1
+              },
+              "display": "700",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.07/q11",
+      "nodeId": "DEC-8.07",
+      "band": "exam",
+      "templateId": "DEC-8.07/x-tap",
+      "kind": "word",
+      "wording": "A dripping tap",
+      "context": "tap",
+      "params": {
+        "v": 52
+      },
+      "stem": "Imagine a tap drips 0.052 litres of water every minute.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) How much water drips away in one hour? Give your answer in litres.",
+          "marks": 2,
+          "why": {
+            "DEC-8.07/s2": "You multiplied: 0.052 x 60 = 3.12.",
+            "DEC-8.07/s4": "Sense-check: 60 is about 60, and 3.12 fits that size."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 78,
+              "d": 25
+            },
+            "display": "3.12",
+            "display_sup": "3.12"
+          },
+          "accepted": [
+            "78/25",
+            "3 3/25",
+            "3.12",
+            "3.120"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 156,
+                "d": 5
+              },
+              "display": "31.2",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 125
+              },
+              "display": "0.312",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 312,
+                "d": 1
+              },
+              "display": "312",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) Hence work out how much water drips away in one day.",
+          "marks": 2,
+          "why": {
+            "DEC-8.07/s2": "You multiplied: 3.12 x 24 = 74.88.",
+            "DEC-8.07/s4": "Sense-check: 24 is about 24, and 74.88 fits that size."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1872,
+              "d": 25
+            },
+            "display": "74.88",
+            "display_sup": "74.88"
+          },
+          "accepted": [
+            "1872/25",
+            "74 22/25",
+            "74.88",
+            "74.880"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3744,
+                "d": 5
+              },
+              "display": "748.8",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 936,
+                "d": 125
+              },
+              "display": "7.488",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7488,
+                "d": 1
+              },
+              "display": "7488",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.07/q12",
+      "nodeId": "DEC-8.07",
+      "band": "exam",
+      "templateId": "DEC-8.07/x-market",
+      "kind": "word",
+      "wording": "Shopping, then change",
+      "context": "market-exam",
+      "params": {
+        "p1": 19000,
+        "n1": 3000,
+        "p2": 11000,
+        "n2": 4000
+      },
+      "stem": "Imagine tomatoes cost KSh 19 each and onions KSh 11 each. Otieno buys 3 tomatoes and 4 onions.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) Work out the total cost.",
+          "marks": 2,
+          "why": {
+            "DEC-8.07/s2": "You did both products: 19 x 3 = 57 and 11 x 4 = 44.",
+            "DEC-8.07/s3": "Then you added them: 57 + 44 = 101.",
+            "DEC-8.07/s4": "Sense-check: 101 is bigger than either product, as an addition should be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 101,
+              "d": 1
+            },
+            "display": "101",
+            "display_sup": "101"
+          },
+          "accepted": [
+            "101",
+            "101.0",
+            "+101",
+            "101.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1010,
+                "d": 1
+              },
+              "display": "1010",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 101,
+                "d": 10
+              },
+              "display": "10.1",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) He pays with a KSh 500 note. How much change does he get?",
+          "marks": 1,
+          "why": {
+            "DEC-8.07/s3": "You subtracted: 500 - 101 = 399.",
+            "DEC-8.07/s4": "Sense-check: 399 + 101 gives back 500, so the subtraction is right."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 399,
+              "d": 1
+            },
+            "display": "399",
+            "display_sup": "399"
+          },
+          "accepted": [
+            "399",
+            "399.0",
+            "+399",
+            "399.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 601,
+                "d": 1
+              },
+              "display": "601",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3990,
+                "d": 1
+              },
+              "display": "3990",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 399,
+                "d": 10
+              },
+              "display": "39.9",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-8.07/q13",
+      "nodeId": "DEC-8.07",
+      "band": "exam",
+      "templateId": "DEC-8.07/x-round",
+      "kind": "plain",
+      "wording": "Work out, then round",
+      "context": null,
+      "params": {
+        "a": 8420,
+        "b": 7300,
+        "c": 4700
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "(a) Work out 8.42 x 7.3 - 4.7.",
+          "marks": 2,
+          "why": {
+            "DEC-8.07/s2": "You multiplied first: 8.42 x 7.3 = 61.466.",
+            "DEC-8.07/s3": "Then you subtracted: 61.466 - 4.7 = 56.766.",
+            "DEC-8.07/s4": "Sense-check: 56.766 is less than 61.466, as a subtraction should be."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28383,
+              "d": 500
+            },
+            "display": "56.766",
+            "display_sup": "56.766"
+          },
+          "accepted": [
+            "28383/500",
+            "56 383/500",
+            "56.766",
+            "56.7660"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 33083,
+                "d": 500
+              },
+              "display": "66.166",
+              "mistakeId": "DEC-8.07/m5",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7233,
+                "d": 500
+              },
+              "display": "14.466",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6789,
+                "d": 250
+              },
+              "display": "27.156",
+              "mistakeId": "DEC-8.07/m1",
+              "reveals": [
+                "DEC-8.07"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "(b) Write your answer to part (a) correct to 3 significant figures.",
+          "marks": 1,
+          "why": {
+            "DEC-8.07/s4": "You rounded 56.766 to 3 significant figures: 56.8."
+          },
+          "round": {
+            "nearest": 0.1
+          },
+          "exact": "56.766",
+          "dp": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 284,
+              "d": 5
+            },
+            "display": "56.8",
+            "display_sup": "56.8"
+          },
+          "accepted": [
+            "284/5",
+            "56 4/5",
+            "56.8",
+            "56.80"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5677,
+                "d": 100
+              },
+              "display": "56.77",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 57,
+                "d": 1
+              },
+              "display": "57",
+              "mistakeId": "DEC-8.07/m3",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 568,
+                "d": 1
+              },
+              "display": "568",
+              "mistakeId": "DEC-8.07/m2",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

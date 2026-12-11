@@ -1,0 +1,1463 @@
+{
+  "nodeId": "DEC-7.05",
+  "seed": 1596321804,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-7.05/s1",
+    "DEC-7.05/s2",
+    "DEC-7.05/s3",
+    "DEC-7.05/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-7.05/m1",
+      "did": "moved the point in the divisor only",
+      "step": "DEC-7.05/s2",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Move the point in both numbers by the same number of places."
+    },
+    {
+      "id": "DEC-7.05/m2",
+      "did": "moved the point two places in the divisor but only one in the dividend",
+      "step": "DEC-7.05/s2",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Both numbers move the same number of places: add a zero when the places run out."
+    },
+    {
+      "id": "DEC-7.05/m3",
+      "did": "moved the point left instead of right",
+      "step": "DEC-7.05/s2",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "Moving the point right makes a number bigger. The dividend must get bigger, not smaller."
+    },
+    {
+      "id": "DEC-7.05/m4",
+      "did": "multiplied instead of dividing",
+      "step": "DEC-7.05/s1",
+      "reveals": [
+        "DEC-7.03"
+      ],
+      "feedback": "The question says divide. The divisor is less than 1, so many of them fit."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-7.05/q01",
+      "nodeId": "DEC-7.05",
+      "band": "easy",
+      "templateId": "DEC-7.05/t-easy-divide",
+      "kind": "plain",
+      "wording": "Divide",
+      "context": null,
+      "params": {
+        "B": 9,
+        "pb": 1,
+        "K": 13,
+        "pq": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 11.7 by 0.9.",
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 11.7 ÷ 0.9 became 117 ÷ 9.",
+            "DEC-7.05/s3": "You divided 117 by 9 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 11.7, because 0.9 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 13,
+              "d": 1
+            },
+            "display": "13",
+            "display_sup": "13"
+          },
+          "accepted": [
+            "13",
+            "13.0",
+            "+13",
+            "13.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 10
+              },
+              "display": "1.3",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 100
+              },
+              "display": "0.13",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1053,
+                "d": 100
+              },
+              "display": "10.53",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q02",
+      "nodeId": "DEC-7.05",
+      "band": "easy",
+      "templateId": "DEC-7.05/t-easy-work-out",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "B": 8,
+        "pb": 1,
+        "K": 3,
+        "pq": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 2.4 ÷ 0.8.",
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.8 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 2.4 ÷ 0.8 became 24 ÷ 8.",
+            "DEC-7.05/s3": "You divided 24 by 8 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 2.4, because 0.8 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 10
+              },
+              "display": "0.3",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 48,
+                "d": 25
+              },
+              "display": "1.92",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 100
+              },
+              "display": "0.03",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q03",
+      "nodeId": "DEC-7.05",
+      "band": "easy",
+      "templateId": "DEC-7.05/t-easy-how-many",
+      "kind": "plain",
+      "wording": "How many fit",
+      "context": null,
+      "params": {
+        "B": 3,
+        "pb": 1,
+        "K": 25,
+        "pq": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many 0.3 are in 7.5?",
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 7.5 ÷ 0.3 became 75 ÷ 3.",
+            "DEC-7.05/s3": "You divided 75 by 3 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 7.5, because 0.3 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "0.25",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 2
+              },
+              "display": "2.5",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 4
+              },
+              "display": "2.25",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q04",
+      "nodeId": "DEC-7.05",
+      "band": "easy",
+      "templateId": "DEC-7.05/t-easy-jug",
+      "kind": "word",
+      "wording": "Cups filled from a jug",
+      "context": "juice",
+      "params": {
+        "B": 9,
+        "pb": 1,
+        "K": 9,
+        "pq": 0,
+        "who": "Njeri"
+      },
+      "stem": "Imagine Njeri has a jug holding 8.1 litres of juice. A cup holds 0.9 litres.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many cups can be filled from the jug?",
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.9 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 8.1 ÷ 0.9 became 81 ÷ 9.",
+            "DEC-7.05/s3": "You divided 81 by 9 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 8.1, because 0.9 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9,
+              "d": 1
+            },
+            "display": "9",
+            "display_sup": "9"
+          },
+          "accepted": [
+            "9",
+            "9.0",
+            "+9",
+            "9.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 10
+              },
+              "display": "0.9",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 100
+              },
+              "display": "0.09",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 729,
+                "d": 100
+              },
+              "display": "7.29",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q05",
+      "nodeId": "DEC-7.05",
+      "band": "standard",
+      "templateId": "DEC-7.05/t-std-two-places",
+      "kind": "plain",
+      "wording": "Work out",
+      "context": null,
+      "params": {
+        "B": 13,
+        "pb": 2,
+        "K": 39,
+        "pq": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Work out 5.07 ÷ 0.13.",
+          "why": {
+            "DEC-7.05/s1": "You counted the 2 decimal places in 0.13 first.",
+            "DEC-7.05/s2": "You moved the point 2 places right: 5.07 ÷ 0.13 became 507 ÷ 13.",
+            "DEC-7.05/s3": "You divided 507 by 13 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 5.07, because 0.13 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 39,
+              "d": 1
+            },
+            "display": "39",
+            "display_sup": "39"
+          },
+          "accepted": [
+            "39",
+            "39.0",
+            "+39",
+            "39.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 100
+              },
+              "display": "0.39",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 10
+              },
+              "display": "3.9",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 1000
+              },
+              "display": "0.039",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q06",
+      "nodeId": "DEC-7.05",
+      "band": "standard",
+      "templateId": "DEC-7.05/t-std-decimal-answer",
+      "kind": "plain",
+      "wording": "Divide",
+      "context": null,
+      "params": {
+        "B": 7,
+        "pb": 1,
+        "K": 54,
+        "pq": 1
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Divide 3.78 by 0.7.",
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 3.78 ÷ 0.7 became 37.8 ÷ 7.",
+            "DEC-7.05/s3": "You divided 37.8 by 7 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 3.78, because 0.7 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 27,
+              "d": 5
+            },
+            "display": "5.4",
+            "display_sup": "5.4"
+          },
+          "accepted": [
+            "27/5",
+            "5 2/5",
+            "5.4",
+            "5.40"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 50
+              },
+              "display": "0.54",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1323,
+                "d": 500
+              },
+              "display": "2.646",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 500
+              },
+              "display": "0.054",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q07",
+      "nodeId": "DEC-7.05",
+      "band": "standard",
+      "templateId": "DEC-7.05/t-std-evaluate",
+      "kind": "plain",
+      "wording": "Evaluate",
+      "context": null,
+      "params": {
+        "B": 9,
+        "pb": 2,
+        "K": 56,
+        "pq": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Evaluate 5.04 ÷ 0.09.",
+          "why": {
+            "DEC-7.05/s1": "You counted the 2 decimal places in 0.09 first.",
+            "DEC-7.05/s2": "You moved the point 2 places right: 5.04 ÷ 0.09 became 504 ÷ 9.",
+            "DEC-7.05/s3": "You divided 504 by 9 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 5.04, because 0.09 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 56,
+              "d": 1
+            },
+            "display": "56",
+            "display_sup": "56"
+          },
+          "accepted": [
+            "56",
+            "56.0",
+            "+56",
+            "56.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 125
+              },
+              "display": "0.056",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 567,
+                "d": 1250
+              },
+              "display": "0.4536",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 25
+              },
+              "display": "0.56",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q08",
+      "nodeId": "DEC-7.05",
+      "band": "standard",
+      "templateId": "DEC-7.05/t-std-tea",
+      "kind": "word",
+      "wording": "Packets of tea from a sack",
+      "context": "tea",
+      "params": {
+        "B": 18,
+        "pb": 2,
+        "K": 16,
+        "pq": 0
+      },
+      "stem": "Imagine a sack holds 2.88 kg of tea. The tea is packed into packets of 0.18 kg each.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many packets are filled?",
+          "why": {
+            "DEC-7.05/s1": "You counted the 2 decimal places in 0.18 first.",
+            "DEC-7.05/s2": "You moved the point 2 places right: 2.88 ÷ 0.18 became 288 ÷ 18.",
+            "DEC-7.05/s3": "You divided 288 by 18 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 2.88, because 0.18 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 25
+              },
+              "display": "0.16",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 5
+              },
+              "display": "1.6",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 125
+              },
+              "display": "0.016",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q09",
+      "nodeId": "DEC-7.05",
+      "band": "standard",
+      "templateId": "DEC-7.05/t-std-drum",
+      "kind": "word",
+      "wording": "Bottles filled from a drum",
+      "context": "drum",
+      "params": {
+        "B": 3,
+        "pb": 1,
+        "K": 28,
+        "pq": 0
+      },
+      "stem": "Imagine a drum holds 8.4 litres of water. Bottles hold 0.3 litres each.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many bottles are filled?",
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.3 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 8.4 ÷ 0.3 became 84 ÷ 3.",
+            "DEC-7.05/s3": "You divided 84 by 3 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 8.4, because 0.3 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28,
+              "d": 1
+            },
+            "display": "28",
+            "display_sup": "28"
+          },
+          "accepted": [
+            "28",
+            "28.0",
+            "+28",
+            "28.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 25
+              },
+              "display": "0.28",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 5
+              },
+              "display": "2.8",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 63,
+                "d": 25
+              },
+              "display": "2.52",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-7.05/q10",
+      "nodeId": "DEC-7.05",
+      "band": "exam",
+      "templateId": "DEC-7.05/t-exam-drum-cups",
+      "kind": "word",
+      "wording": "Cups from a drum, then the money",
+      "context": "tank",
+      "params": {
+        "B": 6,
+        "pb": 2,
+        "K": 28,
+        "pq": 0,
+        "price": 22
+      },
+      "stem": "Imagine a tank holds 1.68 litres of water. Cups that hold 0.06 litres each are filled from it, and each cup is sold for KSh 22.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many cups are filled?",
+          "marks": 2,
+          "why": {
+            "DEC-7.05/s1": "You counted the 2 decimal places in 0.06 first.",
+            "DEC-7.05/s2": "You moved the point 2 places right: 1.68 ÷ 0.06 became 168 ÷ 6.",
+            "DEC-7.05/s3": "You divided 168 by 6 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 1.68, because 0.06 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 28,
+              "d": 1
+            },
+            "display": "28",
+            "display_sup": "28"
+          },
+          "accepted": [
+            "28",
+            "28.0",
+            "+28",
+            "28.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 25
+              },
+              "display": "0.28",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 5
+              },
+              "display": "2.8",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 250
+              },
+              "display": "0.028",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find the money from selling all the cups in (a), in KSh.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 616,
+              "d": 1
+            },
+            "display": "616",
+            "display_sup": "616"
+          },
+          "accepted": [
+            "616",
+            "616.0",
+            "+616",
+            "616.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 154,
+                "d": 25
+              },
+              "display": "6.16",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 308,
+                "d": 5
+              },
+              "display": "61.6",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 77,
+                "d": 125
+              },
+              "display": "0.616",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 14,
+              "d": 1
+            },
+            "display": "14",
+            "display_sup": "14"
+          },
+          "accepted": [
+            "14",
+            "14.0",
+            "+14",
+            "14.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 50
+              },
+              "display": "0.14",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 5
+              },
+              "display": "1.4",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 500
+              },
+              "display": "0.014",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-7.05/q11",
+      "nodeId": "DEC-7.05",
+      "band": "exam",
+      "templateId": "DEC-7.05/t-exam-ten-times",
+      "kind": "plain",
+      "wording": "A quotient, then ten times it",
+      "context": null,
+      "params": {
+        "B": 7,
+        "pb": 1,
+        "K": 7,
+        "pq": 0
+      },
+      "stem": "The numbers are 4.9 and 0.7.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Work out 4.9 ÷ 0.7.",
+          "marks": 2,
+          "why": {
+            "DEC-7.05/s1": "You counted the 1 decimal place in 0.7 first.",
+            "DEC-7.05/s2": "You moved the point 1 place right: 4.9 ÷ 0.7 became 49 ÷ 7.",
+            "DEC-7.05/s3": "You divided 49 by 7 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 4.9, because 0.7 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 10
+              },
+              "display": "0.7",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 100
+              },
+              "display": "0.07",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 343,
+                "d": 100
+              },
+              "display": "3.43",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, work out 10 × your answer to (a).",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 70,
+              "d": 1
+            },
+            "display": "70",
+            "display_sup": "70"
+          },
+          "accepted": [
+            "70",
+            "70.0",
+            "+70",
+            "70.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 10
+              },
+              "display": "0.7",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 343,
+                "d": 10
+              },
+              "display": "34.3",
+              "mistakeId": "DEC-7.05/m4",
+              "reveals": [
+                "DEC-7.03"
+              ],
+              "failingStep": "DEC-7.05/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-7.05/q12",
+      "nodeId": "DEC-7.05",
+      "band": "exam",
+      "templateId": "DEC-7.05/t-exam-time-steps",
+      "kind": "word",
+      "wording": "Time steps in a simulation",
+      "context": "simulation",
+      "params": {
+        "B": 23,
+        "pb": 2,
+        "K": 5,
+        "pq": 0
+      },
+      "stem": "Imagine a simulation has 1.15 seconds to run, in equal steps of 0.23 s each.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many steps does the simulation take?",
+          "marks": 2,
+          "why": {
+            "DEC-7.05/s1": "You counted the 2 decimal places in 0.23 first.",
+            "DEC-7.05/s2": "You moved the point 2 places right: 1.15 ÷ 0.23 became 115 ÷ 23.",
+            "DEC-7.05/s3": "You divided 115 by 23 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 1.15, because 0.23 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 200
+              },
+              "display": "0.005",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "0.05",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "0.5",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find the number of steps in 100 times as long.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 500,
+              "d": 1
+            },
+            "display": "500",
+            "display_sup": "500"
+          },
+          "accepted": [
+            "500",
+            "500.0",
+            "+500",
+            "500.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "0.5",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "DEC-7.05/q13",
+      "nodeId": "DEC-7.05",
+      "band": "exam",
+      "templateId": "DEC-7.05/t-exam-tiles",
+      "kind": "word",
+      "wording": "Tiles along a wall, then the cost",
+      "context": "tiles",
+      "params": {
+        "B": 25,
+        "pb": 2,
+        "K": 34,
+        "pq": 0,
+        "price": 90
+      },
+      "stem": "Imagine a wall is 8.5 m long. Square tiles 0.25 m wide are fixed in one row along it, and each tile costs KSh 90.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many tiles fit along the wall?",
+          "marks": 2,
+          "why": {
+            "DEC-7.05/s1": "You counted the 2 decimal places in 0.25 first.",
+            "DEC-7.05/s2": "You moved the point 2 places right: 8.5 ÷ 0.25 became 850 ÷ 25.",
+            "DEC-7.05/s3": "You divided 850 by 25 as in DEC-7.04.",
+            "DEC-7.05/s4": "You checked the answer is bigger than 8.5, because 0.25 is less than 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 34,
+              "d": 1
+            },
+            "display": "34",
+            "display_sup": "34"
+          },
+          "accepted": [
+            "34",
+            "34.0",
+            "+34",
+            "34.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 50
+              },
+              "display": "0.34",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 500
+              },
+              "display": "0.034",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 17,
+                "d": 5
+              },
+              "display": "3.4",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Hence, find the total cost of the tiles, in KSh.",
+          "marks": 1,
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3060,
+              "d": 1
+            },
+            "display": "3060",
+            "display_sup": "3060"
+          },
+          "accepted": [
+            "3060",
+            "3060.0",
+            "+3060",
+            "3060.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 153,
+                "d": 5
+              },
+              "display": "30.6",
+              "mistakeId": "DEC-7.05/m1",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 306,
+                "d": 1
+              },
+              "display": "306",
+              "mistakeId": "DEC-7.05/m2",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 153,
+                "d": 50
+              },
+              "display": "3.06",
+              "mistakeId": "DEC-7.05/m3",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-7.05/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

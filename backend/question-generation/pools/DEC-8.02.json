@@ -1,0 +1,1367 @@
+{
+  "nodeId": "DEC-8.02",
+  "seed": 3963566270,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "DEC-8.02/s1",
+    "DEC-8.02/s2",
+    "DEC-8.02/s3",
+    "DEC-8.02/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "DEC-8.02/m1",
+      "did": "stopped dividing and wrote the digits seen, with no bracket",
+      "step": "DEC-8.02/s3",
+      "reveals": [
+        "DEC-8.02"
+      ],
+      "feedback": "That is a rounded copy, not the value. Multiply it by the bottom and you will not get the top back. The repeating digits go in a bracket."
+    },
+    {
+      "id": "DEC-8.02/m2",
+      "did": "put every digit after the point inside the bracket",
+      "step": "DEC-8.02/s2",
+      "reveals": [
+        "DEC-8.02"
+      ],
+      "feedback": "Not every digit repeats. Look down the remainders: the repeat starts where a remainder you have already seen comes back."
+    },
+    {
+      "id": "DEC-8.02/m3",
+      "did": "lost the digits that come before the repeat",
+      "step": "DEC-8.02/s3",
+      "reveals": [
+        "DEC-8.02"
+      ],
+      "feedback": "Your bracket swallows the start of the number. The digits before the repeat come from the remainders before the first one that comes back."
+    },
+    {
+      "id": "DEC-8.02/m4",
+      "did": "put the bracket round a digit that does not repeat",
+      "step": "DEC-8.02/s2",
+      "reveals": [
+        "DEC-8.02"
+      ],
+      "feedback": "That digit appears once and is gone. Find the remainder that comes back, and bracket the digits after it."
+    },
+    {
+      "id": "DEC-8.02/m5",
+      "did": "divided the bottom by the top",
+      "step": "DEC-8.02/s1",
+      "reveals": [
+        "DEC-8.01"
+      ],
+      "feedback": "A proper fraction is less than 1. Divide the top by the bottom, not the bottom by the top."
+    },
+    {
+      "id": "DEC-8.02/m6",
+      "did": "put the top and the bottom either side of a point",
+      "step": "DEC-8.02/s1",
+      "reveals": [
+        "DEC-7.01"
+      ],
+      "feedback": "That is the top and the bottom written side by side. Divide the top by the bottom instead."
+    }
+  ],
+  "questions": [
+    {
+      "id": "DEC-8.02/q01",
+      "nodeId": "DEC-8.02",
+      "band": "easy",
+      "templateId": "e-single",
+      "kind": "plain",
+      "wording": "Write as a recurring decimal",
+      "context": null,
+      "params": {
+        "p": 2,
+        "q": 3,
+        "w": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 2/3 as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 2 by 3 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 6 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 6, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 3 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(6)"
+            },
+            "display": "0.(6)",
+            "display_sup": "0.(6)"
+          },
+          "accepted": [
+            "0.(6)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.23"
+              },
+              "display": "0.23",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.6"
+              },
+              "display": "0.6",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "1.5"
+              },
+              "display": "1.5",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q02",
+      "nodeId": "DEC-8.02",
+      "band": "easy",
+      "templateId": "e-pre",
+      "kind": "plain",
+      "wording": "Change to a recurring decimal, repeat starts later",
+      "context": null,
+      "params": {
+        "p": 7,
+        "q": 12,
+        "w": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 7/12 as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 7 by 12 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 3 repeats.",
+            "DEC-8.02/s3": "You bracketed only 3 and kept 58 in front.",
+            "DEC-8.02/s4": "You checked 12 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.58(3)"
+            },
+            "display": "0.58(3)",
+            "display_sup": "0.58(3)"
+          },
+          "accepted": [
+            "0.58(3)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(3)"
+              },
+              "display": "0.(3)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(58)"
+              },
+              "display": "0.(58)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "1.(714285)"
+              },
+              "display": "1.(714285)",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q03",
+      "nodeId": "DEC-8.02",
+      "band": "easy",
+      "templateId": "e-express",
+      "kind": "plain",
+      "wording": "Express in decimal form with a bracket",
+      "context": null,
+      "params": {
+        "p": 7,
+        "q": 9
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Express 7/9 in decimal form, with a bracket round the digits that repeat.",
+          "why": {
+            "DEC-8.02/s1": "You divided 7 by 9 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 7 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 7, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 9 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(7)"
+            },
+            "display": "0.(7)",
+            "display_sup": "0.(7)"
+          },
+          "accepted": [
+            "0.(7)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "1.(285714)"
+              },
+              "display": "1.(285714)",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.79"
+              },
+              "display": "0.79",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.7"
+              },
+              "display": "0.7",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q04",
+      "nodeId": "DEC-8.02",
+      "band": "easy",
+      "templateId": "e-word-chapatis",
+      "kind": "word",
+      "wording": "Chapatis shared among friends",
+      "context": "chapatis",
+      "params": {
+        "p": 5,
+        "q": 6
+      },
+      "stem": "Imagine 5 chapatis are shared equally among 6 friends, so each friend gets 5/6 of a chapati.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the share one friend gets as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 5 by 6 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 3 repeats.",
+            "DEC-8.02/s3": "You bracketed only 3 and kept 8 in front.",
+            "DEC-8.02/s4": "You checked 6 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.8(3)"
+            },
+            "display": "0.8(3)",
+            "display_sup": "0.8(3)"
+          },
+          "accepted": [
+            "0.8(3)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.83"
+              },
+              "display": "0.83",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(83)"
+              },
+              "display": "0.(83)",
+              "mistakeId": "DEC-8.02/m2",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(3)"
+              },
+              "display": "0.(3)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q05",
+      "nodeId": "DEC-8.02",
+      "band": "standard",
+      "templateId": "s-two",
+      "kind": "plain",
+      "wording": "Two digits repeat",
+      "context": null,
+      "params": {
+        "p": 5,
+        "q": 11,
+        "w": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 5/11 as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 5 by 11 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 45 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 45, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 11 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(45)"
+            },
+            "display": "0.(45)",
+            "display_sup": "0.(45)"
+          },
+          "accepted": [
+            "0.(45)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.511"
+              },
+              "display": "0.511",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.45"
+              },
+              "display": "0.45",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(4)"
+              },
+              "display": "0.(4)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q06",
+      "nodeId": "DEC-8.02",
+      "band": "standard",
+      "templateId": "s-late",
+      "kind": "plain",
+      "wording": "Repeat starts after two digits",
+      "context": null,
+      "params": {
+        "p": 13,
+        "q": 18,
+        "w": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 13/18 as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 13 by 18 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 2 repeats.",
+            "DEC-8.02/s3": "You bracketed only 2 and kept 7 in front.",
+            "DEC-8.02/s4": "You checked 18 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.7(2)"
+            },
+            "display": "0.7(2)",
+            "display_sup": "0.7(2)"
+          },
+          "accepted": [
+            "0.7(2)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(72)"
+              },
+              "display": "0.(72)",
+              "mistakeId": "DEC-8.02/m2",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(2)"
+              },
+              "display": "0.(2)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(7)"
+              },
+              "display": "0.(7)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q07",
+      "nodeId": "DEC-8.02",
+      "band": "standard",
+      "templateId": "s-improper",
+      "kind": "plain",
+      "wording": "More than one whole, then the repeat",
+      "context": null,
+      "params": {
+        "p": 10,
+        "q": 3,
+        "w": 0
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 10/3 as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 10 by 3 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 3 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 3, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 3 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "3.(3)"
+            },
+            "display": "3.(3)",
+            "display_sup": "3.(3)"
+          },
+          "accepted": [
+            "3.(3)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.3"
+              },
+              "display": "0.3",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "3.103"
+              },
+              "display": "3.103",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "3.3"
+              },
+              "display": "3.3",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q08",
+      "nodeId": "DEC-8.02",
+      "band": "standard",
+      "templateId": "s-prime-check",
+      "kind": "plain",
+      "wording": "Check the bottom, then divide",
+      "context": null,
+      "params": {
+        "p": 3,
+        "q": 14
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 3/14 as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 3 by 14 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 142857 repeats.",
+            "DEC-8.02/s3": "You bracketed only 142857 and kept 2 in front.",
+            "DEC-8.02/s4": "You checked 14 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.2(142857)"
+            },
+            "display": "0.2(142857)",
+            "display_sup": "0.2(142857)"
+          },
+          "accepted": [
+            "0.2(142857)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.2142857"
+              },
+              "display": "0.2142857",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(2142857)"
+              },
+              "display": "0.(2142857)",
+              "mistakeId": "DEC-8.02/m2",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(142857)"
+              },
+              "display": "0.(142857)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q09",
+      "nodeId": "DEC-8.02",
+      "band": "standard",
+      "templateId": "s-word-laps",
+      "kind": "word",
+      "wording": "Laps at a steady pace",
+      "context": "laps",
+      "params": {
+        "p": 1,
+        "q": 11,
+        "who": "Mwende"
+      },
+      "stem": "Imagine Mwende jogs at a steady pace and finishes a whole lap in 11 minutes.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write the fraction of a lap Mwende covers in one minute as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 1 by 11 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 09 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 09, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 11 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(09)"
+            },
+            "display": "0.(09)",
+            "display_sup": "0.(09)"
+          },
+          "accepted": [
+            "0.(09)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.09"
+              },
+              "display": "0.09",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(0)"
+              },
+              "display": "0.(0)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "11"
+              },
+              "display": "11",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Write the fraction of a lap Mwende covers in 5 minutes as a recurring decimal.",
+          "why": {
+            "DEC-8.02/s1": "You divided 5 by 11 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 45 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 45, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 11 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(45)"
+            },
+            "display": "0.(45)",
+            "display_sup": "0.(45)"
+          },
+          "accepted": [
+            "0.(45)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(4)"
+              },
+              "display": "0.(4)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2.2"
+              },
+              "display": "2.2",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.511"
+              },
+              "display": "0.511",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEC-8.02/q10",
+      "nodeId": "DEC-8.02",
+      "band": "exam",
+      "templateId": "x-hence",
+      "kind": "plain",
+      "wording": "Hence: one share, then more shares",
+      "context": null,
+      "params": {
+        "q": 6,
+        "k": 11
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Change 1/6 to a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 1 by 6 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 6 repeats.",
+            "DEC-8.02/s3": "You bracketed only 6 and kept 1 in front.",
+            "DEC-8.02/s4": "You checked 6 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.1(6)"
+            },
+            "display": "0.1(6)",
+            "display_sup": "0.1(6)"
+          },
+          "accepted": [
+            "0.1(6)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.16"
+              },
+              "display": "0.16",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(16)"
+              },
+              "display": "0.(16)",
+              "mistakeId": "DEC-8.02/m2",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(6)"
+              },
+              "display": "0.(6)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Hence write 11/6 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 11 by 6 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 3 repeats.",
+            "DEC-8.02/s3": "You bracketed only 3 and kept 8 in front.",
+            "DEC-8.02/s4": "You checked 6 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "1.8(3)"
+            },
+            "display": "1.8(3)",
+            "display_sup": "1.8(3)"
+          },
+          "accepted": [
+            "1.8(3)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "1.(83)"
+              },
+              "display": "1.(83)",
+              "mistakeId": "DEC-8.02/m2",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "1.(3)"
+              },
+              "display": "1.(3)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "1.(8)"
+              },
+              "display": "1.(8)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.02/q11",
+      "nodeId": "DEC-8.02",
+      "band": "exam",
+      "templateId": "x-eleven",
+      "kind": "plain",
+      "wording": "Elevenths: two different tops",
+      "context": null,
+      "params": {
+        "a": 4,
+        "b": 5
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write 4/11 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 4 by 11 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 36 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 36, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 11 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(36)"
+            },
+            "display": "0.(36)",
+            "display_sup": "0.(36)"
+          },
+          "accepted": [
+            "0.(36)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.36"
+              },
+              "display": "0.36",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(3)"
+              },
+              "display": "0.(3)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2.75"
+              },
+              "display": "2.75",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Write 5/11 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 5 by 11 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 45 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 45, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 11 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(45)"
+            },
+            "display": "0.(45)",
+            "display_sup": "0.(45)"
+          },
+          "accepted": [
+            "0.(45)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(4)"
+              },
+              "display": "0.(4)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2.2"
+              },
+              "display": "2.2",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.511"
+              },
+              "display": "0.511",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.02/q12",
+      "nodeId": "DEC-8.02",
+      "band": "exam",
+      "templateId": "x-improper",
+      "kind": "plain",
+      "wording": "Improper fraction, then one whole more",
+      "context": null,
+      "params": {
+        "p": 8,
+        "q": 3
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write 8/3 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 8 by 3 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 6 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 6, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 3 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "2.(6)"
+            },
+            "display": "2.(6)",
+            "display_sup": "2.(6)"
+          },
+          "accepted": [
+            "2.(6)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "2.6"
+              },
+              "display": "2.6",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.375"
+              },
+              "display": "0.375",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "2.83"
+              },
+              "display": "2.83",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Write 11/3 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 11 by 3 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 6 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 6, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 3 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "3.(6)"
+            },
+            "display": "3.(6)",
+            "display_sup": "3.(6)"
+          },
+          "accepted": [
+            "3.(6)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(27)"
+              },
+              "display": "0.(27)",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "3.113"
+              },
+              "display": "3.113",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "3.6"
+              },
+              "display": "3.6",
+              "mistakeId": "DEC-8.02/m1",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "DEC-8.02/q13",
+      "nodeId": "DEC-8.02",
+      "band": "exam",
+      "templateId": "x-twist",
+      "kind": "plain",
+      "wording": "Two different bottoms",
+      "context": null,
+      "params": {
+        "a": [
+          5,
+          6
+        ],
+        "b": [
+          5,
+          7
+        ]
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "(a) Write 5/6 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 5 by 6 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 3 repeats.",
+            "DEC-8.02/s3": "You bracketed only 3 and kept 8 in front.",
+            "DEC-8.02/s4": "You checked 6 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.8(3)"
+            },
+            "display": "0.8(3)",
+            "display_sup": "0.8(3)"
+          },
+          "accepted": [
+            "0.8(3)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(83)"
+              },
+              "display": "0.(83)",
+              "mistakeId": "DEC-8.02/m2",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(3)"
+              },
+              "display": "0.(3)",
+              "mistakeId": "DEC-8.02/m3",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s3"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(8)"
+              },
+              "display": "0.(8)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            }
+          ]
+        },
+        {
+          "label": null,
+          "prompt": "(b) Write 5/7 as a recurring decimal.",
+          "marks": 2,
+          "why": {
+            "DEC-8.02/s1": "You divided 5 by 7 and wrote down each remainder.",
+            "DEC-8.02/s2": "You stopped when a remainder came back, so 714285 repeats.",
+            "DEC-8.02/s3": "You bracketed the whole block 714285, since every digit after the point repeats.",
+            "DEC-8.02/s4": "You checked 7 for a prime factor other than 2 or 5."
+          },
+          "answer": {
+            "value": {
+              "t": "text",
+              "s": "0.(714285)"
+            },
+            "display": "0.(714285)",
+            "display_sup": "0.(714285)"
+          },
+          "accepted": [
+            "0.(714285)"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "text",
+                "s": "0.(7)"
+              },
+              "display": "0.(7)",
+              "mistakeId": "DEC-8.02/m4",
+              "reveals": [
+                "DEC-8.02"
+              ],
+              "failingStep": "DEC-8.02/s2"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "1.4"
+              },
+              "display": "1.4",
+              "mistakeId": "DEC-8.02/m5",
+              "reveals": [
+                "DEC-8.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            },
+            {
+              "value": {
+                "t": "text",
+                "s": "0.57"
+              },
+              "display": "0.57",
+              "mistakeId": "DEC-8.02/m6",
+              "reveals": [
+                "DEC-7.01"
+              ],
+              "failingStep": "DEC-8.02/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

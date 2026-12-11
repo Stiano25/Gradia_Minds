@@ -1,9 +1,51 @@
 [
   {
+    "nodeId": "DEC-7.01",
+    "title": "Place value and total value of decimals",
+    "prereqNodeId": "ROOT-decimals-to-hundredths",
+    "prereqTitle": "decimals to hundredths"
+  },
+  {
+    "nodeId": "DEC-7.02",
+    "title": "Multiply a decimal by a whole number",
+    "prereqNodeId": "DEC-7.01",
+    "prereqTitle": "Place value and total value of decimals"
+  },
+  {
     "nodeId": "DEC-7.03",
     "title": "Multiply a decimal by a decimal",
     "prereqNodeId": "DEC-7.02",
     "prereqTitle": "Multiply a decimal by a whole number"
+  },
+  {
+    "nodeId": "DEC-7.04",
+    "title": "Divide a decimal by a whole number",
+    "prereqNodeId": "DEC-7.01",
+    "prereqTitle": "Place value and total value of decimals"
+  },
+  {
+    "nodeId": "DEC-7.05",
+    "title": "Divide a decimal by a decimal",
+    "prereqNodeId": "DEC-7.04",
+    "prereqTitle": "Divide a decimal by a whole number"
+  },
+  {
+    "nodeId": "DEC-8.01",
+    "title": "Change a fraction to a terminating decimal",
+    "prereqNodeId": "DEC-7.04",
+    "prereqTitle": "Divide a decimal by a whole number"
+  },
+  {
+    "nodeId": "DEC-8.02",
+    "title": "Change a fraction to a recurring decimal",
+    "prereqNodeId": "DEC-8.01",
+    "prereqTitle": "Change a fraction to a terminating decimal"
+  },
+  {
+    "nodeId": "DEC-8.03",
+    "title": "Change a recurring decimal to a fraction",
+    "prereqNodeId": "DEC-8.02",
+    "prereqTitle": "Change a fraction to a recurring decimal"
   },
   {
     "nodeId": "DEC-8.04",
@@ -16,6 +58,24 @@
     "title": "Round to a given number of significant figures",
     "prereqNodeId": "DEC-8.04",
     "prereqTitle": "Round to a given number of decimal places"
+  },
+  {
+    "nodeId": "DEC-8.06",
+    "title": "Write numbers in standard form",
+    "prereqNodeId": "DEC-R.01",
+    "prereqTitle": "multiply and divide by 10, 100, 1000"
+  },
+  {
+    "nodeId": "DEC-8.07",
+    "title": "Combined operations on decimals",
+    "prereqNodeId": "DEC-7.03",
+    "prereqTitle": "Multiply a decimal by a decimal"
+  },
+  {
+    "nodeId": "DEC-R.01",
+    "title": "multiply and divide by 10, 100, 1000",
+    "prereqNodeId": null,
+    "prereqTitle": null
   },
   {
     "nodeId": "FRAC-7.02",
