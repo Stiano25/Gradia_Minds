@@ -1,0 +1,1544 @@
+{
+  "nodeId": "RATIO-8.07",
+  "seed": 2456727944,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.07/s1",
+    "RATIO-8.07/s2",
+    "RATIO-8.07/s3"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.07/m1",
+      "did": "divided the change by the new value instead of the original",
+      "step": "RATIO-8.07/s2",
+      "reveals": [
+        "RATIO-8.07"
+      ],
+      "feedback": "Which number did the amount start at? The percentage compares the change with the original, so divide by that."
+    },
+    {
+      "id": "RATIO-8.07/m2",
+      "did": "divided the new value by the old one and never took the change",
+      "step": "RATIO-8.07/s1",
+      "reveals": [
+        "RATIO-8.07"
+      ],
+      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only the extra part, so take away the 100% you already had."
+    },
+    {
+      "id": "RATIO-8.07/m3",
+      "did": "forgot to multiply by 100",
+      "step": "RATIO-8.07/s3",
+      "reveals": [
+        "RATIO-R.01"
+      ],
+      "feedback": "A percentage is out of 100. Write that fraction with 100 underneath."
+    },
+    {
+      "id": "RATIO-8.07/m4",
+      "did": "wrote the change itself as the percentage",
+      "step": "RATIO-8.07/s2",
+      "reveals": [
+        "RATIO-R.01"
+      ],
+      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by 100."
+    },
+    {
+      "id": "RATIO-8.07/m5",
+      "did": "divided the original by the new value",
+      "step": "RATIO-8.07/s2",
+      "reveals": [
+        "RATIO-8.07"
+      ],
+      "feedback": "The change is small compared with the amount you started from, so the original goes underneath."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.07/q01",
+      "nodeId": "RATIO-8.07",
+      "band": "easy",
+      "templateId": "RATIO-8.07/t-easy-rice",
+      "kind": "word",
+      "wording": "Percentage increase in a price",
+      "context": "rice-price-up",
+      "params": {
+        "old": 800,
+        "next": 1000,
+        "p": 25
+      },
+      "stem": "Imagine the price of a bag of rice goes from KSh 800 to KSh 1,000.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage increase. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 1000 − 800 = 200.",
+            "RATIO-8.07/s2": "You divided the change by the original 800: 200 ÷ 800 = 0.25.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.25 × 100 = 25. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.07/m1",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 125,
+                "d": 1
+              },
+              "display": "125",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "0.25",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q02",
+      "nodeId": "RATIO-8.07",
+      "band": "easy",
+      "templateId": "RATIO-8.07/t-easy-enrol",
+      "kind": "word",
+      "wording": "Percentage decrease in enrolment",
+      "context": "school-enrolment-falling",
+      "params": {
+        "old": 460,
+        "next": 391,
+        "p": 15
+      },
+      "stem": "The number of learners in a school falls from 460 to 391.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage decrease. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 460 − 391 = 69.",
+            "RATIO-8.07/s2": "You divided the change by the original 460: 69 ÷ 460 = 0.15.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.15 × 100 = 15. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 85,
+                "d": 1
+              },
+              "display": "85",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 69,
+                "d": 1
+              },
+              "display": "69",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q03",
+      "nodeId": "RATIO-8.07",
+      "band": "easy",
+      "templateId": "RATIO-8.07/t-easy-mass",
+      "kind": "word",
+      "wording": "Percentage decrease in mass",
+      "context": "maize-drying",
+      "params": {
+        "old": 80,
+        "next": 60,
+        "p": 25
+      },
+      "stem": "Imagine a sack of maize has a mass of 80 kg. After drying it has a mass of 60 kg.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage decrease in the mass. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 80 − 60 = 20.",
+            "RATIO-8.07/s2": "You divided the change by the original 80: 20 ÷ 80 = 0.25.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.25 × 100 = 25. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 1
+              },
+              "display": "75",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 4
+              },
+              "display": "0.25",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q04",
+      "nodeId": "RATIO-8.07",
+      "band": "easy",
+      "templateId": "RATIO-8.07/t-easy-fare",
+      "kind": "word",
+      "wording": "Percentage rise in a fare",
+      "context": "bus-fare-rising",
+      "params": {
+        "old": 300,
+        "next": 360,
+        "p": 20
+      },
+      "stem": "Imagine the fare from town to the market goes from KSh 300 to KSh 360.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "By what percentage did the fare rise? Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 360 − 300 = 60.",
+            "RATIO-8.07/s2": "You divided the change by the original 300: 60 ÷ 300 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q05",
+      "nodeId": "RATIO-8.07",
+      "band": "standard",
+      "templateId": "RATIO-8.07/t-std-discount",
+      "kind": "word",
+      "wording": "Percentage discount",
+      "context": "phone-in-a-shop",
+      "params": {
+        "old": 12300,
+        "next": 10455,
+        "p": 15
+      },
+      "stem": "Imagine a phone has a marked price of KSh 12,300. It is sold at KSh 10,455.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage discount. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 12300 − 10455 = 1845.",
+            "RATIO-8.07/s2": "You divided the change by the original 12300: 1845 ÷ 12300 = 0.15.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.15 × 100 = 15. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 85,
+                "d": 1
+              },
+              "display": "85",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1845,
+                "d": 1
+              },
+              "display": "1845",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q06",
+      "nodeId": "RATIO-8.07",
+      "band": "standard",
+      "templateId": "RATIO-8.07/t-std-shirt",
+      "kind": "word",
+      "wording": "Sale price of a shirt",
+      "context": "shirt-in-a-sale",
+      "params": {
+        "old": 860,
+        "next": 688,
+        "p": 20
+      },
+      "stem": "Imagine a shirt goes from KSh 860 to KSh 688 in a sale.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage decrease in the price. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 860 − 688 = 172.",
+            "RATIO-8.07/s2": "You divided the change by the original 860: 172 ÷ 860 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 172,
+                "d": 1
+              },
+              "display": "172",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 125,
+                "d": 1
+              },
+              "display": "125",
+              "mistakeId": "RATIO-8.07/m5",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-8.07/m1",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q07",
+      "nodeId": "RATIO-8.07",
+      "band": "standard",
+      "templateId": "RATIO-8.07/t-std-town",
+      "kind": "word",
+      "wording": "Population of a town",
+      "context": "town-population-growing",
+      "params": {
+        "old": 3960,
+        "next": 4554,
+        "p": 15
+      },
+      "stem": "Imagine the number of people in a town rises from 3,960 to 4,554.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage increase in the population. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 4554 − 3960 = 594.",
+            "RATIO-8.07/s2": "You divided the change by the original 3960: 594 ÷ 3960 = 0.15.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.15 × 100 = 15. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 115,
+                "d": 1
+              },
+              "display": "115",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 594,
+                "d": 1
+              },
+              "display": "594",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q08",
+      "nodeId": "RATIO-8.07",
+      "band": "standard",
+      "templateId": "RATIO-8.07/t-std-battery",
+      "kind": "word",
+      "wording": "Battery life of a tablet",
+      "context": "tablet-battery-life",
+      "params": {
+        "old": 1120,
+        "next": 1232,
+        "p": 10
+      },
+      "stem": "Imagine a new tablet lasts 1120 minutes on one charge, where the old tablet lasted 1232 minutes.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage decrease in the battery life. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 1232 − 1120 = 112.",
+            "RATIO-8.07/s2": "You divided the change by the original 1120: 112 ÷ 1120 = 0.1.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "0.1",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 112,
+                "d": 1
+              },
+              "display": "112",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 110,
+                "d": 1
+              },
+              "display": "110",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q09",
+      "nodeId": "RATIO-8.07",
+      "band": "standard",
+      "templateId": "RATIO-8.07/t-std-season",
+      "kind": "word",
+      "wording": "Maize price between seasons",
+      "context": "maize-price-after-harvest",
+      "params": {
+        "old": 2100,
+        "next": 1680,
+        "p": 20
+      },
+      "stem": "Imagine a sack of maize costs KSh 2,100 in the dry season and KSh 1,680 after the harvest.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the percentage decrease in the price. Type the number only, without the % sign.",
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 2100 − 1680 = 420.",
+            "RATIO-8.07/s2": "You divided the change by the original 2100: 420 ÷ 2100 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-8.07/m1",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.07/q10",
+      "nodeId": "RATIO-8.07",
+      "band": "exam",
+      "templateId": "RATIO-8.07/t-exam-maize",
+      "kind": "word",
+      "wording": "Exam: price rise then fall",
+      "context": "maize-price-rise-and-fall",
+      "params": {
+        "old": 3100,
+        "p": 20,
+        "next": 3720,
+        "end": 2976,
+        "overall": 4
+      },
+      "stem": "Imagine the price of a sack of maize rises from KSh 3,100 to KSh 3,720.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the percentage increase. Type the number only, without the % sign.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 3720 − 3100 = 620.",
+            "RATIO-8.07/s2": "You divided the change by the original 3100: 620 ÷ 3100 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 620,
+                "d": 1
+              },
+              "display": "620",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Next month the price falls from KSh 3,720 to KSh 2,976. Find the percentage decrease. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 3720 − 2976 = 744.",
+            "RATIO-8.07/s2": "You divided the change by the original 3720: 744 ÷ 3720 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 744,
+                "d": 1
+              },
+              "display": "744",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the overall percentage change from KSh 3,100 to KSh 2,976. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 3100 − 2976 = 124.",
+            "RATIO-8.07/s2": "You divided the change by the original 3100: 124 ÷ 3100 = 0.04.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.04 × 100 = 4. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 96,
+                "d": 1
+              },
+              "display": "96",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 25
+              },
+              "display": "0.04",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 124,
+                "d": 1
+              },
+              "display": "124",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-8.07/q11",
+      "nodeId": "RATIO-8.07",
+      "band": "exam",
+      "templateId": "RATIO-8.07/t-exam-phone",
+      "kind": "word",
+      "wording": "Exam: two discounts in a row",
+      "context": "phone-discounted-twice",
+      "params": {
+        "old": 12500,
+        "p": 20,
+        "next": 10000,
+        "end": 8000,
+        "overall": 36
+      },
+      "stem": "Imagine a phone with a marked price of KSh 12,500 is first sold for KSh 10,000 and later for KSh 8,000.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the first percentage discount. Type the number only, without the % sign.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 12500 − 10000 = 2500.",
+            "RATIO-8.07/s2": "You divided the change by the original 12500: 2500 ÷ 12500 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-8.07/m1",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the second percentage discount, from KSh 10,000 to KSh 8,000. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 10000 − 8000 = 2000.",
+            "RATIO-8.07/s2": "You divided the change by the original 10000: 2000 ÷ 10000 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-8.07/m1",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Find the overall percentage decrease from KSh 12,500 to KSh 8,000. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 12500 − 8000 = 4500.",
+            "RATIO-8.07/s2": "You divided the change by the original 12500: 4500 ÷ 12500 = 0.36.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.36 × 100 = 36. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 1
+              },
+              "display": "64",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 9,
+                "d": 25
+              },
+              "display": "0.36",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4500,
+                "d": 1
+              },
+              "display": "4500",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-8.07/q12",
+      "nodeId": "RATIO-8.07",
+      "band": "exam",
+      "templateId": "RATIO-8.07/t-exam-two-stories",
+      "kind": "word",
+      "wording": "Exam: a town and a school",
+      "context": "town-and-school-changes",
+      "params": {
+        "a": {
+          "old": 2380,
+          "next": 2737,
+          "p": 15
+        },
+        "b": {
+          "old": 700,
+          "next": 595,
+          "p": 15
+        }
+      },
+      "stem": "Imagine the number of people in a town rises from 2,380 to 2,737, and the roll of a school falls from 700 learners to 595 learners.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the percentage increase in the population of the town. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 2737 − 2380 = 357.",
+            "RATIO-8.07/s2": "You divided the change by the original 2380: 357 ÷ 2380 = 0.15.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.15 × 100 = 15. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 357,
+                "d": 1
+              },
+              "display": "357",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 115,
+                "d": 1
+              },
+              "display": "115",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the percentage decrease in the roll of the school. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 700 − 595 = 105.",
+            "RATIO-8.07/s2": "You divided the change by the original 700: 105 ÷ 700 = 0.15.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.15 × 100 = 15. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 85,
+                "d": 1
+              },
+              "display": "85",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 105,
+                "d": 1
+              },
+              "display": "105",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.07/q13",
+      "nodeId": "RATIO-8.07",
+      "band": "exam",
+      "templateId": "RATIO-8.07/t-exam-trader",
+      "kind": "word",
+      "wording": "Exam: a profit and a loss",
+      "context": "radio-bought-and-sold",
+      "params": {
+        "buy": 2700,
+        "sold": 3240,
+        "sold2": 2295
+      },
+      "stem": "Imagine a trader buys a radio for KSh 2,700. He sells it for KSh 3,240. Later he sells an identical radio for KSh 2,295.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the percentage profit on the first radio. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 3240 − 2700 = 540.",
+            "RATIO-8.07/s2": "You divided the change by the original 2700: 540 ÷ 2700 = 0.2.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "0.2",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 540,
+                "d": 1
+              },
+              "display": "540",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the percentage loss on the second radio. Type the number only, without the % sign.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.07/s1": "You found the change: 2700 − 2295 = 405.",
+            "RATIO-8.07/s2": "You divided the change by the original 2700: 405 ÷ 2700 = 0.15.",
+            "RATIO-8.07/s3": "You multiplied by 100: 0.15 × 100 = 15. The amount went down, so it is a percentage decrease."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 85,
+                "d": 1
+              },
+              "display": "85",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 20
+              },
+              "display": "0.15",
+              "mistakeId": "RATIO-8.07/m3",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 405,
+                "d": 1
+              },
+              "display": "405",
+              "mistakeId": "RATIO-8.07/m4",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

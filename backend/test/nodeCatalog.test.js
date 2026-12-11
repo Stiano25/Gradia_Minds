@@ -93,12 +93,14 @@ test('playable-only: grades 8 and 9 list only nodes with a lesson', async () => 
     'FRAC-8.01', 'FRAC-8.02', 'FRAC-8.03',
     'DEC-8.01', 'DEC-8.02', 'DEC-8.03', 'DEC-8.04', 'DEC-8.05', 'DEC-8.06', 'DEC-8.07',
     'POW-8.01', 'POW-8.02',
-    'RATIO-8.05'
+    'RATIO-8.01', 'RATIO-8.02', 'RATIO-8.03', 'RATIO-8.04', 'RATIO-8.05',
+    'RATIO-8.06', 'RATIO-8.07', 'RATIO-8.08', 'RATIO-8.09'
   ]);
   assert.deepEqual(catalog.lessons.filter((lesson) => lesson.grade === '9').map((lesson) => lesson.nodeId), [
     'INT-9.01', 'INT-9.02', 'INT-9.03', 'INT-9.04',
     'POW-9.01', 'POW-9.02', 'POW-9.03', 'POW-9.04', 'POW-9.05', 'POW-9.06', 'POW-9.07',
-    'POW-9.08', 'POW-9.09', 'POW-9.10'
+    'POW-9.08', 'POW-9.09', 'POW-9.10',
+    'RATIO-9.01', 'RATIO-9.02', 'RATIO-9.03'
   ]);
 
   // WHL-7.07 is a real Grade 7 node but has no lesson today, so it must not appear.

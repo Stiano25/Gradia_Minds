@@ -1,0 +1,2349 @@
+{
+  "nodeId": "RATIO-8.01",
+  "seed": 2557393658,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.01/s1",
+    "RATIO-8.01/s2",
+    "RATIO-8.01/s3",
+    "RATIO-8.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.01/m1",
+      "did": "divided the two parts without writing them in the same unit",
+      "step": "RATIO-8.01/s1",
+      "reveals": [
+        "ROOT-grams-and-kilograms"
+      ],
+      "feedback": "One part is in the small unit and one in the big one. Write the big one in the small unit first."
+    },
+    {
+      "id": "RATIO-8.01/m2",
+      "did": "changed the bigger unit to the wrong number of smaller units",
+      "step": "RATIO-8.01/s1",
+      "reveals": [
+        "ROOT-grams-and-kilograms"
+      ],
+      "feedback": "1 kg is 1000 g and 1 hour is 60 minutes. Work the conversion out again."
+    },
+    {
+      "id": "RATIO-8.01/m3",
+      "did": "divided by a common factor that is not the biggest one",
+      "step": "RATIO-8.01/s2",
+      "reveals": [
+        "WHL-7.14"
+      ],
+      "feedback": "Look for the GCD of both numbers, not just any common factor."
+    },
+    {
+      "id": "RATIO-8.01/m4",
+      "did": "divided once and stopped before the ratio was fully simplified",
+      "step": "RATIO-8.01/s4",
+      "reveals": [
+        "WHL-7.14"
+      ],
+      "feedback": "The two new numbers still share a factor. Check the two numbers again."
+    },
+    {
+      "id": "RATIO-8.01/m5",
+      "did": "wrote the parts in the wrong order",
+      "step": "RATIO-8.01/s3",
+      "reveals": [
+        "RATIO-8.01"
+      ],
+      "feedback": "The question names one amount first. Keep that order."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.01/q01",
+      "nodeId": "RATIO-8.01",
+      "band": "easy",
+      "templateId": "RATIO-8.01/t-easy-pair",
+      "kind": "plain",
+      "wording": "Write a ratio in its simplest form",
+      "context": null,
+      "params": {
+        "x": 11,
+        "y": 7,
+        "g": 14
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Simplify the ratio 154 : 98. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s2": "You found the GCD of 154 and 98: it is 14.",
+            "RATIO-8.01/s3": "You divided both numbers by 14: 154 ÷ 14 = 11 and 98 ÷ 14 = 7.",
+            "RATIO-8.01/s4": "You checked 11 and 7 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "11 and 7",
+            "display_sup": "11 and 7"
+          },
+          "accepted": [
+            [
+              "11",
+              "11.0",
+              "+11",
+              "11.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 22,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 14,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "22 and 14",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 77,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 49,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "77 and 49",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 98,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 154,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "98 and 154",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q02",
+      "nodeId": "RATIO-8.01",
+      "band": "easy",
+      "templateId": "RATIO-8.01/t-easy-triple",
+      "kind": "plain",
+      "wording": "Simplify a three-part ratio",
+      "context": null,
+      "params": {
+        "t": [
+          4,
+          6,
+          7
+        ],
+        "g": 6
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the ratio 24 : 36 : 42 in its simplest form. Type the three numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s2": "You found the GCD of the three numbers: it is 6.",
+            "RATIO-8.01/s3": "You divided all three numbers by 6 and got 4, 6, 7.",
+            "RATIO-8.01/s4": "You checked 4, 6, 7 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "4 and 6 and 7",
+            "display_sup": "4 and 6 and 7"
+          },
+          "accepted": [
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 14,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 12 and 14",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 18,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 21,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "12 and 18 and 21",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 42,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 36,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 24,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "42 and 36 and 24",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q03",
+      "nodeId": "RATIO-8.01",
+      "band": "easy",
+      "templateId": "RATIO-8.01/t-easy-grams",
+      "kind": "word",
+      "wording": "Same unit first: grams and kilograms",
+      "context": "rice-and-beans",
+      "params": {
+        "g": 1500,
+        "kg": 2,
+        "who": "Sarah"
+      },
+      "stem": "Imagine Sarah buys 1500 g of rice and 2 kg of beans.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s1": "You wrote 2 kg as 2000 g before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 1500 and 2000: it is 500.",
+            "RATIO-8.01/s3": "You divided both numbers by 500: 1500 ÷ 500 = 3 and 2000 ÷ 500 = 4.",
+            "RATIO-8.01/s4": "You checked 3 and 4 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "3 and 4",
+            "display_sup": "3 and 4"
+          },
+          "accepted": [
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ],
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 750,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "750 and 1",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 15,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "15 and 2",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 8",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q04",
+      "nodeId": "RATIO-8.01",
+      "band": "easy",
+      "templateId": "RATIO-8.01/t-easy-minutes",
+      "kind": "word",
+      "wording": "Same unit first: minutes and hours",
+      "context": "homework-and-project",
+      "params": {
+        "m": 50,
+        "h": 4,
+        "who": "James"
+      },
+      "stem": "James spends 50 minutes on homework and 4 hours on a project.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s1": "You wrote 4 hours as 240 minutes before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 50 and 240: it is 10.",
+            "RATIO-8.01/s3": "You divided both numbers by 10: 50 ÷ 10 = 5 and 240 ÷ 10 = 24.",
+            "RATIO-8.01/s4": "You checked 5 and 24 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 5,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 24,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "5 and 24",
+            "display_sup": "5 and 24"
+          },
+          "accepted": [
+            [
+              "5",
+              "5.0",
+              "+5",
+              "5.00"
+            ],
+            [
+              "24",
+              "24.0",
+              "+24",
+              "24.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 25,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "25 and 2",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 4",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 10,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 48,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "10 and 48",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q05",
+      "nodeId": "RATIO-8.01",
+      "band": "standard",
+      "templateId": "RATIO-8.01/t-std-large",
+      "kind": "plain",
+      "wording": "Reduce a ratio to its lowest terms",
+      "context": null,
+      "params": {
+        "x": 11,
+        "y": 16,
+        "g": 24
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Reduce the ratio 264 : 384 to its lowest terms. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s2": "You found the GCD of 264 and 384: it is 24.",
+            "RATIO-8.01/s3": "You divided both numbers by 24: 264 ÷ 24 = 11 and 384 ÷ 24 = 16.",
+            "RATIO-8.01/s4": "You checked 11 and 16 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 11,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 16,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "11 and 16",
+            "display_sup": "11 and 16"
+          },
+          "accepted": [
+            [
+              "11",
+              "11.0",
+              "+11",
+              "11.00"
+            ],
+            [
+              "16",
+              "16.0",
+              "+16",
+              "16.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 22,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 32,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "22 and 32",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 132,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 192,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "132 and 192",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 384,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 264,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "384 and 264",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q06",
+      "nodeId": "RATIO-8.01",
+      "band": "standard",
+      "templateId": "RATIO-8.01/t-std-table",
+      "kind": "word",
+      "wording": "Metres and centimetres in one ratio",
+      "context": "table-top",
+      "params": {
+        "cm": 150,
+        "m": 4,
+        "who": "John"
+      },
+      "stem": "Imagine John measures a table top: it is 150 cm long and 4 m wide.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the length to the width as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s1": "You wrote 4 m as 400 cm before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 150 and 400: it is 50.",
+            "RATIO-8.01/s3": "You divided both numbers by 50: 150 ÷ 50 = 3 and 400 ÷ 50 = 8.",
+            "RATIO-8.01/s4": "You checked 3 and 8 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "3 and 8",
+            "display_sup": "3 and 8"
+          },
+          "accepted": [
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 75,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "75 and 2",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 15,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 4,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "15 and 4",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 16",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q07",
+      "nodeId": "RATIO-8.01",
+      "band": "standard",
+      "templateId": "RATIO-8.01/t-std-frame",
+      "kind": "word",
+      "wording": "Millimetres and centimetres in one ratio",
+      "context": "photo-frame",
+      "params": {
+        "mm": 160,
+        "cm": 7,
+        "who": "James"
+      },
+      "stem": "Imagine James has a photo that is 160 mm tall and 7 cm wide.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the height to the width as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s1": "You wrote 7 cm as 70 mm before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 160 and 70: it is 10.",
+            "RATIO-8.01/s3": "You divided both numbers by 10: 160 ÷ 10 = 16 and 70 ÷ 10 = 7.",
+            "RATIO-8.01/s4": "You checked 16 and 7 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 16,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 7,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "16 and 7",
+            "display_sup": "16 and 7"
+          },
+          "accepted": [
+            [
+              "16",
+              "16.0",
+              "+16",
+              "16.00"
+            ],
+            [
+              "7",
+              "7.0",
+              "+7",
+              "7.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 160,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 7,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "160 and 7",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 35,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 35",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 32,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 14,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "32 and 14",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q08",
+      "nodeId": "RATIO-8.01",
+      "band": "standard",
+      "templateId": "RATIO-8.01/t-std-triple-large",
+      "kind": "plain",
+      "wording": "Three amounts reduced to simplest form",
+      "context": null,
+      "params": {
+        "t": [
+          3,
+          4,
+          8
+        ],
+        "g": 24
+      },
+      "stem": null,
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write 72 : 96 : 192 as a ratio in its simplest form. Type the three numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s2": "You found the GCD of the three numbers: it is 24.",
+            "RATIO-8.01/s3": "You divided all three numbers by 24 and got 3, 4, 8.",
+            "RATIO-8.01/s4": "You checked 3, 4, 8 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 3,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "3 and 4 and 8",
+            "display_sup": "3 and 4 and 8"
+          },
+          "accepted": [
+            [
+              "3",
+              "3.0",
+              "+3",
+              "3.00"
+            ],
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 8 and 16",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 36,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 48,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 96,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "36 and 48 and 96",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 192,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 96,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 72,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "192 and 96 and 72",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q09",
+      "nodeId": "RATIO-8.01",
+      "band": "standard",
+      "templateId": "RATIO-8.01/t-std-litres",
+      "kind": "word",
+      "wording": "Litres and millilitres in one ratio",
+      "context": "squash-and-water",
+      "params": {
+        "ml": 1200,
+        "l": 5,
+        "who": [
+          "Joseph",
+          "Mary"
+        ]
+      },
+      "stem": "Imagine Joseph mixes 1200 ml of squash with 5 litres of water for Mary.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Write the squash to the water as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "why": {
+            "RATIO-8.01/s1": "You wrote 5 litres as 5000 ml before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 1200 and 5000: it is 200.",
+            "RATIO-8.01/s3": "You divided both numbers by 200: 1200 ÷ 200 = 6 and 5000 ÷ 200 = 25.",
+            "RATIO-8.01/s4": "You checked 6 and 25 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 6,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 25,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "6 and 25",
+            "display_sup": "6 and 25"
+          },
+          "accepted": [
+            [
+              "6",
+              "6.0",
+              "+6",
+              "6.00"
+            ],
+            [
+              "25",
+              "25.0",
+              "+25",
+              "25.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 240,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "240 and 1",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "12 and 5",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 12,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 50,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "12 and 50",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.01/q10",
+      "nodeId": "RATIO-8.01",
+      "band": "exam",
+      "templateId": "RATIO-8.01/t-exam-jug",
+      "kind": "word",
+      "wording": "Mixed units, then the ratio the other way round",
+      "context": "jug-of-juice",
+      "params": {
+        "l": 3,
+        "ml": 250,
+        "who": "Faith"
+      },
+      "stem": "Imagine Faith mixes 3 litres of juice with 250 ml of water in a jug.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write juice : water in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s1": "You wrote 3 litres as 3000 ml first, so it was 3000 : 250.",
+            "RATIO-8.01/s2": "You found the GCD of 3000 and 250: it is 250.",
+            "RATIO-8.01/s3": "You divided both numbers by 250: 3000 ÷ 250 = 12 and 250 ÷ 250 = 1.",
+            "RATIO-8.01/s4": "You checked 12 and 1 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 12,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "12 and 1",
+            "display_sup": "12 and 1"
+          },
+          "accepted": [
+            [
+              "12",
+              "12.0",
+              "+12",
+              "12.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and 250",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 5",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 24,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "24 and 2",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Write water : juice in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s1": "You kept water first, so it was 250 : 3000.",
+            "RATIO-8.01/s2": "You found the GCD of 250 and 3000: it is 250.",
+            "RATIO-8.01/s3": "You divided both numbers by 250: 250 ÷ 250 = 1 and 3000 ÷ 250 = 12.",
+            "RATIO-8.01/s4": "You checked 1 and 12 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 12,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "1 and 12",
+            "display_sup": "1 and 12"
+          },
+          "accepted": [
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "12",
+              "12.0",
+              "+12",
+              "12.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3000,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3000 and 250",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 24,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 24",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 125,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1500,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "125 and 1500",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.01/q11",
+      "nodeId": "RATIO-8.01",
+      "band": "exam",
+      "templateId": "RATIO-8.01/t-exam-sacks",
+      "kind": "word",
+      "wording": "Grams and kilograms, both orders",
+      "context": "sacks-in-a-store",
+      "params": {
+        "g": 750,
+        "kg": 3,
+        "who": [
+          "Joseph",
+          "James"
+        ]
+      },
+      "stem": "Imagine Joseph stores 750 g of maize and 3 kg of beans for James.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s1": "You wrote 3 kg as 3000 g before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 750 and 3000: it is 750.",
+            "RATIO-8.01/s3": "You divided both numbers by 750: 750 ÷ 750 = 1 and 3000 ÷ 750 = 4.",
+            "RATIO-8.01/s4": "You checked 1 and 4 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "1 and 4",
+            "display_sup": "1 and 4"
+          },
+          "accepted": [
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "250 and 1",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "5 and 2",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 8",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s1": "You put the beans first this time: 3000 g to 750 g.",
+            "RATIO-8.01/s2": "You found the GCD of 3000 and 750: it is 750.",
+            "RATIO-8.01/s3": "You divided both numbers by 750: 3000 ÷ 750 = 4 and 750 ÷ 750 = 1.",
+            "RATIO-8.01/s4": "You checked 4 and 1 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 4,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "4 and 1",
+            "display_sup": "4 and 1"
+          },
+          "accepted": [
+            [
+              "4",
+              "4.0",
+              "+4",
+              "4.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 750,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 3000,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "750 and 3000",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 8,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "8 and 2",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1500,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 375,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1500 and 375",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.01/q12",
+      "nodeId": "RATIO-8.01",
+      "band": "exam",
+      "templateId": "RATIO-8.01/t-exam-hours",
+      "kind": "word",
+      "wording": "Minutes and hours, then swapped",
+      "context": "two-rooms-to-clean",
+      "params": {
+        "m": 30,
+        "h": 5,
+        "who": "Faith"
+      },
+      "stem": "Faith cleans one room in 30 minutes and washes the windows in 5 hours.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s1": "You wrote 5 hours as 300 minutes before dividing.",
+            "RATIO-8.01/s2": "You found the GCD of 30 and 300: it is 30.",
+            "RATIO-8.01/s3": "You divided both numbers by 30: 30 ÷ 30 = 1 and 300 ÷ 30 = 10.",
+            "RATIO-8.01/s4": "You checked 1 and 10 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 10,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "1 and 10",
+            "display_sup": "1 and 10"
+          },
+          "accepted": [
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "10",
+              "10.0",
+              "+10",
+              "10.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 6,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "6 and 1",
+              "mistakeId": "RATIO-8.01/m1",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 3,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 5,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "3 and 5",
+              "mistakeId": "RATIO-8.01/m2",
+              "reveals": [
+                "ROOT-grams-and-kilograms"
+              ],
+              "failingStep": "RATIO-8.01/s1"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 20",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s1": "You put the window time first this time: 300 minutes to 30 minutes.",
+            "RATIO-8.01/s2": "You found the GCD of 300 and 30: it is 30.",
+            "RATIO-8.01/s3": "You divided both numbers by 30: 300 ÷ 30 = 10 and 30 ÷ 30 = 1.",
+            "RATIO-8.01/s4": "You checked 10 and 1 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 10,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "10 and 1",
+            "display_sup": "10 and 1"
+          },
+          "accepted": [
+            [
+              "10",
+              "10.0",
+              "+10",
+              "10.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 30,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 300,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "30 and 300",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 20,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "20 and 2",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 150,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 15,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "150 and 15",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.01/q13",
+      "nodeId": "RATIO-8.01",
+      "band": "exam",
+      "templateId": "RATIO-8.01/t-exam-three",
+      "kind": "word",
+      "wording": "Three amounts, two units, both orders",
+      "context": "party-drinks",
+      "params": {
+        "l": 2,
+        "ml": 250,
+        "extra": 250,
+        "who": [
+          "Esther",
+          "Daniel"
+        ]
+      },
+      "stem": "Imagine Esther mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Daniel.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Write juice : water : lemon in its simplest form. Type the three numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s2": "You found the GCD of the three numbers: it is 250.",
+            "RATIO-8.01/s3": "You divided all three numbers by 250 and got 8, 1, 1.",
+            "RATIO-8.01/s4": "You checked 8, 1, 1 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "8 and 1 and 1",
+            "display_sup": "8 and 1 and 1"
+          },
+          "accepted": [
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "16 and 2 and 2",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 1000,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 125,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 125,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "1000 and 125 and 125",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2000,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "250 and 250 and 2000",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Now write lemon : water : juice in its simplest form. Type the three numbers in order, one in each box.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.01/s2": "You found the GCD of the three numbers: it is 250.",
+            "RATIO-8.01/s3": "You divided all three numbers by 250 and got 1, 1, 8.",
+            "RATIO-8.01/s4": "You checked 1, 1, 8 share no factor except 1."
+          },
+          "answer": {
+            "value": {
+              "t": "list",
+              "items": [
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 1,
+                  "d": 1
+                },
+                {
+                  "t": "rat",
+                  "n": 8,
+                  "d": 1
+                }
+              ]
+            },
+            "display": "1 and 1 and 8",
+            "display_sup": "1 and 1 and 8"
+          },
+          "accepted": [
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "1",
+              "1.0",
+              "+1",
+              "1.00"
+            ],
+            [
+              "8",
+              "8.0",
+              "+8",
+              "8.00"
+            ]
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2000,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 250,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2000 and 250 and 250",
+              "mistakeId": "RATIO-8.01/m5",
+              "reveals": [
+                "RATIO-8.01"
+              ],
+              "failingStep": "RATIO-8.01/s3"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 2,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 16,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "2 and 2 and 16",
+              "mistakeId": "RATIO-8.01/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s2"
+            },
+            {
+              "value": {
+                "t": "list",
+                "items": [
+                  {
+                    "t": "rat",
+                    "n": 125,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 125,
+                    "d": 1
+                  },
+                  {
+                    "t": "rat",
+                    "n": 1000,
+                    "d": 1
+                  }
+                ]
+              },
+              "display": "125 and 125 and 1000",
+              "mistakeId": "RATIO-8.01/m4",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "RATIO-8.01/s4"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

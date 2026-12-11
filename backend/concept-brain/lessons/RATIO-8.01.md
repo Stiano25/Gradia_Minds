@@ -25,7 +25,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.1 · Hard prere
 4. Check: gcd of 6 and 5 is 1. And 6 : 5 means the length is a bit more than the width, as the picture shows.
 
 ## You do (check) — typed
-**Write 600 g : 2 kg as a ratio in simplest form.** Answer: **3:10** (2 kg = 2000 g, 600 : 2000, GCD 200). Accept "3:10" or "3 : 10" only.
+**Write 600 g : 2 kg as a ratio in simplest form. Type the two numbers in order, one in each box.** Answer: **3 and 10** (2 kg = 2000 g, 600 : 2000, GCD 200). Accept the two numbers in that order.
 - Right with no help → skip to You do rounds.
 - Wrong → show the step table above, highlight the failing step from the mistake map, go to We do.
 

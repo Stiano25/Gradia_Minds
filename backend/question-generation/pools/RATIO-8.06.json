@@ -1,0 +1,1297 @@
+{
+  "nodeId": "RATIO-8.06",
+  "seed": 2473505563,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.06/s1",
+    "RATIO-8.06/s2",
+    "RATIO-8.06/s3",
+    "RATIO-8.06/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.06/m1",
+      "did": "flipped the fraction, multiplying by old/new",
+      "step": "RATIO-8.06/s2",
+      "reveals": [
+        "RATIO-8.06"
+      ],
+      "feedback": "It says increase. Is the answer bigger than the old amount? Put the new number on top of the fraction."
+    },
+    {
+      "id": "RATIO-8.06/m2",
+      "did": "shared the amount out in the ratio and took the first share",
+      "step": "RATIO-8.06/s1",
+      "reveals": [
+        "RATIO-8.05"
+      ],
+      "feedback": "Here the ratio compares new with old. The amount is not being shared out between people."
+    },
+    {
+      "id": "RATIO-8.06/m3",
+      "did": "multiplied by the new number and forgot to divide by the old one",
+      "step": "RATIO-8.06/s3",
+      "reveals": [
+        "RATIO-8.06"
+      ],
+      "feedback": "New/old means divide by the old number and multiply by the new one. Is that a sensible size for the answer?"
+    },
+    {
+      "id": "RATIO-8.06/m4",
+      "did": "divided by the old number and forgot to multiply by the new one",
+      "step": "RATIO-8.06/s3",
+      "reveals": [
+        "FRAC-7.04"
+      ],
+      "feedback": "That is only one part. The new amount has as many parts as the first number of the ratio."
+    },
+    {
+      "id": "RATIO-8.06/m5",
+      "did": "gave the increase or the reduction instead of the new amount",
+      "step": "RATIO-8.06/s4",
+      "reveals": [
+        "RATIO-8.06"
+      ],
+      "feedback": "The question asks for the new amount after the change, not the size of the change."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.06/q01",
+      "nodeId": "RATIO-8.06",
+      "band": "easy",
+      "templateId": "RATIO-8.06/t-easy-increase",
+      "kind": "word",
+      "wording": "Increase in a ratio",
+      "context": "plain-increase",
+      "params": {
+        "a": 5,
+        "b": 4,
+        "qty": 160
+      },
+      "stem": "Increase 160 in the ratio 5 : 4.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the new amount? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
+            "RATIO-8.06/s3": "You multiplied 160 by 5/4: 160 ÷ 4 = 40, then 40 × 5 = 200.",
+            "RATIO-8.06/s4": "You checked that 200 is bigger than 160, and 200 ÷ 160 = 5/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 200,
+              "d": 1
+            },
+            "display": "200",
+            "display_sup": "200"
+          },
+          "accepted": [
+            "200",
+            "200.0",
+            "+200",
+            "200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 128,
+                "d": 1
+              },
+              "display": "128",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 800,
+                "d": 1
+              },
+              "display": "800",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q02",
+      "nodeId": "RATIO-8.06",
+      "band": "easy",
+      "templateId": "RATIO-8.06/t-easy-decrease",
+      "kind": "word",
+      "wording": "Decrease in a ratio",
+      "context": "plain-decrease",
+      "params": {
+        "a": 3,
+        "b": 5,
+        "qty": 90
+      },
+      "stem": "Decrease 90 in the ratio 3 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the new amount? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 5.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/5.",
+            "RATIO-8.06/s3": "You multiplied 90 by 3/5: 90 ÷ 5 = 18, then 18 × 3 = 54.",
+            "RATIO-8.06/s4": "You checked that 54 is smaller than 90, and 54 ÷ 90 = 3/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 54,
+              "d": 1
+            },
+            "display": "54",
+            "display_sup": "54"
+          },
+          "accepted": [
+            "54",
+            "54.0",
+            "+54",
+            "54.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q03",
+      "nodeId": "RATIO-8.06",
+      "band": "easy",
+      "templateId": "RATIO-8.06/t-easy-bags",
+      "kind": "word",
+      "wording": "Harvest after a good season",
+      "context": "maize-harvest-two-seasons",
+      "params": {
+        "a": 3,
+        "b": 2,
+        "qty": 30
+      },
+      "stem": "Imagine a farmer harvested 30 bags of maize last year. This year the harvest increases in the ratio 3 : 2.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many bags did the farmer harvest this year? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
+            "RATIO-8.06/s3": "You multiplied 30 by 3/2: 30 ÷ 2 = 15, then 15 × 3 = 45.",
+            "RATIO-8.06/s4": "You checked that 45 is bigger than 30, and 45 ÷ 30 = 3/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 45,
+              "d": 1
+            },
+            "display": "45",
+            "display_sup": "45"
+          },
+          "accepted": [
+            "45",
+            "45.0",
+            "+45",
+            "45.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-8.06/m2",
+              "reveals": [
+                "RATIO-8.05"
+              ],
+              "failingStep": "RATIO-8.06/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q04",
+      "nodeId": "RATIO-8.06",
+      "band": "easy",
+      "templateId": "RATIO-8.06/t-easy-shoes",
+      "kind": "word",
+      "wording": "Price after a reduction",
+      "context": "shoes-in-a-sale",
+      "params": {
+        "a": 5,
+        "b": 11,
+        "qty": 110
+      },
+      "stem": "Imagine a pair of shoes costs KSh 110. The price is reduced in the ratio 5 : 11.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "What is the new price? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 11.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/11.",
+            "RATIO-8.06/s3": "You multiplied 110 by 5/11: 110 ÷ 11 = 10, then 10 × 5 = 50.",
+            "RATIO-8.06/s4": "You checked that 50 is smaller than 110, and 50 ÷ 110 = 5/11."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 50,
+              "d": 1
+            },
+            "display": "50",
+            "display_sup": "50"
+          },
+          "accepted": [
+            "50",
+            "50.0",
+            "+50",
+            "50.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 550,
+                "d": 1
+              },
+              "display": "550",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q05",
+      "nodeId": "RATIO-8.06",
+      "band": "standard",
+      "templateId": "RATIO-8.06/t-std-ratio-of",
+      "kind": "word",
+      "wording": "Ratio of new to old",
+      "context": "radio-price-two-seasons",
+      "params": {
+        "a": 5,
+        "b": 2,
+        "qty": 80
+      },
+      "stem": "Imagine a radio cost KSh 80. The ratio of the new price to the old price is 5 : 2.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the new price. Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 2.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/2.",
+            "RATIO-8.06/s3": "You multiplied 80 by 5/2: 80 ÷ 2 = 40, then 40 × 5 = 200.",
+            "RATIO-8.06/s4": "You checked that 200 is bigger than 80, and 200 ÷ 80 = 5/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 200,
+              "d": 1
+            },
+            "display": "200",
+            "display_sup": "200"
+          },
+          "accepted": [
+            "200",
+            "200.0",
+            "+200",
+            "200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 400,
+                "d": 1
+              },
+              "display": "400",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q06",
+      "nodeId": "RATIO-8.06",
+      "band": "standard",
+      "templateId": "RATIO-8.06/t-std-roll",
+      "kind": "word",
+      "wording": "School roll growing",
+      "context": "school-roll-next-year",
+      "params": {
+        "a": 6,
+        "b": 5,
+        "qty": 420
+      },
+      "stem": "Imagine the roll of a school is 420 learners. It grows in the ratio 6 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many learners will the school have now? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
+            "RATIO-8.06/s3": "You multiplied 420 by 6/5: 420 ÷ 5 = 84, then 84 × 6 = 504.",
+            "RATIO-8.06/s4": "You checked that 504 is bigger than 420, and 504 ÷ 420 = 6/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 504,
+              "d": 1
+            },
+            "display": "504",
+            "display_sup": "504"
+          },
+          "accepted": [
+            "504",
+            "504.0",
+            "+504",
+            "504.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2520,
+                "d": 1
+              },
+              "display": "2520",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 84,
+                "d": 1
+              },
+              "display": "84",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 350,
+                "d": 1
+              },
+              "display": "350",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q07",
+      "nodeId": "RATIO-8.06",
+      "band": "standard",
+      "templateId": "RATIO-8.06/t-std-photo",
+      "kind": "word",
+      "wording": "Photo enlarged",
+      "context": "photo-enlarged",
+      "params": {
+        "a": 3,
+        "b": 2,
+        "qty": 12
+      },
+      "stem": "Imagine a photo is 12 cm wide. It is enlarged in the ratio 3 : 2.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How wide is the new photo? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 2.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/2.",
+            "RATIO-8.06/s3": "You multiplied 12 by 3/2: 12 ÷ 2 = 6, then 6 × 3 = 18.",
+            "RATIO-8.06/s4": "You checked that 18 is bigger than 12, and 18 ÷ 12 = 3/2."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 18,
+              "d": 1
+            },
+            "display": "18",
+            "display_sup": "18"
+          },
+          "accepted": [
+            "18",
+            "18.0",
+            "+18",
+            "18.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q08",
+      "nodeId": "RATIO-8.06",
+      "band": "standard",
+      "templateId": "RATIO-8.06/t-std-fare",
+      "kind": "word",
+      "wording": "Bus fare going up",
+      "context": "bus-fare-increased",
+      "params": {
+        "a": 5,
+        "b": 4,
+        "qty": 160
+      },
+      "stem": "Imagine the fare from town to the market is KSh 160. It is increased in the ratio 5 : 4.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the new fare. Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 4.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/4.",
+            "RATIO-8.06/s3": "You multiplied 160 by 5/4: 160 ÷ 4 = 40, then 40 × 5 = 200.",
+            "RATIO-8.06/s4": "You checked that 200 is bigger than 160, and 200 ÷ 160 = 5/4."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 200,
+              "d": 1
+            },
+            "display": "200",
+            "display_sup": "200"
+          },
+          "accepted": [
+            "200",
+            "200.0",
+            "+200",
+            "200.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 128,
+                "d": 1
+              },
+              "display": "128",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 800,
+                "d": 1
+              },
+              "display": "800",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q09",
+      "nodeId": "RATIO-8.06",
+      "band": "standard",
+      "templateId": "RATIO-8.06/t-std-recipe",
+      "kind": "word",
+      "wording": "Recipe scaled up",
+      "context": "recipe-for-more-guests",
+      "params": {
+        "a": 4,
+        "b": 3,
+        "qty": 120
+      },
+      "stem": "Imagine a recipe serves 120 guests. It is scaled up in the ratio 4 : 3.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many guests will it serve now? Type the number only.",
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 4 and old = 3.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 4/3.",
+            "RATIO-8.06/s3": "You multiplied 120 by 4/3: 120 ÷ 3 = 40, then 40 × 4 = 160.",
+            "RATIO-8.06/s4": "You checked that 160 is bigger than 120, and 160 ÷ 120 = 4/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 160,
+              "d": 1
+            },
+            "display": "160",
+            "display_sup": "160"
+          },
+          "accepted": [
+            "160",
+            "160.0",
+            "+160",
+            "160.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 480,
+                "d": 1
+              },
+              "display": "480",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.06/q10",
+      "nodeId": "RATIO-8.06",
+      "band": "exam",
+      "templateId": "RATIO-8.06/t-exam-harvest",
+      "kind": "word",
+      "wording": "Exam: harvest up, then down",
+      "context": "maize-harvest-three-seasons",
+      "params": {
+        "first": {
+          "a": 7,
+          "b": 5,
+          "qty": 210
+        },
+        "second": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "stem": "Imagine a farmer harvested 210 bags of maize last year.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "This year the harvest increases in the ratio 7 : 5. Find the harvest this year. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 7 and old = 5.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 7/5.",
+            "RATIO-8.06/s3": "You multiplied 210 by 7/5: 210 ÷ 5 = 42, then 42 × 7 = 294.",
+            "RATIO-8.06/s4": "You checked that 294 is bigger than 210, and 294 ÷ 210 = 7/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 294,
+              "d": 1
+            },
+            "display": "294",
+            "display_sup": "294"
+          },
+          "accepted": [
+            "294",
+            "294.0",
+            "+294",
+            "294.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1470,
+                "d": 1
+              },
+              "display": "1470",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 42,
+                "d": 1
+              },
+              "display": "42",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 84,
+                "d": 1
+              },
+              "display": "84",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Next year the harvest in (a) decreases in the ratio 2 : 3. Find the harvest next year. Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 3.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/3.",
+            "RATIO-8.06/s3": "You multiplied 294 by 2/3: 294 ÷ 3 = 98, then 98 × 2 = 196.",
+            "RATIO-8.06/s4": "You checked that 196 is smaller than 294, and 196 ÷ 294 = 2/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 196,
+              "d": 1
+            },
+            "display": "196",
+            "display_sup": "196"
+          },
+          "accepted": [
+            "196",
+            "196.0",
+            "+196",
+            "196.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 98,
+                "d": 1
+              },
+              "display": "98",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 441,
+                "d": 1
+              },
+              "display": "441",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 588,
+                "d": 1
+              },
+              "display": "588",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.06/q11",
+      "nodeId": "RATIO-8.06",
+      "band": "exam",
+      "templateId": "RATIO-8.06/t-exam-phone",
+      "kind": "word",
+      "wording": "Exam: price cut twice",
+      "context": "phone-price-cut-twice",
+      "params": {
+        "first": {
+          "a": 3,
+          "b": 5,
+          "qty": 8910
+        },
+        "second": {
+          "a": 2,
+          "b": 3
+        }
+      },
+      "stem": "Imagine a phone costs KSh 8,910.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "The price is reduced in the ratio 3 : 5. Find the new price. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 3 and old = 5.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 3/5.",
+            "RATIO-8.06/s3": "You multiplied 8910 by 3/5: 8910 ÷ 5 = 1782, then 1782 × 3 = 5346.",
+            "RATIO-8.06/s4": "You checked that 5346 is smaller than 8910, and 5346 ÷ 8910 = 3/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5346,
+              "d": 1
+            },
+            "display": "5346",
+            "display_sup": "5346"
+          },
+          "accepted": [
+            "5346",
+            "5346.0",
+            "+5346",
+            "5346.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1782,
+                "d": 1
+              },
+              "display": "1782",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3564,
+                "d": 1
+              },
+              "display": "3564",
+              "mistakeId": "RATIO-8.06/m5",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14850,
+                "d": 1
+              },
+              "display": "14850",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "The price in (a) is then reduced again in the ratio 2 : 3. Find the final price. Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 2 and old = 3.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 2/3.",
+            "RATIO-8.06/s3": "You multiplied 5346 by 2/3: 5346 ÷ 3 = 1782, then 1782 × 2 = 3564.",
+            "RATIO-8.06/s4": "You checked that 3564 is smaller than 5346, and 3564 ÷ 5346 = 2/3."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3564,
+              "d": 1
+            },
+            "display": "3564",
+            "display_sup": "3564"
+          },
+          "accepted": [
+            "3564",
+            "3564.0",
+            "+3564",
+            "3564.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10692,
+                "d": 1
+              },
+              "display": "10692",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1782,
+                "d": 1
+              },
+              "display": "1782",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8019,
+                "d": 1
+              },
+              "display": "8019",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    },
+    {
+      "id": "RATIO-8.06/q12",
+      "nodeId": "RATIO-8.06",
+      "band": "exam",
+      "templateId": "RATIO-8.06/t-exam-battery",
+      "kind": "word",
+      "wording": "Exam: battery pack upgraded",
+      "context": "solar-battery-upgraded",
+      "params": {
+        "a": 6,
+        "b": 5,
+        "qty": 150
+      },
+      "stem": "Imagine a solar battery pack stores 150 units of charge. A new pack stores the same charge increased in the ratio 6 : 5.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many units of charge does the new pack store? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 6 and old = 5.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 6/5.",
+            "RATIO-8.06/s3": "You multiplied 150 by 6/5: 150 ÷ 5 = 30, then 30 × 6 = 180.",
+            "RATIO-8.06/s4": "You checked that 180 is bigger than 150, and 180 ÷ 150 = 6/5."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 180,
+              "d": 1
+            },
+            "display": "180",
+            "display_sup": "180"
+          },
+          "accepted": [
+            "180",
+            "180.0",
+            "+180",
+            "180.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 900,
+                "d": 1
+              },
+              "display": "900",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 125,
+                "d": 1
+              },
+              "display": "125",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    },
+    {
+      "id": "RATIO-8.06/q13",
+      "nodeId": "RATIO-8.06",
+      "band": "exam",
+      "templateId": "RATIO-8.06/t-exam-tank",
+      "kind": "word",
+      "wording": "Exam: water tank made smaller",
+      "context": "water-tank-capacity",
+      "params": {
+        "a": 5,
+        "b": 6,
+        "qty": 150
+      },
+      "stem": "Imagine a water tank holds 150 litres. A smaller tank holds that amount reduced in the ratio 5 : 6.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many litres does the smaller tank hold? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.06/s1": "You read the ratio as new : old, so new = 5 and old = 6.",
+            "RATIO-8.06/s2": "You wrote the multiplier as the fraction 5/6.",
+            "RATIO-8.06/s3": "You multiplied 150 by 5/6: 150 ÷ 6 = 25, then 25 × 5 = 125.",
+            "RATIO-8.06/s4": "You checked that 125 is smaller than 150, and 125 ÷ 150 = 5/6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 125,
+              "d": 1
+            },
+            "display": "125",
+            "display_sup": "125"
+          },
+          "accepted": [
+            "125",
+            "125.0",
+            "+125",
+            "125.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 750,
+                "d": 1
+              },
+              "display": "750",
+              "mistakeId": "RATIO-8.06/m3",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-8.06/m4",
+              "reveals": [
+                "FRAC-7.04"
+              ],
+              "failingStep": "RATIO-8.06/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 180,
+                "d": 1
+              },
+              "display": "180",
+              "mistakeId": "RATIO-8.06/m1",
+              "reveals": [
+                "RATIO-8.06"
+              ],
+              "failingStep": "RATIO-8.06/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 2
+    }
+  ]
+}

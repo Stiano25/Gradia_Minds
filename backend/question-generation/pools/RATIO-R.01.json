@@ -1,0 +1,1536 @@
+{
+  "nodeId": "RATIO-R.01",
+  "seed": 2018870804,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 3
+  },
+  "steps": [
+    "RATIO-R.01/s1",
+    "RATIO-R.01/s2",
+    "RATIO-R.01/s3",
+    "RATIO-R.01/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-R.01/m1",
+      "did": "multiplied the amount by the percentage number and never divided by 100",
+      "step": "RATIO-R.01/s1",
+      "reveals": [
+        "RATIO-R.01"
+      ],
+      "feedback": "A part cannot be bigger than the whole. 30% means 30 out of every 100, so divide by 100 as well."
+    },
+    {
+      "id": "RATIO-R.01/m2",
+      "did": "wrote the percentage as 0.0p instead of p/100, so the answer came out ten times too small",
+      "step": "RATIO-R.01/s1",
+      "reveals": [
+        "ROOT-decimals-to-hundredths"
+      ],
+      "feedback": "30% is 30/100 = 0.30, not 0.03. One tenth of the amount is already bigger than your answer."
+    },
+    {
+      "id": "RATIO-R.01/m3",
+      "did": "divided by the bottom number and stopped, forgetting to multiply by the top number",
+      "step": "RATIO-R.01/s3",
+      "reveals": [
+        "ROOT-fraction-of-a-quantity"
+      ],
+      "feedback": "Dividing by the bottom number gives one part out of a hundred. You need the top number of those parts."
+    },
+    {
+      "id": "RATIO-R.01/m4",
+      "did": "took the percentage number away from the amount instead of taking a share of it",
+      "step": "RATIO-R.01/s1",
+      "reveals": [
+        "ROOT-fraction-of-a-quantity"
+      ],
+      "feedback": "A percentage of an amount is a share of it, not the amount minus the percentage number. 30% means 30 out of every 100."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-R.01/q01",
+      "nodeId": "RATIO-R.01",
+      "band": "easy",
+      "templateId": "RATIO-R.01/t-easy-grade7",
+      "kind": "word",
+      "wording": "Learners in one grade",
+      "context": "learners-in-one-grade",
+      "params": {
+        "p": 50,
+        "t": 52,
+        "q": 104
+      },
+      "stem": "A school has 104 learners. 50% of them are in Grade 7.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many of the learners are in Grade 7? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 104 ÷ 2 = 52.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 2 is the whole answer: 52.",
+            "RATIO-R.01/s4": "You checked it the other way: 104 × 50 ÷ 100 = 52, a part of 104 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 52,
+              "d": 1
+            },
+            "display": "52",
+            "display_sup": "52"
+          },
+          "accepted": [
+            "52",
+            "52.0",
+            "+52",
+            "52.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5200,
+                "d": 1
+              },
+              "display": "5200",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 5
+              },
+              "display": "5.2",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 1
+              },
+              "display": "26",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q02",
+      "nodeId": "RATIO-R.01",
+      "band": "easy",
+      "templateId": "RATIO-R.01/t-easy-walk",
+      "kind": "word",
+      "wording": "Learners who walk to school",
+      "context": "learners-who-walk-to-school",
+      "params": {
+        "p": 50,
+        "t": 22,
+        "q": 44
+      },
+      "stem": "Of the 44 learners at a school, 50% walk to school.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many of the learners walk to school? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 44 ÷ 2 = 22.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 2 is the whole answer: 22.",
+            "RATIO-R.01/s4": "You checked it the other way: 44 × 50 ÷ 100 = 22, a part of 44 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 22,
+              "d": 1
+            },
+            "display": "22",
+            "display_sup": "22"
+          },
+          "accepted": [
+            "22",
+            "22.0",
+            "+22",
+            "22.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2200,
+                "d": 1
+              },
+              "display": "2200",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 5
+              },
+              "display": "2.2",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q03",
+      "nodeId": "RATIO-R.01",
+      "band": "easy",
+      "templateId": "RATIO-R.01/t-easy-mangoes",
+      "kind": "word",
+      "wording": "Ripe mangoes in a basket",
+      "context": "ripe-mangoes-in-a-basket",
+      "params": {
+        "p": 20,
+        "t": 10,
+        "q": 50
+      },
+      "stem": "A trader has 50 mangoes in a basket. 20% of them are ripe.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many of the mangoes are ripe? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 50 ÷ 5 = 10.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 5 is the whole answer: 10.",
+            "RATIO-R.01/s4": "You checked it the other way: 50 × 20 ÷ 100 = 10, a part of 50 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1000,
+                "d": 1
+              },
+              "display": "1000",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q04",
+      "nodeId": "RATIO-R.01",
+      "band": "easy",
+      "templateId": "RATIO-R.01/t-easy-shoes",
+      "kind": "word",
+      "wording": "A sale cut at the shoe shop",
+      "context": "shoes-in-a-sale",
+      "params": {
+        "p": 25,
+        "t": 118,
+        "q": 472
+      },
+      "stem": "Imagine a shop sells a pair of shoes for KSh 472. In a sale the price is cut by 25%.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many shillings is the cut? Type the number of shillings only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 25% as a fraction out of 100 and simplified it: 25/100 = 1/4.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 472 ÷ 4 = 118.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 4 is the whole answer: 118.",
+            "RATIO-R.01/s4": "You checked it the other way: 472 × 25 ÷ 100 = 118, a part of 472 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 118,
+              "d": 1
+            },
+            "display": "118",
+            "display_sup": "118"
+          },
+          "accepted": [
+            "118",
+            "118.0",
+            "+118",
+            "118.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 447,
+                "d": 1
+              },
+              "display": "447",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11800,
+                "d": 1
+              },
+              "display": "11800",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 59,
+                "d": 5
+              },
+              "display": "11.8",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q05",
+      "nodeId": "RATIO-R.01",
+      "band": "standard",
+      "templateId": "RATIO-R.01/t-std-maize",
+      "kind": "word",
+      "wording": "Spoilt bags of maize in a store",
+      "context": "spoilt-bags-of-maize",
+      "params": {
+        "p": 35,
+        "t": 11,
+        "q": 220
+      },
+      "stem": "A store holds 220 bags of maize. 35% of the bags are spoilt by rain.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many bags are spoilt? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 35% as a fraction out of 100 and simplified it: 35/100 = 7/20.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 220 ÷ 20 = 11.",
+            "RATIO-R.01/s3": "You multiplied by the top number: 11 × 7 = 77.",
+            "RATIO-R.01/s4": "You checked it the other way: 220 × 35 ÷ 100 = 77, a part of 220 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 77,
+              "d": 1
+            },
+            "display": "77",
+            "display_sup": "77"
+          },
+          "accepted": [
+            "77",
+            "77.0",
+            "+77",
+            "77.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 55,
+                "d": 1
+              },
+              "display": "55",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 110,
+                "d": 1
+              },
+              "display": "110",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 185,
+                "d": 1
+              },
+              "display": "185",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q06",
+      "nodeId": "RATIO-R.01",
+      "band": "standard",
+      "templateId": "RATIO-R.01/t-std-fare",
+      "kind": "word",
+      "wording": "A school card on the matatu",
+      "context": "matatu-fare-with-a-school-card",
+      "params": {
+        "p": 30,
+        "t": 18,
+        "q": 180
+      },
+      "stem": "Imagine a matatu charges KSh 180 for a trip to town. A learner with a school card pays 30% less.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many shillings does the learner save? Type the number of shillings only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 30% as a fraction out of 100 and simplified it: 30/100 = 3/10.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 180 ÷ 10 = 18.",
+            "RATIO-R.01/s3": "You multiplied by the top number: 18 × 3 = 54.",
+            "RATIO-R.01/s4": "You checked it the other way: 180 × 30 ÷ 100 = 54, a part of 180 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 54,
+              "d": 1
+            },
+            "display": "54",
+            "display_sup": "54"
+          },
+          "accepted": [
+            "54",
+            "54.0",
+            "+54",
+            "54.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5400,
+                "d": 1
+              },
+              "display": "5400",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 5
+              },
+              "display": "5.4",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q07",
+      "nodeId": "RATIO-R.01",
+      "band": "standard",
+      "templateId": "RATIO-R.01/t-std-bundle",
+      "kind": "word",
+      "wording": "A mobile data bundle",
+      "context": "a-mobile-data-bundle",
+      "params": {
+        "p": 65,
+        "t": 49,
+        "q": 980
+      },
+      "stem": "A phone bundle carries 980 MB of data. 65% of it is used on videos.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many megabytes are used on videos? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 65% as a fraction out of 100 and simplified it: 65/100 = 13/20.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 980 ÷ 20 = 49.",
+            "RATIO-R.01/s3": "You multiplied by the top number: 49 × 13 = 637.",
+            "RATIO-R.01/s4": "You checked it the other way: 980 × 65 ÷ 100 = 637, a part of 980 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 637,
+              "d": 1
+            },
+            "display": "637",
+            "display_sup": "637"
+          },
+          "accepted": [
+            "637",
+            "637.0",
+            "+637",
+            "637.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 1
+              },
+              "display": "49",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 98,
+                "d": 1
+              },
+              "display": "98",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 245,
+                "d": 1
+              },
+              "display": "245",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q08",
+      "nodeId": "RATIO-R.01",
+      "band": "standard",
+      "templateId": "RATIO-R.01/t-std-quiz",
+      "kind": "word",
+      "wording": "Marks in a class quiz",
+      "context": "marks-in-a-class-quiz",
+      "params": {
+        "p": 75,
+        "t": 12,
+        "q": 48
+      },
+      "stem": "A quiz is marked out of 48. A learner scores 75% of the marks.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many marks does the learner score? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 75% as a fraction out of 100 and simplified it: 75/100 = 3/4.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 48 ÷ 4 = 12.",
+            "RATIO-R.01/s3": "You multiplied by the top number: 12 × 3 = 36.",
+            "RATIO-R.01/s4": "You checked it the other way: 48 × 75 ÷ 100 = 36, a part of 48 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 36,
+              "d": 1
+            },
+            "display": "36",
+            "display_sup": "36"
+          },
+          "accepted": [
+            "36",
+            "36.0",
+            "+36",
+            "36.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3600,
+                "d": 1
+              },
+              "display": "3600",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q09",
+      "nodeId": "RATIO-R.01",
+      "band": "standard",
+      "templateId": "RATIO-R.01/t-std-two-shops",
+      "kind": "word",
+      "wording": "The same cut on two prices",
+      "context": "the-same-cut-on-two-prices",
+      "params": {
+        "p": 20,
+        "t": 39,
+        "q": 195,
+        "t2": 44,
+        "q2": 440
+      },
+      "stem": "Imagine a shop cuts every price in its sale by 20%.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "A jacket is marked KSh 195. How many shillings is cut from its price? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 195 ÷ 5 = 39.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 5 is the whole answer: 39.",
+            "RATIO-R.01/s4": "You checked it the other way: 195 × 20 ÷ 100 = 39, a part of 195 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 39,
+              "d": 1
+            },
+            "display": "39",
+            "display_sup": "39"
+          },
+          "accepted": [
+            "39",
+            "39.0",
+            "+39",
+            "39.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 175,
+                "d": 1
+              },
+              "display": "175",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3900,
+                "d": 1
+              },
+              "display": "3900",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 39,
+                "d": 10
+              },
+              "display": "3.9",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "A school bag is marked KSh 440. How many shillings is cut from its price? Type the number only.",
+          "why": {
+            "RATIO-R.01/s1": "You wrote 20% as a fraction out of 100 and simplified it: 20/100 = 1/5.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 440 ÷ 5 = 88.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 5 is the whole answer: 88.",
+            "RATIO-R.01/s4": "You checked it the other way: 440 × 20 ÷ 100 = 88, a part of 440 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 88,
+              "d": 1
+            },
+            "display": "88",
+            "display_sup": "88"
+          },
+          "accepted": [
+            "88",
+            "88.0",
+            "+88",
+            "88.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 110,
+                "d": 1
+              },
+              "display": "110",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 220,
+                "d": 1
+              },
+              "display": "220",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-R.01/q10",
+      "nodeId": "RATIO-R.01",
+      "band": "exam",
+      "templateId": "RATIO-R.01/t-exam-school",
+      "kind": "word",
+      "wording": "Grade 7 learners in a whole school",
+      "context": "grade-7-learners-in-a-whole-school",
+      "params": {
+        "p": 40,
+        "t": 26,
+        "q": 130,
+        "grade": 52,
+        "pb": 50,
+        "walk": 26,
+        "t2": 55,
+        "q2": 275
+      },
+      "stem": "A school has 130 learners. 40% of them are in Grade 7.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many learners are in Grade 7? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 130 ÷ 5 = 26.",
+            "RATIO-R.01/s3": "You multiplied by the top number: 26 × 2 = 52.",
+            "RATIO-R.01/s4": "You checked it the other way: 130 × 40 ÷ 100 = 52, a part of 130 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 52,
+              "d": 1
+            },
+            "display": "52",
+            "display_sup": "52"
+          },
+          "accepted": [
+            "52",
+            "52.0",
+            "+52",
+            "52.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5200,
+                "d": 1
+              },
+              "display": "5200",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 5
+              },
+              "display": "5.2",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 26,
+                "d": 1
+              },
+              "display": "26",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "50% of the Grade 7 learners walk to school. How many Grade 7 learners walk to school? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 50% as a fraction out of 100 and simplified it: 50/100 = 1/2.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 52 ÷ 2 = 26.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 2 is the whole answer: 26.",
+            "RATIO-R.01/s4": "You checked it the other way: 52 × 50 ÷ 100 = 26, a part of 52 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 26,
+              "d": 1
+            },
+            "display": "26",
+            "display_sup": "26"
+          },
+          "accepted": [
+            "26",
+            "26.0",
+            "+26",
+            "26.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2600,
+                "d": 1
+              },
+              "display": "2600",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 5
+              },
+              "display": "2.6",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Next year the school expects 275 learners, and 40% of them will be in Grade 7. How many learners will be in Grade 7 then? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 40% as a fraction out of 100 and simplified it: 40/100 = 2/5.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 275 ÷ 5 = 55.",
+            "RATIO-R.01/s3": "You multiplied by the top number: 55 × 2 = 110.",
+            "RATIO-R.01/s4": "You checked it the other way: 275 × 40 ÷ 100 = 110, a part of 275 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 110,
+              "d": 1
+            },
+            "display": "110",
+            "display_sup": "110"
+          },
+          "accepted": [
+            "110",
+            "110.0",
+            "+110",
+            "110.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 235,
+                "d": 1
+              },
+              "display": "235",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11000,
+                "d": 1
+              },
+              "display": "11000",
+              "mistakeId": "RATIO-R.01/m1",
+              "reveals": [
+                "RATIO-R.01"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 1
+              },
+              "display": "11",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-R.01/q11",
+      "nodeId": "RATIO-R.01",
+      "band": "exam",
+      "templateId": "RATIO-R.01/t-exam-sale",
+      "kind": "word",
+      "wording": "A radio in a sale",
+      "context": "a-radio-in-a-sale",
+      "params": {
+        "p": 10,
+        "t": 56,
+        "q": 560,
+        "t2": 30,
+        "q2": 300
+      },
+      "stem": "Imagine a shop sells a radio for KSh 560. In a sale the price is cut by 10%.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many shillings is the cut? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 560 ÷ 10 = 56.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 10 is the whole answer: 56.",
+            "RATIO-R.01/s4": "You checked it the other way: 560 × 10 ÷ 100 = 56, a part of 560 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 56,
+              "d": 1
+            },
+            "display": "56",
+            "display_sup": "56"
+          },
+          "accepted": [
+            "56",
+            "56.0",
+            "+56",
+            "56.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 140,
+                "d": 1
+              },
+              "display": "140",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 280,
+                "d": 1
+              },
+              "display": "280",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 550,
+                "d": 1
+              },
+              "display": "550",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "What is the price of the radio in the sale? Type the number of shillings only.",
+          "marks": 2,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
+            "RATIO-R.01/s2": "You found the 10% share first: 560 ÷ 10 × 1 = 56.",
+            "RATIO-R.01/s3": "You took that share away from the whole: 560 − 56 = 504.",
+            "RATIO-R.01/s4": "You checked it back: 504 + 56 = 560, the whole amount."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 504,
+              "d": 1
+            },
+            "display": "504",
+            "display_sup": "504"
+          },
+          "accepted": [
+            "504",
+            "504.0",
+            "+504",
+            "504.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 559,
+                "d": 1
+              },
+              "display": "559",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 56,
+                "d": 1
+              },
+              "display": "56",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 550,
+                "d": 1
+              },
+              "display": "550",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "A smaller radio in the same shop is marked KSh 300. At the same cut of 10%, what does it cost in the sale? Type the number of shillings only.",
+          "marks": 2,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
+            "RATIO-R.01/s2": "You found the 10% share first: 300 ÷ 10 × 1 = 30.",
+            "RATIO-R.01/s3": "You took that share away from the whole: 300 − 30 = 270.",
+            "RATIO-R.01/s4": "You checked it back: 270 + 30 = 300, the whole amount."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 270,
+              "d": 1
+            },
+            "display": "270",
+            "display_sup": "270"
+          },
+          "accepted": [
+            "270",
+            "270.0",
+            "+270",
+            "270.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 299,
+                "d": 1
+              },
+              "display": "299",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-R.01/q12",
+      "nodeId": "RATIO-R.01",
+      "band": "exam",
+      "templateId": "RATIO-R.01/t-exam-duka",
+      "kind": "word",
+      "wording": "Tins of cooking fat in a duka",
+      "context": "tins-of-cooking-fat-in-a-duka",
+      "params": {
+        "p": 10,
+        "t": 21,
+        "q": 210,
+        "t2": 15,
+        "q2": 60
+      },
+      "stem": "A duka has 210 tins of cooking fat. On Monday 10% of the tins were sold.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many tins were sold on Monday? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
+            "RATIO-R.01/s2": "You divided the amount by the bottom number: 210 ÷ 10 = 21.",
+            "RATIO-R.01/s3": "The top number is 1, so one part out of 10 is the whole answer: 21.",
+            "RATIO-R.01/s4": "You checked it the other way: 210 × 10 ÷ 100 = 21, a part of 210 and smaller than the whole."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 21,
+              "d": 1
+            },
+            "display": "21",
+            "display_sup": "21"
+          },
+          "accepted": [
+            "21",
+            "21.0",
+            "+21",
+            "21.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 10
+              },
+              "display": "2.1",
+              "mistakeId": "RATIO-R.01/m2",
+              "reveals": [
+                "ROOT-decimals-to-hundredths"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 105,
+                "d": 1
+              },
+              "display": "105",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many tins were left after Monday? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
+            "RATIO-R.01/s2": "You found the 10% share first: 210 ÷ 10 × 1 = 21.",
+            "RATIO-R.01/s3": "You took that share away from the whole: 210 − 21 = 189.",
+            "RATIO-R.01/s4": "You checked it back: 189 + 21 = 210, the whole amount."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 189,
+              "d": 1
+            },
+            "display": "189",
+            "display_sup": "189"
+          },
+          "accepted": [
+            "189",
+            "189.0",
+            "+189",
+            "189.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 209,
+                "d": 1
+              },
+              "display": "209",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
+                "d": 1
+              },
+              "display": "21",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Next week the duka gets a new stock of 60 tins. 10% of that stock is sold. How many tins are left? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-R.01/s1": "You wrote 10% as a fraction out of 100 and simplified it: 10/100 = 1/10.",
+            "RATIO-R.01/s2": "You found the 10% share first: 60 ÷ 10 × 1 = 6.",
+            "RATIO-R.01/s3": "You took that share away from the whole: 60 − 6 = 54.",
+            "RATIO-R.01/s4": "You checked it back: 54 + 6 = 60, the whole amount."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 54,
+              "d": 1
+            },
+            "display": "54",
+            "display_sup": "54"
+          },
+          "accepted": [
+            "54",
+            "54.0",
+            "+54",
+            "54.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 59,
+                "d": 1
+              },
+              "display": "59",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "RATIO-R.01/m3",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "RATIO-R.01/m4",
+              "reveals": [
+                "ROOT-fraction-of-a-quantity"
+              ],
+              "failingStep": "RATIO-R.01/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    }
+  ]
+}

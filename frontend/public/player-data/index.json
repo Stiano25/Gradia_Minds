@@ -318,10 +318,82 @@
     "prereqTitle": "Write repeated multiplication as a power"
   },
   {
+    "nodeId": "RATIO-8.01",
+    "title": "Express a ratio in simplest form",
+    "prereqNodeId": "WHL-7.14",
+    "prereqTitle": "GCD by the factor method"
+  },
+  {
+    "nodeId": "RATIO-8.02",
+    "title": "Express a fraction as a ratio and a ratio as a fraction",
+    "prereqNodeId": "RATIO-8.01",
+    "prereqTitle": "Express a ratio in simplest form"
+  },
+  {
+    "nodeId": "RATIO-8.03",
+    "title": "Compare ratios",
+    "prereqNodeId": "FRAC-7.01",
+    "prereqTitle": "Compare fractions (unlike denominators)"
+  },
+  {
+    "nodeId": "RATIO-8.04",
+    "title": "Identify and work out rates (price per kg, km per litre)",
+    "prereqNodeId": "WHL-7.04",
+    "prereqTitle": "Operations on large whole numbers in real life"
+  },
+  {
     "nodeId": "RATIO-8.05",
     "title": "Divide a quantity in a given ratio",
     "prereqNodeId": "FRAC-7.04",
     "prereqTitle": "Multiply a fraction by a whole number"
+  },
+  {
+    "nodeId": "RATIO-8.06",
+    "title": "Increase or decrease a quantity in a given ratio",
+    "prereqNodeId": "RATIO-8.05",
+    "prereqTitle": "Divide a quantity in a given ratio"
+  },
+  {
+    "nodeId": "RATIO-8.07",
+    "title": "Percentage change (increase and decrease)",
+    "prereqNodeId": "RATIO-R.01",
+    "prereqTitle": "basic percentages (e.g. 10% of 350, 25% as a fraction)"
+  },
+  {
+    "nodeId": "RATIO-8.08",
+    "title": "Direct proportion",
+    "prereqNodeId": "RATIO-8.01",
+    "prereqTitle": "Express a ratio in simplest form"
+  },
+  {
+    "nodeId": "RATIO-8.09",
+    "title": "Indirect proportion",
+    "prereqNodeId": "RATIO-8.08",
+    "prereqTitle": "Direct proportion"
+  },
+  {
+    "nodeId": "RATIO-9.01",
+    "title": "Compound proportion by the ratio method",
+    "prereqNodeId": "RATIO-8.08",
+    "prereqTitle": "Direct proportion"
+  },
+  {
+    "nodeId": "RATIO-9.02",
+    "title": "Rate of work: workers, time and job size",
+    "prereqNodeId": "RATIO-8.09",
+    "prereqTitle": "Indirect proportion"
+  },
+  {
+    "nodeId": "RATIO-9.03",
+    "title": "Combined rate of work (workers or pipes together)",
+    "prereqNodeId": "FRAC-7.02",
+    "prereqTitle": "Add fractions and mixed numbers"
+  },
+  {
+    "nodeId": "RATIO-R.01",
+    "title": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
+    "prereqNodeId": null,
+    "prereqTitle": null
   },
   {
     "nodeId": "WHL-7.01",

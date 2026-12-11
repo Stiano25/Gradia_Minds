@@ -1,0 +1,1629 @@
+{
+  "nodeId": "RATIO-8.09",
+  "seed": 2423172706,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.09/s1",
+    "RATIO-8.09/s2",
+    "RATIO-8.09/s3",
+    "RATIO-8.09/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.09/m1",
+      "did": "used direct proportion: more of one quantity, so more of the other",
+      "step": "RATIO-8.09/s1",
+      "reveals": [
+        "RATIO-8.08"
+      ],
+      "feedback": "Here one quantity goes up while the other goes down. More hands finish the same job sooner, so the answer must be smaller, not bigger."
+    },
+    {
+      "id": "RATIO-8.09/m2",
+      "did": "stopped at the fixed total instead of dividing it",
+      "step": "RATIO-8.09/s3",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "That total is what stays the same. Divide it by the new number to get the answer."
+    },
+    {
+      "id": "RATIO-8.09/m3",
+      "did": "added or took the difference between the two numbers instead of using the fixed total",
+      "step": "RATIO-8.09/s2",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "The difference between the numbers is not the answer here. Ask what stays the same, multiply that pair, then divide."
+    },
+    {
+      "id": "RATIO-8.09/m4",
+      "did": "divided the total by the old number instead of by the new one",
+      "step": "RATIO-8.09/s3",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "The new number is the one in the question. Divide the fixed total by that one."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.09/q01",
+      "nodeId": "RATIO-8.09",
+      "band": "easy",
+      "templateId": "RATIO-8.09/t-easy-men",
+      "kind": "word",
+      "wording": "More men on the same field",
+      "context": "men-ploughing-a-field",
+      "params": {
+        "n1": 3,
+        "d1": 6,
+        "total": 18,
+        "n2": 9,
+        "ans": 2
+      },
+      "stem": "Imagine 3 men can plough a field in 6 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How long will 9 men take to plough the same field, working at the same rate? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "The men go from 3 to 9, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 3 × 6 = 18 man-days.",
+            "RATIO-8.09/s3": "You divided that total by 9: 18 ÷ 9 = 2 days.",
+            "RATIO-8.09/s4": "Check: 9 is more men than 3, so 2 days is fewer than 6."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q02",
+      "nodeId": "RATIO-8.09",
+      "band": "easy",
+      "templateId": "RATIO-8.09/t-easy-taps",
+      "kind": "word",
+      "wording": "More taps filling a tank",
+      "context": "taps-filling-a-water-tank",
+      "params": {
+        "n1": 2,
+        "d1": 14,
+        "total": 28,
+        "n2": 4,
+        "ans": 7
+      },
+      "stem": "Imagine 2 taps fill a water tank in 14 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How long will 4 taps take to fill the same tank, all running at the same rate? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "The taps go from 2 to 4, so the hours go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 2 × 14 = 28 tap-hours.",
+            "RATIO-8.09/s3": "You divided that total by 4: 28 ÷ 4 = 7 hours.",
+            "RATIO-8.09/s4": "Check: 4 is more taps than 2, so 7 hours is fewer than 14."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 1
+            },
+            "display": "7",
+            "display_sup": "7"
+          },
+          "accepted": [
+            "7",
+            "7.0",
+            "+7",
+            "7.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 28,
+                "d": 1
+              },
+              "display": "28",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q03",
+      "nodeId": "RATIO-8.09",
+      "band": "easy",
+      "templateId": "RATIO-8.09/t-easy-learners",
+      "kind": "word",
+      "wording": "The school food store",
+      "context": "school-food-store",
+      "params": {
+        "n1": 8,
+        "d1": 10,
+        "total": 80,
+        "n2": 16,
+        "ans": 5
+      },
+      "stem": "A school store has enough food to feed 8 learners for 10 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days will the same food last if it feeds 16 learners every day? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "The learners go from 8 to 16, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 8 × 10 = 80 learner-days.",
+            "RATIO-8.09/s3": "You divided that total by 16: 80 ÷ 16 = 5 days.",
+            "RATIO-8.09/s4": "Check: 16 is more learners than 8, so 5 days is fewer than 10."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q04",
+      "nodeId": "RATIO-8.09",
+      "band": "easy",
+      "templateId": "RATIO-8.09/t-easy-pumps",
+      "kind": "word",
+      "wording": "Enough pumps for a shorter time",
+      "context": "pumps-emptying-a-tank",
+      "params": {
+        "n1": 4,
+        "d1": 10,
+        "total": 40,
+        "d2": 5,
+        "ans": 8
+      },
+      "stem": "Imagine 4 pumps empty a water tank in 10 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many such pumps are needed to empty the same tank in 5 hours? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "Finishing in 5 hours, not 10, needs more pumps: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 4 × 10 = 40 pump-hours.",
+            "RATIO-8.09/s3": "You divided that total by the new time: 40 ÷ 5 = 8 pumps.",
+            "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more pumps (8 is more than 4)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q05",
+      "nodeId": "RATIO-8.09",
+      "band": "standard",
+      "templateId": "RATIO-8.09/t-std-workers",
+      "kind": "word",
+      "wording": "Workers building a classroom",
+      "context": "workers-building-a-classroom",
+      "params": {
+        "n1": 10,
+        "d1": 15,
+        "total": 150,
+        "n2": 30,
+        "ans": 5
+      },
+      "stem": "A contractor says 10 workers will take 15 days to build a classroom. Every worker works at the same rate.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How long will 30 workers take to build the same classroom? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "The workers go from 10 to 30, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 10 × 15 = 150 worker-days.",
+            "RATIO-8.09/s3": "You divided that total by 30: 150 ÷ 30 = 5 days.",
+            "RATIO-8.09/s4": "Check: 30 is more workers than 10, so 5 days is fewer than 15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q06",
+      "nodeId": "RATIO-8.09",
+      "band": "standard",
+      "templateId": "RATIO-8.09/t-std-join",
+      "kind": "word",
+      "wording": "More learners join the school",
+      "context": "school-kitchen-food-store",
+      "params": {
+        "n1": 24,
+        "d1": 12,
+        "total": 288,
+        "n2": 36,
+        "extra": 12,
+        "ans": 8
+      },
+      "stem": "A school kitchen has enough maize flour to feed 24 learners for 12 days. Then 12 more learners join the school.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days will the same flour now last? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "The learners go from 24 to 36, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 12 = 288 learner-days.",
+            "RATIO-8.09/s3": "You divided that total by 36: 288 ÷ 36 = 8 days.",
+            "RATIO-8.09/s4": "Check: 12 more learners, so the food lasts fewer days (8 is less than 12)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 18,
+                "d": 1
+              },
+              "display": "18",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 288,
+                "d": 1
+              },
+              "display": "288",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q07",
+      "nodeId": "RATIO-8.09",
+      "band": "standard",
+      "templateId": "RATIO-8.09/t-std-speed",
+      "kind": "word",
+      "wording": "The same journey at a faster speed",
+      "context": "bus-on-the-same-journey",
+      "params": {
+        "n1": 4,
+        "d1": 4,
+        "total": 16,
+        "n2": 8,
+        "ans": 2,
+        "v1": 40,
+        "v2": 80
+      },
+      "stem": "A bus takes 4 hours for a journey when it travels at 40 km/h.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How long will the same journey take at a steady speed of 80 km/h? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "A faster speed means fewer hours, so speed and time are indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 4 = 160 km.",
+            "RATIO-8.09/s3": "You divided that total by 80: 160 ÷ 80 = 2 hours.",
+            "RATIO-8.09/s4": "Check: 80 km/h is faster than 40 km/h, so fewer than 4 hours."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q08",
+      "nodeId": "RATIO-8.09",
+      "band": "standard",
+      "templateId": "RATIO-8.09/t-std-crew",
+      "kind": "word",
+      "wording": "How many hands for a shorter time",
+      "context": "road-work-in-a-village",
+      "params": {
+        "n1": 8,
+        "d1": 12,
+        "total": 96,
+        "d2": 3,
+        "ans": 32
+      },
+      "stem": "A chief says 8 workers take 12 days to repair a road. Every worker works at the same rate.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many workers are needed to repair the same road in 3 days? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "Finishing in 3 days, not 12, needs more workers: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 8 × 12 = 96 worker-days.",
+            "RATIO-8.09/s3": "You divided that total by the new time: 96 ÷ 3 = 32 workers.",
+            "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer days needs more workers (32 is more than 8)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 32,
+              "d": 1
+            },
+            "display": "32",
+            "display_sup": "32"
+          },
+          "accepted": [
+            "32",
+            "32.0",
+            "+32",
+            "32.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 96,
+                "d": 1
+              },
+              "display": "96",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q09",
+      "nodeId": "RATIO-8.09",
+      "band": "standard",
+      "templateId": "RATIO-8.09/t-std-machines",
+      "kind": "word",
+      "wording": "Machines harvesting a field",
+      "context": "machines-harvesting-maize",
+      "params": {
+        "n1": 7,
+        "d1": 15,
+        "total": 105,
+        "n2": 21,
+        "ans": 5
+      },
+      "stem": "Imagine 7 machines harvest a field of maize in 15 days. Every machine works at the same rate.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days will 21 such machines take to harvest the same field? Type the number only.",
+          "why": {
+            "RATIO-8.09/s1": "The machines go from 7 to 21, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 7 × 15 = 105 machine-days.",
+            "RATIO-8.09/s3": "You divided that total by 21: 105 ÷ 21 = 5 days.",
+            "RATIO-8.09/s4": "Check: 21 is more machines than 7, so 5 days is fewer than 15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 1
+              },
+              "display": "7",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 105,
+                "d": 1
+              },
+              "display": "105",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.09/q10",
+      "nodeId": "RATIO-8.09",
+      "band": "exam",
+      "templateId": "RATIO-8.09/t-exam-builders",
+      "kind": "word",
+      "wording": "Builders on a house",
+      "context": "builders-finishing-a-house",
+      "params": {
+        "n1": 16,
+        "d1": 30,
+        "total": 480,
+        "n2": 48,
+        "n3": 32,
+        "worked": 5,
+        "left": 8,
+        "rest": 400,
+        "crew": 50
+      },
+      "stem": "Imagine 16 builders can finish a house in 30 days. Every builder works at the same rate.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How long would 48 builders take to finish the same house? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "The builders go from 16 to 48, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 16 × 30 = 480 builder-days.",
+            "RATIO-8.09/s3": "You divided that total by 48: 480 ÷ 48 = 10 days.",
+            "RATIO-8.09/s4": "Check: 48 is more builders than 16, so 10 days is fewer than 30."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 62,
+                "d": 1
+              },
+              "display": "62",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How long would 32 builders take to finish the same house? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "The builders go from 16 to 32, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 16 × 30 = 480 builder-days.",
+            "RATIO-8.09/s3": "You divided that total by 32: 480 ÷ 32 = 15 days.",
+            "RATIO-8.09/s4": "Check: 32 is more builders than 16, so 15 days is fewer than 30."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 46,
+                "d": 1
+              },
+              "display": "46",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The 16 builders work for 5 days, then the remaining work must be finished in 8 days. How many builders are needed for the remaining work? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.09/s2": "Total 480 less 80 done in 5 days leaves 400 builder-days.",
+            "RATIO-8.09/s3": "You divided the work that is left by the days that are left: 400 ÷ 8 = 50 builders.",
+            "RATIO-8.09/s4": "You checked that more builders than the original 16 are needed, because the rest of the job must be done in fewer days."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 50,
+              "d": 1
+            },
+            "display": "50",
+            "display_sup": "50"
+          },
+          "accepted": [
+            "50",
+            "50.0",
+            "+50",
+            "50.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.09/q11",
+      "nodeId": "RATIO-8.09",
+      "band": "exam",
+      "templateId": "RATIO-8.09/t-exam-pumps",
+      "kind": "word",
+      "wording": "Pumps emptying a tank",
+      "context": "pumps-emptying-a-flooded-tank",
+      "params": {
+        "n1": 5,
+        "d1": 15,
+        "n2": 15,
+        "d2": 3,
+        "broken": 1,
+        "left3": 4
+      },
+      "stem": "Imagine 5 pumps empty a flooded tank in 15 hours. All the pumps work at the same rate.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How long will 15 pumps take to empty the same tank? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "The pumps go from 5 to 15, so the hours go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
+            "RATIO-8.09/s3": "You divided that total by 15: 75 ÷ 15 = 5 hours.",
+            "RATIO-8.09/s4": "Check: 15 is more pumps than 5, so 5 hours is fewer than 15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 1
+              },
+              "display": "75",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many pumps are needed to empty the same tank in 3 hours? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "Finishing in 3 hours, not 15, needs more pumps: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
+            "RATIO-8.09/s3": "You divided that total by the new time: 75 ÷ 3 = 25 pumps.",
+            "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more pumps (25 is more than 5)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 25,
+              "d": 1
+            },
+            "display": "25",
+            "display_sup": "25"
+          },
+          "accepted": [
+            "25",
+            "25.0",
+            "+25",
+            "25.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 1
+              },
+              "display": "75",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "If 1 of the 5 pumps break down, how long will the remaining pumps take to empty the tank? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.09/s1": "The pumps go from 5 to 4, so the hours go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 5 × 15 = 75 pump-hours.",
+            "RATIO-8.09/s3": "You divided that total by 4: 75 ÷ 4 = 18.75 hours.",
+            "RATIO-8.09/s4": "Check: 4 is fewer pumps than 5, so 18.75 hours is more than 15."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 75,
+              "d": 4
+            },
+            "display": "18.75",
+            "display_sup": "18.75"
+          },
+          "accepted": [
+            "75/4",
+            "18 3/4",
+            "18.75",
+            "18.750"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 75,
+                "d": 1
+              },
+              "display": "75",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 14,
+                "d": 1
+              },
+              "display": "14",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.09/q12",
+      "nodeId": "RATIO-8.09",
+      "band": "exam",
+      "templateId": "RATIO-8.09/t-exam-food",
+      "kind": "word",
+      "wording": "Food for a school",
+      "context": "boarding-school-store",
+      "params": {
+        "n1": 24,
+        "d1": 14,
+        "n2": 84,
+        "d2": 7,
+        "extra": 2,
+        "left3": 22
+      },
+      "stem": "A boarding school store has enough food for 24 learners for 14 days. Each learner eats the same amount every day.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many days will the food last for 84 learners? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "The learners go from 24 to 84, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
+            "RATIO-8.09/s3": "You divided that total by 84: 336 ÷ 84 = 4 days.",
+            "RATIO-8.09/s4": "Check: 84 is more learners than 24, so 4 days is fewer than 14."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 74,
+                "d": 1
+              },
+              "display": "74",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 49,
+                "d": 1
+              },
+              "display": "49",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many learners can the same food feed for 7 days? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "Finishing in 7 days, not 14, needs more learners: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
+            "RATIO-8.09/s3": "You divided that total by the new time: 336 ÷ 7 = 48 learners.",
+            "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer days needs more learners (48 is more than 24)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 48,
+              "d": 1
+            },
+            "display": "48",
+            "display_sup": "48"
+          },
+          "accepted": [
+            "48",
+            "48.0",
+            "+48",
+            "48.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 336,
+                "d": 1
+              },
+              "display": "336",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 31,
+                "d": 1
+              },
+              "display": "31",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "Some learners go home, so only 22 learners remain. How many days will the same food now last? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.09/s1": "The learners go from 24 to 22, so the days go the other way: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 24 × 14 = 336 learner-days.",
+            "RATIO-8.09/s3": "You divided that total by 22: 336 ÷ 22 = 15.272727272727273 days.",
+            "RATIO-8.09/s4": "Check: 22 is fewer learners than 24, so 15.272727272727273 days is more than 14."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 168,
+              "d": 11
+            },
+            "display": "168/11",
+            "display_sup": "168/11"
+          },
+          "accepted": [
+            "168/11",
+            "15 3/11"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 336,
+                "d": 1
+              },
+              "display": "336",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.09/q13",
+      "nodeId": "RATIO-8.09",
+      "band": "exam",
+      "templateId": "RATIO-8.09/t-exam-speed",
+      "kind": "word",
+      "wording": "A journey at different speeds",
+      "context": "matatu-on-a-long-journey",
+      "params": {
+        "d1": 8,
+        "v1": 40,
+        "v2": 160,
+        "d2": 4
+      },
+      "stem": "A matatu takes 8 hours for a journey when it travels at a steady 40 km/h.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How long will the same journey take at a steady 160 km/h? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.09/s1": "A faster speed means fewer hours and a slower one more: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 8 = 320 km.",
+            "RATIO-8.09/s3": "You divided that total by 160: 320 ÷ 160 = 2 hours.",
+            "RATIO-8.09/s4": "Check: 160 is more km/h than 40, so 2 hours is fewer than 8."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 320,
+                "d": 1
+              },
+              "display": "320",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.09/m4",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "What steady speed is needed to complete the same journey in 4 hours? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.09/s1": "Finishing in 4 hours, not 8, needs more km/h: indirect.",
+            "RATIO-8.09/s2": "You multiplied the known pair to get the total that stays the same: 40 × 8 = 320 km.",
+            "RATIO-8.09/s3": "You divided that total by the new time: 320 ÷ 4 = 80 km/h.",
+            "RATIO-8.09/s4": "You checked that the answer moved the opposite way: fewer hours needs more km/h (80 is more than 40)."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 80,
+              "d": 1
+            },
+            "display": "80",
+            "display_sup": "80"
+          },
+          "accepted": [
+            "80",
+            "80.0",
+            "+80",
+            "80.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.09/m1",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.09/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 320,
+                "d": 1
+              },
+              "display": "320",
+              "mistakeId": "RATIO-8.09/m2",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "RATIO-8.09/m3",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.09/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 3
+    }
+  ]
+}

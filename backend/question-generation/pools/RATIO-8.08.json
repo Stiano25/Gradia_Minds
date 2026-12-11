@@ -1,0 +1,1639 @@
+{
+  "nodeId": "RATIO-8.08",
+  "seed": 2439950325,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-8.08/s1",
+    "RATIO-8.08/s2",
+    "RATIO-8.08/s3",
+    "RATIO-8.08/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-8.08/m1",
+      "did": "turned the pair the wrong way round (divided by the wrong number, as if more of one meant less of the other)",
+      "step": "RATIO-8.08/s1",
+      "reveals": [
+        "RATIO-8.09"
+      ],
+      "feedback": "Here both quantities grow together: more of one means more of the other, so the answer must be bigger than the known amount."
+    },
+    {
+      "id": "RATIO-8.08/m2",
+      "did": "stopped after finding the value of one unit",
+      "step": "RATIO-8.08/s3",
+      "reveals": [
+        "RATIO-8.08"
+      ],
+      "feedback": "That is the value of ONE unit. The question asks for several units, so multiply it."
+    },
+    {
+      "id": "RATIO-8.08/m3",
+      "did": "took the difference between the two numbers instead of scaling",
+      "step": "RATIO-8.08/s3",
+      "reveals": [
+        "RATIO-8.04"
+      ],
+      "feedback": "A few more units do not cost a few more shillings. Work out the value of one unit first, then multiply."
+    },
+    {
+      "id": "RATIO-8.08/m4",
+      "did": "multiplied the whole known amount instead of finding one unit first",
+      "step": "RATIO-8.08/s2",
+      "reveals": [
+        "RATIO-8.08"
+      ],
+      "feedback": "The known amount already pays for several units. Find the value of one unit before you multiply."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-8.08/q01",
+      "nodeId": "RATIO-8.08",
+      "band": "easy",
+      "templateId": "RATIO-8.08/t-easy-books",
+      "kind": "word",
+      "wording": "Cost of more books",
+      "context": "exercise-books-in-a-shop",
+      "params": {
+        "n1": 3,
+        "unit": 140,
+        "c1": 420,
+        "n2": 7
+      },
+      "stem": "Imagine 3 exercise books cost KSh 420.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the cost of 7 books. Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 books ↔ KSh 420.",
+            "RATIO-8.08/s2": "You divided 420 by 3: one book is 420 ÷ 3 = KSh 140.",
+            "RATIO-8.08/s3": "You multiplied the value of one book by 7: 140 × 7 = 980 KSh.",
+            "RATIO-8.08/s4": "You checked that 7 books is more than 3 books, so the answer is bigger than KSh 420."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 980,
+              "d": 1
+            },
+            "display": "980",
+            "display_sup": "980"
+          },
+          "accepted": [
+            "980",
+            "980.0",
+            "+980",
+            "980.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 424,
+                "d": 1
+              },
+              "display": "424",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2940,
+                "d": 1
+              },
+              "display": "2940",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 180,
+                "d": 1
+              },
+              "display": "180",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q02",
+      "nodeId": "RATIO-8.08",
+      "band": "easy",
+      "templateId": "RATIO-8.08/t-easy-sugar",
+      "kind": "word",
+      "wording": "Cost of more sugar",
+      "context": "sugar-on-a-scale",
+      "params": {
+        "n1": 5,
+        "unit": 60,
+        "c1": 300,
+        "n2": 6
+      },
+      "stem": "Imagine 5 kg of sugar cost KSh 300.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How much do 6 kg cost? Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 kg ↔ KSh 300.",
+            "RATIO-8.08/s2": "You divided 300 by 5: one kg is 300 ÷ 5 = KSh 60.",
+            "RATIO-8.08/s3": "You multiplied the value of one kg by 6: 60 × 6 = 360 KSh.",
+            "RATIO-8.08/s4": "You checked that 6 kg is more than 5 kg, so the answer is bigger than KSh 300."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 360,
+              "d": 1
+            },
+            "display": "360",
+            "display_sup": "360"
+          },
+          "accepted": [
+            "360",
+            "360.0",
+            "+360",
+            "360.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1800,
+                "d": 1
+              },
+              "display": "1800",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 250,
+                "d": 1
+              },
+              "display": "250",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q03",
+      "nodeId": "RATIO-8.08",
+      "band": "easy",
+      "templateId": "RATIO-8.08/t-easy-oranges",
+      "kind": "word",
+      "wording": "How many oranges for the money",
+      "context": "oranges-at-a-market-stall",
+      "params": {
+        "n1": 11,
+        "unit": 20,
+        "c1": 220,
+        "pay": 660
+      },
+      "stem": "Imagine 11 oranges cost KSh 220.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many oranges can you buy with KSh 660? Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 11 oranges ↔ KSh 220.",
+            "RATIO-8.08/s2": "You divided 220 by 11: one orange is 220 ÷ 11 = KSh 20.",
+            "RATIO-8.08/s3": "The number of oranges is asked, so you divided KSh 660 by the value of one orange: 660 ÷ 20 = 33 oranges.",
+            "RATIO-8.08/s4": "You checked that KSh 660 is more than KSh 220, so there are more than 11 oranges."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 33,
+              "d": 1
+            },
+            "display": "33",
+            "display_sup": "33"
+          },
+          "accepted": [
+            "33",
+            "33.0",
+            "+33",
+            "33.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 220,
+                "d": 1
+              },
+              "display": "220",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q04",
+      "nodeId": "RATIO-8.08",
+      "band": "easy",
+      "templateId": "RATIO-8.08/t-easy-bus",
+      "kind": "word",
+      "wording": "Distance at a steady speed",
+      "context": "bus-on-a-journey",
+      "params": {
+        "n1": 2,
+        "unit": 105,
+        "c1": 210,
+        "n2": 7
+      },
+      "stem": "A bus travels 210 km in 2 hours at a steady speed.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How far does it travel in 7 hours? Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 2 hours ↔ 210 km.",
+            "RATIO-8.08/s2": "You divided 210 by 2: one hour is 210 ÷ 2 = 105 km.",
+            "RATIO-8.08/s3": "You multiplied the value of one hour by 7: 105 × 7 = 735 km.",
+            "RATIO-8.08/s4": "You checked that 7 hours is more than 2 hours, so the answer is bigger than 210 km."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 735,
+              "d": 1
+            },
+            "display": "735",
+            "display_sup": "735"
+          },
+          "accepted": [
+            "735",
+            "735.0",
+            "+735",
+            "735.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 215,
+                "d": 1
+              },
+              "display": "215",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1470,
+                "d": 1
+              },
+              "display": "1470",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 60,
+                "d": 1
+              },
+              "display": "60",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q05",
+      "nodeId": "RATIO-8.08",
+      "band": "standard",
+      "templateId": "RATIO-8.08/t-std-cloth",
+      "kind": "word",
+      "wording": "Cost of more cloth",
+      "context": "cloth-in-a-tailor-shop",
+      "params": {
+        "n1": 8,
+        "unit": 450,
+        "c1": 3600,
+        "n2": 20
+      },
+      "stem": "Imagine 8 m of cloth cost KSh 3,600.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the cost of 20 m of the same cloth. Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 metres ↔ KSh 3,600.",
+            "RATIO-8.08/s2": "You divided 3,600 by 8: one metre is 3,600 ÷ 8 = KSh 450.",
+            "RATIO-8.08/s3": "You multiplied the value of one metre by 20: 450 × 20 = 9,000 KSh.",
+            "RATIO-8.08/s4": "You checked that 20 metres is more than 8 metres, so the answer is bigger than KSh 3,600."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 9000,
+              "d": 1
+            },
+            "display": "9000",
+            "display_sup": "9000"
+          },
+          "accepted": [
+            "9000",
+            "9000.0",
+            "+9000",
+            "9000.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3612,
+                "d": 1
+              },
+              "display": "3612",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 72000,
+                "d": 1
+              },
+              "display": "72000",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1440,
+                "d": 1
+              },
+              "display": "1440",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q06",
+      "nodeId": "RATIO-8.08",
+      "band": "standard",
+      "templateId": "RATIO-8.08/t-std-machine",
+      "kind": "word",
+      "wording": "Output of a machine",
+      "context": "factory-packing-machine",
+      "params": {
+        "n1": 8,
+        "unit": 80,
+        "c1": 640,
+        "n2": 32
+      },
+      "stem": "A machine packs 640 packets in 8 minutes. It works at the same rate all the time.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many packets does it pack in 32 minutes? Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 8 minutes ↔ 640 packets.",
+            "RATIO-8.08/s2": "You divided 640 by 8: one minute is 640 ÷ 8 = 80 packets.",
+            "RATIO-8.08/s3": "You multiplied the value of one minute by 32: 80 × 32 = 2,560 packets.",
+            "RATIO-8.08/s4": "You checked that 32 minutes is more than 8 minutes, so the answer is bigger than 640 packets."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2560,
+              "d": 1
+            },
+            "display": "2560",
+            "display_sup": "2560"
+          },
+          "accepted": [
+            "2560",
+            "2560.0",
+            "+2560",
+            "2560.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 664,
+                "d": 1
+              },
+              "display": "664",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q07",
+      "nodeId": "RATIO-8.08",
+      "band": "standard",
+      "templateId": "RATIO-8.08/t-std-fuel",
+      "kind": "word",
+      "wording": "Distance on more fuel",
+      "context": "car-on-a-highway",
+      "params": {
+        "n1": 5,
+        "unit": 30,
+        "c1": 150,
+        "n2": 15
+      },
+      "stem": "A car uses 5 litres of petrol to travel 150 km. It uses petrol at the same rate throughout.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How far does it travel on 15 litres? Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 litres ↔ 150 km.",
+            "RATIO-8.08/s2": "You divided 150 by 5: one litre is 150 ÷ 5 = 30 km.",
+            "RATIO-8.08/s3": "You multiplied the value of one litre by 15: 30 × 15 = 450 km.",
+            "RATIO-8.08/s4": "You checked that 15 litres is more than 5 litres, so the answer is bigger than 150 km."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 450,
+              "d": 1
+            },
+            "display": "450",
+            "display_sup": "450"
+          },
+          "accepted": [
+            "450",
+            "450.0",
+            "+450",
+            "450.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2250,
+                "d": 1
+              },
+              "display": "2250",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 50,
+                "d": 1
+              },
+              "display": "50",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q08",
+      "nodeId": "RATIO-8.08",
+      "band": "standard",
+      "templateId": "RATIO-8.08/t-std-pens",
+      "kind": "word",
+      "wording": "How many pens for the money",
+      "context": "pens-at-a-bookshop",
+      "params": {
+        "n1": 5,
+        "unit": 20,
+        "c1": 100,
+        "pay": 300
+      },
+      "stem": "Imagine 5 pens cost KSh 100.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many pens can be bought with KSh 300? Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 pens ↔ KSh 100.",
+            "RATIO-8.08/s2": "You divided 100 by 5: one pen is 100 ÷ 5 = KSh 20.",
+            "RATIO-8.08/s3": "The number of pens is asked, so you divided KSh 300 by the value of one pen: 300 ÷ 20 = 15 pens.",
+            "RATIO-8.08/s4": "You checked that KSh 300 is more than KSh 100, so there are more than 5 pens."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 15,
+              "d": 1
+            },
+            "display": "15",
+            "display_sup": "15"
+          },
+          "accepted": [
+            "15",
+            "15.0",
+            "+15",
+            "15.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 100,
+                "d": 1
+              },
+              "display": "100",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q09",
+      "nodeId": "RATIO-8.08",
+      "band": "standard",
+      "templateId": "RATIO-8.08/t-std-bar",
+      "kind": "word",
+      "wording": "Two quantities directly proportional",
+      "context": "metal-bar-in-a-workshop",
+      "params": {
+        "n1": 4,
+        "unit": 36,
+        "c1": 144,
+        "n2": 12
+      },
+      "stem": "The mass of a metal bar is directly proportional to its length. A bar 4 m long has a mass of 144 kg.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Find the mass of a bar of the same metal that is 12 m long. Type the number only.",
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 metres ↔ 144 kg.",
+            "RATIO-8.08/s2": "You divided 144 by 4: one metre is 144 ÷ 4 = 36 kg.",
+            "RATIO-8.08/s3": "You multiplied the value of one metre by 12: 36 × 12 = 432 kg.",
+            "RATIO-8.08/s4": "You checked that 12 metres is more than 4 metres, so the answer is bigger than 144 kg."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 432,
+              "d": 1
+            },
+            "display": "432",
+            "display_sup": "432"
+          },
+          "accepted": [
+            "432",
+            "432.0",
+            "+432",
+            "432.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 48,
+                "d": 1
+              },
+              "display": "48",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 152,
+                "d": 1
+              },
+              "display": "152",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-8.08/q10",
+      "nodeId": "RATIO-8.08",
+      "band": "exam",
+      "templateId": "RATIO-8.08/t-exam-pump",
+      "kind": "word",
+      "wording": "A pump filling a tank",
+      "context": "water-pump-filling-a-tank",
+      "params": {
+        "n1": 5,
+        "unit": 30,
+        "c1": 150,
+        "n2": 10,
+        "pay": 600
+      },
+      "stem": "A pump delivers 150 litres of water in 5 minutes. It delivers water at a steady rate.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many litres does it deliver in one minute? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair with its labels: 5 minutes ↔ 150 litres.",
+            "RATIO-8.08/s2": "You divided 150 by 5 to find the value of one minute: 150 ÷ 5 = 30.",
+            "RATIO-8.08/s4": "You checked it back: 5 minutes at 30 litres each makes 150 litres again."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 30,
+              "d": 1
+            },
+            "display": "30",
+            "display_sup": "30"
+          },
+          "accepted": [
+            "30",
+            "30.0",
+            "+30",
+            "30.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 750,
+                "d": 1
+              },
+              "display": "750",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 145,
+                "d": 1
+              },
+              "display": "145",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many litres does it deliver in 10 minutes? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 minutes ↔ 150 litres.",
+            "RATIO-8.08/s2": "You divided 150 by 5: one minute is 150 ÷ 5 = 30 litres.",
+            "RATIO-8.08/s3": "You multiplied the value of one minute by 10: 30 × 10 = 300 litres.",
+            "RATIO-8.08/s4": "You checked that 10 minutes is more than 5 minutes, so the answer is bigger than 150 litres."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 300,
+              "d": 1
+            },
+            "display": "300",
+            "display_sup": "300"
+          },
+          "accepted": [
+            "300",
+            "300.0",
+            "+300",
+            "300.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 155,
+                "d": 1
+              },
+              "display": "155",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1500,
+                "d": 1
+              },
+              "display": "1500",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How long does it take to deliver 600 litres? Give your answer in minutes. Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 5 minutes ↔ 150 litres.",
+            "RATIO-8.08/s2": "You divided 150 by 5: one minute is 150 ÷ 5 = 30 litres.",
+            "RATIO-8.08/s3": "The number of minutes is asked, so you divided 600 litres by the value of one minute: 600 ÷ 30 = 20 minutes.",
+            "RATIO-8.08/s4": "You checked that 600 litres is more than 150 litres, so there are more than 5 minutes."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 150,
+                "d": 1
+              },
+              "display": "150",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.08/q11",
+      "nodeId": "RATIO-8.08",
+      "band": "exam",
+      "templateId": "RATIO-8.08/t-exam-farm",
+      "kind": "word",
+      "wording": "A farmer and the size of the shamba",
+      "context": "farmer-harvesting-maize",
+      "params": {
+        "n1": 4,
+        "unit": 10,
+        "c1": 40,
+        "n2": 5,
+        "pay": 120
+      },
+      "stem": "A farmer harvests 40 bags of maize from 4 acres. Every acre gives the same number of bags.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How many bags does one acre give? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair with its labels: 4 acres ↔ 40 bags.",
+            "RATIO-8.08/s2": "You divided 40 by 4 to find the value of one acre: 40 ÷ 4 = 10.",
+            "RATIO-8.08/s4": "You checked it back: 4 acres at 10 bags each makes 40 bags again."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 160,
+                "d": 1
+              },
+              "display": "160",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many bags will 5 acres give? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 acres ↔ 40 bags.",
+            "RATIO-8.08/s2": "You divided 40 by 4: one acre is 40 ÷ 4 = 10 bags.",
+            "RATIO-8.08/s3": "You multiplied the value of one acre by 5: 10 × 5 = 50 bags.",
+            "RATIO-8.08/s4": "You checked that 5 acres is more than 4 acres, so the answer is bigger than 40 bags."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 50,
+              "d": 1
+            },
+            "display": "50",
+            "display_sup": "50"
+          },
+          "accepted": [
+            "50",
+            "50.0",
+            "+50",
+            "50.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 200,
+                "d": 1
+              },
+              "display": "200",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many acres are needed to get 120 bags? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 4 acres ↔ 40 bags.",
+            "RATIO-8.08/s2": "You divided 40 by 4: one acre is 40 ÷ 4 = 10 bags.",
+            "RATIO-8.08/s3": "The number of acres is asked, so you divided 120 bags by the value of one acre: 120 ÷ 10 = 12 acres.",
+            "RATIO-8.08/s4": "You checked that 120 bags is more than 40 bags, so there are more than 4 acres."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 12,
+              "d": 1
+            },
+            "display": "12",
+            "display_sup": "12"
+          },
+          "accepted": [
+            "12",
+            "12.0",
+            "+12",
+            "12.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 80,
+                "d": 1
+              },
+              "display": "80",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.08/q12",
+      "nodeId": "RATIO-8.08",
+      "band": "exam",
+      "templateId": "RATIO-8.08/t-exam-sugar",
+      "kind": "word",
+      "wording": "Sugar bought and sold by the kilogram",
+      "context": "sugar-in-a-shop",
+      "params": {
+        "n1": 3,
+        "unit": 45,
+        "c1": 135,
+        "n2": 9,
+        "pay": 270
+      },
+      "stem": "Imagine 3 kg of sugar cost KSh 135 at a shop. Every kilogram is sold at the same price.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Find the cost of one kilogram. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair with its labels: 3 kg ↔ KSh 135.",
+            "RATIO-8.08/s2": "You divided 135 by 3 to find the value of one kg: 135 ÷ 3 = 45.",
+            "RATIO-8.08/s4": "You checked it back: 3 kg at 45 KSh each makes KSh 135 again."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 45,
+              "d": 1
+            },
+            "display": "45",
+            "display_sup": "45"
+          },
+          "accepted": [
+            "45",
+            "45.0",
+            "+45",
+            "45.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 405,
+                "d": 1
+              },
+              "display": "405",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 132,
+                "d": 1
+              },
+              "display": "132",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "Find the cost of 9 kg. Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 135.",
+            "RATIO-8.08/s2": "You divided 135 by 3: one kg is 135 ÷ 3 = KSh 45.",
+            "RATIO-8.08/s3": "You multiplied the value of one kg by 9: 45 × 9 = 405 KSh.",
+            "RATIO-8.08/s4": "You checked that 9 kg is more than 3 kg, so the answer is bigger than KSh 135."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 405,
+              "d": 1
+            },
+            "display": "405",
+            "display_sup": "405"
+          },
+          "accepted": [
+            "405",
+            "405.0",
+            "+405",
+            "405.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 141,
+                "d": 1
+              },
+              "display": "141",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1215,
+                "d": 1
+              },
+              "display": "1215",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many kilograms can a customer buy with KSh 270? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 3 kg ↔ KSh 135.",
+            "RATIO-8.08/s2": "You divided 135 by 3: one kg is 135 ÷ 3 = KSh 45.",
+            "RATIO-8.08/s3": "The number of kg is asked, so you divided KSh 270 by the value of one kg: 270 ÷ 45 = 6 kg.",
+            "RATIO-8.08/s4": "You checked that KSh 270 is more than KSh 135, so there are more than 3 kg."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 135,
+                "d": 1
+              },
+              "display": "135",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 45,
+                "d": 1
+              },
+              "display": "45",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "RATIO-8.08/q13",
+      "nodeId": "RATIO-8.08",
+      "band": "exam",
+      "templateId": "RATIO-8.08/t-exam-matatu",
+      "kind": "word",
+      "wording": "A matatu and its fuel",
+      "context": "matatu-using-diesel",
+      "params": {
+        "n1": 12,
+        "unit": 10,
+        "c1": 120,
+        "n2": 15,
+        "pay": 480
+      },
+      "stem": "A matatu travels 120 km on 12 litres of diesel. It uses diesel at the same rate on every trip.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "How far does it travel on one litre? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair with its labels: 12 litres ↔ 120 km.",
+            "RATIO-8.08/s2": "You divided 120 by 12 to find the value of one litre: 120 ÷ 12 = 10.",
+            "RATIO-8.08/s4": "You checked it back: 12 litres at 10 km each makes 120 km again."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1440,
+                "d": 1
+              },
+              "display": "1440",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 108,
+                "d": 1
+              },
+              "display": "108",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How far does it travel on 15 litres? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 12 litres ↔ 120 km.",
+            "RATIO-8.08/s2": "You divided 120 by 12: one litre is 120 ÷ 12 = 10 km.",
+            "RATIO-8.08/s3": "You multiplied the value of one litre by 15: 10 × 15 = 150 km.",
+            "RATIO-8.08/s4": "You checked that 15 litres is more than 12 litres, so the answer is bigger than 120 km."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 150,
+              "d": 1
+            },
+            "display": "150",
+            "display_sup": "150"
+          },
+          "accepted": [
+            "150",
+            "150.0",
+            "+150",
+            "150.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "RATIO-8.08/m2",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 123,
+                "d": 1
+              },
+              "display": "123",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1800,
+                "d": 1
+              },
+              "display": "1800",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "How many litres does it use to travel 480 km? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-8.08/s1": "You wrote the known pair side by side with its labels: 12 litres ↔ 120 km.",
+            "RATIO-8.08/s2": "You divided 120 by 12: one litre is 120 ÷ 12 = 10 km.",
+            "RATIO-8.08/s3": "The number of litres is asked, so you divided 480 km by the value of one litre: 480 ÷ 10 = 48 litres.",
+            "RATIO-8.08/s4": "You checked that 480 km is more than 120 km, so there are more than 12 litres."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 48,
+              "d": 1
+            },
+            "display": "48",
+            "display_sup": "48"
+          },
+          "accepted": [
+            "48",
+            "48.0",
+            "+48",
+            "48.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 360,
+                "d": 1
+              },
+              "display": "360",
+              "mistakeId": "RATIO-8.08/m3",
+              "reveals": [
+                "RATIO-8.04"
+              ],
+              "failingStep": "RATIO-8.08/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 120,
+                "d": 1
+              },
+              "display": "120",
+              "mistakeId": "RATIO-8.08/m4",
+              "reveals": [
+                "RATIO-8.08"
+              ],
+              "failingStep": "RATIO-8.08/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 40,
+                "d": 1
+              },
+              "display": "40",
+              "mistakeId": "RATIO-8.08/m1",
+              "reveals": [
+                "RATIO-8.09"
+              ],
+              "failingStep": "RATIO-8.08/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    }
+  ]
+}

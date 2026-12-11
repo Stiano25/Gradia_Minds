@@ -1,0 +1,1678 @@
+{
+  "nodeId": "RATIO-9.03",
+  "seed": 3236687009,
+  "bands": {
+    "easy": 4,
+    "standard": 5,
+    "exam": 4
+  },
+  "steps": [
+    "RATIO-9.03/s1",
+    "RATIO-9.03/s2",
+    "RATIO-9.03/s3",
+    "RATIO-9.03/s4"
+  ],
+  "mistakes": [
+    {
+      "id": "RATIO-9.03/m1",
+      "did": "added the times instead of the rates",
+      "step": "RATIO-9.03/s1",
+      "reveals": [
+        "RATIO-9.03"
+      ],
+      "feedback": "One of them alone already finishes in that time. Two people together cannot take longer than one. Add what they do in one hour, not how long they take."
+    },
+    {
+      "id": "RATIO-9.03/m2",
+      "did": "added the tops and the bottoms of the fractions and then flipped",
+      "step": "RATIO-9.03/s2",
+      "reveals": [
+        "FRAC-7.02"
+      ],
+      "feedback": "You need the same denominator before you add. What is the smallest number both denominators go into?"
+    },
+    {
+      "id": "RATIO-9.03/m3",
+      "did": "stopped at the share of the job done in one hour and did not flip it",
+      "step": "RATIO-9.03/s3",
+      "reveals": [
+        "RATIO-9.03"
+      ],
+      "feedback": "That is the share done in ONE hour. How many hours does the whole job need? Divide 1 by that share."
+    },
+    {
+      "id": "RATIO-9.03/m4",
+      "did": "stopped at the common denominator",
+      "step": "RATIO-9.03/s2",
+      "reveals": [
+        "FRAC-7.02"
+      ],
+      "feedback": "The common denominator is a label on the fractions, not a time. Add the shares first."
+    },
+    {
+      "id": "RATIO-9.03/m5",
+      "did": "read the top number of the fraction as the answer",
+      "step": "RATIO-9.03/s3",
+      "reveals": [
+        "RATIO-9.03"
+      ],
+      "feedback": "The top number only counts parts out of the whole. A share of the job in one hour is not a number of hours."
+    }
+  ],
+  "questions": [
+    {
+      "id": "RATIO-9.03/q01",
+      "nodeId": "RATIO-9.03",
+      "band": "easy",
+      "templateId": "RATIO-9.03-t-easy-two-taps",
+      "kind": "word",
+      "wording": "Two taps filling one tank",
+      "context": null,
+      "params": {
+        "T": 5,
+        "a": 30,
+        "b": 6
+      },
+      "stem": "One tap fills a water tank in 30 hours. A second tap fills the same tank in 6 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Both taps are turned on at the same time. How many hours does the tank take to fill? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the tank done in one hour: 1/30 and 1/6.",
+            "RATIO-9.03/s2": "You added those shares: 1/30 + 5/30 = 6/30 = 1/5 of the tank in one hour.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/5 = 5 hours.",
+            "RATIO-9.03/s4": "You checked 5 hours is quicker than 6 hours, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 5,
+              "d": 1
+            },
+            "display": "5",
+            "display_sup": "5"
+          },
+          "accepted": [
+            "5",
+            "5.0",
+            "+5",
+            "5.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 18
+              },
+              "display": "1/18",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 5
+              },
+              "display": "1/5",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q02",
+      "nodeId": "RATIO-9.03",
+      "band": "easy",
+      "templateId": "RATIO-9.03-t-easy-two-painters",
+      "kind": "word",
+      "wording": "Two painters on one wall",
+      "context": null,
+      "params": {
+        "T": 3,
+        "a": 12,
+        "b": 4,
+        "p1": "Peter",
+        "p2": "Esther"
+      },
+      "stem": "Peter can paint a wall in 12 hours. Esther can paint the same wall in 4 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "They work together on the wall. How many hours do they take? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the wall done in one hour: 1/12 and 1/4.",
+            "RATIO-9.03/s2": "You added those shares: 1/12 + 3/12 = 4/12 = 1/3 of the wall in one hour.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/3 = 3 hours.",
+            "RATIO-9.03/s4": "You checked 3 hours is quicker than 4 hours, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 16,
+                "d": 1
+              },
+              "display": "16",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 8
+              },
+              "display": "1/8",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q03",
+      "nodeId": "RATIO-9.03",
+      "band": "easy",
+      "templateId": "RATIO-9.03-t-easy-same-time",
+      "kind": "word",
+      "wording": "Two diggers who work at the same speed",
+      "context": null,
+      "params": {
+        "a": 6,
+        "T": 3,
+        "p1": "Samuel",
+        "p2": "Mary"
+      },
+      "stem": "Samuel can dig a plot in 6 days. Mary works at exactly the same speed, so Mary also needs 6 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days do they take if they dig the same plot together? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the plot done in one day: 1/6 and 1/6.",
+            "RATIO-9.03/s2": "You added those shares: 1/6 + 1/6 = 2/6 = 1/3 of the plot in one day.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/3 = 3 days.",
+            "RATIO-9.03/s4": "You checked 3 days is quicker than 6 days, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 3
+              },
+              "display": "1/3",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q04",
+      "nodeId": "RATIO-9.03",
+      "band": "easy",
+      "templateId": "RATIO-9.03-t-easy-drain",
+      "kind": "word",
+      "wording": "A tap filling a tank that leaks",
+      "context": null,
+      "params": {
+        "T": 6,
+        "a": 5,
+        "b": 30
+      },
+      "stem": "A tap fills a tank in 5 hours. A leak at the bottom of the tank empties a full tank in 30 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "The tap is opened while the leak is still there. How many hours does the tank take to fill? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "Rates: the tap fills 1/5 per hour, the drain takes 1/30.",
+            "RATIO-9.03/s2": "You subtracted over the common denominator 30: 6/30 − 1/30 = 5/30 = 1/6 of the tank in one hour.",
+            "RATIO-9.03/s3": "You flipped the net rate: 1 ÷ 1/6 = 6 hours.",
+            "RATIO-9.03/s4": "You checked 6 hours is slower than 5 hours, as it must be with the drain open."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 35
+              },
+              "display": "2/35",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q05",
+      "nodeId": "RATIO-9.03",
+      "band": "standard",
+      "templateId": "RATIO-9.03-t-std-three-pipes",
+      "kind": "word",
+      "wording": "Three inlet pipes filling a tank",
+      "context": null,
+      "params": {
+        "ts": [
+          5,
+          20,
+          4
+        ]
+      },
+      "stem": "A tank has three inlet pipes. On its own, the first pipe fills the tank in 5 hours, the second in 20 hours and the third in 4 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "All three pipes are opened together on an empty tank. How many hours does it take to fill? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the tank done in one hour: 1/5 and 1/20 and 1/4.",
+            "RATIO-9.03/s2": "You added those shares: 4/20 + 1/20 + 5/20 = 10/20 = 1/2 of the tank in one hour.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/2 = 2 hours.",
+            "RATIO-9.03/s4": "You checked 2 hours is quicker than 4 hours, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 29
+              },
+              "display": "3/29",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q06",
+      "nodeId": "RATIO-9.03",
+      "band": "standard",
+      "templateId": "RATIO-9.03-t-std-share-one-hour",
+      "kind": "word",
+      "wording": "The share of the job done in one hour",
+      "context": null,
+      "params": {
+        "T": 5,
+        "a": 30,
+        "b": 6
+      },
+      "stem": "Tap A fills a tank in 30 hours. Tap B fills the same tank in 6 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Both taps run together for one hour. What fraction of the tank do they fill in that hour? Type a fraction in its simplest form, like 3/8.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the tank done in one hour: 1/30 and 1/6.",
+            "RATIO-9.03/s2": "You added them over the common denominator 30: 1/30 + 5/30 = 6/30 = 1/5 of the tank.",
+            "RATIO-9.03/s4": "You checked the share is less than 1: the whole tank is not done in one hour."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 5
+            },
+            "display": "1/5",
+            "display_sup": "1/5"
+          },
+          "accepted": [
+            "1/5",
+            "0.2",
+            "0.20"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 18
+              },
+              "display": "1/18",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q07",
+      "nodeId": "RATIO-9.03",
+      "band": "standard",
+      "templateId": "RATIO-9.03-t-std-other-alone",
+      "kind": "word",
+      "wording": "Finding the other worker's own time",
+      "context": null,
+      "params": {
+        "T": 4,
+        "a": 12,
+        "b": 6,
+        "p1": "Sarah",
+        "p2": "James"
+      },
+      "stem": "Sarah can build a wall alone in 12 days. Sarah and James working together build the same wall in 4 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "How many days would James need to build the wall alone? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned the together time into a rate: the two of them do 1/4 of the wall in one day.",
+            "RATIO-9.03/s2": "First rate away over 12: 3/12 − 1/12 = 2/12 = 1/6 of the wall per day, the second one's rate.",
+            "RATIO-9.03/s3": "You flipped the second one's rate: 1 ÷ 1/6 = 6 days.",
+            "RATIO-9.03/s4": "You checked 6 days alone is slower than 4 days together."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 6
+              },
+              "display": "1/6",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q08",
+      "nodeId": "RATIO-9.03",
+      "band": "standard",
+      "templateId": "RATIO-9.03-t-std-farm-together",
+      "kind": "word",
+      "wording": "Weeding a shamba together",
+      "context": null,
+      "params": {
+        "T": 6,
+        "a": 24,
+        "b": 8,
+        "p1": "Anna",
+        "p2": "Peter"
+      },
+      "stem": "Anna can weed a shamba in 24 days. Peter can weed the same shamba in 8 days.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "They weed the shamba together. How many days do they take? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the shamba done in one day: 1/24 and 1/8.",
+            "RATIO-9.03/s2": "You added those shares: 1/24 + 3/24 = 4/24 = 1/6 of the shamba in one day.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/6 = 6 days.",
+            "RATIO-9.03/s4": "You checked 6 days is quicker than 8 days, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 6,
+              "d": 1
+            },
+            "display": "6",
+            "display_sup": "6"
+          },
+          "accepted": [
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 1
+              },
+              "display": "32",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q09",
+      "nodeId": "RATIO-9.03",
+      "band": "standard",
+      "templateId": "RATIO-9.03-t-std-printers",
+      "kind": "word",
+      "wording": "Two printers copying one book",
+      "context": null,
+      "params": {
+        "T": 4,
+        "a": 5,
+        "b": 20
+      },
+      "stem": "An old printer can copy a whole book in 5 hours. A new printer can copy the same book in 20 hours.",
+      "parts": [
+        {
+          "label": null,
+          "prompt": "Both printers copy the book at the same time. How many hours does it take? Type the number only.",
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the book done in one hour: 1/5 and 1/20.",
+            "RATIO-9.03/s2": "You added those shares: 4/20 + 1/20 = 5/20 = 1/4 of the book in one hour.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/4 = 4 hours.",
+            "RATIO-9.03/s4": "You checked 4 hours is quicker than 5 hours, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 25
+              },
+              "display": "2/25",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RATIO-9.03/q10",
+      "nodeId": "RATIO-9.03",
+      "band": "exam",
+      "templateId": "RATIO-9.03-t-exam-taps",
+      "kind": "word",
+      "wording": "Two taps, a drain and a water tank",
+      "context": null,
+      "params": {
+        "T": 8,
+        "a": 12,
+        "b": 24
+      },
+      "stem": "A water tank has two taps. Tap A fills the empty tank on its own in 12 hours. Tap B fills the empty tank on its own in 24 hours.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "What fraction of the tank do the two taps fill in one hour? Type a fraction in its simplest form, like 3/8.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the tank done in one hour: 1/12 and 1/24.",
+            "RATIO-9.03/s2": "You added them over the common denominator 24: 2/24 + 1/24 = 3/24 = 1/8 of the tank.",
+            "RATIO-9.03/s4": "You checked the share is less than 1: the whole tank is not done in one hour."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 8
+            },
+            "display": "1/8",
+            "display_sup": "1/8"
+          },
+          "accepted": [
+            "1/8",
+            "0.125",
+            "0.1250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many hours do the two taps need to fill the empty tank together? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the tank done in one hour: 1/12 and 1/24.",
+            "RATIO-9.03/s2": "You added those shares: 2/24 + 1/24 = 3/24 = 1/8 of the tank in one hour.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/8 = 8 hours.",
+            "RATIO-9.03/s4": "You checked 8 hours is quicker than 12 hours, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 8,
+              "d": 1
+            },
+            "display": "8",
+            "display_sup": "8"
+          },
+          "accepted": [
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 1
+              },
+              "display": "36",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 18
+              },
+              "display": "1/18",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "There is also a drain pipe that empties a full tank in 16 hours. Both taps and the drain are open. How many hours does the tank take to fill? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "Rates: the two taps together fills 1/8 per hour, the drain takes 1/16.",
+            "RATIO-9.03/s2": "You subtracted over the common denominator 16: 2/16 − 1/16 = 1/16 = 1/16 of the tank in one hour.",
+            "RATIO-9.03/s3": "You flipped the net rate: 1 ÷ 1/16 = 16 hours.",
+            "RATIO-9.03/s4": "You checked 16 hours is slower than 8 hours, as it must be with the drain open."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 16,
+              "d": 1
+            },
+            "display": "16",
+            "display_sup": "16"
+          },
+          "accepted": [
+            "16",
+            "16.0",
+            "+16",
+            "16.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 12
+              },
+              "display": "1/12",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 16
+              },
+              "display": "1/16",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-9.03/q11",
+      "nodeId": "RATIO-9.03",
+      "band": "exam",
+      "templateId": "RATIO-9.03-t-exam-farm",
+      "kind": "word",
+      "wording": "Digging over a shamba, then stopping",
+      "context": null,
+      "params": {
+        "T": 4,
+        "a": 5,
+        "b": 20,
+        "p1": "Sarah",
+        "p2": "Daniel"
+      },
+      "stem": "Sarah can dig over a shamba alone in 5 days. Daniel can dig over the same shamba alone in 20 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "Working together, what fraction of the shamba do they dig over in one day? Type a fraction in its simplest form, like 3/8.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the shamba done in one day: 1/5 and 1/20.",
+            "RATIO-9.03/s2": "You added them over the common denominator 20: 4/20 + 1/20 = 5/20 = 1/4 of the shamba.",
+            "RATIO-9.03/s4": "You checked the share is less than 1: the whole shamba is not done in one day."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days do they need to dig over the whole shamba together? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the shamba done in one day: 1/5 and 1/20.",
+            "RATIO-9.03/s2": "You added those shares: 4/20 + 1/20 = 5/20 = 1/4 of the shamba in one day.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/4 = 4 days.",
+            "RATIO-9.03/s4": "You checked 4 days is quicker than 5 days, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 25,
+                "d": 1
+              },
+              "display": "25",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 25
+              },
+              "display": "2/25",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "They work together for 2 days and then stop. What fraction of the shamba is still to be dug? Type a fraction in its simplest form, like 3/8.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the shamba done in one day: 1/5 and 1/20.",
+            "RATIO-9.03/s2": "Together they do 4/20 + 1/20 = 5/20 = 1/4 of the shamba in one day.",
+            "RATIO-9.03/s3": "In 2 days they get through 2 × 1/4 = 1/2, so 1/2 is still to do.",
+            "RATIO-9.03/s4": "You checked the two shares make the whole shamba: 1/2 + 1/2 = 1."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 2
+            },
+            "display": "1/2",
+            "display_sup": "1/2"
+          },
+          "accepted": [
+            "1/2",
+            "0.5",
+            "0.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 25
+              },
+              "display": "2/25",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 20,
+                "d": 1
+              },
+              "display": "20",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-9.03/q12",
+      "nodeId": "RATIO-9.03",
+      "band": "exam",
+      "templateId": "RATIO-9.03-t-exam-three-weavers",
+      "kind": "word",
+      "wording": "Three weavers when one falls sick",
+      "context": null,
+      "params": {
+        "ts": [
+          20,
+          30,
+          60
+        ]
+      },
+      "stem": "Three weavers work on mats. Alone, the first weaver needs 20 days for a mat, the second needs 30 days and the third needs 60 days.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "If all three work together, what fraction of a mat do they weave in one day? Type a fraction in its simplest form, like 3/8.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the mat done in one day: 1/20 and 1/30 and 1/60.",
+            "RATIO-9.03/s2": "You added them over the common denominator 60: 3/60 + 2/60 + 1/60 = 6/60 = 1/10 of the mat.",
+            "RATIO-9.03/s4": "You checked the share is less than 1: the whole mat is not done in one day."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 10
+            },
+            "display": "1/10",
+            "display_sup": "1/10"
+          },
+          "accepted": [
+            "1/10",
+            "0.1",
+            "0.10"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 110
+              },
+              "display": "3/110",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 110,
+                "d": 1
+              },
+              "display": "110",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many days do all three need for one mat? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the mat done in one day: 1/20 and 1/30 and 1/60.",
+            "RATIO-9.03/s2": "You added those shares: 3/60 + 2/60 + 1/60 = 6/60 = 1/10 of the mat in one day.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/10 = 10 days.",
+            "RATIO-9.03/s4": "You checked 10 days is quicker than 20 days, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 110,
+                "d": 1
+              },
+              "display": "110",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 110
+              },
+              "display": "3/110",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The weaver who needs 20 days falls sick, so only the other two work. How many days do those two need for one mat? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the mat done in one day: 1/30 and 1/60.",
+            "RATIO-9.03/s2": "You added those shares: 2/60 + 1/60 = 3/60 = 1/20 of the mat in one day.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/20 = 20 days.",
+            "RATIO-9.03/s4": "You checked 20 days is quicker than 30 days, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 20,
+              "d": 1
+            },
+            "display": "20",
+            "display_sup": "20"
+          },
+          "accepted": [
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 90,
+                "d": 1
+              },
+              "display": "90",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 45
+              },
+              "display": "1/45",
+              "mistakeId": "RATIO-9.03/m2",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "1/20",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    },
+    {
+      "id": "RATIO-9.03/q13",
+      "nodeId": "RATIO-9.03",
+      "band": "exam",
+      "templateId": "RATIO-9.03-t-exam-robots",
+      "kind": "word",
+      "wording": "Robots building half a wall",
+      "context": null,
+      "params": {
+        "ts": [
+          8,
+          24,
+          12
+        ]
+      },
+      "stem": "A workshop has three robots that build a brick wall. Alone, the first robot needs 8 hours, the second needs 24 hours and the third needs 12 hours.",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "With all three robots working, what fraction of the wall is built in one hour? Type a fraction in its simplest form, like 3/8.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the wall done in one hour: 1/8 and 1/24 and 1/12.",
+            "RATIO-9.03/s2": "You added them over the common denominator 24: 3/24 + 1/24 + 2/24 = 6/24 = 1/4 of the wall.",
+            "RATIO-9.03/s4": "You checked the share is less than 1: the whole wall is not done in one hour."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 4
+            },
+            "display": "1/4",
+            "display_sup": "1/4"
+          },
+          "accepted": [
+            "1/4",
+            "0.25",
+            "0.250"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        },
+        {
+          "label": "(b)",
+          "prompt": "How many hours do the three robots need for the whole wall? Type the number only.",
+          "marks": 1,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into the share of the wall done in one hour: 1/8 and 1/24 and 1/12.",
+            "RATIO-9.03/s2": "You added those shares: 3/24 + 1/24 + 2/24 = 6/24 = 1/4 of the wall in one hour.",
+            "RATIO-9.03/s3": "You flipped the share: 1 ÷ 1/4 = 4 hours.",
+            "RATIO-9.03/s4": "You checked 4 hours is quicker than 8 hours, the quickest one alone."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 1
+              },
+              "display": "24",
+              "mistakeId": "RATIO-9.03/m4",
+              "reveals": [
+                "FRAC-7.02"
+              ],
+              "failingStep": "RATIO-9.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 1
+              },
+              "display": "1",
+              "mistakeId": "RATIO-9.03/m5",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 44,
+                "d": 1
+              },
+              "display": "44",
+              "mistakeId": "RATIO-9.03/m1",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s1"
+            }
+          ]
+        },
+        {
+          "label": "(c)",
+          "prompt": "The wall that has to be built is only half the usual size. How many hours do the three robots need for it? Type the number only.",
+          "marks": 2,
+          "why": {
+            "RATIO-9.03/s1": "You turned each time into a share of the wall done in one hour: 1/8, 1/24, 1/12.",
+            "RATIO-9.03/s2": "Together they do 3/24 + 1/24 + 2/24 = 6/24 = 1/4 of the wall in one hour, so the whole wall needs 4 hours.",
+            "RATIO-9.03/s3": "Half the wall needs half the time: 4 ÷ 2 = 2 hours.",
+            "RATIO-9.03/s4": "You checked 2 hours is less than 4 hours, the time for the whole wall."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 2,
+              "d": 1
+            },
+            "display": "2",
+            "display_sup": "2"
+          },
+          "accepted": [
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 8,
+                "d": 1
+              },
+              "display": "8",
+              "mistakeId": "RATIO-9.03/m3",
+              "reveals": [
+                "RATIO-9.03"
+              ],
+              "failingStep": "RATIO-9.03/s3"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 5
+    }
+  ]
+}
