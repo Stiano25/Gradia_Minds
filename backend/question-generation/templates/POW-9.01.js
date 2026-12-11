@@ -108,7 +108,7 @@ export default {
           wording: 'Find the volume',
           context: 'small-box',
           parts: [{
-            prompt: `Imagine a cube-shaped box has edges of ${n} cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)`,
+            prompt: `A cube-shaped box has edges of ${n} cm. Find its volume in cm^3. (Volume = edge × edge × edge. Leave out the units when you type.)`,
             answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)]]),
           }],
@@ -171,7 +171,7 @@ export default {
           wording: 'Find the volume',
           context: 'water-tank',
           parts: [{
-            prompt: `Imagine a cube-shaped water tank has edges of ${n} m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)`,
+            prompt: `A cube-shaped water tank has edges of ${n} m. How many cubic metres of water does it hold when it is full? (Leave out the units when you type.)`,
             answer, check: rat(times(n, 3)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n ** 4), M(3)]]),
           }],
@@ -187,7 +187,7 @@ export default {
           wording: 'How many small cubes',
           context: 'cube-puzzle',
           parts: [{
-            prompt: `Imagine a cube puzzle built from small cubes, ${n} along each edge: ${n} by ${n} by ${n}. How many small cubes are there in all?`,
+            prompt: `A cube puzzle built from small cubes, ${n} along each edge: ${n} by ${n} by ${n}. How many small cubes are there in all?`,
             answer, check: rat(layers(n)), why: cubeWhy(n, n * n, n ** 3),
             distractors: wrongs(answer, [[rat(n * 3), M(1)], [rat(n * n), M(2)], [rat(n + 3), M(4)], [rat(n ** 4), M(3)]]),
           }],
@@ -204,7 +204,7 @@ export default {
         return {
           wording: 'Find the volume, then the total',
           context: 'packed-boxes',
-          stem: `Imagine a cube-shaped box has edges of ${n} cm.`,
+          stem: `A cube-shaped box has edges of ${n} cm.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -234,7 +234,7 @@ export default {
         return {
           wording: 'Find the area, then the volume',
           context: 'crate',
-          stem: `Imagine a cube-shaped crate has edges of ${n} m.`,
+          stem: `A cube-shaped crate has edges of ${n} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -260,7 +260,7 @@ export default {
         return {
           wording: 'Find the volumes, then compare',
           context: 'dice',
-          stem: `Imagine a big dice has edges of ${n} cm and a small dice has edges of ${m} cm. Both are cubes.`,
+          stem: `A big dice has edges of ${n} cm and a small dice has edges of ${m} cm. Both are cubes.`,
           parts: [
             {
               label: '(a)', marks: 1,

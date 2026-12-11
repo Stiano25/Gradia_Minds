@@ -146,7 +146,7 @@ const node = {
           wording: 'Find the side of the square',
           context: 'square-plot',
           parts: [{
-            prompt: `Imagine a square plot has an area of ${n} m^2. Find the length of one side in m. (Leave out the units when you type.)`,
+            prompt: `A square plot has an area of ${n} m^2. Find the length of one side in m. (Leave out the units when you type.)`,
             answer: rat(r), check: rat(searchRoot(n)),
             why: rootWhy(n),
             distractors: sideDist(n),
@@ -230,7 +230,7 @@ const node = {
           wording: 'Find the side of the square',
           context: 'square-tile-area',
           parts: [{
-            prompt: `Imagine a square tile has an area of ${n} cm^2. Find the length of one side in cm. (Leave out the units when you type.)`,
+            prompt: `A square tile has an area of ${n} cm^2. Find the length of one side in cm. (Leave out the units when you type.)`,
             answer: rat(r), check: rat(searchRoot(n)),
             why: rootWhy(n),
             distractors: sideDist(n),
@@ -262,7 +262,7 @@ const node = {
         return {
           wording: 'Side, then the distance round',
           context: 'square-garden',
-          stem: `Imagine a square vegetable garden has an area of ${n} m^2.`,
+          stem: `A square vegetable garden has an area of ${n} m^2.`,
           parts: [
             {
               label: '(a)',
@@ -297,7 +297,7 @@ const node = {
         return {
           wording: 'Factors, root, then the fence',
           context: 'field-fenced',
-          stem: `Imagine a square field has an area of ${n} m^2.`,
+          stem: `A square field has an area of ${n} m^2.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -342,7 +342,7 @@ const node = {
         return {
           wording: 'Two square plots',
           context: 'two-plots',
-          stem: `Imagine two square plots: the first has an area of ${n1} m^2 and the second has an area of ${n2} m^2.`,
+          stem: `Two square plots: the first has an area of ${n1} m^2 and the second has an area of ${n2} m^2.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -384,7 +384,7 @@ const node = {
         return {
           wording: 'Tiles on a square floor',
           context: 'tiles-floor',
-          stem: `Imagine square tiles of area ${A} cm^2 are used to cover a square floor of area ${B} cm^2, with no gaps.`,
+          stem: `Square tiles of area ${A} cm^2 are used to cover a square floor of area ${B} cm^2, with no gaps.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -423,7 +423,7 @@ const node = {
         return {
           wording: 'Fence round a square plot',
           context: 'fence-cost',
-          stem: `Imagine a square plot has an area of ${n} m^2. A fence costs KSh ${c} for each metre.`,
+          stem: `A square plot has an area of ${n} m^2. A fence costs KSh ${c} for each metre.`,
           parts: [
             {
               label: '(a)', marks: 1,

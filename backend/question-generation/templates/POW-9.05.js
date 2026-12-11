@@ -258,7 +258,7 @@ const node = {
           wording: 'Share a file between phones',
           context: 'file-share',
           parts: [{
-            prompt: `Imagine a computer file is 2^${m} KB. It is shared equally between 2^${n} phones. Work out how many KB each phone gets.`,
+            prompt: `A computer file is 2^${m} KB. It is shared equally between 2^${n} phones. Work out how many KB each phone gets.`,
             answer: ans, check: rat(power(2, m) / power(2, n)),
             why: {
               [S(1)]: `Both amounts are powers of 2, so the same-base law can be used.`,

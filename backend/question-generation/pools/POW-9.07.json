@@ -675,7 +675,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a pattern runs 2^4 = 16, 2^3 = 8, 2^2 = 4, 2^1 = 2, and each step divides by 2. Write the value shown when the index reaches 0, that is 2^0.",
+          "prompt": "A pattern runs 2^4 = 16, 2^3 = 8, 2^2 = 4, 2^1 = 2, and each step divides by 2. Write the value shown when the index reaches 0, that is 2^0.",
           "why": {
             "POW-9.07/s1": "Each step divides by 2, so the row keeps shrinking but never reaches 0.",
             "POW-9.07/s2": "2^1 = 2 and the next step divides by 2: 2 ÷ 2 = 1, so 2^0 = 1.",
@@ -1214,7 +1214,7 @@
       "params": {
         "b": 3
       },
-      "stem": "Imagine the row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.",
+      "stem": "The row 3^3 = 27, 3^2 = 9, 3^1 = 3, where every step divides by 3.",
       "parts": [
         {
           "label": "(a)",

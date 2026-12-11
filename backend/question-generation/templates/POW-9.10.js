@@ -435,7 +435,7 @@ const node = {
         return {
           wording: 'A prize draw in powers of ten',
           context: 'prize-draw',
-          stem: `Imagine a prize draw is worth KSh ${tenTxt(a)}. A second prize is 1/100 of the first prize.`,
+          stem: `A prize draw is worth KSh ${tenTxt(a)}. A second prize is 1/100 of the first prize.`,
           parts: [
             {
               label: '(a)', marks: 1,

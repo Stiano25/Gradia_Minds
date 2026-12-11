@@ -181,7 +181,7 @@ const node = {
           wording: 'Side of a square plot',
           context: 'plot-side',
           parts: [{
-            prompt: `Imagine a square plot has an area of ${n} m^2. Use a calculator to find the length of one side in m, correct to 2 decimal places. (Leave out the units when you type.)`,
+            prompt: `A square plot has an area of ${n} m^2. Use a calculator to find the length of one side in m, correct to 2 decimal places. (Leave out the units when you type.)`,
             round: { places: k }, dp: k, exact: Number(displayOf(n, 0)),
             answer: ans, check: rootRCheck(n, 0, k),
             why: {
@@ -284,7 +284,7 @@ const node = {
           wording: 'Diagonal of a football pitch',
           context: 'pitch-diagonal',
           parts: [{
-            prompt: `Imagine a rectangular football pitch is ${L} m long and ${W} m wide. A player runs from one corner to the opposite corner. Use a calculator to find how far the player runs, in m, correct to 2 decimal places. (Leave out the units when you type.)`,
+            prompt: `A rectangular football pitch is ${L} m long and ${W} m wide. A player runs from one corner to the opposite corner. Use a calculator to find how far the player runs, in m, correct to 2 decimal places. (Leave out the units when you type.)`,
             round: { places: k }, dp: k, exact: Number(displayOf(sum, 0)),
             answer: ans, check: rootRCheck(sum, 0, k),
             why: {
@@ -311,7 +311,7 @@ const node = {
           wording: 'Area of a square tile',
           context: 'tile-area',
           parts: [{
-            prompt: `Imagine a square tile has sides of ${x} cm. Use the x² key to find the area of the tile in cm^2. (Leave out the units when you type.)`,
+            prompt: `A square tile has sides of ${x} cm. Use the x² key to find the area of the tile in cm^2. (Leave out the units when you type.)`,
             answer: ans, check: rat(areaOf(m), pow10(2 * p)),
             why: {
               [S(1)]: 'Area of a square is side × side, so the key is x², and the answer is bigger than the side.',
@@ -343,7 +343,7 @@ const node = {
         return {
           wording: 'Two square fields compared',
           context: 'two-fields',
-          stem: `Imagine a square field has an area of ${n} m^2. A second square field has sides of ${bTxt} m.`,
+          stem: `A square field has an area of ${n} m^2. A second square field has sides of ${bTxt} m.`,
           parts: [
             {
               prompt: 'Find the length of a side of the first field in m, correct to 1 decimal place. (Leave out the units when you type.)',
@@ -461,7 +461,7 @@ const node = {
         return {
           wording: 'Fencing a square plot',
           context: 'plot-fence',
-          stem: `Imagine a square plot has an area of ${n} m^2. A fence costs KSh ${c} for each metre.`,
+          stem: `A square plot has an area of ${n} m^2. A fence costs KSh ${c} for each metre.`,
           parts: [
             {
               prompt: 'Find the length of one side of the plot in m, correct to 2 decimal places. (Leave out the units when you type.)',
@@ -529,7 +529,7 @@ const node = {
         return {
           wording: 'A ladder against a wall',
           context: 'ladder-wall',
-          stem: `Imagine a ladder is ${lTxt} m long. Its foot stands ${fTxt} m out from the bottom of a wall.`,
+          stem: `A ladder is ${lTxt} m long. Its foot stands ${fTxt} m out from the bottom of a wall.`,
           parts: [
             {
               prompt: 'Find how far up the wall the ladder reaches, in m, correct to 2 decimal places. (Leave out the units when you type.)',

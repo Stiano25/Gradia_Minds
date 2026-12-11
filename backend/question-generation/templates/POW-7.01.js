@@ -93,7 +93,7 @@ const node = {
           wording: 'Count the dots',
           context: 'dot-card',
           parts: [{
-            prompt: `Imagine a card of dots is a square with ${n} rows and ${n} dots in every row. How many dots are on the card?`,
+            prompt: `A card of dots is a square with ${n} rows and ${n} dots in every row. How many dots are on the card?`,
             answer: rat(n * n), check: rat(times(n, 2)),
             why: rowsWhy(n),
             distractors: squares(n),
@@ -109,7 +109,7 @@ const node = {
           wording: 'Find the area',
           context: 'plot-area',
           parts: [{
-            prompt: `Imagine a square plot has sides of ${n} m. Find its area in m^2. (Leave out the units when you type.)`,
+            prompt: `A square plot has sides of ${n} m. Find its area in m^2. (Leave out the units when you type.)`,
             answer: rat(n * n), check: rat(times(n, 2)),
             why: sideWhy(n),
             distractors: squares(n),
@@ -156,7 +156,7 @@ const node = {
           wording: 'How many panels',
           context: 'panel-farm',
           parts: [{
-            prompt: `Imagine a solar farm has ${n} rows of panels with ${n} panels in every row. How many panels are there?`,
+            prompt: `A solar farm has ${n} rows of panels with ${n} panels in every row. How many panels are there?`,
             answer: rat(n * n), check: rat(times(n, 2)),
             why: rowsWhy(n),
             distractors: squares(n),
@@ -211,7 +211,7 @@ const node = {
         return {
           wording: 'Area and cost of a floor',
           context: 'floor-polish',
-          stem: `Imagine a square floor has sides of ${n} m.`,
+          stem: `A square floor has sides of ${n} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -285,7 +285,7 @@ const node = {
         return {
           wording: 'Estimate then work out the area',
           context: 'maize-plot',
-          stem: `Imagine a square maize plot has sides of ${n} m.`,
+          stem: `A square maize plot has sides of ${n} m.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -323,7 +323,7 @@ const node = {
         return {
           wording: 'How many small boards fit',
           context: 'board-cut',
-          stem: `Imagine a square board ${n} cm by ${n} cm is cut from a square board ${k} cm by ${k} cm.`,
+          stem: `A square board ${n} cm by ${n} cm is cut from a square board ${k} cm by ${k} cm.`,
           parts: [
             {
               label: '(a)', marks: 1,

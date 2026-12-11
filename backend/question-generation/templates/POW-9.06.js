@@ -453,7 +453,7 @@ const node = {
         return {
           wording: 'Two square tiles',
           context: 'two-tiles',
-          stem: `Imagine a square tile has sides of ${base}^${inside} cm. A second square tile has sides as long as the area of the first tile.`,
+          stem: `A square tile has sides of ${base}^${inside} cm. A second square tile has sides as long as the area of the first tile.`,
           parts: [
             {
               label: '(a)', marks: 1,

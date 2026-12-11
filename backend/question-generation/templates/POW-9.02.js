@@ -153,7 +153,7 @@ export default {
           wording: 'Find the edge',
           context: 'store',
           parts: [{
-            prompt: `Imagine a cube-shaped store has a volume of ${n} m^3. Find the length of one edge in m. (Leave out the units when you type.)`,
+            prompt: `A cube-shaped store has a volume of ${n} m^3. Find the length of one edge in m. (Leave out the units when you type.)`,
             answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
@@ -246,7 +246,7 @@ export default {
           wording: 'Find the side of a cube',
           context: 'water-tank',
           parts: [{
-            prompt: `Imagine a cube-shaped water tank can hold ${n} m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)`,
+            prompt: `A cube-shaped water tank can hold ${n} m^3 of water when it is full. How long is one side of the tank in m? (Leave out the units when you type.)`,
             answer: rat(a), check: rat(searchRoot(n)), why: rootWhy(cubeOf(a)),
             distractors: rootWrongs(cubeOf(a)),
           }],
@@ -265,7 +265,7 @@ export default {
         return {
           wording: 'Express, then find the cube root',
           context: 'litre-tank',
-          stem: `Imagine a cube-shaped tank holds ${n} litres. One litre is 1000 cm^3.`,
+          stem: `A cube-shaped tank holds ${n} litres. One litre is 1000 cm^3.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -321,7 +321,7 @@ export default {
         return {
           wording: 'Find the edge, then the next volume',
           context: 'container',
-          stem: `Imagine a cube-shaped container has a volume of ${n} m^3.`,
+          stem: `A cube-shaped container has a volume of ${n} m^3.`,
           parts: [
             {
               label: '(a)', marks: 2,

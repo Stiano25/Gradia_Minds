@@ -317,7 +317,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square tile has sides of 0.6 m. Find its area in m^2. (Leave out the units when you type.)",
+          "prompt": "A square tile has sides of 0.6 m. Find its area in m^2. (Leave out the units when you type.)",
           "why": {
             "POW-7.03/s1": "Put the point aside and squared the digits: 6 × 6 = 36.",
             "POW-7.03/s2": "0.6 has 1 decimal place, so the answer has 2 decimal places.",
@@ -718,7 +718,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a square photo frame has sides of 0.65 m. Find its area in m^2. (Leave out the units when you type.)",
+          "prompt": "A square photo frame has sides of 0.65 m. Find its area in m^2. (Leave out the units when you type.)",
           "why": {
             "POW-7.03/s1": "Put the point aside and squared the digits: 65 × 65 = 4225.",
             "POW-7.03/s2": "0.65 has 2 decimal places, so the answer has 4 decimal places.",
@@ -876,7 +876,7 @@
         "p": 1,
         "k": 4
       },
-      "stem": "Imagine a square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.",
+      "stem": "A square mat has sides of 0.5 m, and 4 of these mats are laid out on a hall floor.",
       "parts": [
         {
           "label": "(a)",
@@ -1023,7 +1023,7 @@
         "b": 9,
         "p": 1
       },
-      "stem": "Imagine two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.",
+      "stem": "Two square tiles: one has sides of 0.6 m and the other has sides of 0.9 m.",
       "parts": [
         {
           "label": "(a)",
@@ -1234,7 +1234,7 @@
         "n": 21,
         "p": 1
       },
-      "stem": "Imagine a square cloth has sides of 2.1 m.",
+      "stem": "A square cloth has sides of 2.1 m.",
       "parts": [
         {
           "label": "(a)",
@@ -1383,7 +1383,7 @@
         "k": 25,
         "c": 40
       },
-      "stem": "Imagine a square tile has sides of 0.4 m, and 25 of these tiles cover a floor.",
+      "stem": "A square tile has sides of 0.4 m, and 25 of these tiles cover a floor.",
       "parts": [
         {
           "label": "(a)",

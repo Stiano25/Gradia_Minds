@@ -217,7 +217,7 @@
     "easy": [
       {
         "id": "POW-7.01/f1-01",
-        "prompt": "Imagine a card of dots is a square with 10 rows and 10 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 10 rows and 10 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "100",
         "accepted": [
@@ -312,7 +312,7 @@
       },
       {
         "id": "POW-7.01/f3-01",
-        "prompt": "Imagine a card of dots is a square with 9 rows and 9 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 9 rows and 9 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "81",
         "accepted": [
@@ -447,7 +447,7 @@
       },
       {
         "id": "POW-7.01/f6-01",
-        "prompt": "Imagine a card of dots is a square with 12 rows and 12 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 12 rows and 12 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "144",
         "accepted": [
@@ -543,7 +543,7 @@
       },
       {
         "id": "POW-7.01/f9-01",
-        "prompt": "Imagine a square plot has sides of 4 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 4 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "16",
         "accepted": [
@@ -685,7 +685,7 @@
       },
       {
         "id": "POW-7.01/f13-01",
-        "prompt": "Imagine a square plot has sides of 3 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 3 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "9",
         "accepted": [
@@ -733,7 +733,7 @@
       },
       {
         "id": "POW-7.01/f14-01",
-        "prompt": "Imagine a card of dots is a square with 8 rows and 8 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 8 rows and 8 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "64",
         "accepted": [
@@ -781,7 +781,7 @@
       },
       {
         "id": "POW-7.01/f16-01",
-        "prompt": "Imagine a card of dots is a square with 5 rows and 5 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 5 rows and 5 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "25",
         "accepted": [
@@ -925,7 +925,7 @@
       },
       {
         "id": "POW-7.01/f19-01",
-        "prompt": "Imagine a square plot has sides of 6 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 6 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "36",
         "accepted": [
@@ -1020,7 +1020,7 @@
       },
       {
         "id": "POW-7.01/f23-01",
-        "prompt": "Imagine a square plot has sides of 11 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 11 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "121",
         "accepted": [
@@ -1068,7 +1068,7 @@
       },
       {
         "id": "POW-7.01/f24-01",
-        "prompt": "Imagine a square plot has sides of 10 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 10 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "100",
         "accepted": [
@@ -1116,7 +1116,7 @@
       },
       {
         "id": "POW-7.01/f25-01",
-        "prompt": "Imagine a square plot has sides of 5 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 5 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "25",
         "accepted": [
@@ -1212,7 +1212,7 @@
       },
       {
         "id": "POW-7.01/f27-01",
-        "prompt": "Imagine a card of dots is a square with 7 rows and 7 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 7 rows and 7 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "49",
         "accepted": [
@@ -1401,7 +1401,7 @@
       },
       {
         "id": "POW-7.01/f34-01",
-        "prompt": "Imagine a square plot has sides of 7 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 7 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "49",
         "accepted": [
@@ -1449,7 +1449,7 @@
       },
       {
         "id": "POW-7.01/f35-01",
-        "prompt": "Imagine a square plot has sides of 2 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 2 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "4",
         "accepted": [
@@ -1489,7 +1489,7 @@
       },
       {
         "id": "POW-7.01/f36-01",
-        "prompt": "Imagine a card of dots is a square with 3 rows and 3 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 3 rows and 3 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "9",
         "accepted": [
@@ -1585,7 +1585,7 @@
       },
       {
         "id": "POW-7.01/f40-01",
-        "prompt": "Imagine a square plot has sides of 9 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 9 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "81",
         "accepted": [
@@ -1633,7 +1633,7 @@
       },
       {
         "id": "POW-7.01/f43-01",
-        "prompt": "Imagine a square plot has sides of 12 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 12 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "144",
         "accepted": [
@@ -1681,7 +1681,7 @@
       },
       {
         "id": "POW-7.01/f49-01",
-        "prompt": "Imagine a card of dots is a square with 2 rows and 2 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 2 rows and 2 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "4",
         "accepted": [
@@ -1768,7 +1768,7 @@
       },
       {
         "id": "POW-7.01/f58-01",
-        "prompt": "Imagine a card of dots is a square with 11 rows and 11 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 11 rows and 11 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "121",
         "accepted": [
@@ -1951,7 +1951,7 @@
       },
       {
         "id": "POW-7.01/f67-01",
-        "prompt": "Imagine a card of dots is a square with 6 rows and 6 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 6 rows and 6 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "36",
         "accepted": [
@@ -1999,7 +1999,7 @@
       },
       {
         "id": "POW-7.01/f73-01",
-        "prompt": "Imagine a square plot has sides of 8 m. Find its area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square plot has sides of 8 m. Find its area in m^2. (Leave out the units when you type.)",
         "context": "plot-area",
         "answer": "64",
         "accepted": [
@@ -2095,7 +2095,7 @@
       },
       {
         "id": "POW-7.01/f82-01",
-        "prompt": "Imagine a card of dots is a square with 4 rows and 4 dots in every row. How many dots are on the card?",
+        "prompt": "A card of dots is a square with 4 rows and 4 dots in every row. How many dots are on the card?",
         "context": "dot-card",
         "answer": "16",
         "accepted": [
@@ -2628,7 +2628,7 @@
       },
       {
         "id": "POW-7.01/f8-01",
-        "prompt": "Imagine a solar farm has 15 rows of panels with 15 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 15 rows of panels with 15 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "225",
         "accepted": [
@@ -2724,7 +2724,7 @@
       },
       {
         "id": "POW-7.01/f10-01",
-        "prompt": "Imagine a solar farm has 26 rows of panels with 26 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 26 rows of panels with 26 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "676",
         "accepted": [
@@ -3014,7 +3014,7 @@
       },
       {
         "id": "POW-7.01/f17-01",
-        "prompt": "Imagine a solar farm has 25 rows of panels with 25 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 25 rows of panels with 25 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "625",
         "accepted": [
@@ -3260,7 +3260,7 @@
       },
       {
         "id": "POW-7.01/f26-01",
-        "prompt": "Imagine a solar farm has 20 rows of panels with 20 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 20 rows of panels with 20 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "400",
         "accepted": [
@@ -3646,7 +3646,7 @@
       },
       {
         "id": "POW-7.01/f44-01",
-        "prompt": "Imagine a solar farm has 24 rows of panels with 24 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 24 rows of panels with 24 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "576",
         "accepted": [
@@ -3982,7 +3982,7 @@
       },
       {
         "id": "POW-7.01/f56-01",
-        "prompt": "Imagine a solar farm has 21 rows of panels with 21 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 21 rows of panels with 21 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "441",
         "accepted": [
@@ -4072,7 +4072,7 @@
       },
       {
         "id": "POW-7.01/f58-01",
-        "prompt": "Imagine a solar farm has 23 rows of panels with 23 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 23 rows of panels with 23 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "529",
         "accepted": [
@@ -4220,7 +4220,7 @@
       },
       {
         "id": "POW-7.01/f62-01",
-        "prompt": "Imagine a solar farm has 14 rows of panels with 14 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 14 rows of panels with 14 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "196",
         "accepted": [
@@ -4268,7 +4268,7 @@
       },
       {
         "id": "POW-7.01/f63-01",
-        "prompt": "Imagine a solar farm has 27 rows of panels with 27 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 27 rows of panels with 27 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "729",
         "accepted": [
@@ -4610,7 +4610,7 @@
       },
       {
         "id": "POW-7.01/f76-01",
-        "prompt": "Imagine a solar farm has 18 rows of panels with 18 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 18 rows of panels with 18 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "324",
         "accepted": [
@@ -4658,7 +4658,7 @@
       },
       {
         "id": "POW-7.01/f77-01",
-        "prompt": "Imagine a solar farm has 28 rows of panels with 28 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 28 rows of panels with 28 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "784",
         "accepted": [
@@ -5150,7 +5150,7 @@
       },
       {
         "id": "POW-7.01/f112-01",
-        "prompt": "Imagine a solar farm has 17 rows of panels with 17 panels in every row. How many panels are there?",
+        "prompt": "A solar farm has 17 rows of panels with 17 panels in every row. How many panels are there?",
         "context": "panel-farm",
         "answer": "289",
         "accepted": [
@@ -5200,7 +5200,7 @@
     "exam": [
       {
         "id": "POW-7.01/f1-01.1",
-        "prompt": "Imagine a square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "196",
         "accepted": [
@@ -5251,7 +5251,7 @@
       },
       {
         "id": "POW-7.01/f1-01.2",
-        "prompt": "Imagine a square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Answer: 196\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Answer: 196\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "784",
         "accepted": [
@@ -5303,7 +5303,7 @@
       },
       {
         "id": "POW-7.01/f1-01.3",
-        "prompt": "Imagine a square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Answer: 196\n(b) Answer: 784\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 14 cm by 14 cm is cut from a square board 28 cm by 28 cm.\n(a) Answer: 196\n(b) Answer: 784\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -5354,7 +5354,7 @@
       },
       {
         "id": "POW-7.01/f2-01.1",
-        "prompt": "Imagine a square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "169",
         "accepted": [
@@ -5405,7 +5405,7 @@
       },
       {
         "id": "POW-7.01/f2-01.2",
-        "prompt": "Imagine a square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Answer: 169\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Answer: 169\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "676",
         "accepted": [
@@ -5457,7 +5457,7 @@
       },
       {
         "id": "POW-7.01/f2-01.3",
-        "prompt": "Imagine a square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Answer: 169\n(b) Answer: 676\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 13 cm by 13 cm is cut from a square board 26 cm by 26 cm.\n(a) Answer: 169\n(b) Answer: 676\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -5508,7 +5508,7 @@
       },
       {
         "id": "POW-7.01/f3-01.1",
-        "prompt": "Imagine a square floor has sides of 16 m.\n(a) Work out 16^2.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Work out 16^2.",
         "context": "floor-polish",
         "answer": "256",
         "accepted": [
@@ -5557,7 +5557,7 @@
       },
       {
         "id": "POW-7.01/f3-01.2",
-        "prompt": "Imagine a square floor has sides of 16 m.\n(a) Answer: 256\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "256",
         "accepted": [
@@ -5605,7 +5605,7 @@
       },
       {
         "id": "POW-7.01/f3-01.3",
-        "prompt": "Imagine a square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "6400",
         "accepted": [
@@ -5654,7 +5654,7 @@
       },
       {
         "id": "POW-7.01/f4-01.1",
-        "prompt": "Imagine a square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "36",
         "accepted": [
@@ -5705,7 +5705,7 @@
       },
       {
         "id": "POW-7.01/f4-01.2",
-        "prompt": "Imagine a square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Answer: 36\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Answer: 36\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "144",
         "accepted": [
@@ -5757,7 +5757,7 @@
       },
       {
         "id": "POW-7.01/f4-01.3",
-        "prompt": "Imagine a square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Answer: 36\n(b) Answer: 144\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 6 cm by 6 cm is cut from a square board 12 cm by 12 cm.\n(a) Answer: 36\n(b) Answer: 144\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -5808,7 +5808,7 @@
       },
       {
         "id": "POW-7.01/f5-01.3",
-        "prompt": "Imagine a square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "5120",
         "accepted": [
@@ -6005,7 +6005,7 @@
       },
       {
         "id": "POW-7.01/f7-01.1",
-        "prompt": "Imagine a square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "49",
         "accepted": [
@@ -6056,7 +6056,7 @@
       },
       {
         "id": "POW-7.01/f7-01.2",
-        "prompt": "Imagine a square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Answer: 49\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Answer: 49\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "196",
         "accepted": [
@@ -6108,7 +6108,7 @@
       },
       {
         "id": "POW-7.01/f7-01.3",
-        "prompt": "Imagine a square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Answer: 49\n(b) Answer: 196\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 7 cm by 7 cm is cut from a square board 14 cm by 14 cm.\n(a) Answer: 49\n(b) Answer: 196\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -6159,7 +6159,7 @@
       },
       {
         "id": "POW-7.01/f8-01.1",
-        "prompt": "Imagine a square maize plot has sides of 25 m.\n(a) Estimate the area by working out 30^2, where 30 is 25 rounded to the nearest 10. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 25 m.\n(a) Estimate the area by working out 30^2, where 30 is 25 rounded to the nearest 10. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "900",
         "accepted": [
@@ -6211,7 +6211,7 @@
       },
       {
         "id": "POW-7.01/f8-01.2",
-        "prompt": "Imagine a square maize plot has sides of 25 m.\n(a) Answer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 25 m.\n(a) Answer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "625",
         "accepted": [
@@ -6260,7 +6260,7 @@
       },
       {
         "id": "POW-7.01/f8-01.3",
-        "prompt": "Imagine a square maize plot has sides of 25 m.\n(a) Answer: 900\n(b) Answer: 625\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 25 m.\n(a) Answer: 900\n(b) Answer: 625\n(c) How much bigger is the exact area than your estimate?",
         "context": "maize-plot",
         "answer": "-275",
         "accepted": [
@@ -6558,7 +6558,7 @@
       },
       {
         "id": "POW-7.01/f11-01.1",
-        "prompt": "Imagine a square maize plot has sides of 36 m.\n(a) Estimate the area by working out 40^2, where 40 is 36 rounded to the nearest 10. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 36 m.\n(a) Estimate the area by working out 40^2, where 40 is 36 rounded to the nearest 10. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1600",
         "accepted": [
@@ -6610,7 +6610,7 @@
       },
       {
         "id": "POW-7.01/f11-01.2",
-        "prompt": "Imagine a square maize plot has sides of 36 m.\n(a) Answer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 36 m.\n(a) Answer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1296",
         "accepted": [
@@ -6659,7 +6659,7 @@
       },
       {
         "id": "POW-7.01/f11-01.3",
-        "prompt": "Imagine a square maize plot has sides of 36 m.\n(a) Answer: 1600\n(b) Answer: 1296\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 36 m.\n(a) Answer: 1600\n(b) Answer: 1296\n(c) How much bigger is the exact area than your estimate?",
         "context": "maize-plot",
         "answer": "-304",
         "accepted": [
@@ -6709,7 +6709,7 @@
       },
       {
         "id": "POW-7.01/f12-01.1",
-        "prompt": "Imagine a square floor has sides of 11 m.\n(a) Work out 11^2.",
+        "prompt": "A square floor has sides of 11 m.\n(a) Work out 11^2.",
         "context": "floor-polish",
         "answer": "121",
         "accepted": [
@@ -6758,7 +6758,7 @@
       },
       {
         "id": "POW-7.01/f12-01.2",
-        "prompt": "Imagine a square floor has sides of 11 m.\n(a) Answer: 121\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 11 m.\n(a) Answer: 121\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "121",
         "accepted": [
@@ -6806,7 +6806,7 @@
       },
       {
         "id": "POW-7.01/f12-01.3",
-        "prompt": "Imagine a square floor has sides of 11 m.\n(a) Answer: 121\n(b) Answer: 121\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 11 m.\n(a) Answer: 121\n(b) Answer: 121\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "1210",
         "accepted": [
@@ -6855,7 +6855,7 @@
       },
       {
         "id": "POW-7.01/f13-01.3",
-        "prompt": "Imagine a square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 16 m.\n(a) Answer: 256\n(b) Answer: 256\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "1280",
         "accepted": [
@@ -6904,7 +6904,7 @@
       },
       {
         "id": "POW-7.01/f14-01.1",
-        "prompt": "Imagine a square floor has sides of 15 m.\n(a) Work out 15^2.",
+        "prompt": "A square floor has sides of 15 m.\n(a) Work out 15^2.",
         "context": "floor-polish",
         "answer": "225",
         "accepted": [
@@ -6953,7 +6953,7 @@
       },
       {
         "id": "POW-7.01/f14-01.2",
-        "prompt": "Imagine a square floor has sides of 15 m.\n(a) Answer: 225\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 15 m.\n(a) Answer: 225\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "225",
         "accepted": [
@@ -7001,7 +7001,7 @@
       },
       {
         "id": "POW-7.01/f14-01.3",
-        "prompt": "Imagine a square floor has sides of 15 m.\n(a) Answer: 225\n(b) Answer: 225\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 15 m.\n(a) Answer: 225\n(b) Answer: 225\n(c) Floor polish costs KSh 10 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "2250",
         "accepted": [
@@ -7050,7 +7050,7 @@
       },
       {
         "id": "POW-7.01/f16-01.3",
-        "prompt": "Imagine a square floor has sides of 11 m.\n(a) Answer: 121\n(b) Answer: 121\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 11 m.\n(a) Answer: 121\n(b) Answer: 121\n(c) Floor polish costs KSh 5 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "605",
         "accepted": [
@@ -7099,7 +7099,7 @@
       },
       {
         "id": "POW-7.01/f17-01.1",
-        "prompt": "Imagine a square maize plot has sides of 35 m.\n(a) Estimate the area by working out 40^2, where 40 is 35 rounded to the nearest 10. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 35 m.\n(a) Estimate the area by working out 40^2, where 40 is 35 rounded to the nearest 10. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1600",
         "accepted": [
@@ -7151,7 +7151,7 @@
       },
       {
         "id": "POW-7.01/f17-01.2",
-        "prompt": "Imagine a square maize plot has sides of 35 m.\n(a) Answer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 35 m.\n(a) Answer: 1600\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1225",
         "accepted": [
@@ -7200,7 +7200,7 @@
       },
       {
         "id": "POW-7.01/f17-01.3",
-        "prompt": "Imagine a square maize plot has sides of 35 m.\n(a) Answer: 1600\n(b) Answer: 1225\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 35 m.\n(a) Answer: 1600\n(b) Answer: 1225\n(c) How much bigger is the exact area than your estimate?",
         "context": "maize-plot",
         "answer": "-375",
         "accepted": [
@@ -7250,7 +7250,7 @@
       },
       {
         "id": "POW-7.01/f19-01.1",
-        "prompt": "Imagine a square floor has sides of 14 m.\n(a) Work out 14^2.",
+        "prompt": "A square floor has sides of 14 m.\n(a) Work out 14^2.",
         "context": "floor-polish",
         "answer": "196",
         "accepted": [
@@ -7299,7 +7299,7 @@
       },
       {
         "id": "POW-7.01/f19-01.2",
-        "prompt": "Imagine a square floor has sides of 14 m.\n(a) Answer: 196\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
+        "prompt": "A square floor has sides of 14 m.\n(a) Answer: 196\n(b) Find the area of the floor in m^2. (Leave out the units when you type.)",
         "context": "floor-polish",
         "answer": "196",
         "accepted": [
@@ -7347,7 +7347,7 @@
       },
       {
         "id": "POW-7.01/f19-01.3",
-        "prompt": "Imagine a square floor has sides of 14 m.\n(a) Answer: 196\n(b) Answer: 196\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 14 m.\n(a) Answer: 196\n(b) Answer: 196\n(c) Floor polish costs KSh 20 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "3920",
         "accepted": [
@@ -7544,7 +7544,7 @@
       },
       {
         "id": "POW-7.01/f21-01.1",
-        "prompt": "Imagine a square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "144",
         "accepted": [
@@ -7595,7 +7595,7 @@
       },
       {
         "id": "POW-7.01/f21-01.2",
-        "prompt": "Imagine a square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Answer: 144\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Answer: 144\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "576",
         "accepted": [
@@ -7647,7 +7647,7 @@
       },
       {
         "id": "POW-7.01/f21-01.3",
-        "prompt": "Imagine a square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Answer: 144\n(b) Answer: 576\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 12 cm by 12 cm is cut from a square board 24 cm by 24 cm.\n(a) Answer: 144\n(b) Answer: 576\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -7698,7 +7698,7 @@
       },
       {
         "id": "POW-7.01/f23-01.1",
-        "prompt": "Imagine a square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Work out the area of the small board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "64",
         "accepted": [
@@ -7749,7 +7749,7 @@
       },
       {
         "id": "POW-7.01/f23-01.2",
-        "prompt": "Imagine a square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Answer: 64\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
+        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Answer: 64\n(b) Work out the area of the big board in cm^2. (Leave out the units when you type.)",
         "context": "board-cut",
         "answer": "256",
         "accepted": [
@@ -7801,7 +7801,7 @@
       },
       {
         "id": "POW-7.01/f23-01.3",
-        "prompt": "Imagine a square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Answer: 64\n(b) Answer: 256\n(c) How many small boards of this size fit on the big board?",
+        "prompt": "A square board 8 cm by 8 cm is cut from a square board 16 cm by 16 cm.\n(a) Answer: 64\n(b) Answer: 256\n(c) How many small boards of this size fit on the big board?",
         "context": "board-cut",
         "answer": "4",
         "accepted": [
@@ -7852,7 +7852,7 @@
       },
       {
         "id": "POW-7.01/f24-01.3",
-        "prompt": "Imagine a square floor has sides of 14 m.\n(a) Answer: 196\n(b) Answer: 196\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 14 m.\n(a) Answer: 196\n(b) Answer: 196\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "4900",
         "accepted": [
@@ -8049,7 +8049,7 @@
       },
       {
         "id": "POW-7.01/f29-01.3",
-        "prompt": "Imagine a square floor has sides of 15 m.\n(a) Answer: 225\n(b) Answer: 225\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
+        "prompt": "A square floor has sides of 15 m.\n(a) Answer: 225\n(b) Answer: 225\n(c) Floor polish costs KSh 25 for each square metre. Find the cost of polishing the whole floor.",
         "context": "floor-polish",
         "answer": "5625",
         "accepted": [
@@ -8098,7 +8098,7 @@
       },
       {
         "id": "POW-7.01/f31-01.1",
-        "prompt": "Imagine a square maize plot has sides of 34 m.\n(a) Estimate the area by working out 30^2, where 30 is 34 rounded to the nearest 10. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 34 m.\n(a) Estimate the area by working out 30^2, where 30 is 34 rounded to the nearest 10. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "900",
         "accepted": [
@@ -8150,7 +8150,7 @@
       },
       {
         "id": "POW-7.01/f31-01.2",
-        "prompt": "Imagine a square maize plot has sides of 34 m.\n(a) Answer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
+        "prompt": "A square maize plot has sides of 34 m.\n(a) Answer: 900\n(b) Now work out the exact area in m^2. (Leave out the units when you type.)",
         "context": "maize-plot",
         "answer": "1156",
         "accepted": [

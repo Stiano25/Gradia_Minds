@@ -119,7 +119,7 @@ const node = {
           wording: 'Side of a square bed',
           context: 'square-bed',
           parts: [{
-            prompt: `Imagine a square vegetable bed has an area of ${a * a}/${b * b} m^2. Find the length of one side in m. (Leave out the units when you type.)`,
+            prompt: `A square vegetable bed has an area of ${a * a}/${b * b} m^2. Find the length of one side in m. (Leave out the units when you type.)`,
             answer: rat(a, b), check: rat(sqRoot(a * a), sqRoot(b * b)),
             why: {
               [S(1)]: `The side of a square multiplies by itself to give the area ${a * a}/${b * b}.`,
@@ -239,7 +239,7 @@ const node = {
           wording: 'Side of a square tile',
           context: 'square-tile',
           parts: [{
-            prompt: `Imagine a square floor tile has an area of ${dec(d * d, 2 * k)} m^2. Find the length of one side in m. (Leave out the units when you type.)`,
+            prompt: `A square floor tile has an area of ${dec(d * d, 2 * k)} m^2. Find the length of one side in m. (Leave out the units when you type.)`,
             answer: ans, check: rat(sqRoot(d * d), pow10(k)),
             why: {
               [S(1)]: `The side multiplies by itself to give the area ${dec(d * d, 2 * k)} m^2.`,
@@ -266,7 +266,7 @@ const node = {
         return {
           wording: 'Mat: side then edge',
           context: 'square-mat',
-          stem: `Imagine a square mat has an area of ${dec(d * d, 2 * k)} m^2.`,
+          stem: `A square mat has an area of ${dec(d * d, 2 * k)} m^2.`,
           parts: [
             {
               label: '(a)',
@@ -316,7 +316,7 @@ const node = {
         return {
           wording: 'Carpet: side and edging cost',
           context: 'carpet-cost',
-          stem: `Imagine a square carpet has an area of ${dec(d * d, 2)} m^2. Edging costs KSh ${c} for each metre.`,
+          stem: `A square carpet has an area of ${dec(d * d, 2)} m^2. Edging costs KSh ${c} for each metre.`,
           parts: [
             {
               label: '(a)', marks: 2,
@@ -375,7 +375,7 @@ const node = {
         return {
           wording: 'Tiles on a square bed',
           context: 'tiles-bed',
-          stem: `Imagine a square vegetable bed has an area of ${dec(A * A, 2)} m^2. It is covered, with no gaps, by square tiles of area ${dec(a * a, 2)} m^2.`,
+          stem: `A square vegetable bed has an area of ${dec(A * A, 2)} m^2. It is covered, with no gaps, by square tiles of area ${dec(a * a, 2)} m^2.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -439,7 +439,7 @@ const node = {
         return {
           wording: 'Two square mats',
           context: 'two-mats',
-          stem: `Imagine two square mats: the first has an area of ${dec(a1 * a1, 2)} m^2 and the second has an area of ${dec(a2 * a2, 2)} m^2.`,
+          stem: `Two square mats: the first has an area of ${dec(a1 * a1, 2)} m^2 and the second has an area of ${dec(a2 * a2, 2)} m^2.`,
           parts: [
             {
               label: '(a)', marks: 1,
@@ -498,7 +498,7 @@ const node = {
         return {
           wording: 'Fraction bed and tiles',
           context: 'frac-bed',
-          stem: `Imagine a square vegetable bed has an area of ${a * a}/${b * b} m^2. It is covered, with no gaps, by square tiles of area 1/${b * b} m^2.`,
+          stem: `A square vegetable bed has an area of ${a * a}/${b * b} m^2. It is covered, with no gaps, by square tiles of area 1/${b * b} m^2.`,
           parts: [
             {
               label: '(a)', marks: 1,

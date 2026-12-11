@@ -10,22 +10,26 @@
     {
       "id": "WHL-7.05/s1",
       "label": "Find the gap between each pair of neighbours (subtract the earlier from the later)",
-      "prereq": "ROOT-number-patterns"
+      "prereq": "ROOT-number-patterns",
+      "why": null
     },
     {
       "id": "WHL-7.05/s2",
       "label": "Check the gap is the same for every pair. If not, try dividing",
-      "prereq": null
+      "prereq": null,
+      "why": null
     },
     {
       "id": "WHL-7.05/s3",
       "label": "Say the rule in words, for example \"add 7\"",
-      "prereq": "ROOT-number-patterns"
+      "prereq": "ROOT-number-patterns",
+      "why": null
     },
     {
       "id": "WHL-7.05/s4",
       "label": "Use the rule to find the term you want",
-      "prereq": "WHL-7.04"
+      "prereq": "WHL-7.04",
+      "why": null
     }
   ],
   "iDo": {

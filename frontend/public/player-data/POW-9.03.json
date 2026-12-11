@@ -996,7 +996,7 @@
       },
       {
         "id": "POW-9.03/f4-01",
-        "prompt": "Imagine a message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 4 rounds the number of people reached is 3 × 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 4 rounds the number of people reached is 3 × 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^4",
         "accepted": [
@@ -1112,7 +1112,7 @@
       },
       {
         "id": "POW-9.03/f6-01",
-        "prompt": "Imagine a message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 5 rounds the number of people reached is 4 × 4 × 4 × 4 × 4. Write this using indices.",
+        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 5 rounds the number of people reached is 4 × 4 × 4 × 4 × 4. Write this using indices.",
         "context": "message",
         "answer": "4^5",
         "accepted": [
@@ -1228,7 +1228,7 @@
       },
       {
         "id": "POW-9.03/f8-01",
-        "prompt": "Imagine a message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 4 rounds the number of people reached is 4 × 4 × 4 × 4. Write this using indices.",
+        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 4 rounds the number of people reached is 4 × 4 × 4 × 4. Write this using indices.",
         "context": "message",
         "answer": "4^4",
         "accepted": [
@@ -1320,7 +1320,7 @@
       },
       {
         "id": "POW-9.03/f10-01",
-        "prompt": "Imagine a message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 6 rounds the number of people reached is 4 × 4 × 4 × 4 × 4 × 4. Write this using indices.",
+        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 6 rounds the number of people reached is 4 × 4 × 4 × 4 × 4 × 4. Write this using indices.",
         "context": "message",
         "answer": "4^6",
         "accepted": [
@@ -1382,7 +1382,7 @@
       },
       {
         "id": "POW-9.03/f12-01",
-        "prompt": "Imagine a message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 5 rounds the number of people reached is 3 × 3 × 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 5 rounds the number of people reached is 3 × 3 × 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^5",
         "accepted": [
@@ -1501,7 +1501,7 @@
       },
       {
         "id": "POW-9.03/f14-01",
-        "prompt": "Imagine a message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 6 rounds the number of people reached is 2 × 2 × 2 × 2 × 2 × 2. Write this using indices.",
+        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 6 rounds the number of people reached is 2 × 2 × 2 × 2 × 2 × 2. Write this using indices.",
         "context": "message",
         "answer": "2^6",
         "accepted": [
@@ -2397,7 +2397,7 @@
       },
       {
         "id": "POW-9.03/f39-01",
-        "prompt": "Imagine a message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 3 rounds the number of people reached is 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 3 rounds the number of people reached is 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^3",
         "accepted": [
@@ -3185,7 +3185,7 @@
       },
       {
         "id": "POW-9.03/f75-01",
-        "prompt": "Imagine a message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 4 rounds the number of people reached is 2 × 2 × 2 × 2. Write this using indices.",
+        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 4 rounds the number of people reached is 2 × 2 × 2 × 2. Write this using indices.",
         "context": "message",
         "answer": "2^4",
         "accepted": [
@@ -3578,7 +3578,7 @@
       },
       {
         "id": "POW-9.03/f92-01",
-        "prompt": "Imagine a message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 5 rounds the number of people reached is 2 × 2 × 2 × 2 × 2. Write this using indices.",
+        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 5 rounds the number of people reached is 2 × 2 × 2 × 2 × 2. Write this using indices.",
         "context": "message",
         "answer": "2^5",
         "accepted": [
@@ -3639,7 +3639,7 @@
       },
       {
         "id": "POW-9.03/f95-01",
-        "prompt": "Imagine a message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 6 rounds the number of people reached is 3 × 3 × 3 × 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 6 rounds the number of people reached is 3 × 3 × 3 × 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^6",
         "accepted": [
@@ -7692,7 +7692,7 @@
       },
       {
         "id": "POW-9.03/f7-01.1",
-        "prompt": "Imagine a video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Write 3 × 3 × 3 as a power of 3.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Write 3 × 3 × 3 as a power of 3.",
         "context": "viral-video",
         "answer": "3^3",
         "accepted": [
@@ -7748,7 +7748,7 @@
       },
       {
         "id": "POW-9.03/f7-01.2",
-        "prompt": "Imagine a video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Answer: 3^3\n(b) Work out its value.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Answer: 3^3\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "27",
         "accepted": [
@@ -7795,7 +7795,7 @@
       },
       {
         "id": "POW-9.03/f7-01.3",
-        "prompt": "Imagine a video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Answer: 3^3\n(b) Answer: 27\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 3 is 3 × 3 × 3.\n(a) Answer: 3^3\n(b) Answer: 27\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "81",
         "accepted": [
@@ -8052,7 +8052,7 @@
       },
       {
         "id": "POW-9.03/f11-01.1",
-        "prompt": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Write 5 × 5 × 5 × 5 as a power of 5.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Write 5 × 5 × 5 × 5 as a power of 5.",
         "context": "viral-video",
         "answer": "5^4",
         "accepted": [
@@ -8118,7 +8118,7 @@
       },
       {
         "id": "POW-9.03/f11-01.2",
-        "prompt": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Answer: 5^4\n(b) Work out its value.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Answer: 5^4\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "625",
         "accepted": [
@@ -8182,7 +8182,7 @@
       },
       {
         "id": "POW-9.03/f11-01.3",
-        "prompt": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Answer: 5^4\n(b) Answer: 625\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 4 is 5 × 5 × 5 × 5.\n(a) Answer: 5^4\n(b) Answer: 625\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "3125",
         "accepted": [
@@ -8240,7 +8240,7 @@
       },
       {
         "id": "POW-9.03/f12-01.1",
-        "prompt": "Imagine a video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Write 3 × 3 × 3 × 3 as a power of 3.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Write 3 × 3 × 3 × 3 as a power of 3.",
         "context": "viral-video",
         "answer": "3^4",
         "accepted": [
@@ -8306,7 +8306,7 @@
       },
       {
         "id": "POW-9.03/f12-01.2",
-        "prompt": "Imagine a video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Answer: 3^4\n(b) Work out its value.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Answer: 3^4\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "81",
         "accepted": [
@@ -8370,7 +8370,7 @@
       },
       {
         "id": "POW-9.03/f12-01.3",
-        "prompt": "Imagine a video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Answer: 3^4\n(b) Answer: 81\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 3 people on day 1. Each day the number of people watching is multiplied by 3. The number on day 4 is 3 × 3 × 3 × 3.\n(a) Answer: 3^4\n(b) Answer: 81\n(c) The number is multiplied by 3 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "243",
         "accepted": [
@@ -8828,7 +8828,7 @@
       },
       {
         "id": "POW-9.03/f24-01.1",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Write 4 × 4 × 4 as a power of 4.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Write 4 × 4 × 4 as a power of 4.",
         "context": "viral-video",
         "answer": "4^3",
         "accepted": [
@@ -8892,7 +8892,7 @@
       },
       {
         "id": "POW-9.03/f24-01.2",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Answer: 4^3\n(b) Work out its value.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Answer: 4^3\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "64",
         "accepted": [
@@ -8955,7 +8955,7 @@
       },
       {
         "id": "POW-9.03/f24-01.3",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Answer: 4^3\n(b) Answer: 64\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 3 is 4 × 4 × 4.\n(a) Answer: 4^3\n(b) Answer: 64\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "256",
         "accepted": [
@@ -9482,7 +9482,7 @@
       },
       {
         "id": "POW-9.03/f32-01.1",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Write 4 × 4 × 4 × 4 as a power of 4.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Write 4 × 4 × 4 × 4 as a power of 4.",
         "context": "viral-video",
         "answer": "4^4",
         "accepted": [
@@ -9540,7 +9540,7 @@
       },
       {
         "id": "POW-9.03/f32-01.2",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Answer: 4^4\n(b) Work out its value.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Answer: 4^4\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "256",
         "accepted": [
@@ -9596,7 +9596,7 @@
       },
       {
         "id": "POW-9.03/f32-01.3",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Answer: 4^4\n(b) Answer: 256\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 4 is 4 × 4 × 4 × 4.\n(a) Answer: 4^4\n(b) Answer: 256\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "1024",
         "accepted": [
@@ -9654,7 +9654,7 @@
       },
       {
         "id": "POW-9.03/f33-01.1",
-        "prompt": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Write 5 × 5 × 5 as a power of 5.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Write 5 × 5 × 5 as a power of 5.",
         "context": "viral-video",
         "answer": "5^3",
         "accepted": [
@@ -9718,7 +9718,7 @@
       },
       {
         "id": "POW-9.03/f33-01.2",
-        "prompt": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Answer: 5^3\n(b) Work out its value.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Answer: 5^3\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "125",
         "accepted": [
@@ -9781,7 +9781,7 @@
       },
       {
         "id": "POW-9.03/f33-01.3",
-        "prompt": "Imagine a video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Answer: 5^3\n(b) Answer: 125\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 5 people on day 1. Each day the number of people watching is multiplied by 5. The number on day 3 is 5 × 5 × 5.\n(a) Answer: 5^3\n(b) Answer: 125\n(c) The number is multiplied by 5 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "625",
         "accepted": [
@@ -9946,7 +9946,7 @@
       },
       {
         "id": "POW-9.03/f37-01.1",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Write 4 × 4 as a power of 4.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Write 4 × 4 as a power of 4.",
         "context": "viral-video",
         "answer": "4^2",
         "accepted": [
@@ -10008,7 +10008,7 @@
       },
       {
         "id": "POW-9.03/f37-01.2",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Answer: 4^2\n(b) Work out its value.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Answer: 4^2\n(b) Work out its value.",
         "context": "viral-video",
         "answer": "16",
         "accepted": [
@@ -10062,7 +10062,7 @@
       },
       {
         "id": "POW-9.03/f37-01.3",
-        "prompt": "Imagine a video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Answer: 4^2\n(b) Answer: 16\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
+        "prompt": "A video is watched by 4 people on day 1. Each day the number of people watching is multiplied by 4. The number on day 2 is 4 × 4.\n(a) Answer: 4^2\n(b) Answer: 16\n(c) The number is multiplied by 4 one more time. Use your answer to (b) to find the new number.",
         "context": "viral-video",
         "answer": "64",
         "accepted": [

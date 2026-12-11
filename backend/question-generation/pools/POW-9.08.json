@@ -710,7 +710,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a length is written as 10^-2 m, which is a fraction of a metre. Write that length as a fraction of a metre.",
+          "prompt": "A length is written as 10^-2 m, which is a fraction of a metre. Write that length as a fraction of a metre.",
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 10.",
             "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",

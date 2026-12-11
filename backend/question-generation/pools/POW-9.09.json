@@ -630,7 +630,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a cube-shaped water tank holds 64 m^3 of water. Its edge is 64^(1/3) m. Work out the edge in m.",
+          "prompt": "A cube-shaped water tank holds 64 m^3 of water. Its edge is 64^(1/3) m. Work out the edge in m.",
           "why": {
             "POW-9.09/s1": "The volume of a cube is edge × edge × edge, so the index has a 3 on the bottom: a cube root.",
             "POW-9.09/s2": "∛64 = 4, because 4 × 4 × 4 = 64.",
@@ -1193,7 +1193,7 @@
         "n": 256,
         "m": 343
       },
-      "stem": "Imagine a square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.",
+      "stem": "A square field has an area of 256 m^2. Next to it stands a cube-shaped water tank that holds 343 m^3.",
       "parts": [
         {
           "label": "(a)",

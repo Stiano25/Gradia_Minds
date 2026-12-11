@@ -782,7 +782,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Imagine a computer file is 2^11 KB. It is shared equally between 2^2 phones. Work out how many KB each phone gets.",
+          "prompt": "A computer file is 2^11 KB. It is shared equally between 2^2 phones. Work out how many KB each phone gets.",
           "why": {
             "POW-9.05/s1": "Both amounts are powers of 2, so the same-base law can be used.",
             "POW-9.05/s2": "Subtract the indices: 11 − 2 = 9, so each phone gets 2^9 KB.",

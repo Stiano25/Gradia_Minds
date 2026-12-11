@@ -353,7 +353,7 @@
             "DEC-8.05/s4": "You kept the place value, so 0.0062 still has 2 figures."
           },
           "round": {
-            "nearest": 0.0001
+            "nearest": 0.00009999999999999999
           },
           "exact": "0.00619",
           "dp": 4,
@@ -712,7 +712,7 @@
             "DEC-8.05/s4": "You kept the place value, so 0.0406 still has 3 figures."
           },
           "round": {
-            "nearest": 0.0001
+            "nearest": 0.00009999999999999999
           },
           "exact": "0.040568",
           "dp": 4,
@@ -1430,7 +1430,7 @@
             "DEC-8.05/s4": "You kept the place value, so 0.00977 still has 3 figures."
           },
           "round": {
-            "nearest": 0.00001
+            "nearest": 0.000009999999999999999
           },
           "exact": "0.009768",
           "dp": 5,
